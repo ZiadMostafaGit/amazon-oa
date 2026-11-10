@@ -1393,7 +1393,10 @@ function renderWorkbench() {
       : '<span class="no">' + saved.passed + '/' + saved.total + '</span>');
   }
   if (state.mock && state.mock.active) { solBtn.disabled = true; solBtn.title = 'Hidden during a mock OA'; }
-  run.append(runBtn, submitBtn, scriptBtn, mineBtn, fuzzBtn, solBtn, scratchBtn, verdict);
+  const shareBtn = el('button', 'btn ghost', 'Share');
+  shareBtn.title = 'An image of the problem and your code, to send to friends';
+  shareBtn.onclick = () => Share.open();
+  run.append(runBtn, submitBtn, scriptBtn, mineBtn, fuzzBtn, solBtn, scratchBtn, shareBtn, verdict);
   host.append(run);
   paintMyCases();
 
