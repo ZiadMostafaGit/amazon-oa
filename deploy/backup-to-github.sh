@@ -16,7 +16,7 @@ ssh "$HOST" 'sh ~/Templates/amazon-oa/deploy/nightly-backup.sh --tar' | tar xf -
 cd "$W"
 git init -q -b main
 git add -A
-git -c user.name="fastprep backup" -c user.email="backup@localhost" commit -qm "snapshot $(date +%F) (from $(hostname))"
+git -c user.name="fastprep backup" -c user.email="backup@localhost" commit -qm "snapshot $(date +%F) (from $(uname -n))"
 git push -q -f "$REPO" main
 # the code too, so the backup repo alone can rebuild everything
 git -C "$HERE" push -q -f "$REPO" HEAD:refs/heads/code
