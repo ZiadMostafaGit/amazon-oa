@@ -79,6 +79,14 @@ class TestCppRunner(unittest.TestCase):
         r = runner.run_cpp(code, [case(1, [("a", "int[]", "[]"), ("s", "String", '""')], "long", "1")], self.D)
         self.assertTrue(r["results"][0]["ok"], r)
 
+    def test_check_underlines_typos_and_wrong_members(self):
+        code = "long long f(vector<int>& a, string& s) {\n  dequ<int> q;\n  stack<int> st; st.push_front(1);\n  return 0;\n}"
+        d = runner.check_cpp(code, self.D)["diagnostics"]
+        lines = {x["line"] for x in d if x["severity"] == "error"}
+        self.assertIn(2, lines)
+        self.assertIn(3, lines)
+        self.assertEqual(runner.check_cpp("long long f(vector<int>& a, string& s) { return 0; }", self.D)["diagnostics"], [])
+
 
 if __name__ == "__main__":
     unittest.main()

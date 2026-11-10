@@ -429,37 +429,9 @@ window.PyEditor = (function () {
   }
   if (window.CodeMirror) CodeMirror.registerHelper('hint', 'python', pythonHint);
 
-  /* C++: keywords, the STL names a solution actually reaches for, and every
-     identifier already in the buffer. */
-  const CPP_WORDS = ('auto bool break case catch char class const constexpr continue default ' +
-    'delete do double else enum false float for if inline int long namespace new nullptr ' +
-    'operator private public return short signed sizeof static struct switch template ' +
-    'this throw true try typedef typename unsigned using void while ' +
-    'vector string map unordered_map set unordered_set multiset multimap pair tuple ' +
-    'queue priority_queue stack deque list array bitset make_pair make_tuple emplace_back ' +
-    'push_back pop_back push pop front back top begin end rbegin rend size empty clear ' +
-    'insert erase find count lower_bound upper_bound sort stable_sort reverse unique ' +
-    'accumulate iota min max min_element max_element swap fill memset abs gcd lcm ' +
-    'greater less to_string stoi stoll stod substr npos numeric_limits INT_MAX INT_MIN ' +
-    'LLONG_MAX LLONG_MIN cout cin endl first second resize reserve assign function ' +
-    'next_permutation partial_sum binary_search __builtin_popcount __builtin_popcountll ' +
-    'TreeNode ListNode val left right next').split(' ');
-  function cppHint(cm) {
-    const cur = cm.getCursor(), line = cm.getLine(cur.line);
-    let start = cur.ch;
-    while (start && /[\w]/.test(line.charAt(start - 1))) start--;
-    const word = line.slice(start, cur.ch);
-    if (!word) return null;
-    const seen = new Set(), list = [];
-    const local = cm.getValue().match(/[A-Za-z_]\w{2,}/g) || [];
-    for (const w of CPP_WORDS.concat(local)) {
-      if (w === word || seen.has(w) || !w.startsWith(word)) continue;
-      seen.add(w); list.push(w);
-    }
-    if (!list.length) return null;
-    list.sort((a, b) => a.length - b.length || a.localeCompare(b));
-    return { list: list.slice(0, 40), from: CodeMirror.Pos(cur.line, start), to: cur };
-  }
+  /* C++ completion lives in cppcomplete.js: it knows each name's declared
+     type, so a stack offers push/pop/top and nothing a deque has. */
+  function cppHint(cm) { return window.CppComplete ? window.CppComplete.hint(cm) : null; }
 
   /* ---------------------------------------------------------------- create */
   function create(textarea, opts) {
@@ -485,6 +457,23 @@ window.PyEditor = (function () {
       indentUnit: 4, tabSize: 4, indentWithTabs: false, smartIndent: true,
       electricChars: true, autoCloseBrackets: true, matchBrackets: true,
       styleActiveLine: true, lineWrapping: false, showCursorWhenSelecting: true,
+      gutters: opts.lint ? ['CodeMirror-linenumbers', 'CodeMirror-lint-markers'] : ['CodeMirror-linenumbers'],
+      lint: opts.lint && CodeMirror.optionHandlers && CodeMirror.optionHandlers.lint ? {
+        async: true, delay: 900, lintOnChange: true,
+        getAnnotations: (text, done) => {
+          opts.lint(text).then((diags) => {
+            done((diags || []).map((d) => {
+              const ln = Math.max(0, d.line - 1), lineText = cm.getLine(ln) || '';
+              const ch = Math.max(0, Math.min(d.col - 1, lineText.length));
+              let end = ch;
+              while (end < lineText.length && /[\w]/.test(lineText.charAt(end))) end++;
+              if (end === ch) end = Math.min(lineText.length, ch + 1);
+              return { from: CodeMirror.Pos(ln, ch), to: CodeMirror.Pos(ln, end),
+                       severity: d.severity, message: d.message };
+            }));
+          }).catch(() => done([]));
+        },
+      } : false,
       extraKeys: {
         Tab: tabKey, 'Shift-Tab': shiftTabKey, Backspace: backspaceKey,
         Enter: isPy ? enterKey : (c) => vimCommandMode(c) ? CodeMirror.Pass : c.execCommand('newlineAndIndent'),
@@ -511,7 +500,9 @@ window.PyEditor = (function () {
         hint: isPy ? pythonHint : cppHint, completeSingle: false, closeOnUnfocus: true,
         extraKeys: {
           Tab: (cm2, h) => h.pick(),
-          Enter: (cm2, h) => { h.close(); return CodeMirror.Pass; },
+          // C++: Enter takes the suggestion, as in every C++ IDE. Python keeps
+          // Enter for the newline, because there Enter is also the indent.
+          Enter: isPy ? (cm2, h) => { h.close(); return CodeMirror.Pass; } : (cm2, h) => h.pick(),
           Home: (cm2, h) => { h.close(); return CodeMirror.Pass; },
           End: (cm2, h) => { h.close(); return CodeMirror.Pass; },
         },
@@ -526,6 +517,11 @@ window.PyEditor = (function () {
       const t = ch.text && ch.text[0];
       if (!t) return;
       if (t === '.') { complete(c); return; }
+      if (!isPy) {
+        const cur0 = c.getCursor(), ln0 = c.getLine(cur0.line);
+        if ((t === '>' && ln0.charAt(cur0.ch - 2) === '-') ||
+            (t === ':' && ln0.charAt(cur0.ch - 2) === ':')) { complete(c); return; }
+      }
       if (!/[A-Za-z_]/.test(t)) return;
       const cur = c.getCursor(), line = c.getLine(cur.line);
       let st = cur.ch;

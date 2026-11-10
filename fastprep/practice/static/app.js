@@ -1410,6 +1410,12 @@ function renderWorkbench() {
 
   state.editor = window.PyEditor.create(ta, {
     lang: spec.mode === 'cpp' ? 'cpp' : spec.mode === 'java' ? 'java' : 'python',
+    /* C++: the compiler reads what you type (after a short pause) and its
+       errors and warnings are underlined where they are, before you run. */
+    lint: spec.mode === 'cpp' && spec.runnable ? (code) => api('/api/check', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ problemId: d.id, code: code }),
+    }).then((r) => r.diagnostics || []) : null,
     vim: state.vim, relative: state.relno, fontSize: state.fontSize,
     onRun: () => runCode('all'), onScratch: () => { toggleScratch(true); runScratch(); },
     onRunPlain: () => runPlain(),

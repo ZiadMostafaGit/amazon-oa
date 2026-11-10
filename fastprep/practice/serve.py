@@ -314,6 +314,11 @@ class Handler(BaseHTTPRequestHandler):
                                            % status.get("reason")), 409)
                 started = SYNC.trigger()
                 return self._json(dict(SYNC.status(), started=started), 202)
+            if url.path == "/api/check":
+                detail = BANK.detail(body.get("problemId") or "")
+                if not detail or not languages.catalogue_has(detail, "cpp"):
+                    return self._json({"diagnostics": []})
+                return self._json(runner.check_cpp(body.get("code") or "", detail))
             if url.path == "/api/run":
                 return self._run(body)
             if url.path == "/api/fuzz":

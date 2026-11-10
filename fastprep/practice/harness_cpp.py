@@ -22,13 +22,21 @@ def _main():
                 "-fdiagnostics-color=never", "-w"]
         if payload.get("pch"):
             argv += ["-I", payload["pch"]]
-        argv += [src, "-o", exe]
+        if payload.get("syntaxOnly"):
+            argv = [a for a in argv if a not in ("-w", "-O2")] + ["-Wall", "-Wno-unused-function"]
+            # a syntax check needs no optimisation, but the PCH was built at -O2
+            argv += ["-O2", "-fsyntax-only", src]
+        else:
+            argv += [src, "-o", exe]
         try:
             cc = subprocess.run(argv, capture_output=True, timeout=payload["compileTimeout"],
                                 cwd=work)
         except subprocess.TimeoutExpired:
             return emit({"compileError": "the compiler took longer than %d s"
                                          % payload["compileTimeout"]})
+        if payload.get("syntaxOnly"):
+            return emit({"diagnostics": cc.stderr.decode("utf-8", "replace")[-20000:],
+                         "ok": cc.returncode == 0})
         if cc.returncode != 0:
             text = cc.stderr.decode("utf-8", "replace").replace(src, "main.cpp")
             return emit({"compileError": text[-12000:] or "the compiler failed (exit %d)"

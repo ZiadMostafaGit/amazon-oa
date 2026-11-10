@@ -491,3 +491,40 @@ def run_cpp(code: str, cases: list, detail: dict) -> dict:
             entry.update(ok=False, error="could not compare the result: %s" % e)
         results.append(entry)
     return {"results": results + bad}
+
+
+_DIAG = re.compile(r"^(solution|harness)\.cpp:(\d+):(\d+): (fatal error|error|warning): (.*)$")
+
+
+def check_cpp(code: str, detail: dict) -> dict:
+    """Compile without linking and return what g++ says, line by line, for
+    the editor to underline as you type."""
+    import cpp
+    if len(code) > MAX_CODE:
+        return {"diagnostics": []}
+    payload = {"source": cpp.program(code, detail, "check"), "cases": [], "caseTag": "",
+               "cxx": CXX or "g++", "maxOutput": MAX_OUTPUT, "syntaxOnly": True,
+               "pch": CPP_PCH if os.path.isdir(CPP_PCH) else None,
+               "compileTimeout": 10, "runTimeout": 1}
+    raw = _run_child(_harness("cpp"), payload, wall=15, preamble=CPP_PREAMBLE)
+    if "diagnostics" not in raw:
+        return {"diagnostics": [], "error": raw.get("error")}
+    out, seen = [], set()
+    fname, _, _ = cpp.signature(detail)
+    for line in raw["diagnostics"].splitlines():
+        m = _DIAG.match(line)
+        if not m:
+            continue
+        where, ln, col, sev, msg = m.groups()
+        if where == "harness":
+            # the call the runner makes did not fit what you wrote
+            ln, col = 1, 1
+            msg = "the runner calls %s(...): %s. Expected: %s" % (
+                fname, msg, cpp.starter(detail).split("{")[0].splitlines()[-1].strip())
+        key = (ln, col, msg)
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append({"line": int(ln), "col": int(col),
+                    "severity": "warning" if sev == "warning" else "error", "message": msg})
+    return {"diagnostics": out[:60]}

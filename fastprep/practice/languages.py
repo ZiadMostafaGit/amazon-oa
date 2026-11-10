@@ -148,3 +148,7 @@ def environment() -> dict:
             "java": _HAS_JAVA, "cpp": _HAS_CPP, "pandas": _HAS_PANDAS,
             "wallTimeout": runner.WALL_TIMEOUT, "cpuSeconds": runner.CPU_SECONDS,
             "memoryMB": runner.MEMORY_BYTES >> 20}
+
+
+def catalogue_has(detail: dict, lang: str) -> bool:
+    return any(l["id"] == lang and l["runnable"] for l in catalogue(detail))
