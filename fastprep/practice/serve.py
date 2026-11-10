@@ -33,6 +33,7 @@ import fixes as fixes_mod
 import fpdb
 import images
 import auth
+import hfsync
 import bigcases
 import today as today_mod
 import languages
@@ -54,6 +55,7 @@ PROGRESS: progress_mod.Progress
 MATCHER: match_mod.Matcher
 SYNC = banksync.DisabledSync("not started")
 ALLOW_FETCH = True
+PUSHER = None           # hfsync.Pusher on hosts that lose their disk
 BASE_PATH = ""          # e.g. "/site" when a reverse proxy mounts the app there
 
 
@@ -250,6 +252,7 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/health":
             return self._json({
                 "ok": True, "bank": BANK.path, "problems": BANK.facets()["meta"]["total"],
+                "backup": PUSHER.status if PUSHER else None,
                 "progressDb": PROGRESS.path, "imagesCached": images.cached_count(),
                 "environment": languages.environment(),
                 "solutions": solutions_mod.stats(),
@@ -826,7 +829,12 @@ def main() -> int:
     topics_mod.INDEX_PATH = os.path.abspath(args.topic_index)
     os.makedirs(os.path.dirname(os.path.abspath(args.progress_db)) or ".", exist_ok=True)
     BANK = fpdb.Bank(args.db)
+    restored = hfsync.restore(args.progress_db)
     PROGRESS = progress_mod.Progress(args.progress_db)
+    global PUSHER
+    if hfsync.enabled():
+        PUSHER = hfsync.Pusher(args.progress_db).start()
+        print("  backup    progress %s; pushed to GitHub every %d s" % (restored, hfsync.EVERY))
     _lock_down(os.path.dirname(os.path.abspath(args.progress_db)))
     MATCHER = match_mod.Matcher(BANK, topics_mod)
     ALLOW_FETCH = not args.offline

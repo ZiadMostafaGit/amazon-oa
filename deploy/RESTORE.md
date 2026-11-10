@@ -52,3 +52,11 @@ C++ needs `g++` installed; Python and SQL work with nothing else.
   03:30). Only the latest snapshot is kept in the repo, so it never grows; the server
   also keeps the last 14 dated copies in `~/fp-backups/`.
 - From your own computer, `sh deploy/backup-to-github.sh` does the same on demand.
+
+## Free and card-free: a Hugging Face Space
+
+`deploy/hf/` holds a complete Space (Docker SDK). It builds the code straight from
+GitHub, and `hfsync.py` restores your progress from the backup repo on every start and
+pushes it back to the branch `live` every 10 minutes, so the Space wiping its disk on a
+restart loses nothing. Setup steps are in `deploy/hf/README.md`. When moving back to a
+real server, restore `data/progress.bak.db` from the `live` branch if it is newer.

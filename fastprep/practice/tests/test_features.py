@@ -100,5 +100,33 @@ class TestToday(unittest.TestCase):
         self.assertEqual(m["minutes"], 90)
 
 
+class TestHfSync(unittest.TestCase):
+    def test_push_then_restore_round_trip(self):
+        import shutil, subprocess
+        import hfsync
+        if not shutil.which("git"):
+            self.skipTest("no git")
+        tmp = tempfile.mkdtemp()
+        bare = os.path.join(tmp, "backup.git")
+        subprocess.run(["git", "init", "-q", "--bare", bare], check=True)
+        old = (hfsync.REPO, hfsync.TOKEN, hfsync._remote)
+        hfsync.REPO, hfsync.TOKEN = "me/backups", "tok"
+        hfsync._remote = lambda: bare
+        try:
+            db = os.path.join(tmp, "a", "progress.db")
+            os.makedirs(os.path.dirname(db))
+            p = progress.Progress(db)
+            p.update("x-problem", status="solved")
+            pusher = hfsync.Pusher(db)
+            self.assertTrue(pusher.push(force=True).startswith("pushed"), pusher.status)
+            self.assertEqual(pusher.push(), "unchanged")
+            # a fresh disk: restore brings the solve back
+            db2 = os.path.join(tmp, "b", "progress.db")
+            self.assertEqual(hfsync.restore(db2), "restored from live")
+            self.assertEqual(progress.Progress(db2).get("x-problem")["status"], "solved")
+        finally:
+            hfsync.REPO, hfsync.TOKEN, hfsync._remote = old
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -113,9 +113,12 @@ def handle_login(handler, prefix: str) -> None:
         time.sleep(1)
         return handler._send(401, page(prefix, nxt, "That password is not right."),
                              "text/html; charset=utf-8")
-    secure = "; Secure" if (handler.headers.get("X-Forwarded-Proto") == "https") else ""
-    cookie = "%s=%s; Max-Age=%d; Path=%s; HttpOnly; SameSite=Lax%s" % (
-        COOKIE, _token(), MAX_AGE, prefix or "/", secure)
+    https = handler.headers.get("X-Forwarded-Proto") == "https"
+    # over https, SameSite=None so the login also holds when a host shows the
+    # app inside a frame (Hugging Face Spaces does); Lax otherwise
+    cookie = "%s=%s; Max-Age=%d; Path=%s; HttpOnly; %s" % (
+        COOKIE, _token(), MAX_AGE, prefix or "/",
+        "SameSite=None; Secure" if https else "SameSite=Lax")
     handler.send_response(303)
     handler.send_header("Set-Cookie", cookie)
     handler.send_header("Location", nxt)
