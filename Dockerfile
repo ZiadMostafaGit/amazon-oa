@@ -16,7 +16,7 @@ with Vim keys, and a test runner that executes your code in a bubblewrap sandbox
 
 # bubblewrap is what isolates user code. Without it the app still runs, but it
 # says so on startup and falls back to resource limits only.
-RUN apk add --no-cache bubblewrap iptables ip6tables
+RUN apk add --no-cache bubblewrap iptables ip6tables git
 
 # C++ solutions: g++, plus a precompiled <bits/stdc++.h> so a run compiles in
 # well under a second instead of three. The header itself sits next to its
