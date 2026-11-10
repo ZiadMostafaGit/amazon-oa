@@ -1,4 +1,5 @@
-# FastPrep practice on a Hugging Face Space (Docker SDK, port 7860, runs as uid 1000).
+# FastPrep practice on a free container host: Render (it sets $PORT) or a Hugging Face
+# Space (port 7860). Runs as uid 1000; progress is kept in the private backup repo.
 FROM python:3.12-alpine
 
 RUN apk add --no-cache g++ git \
@@ -19,5 +20,4 @@ USER user
 ENV FP_DATA=/data FP_BACKUP_REPO=ZiadMostafaGit/amazon-oa-backups PYTHONUNBUFFERED=1
 WORKDIR /app/practice
 EXPOSE 7860
-CMD ["python", "serve.py", "--host", "0.0.0.0", "--port", "7860", \
-     "--progress-db", "/data/progress.db", "--image-cache", "/data/images"]
+CMD ["sh", "-c", "exec python serve.py --host 0.0.0.0 --port ${PORT:-7860} --progress-db /data/progress.db --image-cache /data/images"]
