@@ -50,7 +50,9 @@ const Today = {
   async go(id) { this.close(); await openProblem(id); },
 
   row(p, extra) {
-    const r = el('button', 'trow');
+    const r = el('div', 'trow');
+    r.tabIndex = 0; r.setAttribute('role', 'button');
+    r.onkeydown = (e) => { if (e.key === 'Enter' && e.target === r) this.go(p.id); };
     const t = el('span', 'trow-title', cleanTitle(p.title));
     const meta = el('span', 'trow-meta');
     if (p.difficulty) meta.append(el('span', 'diff ' + p.difficulty, p.difficulty));
@@ -110,6 +112,44 @@ const Today = {
         : 'When you mark a problem Solved it comes back after 3, 10, 30 and 90 days, so you keep it.'));
     }
     page.append(rs);
+
+    /* 2b. what you have solved, newest first, with the code that did it */
+    const rec = el('section', 'tsec');
+    rec.append(el('h2', null, 'Recently solved' + (d.recent && d.recent.length ? ' · ' + d.recent.length : '')));
+    if (d.recent && d.recent.length) {
+      const list = el('div', 'tlist');
+      const shown = this.allRecent ? d.recent : d.recent.slice(0, 6);
+      shown.forEach(p => {
+        const when = String(p.solvedAt || '').replace('T', ' ').slice(0, 16);
+        const how = { submit: 'accepted', review: 're-solved', marked: 'marked solved' }[p.via] || p.via;
+        const row = this.row(p, when + ' · ' + (p.language === 'cpp' ? 'C++' : p.language === 'python' ? 'Python' : (p.language || '')) + ' · ' + how);
+        if (p.hasCode) {
+          const code = el('button', 'linkbtn tcode', 'code');
+          code.title = 'The code that solved it, as it was then';
+          code.onclick = async (e) => {
+            e.stopPropagation();
+            const s0 = await api('api/solves/' + p.solveId);
+            const card = el('div', 'modal-card');
+            card.append(el('h2', null, cleanTitle(p.title)), el('p', 'hint', when + ' · ' + (s0.language || '')));
+            const pre = el('pre', 'solve-code'); pre.textContent = s0.code || '';
+            const close = el('button', 'btn', 'Close'); close.onclick = () => closeModal();
+            card.append(pre, close); openModal(card);
+          };
+          row.querySelector('.trow-meta').append(code);
+        }
+        list.append(row);
+      });
+      rec.append(list);
+      if (d.recent.length > 6) {
+        const more = el('button', 'linkbtn', this.allRecent ? 'Show fewer' : 'Show all ' + d.recent.length);
+        more.onclick = () => { this.allRecent = !this.allRecent; this.paint(); };
+        rec.append(more);
+      }
+    } else {
+      rec.append(el('p', 'hint', 'An accepted Submit lands here with the code that passed, and the problem ' +
+        'is marked Solved and scheduled for a re-solve.'));
+    }
+    page.append(rec);
 
     /* 3. practise like the real thing */
     const modes = el('section', 'tsec');

@@ -296,6 +296,12 @@ class Handler(BaseHTTPRequestHandler):
             return self._json(path_mod.listing(BANK, PROGRESS, fixes_mod, solutions_mod))
         if path == "/api/topics":
             return self._json(topics_mod.listing(PROGRESS, BANK))
+        if path.startswith("/api/solves/"):
+            try:
+                row = PROGRESS.solve_code(int(path.rsplit("/", 1)[1]))
+            except ValueError:
+                row = None
+            return self._json(row) if row else self._error(404, "no such solve")
         if path == "/api/today":
             return self._json(today_mod.today(BANK, PROGRESS))
         if path == "/api/drill":
@@ -543,9 +549,19 @@ class Handler(BaseHTTPRequestHandler):
                 result["results"] += self._run_big(pid, detail, spec["mode"], code)
                 result["submitted"] = True
             by_id = {str(c["id"]): c for c in cases}
+            counts = {"example": 0, "generated": 0, "custom": 0}
             for r in result.get("results") or []:
                 if r.get("big"):
+                    r["label"] = "Large hidden test " + str(r["id"]).replace("big-", "")
                     continue
+                src0 = by_id.get(str(r.get("id"))) or {}
+                kind = "custom" if src0.get("custom") else "generated" if src0.get("generated") else "example"
+                counts[kind] += 1
+                r["kind"] = kind
+                r["label"] = {"example": "Example %d", "generated": "Extra test %d",
+                              "custom": "Your case %d"}[kind] % counts[kind]
+                r["inputs"] = [[i.get("name"), (i.get("rawValue") or "")[:300]]
+                               for i in src0.get("inputs") or []]
                 src = by_id.get(str(r.get("id"))) or {}
                 r["custom"] = bool(src.get("custom"))
                 r["generated"] = bool(src.get("generated"))
@@ -563,6 +579,15 @@ class Handler(BaseHTTPRequestHandler):
         PROGRESS.save_submission(pid, lang, code,
                                  passed if results else None,
                                  len(results) if results else None)
+        if result.get("submitted"):
+            res_all = result.get("results") or []
+            accepted = (judged and passed == len(judged)
+                        and not any(r.get("ok") is False for r in res_all))
+            result["accepted"] = bool(accepted)
+            if accepted and not (body.get("mock")):
+                after = PROGRESS.mark_solved(pid, lang, code)
+                result["review"] = after.get("review")
+                result["status"] = after.get("status")
         result.update({
             "passed": passed, "total": len(judged),
             "sandbox": runner.sandbox_kind(),

@@ -132,7 +132,13 @@ def today(bank, progress) -> dict:
         by_node.append({"id": n["id"], "title": n["title"], "total": len(lad),
                         "solved": sum(1 for p in lad if p in solved)})
 
+    recent = []
+    for r in progress.recent_solves(30):
+        t, diff, co = _title(bank, r["id"])
+        recent.append(dict(r, title=t, difficulty=diff, company=co))
+
     return {
+        "recent": recent,
         "plan": plan, "planWeek": week, "planDone": done_in_plan, "planTotal": len(khatt),
         "read": read, "reviews": due,
         "weak": weak[:5],

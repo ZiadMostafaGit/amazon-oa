@@ -58,6 +58,15 @@ CREATE TABLE IF NOT EXISTS reviews (
     last        TEXT,              -- when the last one happened
     lapses      INTEGER DEFAULT 0  -- re-solves that failed
 );
+CREATE TABLE IF NOT EXISTS solves (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    problem_id  TEXT NOT NULL,
+    language    TEXT,
+    code        TEXT,              -- the code that solved it, as it was then
+    via         TEXT,              -- submit | marked | review
+    solved_at   TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_solves ON solves(solved_at);
 CREATE INDEX IF NOT EXISTS idx_status ON progress(status);
 CREATE INDEX IF NOT EXISTS idx_cases  ON custom_cases(problem_id);
 CREATE INDEX IF NOT EXISTS idx_due    ON reviews(due);
@@ -101,6 +110,13 @@ class Progress:
                 self.conn.execute(stmt)
             except sqlite3.OperationalError:
                 pass                                   # already there
+        # problems solved before the history existed get an entry, dated when marked
+        self.conn.execute(
+            "INSERT INTO solves(problem_id, language, code, via, solved_at) "
+            "SELECT p.problem_id, s.language, s.code, 'marked', p.updated_at FROM progress p "
+            "LEFT JOIN submissions s ON s.problem_id = p.problem_id "
+            "WHERE p.status='solved' AND NOT EXISTS (SELECT 1 FROM solves v WHERE v.problem_id=p.problem_id) "
+            "GROUP BY p.problem_id")
         self.conn.commit()
 
     @staticmethod
@@ -237,10 +253,48 @@ class Progress:
              self._now()))
         if status == "solved" and cur["status"] != "solved":
             self._schedule(pid, 0)
+            if not fields.get("_quiet_solve"):
+                self._log_solve(pid, None, None, "marked")
         elif status != "solved" and cur["status"] == "solved":
             self.conn.execute("DELETE FROM reviews WHERE problem_id=?", (pid,))
         self.conn.commit()
         return self.get(pid)
+
+    # ----------------------------------------------------------------- solves
+    def _log_solve(self, pid: str, language: str | None, code: str | None, via: str) -> None:
+        if code is None:
+            # marked by hand: keep the code you ran last, whichever language it was
+            r = self.conn.execute("SELECT language, code FROM submissions WHERE problem_id=? "
+                                  "ORDER BY ran_at DESC LIMIT 1", (pid,)).fetchone()
+            if r:
+                language, code = r["language"], r["code"]
+        self.conn.execute("INSERT INTO solves(problem_id, language, code, via, solved_at) "
+                          "VALUES (?,?,?,?,?)", (pid, language, code, via, self._now()))
+
+    def mark_solved(self, pid: str, language: str, code: str, via: str = "submit") -> dict:
+        """An accepted Submit: log it with its code, mark the problem solved, and
+        if a re-solve was owed, count it as passed."""
+        cur = self.get(pid)
+        due = cur["review"] and cur["review"]["isDue"]
+        self._log_solve(pid, language, code, "review" if due else via)
+        if cur["status"] != "solved":
+            self.update(pid, status="solved", _quiet_solve=True)
+        elif due:
+            self.review_done(pid, True)
+        self.conn.commit()
+        return self.get(pid)
+
+    def recent_solves(self, limit: int = 30) -> list:
+        out = []
+        for r in self.conn.execute("SELECT * FROM solves ORDER BY solved_at DESC, id DESC LIMIT ?",
+                                   (limit,)):
+            out.append({"id": r["problem_id"], "language": r["language"], "via": r["via"],
+                        "solvedAt": r["solved_at"], "hasCode": bool(r["code"]), "solveId": r["id"]})
+        return out
+
+    def solve_code(self, solve_id: int) -> dict | None:
+        r = self.conn.execute("SELECT * FROM solves WHERE id=?", (solve_id,)).fetchone()
+        return dict(r) if r else None
 
     # ---------------------------------------------------------------- reviews
     def _schedule(self, pid: str, stage: int, lapse: bool = False) -> None:
@@ -358,4 +412,5 @@ class Progress:
             "submissions": [dict(r) for r in self.conn.execute("SELECT * FROM submissions")],
             "customCases": [dict(r) for r in self.conn.execute("SELECT * FROM custom_cases")],
             "topics": [dict(r) for r in self.conn.execute("SELECT * FROM topic_progress")],
+            "solves": [dict(r) for r in self.conn.execute("SELECT * FROM solves")],
         }

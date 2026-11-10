@@ -1916,9 +1916,15 @@ function renderResults(out) {
     const res = out.results || [];
     const slow = res.some(r => r.big && r.ok === false && /too slow/.test(r.error || ''));
     const wrong = res.some(r => !r.big && r.ok === false);
-    const label = wrong ? 'Wrong answer' : slow ? 'Too slow' : all ? 'Accepted' : 'Not accepted';
+    const label = out.accepted ? 'Accepted' : wrong ? 'Wrong answer' : slow ? 'Too slow' : 'Not accepted';
     verdict.innerHTML = '<span class="' + (label === 'Accepted' ? 'ok' : 'no') + '"><b>' + label + '</b> · ' +
-      out.passed + ' / ' + out.total + ' tests</span>';
+      out.passed + ' / ' + out.total + ' tests</span>' +
+      (out.accepted && out.review ? ' <span class="muted">· saved to Solved; re-solve on ' +
+        esc(String(out.review.due || '').slice(0, 10)) + '</span>' : '');
+    if (out.accepted && state.current) {
+      state.current.progress = Object.assign({}, state.current.progress, { status: 'solved', review: out.review });
+      if (Today.data) Today.data = null;          // refresh the history next time
+    }
     if (state.mock && state.mock.active) mockRecord(state.current.id, label, out.passed, out.total);
   } else {
     verdict.innerHTML = (all ? '<span class="ok">' : '<span class="no">') +
@@ -1931,11 +1937,9 @@ function renderResults(out) {
     const box = el('div', 'case ' + (informational ? 'info' : (r.ok ? 'pass' : 'fail')));
     const h = el('div', 'case-head');
     const badge = el('span', 'badge', informational ? (r.big ? 'DIFFERS' : 'RAN') : (r.ok ? 'PASS' : 'FAIL'));
-    h.append(badge, el('span', 'name', r.big ? 'large hidden test ' + String(r.id).replace('big-', '')
-                                             : 'case ' + (r.id != null ? r.id : i + 1)));
+    h.append(badge, el('span', 'name', r.label || ('case ' + (r.id != null ? r.id : i + 1))));
     if (r.big && r.ms != null) h.append(el('span', 'hint', ' ' + Math.round(r.ms) + ' ms of ' + r.limitMs + ' ms'));
-    if (r.custom) h.append(el('span', 'pill', 'mine'));
-    if (r.generated) h.append(el('span', 'pill', 'generated'));
+    if (r.generated) h.append(el('span', 'hint', ' from the reference solution'));
     if (r.note && !r.big) h.append(el('span', 'hint', ' ' + r.note));
     box.append(h);
     if (informational && r.got !== undefined) {
@@ -1944,6 +1948,12 @@ function renderResults(out) {
       box.append(g);
     }
 
+    if (r.inputs && r.inputs.length) {
+      const inp = el('pre', 'case-input');
+      inp.innerHTML = '<span class="lbl">input    </span>' +
+        r.inputs.map(([n, v]) => esc(n) + ' = ' + esc(v.length > 160 ? v.slice(0, 160) + '…' : v)).join(', ');
+      box.append(inp);
+    }
     if (r.error) { const p = el('pre'); p.textContent = r.error; box.append(p); }
     if (r.expected !== undefined && r.expected !== null) {
       const g = el('pre'); g.innerHTML = '<span class="lbl">expected </span><span class="exp">' +

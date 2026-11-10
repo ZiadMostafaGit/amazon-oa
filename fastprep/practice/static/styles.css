@@ -1806,3 +1806,7 @@ body.mocking .stuck, body.mocking .linkbtn.reveal, body.mocking .fixwhy, body.mo
   #mockBar{gap:8px;font-size:13px}
   #top .iconbtn span{display:none}
 }
+
+.case-input{color:var(--ink-dim);white-space:pre-wrap;word-break:break-all}
+.tcode{font-size:12px;margin-left:4px}
+.solve-code{max-height:55vh;overflow:auto;background:var(--raised);padding:12px;border-radius:8px;font-size:13px}
