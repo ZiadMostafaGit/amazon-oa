@@ -4,7 +4,16 @@ services:
     image: fastprep-practice:latest
     container_name: fastprep-practice
     ports:
-      - "8900:8900"
+      # only this machine (its nginx) can reach the app; it is never exposed directly
+      - "127.0.0.1:8900:8900"
+    env_file:
+      - path: .env            # FP_PASSWORD=... (not in git); without it there is no login
+        required: false
+    # lets docker/entrypoint.sh cut the sandbox user off from the network
+    cap_add:
+      - NET_ADMIN
+    tmpfs:
+      - /tmp:size=512m,exec,mode=1777    # exec: compiled C++ runs from here
     restart: unless-stopped
     volumes:
       - fastprep-data:/data          # progress.db + the screenshot cache

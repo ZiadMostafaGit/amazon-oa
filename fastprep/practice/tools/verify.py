@@ -15,7 +15,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, HERE)
-import fpdb, runner
+import fpdb, runner, solutions
 
 SOLUTIONS = os.path.join(HERE, "solutions")
 
@@ -43,6 +43,7 @@ def verify(bank: fpdb.Bank, pid: str, path: str | None = None, quiet: bool = Fal
         cases = bank.runnable_cases(d)
         if not cases:
             return False, "problem has no visible examples"
+        code = solutions.heal(code, d.get("functionName"))
         res = runner.run_python(code, cases, d.get("functionName") or "solve")
 
     if res.get("error") and not res.get("results"):

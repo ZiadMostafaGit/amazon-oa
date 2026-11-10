@@ -30,7 +30,7 @@ def generate(bank, pid: str, count: int = 6, budget: float = 8.0):
     d = bank.detail(pid)
     if not d or d.get("practiceFormat") == "tabular":
         return None, "not an algorithm problem"
-    sol = solutions.get(pid)
+    sol = solutions.get(pid, "algorithm", d.get("functionName"))
     if not sol or not sol.get("verified"):
         return None, "no verified reference"
     cases = bank.runnable_cases(d)

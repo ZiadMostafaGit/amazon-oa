@@ -98,7 +98,11 @@ def demote_sandbox() -> str:
 
 
 def sandbox_kind() -> str:
-    return _sandbox()[0]
+    kind = _sandbox()[0]
+    BWRAP_ACTIVE[0] = kind.startswith("bubblewrap")
+    if kind == "subprocess" and _drop_to_nobody():
+        return "unprivileged-user" + ("-no-net" if os.path.exists(NETBLOCK_FLAG) else "")
+    return kind
 
 
 def sandbox_note() -> str:
@@ -111,6 +115,11 @@ def sandbox_note() -> str:
         return ("bubblewrap, but this machine will not let the sandbox create its own "
                 "network namespace, so your code SHARES this host's network. Everything "
                 "else - filesystem, pids, ipc - is still isolated")
+    if kind.startswith("unprivileged-user"):
+        return ("runs as the unprivileged user nobody: it cannot write the app or read your "
+                "progress, " + ("and a firewall rule blocks all of its network traffic"
+                                if kind.endswith("no-net") else "but it can reach the network")
+                + "; resource limits and a timeout apply")
     return ("no bubblewrap here, so only resource limits and a timeout separate your "
             "code from your files")
 
@@ -135,10 +144,31 @@ del _r, _lim, _val
 """ % {"cpu": CPU_SECONDS, "mem": MEMORY_BYTES, "fsize": 16 << 20}
 
 
+# Where namespaces are refused (a container on a kernel that restricts them),
+# the next best wall is a different user. A server running as root hands the
+# child to `nobody`: it cannot write the app, read progress.db (kept 0600 in a
+# 0700 directory) or signal the server, and the image's firewall rule rejects
+# every packet that user sends (see docker/entrypoint.sh).
+SANDBOX_UID = int(os.environ.get("FP_SANDBOX_UID", "65534"))
+NETBLOCK_FLAG = "/run/fp-netblock"
+
+
+def _drop_to_nobody() -> bool:
+    return hasattr(os, "geteuid") and os.geteuid() == 0 and not BWRAP_ACTIVE[0]
+
+
+BWRAP_ACTIVE = [False]
+
+
 def _preexec(limit_here: bool):
     """Runs in the forked child, before exec."""
+    drop = _drop_to_nobody()
     def fn():
         os.setsid()                  # own process group: the parent kills it whole
+        if drop:
+            os.setgroups([])
+            os.setgid(SANDBOX_UID)
+            os.setuid(SANDBOX_UID)
         if limit_here:               # only safe when we exec python directly
             resource.setrlimit(resource.RLIMIT_CPU, (CPU_SECONDS, CPU_SECONDS))
             resource.setrlimit(resource.RLIMIT_AS, (MEMORY_BYTES, MEMORY_BYTES))
@@ -205,6 +235,7 @@ def _run_child(source: str, payload: dict, _retry: bool = True, wall: int = 0,
                preamble: str | None = None) -> dict:
     """Execute `source` over `payload` inside the sandbox. Returns its JSON."""
     kind, flags = _sandbox()
+    BWRAP_ACTIVE[0] = kind.startswith("bubblewrap")
     nonce = secrets.token_hex(8)
     python = sys.executable or "python3"
     argv = _bwrap_argv(python, flags) if kind.startswith("bubblewrap") \

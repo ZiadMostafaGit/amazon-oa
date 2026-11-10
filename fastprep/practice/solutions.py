@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DIR = os.path.join(HERE, "solutions")
@@ -31,13 +32,36 @@ def _index() -> dict:
         return {}
 
 
-def get(pid: str, fmt: str = "algorithm") -> dict | None:
+_TOP_DEF = re.compile(r"^def\s+([A-Za-z_]\w*)\s*\(", re.M)
+
+
+def heal(code: str, function: str | None) -> str:
+    """Keep a reference working when FastPrep renames the entry point.
+
+    A sync can turn `solve(...)` into `groupAnagrams(...)`; the logic is the
+    same, only the name moved. When the expected name is not defined, the
+    last public top-level function (helpers come first, the answer last) is
+    aliased to it.
+    """
+    if not function or not code or re.search(r"^def\s+%s\s*\(" % re.escape(function), code, re.M) \
+            or re.search(r"^%s\s*=" % re.escape(function), code, re.M):
+        return code
+    public = [n for n in _TOP_DEF.findall(code) if not n.startswith("_")]
+    if not public:
+        return code
+    target = "solve" if "solve" in public else public[-1]
+    return code.rstrip("\n") + "\n\n\n%s = %s  # renamed upstream\n" % (function, target)
+
+
+def get(pid: str, fmt: str = "algorithm", function: str | None = None) -> dict | None:
     """The stored solution for a problem, with its verification state."""
     path = path_for(pid, fmt)
     if not os.path.exists(path):
         return None
     with open(path, "r", encoding="utf-8") as f:
         code = f.read()
+    if fmt != "tabular":
+        code = heal(code, function)
     entry = _index().get(pid) or {}
     return {
         "code": code,

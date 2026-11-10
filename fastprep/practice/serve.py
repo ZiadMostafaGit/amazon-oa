@@ -32,6 +32,7 @@ import banksync
 import fixes as fixes_mod
 import fpdb
 import images
+import auth
 import languages
 import progress as progress_mod
 import runner
@@ -115,7 +116,8 @@ def _problem_payload(detail: dict) -> dict:
     detail["customCases"] = PROGRESS.cases(pid)
     detail["generatedCases"] = solutions_mod.generated_cases(pid)
     detail["progress"] = PROGRESS.get(pid)
-    detail["solution"] = solutions_mod.get(pid, detail.get("practiceFormat") or "algorithm")
+    detail["solution"] = solutions_mod.get(pid, detail.get("practiceFormat") or "algorithm",
+                                           detail.get("functionName"))
     # the canon topics this problem practises: the tags under the statement
     # link straight into the study space
     detail["studyTopics"] = topics_mod.topics_for(pid)
@@ -166,8 +168,17 @@ class Handler(BaseHTTPRequestHandler):
     # ------------------------------------------------------------------ GET
     # Everything this app answers at its own root. Anything else in the first
     # segment can only be a mount prefix a proxy added.
-    ROUTES = {"api", "app.js", "editor.js", "study.js", "timer.js", "pyenv.js", "finder.js",
+    ROUTES = {"api", "login", "app.js", "editor.js", "study.js", "timer.js", "pyenv.js", "finder.js",
               "styles.css", "index.html", "vendor", "favicon.ico"}
+
+    @staticmethod
+    def _prefix(original: str, stripped: str) -> str:
+        """The mount point a proxy forwarded, e.g. "/site", or ""."""
+        if stripped != "/" and original.endswith(stripped):
+            return original[: len(original) - len(stripped)].rstrip("/")
+        if stripped == "/":
+            return original.rstrip("/")
+        return ""
 
     def _strip_base(self, path: str) -> str:
         """Remove a mount prefix that a reverse proxy forwards verbatim.
@@ -215,6 +226,12 @@ class Handler(BaseHTTPRequestHandler):
             self.end_headers()
             return
         path, q = self._strip_base(url.path), parse_qs(url.query)
+        prefix = self._prefix(url.path, path)
+        if path == "/login":
+            nxt = (q.get("next") or [prefix + "/"])[0]
+            return self._send(200, auth.page(prefix, nxt), "text/html; charset=utf-8")
+        if not auth.allowed(path) and not auth.signed_in(self.headers):
+            return auth.deny(self, path, prefix, self.path)
         try:
             if path.startswith("/api/"):
                 return self._api_get(path, q)
@@ -301,7 +318,13 @@ class Handler(BaseHTTPRequestHandler):
     # ----------------------------------------------------------------- POST
     def do_POST(self):
         url = urlparse(self.path)
+        original = url.path
         url = url._replace(path=self._strip_base(url.path))
+        prefix = self._prefix(original, url.path)
+        if url.path == "/login":
+            return auth.handle_login(self, prefix)
+        if not auth.signed_in(self.headers):
+            return auth.deny(self, url.path, prefix, original)
         try:
             body = self._body()
         except Exception as e:
@@ -402,7 +425,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._error(404, "no problem with id %r" % pid)
         if detail.get("practiceFormat") == "tabular":
             return self._error(400, "random testing is for algorithm problems")
-        sol = solutions_mod.get(pid)
+        sol = solutions_mod.get(pid, "algorithm", detail.get("functionName"))
         if not sol or not sol.get("verified"):
             return self._error(400, "no verified reference solution for this problem, so "
                                     "there is nothing to compare against")
@@ -625,6 +648,22 @@ def _every(seconds: float) -> str:
            ("%gmin" % (seconds / 60)) if seconds >= 60 else ("%gs" % seconds)
 
 
+def _lock_down(data_dir: str) -> None:
+    """When the server is root, user code runs as `nobody` (runner.py); keep
+    your progress out of its reach: 0700 directory, 0600 files."""
+    if not (hasattr(os, "geteuid") and os.geteuid() == 0):
+        return
+    os.umask(0o077)
+    try:
+        os.chmod(data_dir, 0o700)
+        for name in os.listdir(data_dir):
+            p = os.path.join(data_dir, name)
+            if os.path.isfile(p):
+                os.chmod(p, 0o600)
+    except OSError as e:
+        print("  warning: could not restrict %s: %s" % (data_dir, e))
+
+
 def main() -> int:
     global BANK, PROGRESS, ALLOW_FETCH, SYNC, MATCHER
     ap = argparse.ArgumentParser(description=__doc__,
@@ -675,6 +714,7 @@ def main() -> int:
     os.makedirs(os.path.dirname(os.path.abspath(args.progress_db)) or ".", exist_ok=True)
     BANK = fpdb.Bank(args.db)
     PROGRESS = progress_mod.Progress(args.progress_db)
+    _lock_down(os.path.dirname(os.path.abspath(args.progress_db)))
     MATCHER = match_mod.Matcher(BANK, topics_mod)
     ALLOW_FETCH = not args.offline
 
@@ -719,6 +759,8 @@ def main() -> int:
     sol = solutions_mod.stats()
     print("  solutions %d stored, %d verified against their visible examples (of %d targeted)"
           % (sol["stored"], sol["verified"], sol["targeted"]))
+    print("  login     %s" % ("password required (FP_PASSWORD)" if auth.enabled()
+                               else "open: no FP_PASSWORD set"))
     print("\n  -> %s\n" % url)
 
     httpd = ThreadingHTTPServer((args.host, args.port), Handler)

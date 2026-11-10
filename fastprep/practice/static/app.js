@@ -51,6 +51,9 @@ const url = (path) => new URL(String(path).replace(/^\//, ''), document.baseURI)
 async function api(path, opts) {
   const r = await fetch(url(path), opts);
   const body = await r.json().catch(() => ({ error: r.statusText }));
+  if (r.status === 401 && body.login) {          // signed out (password changed): sign in again
+    location.href = body.login + '?next=' + encodeURIComponent(location.pathname + location.search);
+  }
   if (!r.ok) throw new Error(body.error || ('HTTP ' + r.status));
   return body;
 }
