@@ -18,6 +18,10 @@
 
 <!-- ============ top bar: navigation only ============ -->
 <header id="top">
+  <button id="todayBtn" class="iconbtn" title="Today: what to solve, read and re-solve now  (press h)" aria-pressed="false">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>
+    <span>Today</span>
+  </button>
   <button id="pathBtn" class="iconbtn" title="Your DSA path: topics in order, problems in order  (press p)" aria-pressed="false">
     <svg viewBox="0 0 24 24"><path d="M5 19c4 0 3-7 7-7s3-7 7-7"/><circle cx="5" cy="19" r="1.6"/><circle cx="19" cy="5" r="1.6"/></svg>
     <span>Path</span>
@@ -111,6 +115,14 @@
   <div id="timerBar" hidden><i></i></div>
 </header>
 
+<!-- ============ mock OA: the clock and the two problems ============ -->
+<div id="mockBar" hidden>
+  <b>Mock OA</b>
+  <span id="mockClock">1:30:00</span>
+  <span id="mockTabs"></span>
+  <button id="mockFinish" class="btn ghost">Finish</button>
+</div>
+
 <!-- ============ workspace: problem | editor ============ -->
 <main id="workspace">
   <section id="problemPane">
@@ -133,6 +145,15 @@
     </div>
   </section>
 </main>
+
+
+
+<!-- ============ today: what to do now ============ -->
+<main id="todayView" hidden>
+  <div id="todayPane" class="pane-scroll"></div>
+</main>
+
+<div id="modal" hidden></div>
 
 <!-- ============ the DSA path: topics in order, problems in order ============ -->
 <main id="pathView" hidden>
@@ -255,6 +276,7 @@
 <script src="finder.js"></script>
 <script src="timer.js"></script>
 <script src="path.js"></script>
+<script src="today.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

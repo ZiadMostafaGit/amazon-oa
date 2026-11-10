@@ -1,68 +1,68 @@
 {
  "problemId": "stripe-unordered-task-subtask-hierarchy",
- "generatedAt": "2026-09-18T23:33:58",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-10T17:22:22",
+ "from": "reference solution, verified 2026-11-10T17:21:53",
+ "rejected": 2,
  "cases": [
   {
    "inputs": [
     {
-     "name": "records",
-     "type": "String[][]",
-     "rawValue": "[[\"2026-01-01\", \"task\", \"t1\", \"build\"]]"
+     "name": "lines",
+     "type": "String[]",
+     "rawValue": "[\"2026-01-01,task,t1,build\"]"
     }
    ],
-   "expectedRaw": "[\"TASK|t1|build\"]"
+   "expectedRaw": "[\"build\"]"
   },
   {
    "inputs": [
     {
-     "name": "records",
-     "type": "String[][]",
-     "rawValue": "[[\"2026-01-03\", \"subtask\", \"s2\", \"t1\", \"review\"], [\"2026-01-02\", \"task\", \"t2\", \"ship\"], [\"2026-01-01\", \"t1\", \"2026-01-03\", \"t1\", \"build\"], [\"2026-01-02\", \"task\", \"t2\", \"ship\"]]"
+     "name": "lines",
+     "type": "String[]",
+     "rawValue": "[\"2026-01-03,subtask,s2,t1,review\", \"2026-01-02,task,t2,ship\", \"2026-01-02,task,t2,ship\", \"2026-01-02,subtask,s1,t1,code\"]"
     }
    ],
-   "expectedRaw": "[\"TASK|t2|ship\", \"TASK|t2|ship\"]"
+   "expectedRaw": "[\"ship\", \"ship\"]"
   },
   {
    "inputs": [
     {
-     "name": "records",
-     "type": "String[][]",
-     "rawValue": "[[\"2026-01-02\", \"task\", \"t2\", \"ship\"], [\"2026-01-01\", \"task\", \"t1\", \"build\"], [\"2026-01-02\", \"subtask\", \"s1\", \"t1\", \"code\"], [\"2026-01-03\", \"subtask\", \"s2\", \"t1\", \"review\"], [\"2026-01-01\", \"task\", \"t1\", \"build\"]]"
+     "name": "lines",
+     "type": "String[]",
+     "rawValue": "[\"2026-01-02,task,t2,ship\", \"2026-01-01,task,t1,build\", \"2026-01-02,subtask,s1,t1,code\", \"2026-01-03,subtask,s2,t1,review\", \"2026-01-01,task,t1,build\"]"
     }
    ],
-   "expectedRaw": "[\"TASK|t1|build\", \"SUBTASK|s1|code\", \"SUBTASK|s2|review\", \"TASK|t1|build\", \"SUBTASK|s1|code\", \"SUBTASK|s2|review\", \"TASK|t2|ship\"]"
+   "expectedRaw": "[\"build\", \"|- code\", \"\\\\- review\", \"build\", \"|- code\", \"\\\\- review\", \"ship\"]"
   },
   {
    "inputs": [
     {
-     "name": "records",
-     "type": "String[][]",
-     "rawValue": "[[\"2026-01-01\", \"task\", \"t1\", \"build\"], [\"2026-01-02\", \"task\", \"t2\", \"ship\"], [\"2026-01-01\", \"task\", \"t1\", \"build\"], [\"ship\", \"s1\", \"t1\", \"ship\", \"code\", \"2026-01-02\"]]"
+     "name": "lines",
+     "type": "String[]",
+     "rawValue": "[\"2026-01-01,task,t1,build\", \"2026-01-02,task,t2,ship\", \"2026-01-01,task,t1,build\", \"2026-001-02,subtask,s1,t1,code\"]"
     }
    ],
-   "expectedRaw": "[\"TASK|t1|build\", \"TASK|t1|build\", \"TASK|t2|ship\"]"
+   "expectedRaw": "[\"build\", \"\\\\- code\", \"build\", \"\\\\- code\", \"ship\"]"
   },
   {
    "inputs": [
     {
-     "name": "records",
-     "type": "String[][]",
-     "rawValue": "[]"
+     "name": "lines",
+     "type": "String[]",
+     "rawValue": "[\"2026-01-03,subtask,s2,t1,review\", \"2026-01-01,task,t1,build\", \"2026-01-02,subtask,s1,t1,code\", \"2026-01-02,task,t2,ship\"]"
     }
    ],
-   "expectedRaw": "[]"
+   "expectedRaw": "[\"build\", \"|- code\", \"\\\\- review\", \"ship\"]"
   },
   {
    "inputs": [
     {
-     "name": "records",
-     "type": "String[][]",
-     "rawValue": "[[\"2026-01-02\", \"task\", \"t2\", \"ship\"], [\"2026-01-01\", \"task\", \"t1\", \"build\"], [\"2026-01-02\", \"subtask\", \"s1\", \"t1\", \"code\"], [\"2026-01-02\", \"subtask\", \"s1\", \"t1\", \"code\"]]"
+     "name": "lines",
+     "type": "String[]",
+     "rawValue": "[\"2026-01-02,task,t2,ship\", \"2026-01-03,subtask,s2,1,review\", \"2026-01-02,task,t2,ship\", \"2026-01-01,task,t1,build\", \"2026-01-01,task,t1,build\", \"2026-01-02,subtask,s1,t1,code\"]"
     }
    ],
-   "expectedRaw": "[\"TASK|t1|build\", \"SUBTASK|s1|code\", \"SUBTASK|s1|code\", \"TASK|t2|ship\"]"
+   "expectedRaw": "[\"build\", \"\\\\- code\", \"build\", \"\\\\- code\", \"ship\", \"ship\"]"
   }
  ]
 }

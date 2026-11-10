@@ -1,7 +1,7 @@
 {
  "problemId": "confluent-sequential-phrase-search-across-documents",
- "generatedAt": "2026-09-18T23:33:37",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-10T17:22:21",
+ "from": "reference solution, verified 2026-11-10T17:21:53",
  "rejected": 0,
  "cases": [
   {
@@ -9,30 +9,30 @@
     {
      "name": "documents",
      "type": "String[]",
-     "rawValue": "[\"distributed reliable systems\", \"distributed reliable systems\"]"
+     "rawValue": "[\"alpha gamma beta\", \"alpha gamma beta\"]"
     },
     {
      "name": "phrase",
      "type": "String",
-     "rawValue": "\"distributed systems\""
+     "rawValue": "\"alpha beta\""
     }
    ],
-   "expectedRaw": "[]"
+   "expectedRaw": "[0, 1]"
   },
   {
    "inputs": [
     {
      "name": "documents",
      "type": "String[]",
-     "rawValue": "[\"alpha gamma beta\", \"beta alpha gamma\", \"alpha beta gama\"]"
+     "rawValue": "[\"alpha\", \"alphabet\", \"alphabet\", \"alphabet\", \"beta\"]"
     },
     {
      "name": "phrase",
      "type": "String",
-     "rawValue": "\"alpha bea\""
+     "rawValue": "\"alpha OR deta\""
     }
    ],
-   "expectedRaw": "[]"
+   "expectedRaw": "[0]"
   },
   {
    "inputs": [
@@ -47,19 +47,34 @@
      "rawValue": "\"distributed systems\""
     }
    ],
-   "expectedRaw": "[0, 1, 2]"
+   "expectedRaw": "[0, 1, 2, 3]"
   },
   {
    "inputs": [
     {
      "name": "documents",
      "type": "String[]",
-     "rawValue": "[\"alpha beta gamma\", \"allpha gamma beta\", \"beta alpha gamma\"]"
+     "rawValue": "[\"alpha\", \"beta\", \"beta\", \"alphabet\", \"alpha\"]"
     },
     {
      "name": "phrase",
      "type": "String",
-     "rawValue": "\"alppha beta\""
+     "rawValue": "\"alpha OR delta\""
+    }
+   ],
+   "expectedRaw": "[0, 4]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "documents",
+     "type": "String[]",
+     "rawValue": "[\"distributed systems need careful testing\", \"distributed reliable systems\"]"
+    },
+    {
+     "name": "phrase",
+     "type": "String",
+     "rawValue": "\"distributed syystems\""
     }
    ],
    "expectedRaw": "[]"
@@ -69,30 +84,15 @@
     {
      "name": "documents",
      "type": "String[]",
-     "rawValue": "[\"a\"]"
+     "rawValue": "[\"alpha\", \"beta\"]"
     },
     {
      "name": "phrase",
      "type": "String",
-     "rawValue": "\"ab\""
+     "rawValue": "\"alpha OR dela\""
     }
    ],
-   "expectedRaw": "[]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "documents",
-     "type": "String[]",
-     "rawValue": "[\"alpha gamma beta\", \"alpha beta gamma\", \"beta alpha gamma\"]"
-    },
-    {
-     "name": "phrase",
-     "type": "String",
-     "rawValue": "\"alpha eta\""
-    }
-   ],
-   "expectedRaw": "[]"
+   "expectedRaw": "[0]"
   }
  ]
 }

@@ -1,24 +1,23 @@
-# Hash counting: tally (thread, path) pairs, then per thread pick max count with lexicographically smallest path as tie-break.
+# Per-thread stack simulation: on each entry count the full root-to-top path, then pick max (frequency, depth) per thread.
 from typing import List, Optional, Any
 
 
-def mostFrequentCallStackPerThread(samples: List[str]) -> List[str]:
-    per_thread = {}
-    for record in samples:
-        tid, _, path = record.partition("|")
-        counts = per_thread.get(tid)
-        if counts is None:
-            counts = {}
-            per_thread[tid] = counts
-        counts[path] = counts.get(path, 0) + 1
-
+def mostFrequentCallStackPerThread(logs: List[str]) -> List[str]:
+    stacks = {}
+    counts = {}
+    for record in logs:
+        tid, _, rest = record.partition("|")
+        arrow, name = rest[:2], rest[2:].strip()
+        stack = stacks.setdefault(tid, [])
+        if arrow == "->":
+            stack.append(name)
+            c = counts.setdefault(tid, {})
+            key = tuple(stack)
+            c[key] = c.get(key, 0) + 1
+        elif stack:
+            stack.pop()
     result = []
-    for tid in sorted(per_thread):
-        best_path = None
-        best_count = 0
-        for path, count in per_thread[tid].items():
-            if count > best_count or (count == best_count and path < best_path):
-                best_path = path
-                best_count = count
-        result.append("%s|%s|%d" % (tid, best_path, best_count))
+    for tid in sorted(counts):
+        path, freq = max(counts[tid].items(), key=lambda kv: (kv[1], len(kv[0])))
+        result.append("%s|%s|%d" % (tid, ">".join(path), freq))
     return result

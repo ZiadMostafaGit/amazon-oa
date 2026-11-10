@@ -1,4 +1,4 @@
-# Binary search the sorted pings to mark five 60-second slots active, then scan for three consecutive empty slots.
+# Binary search the sorted pings to mark five 100 ms half-open slots active, then scan for three consecutive empty slots.
 from typing import List, Optional, Any
 import bisect
 
@@ -6,8 +6,8 @@ import bisect
 def wasAlive(pingTimestamps: List[int], queryTime: int) -> bool:
     active = []
     for k in range(5):
-        lo = queryTime + 60 * k
-        hi = lo + 60
+        lo = queryTime + 100 * k
+        hi = lo + 100
         i = bisect.bisect_left(pingTimestamps, lo)
         active.append(i < len(pingTimestamps) and pingTimestamps[i] < hi)
     run = 0

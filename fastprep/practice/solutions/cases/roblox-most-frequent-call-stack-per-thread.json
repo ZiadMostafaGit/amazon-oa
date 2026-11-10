@@ -1,68 +1,68 @@
 {
  "problemId": "roblox-most-frequent-call-stack-per-thread",
- "generatedAt": "2026-09-18T23:33:55",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-10T17:22:21",
+ "from": "reference solution, verified 2026-11-10T17:21:53",
  "rejected": 0,
  "cases": [
   {
    "inputs": [
     {
-     "name": "samples",
+     "name": "logs",
      "type": "String[]",
-     "rawValue": "[\"t2|root>alpha\"]"
+     "rawValue": "[\"t|<- B\"]"
     }
    ],
-   "expectedRaw": "[\"t2|root>alpha|1\"]"
+   "expectedRaw": "[]"
   },
   {
    "inputs": [
     {
-     "name": "samples",
+     "name": "logs",
      "type": "String[]",
-     "rawValue": "[\"worker-1|main>cache\", \"worker-2|main>parse\", \"worker-1|main>cache\", \"worker-2|main>render\", \"worker-3|run\", \"worker-1|main>db\", \"worker-2|main>render\", \"worker-2|main>parse\"]"
+     "rawValue": "[\"worker-2|-> main\", \"worker-1|-> main\", \"worker-2|-> parse\", \"worker-1|-> cache\", \"worker-2|<- parse\", \"worker-2|-> parse\", \"worker-1|-> db\", \"worker-2|<- parse\", \"worker-1|<- db\", \"worker-1|-> cache\", \"worker-2|-> parse\", \"worker-1|<- main\", \"worker-2|-> parse\", \"worker-2|<- main\", \"worker-3|-> run\", \"worker-3|<- run\"]"
     }
    ],
-   "expectedRaw": "[\"worker-1|main>cache|2\", \"worker-2|main>parse|2\", \"worker-3|run|1\"]"
+   "expectedRaw": "[\"worker-1|main>cache>db|1\", \"worker-2|main>parse|3\", \"worker-3|run|1\"]"
   },
   {
    "inputs": [
     {
-     "name": "samples",
+     "name": "logs",
      "type": "String[]",
-     "rawValue": "[\"alpha|run>work\", \"alpha|run>work\", \"alpha|run>work>work\", \"alpha|run>work>work\", \"beta|main\", \"alpha|run>work\"]"
+     "rawValue": "[\"ab\", \"0\"]"
     }
    ],
-   "expectedRaw": "[\"alpha|run>work|3\", \"beta|main|1\"]"
+   "expectedRaw": "[]"
   },
   {
    "inputs": [
     {
-     "name": "samples",
+     "name": "logs",
      "type": "String[]",
-     "rawValue": "[\"worker-2|main>parse\", \"worker-1|main>cache\", \"worker-2|main>parse\", \"worker-1|main>cache\", \"worker-3|run\"]"
+     "rawValue": "[\"worker-1|<- db\", \"worker-2|<- parse\", \"worker-3|-> run\", \"worker-1|-> cache\", \"worker-2|<- main\", \"worker-1|<- cache\", \"worker-1|-> main\", \"worker-2|-> main\", \"worker-1|-> cache\", \"worker-2|-> parse\", \"worker-3|<- run\", \"worker-2|-> parse\", \"worker-2|<- parse\", \"worker-1|-> db\", \"worker-2|<- parse\", \"worker-1|<- cache\", \"worker-1|<- main\"]"
     }
    ],
-   "expectedRaw": "[\"worker-1|main>cache|2\", \"worker-2|main>parse|2\", \"worker-3|run|1\"]"
+   "expectedRaw": "[\"worker-1|main>cache>db|1\", \"worker-2|main>parse>parse|1\", \"worker-3|run|1\"]"
   },
   {
    "inputs": [
     {
-     "name": "samples",
+     "name": "logs",
      "type": "String[]",
-     "rawValue": "[\"t1|root>beta\", \"t1|root>alpha\"]"
+     "rawValue": "[\"t|-> B\", \"t|<- A\"]"
     }
    ],
-   "expectedRaw": "[\"t1|root>alpha|1\"]"
+   "expectedRaw": "[\"t|B|1\"]"
   },
   {
    "inputs": [
     {
-     "name": "samples",
+     "name": "logs",
      "type": "String[]",
-     "rawValue": "[\"t1|root>alpha\", \"t1|root>beta\", \"t2|root>alpha\", \"t2|root>zeta\"]"
+     "rawValue": "[\"t|<- A\", \"t|-> B\", \"t|<- B\", \"t|-> A\"]"
     }
    ],
-   "expectedRaw": "[\"t1|root>alpha|1\", \"t2|root>alpha|1\"]"
+   "expectedRaw": "[\"t|B|1\"]"
   }
  ]
 }

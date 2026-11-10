@@ -1,4 +1,4 @@
-# Offline-compressed effective times per driver + segment tree for predecessor rate lookup; money in integer cents.
+# Offline-compressed effective times per driver + segment tree for predecessor rate lookup; money exact as cent-seconds, rounded half-up only at query time.
 from typing import List, Optional, Any
 from bisect import bisect_right
 from heapq import heappush, heappop
@@ -66,6 +66,7 @@ def trackDeliveryCostsWithRateHistory(operations: List[List[str]]) -> List[str]:
     out = []
     total_cents = 0
     unpaid_cents = 0
+    seen = set()
     unpaid = []  # min-heap of (endTime, cost_cents) for deliveries not yet paid
 
     for op in operations:
@@ -84,13 +85,16 @@ def trackDeliveryCostsWithRateHistory(operations: List[List[str]]) -> List[str]:
             rates[d][idx] = parse_money(op[2])
             assign(d, idx)
         elif name == "RECORD_DELIVERY":
-            d = op[1]
-            start, end = int(op[2]), int(op[3])
+            did, d = op[1], op[2]
+            start, end = int(op[3]), int(op[4])
+            if did in seen or end - start > 10800:
+                continue
+            seen.add(did)
             arr = axis[d]
             pos = bisect_right(arr, start) - 1
             idx = rightmost_upto(d, pos) if pos >= 0 else -1
             rate = rates[d][idx] if idx >= 0 else 0
-            cost = rate * (end - start) // 3600
+            cost = rate * (end - start)          # cent-seconds
             total_cents += cost
             unpaid_cents += cost
             heappush(unpaid, (end, cost))
@@ -105,5 +109,6 @@ def trackDeliveryCostsWithRateHistory(operations: List[List[str]]) -> List[str]:
     return out
 
 
-def fmt(cents: int) -> str:
+def fmt(cent_seconds: int) -> str:
+    cents = (cent_seconds + 1800) // 3600
     return "%d.%02d" % (cents // 100, cents % 100)

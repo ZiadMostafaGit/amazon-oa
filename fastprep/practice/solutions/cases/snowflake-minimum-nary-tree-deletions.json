@@ -1,7 +1,7 @@
 {
  "problemId": "snowflake-minimum-nary-tree-deletions",
- "generatedAt": "2026-09-18T23:33:57",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-10T17:22:22",
+ "from": "reference solution, verified 2026-11-10T17:21:53",
  "rejected": 1,
  "cases": [
   {
@@ -9,15 +9,15 @@
     {
      "name": "parent",
      "type": "int[]",
-     "rawValue": "[2, 2, 3]"
+     "rawValue": "[1, 2]"
     },
     {
      "name": "k",
      "type": "int",
-     "rawValue": "4"
+     "rawValue": "2"
     }
    ],
-   "expectedRaw": "[]"
+   "expectedRaw": "[2]"
   },
   {
    "inputs": [
@@ -44,10 +44,10 @@
     {
      "name": "k",
      "type": "int",
-     "rawValue": "1"
+     "rawValue": "3"
     }
    ],
-   "expectedRaw": "[2, 3, 4, 5]"
+   "expectedRaw": "[]"
   },
   {
    "inputs": [
@@ -84,15 +84,15 @@
     {
      "name": "parent",
      "type": "int[]",
-     "rawValue": "[1, 1, 2, 2, 3]"
+     "rawValue": "[1, 1, 1, 2]"
     },
     {
      "name": "k",
      "type": "int",
-     "rawValue": "3"
+     "rawValue": "2"
     }
    ],
-   "expectedRaw": "[]"
+   "expectedRaw": "[2]"
   }
  ]
 }

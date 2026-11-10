@@ -1,7 +1,7 @@
 {
  "problemId": "stripe-websocket-load-balancer",
- "generatedAt": "2026-09-18T23:33:58",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-10T17:22:22",
+ "from": "reference solution, verified 2026-11-10T17:21:53",
  "rejected": 1,
  "cases": [
   {
@@ -14,15 +14,15 @@
     {
      "name": "maxConnectionsPerTarget",
      "type": "int",
-     "rawValue": "10"
+     "rawValue": "2"
     },
     {
      "name": "requests",
      "type": "String[]",
-     "rawValue": "[\"CONNECT,c1,u1,o1\", \"CONNECT,c2,u2,o2\", \"CONNECT,c3,u3,o3\", \"CONNEC,c4,u4,o4\", \"CONNNECT,c5,u5,o5\"]"
+     "rawValue": "[\"CONNECT,c1,u1,docA\", \"CONNECT,c2,u2,docB\", \"CONNECT,c3,u3,docA\", \"DISCONNECT,c1,u1,docA\", \"CONNECT,c5,u5,docA\", \"CONNECT,c6,u6,docA\"]"
     }
    ],
-   "expectedRaw": "[\"c1,u1,1\", \"c2,u2,2\", \"c3,u3,3\"]"
+   "expectedRaw": "[\"c1,u1,1\", \"c2,u2,2\", \"c3,u3,1\", \"c5,u5,1\"]"
   },
   {
    "inputs": [
@@ -34,32 +34,12 @@
     {
      "name": "maxConnectionsPerTarget",
      "type": "int",
-     "rawValue": "1"
+     "rawValue": "10"
     },
     {
      "name": "requests",
      "type": "String[]",
-     "rawValue": "[\"b\", \"abc\", \"cat\", \"blue\", \"abc\"]"
-    }
-   ],
-   "expectedRaw": "[]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "numTargets",
-     "type": "int",
-     "rawValue": "-1"
-    },
-    {
-     "name": "maxConnectionsPerTarget",
-     "type": "int",
-     "rawValue": "-5"
-    },
-    {
-     "name": "requests",
-     "type": "String[]",
-     "rawValue": "[\"dog\", \"blue\", \"1\", \"ab\", \"cat\"]"
+     "rawValue": "[\"SHUTTDOWN,1\", \"CONNECT,conn2,userB,obj2\", \"CONNECT,conn1,userA,obj1\", \"CONNECT,conn3,userC,obj3\"]"
     }
    ],
    "expectedRaw": "[]"
@@ -79,27 +59,7 @@
     {
      "name": "requests",
      "type": "String[]",
-     "rawValue": "[\"CONNECT,c2,u2,o2\", \"CONNECT,c3,u3,o3\", \"CONNECT,c4,u4,o4\", \"CONNECT,c2,u2,o2\", \"CONNECT,c5,u5,o5\", \"CONNECT,c1,u1,o1\"]"
-    }
-   ],
-   "expectedRaw": "[\"c2,u2,1\", \"c3,u3,2\", \"c4,u4,1\", \"c2,u2,2\", \"c5,u5,1\", \"c1,u1,2\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "numTargets",
-     "type": "int",
-     "rawValue": "-3"
-    },
-    {
-     "name": "maxConnectionsPerTarget",
-     "type": "int",
-     "rawValue": "-2"
-    },
-    {
-     "name": "requests",
-     "type": "String[]",
-     "rawValue": "[\"red\", \"a\"]"
+     "rawValue": "[\"CONNECT,c4,u4,docC\", \"CONNECT,c3,u3,docA\", \"DISCONNECT,c1,u1,docA\", \"CONNECT,c5,u5,docA\", \"CONNECT,c6,u6,docA\", \"CONNECT,c1,u1,docA\"]"
     }
    ],
    "expectedRaw": "[]"
@@ -109,20 +69,60 @@
     {
      "name": "numTargets",
      "type": "int",
-     "rawValue": "4"
+     "rawValue": "0"
     },
     {
      "name": "maxConnectionsPerTarget",
      "type": "int",
-     "rawValue": "13"
+     "rawValue": "3"
     },
     {
      "name": "requests",
      "type": "String[]",
-     "rawValue": "[\"CONNECT,c1,u1,o1\", \"CONNECT,c2,u2,o\", \"CONNECT,c3,u3,o3\", \"CONNECT,c5,u5,o5\"]"
+     "rawValue": "[\"CONNECT,c1,u1,docA\", \"CONNECT,c2,u2,docB\", \"CONNECT,c3,u3,docA\", \"DISCONNECT,c1,u1,docA\", \"CONNECT,c4,u4,docC\", \"CONNECT,5,u5,docA\"]"
     }
    ],
-   "expectedRaw": "[\"c1,u1,1\", \"c2,u2,2\", \"c3,u3,3\", \"c5,u5,4\"]"
+   "expectedRaw": "[]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "numTargets",
+     "type": "int",
+     "rawValue": "3"
+    },
+    {
+     "name": "maxConnectionsPerTarget",
+     "type": "int",
+     "rawValue": "3"
+    },
+    {
+     "name": "requests",
+     "type": "String[]",
+     "rawValue": "[\"CONNECT,c2,u2,docB\", \"DISCONNECT,c1,u1,docA\", \"CONNECT,c4,u4,docC\", \"CONNECT,c5,u5,docA\", \"CONNECT,c6,u6,docA\"]"
+    }
+   ],
+   "expectedRaw": "[\"c2,u2,1\", \"c4,u4,2\", \"c5,u5,3\", \"c6,u6,3\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "numTargets",
+     "type": "int",
+     "rawValue": "1"
+    },
+    {
+     "name": "maxConnectionsPerTarget",
+     "type": "int",
+     "rawValue": "-3"
+    },
+    {
+     "name": "requests",
+     "type": "String[]",
+     "rawValue": "[\"dog\"]"
+    }
+   ],
+   "expectedRaw": "[]"
   }
  ]
 }

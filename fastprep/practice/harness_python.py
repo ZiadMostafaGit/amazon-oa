@@ -45,9 +45,12 @@ def _main():
             continue
 
         out = io.StringIO()
+        import time as _t
+        t0 = _t.perf_counter()
         try:
             with redirect_stdout(out):
                 got = fn(*args)
+            entry["ms"] = round((_t.perf_counter() - t0) * 1000, 2)
         except BaseException:
             entry.update(ok=False, error=traceback.format_exc(limit=6),
                          stdout=out.getvalue()[:cap])

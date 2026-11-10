@@ -1,15 +1,55 @@
 {
  "problemId": "citadel-exchange-bbo-nbbo-order-book",
- "generatedAt": "2026-09-18T23:33:37",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-10T17:22:21",
+ "from": "reference solution, verified 2026-11-10T17:21:53",
+ "rejected": 1,
  "cases": [
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"BBO X\"]"
+     "rawValue": "[\"ADD X ASK 106 1\", \"NBBO\"]"
+    }
+   ],
+   "expectedRaw": "[\"NA,X:106@1\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[]",
+     "rawValue": "[\"ADD X BID 100 3\", \"ADD X ASK 05 2\", \"NBBO\", \"ADD X ASK 105 2\", \"NBBO\"]"
+    }
+   ],
+   "expectedRaw": "[\"X:100@3,X:5@2\", \"X:100@3,X:5@2\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[]",
+     "rawValue": "[\"ADD X ASK 105 2\", \"NBBO\", \"BBO X\", \"NBBO\"]"
+    }
+   ],
+   "expectedRaw": "[\"NA,X:105@2\", \"NA,105@2\", \"NA,X:105@2\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[]",
+     "rawValue": "[\"ADD X BID 100 3\", \"BBO X\", \"NBBO\"]"
+    }
+   ],
+   "expectedRaw": "[\"100@3,NA\", \"X:100@3,NA\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[]",
+     "rawValue": "[\"a\"]"
     }
    ],
    "expectedRaw": "[\"NA,NA\"]"
@@ -19,50 +59,10 @@
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"ADD X BID 100 7\", \"ADD X BID 100 2\"]"
+     "rawValue": "[\"ADD X ASK 106 1\", \"NBBO\", \"ADD Y BID 101 4\", \"ADD X BID 99 2\"]"
     }
    ],
-   "expectedRaw": "[]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "operations",
-     "type": "String[]",
-     "rawValue": "[\"x\", \"10\", \"yz\", \"10\", \"blue\", \"b\"]"
-    }
-   ],
-   "expectedRaw": "[\"NA,NA\", \"NA,NA\", \"NA,NA\", \"NA,NA\", \"NA,NA\", \"NA,NA\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "operations",
-     "type": "String[]",
-     "rawValue": "[]"
-    }
-   ],
-   "expectedRaw": "[]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "operations",
-     "type": "String[]",
-     "rawValue": "[\"ADD Y BID 101 4\", \"ADD X ASK 106 1\", \"ADD Y ASK 104 5\", \"NBBO\"]"
-    }
-   ],
-   "expectedRaw": "[\"Y:101@4,Y:104@5\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "operations",
-     "type": "String[]",
-     "rawValue": "[\"ADD X BID 99 2\", \"ADD Y BID 101 4\", \"ADD Y BID 101 4\", \"ADD X ASK 106 1\", \"ADD Y ASK 104 5\"]"
-    }
-   ],
-   "expectedRaw": "[]"
+   "expectedRaw": "[\"NA,X:106@1\"]"
   }
  ]
 }

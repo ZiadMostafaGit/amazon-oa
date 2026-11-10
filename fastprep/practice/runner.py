@@ -42,6 +42,7 @@ import signal
 import subprocess
 import sys
 import tempfile
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -559,3 +560,57 @@ def check_cpp(code: str, detail: dict) -> dict:
         out.append({"line": int(ln), "col": int(col),
                     "severity": "warning" if sev == "warning" else "error", "message": msg})
     return {"diagnostics": out[:60]}
+
+
+def run_cpp_script(code: str) -> dict:
+    """Run code for C++: compile the editor as a whole program (your own
+    main) and show what it printed. ListNode/TreeNode and std are in scope."""
+    import cpp
+    if len(code) > MAX_CODE:
+        return {"error": "the editor holds more than %d characters" % MAX_CODE}
+    if not re.search(r"\bmain\s*\(", code):
+        return {"error": "Run code compiles your editor as a program, so it needs a main(). "
+                         "Add one that calls your function and prints, e.g.\n\n"
+                         "int main() {\n    vector<int> a = {1, 2, 3};\n    cout << solve(a) << endl;\n}"}
+    payload = {"source": cpp.PRELUDE + '#line 1 "solution.cpp"\n' + code, "cases": [], "caseTag": "",
+               "cxx": CXX or "g++", "maxOutput": MAX_OUTPUT, "script": True,
+               "pch": CPP_PCH if os.path.isdir(CPP_PCH) else None,
+               "compileTimeout": CPP_COMPILE_TIMEOUT, "runTimeout": CPP_RUN_TIMEOUT}
+    raw = _run_child(_harness("cpp"), payload, wall=CPP_COMPILE_TIMEOUT + CPP_RUN_TIMEOUT + 5,
+                     preamble=CPP_PREAMBLE)
+    if "compileError" in raw:
+        raw["error"] = "compilation failed:\n" + raw["compileError"]
+    return raw
+
+
+def fuzz_cpp(code: str, reference: str, detail: dict, cases: list, budget: float = 5.0) -> dict:
+    """Random testing for C++: the verified Python reference makes inputs and
+    answers, then your compiled code runs on all of them in one go."""
+    import cpp
+    out_type = ((detail.get("examples") or [{}])[0] or {}).get("outputType") or "int"
+    gen = run_generate(reference, detail.get("functionName") or "solve", cases[0]["inputs"],
+                       out_type, count=150, budget=budget, seed=int(time.time()) % 100000,
+                       examples=[c["inputs"] for c in cases])
+    made = gen.get("cases") or []
+    if not made:
+        return {"error": gen.get("error") or "could not generate inputs for this problem"}
+    batch = [{"id": n, "inputs": c["inputs"], "outputType": out_type,
+              "expectedRaw": c["expectedRaw"]} for n, c in enumerate(made)]
+    v = detail.get("algorithmOutputValidator")
+    if v:
+        for c in batch:
+            c["validator"] = v
+    res = run_cpp(code, batch, detail)
+    if res.get("compileError"):
+        return {"error": res["error"]}
+    checked = 0
+    for c, r in zip(batch, res.get("results") or []):
+        if r.get("ok") is False:
+            vals = [i["rawValue"] for i in c["inputs"]]
+            crash = bool(r.get("error")) and r.get("got") is None
+            return {"checked": checked, "skipped": gen.get("rejected", 0), "failed": True,
+                    "crash": crash, "input": "[" + ", ".join(vals) + "]",
+                    "inputValues": vals, "got": (r.get("error") if crash else r.get("got")) or "",
+                    "expected": c["expectedRaw"]}
+        checked += 1
+    return {"checked": checked, "skipped": gen.get("rejected", 0), "failed": False}

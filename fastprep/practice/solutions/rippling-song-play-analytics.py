@@ -1,4 +1,4 @@
-# Simulation: per-song listener sets plus an ordered-dict recency list per user.
+# Simulation: per-song listener sets plus an ordered-dict recency list per user; unknown song ids return an error row and change nothing.
 from typing import List, Optional, Any
 from collections import OrderedDict
 
@@ -18,8 +18,14 @@ def runSongAnalytics(operations: List[List[str]]) -> List[List[str]]:
             listeners[song_id] = set()
             out.append([str(song_id)])
         elif kind == "PLAY":
-            song_id = int(op[1])
+            try:
+                song_id = int(op[1])
+            except ValueError:
+                song_id = None
             user = op[2]
+            if song_id not in names:
+                out.append(["Error: Song ID %s does not exist." % op[1]])
+                continue
             listeners[song_id].add(user)
             hist = recent.get(user)
             if hist is None:

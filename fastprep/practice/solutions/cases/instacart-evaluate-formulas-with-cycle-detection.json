@@ -1,7 +1,7 @@
 {
  "problemId": "instacart-evaluate-formulas-with-cycle-detection",
- "generatedAt": "2026-09-18T23:33:47",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-10T17:22:21",
+ "from": "reference solution, verified 2026-11-10T17:21:53",
  "rejected": 0,
  "cases": [
   {
@@ -9,60 +9,90 @@
     {
      "name": "formulas",
      "type": "String[]",
-     "rawValue": "[\"c = b - a + 2\", \"c = b - a + 2\"]"
+     "rawValue": "[\"answer = T1 + 3 - 2\", \"answer = T1 + 3 - 2\"]"
+    },
+    {
+     "name": "target",
+     "type": "String",
+     "rawValue": "\"answer\""
     }
    ],
-   "expectedRaw": "[\"CYCLE\"]"
+   "expectedRaw": "\"\""
   },
   {
    "inputs": [
     {
      "name": "formulas",
      "type": "String[]",
-     "rawValue": "[\"b\", \"yz\", \"0\"]"
+     "rawValue": "[\"x\", \"x = y + 1\"]"
+    },
+    {
+     "name": "target",
+     "type": "String",
+     "rawValue": "\"x = y + 1\""
     }
    ],
-   "expectedRaw": "[\"b=0\", \"yz=0\", \"0=0\"]"
+   "expectedRaw": "\"\""
   },
   {
    "inputs": [
     {
      "name": "formulas",
      "type": "String[]",
-     "rawValue": "[\"a = 5\", \"b = a + 3\", \"c = b -a + 2\"]"
+     "rawValue": "[\"target = a - 2\", \"b = 4\", \"a = b + 1\", \"a = 5\"]"
+    },
+    {
+     "name": "target",
+     "type": "String",
+     "rawValue": "\"target\""
     }
    ],
-   "expectedRaw": "[\"CYCLE\"]"
+   "expectedRaw": "\"3\""
   },
   {
    "inputs": [
     {
      "name": "formulas",
      "type": "String[]",
-     "rawValue": "[\"b = a + 3\", \"a = 5\", \"b = a + 3\", \"c = b - a + 2\"]"
+     "rawValue": "[\"a = 5\", \"a = b + 1\", \"unused = missing\", \"b = 4\", \"target = a - 2\", \"unused = missing\"]"
+    },
+    {
+     "name": "target",
+     "type": "String",
+     "rawValue": "\"a = 5\""
     }
    ],
-   "expectedRaw": "[\"CYCLE\"]"
+   "expectedRaw": "\"\""
   },
   {
    "inputs": [
     {
      "name": "formulas",
      "type": "String[]",
-     "rawValue": "[]"
+     "rawValue": "[\"T2 = 7\", \"answer\", \"answer = T1 + 3 - 2\"]"
+    },
+    {
+     "name": "target",
+     "type": "String",
+     "rawValue": "\"T1 = T2\""
     }
    ],
-   "expectedRaw": "[]"
+   "expectedRaw": "\"\""
   },
   {
    "inputs": [
     {
      "name": "formulas",
      "type": "String[]",
-     "rawValue": "[\"b = a + 3\", \"a = 5\", \"c = b - a + 2\"]"
+     "rawValue": "[\"a\"]"
+    },
+    {
+     "name": "target",
+     "type": "String",
+     "rawValue": "\"ab\""
     }
    ],
-   "expectedRaw": "[\"b=8\", \"a=5\", \"c=5\"]"
+   "expectedRaw": "\"\""
   }
  ]
 }

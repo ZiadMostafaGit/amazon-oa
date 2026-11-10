@@ -1,4 +1,4 @@
-# Simulation: keep lines as char lists with a (row, col) cursor and apply each operation.
+# Simulation: keep lines as char lists with a (row, col) cursor; PRINT/STR snapshot lines (STR marks the cursor with |).
 from typing import List, Optional, Any
 
 
@@ -50,4 +50,8 @@ def runCursorEditor(operations: List[List[str]]) -> List[List[str]]:
                 col = min(col, len(lines[row]))
         elif kind == "PRINT":
             out.append(["".join(ln) for ln in lines])
+        elif kind == "STR":
+            snap = ["".join(ln) for ln in lines]
+            snap[row] = snap[row][:col] + "|" + snap[row][col:]
+            out.append(snap)
     return out

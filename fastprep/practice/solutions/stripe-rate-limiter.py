@@ -1,4 +1,4 @@
-# Per-key deque of hit timestamps; evict entries with t0 <= t - windowSeconds (sliding window).
+# Per-key deque of hit timestamps; evict t0 <= t - windowSeconds; allowed iff in-window count <= maxRequests.
 from collections import deque
 from typing import List
 
@@ -21,5 +21,5 @@ def runRateLimiter(maxRequests: int, windowSeconds: int, operations: List[str]) 
         if cmd == "hit":
             dq.append(ts)
         else:
-            out.append("true" if len(dq) < maxRequests else "false")
+            out.append("true" if len(dq) <= maxRequests else "false")
     return out

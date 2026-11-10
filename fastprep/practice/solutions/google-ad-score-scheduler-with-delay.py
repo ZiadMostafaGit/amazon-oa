@@ -4,7 +4,7 @@ from typing import List, Optional, Any
 import heapq
 
 
-def solve(operations: List[str]) -> List[str]:
+def runAdScheduler(operations: List[str]) -> List[str]:
     score = {}
     wait = {}
     eligible = []      # (-score, id) lazy max-heap
@@ -39,7 +39,7 @@ def solve(operations: List[str]) -> List[str]:
             heapq.heappop(eligible)
 
         if chosen is None:
-            out.append("")
+            out.append("NONE")
         else:
             out.append(chosen)
             score[chosen] -= 1
@@ -48,3 +48,4 @@ def solve(operations: List[str]) -> List[str]:
         t += 1
 
     return out
+solve = runAdScheduler

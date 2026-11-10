@@ -116,3 +116,20 @@ def stats() -> dict:
     generated = len(os.listdir(CASES)) if os.path.isdir(CASES) else 0
     return {"stored": have, "verified": sum(1 for v in idx.values() if v.get("ok")),
             "targeted": targeted, "withGeneratedCases": generated}
+
+
+CPP_DIR = os.path.join(DIR, "cpp")
+
+
+def get_cpp(pid: str) -> str | None:
+    """The C++ reference, only when tools/verify_cpp.py passed it."""
+    try:
+        with open(os.path.join(CPP_DIR, "VERIFIED.json"), "r", encoding="utf-8") as f:
+            ok = (json.load(f).get("problems", {}).get(pid) or {}).get("ok")
+    except (OSError, ValueError):
+        return None
+    path = os.path.join(CPP_DIR, pid + ".cpp")
+    if not ok or not os.path.exists(path):
+        return None
+    with open(path, "r", encoding="utf-8") as f:
+        return f.read()

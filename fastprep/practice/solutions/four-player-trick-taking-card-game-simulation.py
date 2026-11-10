@@ -1,7 +1,7 @@
 # Direct deterministic simulation: round-robin deal, sorted hands, first-legal-card play, trick scoring.
 RANKS = "23456789TJQKA"
 SUITS = "CDHS"
-POINTS = {"5": 5, "T": 10, "K": 13}
+POINTS = {"5": 5, "T": 10, "K": 10}
 
 
 def simulateTrickTakingGame(deckOrder: str) -> str:

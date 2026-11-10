@@ -1,7 +1,7 @@
 {
  "problemId": "google-ad-score-scheduler-with-delay",
- "generatedAt": "2026-09-18T23:33:41",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-10T17:22:21",
+ "from": "reference solution, verified 2026-11-10T17:21:53",
  "rejected": 0,
  "cases": [
   {
@@ -12,7 +12,7 @@
      "rawValue": "[\"GET\", \"GET\"]"
     }
    ],
-   "expectedRaw": "[\"\", \"\"]"
+   "expectedRaw": "[\"NONE\", \"NONE\"]"
   },
   {
    "inputs": [
@@ -22,47 +22,47 @@
      "rawValue": "[\"GET\", \"INSERT beta 4 0\", \"GET\", \"GET\", \"INSERT alpha 5 0\", \"GET\"]"
     }
    ],
-   "expectedRaw": "[\"\", \"beta\", \"\", \"alpha\"]"
+   "expectedRaw": "[\"NONE\", \"beta\", \"NONE\", \"alpha\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"INSERT beta 4 0\", \"GET\", \"GET\", \"GET\"]"
+     "rawValue": "[\"INSERT b 5 0\", \"GET\", \"GET\", \"GET\", \"GET\"]"
     }
    ],
-   "expectedRaw": "[\"beta\", \"\", \"beta\"]"
+   "expectedRaw": "[\"b\", \"NONE\", \"b\", \"NONE\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"INSERT alpha 5 0\", \"INSERT beta 4 0\", \"INSERT beta 4 0\", \"GET\", \"GET\"]"
+     "rawValue": "[\"INSERT a 10 2\", \"INSERT b 5 0\", \"GET\", \"GET\", \"INSERT b 5 0\"]"
     }
    ],
-   "expectedRaw": "[\"alpha\", \"beta\"]"
+   "expectedRaw": "[\"a\", \"b\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"INSERT beta 4 0\", \"GET\", \"GET\", \"INSERT beta 4 0\", \"GET\", \"INSERT alpha 5 0\"]"
+     "rawValue": "[\"INSERT beta 4 0\", \"GET\", \"GET\", \"INSERT alpha 5 0\"]"
     }
    ],
-   "expectedRaw": "[\"beta\", \"\", \"beta\"]"
+   "expectedRaw": "[\"beta\", \"NONE\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[]"
+     "rawValue": "[\"INSERT beta 4 0\", \"GET\", \"GET\", \"GET\", \"GET\"]"
     }
    ],
-   "expectedRaw": "[]"
+   "expectedRaw": "[\"beta\", \"NONE\", \"beta\", \"NONE\"]"
   }
  ]
 }

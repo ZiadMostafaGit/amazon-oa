@@ -1,0 +1,10 @@
+// Binary search on the slope: move toward the larger neighbour, which always holds a peak. O(log n).
+int findPeakElement(vector<int>& nums) {
+    int lo = 0, hi = (int)nums.size() - 1;
+    while (lo < hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (nums[mid] < nums[mid + 1]) lo = mid + 1;
+        else hi = mid;
+    }
+    return lo;
+}

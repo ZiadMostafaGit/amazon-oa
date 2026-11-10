@@ -61,6 +61,18 @@ def _main():
         # One process runs every case. If it dies on case k, start again at
         # k+1, so one crash does not hide how the other cases went.
         import time
+        if payload.get("script"):
+            # Run code: your own main(), its output as is
+            try:
+                run = subprocess.run([exe], input=b"", capture_output=True,
+                                     timeout=payload["runTimeout"], cwd=work, preexec_fn=bigger_stack)
+                return emit({"printed": run.stdout.decode("utf-8", "replace")[:cap],
+                             "stderr": run.stderr.decode("utf-8", "replace")[:cap],
+                             "exit": run.returncode})
+            except subprocess.TimeoutExpired as e:
+                return emit({"printed": (e.stdout or b"").decode("utf-8", "replace")[:cap],
+                             "stderr": "", "timeout": True,
+                             "error": "stopped after %d s" % payload["runTimeout"]})
         cases, tag = payload["cases"], payload["caseTag"]
         runs, start, deadline = [], 0, time.time() + payload["runTimeout"]
         while start < len(cases):

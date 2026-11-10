@@ -1,70 +1,92 @@
-# Approach: event simulation with a FIFO pending deque, an attempt counter per task and a min-heap of lease deadlines expired before each operation.
+# Approach: event simulation with a FIFO ready deque, global reservation tokens, and a (deadline, token) min-heap expired before each operation.
 from typing import List, Optional, Any
 from collections import deque
 import heapq
+import json
 
 
 def solve(operations: List[str], taskIds: List[str], timestamps: List[int], leaseDuration: int, maxAttempts: int) -> List[str]:
-    pending = deque()          # task ids waiting to be reserved, in FIFO order
-    attempts = {}              # task id -> reservations consumed so far
-    active = {}                # task id -> current lease deadline
-    deadline_heap = []         # (deadline, task id) for lazy expiry
-    dead = set()               # dead-lettered task ids
-    results = []
+    ready = deque()            # task ids waiting to be reserved, FIFO
+    attempts = {}              # task id -> reservations consumed
+    lease = {}                 # task id -> (token, deadline) of its live reservation
+    owner = {}                 # token -> task id
+    heap = []                  # (deadline, token)
+    state = {}                 # task id -> READY / RESERVED / COMPLETED / DEAD
+    dlq = []                   # dead-lettered task ids in order
+    next_token = 1
+    out = []
+
+    def retire(task: str) -> str:
+        if attempts.get(task, 0) >= maxAttempts:
+            state[task] = "DEAD"
+            dlq.append(task)
+            return "DEAD_LETTERED"
+        state[task] = "READY"
+        ready.append(task)
+        return "REQUEUED"
 
     def expire(now: int) -> None:
-        while deadline_heap and deadline_heap[0][0] <= now:
-            deadline, task = heapq.heappop(deadline_heap)
-            if active.get(task) != deadline:
-                continue       # stale entry: lease already released or renewed
-            del active[task]
-            if attempts.get(task, 0) >= maxAttempts:
-                dead.add(task)
-            else:
-                pending.append(task)
+        while heap and heap[0][0] <= now:
+            deadline, token = heapq.heappop(heap)
+            task = owner.get(token)
+            if task is None or lease.get(task, (None,))[0] != token:
+                continue
+            del lease[task]
+            retire(task)
 
-    for i, op in enumerate(operations):
+    def live(task: str, token_s: str, now: int) -> bool:
+        try:
+            token = int(token_s)
+        except ValueError:
+            return False
+        cur = lease.get(task)
+        return cur is not None and cur[0] == token and now < cur[1]
+
+    for i, raw in enumerate(operations):
+        parts = raw.split()
+        op = parts[0] if parts else ""
+        arg = parts[1] if len(parts) > 1 else ""
         task = taskIds[i] if i < len(taskIds) else ""
         now = timestamps[i]
         expire(now)
 
         if op == "ADD":
-            if task in active or task in pending:
-                results.append("EXISTS")
+            if state.get(task) in ("READY", "RESERVED"):
+                out.append("EXISTS")
             else:
-                dead.discard(task)
                 attempts[task] = 0
-                pending.append(task)
-                results.append("ADDED")
+                state[task] = "READY"
+                ready.append(task)
+                out.append("ADDED")
         elif op == "RESERVE":
-            if not pending:
-                results.append("EMPTY")
+            if not ready:
+                out.append("EMPTY")
             else:
-                chosen = pending.popleft()
-                attempts[chosen] = attempts.get(chosen, 0) + 1
-                deadline = now + leaseDuration
-                active[chosen] = deadline
-                heapq.heappush(deadline_heap, (deadline, chosen))
-                results.append(chosen)
-        elif op == "FAIL":
-            if task in active:
-                del active[task]
-                if attempts.get(task, 0) >= maxAttempts:
-                    dead.add(task)
-                    results.append("DEAD_LETTERED")
+                t = ready.popleft()
+                attempts[t] = attempts.get(t, 0) + 1
+                token = next_token
+                next_token += 1
+                lease[t] = (token, now + leaseDuration)
+                owner[token] = t
+                state[t] = "RESERVED"
+                heapq.heappush(heap, (now + leaseDuration, token))
+                out.append("%s:%d" % (t, token))
+        elif op in ("FAIL", "COMPLETE"):
+            if not task and arg.isdigit():
+                task = owner.get(int(arg), "")
+            if live(task, arg, now):
+                del lease[task]
+                if op == "COMPLETE":
+                    state[task] = "COMPLETED"
+                    out.append("COMPLETED")
                 else:
-                    pending.append(task)
-                    results.append("REQUEUED")
+                    out.append(retire(task))
             else:
-                results.append("IGNORED")
-        elif op == "COMPLETE":
-            if task in active:
-                del active[task]
-                attempts.pop(task, None)
-                results.append("COMPLETED")
-            else:
-                results.append("IGNORED")
+                out.append("IGNORED")
+        elif op == "STATUS":
+            out.append(state.get(task, "UNKNOWN"))
+        elif op == "DLQ":
+            out.append(json.dumps(dlq, separators=(",", ":")))
         else:
-            results.append("IGNORED")
-
-    return results
+            out.append("IGNORED")
+    return out

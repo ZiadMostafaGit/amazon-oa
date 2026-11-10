@@ -1,4 +1,4 @@
-# Accumulate per-account sums in a dict, then emit the strictly positive ones sorted by id.
+# Accumulate per-account sums in a dict, then emit the nonzero ones sorted by id.
 from typing import List, Optional, Any
 
 
@@ -8,4 +8,4 @@ def getAccountBalances(transactions: List[str]) -> List[str]:
         account, _, amount = entry.rpartition(",")
         account = account.strip()
         balances[account] = balances.get(account, 0) + int(amount.strip())
-    return ["%s:%d" % (acc, bal) for acc, bal in sorted(balances.items()) if bal > 0]
+    return ["%s:%d" % (acc, bal) for acc, bal in sorted(balances.items()) if bal != 0]

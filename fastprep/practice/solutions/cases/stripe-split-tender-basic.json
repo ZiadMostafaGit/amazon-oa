@@ -1,68 +1,68 @@
 {
  "problemId": "stripe-split-tender-basic",
- "generatedAt": "2026-09-18T23:33:58",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 1,
+ "generatedAt": "2026-11-10T17:22:22",
+ "from": "reference solution, verified 2026-11-10T17:21:53",
+ "rejected": 0,
  "cases": [
   {
    "inputs": [
     {
      "name": "events",
      "type": "String[]",
-     "rawValue": "[\"3,CHARGE,chg1,cust2,30,10000\"]"
+     "rawValue": "[\"3,CHARGE,chg1,cust2,3000,10000\"]"
     }
    ],
-   "expectedRaw": "[\"30.00\"]"
+   "expectedRaw": "[\"3000\"]"
   },
   {
    "inputs": [
     {
      "name": "events",
      "type": "String[]",
-     "rawValue": "[\"1,ADD_GIFTCARD,cust1,gc1,25.50,50\", \"3,CHARGE,ch2,cust1,20.00,10000\", \"2,CHARGE,ch1,cust1,10.25,10000\"]"
+     "rawValue": "[\"1,ADD_GIFTCARD,alice,g1,2550,50\", \"3,CHARGE,c2,alice,2000,10000\", \"2,CHARGE,c1,alice,1025,10000\"]"
     }
    ],
-   "expectedRaw": "[\"\", \"0.00,gc1:20.00\", \"4.75,gc1:5.50\"]"
+   "expectedRaw": "[\"\", \"0,g1:2000\", \"475,g1:550\"]"
   },
   {
    "inputs": [
     {
      "name": "events",
      "type": "String[]",
-     "rawValue": "[\"1,CHARGE,ch1,cust1,12.50,94105\", \"1,CHARRGE,ch1,cust1,12.50,9410\"]"
+     "rawValue": "[\"2,ADD_GIFTCARD,cust2,gc2,2000,15\", \"4,CHARGE,chg2,cust1,3000,10000\"]"
     }
    ],
-   "expectedRaw": "[\"12.50\", \"\"]"
+   "expectedRaw": "[\"\", \"3000\"]"
   },
   {
    "inputs": [
     {
      "name": "events",
      "type": "String[]",
-     "rawValue": "[\"1,ADD_GIFTCARD,cust1,gc1,50,10\", \"3,CHARGE,chg1,cust2,30,10000\", \"4,CHARGE,chg2,cust1,30,10000\", \"2,ADD_GIFTCARD,cust2,gc2,20,15\"]"
+     "rawValue": "[\"4,CHARGE,chg2,cust1,3000,10000\", \"2,ADD_GIFTCARD,cust2,gc2,2000,15\", \"3,CHARGE,chg1,cust2,3000,10000\", \"1,ADD_GIFTCARD,cust1,gc1,5000,10\"]"
     }
    ],
-   "expectedRaw": "[\"\", \"30.00\", \"0.00,gc1:30.00\", \"\"]"
+   "expectedRaw": "[\"3000\", \"\", \"1000,gc2:2000\", \"\"]"
   },
   {
    "inputs": [
     {
      "name": "events",
      "type": "String[]",
-     "rawValue": "[\"2,ADD_GIFTCARD,cust2,gc2,20,15\", \"1,ADD_GIFTCARD,cust1,g1,50,10\", \"2,ADD_GIFTCARD,cust2,gc2,20,15\", \"3,CHARGE,chg1,cust2,30,10000\", \"3,CHARGE,chg1,cust2,30,10000\", \"4,CHARGE,chg2,cust1,30,10000\"]"
+     "rawValue": "[\"1,ADD_GIFTCARD,alice,g,2550,50\", \"1,ADD_GIFTCARD,alice,g,2550,50\", \"2,CHARGE,c1,alice,1025,10000\", \"3,CHARGE,c2,alice,2000,10000\"]"
     }
    ],
-   "expectedRaw": "[\"\", \"\", \"\", \"0.00,gc2:20.00,gc2:10.00\", \"20.00,gc2:10.00\", \"0.00,g1:30.00\"]"
+   "expectedRaw": "[\"\", \"\", \"0,g:1025\", \"0,g:1525,g:475\"]"
   },
   {
    "inputs": [
     {
      "name": "events",
      "type": "String[]",
-     "rawValue": "[\"1,ADD_GIFTCARD,cust1,gc1,50,10\", \"2,ADD_GIFTCARDD,cust2,gc2,20,15\", \"3,CHARGE,chg1,cust2,30,10000\", \"4,CHARGE,chg2,cust1,30,10000\"]"
+     "rawValue": "[\"3,CHARGE,c2,alice,2000,10000\"]"
     }
    ],
-   "expectedRaw": "[\"\", \"\", \"30.00\", \"0.00,gc1:30.00\"]"
+   "expectedRaw": "[\"2000\"]"
   }
  ]
 }

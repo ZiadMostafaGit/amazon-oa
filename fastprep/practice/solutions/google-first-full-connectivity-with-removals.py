@@ -4,6 +4,8 @@ from typing import List
 
 
 def solve(n: int, logs: List[List[str]]) -> int:
+    if n <= 1:
+        return 0
     if not logs:
         return -1
 

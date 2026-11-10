@@ -479,6 +479,7 @@ window.PyEditor = (function () {
         Enter: isPy ? enterKey : (c) => vimCommandMode(c) ? CodeMirror.Pass : c.execCommand('newlineAndIndent'),
         'Ctrl-/': 'toggleComment', 'Cmd-/': 'toggleComment',
         'Ctrl-Enter': () => opts.onRun && opts.onRun(),
+        'Shift-Ctrl-S': () => opts.onSubmit && opts.onSubmit(),
         'Shift-Ctrl-Enter': () => opts.onScratch && opts.onScratch(),
         'Alt-Enter': () => opts.onRunPlain && opts.onRunPlain(),
         'Ctrl-F': 'findPersistent', 'Ctrl-G': 'findNext', 'Shift-Ctrl-G': 'findPrev',

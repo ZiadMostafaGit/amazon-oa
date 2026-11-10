@@ -1,7 +1,7 @@
 {
  "problemId": "confluent-silent-sensor-detector",
- "generatedAt": "2026-09-18T23:33:37",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-10T17:22:21",
+ "from": "reference solution, verified 2026-11-10T17:21:53",
  "rejected": 0,
  "cases": [
   {
@@ -9,7 +9,7 @@
     {
      "name": "pingTimestamps",
      "type": "int[]",
-     "rawValue": "[180, 180]"
+     "rawValue": "[300, 300]"
     },
     {
      "name": "queryTime",
@@ -24,7 +24,7 @@
     {
      "name": "pingTimestamps",
      "type": "int[]",
-     "rawValue": "[59, 60, 0]"
+     "rawValue": "[99, 100, 0]"
     },
     {
      "name": "queryTime",
@@ -39,7 +39,7 @@
     {
      "name": "pingTimestamps",
      "type": "int[]",
-     "rawValue": "[20, 240]"
+     "rawValue": "[20, 400]"
     },
     {
      "name": "queryTime",

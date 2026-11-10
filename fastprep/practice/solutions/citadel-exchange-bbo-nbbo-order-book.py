@@ -1,62 +1,64 @@
-# Incremental best-price tracking: ADD-only books let best bid/ask move monotonically, with a per-price lexicographically smallest exchange map for NBBO.
-from typing import List, Optional, Any
+# Per-exchange price->qty maps with lazy-deletion heaps (per exchange and market-wide) for best bid/ask under ADD/SET.
+import heapq
+from typing import List
 
 
 def orderBookQuotes(operations: List[str]) -> List[str]:
-    bids = {}          # exchange -> {price: qty}
-    asks = {}
-    best_bid_px = {}   # exchange -> highest bid price
-    best_ask_px = {}   # exchange -> lowest ask price
-    bid_px_ex = {}     # price -> lexicographically smallest exchange quoting a bid there
-    ask_px_ex = {}
-    nb_bid = None      # market-wide highest bid price
-    nb_ask = None      # market-wide lowest ask price
-    out = []
+    book = {"BID": {}, "ASK": {}}      # side -> exchange -> {price: qty}
+    local = {"BID": {}, "ASK": {}}     # side -> exchange -> heap of keys
+    glob = {"BID": [], "ASK": []}      # heap of (key, exchange, price)
 
+    def key(side, price):
+        return -price if side == "BID" else price
+
+    def qty(side, ex, price):
+        return book[side].get(ex, {}).get(price, 0)
+
+    def best_local(side, ex):
+        h = local[side].get(ex)
+        while h:
+            p = h[0] if side == "ASK" else -h[0]
+            if qty(side, ex, p) > 0:
+                return p
+            heapq.heappop(h)
+        return None
+
+    def best_global(side):
+        h = glob[side]
+        while h:
+            _, ex, p = h[0]
+            if qty(side, ex, p) > 0:
+                return ex, p
+            heapq.heappop(h)
+        return None
+
+    out = []
     for op in operations:
         parts = op.split()
         cmd = parts[0]
-        if cmd == "ADD":
-            ex, side, price, qty = parts[1], parts[2], int(parts[3]), int(parts[4])
-            if side == "BID":
-                book = bids.setdefault(ex, {})
-                book[price] = book.get(price, 0) + qty
-                cur = best_bid_px.get(ex)
-                if cur is None or price > cur:
-                    best_bid_px[ex] = price
-                owner = bid_px_ex.get(price)
-                if owner is None or ex < owner:
-                    bid_px_ex[price] = ex
-                if nb_bid is None or price > nb_bid:
-                    nb_bid = price
+        if cmd in ("ADD", "SET"):
+            ex, side, price, q = parts[1], parts[2], int(parts[3]), int(parts[4])
+            levels = book[side].setdefault(ex, {})
+            old = levels.get(price, 0)
+            new = old + q if cmd == "ADD" else q
+            if new > 0:
+                levels[price] = new
+                if old == 0:
+                    heapq.heappush(local[side].setdefault(ex, []), key(side, price))
+                    heapq.heappush(glob[side], (key(side, price), ex, price))
             else:
-                book = asks.setdefault(ex, {})
-                book[price] = book.get(price, 0) + qty
-                cur = best_ask_px.get(ex)
-                if cur is None or price < cur:
-                    best_ask_px[ex] = price
-                owner = ask_px_ex.get(price)
-                if owner is None or ex < owner:
-                    ask_px_ex[price] = ex
-                if nb_ask is None or price < nb_ask:
-                    nb_ask = price
+                levels.pop(price, None)
         elif cmd == "BBO":
             ex = parts[1]
-            bp = best_bid_px.get(ex)
-            ap = best_ask_px.get(ex)
-            left = "NA" if bp is None else "%d@%d" % (bp, bids[ex][bp])
-            right = "NA" if ap is None else "%d@%d" % (ap, asks[ex][ap])
-            out.append(left + "," + right)
-        else:  # NBBO
-            if nb_bid is None:
-                left = "NA"
-            else:
-                ex = bid_px_ex[nb_bid]
-                left = "%s:%d@%d" % (ex, nb_bid, bids[ex][nb_bid])
-            if nb_ask is None:
-                right = "NA"
-            else:
-                ex = ask_px_ex[nb_ask]
-                right = "%s:%d@%d" % (ex, nb_ask, asks[ex][nb_ask])
-            out.append(left + "," + right)
+            res = []
+            for side in ("BID", "ASK"):
+                p = best_local(side, ex)
+                res.append("NA" if p is None else "%d@%d" % (p, qty(side, ex, p)))
+            out.append(",".join(res))
+        else:
+            res = []
+            for side in ("BID", "ASK"):
+                b = best_global(side)
+                res.append("NA" if b is None else "%s:%d@%d" % (b[0], b[1], qty(side, b[0], b[1])))
+            out.append(",".join(res))
     return out

@@ -1,24 +1,6 @@
-# Event simulation in integer cents: drain gift-card balances (insertion order) first, remainder to the credit card.
-from typing import List, Optional, Any
+# Event simulation in integer cents: drain the customer's gift-card balance first, remainder to the credit card.
+from typing import List
 from collections import deque
-
-
-def _to_cents(text: str) -> int:
-    text = text.strip()
-    if "." in text:
-        whole, frac = text.split(".")
-        frac = (frac + "00")[:2]
-    else:
-        whole, frac = text, "00"
-    sign = -1 if whole.startswith("-") else 1
-    whole = whole.lstrip("+-")
-    return sign * (int(whole or "0") * 100 + int(frac))
-
-
-def _fmt(cents: int) -> str:
-    sign = "-" if cents < 0 else ""
-    cents = abs(cents)
-    return "%s%d.%02d" % (sign, cents // 100, cents % 100)
 
 
 def processEvents(events: List[str]) -> List[str]:
@@ -28,26 +10,23 @@ def processEvents(events: List[str]) -> List[str]:
         parts = line.split(",")
         kind = parts[1]
         if kind == "ADD_GIFTCARD":
-            customer, card_id, amount = parts[2], parts[3], _to_cents(parts[4])
-            wallets.setdefault(customer, deque()).append([card_id, amount])
+            customer, card_id, amount = parts[2], parts[3], int(parts[4])
+            if amount > 0:
+                wallets.setdefault(customer, deque()).append([card_id, amount])
             out.append("")
         elif kind == "CHARGE":
-            customer, amount = parts[3], _to_cents(parts[4])
-            remaining = amount
+            customer, remaining = parts[3], int(parts[4])
             used = []
             wallet = wallets.get(customer)
             while wallet and remaining > 0:
-                card_id, balance = wallet[0]
-                if balance <= 0:
-                    wallet.popleft()
-                    continue
-                take = balance if balance < remaining else remaining
-                wallet[0][1] = balance - take
+                card = wallet[0]
+                take = min(card[1], remaining)
+                card[1] -= take
                 remaining -= take
-                used.append("%s:%s" % (card_id, _fmt(take)))
-                if wallet[0][1] == 0:
+                used.append("%s:%d" % (card[0], take))
+                if card[1] == 0:
                     wallet.popleft()
-            out.append(",".join([_fmt(remaining)] + used))
+            out.append(",".join([str(remaining)] + used))
         else:
             out.append("")
     return out

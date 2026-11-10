@@ -1,25 +1,25 @@
 {
  "problemId": "stripe-monthly-latest-balance-reconciliation",
- "generatedAt": "2026-09-18T23:33:58",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 2,
+ "generatedAt": "2026-11-10T17:22:22",
+ "from": "reference solution, verified 2026-11-10T17:21:53",
+ "rejected": 1,
  "cases": [
   {
    "inputs": [
     {
      "name": "primaryRows",
      "type": "String[]",
-     "rawValue": "[\"BA,566,2021-12-31,300\", \"BA,566,2021-12-31,300\"]"
+     "rawValue": "[\"BA,566376374,2021-12-01,2021-12-31,300\", \"BA,566376374,2021-12-01,2021-12-31,300\"]"
     },
     {
      "name": "comparisonRows",
      "type": "String[]",
-     "rawValue": "[\"BA,566,2021-12-31,300\"]"
+     "rawValue": "[\"HSBC,123456,2021-12-01,2021-12-31,150\", \"BA,566376374,2021-12-01,2021-12-31,250\"]"
     },
     {
      "name": "month",
      "type": "String",
-     "rawValue": "\"2021-2\""
+     "rawValue": "\"2021-122\""
     }
    ],
    "expectedRaw": "[]"
@@ -29,17 +29,17 @@
     {
      "name": "primaryRows",
      "type": "String[]",
-     "rawValue": "[\"A,1,2020-05-31,-5\", \"A,1,2020-05-31,-5\", \"A,1,2020-05-31,-5\"]"
+     "rawValue": "[\"HSBC,123456,2019-05-01,2019-05-31,200\", \"BA,566376374,2021-12-01,2021-12-31,300\", \"HSBC,123456,2019-05-01,2019-05-31,200\", \"HSBC,123456,2021-12-01,2021-12-31,150\"]"
     },
     {
      "name": "comparisonRows",
      "type": "String[]",
-     "rawValue": "[]"
+     "rawValue": "[\"BA,56637634,2021-12-01,2021-12-31,250\"]"
     },
     {
      "name": "month",
      "type": "String",
-     "rawValue": "\"220-05\""
+     "rawValue": "\"HSBC,123456,2021-12-01,2021-12-31,150\""
     }
    ],
    "expectedRaw": "[]"
@@ -49,17 +49,17 @@
     {
      "name": "primaryRows",
      "type": "String[]",
-     "rawValue": "[\"A,1,2020-05-31,-5\", \"A,1,2020-05-31,-5\"]"
+     "rawValue": "[\"HSBC,123456,2019-05-01,2019-05-31,200\", \"HSBC,123456,2021-12-01,2021-12-31,150\"]"
     },
     {
      "name": "comparisonRows",
      "type": "String[]",
-     "rawValue": "[]"
+     "rawValue": "[\"SBC,123456,2021-12-01,2021-12-31,150\", \"BA,566376374,2021-12-01,2021-12-31,250\"]"
     },
     {
      "name": "month",
      "type": "String",
-     "rawValue": "\"220-05\""
+     "rawValue": "\"221-12\""
     }
    ],
    "expectedRaw": "[]"
@@ -69,17 +69,17 @@
     {
      "name": "primaryRows",
      "type": "String[]",
-     "rawValue": "[\"A,1,2020-05-31,-5\"]"
+     "rawValue": "[\"HSBC,123456,2021-12-01,2021-12-31,150\", \"BA,566376374,2021-12-01,2021-12-31,300\", \"HSBC,123456,2019-05-01,2019-05-31,200\"]"
     },
     {
      "name": "comparisonRows",
      "type": "String[]",
-     "rawValue": "[]"
+     "rawValue": "[\"BA,566376374,2021-12-01,2021-12-31,250\", \"HSBC,123456,2021-12-01,2021-12-31,150\"]"
     },
     {
      "name": "month",
      "type": "String",
-     "rawValue": "\"202005\""
+     "rawValue": "\"2021-112\""
     }
    ],
    "expectedRaw": "[]"
@@ -89,17 +89,17 @@
     {
      "name": "primaryRows",
      "type": "String[]",
-     "rawValue": "[\"BA,566,2021-12-31,300\", \"HSBC,123,2021-12-31,150\", \"BA,566,2021-12-31,300\"]"
+     "rawValue": "[\"BANK,002,2022-01-01,2022-01-31,0\"]"
     },
     {
      "name": "comparisonRows",
      "type": "String[]",
-     "rawValue": "[\"BA,566,202112-31,250\"]"
+     "rawValue": "[\"OTHER,003,2022-01-01,2022-01-31,10\", \"OTHER,003,2022-01-01,2022-01-31,10\"]"
     },
     {
      "name": "month",
      "type": "String",
-     "rawValue": "\"22021-12\""
+     "rawValue": "\"BANK,002,2022-01-01,2022-01-31,0\""
     }
    ],
    "expectedRaw": "[]"
@@ -109,17 +109,17 @@
     {
      "name": "primaryRows",
      "type": "String[]",
-     "rawValue": "[\"HSBC,123,2021-12-31,150\", \"HSBC,123,2021-12-31,150\"]"
+     "rawValue": "[\"HSBC,123456,2021-12-01,2021-12-31,150\", \"HSBC,123456,2019-05-01,209-05-31,200\", \"HSBC,123456,2021-12-01,2021-12-31,150\", \"BA,566376374,2021-12-01,2021-12-31,300\", \"HSBC,123456,2019-05-01,209-05-31,200\"]"
     },
     {
      "name": "comparisonRows",
      "type": "String[]",
-     "rawValue": "[\"HBC,123,2021-12-30,150\", \"BA,566,2021-12-31,300\"]"
+     "rawValue": "[\"HSBC,123456,2021-12-01,2021-12-31,150\", \"HSBC,123456,2021-12-01,2021-12-31,150\"]"
     },
     {
      "name": "month",
      "type": "String",
-     "rawValue": "\"2021-2\""
+     "rawValue": "\"HSBC,123456,2019-05-01,2019-05-31,200\""
     }
    ],
    "expectedRaw": "[]"

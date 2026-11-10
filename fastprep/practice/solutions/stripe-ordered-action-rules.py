@@ -1,61 +1,128 @@
-# Straightforward rule parsing and short-circuit evaluation in insertion order.
-from typing import List, Optional, Any
+# Tokenizer + recursive-descent parser (OR < AND < parens) evaluating each rule in order; first match wins, default ACCEPT.
+from typing import List
+
+_OPS = ("==", "!=", "<=", ">=", "=", "<", ">")
+_FLIP = {"<": ">", ">": "<", "<=": ">=", ">=": "<=", "=": "=", "==": "==", "!=": "!="}
 
 
-def _parse_value(tok: str):
-    tok = tok.strip()
-    if tok == "true":
-        return True
-    if tok == "false":
-        return False
-    return int(tok)
+def _tokenize(s: str):
+    toks = []
+    i, n = 0, len(s)
+    while i < n:
+        c = s[i]
+        if c in " \t\r\n":
+            i += 1
+        elif c == '"':
+            i += 1
+            buf = []
+            while s[i] != '"':
+                if s[i] == "\\":
+                    buf.append(s[i + 1])
+                    i += 2
+                else:
+                    buf.append(s[i])
+                    i += 1
+            i += 1
+            toks.append(("lit", "".join(buf)))
+        elif c in "()":
+            toks.append((c, c))
+            i += 1
+        elif c in "=!<>":
+            for op in _OPS:
+                if s.startswith(op, i):
+                    toks.append(("op", op))
+                    i += len(op)
+                    break
+        elif c.isdigit() or c in "+-":
+            j = i + 1
+            while j < n and s[j].isdigit():
+                j += 1
+            toks.append(("lit", int(s[i:j])))
+            i = j
+        else:
+            j = i
+            while j < n and (s[j].isalnum() or s[j] == "_"):
+                j += 1
+            w = s[i:j]
+            if w == "true":
+                toks.append(("lit", True))
+            elif w == "false":
+                toks.append(("lit", False))
+            elif w in ("AND", "OR"):
+                toks.append((w, w))
+            else:
+                toks.append(("id", w))
+            i = j
+    return toks
 
 
-def _split_atom(atom: str):
-    atom = atom.strip()
-    for op in (">=", "<=", "!=", "=", ">", "<"):
-        i = atom.find(op)
-        if i > 0:
-            return atom[:i].strip(), op, atom[i + len(op):].strip()
-    return None
-
-
-def _eval_atom(atom: str, attrs) -> bool:
-    field, op, lit = _split_atom(atom)
-    left = attrs.get(field)
-    right = _parse_value(lit)
-    if op == "=":
-        return type(left) is type(right) and left == right
+def _cmp(a, op, b) -> bool:
+    if op in ("=", "=="):
+        return a == b
     if op == "!=":
-        return not (type(left) is type(right) and left == right)
-    if isinstance(left, bool) or isinstance(right, bool):
-        return False
-    if op == ">":
-        return left > right
-    if op == ">=":
-        return left >= right
+        return a != b
     if op == "<":
-        return left < right
-    return left <= right
+        return a < b
+    if op == "<=":
+        return a <= b
+    if op == ">":
+        return a > b
+    return a >= b
+
+
+class _Parser:
+    def __init__(self, toks, attrs):
+        self.t = toks
+        self.p = 0
+        self.attrs = attrs
+
+    def peek(self):
+        return self.t[self.p][0] if self.p < len(self.t) else None
+
+    def take(self):
+        tok = self.t[self.p]
+        self.p += 1
+        return tok
+
+    def expr_or(self):
+        v = self.expr_and()
+        while self.peek() == "OR":
+            self.take()
+            r = self.expr_and()
+            v = v or r
+        return v
+
+    def expr_and(self):
+        v = self.atom()
+        while self.peek() == "AND":
+            self.take()
+            r = self.atom()
+            v = v and r
+        return v
+
+    def atom(self):
+        if self.peek() == "(":
+            self.take()
+            v = self.expr_or()
+            self.take()  # ')'
+            return v
+        a = self.take()
+        op = self.take()[1]
+        b = self.take()
+        if a[0] == "id":
+            return _cmp(self.attrs[a[1]], op, b[1])
+        return _cmp(self.attrs[b[1]], _FLIP[op], a[1])
 
 
 def evaluateOrderedRules(rules: List[str], attributes: List[str]) -> str:
     attrs = {}
     for a in attributes:
         k, _, v = a.partition("=")
-        attrs[k.strip()] = _parse_value(v)
-
+        attrs[k.strip()] = _tokenize(v)[0][1]
     for rule in rules:
-        r = rule.strip()
-        action, _, cond = r.partition(" if ")
-        action = action.strip()
-        cond = cond.strip()
-        if " AND " in cond:
-            ok = all(_eval_atom(p, attrs) for p in cond.split(" AND "))
-        elif " OR " in cond:
-            ok = any(_eval_atom(p, attrs) for p in cond.split(" OR "))
-        else:
-            ok = _eval_atom(cond, attrs)
-        if ok:
+        toks = _tokenize(rule)
+        action = toks[0][1]
+        # toks[1] is the lowercase 'if' identifier
+        if _Parser(toks[2:], attrs).expr_or():
             return action
-    return "REVIEW"
+    return "ACCEPT"

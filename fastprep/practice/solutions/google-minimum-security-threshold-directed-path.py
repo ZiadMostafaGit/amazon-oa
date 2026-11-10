@@ -1,3 +1,4 @@
+# Minimax-path Dijkstra (key = max edge security so far, start at -inf); answer is bottleneck + 1.
 from typing import List, Optional, Any
 import heapq
 
@@ -16,8 +17,8 @@ def solve(n: int, edges: List[List[int]], source: int, target: int) -> int:
 
     INF = float('inf')
     best = [INF] * n
-    best[source] = 0
-    heap = [(0, source)]
+    best[source] = -INF
+    heap = [(-INF, source)]
     while heap:
         cur, u = heapq.heappop(heap)
         if cur > best[u]:

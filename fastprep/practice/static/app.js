@@ -29,7 +29,7 @@ const state = {
   relno: localStorage.getItem('fp:relno') !== '0',
   fontSize: parseInt(localStorage.getItem('fp:fs') || '14', 10),
   showCaseForm: false,
-  topic: '', studyOpen: false, topics: null, finderOpen: false, pathOpen: false,
+  topic: '', studyOpen: false, topics: null, finderOpen: false, pathOpen: false, todayOpen: false, mock: null,
 };
 
 const remember = (k, v) => { try { localStorage.setItem('fp:' + k, v); } catch (e) {} };
@@ -65,6 +65,7 @@ function pushUrl() {
   if (state.topic) extra.study = state.topic;
   else if (state.studyOpen) extra.study = 'all';
   else if (state.pathOpen) extra.view = 'path';
+  else if (state.todayOpen) extra.view = 'today';
   const qs = queryString(extra);
   history.replaceState(null, '', qs ? '?' + qs : location.pathname);
 }
@@ -78,6 +79,7 @@ function readUrl() {
   state.wantTopic = study && study !== 'all' ? study : '';
   state.wantTopicList = study === 'all';
   state.wantPath = p.get('view') === 'path';
+  state.wantToday = p.get('view') === 'today';
   return p.get('id');
 }
 
@@ -1350,22 +1352,28 @@ function renderWorkbench() {
   runBtn.title = 'Ctrl-Enter';
   runBtn.disabled = !spec.runnable;
   runBtn.onclick = () => runCode('all');
+  /* Submit: everything Run does, plus large hidden inputs with a time limit -
+     the O(n^2) answer that passes small examples fails here, as in an OA. */
+  const submitBtn = el('button', 'btn submit', 'Submit');
+  submitBtn.title = 'All tests plus large hidden inputs with a time limit — Ctrl-Shift-S';
+  submitBtn.disabled = !spec.runnable || d.practiceFormat === 'tabular';
+  submitBtn.onclick = () => runCode('submit');
   /* The one that just runs it. Without this, seeing a print means inventing an
      expression for Scratch, which is a strange thing to have to do to read a
      loop you are debugging. */
   const scriptBtn = el('button', 'btn', '▶  Run code');
-  const canScript = spec.runnable && spec.mode === 'python';
+  const canScript = spec.runnable && (spec.mode === 'python' || spec.mode === 'cpp');
   scriptBtn.disabled = !canScript;
-  scriptBtn.title = canScript
-    ? 'Run your code as a program and show everything it prints — Alt-Enter'
-    : 'Only Python runs as a program here';
+  scriptBtn.title = !canScript ? 'Not available for this language'
+    : spec.mode === 'cpp' ? 'Compile and run your own main() and show what it prints — Alt-Enter'
+    : 'Run your code as a program and show everything it prints — Alt-Enter';
   scriptBtn.onclick = () => runPlain();
   const mineBtn = el('button', 'btn', 'My cases');
   mineBtn.id = 'myCasesBtn';
   if (spec.runnable) mineBtn.dataset.runnable = '1';
   mineBtn.onclick = () => runCode('custom');
   const fuzzBtn = el('button', 'btn', 'Random');
-  const canFuzz = spec.runnable && spec.mode === 'python' &&
+  const canFuzz = spec.runnable && (spec.mode === 'python' || spec.mode === 'cpp') &&
                   d.solution && d.solution.verified && d.practiceFormat !== 'tabular';
   fuzzBtn.disabled = !canFuzz;
   fuzzBtn.title = canFuzz ? 'Generated inputs, your code against the verified reference'
@@ -1384,7 +1392,8 @@ function renderWorkbench() {
       ? '<span class="ok">' + saved.passed + '/' + saved.total + '</span>'
       : '<span class="no">' + saved.passed + '/' + saved.total + '</span>');
   }
-  run.append(runBtn, scriptBtn, mineBtn, fuzzBtn, solBtn, scratchBtn, verdict);
+  if (state.mock && state.mock.active) { solBtn.disabled = true; solBtn.title = 'Hidden during a mock OA'; }
+  run.append(runBtn, submitBtn, scriptBtn, mineBtn, fuzzBtn, solBtn, scratchBtn, verdict);
   host.append(run);
   paintMyCases();
 
@@ -1420,7 +1429,7 @@ function renderWorkbench() {
       body: JSON.stringify({ problemId: d.id, code: code }),
     }).then((r) => r.diagnostics || []) : null,
     vim: state.vim, relative: state.relno, fontSize: state.fontSize,
-    onRun: () => runCode('all'), onScratch: () => { toggleScratch(true); runScratch(); },
+    onRun: () => runCode('all'), onSubmit: () => runCode('submit'), onScratch: () => { toggleScratch(true); runScratch(); },
     onRunPlain: () => runPlain(),
     onChange: () => scheduleSave(),
     onModeChange: (m) => { if (state.vim) mode.textContent = '-- ' + m + ' --'; },
@@ -1492,20 +1501,39 @@ function showSolution() {
                 ? 'passes every visible example (' + (sol.cases || '') + ')'
                 : 'stored, but not confirmed against the examples'));
   card.append(head);
+  const spec0 = d.languages.find(l => l.id === state.lang) || {};
+  let showCpp = spec0.mode === 'cpp' && !!sol.cpp;
   const pre = el('pre');
-  pre.textContent = sol.code;
+  const paintCode = () => { pre.textContent = showCpp ? sol.cpp : sol.code; };
+  paintCode();
+  if (sol.cpp) {
+    const tabs = el('div', 'soltabs');
+    [['Python', false], ['C++', true]].forEach(([label, v]) => {
+      const b = el('button', 'langtab', label);
+      b.setAttribute('aria-pressed', String(showCpp === v));
+      b.onclick = () => { showCpp = v; paintCode();
+        tabs.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); };
+      tabs.append(b);
+    });
+    card.append(tabs);
+  } else if (spec0.mode === 'cpp') {
+    card.append(el('div', 'hint', 'No C++ reference for this one yet; here is the Python reference.'));
+  }
   card.append(pre);
   const bar = el('div', 'rowbtns');
   const load = el('button', 'btn', 'Load into the editor');
   load.onclick = () => {
     if (!state.editor) return;
-    state.editor.setValue(sol.code);
+    if ((spec0.mode === 'cpp') !== showCpp) {
+      load.textContent = 'Switch the editor to ' + (showCpp ? 'C++' : 'Python') + ' first'; return;
+    }
+    state.editor.setValue(showCpp ? sol.cpp : sol.code);
     state.editor.focus();
     scheduleSave();
   };
   const copy = el('button', 'btn ghost', 'Copy');
   copy.onclick = () => {
-    navigator.clipboard.writeText(sol.code);
+    navigator.clipboard.writeText(showCpp ? sol.cpp : sol.code);
     copy.textContent = 'Copied'; setTimeout(() => { copy.textContent = 'Copy'; }, 1200);
   };
   bar.append(load, copy, el('span', 'hint', sol.checkedAt ? 'checked ' + sol.checkedAt : ''));
@@ -1641,6 +1669,7 @@ const Look = {
 
 async function openProblem(id) {
   if (state.pathOpen) Path.close();
+  if (state.todayOpen) Today.close();
   await saver.flush();               // never carry pending edits onto the next problem
   state.buffers = {};                // ...and never carry the buffers either
   const d = await api('api/problems/' + encodeURIComponent(id));
@@ -1654,6 +1683,7 @@ async function openProblem(id) {
 }
 
 function paintProblem() {
+  if (state.mock && state.mock.active) setTimeout(() => Mock.paintBar(), 0);
   const d = state.current;
   $('#crumb').innerHTML = '<b>' + esc(cleanTitle(d.title) || d.id) + '</b>';
   renderProblem();
@@ -1694,7 +1724,7 @@ async function runFuzz() {
   try {
     out = await api('/api/fuzz', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ problemId: d.id, code: state.editor.getValue() }),
+      body: JSON.stringify({ problemId: d.id, code: state.editor.getValue(), language: state.lang }),
     });
   } catch (e) {
     verdict.innerHTML = '<span class="no">could not run</span>';
@@ -1763,15 +1793,15 @@ async function runFuzz() {
 async function runPlain() {
   const d = state.current;
   const spec = d.languages.find(l => l.id === state.lang);
-  if (!spec || !spec.runnable || spec.mode !== 'python') return;
+  if (!spec || !spec.runnable || (spec.mode !== 'python' && spec.mode !== 'cpp')) return;
   const results = outputPanel('');
   const verdict = $('#verdict');
-  verdict.textContent = 'running…';
+  verdict.textContent = spec.mode === 'cpp' ? 'compiling…' : 'running…';
   let out;
   try {
     out = await api('api/script', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ problemId: d.id, code: state.editor.getValue() }),
+      body: JSON.stringify({ problemId: d.id, code: state.editor.getValue(), language: spec.mode }),
     });
   } catch (e) {
     verdict.innerHTML = '<span class="no">could not run</span>';
@@ -1882,19 +1912,31 @@ function renderResults(out) {
   }
 
   const all = out.passed === out.total && out.total > 0;
-  verdict.innerHTML = (all ? '<span class="ok">' : '<span class="no">') +
-    out.passed + ' / ' + out.total + ' visible examples passed</span>' +
-    ' · sandbox: ' + esc(out.sandbox);
+  if (out.submitted) {
+    const res = out.results || [];
+    const slow = res.some(r => r.big && r.ok === false && /too slow/.test(r.error || ''));
+    const wrong = res.some(r => !r.big && r.ok === false);
+    const label = wrong ? 'Wrong answer' : slow ? 'Too slow' : all ? 'Accepted' : 'Not accepted';
+    verdict.innerHTML = '<span class="' + (label === 'Accepted' ? 'ok' : 'no') + '"><b>' + label + '</b> · ' +
+      out.passed + ' / ' + out.total + ' tests</span>';
+    if (state.mock && state.mock.active) mockRecord(state.current.id, label, out.passed, out.total);
+  } else {
+    verdict.innerHTML = (all ? '<span class="ok">' : '<span class="no">') +
+      out.passed + ' / ' + out.total + ' tests passed</span>' +
+      ' · sandbox: ' + esc(out.sandbox);
+  }
 
   (out.results || []).forEach((r, i) => {
     const informational = r.ok === null || r.ok === undefined;
     const box = el('div', 'case ' + (informational ? 'info' : (r.ok ? 'pass' : 'fail')));
     const h = el('div', 'case-head');
-    const badge = el('span', 'badge', informational ? 'RAN' : (r.ok ? 'PASS' : 'FAIL'));
-    h.append(badge, el('span', 'name', 'case ' + (r.id != null ? r.id : i + 1)));
+    const badge = el('span', 'badge', informational ? (r.big ? 'DIFFERS' : 'RAN') : (r.ok ? 'PASS' : 'FAIL'));
+    h.append(badge, el('span', 'name', r.big ? 'large hidden test ' + String(r.id).replace('big-', '')
+                                             : 'case ' + (r.id != null ? r.id : i + 1)));
+    if (r.big && r.ms != null) h.append(el('span', 'hint', ' ' + Math.round(r.ms) + ' ms of ' + r.limitMs + ' ms'));
     if (r.custom) h.append(el('span', 'pill', 'mine'));
     if (r.generated) h.append(el('span', 'pill', 'generated'));
-    if (r.note) h.append(el('span', 'hint', ' ' + r.note));
+    if (r.note && !r.big) h.append(el('span', 'hint', ' ' + r.note));
     box.append(h);
     if (informational && r.got !== undefined) {
       const g = el('pre');
@@ -2150,7 +2192,7 @@ async function boot() {
     openProblem(wanted).catch(() => {});
   } else {
     renderPosition();
-    if (!state.wantTopic && !state.wantTopicList && !state.wantFind) state.wantPath = true;
+    if (!state.wantTopic && !state.wantTopicList && !state.wantFind && !state.wantPath) state.wantToday = true;
   }
 
   Sync.poll();
@@ -2162,6 +2204,9 @@ async function boot() {
   if (state.wantTopic) Study.open(state.wantTopic);
   else if (state.wantTopicList) Study.openIndex();
   else if (state.wantPath) Path.show();
+  else if (state.wantToday) Today.show();
+  Mock.wire();
+  $('#mockFinish').onclick = () => { if (confirm('Finish the mock OA now?')) Mock.finish(false); };
   if (state.wantFind) { closeDrawer(); Finder.open(); $('#findText').value = state.wantFind; Finder.find(); }
 
   let t = null;
@@ -2176,6 +2221,7 @@ async function boot() {
   $('#dir').onclick = () => { flipDirection(); reload(); };
   $('#menuBtn').onclick = () => (drawerOpen() ? closeDrawer() : openDrawer());
   $('#pathBtn').onclick = () => Path.toggle();
+  $('#todayBtn').onclick = () => Today.toggle();
   $('#studyBtn').onclick = () => (state.studyOpen ? Study.close() : Study.openIndex());
   $('#drawerClose').onclick = closeDrawer;
   $('#scrim').onclick = closeDrawer;
@@ -2213,22 +2259,29 @@ async function boot() {
       if (bs[1]) bs[1].click();
       return;
     }
+    if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')) {
+      e.preventDefault(); Palette.open(); return;
+    }
     if (e.key === 'Escape') {
+      if (!$('#modal').hidden) { closeModal(); return; }
       if (Timer.onEscape()) return;
       if (!$('#lightbox').hidden) { $('#lightbox').hidden = true; return; }
       if (drawerOpen()) { closeDrawer(); return; }
       if (state.finderOpen) { Finder.close(); return; }
       if (state.studyOpen) { Study.close(); return; }
       if (state.pathOpen && state.current) { Path.close(); return; }
+      if (state.todayOpen && state.current) { Today.close(); return; }
       if (Look.focus) Look.setFocus(false);
       return;
     }
+    if (!$('#modal').hidden) return;          // a drill or the palette has the keys
     const typing = e.target.matches('input,textarea,select') ||
                    e.target.closest('.CodeMirror');
     if (e.key === '/' && !typing) { e.preventDefault(); openDrawer(); return; }
     if (typing) return;
     if (e.key === 's') { state.studyOpen ? Study.close() : Study.openIndex(); return; }
     if (e.key === 'p') { Path.toggle(); return; }
+    if (e.key === 'h') { Today.toggle(); return; }
     if (e.key === 'z') { Look.setFocus(!Look.focus); return; }
     if (e.key === 'f') { e.preventDefault(); Finder.toggle(); return; }
     if (e.key === 't') { Timer.toggle(); return; }

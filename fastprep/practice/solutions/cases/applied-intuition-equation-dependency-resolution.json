@@ -1,8 +1,8 @@
 {
  "problemId": "applied-intuition-equation-dependency-resolution",
- "generatedAt": "2026-09-18T23:33:33",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-10T17:22:21",
+ "from": "reference solution, verified 2026-11-10T17:21:53",
+ "rejected": 1,
  "cases": [
   {
    "inputs": [
@@ -19,27 +19,17 @@
     {
      "name": "equations",
      "type": "String[]",
-     "rawValue": "[\"foo = bar + 5\", \"abc = 3\", \"abc = 3\", \"bar = 2\"]"
+     "rawValue": "[\"foo = bar - 5\", \"bar =2\", \"abc = foo - -3\"]"
     }
    ],
-   "expectedRaw": "[\"foo=7\", \"abc=3\", \"abc=3\", \"bar=2\"]"
+   "expectedRaw": "[\"foo=-3\", \"bar=2\", \"abc=0\"]"
   },
   {
    "inputs": [
     {
      "name": "equations",
      "type": "String[]",
-     "rawValue": "[\"foo = bar + 5\", \"bar = 2\", \"g = abc + foo\", \"abc = 3\", \"g = abc + foo\"]"
-    }
-   ],
-   "expectedRaw": "[\"foo=7\", \"bar=2\", \"g=10\", \"abc=3\", \"g=10\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "equations",
-     "type": "String[]",
-     "rawValue": "[\"bar =abc + pqr + 2\"]"
+     "rawValue": "[\"g = abc + foo\", \"foo = bar  5\", \"abc = 3\"]"
     }
    ],
    "expectedRaw": "[\"Unresolvable equations\"]"
@@ -49,7 +39,7 @@
     {
      "name": "equations",
      "type": "String[]",
-     "rawValue": "[\"foo = bar + 3\"]"
+     "rawValue": "[\"ar = 2\", \"ar = 2\", \"abc = foo - -3\"]"
     }
    ],
    "expectedRaw": "[\"Unresolvable equations\"]"
@@ -59,10 +49,20 @@
     {
      "name": "equations",
      "type": "String[]",
-     "rawValue": "[\"foo = bar+ 3\", \"bar = foo + 2\"]"
+     "rawValue": "[\"bar = 2\", \"foo = bar + 5\", \"bar = 2\", \"abc = 3\"]"
     }
    ],
-   "expectedRaw": "[\"Cyclic Dependency\"]"
+   "expectedRaw": "[\"bar=2\", \"foo=7\", \"bar=2\", \"abc=3\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "equations",
+     "type": "String[]",
+     "rawValue": "[\"g = abc + foo\", \"bar = 2\", \"abc = 3\", \"foo = bar + 5\"]"
+    }
+   ],
+   "expectedRaw": "[\"g=10\", \"bar=2\", \"abc=3\", \"foo=7\"]"
   }
  ]
 }

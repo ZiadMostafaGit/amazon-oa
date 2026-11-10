@@ -1,0 +1,414 @@
+/* today.js — the page you open the site on, and the practice modes around it.
+ *
+ *   Today    what to solve now (the KHATT plan), what to read first, the re-solves
+ *            that are owed, and where you are weak.
+ *   Mock OA  two problems, 90 minutes, no hints or solutions; a report at the end.
+ *   Drill    read a statement, name the technique, see why.
+ *   Ctrl+K   a command palette: jump to any problem, topic or view.
+ *
+ * Loaded before app.js; borrows $, el, esc, api, state, openProblem, Path,
+ * Study and Look from there at call time. */
+'use strict';
+
+const Today = {
+  data: null,
+
+  async show() {
+    if (state.studyOpen) Study.close();
+    if (state.finderOpen) Finder.close();
+    if (state.pathOpen) Path.close();
+    state.todayOpen = true;
+    $('#todayView').hidden = false;
+    $('#workspace').hidden = true;
+    $('#todayBtn').setAttribute('aria-pressed', 'true');
+    document.body.classList.add('pathing');
+    if (typeof closeDrawer === 'function') closeDrawer();
+    pushUrl();
+    const host = $('#todayPane');
+    if (!this.data) host.innerHTML = '<div class="hint pad">Loading…</div>';
+    try {
+      this.data = await api('api/today');
+    } catch (e) {
+      host.innerHTML = '';
+      host.append(el('div', 'callout warn', 'Could not load today: ' + e.message));
+      return;
+    }
+    this.paint();
+  },
+
+  close() {
+    state.todayOpen = false;
+    $('#todayView').hidden = true;
+    $('#workspace').hidden = state.studyOpen || state.finderOpen || state.pathOpen;
+    $('#todayBtn').setAttribute('aria-pressed', 'false');
+    if (!state.pathOpen) document.body.classList.remove('pathing');
+    pushUrl();
+  },
+
+  toggle() { state.todayOpen ? this.close() : this.show(); },
+
+  async go(id) { this.close(); await openProblem(id); },
+
+  row(p, extra) {
+    const r = el('button', 'trow');
+    const t = el('span', 'trow-title', cleanTitle(p.title));
+    const meta = el('span', 'trow-meta');
+    if (p.difficulty) meta.append(el('span', 'diff ' + p.difficulty, p.difficulty));
+    if (extra) meta.append(el('span', null, extra));
+    r.append(t, meta);
+    r.onclick = () => this.go(p.id);
+    return r;
+  },
+
+  paint() {
+    const d = this.data, host = $('#todayPane');
+    host.innerHTML = '';
+    const page = el('div', 'today');
+
+    const head = el('header', 'today-head');
+    head.append(el('h1', null, 'Today'));
+    const facts = el('p', 'today-facts');
+    facts.textContent = [
+      d.streak ? d.streak + '-day streak' : 'No streak yet: solve one today',
+      d.solved + ' solved',
+      'KHATT ' + d.planDone + ' / ' + d.planTotal,
+    ].join(' · ');
+    head.append(facts);
+    page.append(head);
+
+    /* 1. do this */
+    const plan = el('section', 'tsec');
+    plan.append(el('h2', null, d.planWeek ? 'Your plan · week ' + d.planWeek : 'Your plan'));
+    if (d.read) {
+      const card = el('button', 'tread');
+      card.append(el('span', 'tread-k', d.read.status === 'reading' ? 'Keep reading' : 'Read first'),
+                  el('span', 'tread-t', d.read.title),
+                  el('span', 'tread-m', d.read.node + ' chapter, then its problems'));
+      card.onclick = () => { this.close(); Study.open(d.read.slug); };
+      plan.append(card);
+    }
+    if (d.plan.length) {
+      const list = el('div', 'tlist');
+      d.plan.forEach(p => list.append(this.row(p, 'W' + p.week + ' ' + (p.day || '') + (p.tried ? ' · tried' : ''))));
+      plan.append(list);
+    } else {
+      plan.append(el('p', 'hint', 'Every problem in the plan is solved.'));
+    }
+    page.append(plan);
+
+    /* 2. re-solves */
+    const due = (d.reviews && d.reviews.due) || [];
+    const rs = el('section', 'tsec');
+    rs.append(el('h2', null, 'Re-solve from memory' + (due.length ? ' · ' + due.length + ' due' : '')));
+    if (due.length) {
+      const list = el('div', 'tlist');
+      due.slice(0, 8).forEach(p => list.append(this.row(p, 'stage ' + (p.stage + 1) + (p.lapses ? ' · missed ' + p.lapses : ''))));
+      rs.append(list);
+    } else {
+      rs.append(el('p', 'hint', d.reviews && d.reviews.later
+        ? 'Nothing due today. ' + d.reviews.later + ' scheduled for later.'
+        : 'When you mark a problem Solved it comes back after 3, 10, 30 and 90 days, so you keep it.'));
+    }
+    page.append(rs);
+
+    /* 3. practise like the real thing */
+    const modes = el('section', 'tsec');
+    modes.append(el('h2', null, 'Practise like the real thing'));
+    const grid = el('div', 'tmodes');
+    const mode = (title, text, fn) => {
+      const b = el('button', 'tmode');
+      b.append(el('span', 'tmode-t', title), el('span', 'tmode-d', text));
+      b.onclick = fn;
+      grid.append(b);
+    };
+    mode(Mock.active() ? 'Back to your mock OA' : 'Mock OA',
+         Mock.active() ? Mock.leftText() + ' left' : 'Two Amazon OA problems, 90 minutes, no hints. Submit judges with hidden large tests.',
+         () => Mock.active() ? Mock.goTo(0) : Mock.start());
+    mode('Pattern drill', 'Read a statement, name the technique in 30 seconds. ' + Drill.scoreText(),
+         () => Drill.open());
+    page.append(modes.appendChild(grid) && modes);
+
+    /* 4. weak spots */
+    const weak = el('section', 'tsec');
+    weak.append(el('h2', null, 'Where you lose points'));
+    if (d.weak.length || d.mistakes.length) {
+      if (d.weak.length) {
+        const list = el('div', 'tbars');
+        d.weak.forEach(w => {
+          const r = el('div', 'tbar');
+          r.append(el('span', 'tbar-l', w.title));
+          const bar = el('span', 'tbar-b'); const fill = el('i'); fill.style.width = Math.round(w.rate * 100) + '%';
+          bar.append(fill); r.append(bar);
+          r.append(el('span', 'tbar-n', w.failed + ' failed of ' + (w.failed + w.passed) + ' runs'));
+          list.append(r);
+        });
+        weak.append(list);
+      }
+      if (d.mistakes.length) {
+        weak.append(el('p', 'tmist', 'Your post-mortems say: ' +
+          d.mistakes.map(m => m.label + ' ×' + m.count).join(', ') + '.'));
+      }
+    } else {
+      weak.append(el('p', 'hint', 'This fills in as you work: failed runs per topic, and the mistake you name ' +
+        'in a problem’s post-mortem after solving it.'));
+    }
+    page.append(weak);
+
+    /* 5. the map */
+    const map = el('section', 'tsec');
+    map.append(el('h2', null, 'Topics'));
+    const tg = el('div', 'ttopics');
+    (d.topics || []).forEach(t => {
+      const b = el('button', 'ttopic' + (t.solved ? ' started' : ''));
+      b.append(el('span', null, t.title), el('span', 'ttopic-n', t.solved + '/' + t.total));
+      const bar = el('i'); bar.style.width = Math.round(100 * t.solved / Math.max(1, t.total)) + '%';
+      b.append(bar);
+      b.onclick = () => { this.close(); Path.show(); };
+      tg.append(b);
+    });
+    map.append(tg);
+    page.append(map);
+
+    page.append(el('p', 'hint tkeys', 'Keys: h today · p path · s study · Ctrl+K jump anywhere · Ctrl+Enter run · Ctrl+Shift+S submit'));
+    host.append(page);
+  },
+};
+
+/* ------------------------------------------------------------------ mock OA */
+const Mock = {
+  KEY: 'fp:mock',
+  timer: null,
+
+  get() { try { return JSON.parse(localStorage.getItem(this.KEY) || 'null'); } catch (e) { return null; } },
+  set(m) { try { m ? localStorage.setItem(this.KEY, JSON.stringify(m)) : localStorage.removeItem(this.KEY); } catch (e) { /* private */ } },
+  active() { const m = this.get(); return !!(m && m.active); },
+  left() { const m = this.get(); return m ? Math.max(0, m.end - Date.now()) : 0; },
+  leftText() {
+    const s = Math.floor(this.left() / 1000);
+    return Math.floor(s / 3600) + ':' + String(Math.floor(s / 60) % 60).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+  },
+
+  async start() {
+    if (!confirm('Start a 90-minute mock OA now? Hints, topics and solutions are hidden until you finish.')) return;
+    let m;
+    try { m = await api('api/mock'); } catch (e) { alert(e.message); return; }
+    if (m.error) { alert(m.error); return; }
+    const now = Date.now();
+    this.set({ active: true, problems: m.problems, start: now, end: now + m.minutes * 60000, results: {} });
+    this.wire();
+    this.goTo(0);
+  },
+
+  async goTo(i) {
+    const m = this.get(); if (!m) return;
+    if (state.todayOpen) Today.close();
+    await openProblem(m.problems[i].id);
+  },
+
+  record(id, label, passed, total) {
+    const m = this.get(); if (!m || !m.active) return;
+    const prev = m.results[id];
+    // keep the best submission, like a real OA
+    if (!prev || passed / Math.max(1, total) >= prev.passed / Math.max(1, prev.total)) {
+      m.results[id] = { label: label, passed: passed, total: total, at: Date.now() - m.start };
+    }
+    this.set(m); this.paintBar();
+  },
+
+  finish(auto) {
+    const m = this.get(); if (!m) return;
+    m.active = false; m.finishedAt = Date.now(); this.set(m); state.mock = m;
+    document.body.classList.remove('mocking');
+    clearInterval(this.timer);
+    $('#mockBar').hidden = true;
+    const box = el('div', 'modal-card');
+    box.append(el('h2', null, auto ? 'Time is up' : 'Mock OA finished'));
+    const used = Math.round((Math.min(m.finishedAt, m.end) - m.start) / 60000);
+    box.append(el('p', 'hint', used + ' of 90 minutes used.'));
+    let full = 0;
+    m.problems.forEach((p, i) => {
+      const r = m.results[p.id];
+      const row = el('div', 'mock-row');
+      row.append(el('b', null, (i + 1) + '. ' + cleanTitle(p.title)));
+      if (r) {
+        if (r.label === 'Accepted') full++;
+        row.append(el('span', r.label === 'Accepted' ? 'ok' : 'no',
+          ' ' + r.label + ' · ' + r.passed + '/' + r.total + ' tests · at ' + Math.round(r.at / 60000) + ' min'));
+      } else {
+        row.append(el('span', 'no', ' not submitted'));
+      }
+      box.append(row);
+    });
+    box.append(el('p', null, full === 2 ? 'Both accepted: that is a pass.'
+      : full === 1 ? 'One of two accepted. In a real OA that is borderline: look at what blocked the other.'
+      : 'Neither accepted. Read the solutions now (they are unlocked) and note what you missed.'));
+    const ok = el('button', 'btn primary', 'Close');
+    ok.onclick = () => closeModal();
+    box.append(ok);
+    openModal(box);
+    if (state.current) { paintProblem(); if (typeof renderWorkbench === 'function') renderWorkbench(); }
+  },
+
+  wire() {
+    const m = this.get();
+    if (!m || !m.active) { $('#mockBar').hidden = true; document.body.classList.remove('mocking'); return; }
+    state.mock = m;
+    document.body.classList.add('mocking');
+    $('#mockBar').hidden = false;
+    clearInterval(this.timer);
+    this.timer = setInterval(() => {
+      if (this.left() <= 0) return this.finish(true);
+      this.paintBar(true);
+    }, 1000);
+    this.paintBar();
+  },
+
+  paintBar(clockOnly) {
+    const m = this.get(); if (!m) return;
+    state.mock = m;
+    const clock = $('#mockClock');
+    clock.textContent = this.leftText();
+    clock.classList.toggle('low', this.left() < 10 * 60000);
+    if (clockOnly) return;
+    const tabs = $('#mockTabs'); tabs.innerHTML = '';
+    m.problems.forEach((p, i) => {
+      const r = m.results[p.id];
+      const b = el('button', 'mocktab' + (state.current && state.current.id === p.id ? ' on' : ''),
+        'Problem ' + (i + 1) + (r ? (r.label === 'Accepted' ? ' ✓' : ' · ' + r.passed + '/' + r.total) : ''));
+      b.onclick = () => this.goTo(i);
+      tabs.append(b);
+    });
+  },
+};
+function mockRecord(id, label, passed, total) { Mock.record(id, label, passed, total); }
+
+/* -------------------------------------------------------------------- drill */
+const Drill = {
+  KEY: 'fp:drill',
+  seen: [],
+  score() { try { return JSON.parse(localStorage.getItem(this.KEY) || '{"right":0,"total":0}'); } catch (e) { return { right: 0, total: 0 }; } },
+  scoreText() { const s = this.score(); return s.total ? 'You: ' + s.right + '/' + s.total + '.' : ''; },
+  save(s) { try { localStorage.setItem(this.KEY, JSON.stringify(s)); } catch (e) { /* private */ } },
+
+  async open() {
+    let q;
+    try { q = await api('api/drill?exclude=' + encodeURIComponent(this.seen.slice(-30).join(','))); }
+    catch (e) { alert(e.message); return; }
+    if (q.error) { alert(q.error); return; }
+    this.seen.push(q.id);
+    const box = el('div', 'modal-card drill');
+    const top = el('div', 'drill-top');
+    top.append(el('span', 'hint', 'Which technique solves this?'), el('span', 'hint', this.scoreText()));
+    box.append(top);
+    box.append(el('div', 'drill-text', q.statement));
+    const opts = el('div', 'drill-opts');
+    const started = Date.now();
+    q.options.forEach((o, i) => {
+      const b = el('button', 'drill-opt', (i + 1) + '. ' + o.title);
+      b.onclick = () => answer(o.slug, b);
+      opts.append(b);
+    });
+    box.append(opts);
+    const after = el('div', 'drill-after'); after.hidden = true;
+    box.append(after);
+    const answer = (slug, btn) => {
+      if (!after.hidden) return;
+      const right = slug === q.answer;
+      const s = this.score(); s.total++; if (right) s.right++; this.save(s);
+      opts.querySelectorAll('button').forEach((b, i) => {
+        b.disabled = true;
+        if (q.options[i].slug === q.answer) b.classList.add('right');
+      });
+      if (!right) btn.classList.add('wrong');
+      after.hidden = false;
+      after.append(el('p', right ? 'ok' : 'no', (right ? 'Right' : 'It is ' + q.answerTitle) +
+        ' · ' + Math.round((Date.now() - started) / 1000) + ' s'));
+      after.append(el('p', null, q.why));
+      const bar = el('div', 'rowbtns');
+      const next = el('button', 'btn primary', 'Next (Enter)'); next.onclick = () => { closeModal(); this.open(); };
+      const solve = el('button', 'btn', 'Solve this one'); solve.onclick = async () => { closeModal(); if (state.todayOpen) Today.close(); await openProblem(q.id); };
+      const done = el('button', 'btn ghost', 'Stop'); done.onclick = () => { closeModal(); if (state.todayOpen) Today.paint(); };
+      bar.append(next, solve, done);
+      after.append(bar);
+      next.focus();
+    };
+    box.onkeydown = (e) => {
+      const n = parseInt(e.key, 10);
+      if (n >= 1 && n <= q.options.length && after.hidden) { e.preventDefault(); opts.children[n - 1].click(); }
+    };
+    openModal(box);
+    box.tabIndex = -1; box.focus();
+  },
+};
+
+/* ------------------------------------------------------------------- modal */
+function openModal(card) {
+  const m = $('#modal');
+  m.innerHTML = '';
+  m.append(card);
+  m.hidden = false;
+  m.onclick = (e) => { if (e.target === m) closeModal(); };
+}
+function closeModal() { const m = $('#modal'); m.hidden = true; m.innerHTML = ''; }
+
+/* ----------------------------------------------------------------- Ctrl+K */
+const Palette = {
+  items: [], sel: 0, t: null,
+  commands() {
+    return [
+      ['Today', 'h', () => Today.show()],
+      ['Roadmap', 'p', () => Path.show()],
+      ['Study chapters', 's', () => Study.openIndex()],
+      ['Problem list', '/', () => openDrawer()],
+      [Mock.active() ? 'Back to the mock OA' : 'Start a mock OA', '', () => Mock.active() ? Mock.goTo(0) : Mock.start()],
+      ['Pattern drill', '', () => Drill.open()],
+      ['Toggle focus mode', 'z', () => Look.setFocus(!Look.focus)],
+      ['Change theme', '', () => $('#themeBtn').click()],
+    ].map(([title, key, run]) => ({ kind: 'command', title: title, key: key, run: run }));
+  },
+  open() {
+    const box = el('div', 'modal-card palette');
+    const input = el('input'); input.placeholder = 'Jump to a problem, a topic, or a view…';
+    input.setAttribute('aria-label', 'Search');
+    const list = el('div', 'pal-list');
+    box.append(input, list);
+    openModal(box);
+    input.focus();
+    const paint = () => {
+      list.innerHTML = '';
+      this.items.forEach((it, i) => {
+        const r = el('button', 'pal-row' + (i === this.sel ? ' on' : ''));
+        r.append(el('span', 'pal-kind', it.kind), el('span', 'pal-t', it.title));
+        if (it.key) r.append(el('kbd', null, it.key));
+        r.onclick = () => this.pick(i);
+        list.append(r);
+      });
+    };
+    const update = () => {
+      const q = input.value.trim().toLowerCase();
+      const cmds = this.commands().filter(c => !q || c.title.toLowerCase().includes(q));
+      const tops = ((state.topics && state.topics.topics) || []).filter(t => q && t.title.toLowerCase().includes(q))
+        .slice(0, 5).map(t => ({ kind: 'topic', title: t.title, run: () => Study.open(t.slug) }));
+      this.items = cmds.concat(tops); this.sel = 0; paint();
+      clearTimeout(this.t);
+      if (q.length >= 2) this.t = setTimeout(async () => {
+        try {
+          const r = await api('api/problems?q=' + encodeURIComponent(q) + '&limit=8');
+          const probs = (r.items || []).map(p => ({ kind: p.company || 'problem', title: cleanTitle(p.title),
+            run: async () => { if (state.todayOpen) Today.close(); if (state.studyOpen) Study.close(); await openProblem(p.id); } }));
+          if (input.value.trim().toLowerCase() !== q) return;
+          this.items = cmds.concat(tops, probs); paint();
+        } catch (e) { /* keep the commands */ }
+      }, 150);
+    };
+    input.oninput = update;
+    input.onkeydown = (e) => {
+      if (e.key === 'ArrowDown') { e.preventDefault(); this.sel = Math.min(this.items.length - 1, this.sel + 1); paint(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); this.sel = Math.max(0, this.sel - 1); paint(); }
+      else if (e.key === 'Enter') { e.preventDefault(); this.pick(this.sel); }
+      else if (e.key === 'Escape') closeModal();
+    };
+    update();
+  },
+  pick(i) { const it = this.items[i]; if (!it) return; closeModal(); it.run(); },
+};

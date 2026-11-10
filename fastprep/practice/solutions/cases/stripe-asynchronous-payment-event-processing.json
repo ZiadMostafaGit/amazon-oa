@@ -1,7 +1,7 @@
 {
  "problemId": "stripe-asynchronous-payment-event-processing",
- "generatedAt": "2026-09-18T23:33:57",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-10T17:22:22",
+ "from": "reference solution, verified 2026-11-10T17:21:53",
  "rejected": 0,
  "cases": [
   {
@@ -9,60 +9,60 @@
     {
      "name": "events",
      "type": "String[]",
-     "rawValue": "[\"evt3,30,payment,p1,capture,-,40\"]"
+     "rawValue": "[\"evt_2,1,payment,payment_2,create,merchant_2,-\", \"evt_3,2,payment,payment_1,authorize,-,10\", \"evt_5,4,payment,payment_2,authorize,-,15\", \"evt_6,5,payment,payment_1,capture,-,10\", \"evt_7,6,payment,payment_2,capture,-,15\"]"
     }
    ],
-   "expectedRaw": "[]"
+   "expectedRaw": "[\"payment_2,merchant_2,successful,15,15,6\"]"
   },
   {
    "inputs": [
     {
      "name": "events",
      "type": "String[]",
-     "rawValue": "[\"e2,8,payment,p2,create,m2,-\", \"e1,7,payment,p1,create,m1,-\"]"
+     "rawValue": "[\"evt_1,0,payment,payment_1,create,merchant_1,-\", \"evt_2,1,payment,payment_1,authorize,-,10\", \"evt_3,2,merchant_update,-,-,merchant_1,85\", \"evt_4,3,payment,payment_2,create,merchat_1,-\", \"evt_5,4,payment,payment_2,authorize,-,20\", \"evt_6,5,payment,payment_1,capture,-,10\", \"evt_7,6,merchant_update,-,-,merchant_1,10\"]"
     }
    ],
-   "expectedRaw": "[\"p2,m2,created,0,0,8\", \"p1,m1,created,0,0,7\"]"
+   "expectedRaw": "[\"payment_1,merchant_1,successful,10,10,5\", \"payment_2,merchat_1,authorized,20,0,4\"]"
   },
   {
    "inputs": [
     {
      "name": "events",
      "type": "String[]",
-     "rawValue": "[\"x\", \"10\", \"yz\", \"10\", \"blue\", \"b\"]"
+     "rawValue": "[\"evt_1,0,payment,payment_1,create,merchant_1,-\", \"evt_2,1,payment,payment_2,capture,-,20\", \"evt_3,2,payment,payment_1,capture,-,10\", \"evt_4,3,payment,payment_2,create,merchant_,-\", \"evt_5,4,payment,payment_1,authorize,-,10\", \"evt_6,5,payment,payment_2,authorize,-,20\", \"evt_7,6,payment,payment_1,capture,-,10\", \"evt_8,7,payment,payment_1,authorize,-,5\", \"evt_9,8,payment,payment_2,capture,-,10\"]"
     }
    ],
-   "expectedRaw": "[]"
+   "expectedRaw": "[\"payment_1,merchant_1,successful,10,10,6\", \"payment_2,merchant_,partially_captured,20,10,8\"]"
   },
   {
    "inputs": [
     {
      "name": "events",
      "type": "String[]",
-     "rawValue": "[\"e1,7,payment,p1,create,m1,-\", \"e2,8,payment,p2,create,m2,-\", \"e3,9,payment,p2,authorze,-,120\", \"e4,10,payment,p2,capture,-,20\"]"
+     "rawValue": "[\"evt_2,1,payment,payment_1,authorize,-,10\", \"evt_3,2,merchant_update,-,-,merchant_1,85\", \"evt_6,5,payment,payment_1,capture,-,10\", \"ev_4,3,payment,payment_2,create,merchant_1,-\", \"evt_5,4,payment,payment_2,authorize,-,20\", \"evt_6,5,payment,payment_1,capture,-,10\", \"evt_7,6,merchant_update,-,-,merchant_1,10\"]"
     }
    ],
-   "expectedRaw": "[\"p1,m1,created,0,0,7\", \"p2,m2,partially_captured,0,20,10\"]"
+   "expectedRaw": "[\"payment_2,merchant_1,created,0,0,3\"]"
   },
   {
    "inputs": [
     {
      "name": "events",
      "type": "String[]",
-     "rawValue": "[\"evt2,20,payment,p1,authorize,-,100\", \"evt3,30,payment,p1,capture,-,40\", \"evt4,40,payment,p1,capture,-,60\", \"evt1,10,payment,p1,create,m1,-\", \"evt3,30,payment,p1,capture,-,40\"]"
+     "rawValue": "[\"evt_4,3,payment,payment_2,create,merchant_1,-\", \"evt_7,6,merchant_update,-,-,merchant_1,10\", \"evt_6,5,payment,payment_1,capture,-,10\", \"evt_5,4,payment,payment_2,authorize,-,20\", \"evt_2,1,payment,payment_1,authorize,-,10\", \"evt_3,2,merchant_update,-,-,merchant_1,85\", \"evt_1,0,payment,payment_1,create,merchant_1,-\"]"
     }
    ],
-   "expectedRaw": "[\"p1,m1,created,0,0,10\"]"
+   "expectedRaw": "[\"payment_2,merchant_1,authorized,20,0,4\", \"payment_1,merchant_1,created,0,0,0\"]"
   },
   {
    "inputs": [
     {
      "name": "events",
      "type": "String[]",
-     "rawValue": "[\"evt3,30,payment,p1,capture,-,40\", \"evt2,20,payment,p1,authorize,-,100\", \"evt3,30,payment,p1,capture,-,40\", \"evt4,440,payment,p1,capture,-,60\"]"
+     "rawValue": "[\"evt_9,8,refund,payment_1,-,-,-\", \"evt_6,5,payment,payment_2,capture,-,20\", \"evt_8,7,refund,payment_2,-,-,-\", \"evt_1,0,payment,payment_1,create,merchant_1,-\", \"evt_5,4,payment,payment_1,capture,-,10\", \"evt_3,2,payment,payment_1,authorize,-,10\", \"evt_2,1,payment,payment_2,create,merchant_2,-\", \"evt_4,3,payment,payment_2,authorize,-,20\", \"evt_7,6,refund,payment_1,-,-,-\"]"
     }
    ],
-   "expectedRaw": "[]"
+   "expectedRaw": "[\"payment_1,merchant_1,authorized,10,0,2\", \"payment_2,merchant_2,authorized,20,0,3\"]"
   }
  ]
 }

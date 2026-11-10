@@ -1,45 +1,55 @@
 {
  "problemId": "rippling-delivery-cost-tracker-with-rate-history",
- "generatedAt": "2026-09-18T23:33:55",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 1,
+ "generatedAt": "2026-11-10T17:22:21",
+ "from": "reference solution, verified 2026-11-10T17:21:53",
+ "rejected": 4,
  "cases": [
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"UPDATE_DRIVER_RATE\", \"1\", \"18.00\", \"1000\"], [\"RECORD_DELIVERY\", \"1\", \"1000\", \"2000\"], [\"GET_TOTAL_COST\"]]"
+     "rawValue": "[[\"RECORD_DELIVERY\", \"102\", \"1\", \"1000\", \"2000\"], [\"GET_UNPAID_COST\"], [\"UPDATE_DRIVER_RATE\", \"1\", \"18.00\", \"1000\"], [\"GET_TOTAL_COST\"], [\"ADD_DRIVER\", \"1\", \"12.00\"], [\"GET_UNPAID_COST\"], [\"RECORD_DELIVERY\", \"101\", \"1\", \"0\", \"1800\"]]"
     }
    ],
-   "expectedRaw": "[\"5.00\"]"
+   "expectedRaw": "[\"0.00\", \"0.00\", \"0.00\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"GET_TOTAL_COST\"], [\"UPDATE_DRIVER_RATE\", \"3\", \"20.00\", \"100\"], [\"RECORD_DELIVERY\", \"3\", \"100\", \"460\"]]"
+     "rawValue": "[[\"ADD_DRIVER\", \"3\", \"10.00\"], [\"UPDATE_DRIVER_RATE\", \"3\", \"20.00\", \"100\"], [\"UPDATE_DRIVER_RATE\", \"3\", \"30.00\", \"100\"], [\"20.00\", \"301\", \"3\", \"460\"]]"
     }
    ],
-   "expectedRaw": "[\"0.00\"]"
+   "expectedRaw": "[]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"ADD_DRIVER\", \"3\", \"10.00\"], [\"GET_TOTAL_COST\"], [\"UPDATE_DRIVER_RATE\", \"3\", \"20.00\", \"100\"], [\"UPDATE_DRIVER_RATE\", \"3\", \"30.00\", \"100\"], [\"RECORD_DELIVERY\", \"3\", \"100\", \"460\"], [\"GET_TOTAL_COST\"]]"
+     "rawValue": "[[\"RECORD_DELIVERY\", \"403\", \"4\", \"0\", \"10801\"], [\"RECORD_DELIVERY\", \"401\", \"4\", \"5000\", \"6000\"], [\"ADD_DRIVER\", \"4\", \"27.27\"], [\"GET_TOTAL_COST\"], [\"RECORD_DELIVERY\", \"402\", \"4\", \"3000\", \"4000\"], [\"REORD_DELIVERY\", \"4\", \"0\", \"3000\"], [\"GET_TOTAL_COST\"]]"
     }
    ],
-   "expectedRaw": "[\"0.00\", \"3.00\"]"
+   "expectedRaw": "[\"0.00\", \"7.58\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"ADD_DRIVER\", \"1\", \"12.00\"], [\"RECORD_DELIVERY\", \"1\", \"0\", \"1800\"], [\"UPDATE_DRIVER_RATE\", \"1\", \"18.00\", \"1000\"], [\"GET_TOTAL_COST\"]]"
+     "rawValue": "[[\"ADD_DRIVER\", \"7\", \"24.00\"], [\"UPDATE_DRIVER_RATE\", \"7\", \"30.00\", \"3600\"], [\"RECORD_DELIVERY\", \"201\", \"7\", \"0\", \"1800\"], [\"RECORD_DELIVERY\", \"202\", \"7\", \"3600\", \"7200\"], [\"PAY_UP_TO\", \"2000\"], [\"GET_UNPAID_COST\"]]"
+    }
+   ],
+   "expectedRaw": "[\"30.00\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[][]",
+     "rawValue": "[[\"ADD_DRIVER\", \"1\", \"12.00\"], [\"RECORD_DELIVERY\", \"101\", \"1\", \"0\", \"1800\"], [\"UPDATE_DRIVER_RATE\", \"1\", \"18.00\", \"1000\"], [\"2000\", \"1\", \"RECORD_DELIVERY\", \"1000\"], [\"GET_TOTAL_COST\"]]"
     }
    ],
    "expectedRaw": "[\"6.00\"]"
@@ -49,20 +59,10 @@
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"RECORD_DELIVERY\", \"1\", \"0\", \"1800\"], [\"GET_UNPAID_COST\"], [\"RECORD_DELIVERY\", \"1\", \"1000\", \"2000\"], [\"ADD_DRIVER\", \"1\", \"12.00\"], [\"GET_TOTAL_COST\"]]"
+     "rawValue": "[[\"ADD_DRIVER\", \"7\", \"24.00\"], [\"UPDATE_DRIVER_RATE\", \"7\", \"30.00\", \"3600\"], [\"RECORD_DELIVERY\", \"201\", \"7\", \"0\", \"1800\"], [\"202\", \"RECORD_DELIVERY\", \"7200\", \"3600\", \"1800\"], [\"GET_TOTAL_COST\"], [\"PAY_UP_TO\", \"2000\"]]"
     }
    ],
-   "expectedRaw": "[\"0.00\", \"0.00\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "operations",
-     "type": "String[][]",
-     "rawValue": "[[\"PAY_UP_TO\", \"2000\"], [\"RECORD_DELIVERY\", \"7\", \"0\", \"1800\"], [\"GET_TOTAL_COST\"], [\"RECORD_DELIVERY\", \"7\", \"3600\", \"7200\"], [\"GET_UNPAID_COST\"], [\"ADD_DRIVER\", \"7\", \"24.00\"], [\"UPDATE_DRIVER_RATE\", \"7\", \"30.00\", \"3600\"]]"
-    }
-   ],
-   "expectedRaw": "[\"0.00\", \"0.00\"]"
+   "expectedRaw": "[\"12.00\"]"
   }
  ]
 }

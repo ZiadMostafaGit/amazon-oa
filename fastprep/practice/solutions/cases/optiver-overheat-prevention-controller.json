@@ -1,30 +1,25 @@
 {
  "problemId": "optiver-overheat-prevention-controller",
- "generatedAt": "2026-09-18T23:33:53",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 9,
+ "generatedAt": "2026-11-10T17:22:21",
+ "from": "reference solution, verified 2026-11-10T17:21:53",
+ "rejected": 4,
  "cases": [
   {
    "inputs": [
     {
      "name": "pooledCooling",
-     "type": "int",
-     "rawValue": "3"
+     "type": "double",
+     "rawValue": "-1.262"
     },
     {
      "name": "coreIds",
-     "type": "int[]",
-     "rawValue": "[]"
+     "type": "String[]",
+     "rawValue": "[\"dog\", \"x\", \"1\"]"
     },
     {
      "name": "activeCooling",
-     "type": "int[]",
-     "rawValue": "[3, -2, 4]"
-    },
-    {
-     "name": "shutdownTemperature",
-     "type": "int",
-     "rawValue": "2"
+     "type": "double[]",
+     "rawValue": "[4.172, 4.846, -5.359, 4.513, -4.397, -5.987, -2.972]"
     },
     {
      "name": "operations",
@@ -33,8 +28,8 @@
     },
     {
      "name": "operationData",
-     "type": "int[][]",
-     "rawValue": "[[-2], [-3, 2, 4, -3, 3]]"
+     "type": "double[][]",
+     "rawValue": "[[-1.722, -2.285, 4.373], [-1.203, -1.806, -5.703, 5.314, 5.923, 3.103]]"
     }
    ],
    "expectedRaw": "[]"
@@ -43,68 +38,88 @@
    "inputs": [
     {
      "name": "pooledCooling",
-     "type": "int",
-     "rawValue": "5"
+     "type": "double",
+     "rawValue": "-1.945"
     },
     {
      "name": "coreIds",
-     "type": "int[]",
-     "rawValue": "[6, -3, -6]"
+     "type": "String[]",
+     "rawValue": "[\"yz\", \"blue\"]"
     },
     {
      "name": "activeCooling",
-     "type": "int[]",
-     "rawValue": "[-5, 3, -6, 1, -3]"
-    },
-    {
-     "name": "shutdownTemperature",
-     "type": "int",
-     "rawValue": "-7"
+     "type": "double[]",
+     "rawValue": "[-2.725, -0.968, 1.427, 2.902]"
     },
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[]"
+     "rawValue": "[\"blue\", \"0\", \"cat\", \"b\"]"
     },
     {
      "name": "operationData",
-     "type": "int[][]",
-     "rawValue": "[[-1, -1, -2], [-1, -1, 6, -2, 1, -6]]"
+     "type": "double[][]",
+     "rawValue": "[[3.1, -1.237], [1.555, 3.717], [3.131]]"
     }
    ],
-   "expectedRaw": "[]"
+   "expectedRaw": "[[], [], []]"
   },
   {
    "inputs": [
     {
      "name": "pooledCooling",
-     "type": "int",
-     "rawValue": "3"
+     "type": "double",
+     "rawValue": "0.0"
     },
     {
      "name": "coreIds",
-     "type": "int[]",
-     "rawValue": "[20]"
+     "type": "String[]",
+     "rawValue": "[\"z\", \"z\"]"
     },
     {
      "name": "activeCooling",
-     "type": "int[]",
-     "rawValue": "[1, 1, 1]"
-    },
-    {
-     "name": "shutdownTemperature",
-     "type": "int",
-     "rawValue": "10"
+     "type": "double[]",
+     "rawValue": "[0.0]"
     },
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"Tick\", \"SetCoreLoad\", \"Tick\", \"SetCoreLoad\"]"
+     "rawValue": "[\"Tick\", \"Tick\", \"SetCoreLoad\", \"Tick\"]"
     },
     {
      "name": "operationData",
-     "type": "int[][]",
-     "rawValue": "[[0, 20, 4]]"
+     "type": "double[][]",
+     "rawValue": "[[4.0], [1000.0, 0.0, 0.0], [1000.0, 0.0, 0.0], [1001.0]]"
+    }
+   ],
+   "expectedRaw": "[[], [], []]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "pooledCooling",
+     "type": "double",
+     "rawValue": "3.523"
+    },
+    {
+     "name": "coreIds",
+     "type": "String[]",
+     "rawValue": "[\"1\", \"abc\", \"bc\"]"
+    },
+    {
+     "name": "activeCooling",
+     "type": "double[]",
+     "rawValue": "[-2.051, 4.534, 4.821]"
+    },
+    {
+     "name": "operations",
+     "type": "String[]",
+     "rawValue": "[\"10\", \"0\", \"0\", \"yz\", \"yz\", \"dog\"]"
+    },
+    {
+     "name": "operationData",
+     "type": "double[][]",
+     "rawValue": "[[-2.998, -2.717]]"
     }
    ],
    "expectedRaw": "[[]]"
@@ -113,33 +128,28 @@
    "inputs": [
     {
      "name": "pooledCooling",
-     "type": "int",
-     "rawValue": "0"
+     "type": "double",
+     "rawValue": "998.735"
     },
     {
      "name": "coreIds",
-     "type": "int[]",
-     "rawValue": "[10, 20, 10]"
+     "type": "String[]",
+     "rawValue": "[\"SetCoreLoad\", \"z\"]"
     },
     {
      "name": "activeCooling",
-     "type": "int[]",
-     "rawValue": "[1, 1, 1]"
-    },
-    {
-     "name": "shutdownTemperature",
-     "type": "int",
-     "rawValue": "10"
+     "type": "double[]",
+     "rawValue": "[0.0, 0.0]"
     },
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"SetCoreLoad\", \"Tick\", \"Tick\", \"SetCoreLoad\"]"
+     "rawValue": "[\"Tick\", \"Tick\", \"Tick\", \"Tick\", \"SetCoreLoad\", \"Tick\"]"
     },
     {
      "name": "operationData",
-     "type": "int[][]",
-     "rawValue": "[[0, 20, 4], [2], [3], [0, 10, 8], [0, 10, 8]]"
+     "type": "double[][]",
+     "rawValue": "[[0.0, 0.0, 2000.0], [1000.0, 0.0, 0.0]]"
     }
    ],
    "expectedRaw": "[[], []]"
@@ -148,71 +158,31 @@
    "inputs": [
     {
      "name": "pooledCooling",
-     "type": "int",
-     "rawValue": "-1"
+     "type": "double",
+     "rawValue": "0.0"
     },
     {
      "name": "coreIds",
-     "type": "int[]",
-     "rawValue": "[-3, -5, 6]"
+     "type": "String[]",
+     "rawValue": "[\"a\", \"a\"]"
     },
     {
      "name": "activeCooling",
-     "type": "int[]",
-     "rawValue": "[-6, -6, 0, -6, -1]"
-    },
-    {
-     "name": "shutdownTemperature",
-     "type": "int",
-     "rawValue": "-3"
+     "type": "double[]",
+     "rawValue": "[100.0]"
     },
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[]"
+     "rawValue": "[\"SetCoreLoad\", \"Tick\", \"Tick\", \"SetCoreLoad\", \"Tick\"]"
     },
     {
      "name": "operationData",
-     "type": "int[][]",
-     "rawValue": "[[-2], [-2, -6, 3, 2, -2]]"
+     "type": "double[][]",
+     "rawValue": "[[0.0, 0.0, 30.0], [1.0], [101.0], [102.0, 0.0, 0.0], [103.0]]"
     }
    ],
-   "expectedRaw": "[]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "pooledCooling",
-     "type": "int",
-     "rawValue": "3"
-    },
-    {
-     "name": "coreIds",
-     "type": "int[]",
-     "rawValue": "[1, 1]"
-    },
-    {
-     "name": "activeCooling",
-     "type": "int[]",
-     "rawValue": "[0, 2]"
-    },
-    {
-     "name": "shutdownTemperature",
-     "type": "int",
-     "rawValue": "3"
-    },
-    {
-     "name": "operations",
-     "type": "String[]",
-     "rawValue": "[\"Tick\", \"SetCoreLoad\", \"Tick\", \"SetCoreLoad\", \"Tick\"]"
-    },
-    {
-     "name": "operationData",
-     "type": "int[][]",
-     "rawValue": "[[3], [3, 1, 10], [4], [0, 1, 6], [4, 1, 4], [3], [1, 1, 0], [1], [5]]"
-    }
-   ],
-   "expectedRaw": "[[], [1], [1]]"
+   "expectedRaw": "[[\"a=cooling\"], [], [\"a=idle\"]]"
   }
  ]
 }

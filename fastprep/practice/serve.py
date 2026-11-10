@@ -33,6 +33,8 @@ import fixes as fixes_mod
 import fpdb
 import images
 import auth
+import bigcases
+import today as today_mod
 import languages
 import progress as progress_mod
 import runner
@@ -118,6 +120,8 @@ def _problem_payload(detail: dict) -> dict:
     detail["progress"] = PROGRESS.get(pid)
     detail["solution"] = solutions_mod.get(pid, detail.get("practiceFormat") or "algorithm",
                                            detail.get("functionName"))
+    if detail["solution"] is not None:
+        detail["solution"]["cpp"] = solutions_mod.get_cpp(pid)
     # the canon topics this problem practises: the tags under the statement
     # link straight into the study space
     detail["studyTopics"] = topics_mod.topics_for(pid)
@@ -292,6 +296,12 @@ class Handler(BaseHTTPRequestHandler):
             return self._json(path_mod.listing(BANK, PROGRESS, fixes_mod, solutions_mod))
         if path == "/api/topics":
             return self._json(topics_mod.listing(PROGRESS, BANK))
+        if path == "/api/today":
+            return self._json(today_mod.today(BANK, PROGRESS))
+        if path == "/api/drill":
+            return self._json(today_mod.drill(BANK, (q.get("exclude") or [""])[0].split(",")))
+        if path == "/api/mock":
+            return self._json(today_mod.mock(BANK, PROGRESS, (q.get("company") or ["Amazon"])[0]))
         if path == "/api/reviews":
             return self._json(topics_mod.reviews(PROGRESS, BANK))
         if path == "/api/mixed":
@@ -433,6 +443,14 @@ class Handler(BaseHTTPRequestHandler):
         if not cases:
             return self._error(400, "this problem declares no inputs to generate")
         out_type = (detail.get("examples") or [{}])[0].get("outputType") or "int"
+        if body.get("language") == "cpp":
+            result = runner.fuzz_cpp(body.get("code") or "", sol["code"], detail, cases)
+            result["inputNames"] = [i.get("name") for i in cases[0]["inputs"]]
+            result["inputTypes"] = [i.get("type") for i in cases[0]["inputs"]]
+            result["sandbox"] = runner.sandbox_kind()
+            result["caveat"] = ("Inputs come from the problem's examples and types, answers from "
+                                "the verified Python reference.")
+            return self._json(result)
         result = runner.run_diff(body.get("code") or "", sol["code"],
                                  detail.get("functionName") or "solve",
                                  cases[0]["inputs"], out_type,
@@ -453,7 +471,10 @@ class Handler(BaseHTTPRequestHandler):
         pid = body.get("problemId")
         if pid and not BANK.detail(pid):
             return self._error(404, "no problem with id %r" % pid)
-        result = runner.run_script(body.get("code") or "")
+        if body.get("language") == "cpp":
+            result = runner.run_cpp_script(body.get("code") or "")
+        else:
+            result = runner.run_script(body.get("code") or "")
         result["sandbox"] = runner.sandbox_kind()
         result["sandboxNote"] = runner.sandbox_note()
         return self._json(result)
@@ -490,6 +511,9 @@ class Handler(BaseHTTPRequestHandler):
             result = runner.run_sql(code, detail.get("tabular") or {})
         elif spec["mode"] in ("python", "cpp"):
             include = (body.get("include") or "all").lower()
+            submit = include == "submit"
+            if submit:
+                include = "all"
             cases = [] if include == "custom" else BANK.runnable_cases(detail)
             if include == "all":
                 out_t = ((detail.get("examples") or [{}])[0] or {}).get("outputType") or "int"
@@ -515,8 +539,13 @@ class Handler(BaseHTTPRequestHandler):
                 result = runner.run_cpp(code, cases, detail)
             else:
                 result = runner.run_python(code, cases, detail.get("functionName") or "solve")
+            if submit and result.get("results") is not None:
+                result["results"] += self._run_big(pid, detail, spec["mode"], code)
+                result["submitted"] = True
             by_id = {str(c["id"]): c for c in cases}
             for r in result.get("results") or []:
+                if r.get("big"):
+                    continue
                 src = by_id.get(str(r.get("id"))) or {}
                 r["custom"] = bool(src.get("custom"))
                 r["generated"] = bool(src.get("generated"))
@@ -543,6 +572,65 @@ class Handler(BaseHTTPRequestHandler):
                           "them does not mean your solution is correct.",
         })
         return self._json(result)
+
+    _BIG: dict = {}
+
+    def _big_cases(self, pid: str, detail: dict) -> list:
+        """Large inputs scaled from the examples, with the verified reference's
+        answer and time. Built on the first Submit, then kept in memory."""
+        if pid in self._BIG:
+            return self._BIG[pid]
+        sol = solutions_mod.get(pid, "algorithm", detail.get("functionName"))
+        out = []
+        if sol and sol.get("verified"):
+            out_t = ((detail.get("examples") or [{}])[0] or {}).get("outputType") or "int"
+            raw = bigcases.build(detail, BANK.runnable_cases(detail))
+            probe = [{"id": "big-%d" % (k + 1), "inputs": inp, "outputType": out_t,
+                      "expectedRaw": None} for k, inp in enumerate(raw)]
+            if probe:
+                ref = runner.run_python(sol["code"], probe, detail.get("functionName") or "solve")
+                for c, r in zip(probe, ref.get("results") or []):
+                    if r.get("error") or r.get("got") is None or (r.get("ms") or 0) > 4000:
+                        continue          # the reference itself balked: the input broke a rule
+                    out.append(dict(c, expectedRaw=r["got"], refMs=r.get("ms") or 0))
+        self._BIG[pid] = out
+        return out
+
+    def _run_big(self, pid: str, detail: dict, mode: str, code: str) -> list:
+        big = self._big_cases(pid, detail)
+        if not big:
+            return []
+        if mode == "cpp":
+            res = runner.run_cpp(code, [dict(c) for c in big], detail)
+        else:
+            res = runner.run_python(code, [dict(c) for c in big], detail.get("functionName") or "solve")
+        got = {str(r.get("id")): r for r in res.get("results") or []}
+        out = []
+        for c in big:
+            n = max((len(i["rawValue"]) for i in c["inputs"]), default=0)
+            limit = max(1000, 3 * c["refMs"]) if mode == "cpp" else max(2000, 5 * c["refMs"])
+            r = got.get(c["id"]) or {}
+            entry = {"id": c["id"], "big": True, "ms": r.get("ms"), "limitMs": round(limit),
+                     "note": "large hidden test (input about %s characters)" % format(n, ",")}
+            if not r or r.get("timeout") or (res.get("timeout") and not r.get("ms")):
+                entry.update(ok=False, error="too slow: it did not finish within the time limit "
+                                             "on a large input. Look for a faster algorithm.")
+            elif r.get("error") and r.get("ms") is None:
+                entry.update(ok=False, error=r["error"][:1500])
+            elif (r.get("ms") or 0) > limit:
+                entry.update(ok=False, error="too slow: %d ms on a large input (limit %d ms; the "
+                                             "reference takes %d ms)" % (r["ms"], limit, c["refMs"]))
+            elif r.get("ok"):
+                entry.update(ok=True)
+            else:
+                # the scaled input may break a rule only the statement states,
+                # so a different answer is shown, not counted against you
+                entry.update(ok=None, error="your answer differs from the reference on this large "
+                                            "input. The input was scaled up automatically and may "
+                                            "break a rule of the statement, so this is not counted; "
+                                            "check it if your solution makes assumptions.")
+            out.append(entry)
+        return out
 
     @staticmethod
     def _progress_counts(total: int) -> dict:

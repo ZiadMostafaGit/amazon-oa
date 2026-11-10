@@ -1,30 +1,21 @@
-# Bucket subtasks by parent id, then emit tasks sorted by (date, id) with their sorted subtasks.
-from typing import List, Optional, Any
+# Bucket subtasks by parent id, then emit tasks sorted by (date, id) with sorted subtasks; last child gets "\- ".
+from typing import List
 
 
-def buildTaskHierarchy(records: List[List[str]]) -> List[str]:
+def printTaskHierarchy(lines: List[str]) -> List[str]:
     tasks = []
     children = {}
-    for rec in records:
-        kind = rec[1]
-        if kind == "task":
-            date, _, task_id, name = rec[0], rec[1], rec[2], rec[3]
-            tasks.append((date, task_id, name))
-        elif kind == "subtask":
-            date, _, sub_id, parent_id, name = rec[0], rec[1], rec[2], rec[3], rec[4]
-            children.setdefault(parent_id, []).append((date, sub_id, name))
-
+    for line in lines:
+        rec = line.split(",")
+        if rec[1] == "task":
+            tasks.append((rec[0], rec[2], rec[3]))
+        else:
+            children.setdefault(rec[3], []).append((rec[0], rec[2], rec[4]))
     tasks.sort(key=lambda t: (t[0], t[1]))
     out = []
-    for date, task_id, name in tasks:
-        out.append("TASK|" + task_id + "|" + name)
-        kids = children.get(task_id)
-        if kids:
-            kids.sort(key=lambda t: (t[0], t[1]))
-            for _, sub_id, sub_name in kids:
-                out.append("SUBTASK|" + sub_id + "|" + sub_name)
+    for _date, task_id, name in tasks:
+        out.append(name)
+        kids = sorted(children.get(task_id, []), key=lambda t: (t[0], t[1]))
+        for k, (_d, _sid, sub_name) in enumerate(kids):
+            out.append(("\\- " if k == len(kids) - 1 else "|- ") + sub_name)
     return out
-
-
-# the bank renamed this problem's entry point
-printTaskHierarchy = buildTaskHierarchy

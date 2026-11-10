@@ -1,68 +1,68 @@
 {
  "problemId": "stripe-account-balance-part1-totals",
- "generatedAt": "2026-09-18T23:33:57",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 1,
+ "generatedAt": "2026-11-10T17:22:22",
+ "from": "reference solution, verified 2026-11-10T17:21:53",
+ "rejected": 3,
  "cases": [
   {
    "inputs": [
     {
      "name": "transactions",
      "type": "String[]",
-     "rawValue": "[\"account_A,-30\", \"account_B,-50\"]"
+     "rawValue": "[\"account_A,-30\", \"account_C,200\", \"account_B,-50\"]"
     }
    ],
-   "expectedRaw": "[]"
+   "expectedRaw": "[\"account_A:-30\", \"account_B:-50\", \"account_C:200\"]"
   },
   {
    "inputs": [
     {
      "name": "transactions",
      "type": "String[]",
-     "rawValue": "[\"account_C,200\", \"account_B,50\", \"account_A,-30\", \"account_B,-50\", \"account_A,100\", \"account_B,-50\"]"
+     "rawValue": "[\"acct_123,500\", \"acct_123,1000\"]"
     }
    ],
-   "expectedRaw": "[\"account_A:70\", \"account_C:200\"]"
+   "expectedRaw": "[\"acct_123:1500\"]"
   },
   {
    "inputs": [
     {
      "name": "transactions",
      "type": "String[]",
-     "rawValue": "[\"account_A,100\", \"account_A,-30\", \"account_C,200\"]"
+     "rawValue": "[\"acct_123,1000\", \"acct_123,500\", \"acct_123,500\", \"acct_321,-400\"]"
     }
    ],
-   "expectedRaw": "[\"account_A:70\", \"account_C:200\"]"
+   "expectedRaw": "[\"acct_123:2000\", \"acct_321:-400\"]"
   },
   {
    "inputs": [
     {
      "name": "transactions",
      "type": "String[]",
-     "rawValue": "[\"account_A,100\", \"account_A,-30\", \"account_C,200\", \"acccount_B,-50\"]"
+     "rawValue": "[\"account_A,100\", \"account_B,50\", \"account_A,-30\", \"account_C,200\"]"
     }
    ],
-   "expectedRaw": "[\"account_A:70\", \"account_C:200\"]"
+   "expectedRaw": "[\"account_A:70\", \"account_B:50\", \"account_C:200\"]"
   },
   {
    "inputs": [
     {
      "name": "transactions",
      "type": "String[]",
-     "rawValue": "[\"account_A,-30\", \"account_B,-50\", \"account_B,50\", \"account_A,100\"]"
+     "rawValue": "[\"acct_123,1000\", \"acct_123,500\", \"acct_321,400\", \"accct_321,-400\"]"
     }
    ],
-   "expectedRaw": "[\"account_A:70\"]"
+   "expectedRaw": "[\"accct_321:-400\", \"acct_123:1500\", \"acct_321:400\"]"
   },
   {
    "inputs": [
     {
      "name": "transactions",
      "type": "String[]",
-     "rawValue": "[\"account_A,100\", \"account_B,50\", \"account_B,-50\", \"account_A,-30\", \"account_C,200\"]"
+     "rawValue": "[\"account_B,50\", \"account_B,-50\", \"account_A,-30\", \"account_D,-25\", \"account_C,200\"]"
     }
    ],
-   "expectedRaw": "[\"account_A:70\", \"account_C:200\"]"
+   "expectedRaw": "[\"account_A:-30\", \"account_C:200\", \"account_D:-25\"]"
   }
  ]
 }

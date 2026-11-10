@@ -1,20 +1,20 @@
 {
  "problemId": "stripe-ordered-action-rules",
- "generatedAt": "2026-09-18T23:33:58",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 3,
+ "generatedAt": "2026-11-10T17:22:22",
+ "from": "reference solution, verified 2026-11-10T17:21:53",
+ "rejected": 15,
  "cases": [
   {
    "inputs": [
     {
      "name": "rules",
      "type": "String[]",
-     "rawValue": "[\"BLOCK if amount>10000\", \"BLOCK if amount>10000\"]"
+     "rawValue": "[\"BLOCK if flagged=true\", \"ACCEPT if \\\"Sand and Stone\\\" == merchant\", \"ACCEPT if \\\"Sand and Stone\\\" == merchant\"]"
     },
     {
      "name": "attributes",
      "type": "String[]",
-     "rawValue": "[\"fraud_flag=false\", \"amount=1500\", \"amount=15000\", \"trusted_partner=true\"]"
+     "rawValue": "[\"flagged=true\"]"
     }
    ],
    "expectedRaw": "\"BLOCK\""
@@ -24,42 +24,12 @@
     {
      "name": "rules",
      "type": "String[]",
-     "rawValue": "[\"BLOCK if fraud_flag=true OR amount>=20000\", \"BLOCK if fraud_flag=true OR amount>=20000\"]"
+     "rawValue": "[\"BLOCK if flagged=true\"]"
     },
     {
      "name": "attributes",
      "type": "String[]",
-     "rawValue": "[\"trusted_partner=true\", \"fraud_flag=false\", \"trusted_partner=true\", \"amount=8000\"]"
-    }
-   ],
-   "expectedRaw": "\"REVIEW\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "rules",
-     "type": "String[]",
-     "rawValue": "[\"ACCEPT if trusted_partner=true\", \"ACCEPTT if trusted_partner=true\", \"BLOCK if amount>10000\"]"
-    },
-    {
-     "name": "attributes",
-     "type": "String[]",
-     "rawValue": "[\"trusted_partner=true\", \"fraud_flag=false\"]"
-    }
-   ],
-   "expectedRaw": "\"ACCEPT\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "rules",
-     "type": "String[]",
-     "rawValue": "[\"BLOCK if amount>100\", \"BLOCK if amount>100\"]"
-    },
-    {
-     "name": "attributes",
-     "type": "String[]",
-     "rawValue": "[\"amount=2200\", \"trusted_partner=true\"]"
+     "rawValue": "[\"flagged=true\", \"flagged=true\"]"
     }
    ],
    "expectedRaw": "\"BLOCK\""
@@ -69,12 +39,12 @@
     {
      "name": "rules",
      "type": "String[]",
-     "rawValue": "[\"ACCEPT if trusted_partner=true\"]"
+     "rawValue": "[\"ACCEPT if trusted_partner=true\", \"amount=15000\"]"
     },
     {
      "name": "attributes",
      "type": "String[]",
-     "rawValue": "[\"trusted_partner=true\", \"trusted_partner=true\"]"
+     "rawValue": "[\"amount=15000\", \"fraud_flag=false\", \"trusted_partner=true\", \"fraud_flag=false\"]"
     }
    ],
    "expectedRaw": "\"ACCEPT\""
@@ -84,12 +54,42 @@
     {
      "name": "rules",
      "type": "String[]",
-     "rawValue": "[\"BLOCK if fraud_flag=true\", \"ACCEPT if trsted_partner=true\", \"BLOCK if fraud_flag=true\", \"BLOCK if amount>10000\", \"ACCEPT if trsted_partner=true\"]"
+     "rawValue": "[\"ACCEPT if \\\"Sand and Stne\\\" == merchant\"]"
     },
     {
      "name": "attributes",
      "type": "String[]",
-     "rawValue": "[\"fraud_flag=false\", \"fraud_flag=false\", \"amount=15000\"]"
+     "rawValue": "[\"merchant=\\\"Sand and Stone\\\"\"]"
+    }
+   ],
+   "expectedRaw": "\"ACCEPT\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "rules",
+     "type": "String[]",
+     "rawValue": "[\"BLOCK if fraud_flag=true\", \"BLOCK if amount>10000\"]"
+    },
+    {
+     "name": "attributes",
+     "type": "String[]",
+     "rawValue": "[\"fraud_flag=fallse\", \"trusted_partner=true\", \"amount=15000\"]"
+    }
+   ],
+   "expectedRaw": "\"BLOCK\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "rules",
+     "type": "String[]",
+     "rawValue": "[\"BLOCK if amount>100\", \"ACCEPT if trusted_partner=true\", \"ACCEPT if trusted_partner=true\"]"
+    },
+    {
+     "name": "attributes",
+     "type": "String[]",
+     "rawValue": "[\"ACCEPT if trusted_partner=true\", \"trusted_partner=true\", \"amount=200\"]"
     }
    ],
    "expectedRaw": "\"BLOCK\""

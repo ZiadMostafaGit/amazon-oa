@@ -1,0 +1,16 @@
+// Prefix and suffix product sweep, no division: ans[i] = product before i * product after i. O(n).
+vector<int> productExceptSelf(vector<int>& nums) {
+    int n = nums.size();
+    vector<int> ans(n, 1);
+    long long pref = 1;
+    for (int i = 0; i < n; i++) {
+        ans[i] = pref;
+        pref *= nums[i];
+    }
+    long long suf = 1;
+    for (int i = n - 1; i >= 0; i--) {
+        ans[i] *= suf;
+        suf *= nums[i];
+    }
+    return ans;
+}

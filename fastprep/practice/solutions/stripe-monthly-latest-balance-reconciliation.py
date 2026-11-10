@@ -1,27 +1,24 @@
-# Hash-map scan: keep the max-endDate row per bank/account within the month for each input, then join.
-from typing import List, Optional, Any
+# Hash-map join on (bank, account) for rows whose endDate falls in the target month; label Match / Not Match.
+from typing import List
 
 
-def _latest_in_month(rows: List[str], month: str):
-    best = {}
+def _in_month(rows: List[str], month: str):
+    out = {}
     for row in rows:
-        bank, account, end_date, balance = row.split(",")
-        if not end_date.startswith(month + "-"):
+        bank, account, _start, end_date, balance = row.split(",")
+        if end_date[:7] != month:
             continue
-        key = (bank, account)
-        prev = best.get(key)
-        if prev is None or end_date > prev[0]:
-            best[key] = (end_date, balance)
-    return best
+        out[(bank, account)] = (end_date, balance)
+    return out
 
 
 def reconcileMonthlyBalances(primaryRows: List[str], comparisonRows: List[str], month: str) -> List[str]:
-    primary = _latest_in_month(primaryRows, month)
-    comparison = _latest_in_month(comparisonRows, month)
+    primary = _in_month(primaryRows, month)
+    comparison = _in_month(comparisonRows, month)
     out = []
-    for (bank, account) in sorted(primary):
-        end_date, balance = primary[(bank, account)]
-        other = comparison.get((bank, account))
+    for key in sorted(primary):
+        end_date, balance = primary[key]
+        other = comparison.get(key)
         matched = other is not None and int(other[1]) == int(balance)
-        out.append("%s,%s,%s,%s,%s" % (bank, account, end_date, balance, "MATCH" if matched else "NOT_MATCH"))
+        out.append("%s,%s,%s,%s,%s" % (key[0], key[1], end_date, balance, "Match" if matched else "Not Match"))
     return out

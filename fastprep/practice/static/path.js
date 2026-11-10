@@ -15,6 +15,7 @@ const Path = {
   async show() {
     if (state.studyOpen) Study.close();
     if (state.finderOpen) Finder.close();
+    if (state.todayOpen) Today.close();
     state.pathOpen = true;
     $('#pathView').hidden = false;
     $('#workspace').hidden = true;

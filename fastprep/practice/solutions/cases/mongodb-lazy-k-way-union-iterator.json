@@ -1,98 +1,128 @@
 {
  "problemId": "mongodb-lazy-k-way-union-iterator",
- "generatedAt": "2026-09-18T23:33:51",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-10T17:22:21",
+ "from": "reference solution, verified 2026-11-10T17:21:53",
  "rejected": 0,
  "cases": [
   {
    "inputs": [
     {
      "name": "sortedIterators",
-     "type": "int[][]",
-     "rawValue": "[[2, 6, 8, 3], [2, 3, 8]]"
+     "type": "String[][]",
+     "rawValue": "[[\"apple\", \"banana\", \"zoo\", \"tree\"], [\"apple\", \"tree\", \"zoo\"]]"
     },
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"next\", \"next\", \"next\", \"has_next\", \"has_next\"]"
+     "rawValue": "[\"next\", \"next\", \"next\", \"next\", \"next\", \"next\"]"
+    },
+    {
+     "name": "valueType",
+     "type": "String",
+     "rawValue": "\"next\""
     }
    ],
-   "expectedRaw": "[\"2\", \"2\", \"3\", \"true\", \"true\"]"
+   "expectedRaw": "[\"apple\", \"banana\", \"tree\", \"zoo\", \"tree\", \"zoo\"]"
   },
   {
    "inputs": [
     {
      "name": "sortedIterators",
-     "type": "int[][]",
-     "rawValue": "[[1, 1, 9], [1, 1, 2]]"
+     "type": "String[][]",
+     "rawValue": "[[\"1\", \"2\", \"3\"], [], [\"1\", \"2\", \"3\"]]"
     },
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"next\", \"next\", \"next\", \"next\", \"next\", \"has_next\", \"next\", \"next\"]"
+     "rawValue": "[\"next\", \"2\", \"next\"]"
+    },
+    {
+     "name": "valueType",
+     "type": "String",
+     "rawValue": "\"2\""
     }
    ],
-   "expectedRaw": "[\"1\", \"1\", \"1\", \"1\", \"2\", \"true\", \"9\", \"ERROR_EXHAUSTED\"]"
+   "expectedRaw": "[\"1\", \"2\", \"3\"]"
   },
   {
    "inputs": [
     {
      "name": "sortedIterators",
-     "type": "int[][]",
-     "rawValue": "[[5, 1]]"
+     "type": "String[][]",
+     "rawValue": "[[\"1\", \"cat\", \"red\", \"abc\", \"dog\"]]"
     },
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[]"
+     "rawValue": "[\"abc\", \"a\", \"ab\", \"a\", \"abc\"]"
+    },
+    {
+     "name": "valueType",
+     "type": "String",
+     "rawValue": "\"cat\""
     }
    ],
-   "expectedRaw": "[]"
+   "expectedRaw": "[\"1\", \"cat\", \"red\", \"abc\", \"dog\"]"
   },
   {
    "inputs": [
     {
      "name": "sortedIterators",
-     "type": "int[][]",
-     "rawValue": "[[2, 3, 8], [2, 3, 8]]"
+     "type": "String[][]",
+     "rawValue": "[[\"2\", \"1\", \"2\", \"3\"], []]"
     },
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"has_next\", \"next\", \"has_next\", \"has_next\", \"next\"]"
+     "rawValue": "[\"next\"]"
+    },
+    {
+     "name": "valueType",
+     "type": "String",
+     "rawValue": "\"2\""
     }
    ],
-   "expectedRaw": "[\"true\", \"2\", \"true\", \"true\", \"2\"]"
+   "expectedRaw": "[\"2\"]"
   },
   {
    "inputs": [
     {
      "name": "sortedIterators",
-     "type": "int[][]",
-     "rawValue": "[[], [1, 2], [1, 1, 9]]"
+     "type": "String[][]",
+     "rawValue": "[[\"1\", \"2\", \"3\"], [], []]"
     },
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"next\", \"next\", \"next\", \"next\", \"next\", \"has_next\", \"next\", \"has_next\", \"next\"]"
+     "rawValue": "[\"next\", \"next\"]"
+    },
+    {
+     "name": "valueType",
+     "type": "String",
+     "rawValue": "\"next\""
     }
    ],
-   "expectedRaw": "[\"1\", \"1\", \"1\", \"2\", \"9\", \"false\", \"ERROR_EXHAUSTED\", \"false\", \"ERROR_EXHAUSTED\"]"
+   "expectedRaw": "[\"1\", \"2\"]"
   },
   {
    "inputs": [
     {
      "name": "sortedIterators",
-     "type": "int[][]",
-     "rawValue": "[[]]"
+     "type": "String[][]",
+     "rawValue": "[[\"yz\", \"ab\", \"ab\", \"ab\"]]"
     },
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"next\", \"next\", \"next\", \"next\", \"next\", \"has_next\", \"next\", \"next\"]"
+     "rawValue": "[\"bc\"]"
+    },
+    {
+     "name": "valueType",
+     "type": "String",
+     "rawValue": "\"abc\""
     }
    ],
-   "expectedRaw": "[\"ERROR_EXHAUSTED\", \"ERROR_EXHAUSTED\", \"ERROR_EXHAUSTED\", \"ERROR_EXHAUSTED\", \"ERROR_EXHAUSTED\", \"false\", \"ERROR_EXHAUSTED\", \"ERROR_EXHAUSTED\"]"
+   "expectedRaw": "[\"yz\"]"
   }
  ]
 }

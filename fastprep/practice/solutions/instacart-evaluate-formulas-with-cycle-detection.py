@@ -1,62 +1,70 @@
-# Kahn topological sort over the reference graph; leftover nodes mean a cycle.
-from typing import List
-from collections import deque
+# Iterative DFS over the target's dependency closure (cycle/undefined -> ""), then post-order evaluation checking all definitions agree.
+from typing import List, Optional, Any
 
 
-def evaluateFormulas(formulas: List[str]) -> List[str]:
-    names = []
-    base = {}
-    deps = {}       # name -> list of (sign, dep_name)
-    dependents = {} # dep_name -> list of names depending on it
-    indeg = {}
-
+def evaluateFormulas(formulas: List[str], target: str) -> str:
+    defs = {}  # name -> list of rhs token lists
     for line in formulas:
-        tok = line.split()
-        name = tok[0]
-        names.append(name)
-        b = 0
-        dl = []
-        sign = 1
-        i = 2
-        while i < len(tok):
-            t = tok[i]
-            if t == '+':
-                sign = 1
-            elif t == '-':
-                sign = -1
-            else:
-                neg = t[0] == '-'
-                body = t[1:] if (neg or t[0] == '+') else t
-                if body.isdigit():
-                    b += sign * int(t)
-                else:
-                    dl.append((sign, t))
-                sign = 1
-            i += 1
-        base[name] = b
-        deps[name] = dl
-        indeg[name] = len(dl)
-        dependents.setdefault(name, [])
+        tok = line.split(" ")
+        defs.setdefault(tok[0], []).append(tok[2:])
 
-    for name, dl in deps.items():
-        for _, d in dl:
-            dependents.setdefault(d, []).append(name)
+    def is_lit(t):
+        b = t[1:] if t[0] == "-" else t
+        return b.isdigit()
+
+    refs = {}
+
+    def get_refs(name):
+        r = refs.get(name)
+        if r is None:
+            seen = []
+            s = set()
+            for rhs in defs[name]:
+                for i in range(0, len(rhs), 2):
+                    t = rhs[i]
+                    if not is_lit(t) and t not in s:
+                        s.add(t)
+                        seen.append(t)
+            r = refs[name] = seen
+        return r
+
+    if target not in defs:
+        return ""
+    color = {target: 1}
+    order = []
+    stack = [(target, 0)]
+    while stack:
+        node, idx = stack[-1]
+        rs = get_refs(node)
+        if idx < len(rs):
+            stack[-1] = (node, idx + 1)
+            d = rs[idx]
+            c = color.get(d, 0)
+            if c == 1:
+                return ""
+            if c == 0:
+                if d not in defs:
+                    return ""
+                color[d] = 1
+                stack.append((d, 0))
+        else:
+            color[node] = 2
+            order.append(node)
+            stack.pop()
 
     value = {}
-    q = deque(n for n in names if indeg[n] == 0)
-    done = 0
-    while q:
-        n = q.popleft()
-        v = base[n]
-        for sign, d in deps[n]:
-            v += sign * value[d]
-        value[n] = v
-        done += 1
-        for p in dependents.get(n, ()):
-            indeg[p] -= 1
-            if indeg[p] == 0:
-                q.append(p)
-
-    if done != len(names):
-        return ["CYCLE"]
-    return [n + "=" + str(value[n]) for n in names]
+    for name in order:
+        v0 = None
+        for rhs in defs[name]:
+            t = rhs[0]
+            acc = int(t) if is_lit(t) else value[t]
+            for i in range(1, len(rhs), 2):
+                t = rhs[i + 1]
+                x = int(t) if is_lit(t) else value[t]
+                acc = acc + x if rhs[i] == "+" else acc - x
+            if v0 is None:
+                v0 = acc
+            elif v0 != acc:
+                return ""
+        value[name] = v0
+    return str(value[target])

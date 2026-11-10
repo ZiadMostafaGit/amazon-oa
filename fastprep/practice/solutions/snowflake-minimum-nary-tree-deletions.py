@@ -1,4 +1,4 @@
-# Iterative BFS from the root to compute each node's depth; delete exactly the nodes deeper than k.
+# Post-order subtree heights (BFS order reversed); delete exactly the non-root nodes whose subtree height is at least k.
 from typing import List, Optional, Any
 
 
@@ -8,14 +8,14 @@ def minimumDepthDeletions(parent: List[int], k: int) -> List[int]:
     for i, p in enumerate(parent):
         children[p].append(i + 2)
 
-    depth = [0] * (n + 1)
-    depth[1] = 1
-    stack = [1]
-    while stack:
-        node = stack.pop()
-        d = depth[node] + 1
-        for child in children[node]:
-            depth[child] = d
-            stack.append(child)
+    order = [1]
+    for node in order:
+        order.extend(children[node])
 
-    return [node for node in range(2, n + 1) if depth[node] > k]
+    height = [1] * (n + 1)
+    for node in reversed(order):
+        for c in children[node]:
+            if height[c] + 1 > height[node]:
+                height[node] = height[c] + 1
+
+    return [v for v in range(2, n + 1) if height[v] >= k]

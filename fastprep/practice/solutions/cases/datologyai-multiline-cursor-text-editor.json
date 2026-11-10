@@ -1,8 +1,8 @@
 {
  "problemId": "datologyai-multiline-cursor-text-editor",
- "generatedAt": "2026-09-18T23:33:38",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-10T17:22:21",
+ "from": "reference solution, verified 2026-11-10T17:21:53",
+ "rejected": 1,
  "cases": [
   {
    "inputs": [
@@ -19,30 +19,40 @@
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"INSERT\", \"abc\"], [\"LEFT\"], [\"NEWLINE\"], [\"INSERT\", \"x\"], [\"PRINT\"], [\"NEWLINE\", \"NEWLINE\"], [\"INSERT\", \"x\"], [\"INSERT\", \"z\"]]"
+     "rawValue": "[[\"STR\"], [\"UP\"], [\"STR\"], [\"PRINT\"], [\"STR\"], [\"INSERT\", \"abcd\"], [\"STR\"], [\"INSERT\", \"x\"], [\"LEFT\"], [\"RIGHT\"], [\"STR\"], [\"NEWLINE\"], [\"DOWN\"], [\"LEFT\"]]"
     }
    ],
-   "expectedRaw": "[[\"ab\", \"xc\"]]"
+   "expectedRaw": "[[\"|\"], [\"|\"], [\"\"], [\"|\"], [\"abcd|\"], [\"abcdx|\"]]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"INSERT\", \"abc\"], [\"PRINT\"], [\"PRINT\"], [\"INSERT\", \"z\"], [\"PRINT\"], [\"INSERT\", \"x\"], [\"LEFT\"], [\"NEWLINE\"], [\"UP\"]]"
+     "rawValue": "[[\"NEWLINE\"], [\"INSERT\", \"x\"], [\"NEWLINE\"], [\"INSERT\", \"wxyz\"], [\"UP\"], [\"UP\"], [\"INSERT\", \"q\"], [\"PRINT\"]]"
     }
    ],
-   "expectedRaw": "[[\"abc\"], [\"abc\"], [\"abcz\"]]"
+   "expectedRaw": "[[\"q\", \"x\", \"wxyz\"]]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"INSERT\", \"abc\"], [\"LEFT\"], [\"INSERT\", \"x\"], [\"NEWLINE\", \"NEWLINE\", \"NEWLINE\"], [\"UP\"], [\"INSERT\", \"z\"], [\"PRINT\"]]"
+     "rawValue": "[[\"UP\"], [\"INSERT\", \"x\"], [\"NEWLINE\"], [\"PRINT\"], [\"NEWLINE\"], [\"UP\"], [\"INSERT\", \"abcd\"], [\"INSERT\", \"q\"]]"
     }
    ],
-   "expectedRaw": "[[\"zabx\", \"c\"]]"
+   "expectedRaw": "[[\"x\", \"\"]]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[][]",
+     "rawValue": "[[\"1\", \"0\", \"abc\", \"red\"]]"
+    }
+   ],
+   "expectedRaw": "[]"
   },
   {
    "inputs": [
@@ -53,16 +63,6 @@
     }
    ],
    "expectedRaw": "[]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "operations",
-     "type": "String[][]",
-     "rawValue": "[[\"LEFT\"], [\"NEWLINE\"], [\"INSERT\", \"x\"], [\"PRINT\"], [\"UP\"], [\"INSERT\", \"z\"], [\"PRINT\"], [\"INSERT\", \"z\"]]"
-    }
-   ],
-   "expectedRaw": "[[\"\", \"x\"], [\"z\", \"x\"]]"
   }
  ]
 }

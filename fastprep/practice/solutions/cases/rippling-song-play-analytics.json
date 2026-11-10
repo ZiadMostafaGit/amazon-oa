@@ -1,68 +1,68 @@
 {
  "problemId": "rippling-song-play-analytics",
- "generatedAt": "2026-09-18T23:33:55",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 2,
+ "generatedAt": "2026-11-10T17:22:21",
+ "from": "reference solution, verified 2026-11-10T17:21:53",
+ "rejected": 1,
  "cases": [
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"ADD_SONG\", \"Song A\"], [\"ADD_SONG\", \"Song C\"], [\"PLAY\", \"1\", \"u2\"], [\"PLAY\", \"2\", \"u1\"], [\"ANALYTICS\"], [\"RECENT\", \"u1\", \"3\"]]"
+     "rawValue": "[[\"ADD_SONG\", \"Song A\"], [\"ADD_SONG\", \"Song C\"], [\"PLAY\", \"1\", \"u2\"], [\"PLAY\", \"2\", \"u1\"], [\"PLAY\", \"2\", \"u1\"], [\"PLAY\", \"99\", \"u3\"], [\"RECENT\", \"u1\", \"3\"]]"
     }
    ],
-   "expectedRaw": "[[\"1\"], [\"2\"], [\"Song A(1)\", \"Song C(1)\"], [\"Song C\"]]"
+   "expectedRaw": "[[\"1\"], [\"2\"], [\"Error: Song ID 99 does not exist.\"], [\"Song C\"]]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"ADD_SONG\", \"Song A\"], [\"ADD_SONG\", \"Song B\"], [\"ADD_SONG\", \"Song C\"], [\"PLAY\", \"1\", \"u1\"], [\"PLAY\", \"1\", \"u2\"], [\"3\", \"u1\", \"2\", \"u1\"], [\"PLAY\", \"1\", \"u1\"], [\"PLAY\", \"2\", \"u1\"], [\"ADD_SONG\", \"Song B\"], [\"ANALYTICS\"], [\"RECENT\", \"u1\", \"3\"]]"
+     "rawValue": "[[\"PLAY\", \"1\", \"u2\"], [\"ANALYTICS\"], [\"ADD_SONG\", \"Song A\"], [\"PLAY\", \"2\", \"u1\"], [\"ADD_SONG\", \"Song B\"], [\"RECENT\", \"u1\", \"3\"], [\"PLAY\", \"1\", \"u2\"], [\"PLAY\", \"99\", \"u3\"], [\"ADD_SONG\", \"Song C\"], [\"PLAY\", \"1\", \"u1\"], [\"RECENT\", \"u1\", \"3\"], [\"PLAY\", \"2\", \"u1\"]]"
     }
    ],
-   "expectedRaw": "[[\"1\"], [\"2\"], [\"3\"], [\"4\"], [\"Song A(2)\", \"Song B(1)\", \"Song B(0)\", \"Song C(0)\"], [\"Song B\", \"Song A\"]]"
+   "expectedRaw": "[[\"Error: Song ID 1 does not exist.\"], [], [\"1\"], [\"Error: Song ID 2 does not exist.\"], [\"2\"], [], [\"Error: Song ID 99 does not exist.\"], [\"3\"], [\"Song A\"]]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"ADD_SONG\", \"Song B\"], [\"ADD_SONG\", \"Song C\"], [\"PLAY\", \"1\", \"u1\"], [\"PLAY\", \"1\", \"u2\"], [\"PLAY\", \"2\", \"u1\"], [\"PLAY\", \"2\", \"u1\"], [\"ANALYTICS\"], [\"RECENT\", \"u1\", \"3\"]]"
+     "rawValue": "[[\"ADD_SONG\", \"Song A\"], [\"ADD_SONG\", \"Song B\"], [\"ADD_SONG\", \"Song C\"], [\"PLAY\", \"1\", \"u1\"], [\"PLAY\", \"1\", \"u2\"], [\"PLAY\", \"2\", \"u1\"], [\"PLAY\", \"2\", \"u1\"], [\"PLAY\", \"99\", \"u3\"]]"
     }
    ],
-   "expectedRaw": "[[\"1\"], [\"2\"], [\"Song B(2)\", \"Song C(1)\"], [\"Song C\", \"Song B\"]]"
+   "expectedRaw": "[[\"1\"], [\"2\"], [\"3\"], [\"Error: Song ID 99 does not exist.\"]]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"ADD_SONG\", \"Song A\"], [\"ADD_SONG\", \"Song B\"], [\"ADD_SONG\", \"Song C\"], [\"PLAY\", \"1\", \"u1\"], [\"PLAY\", \"1\", \"u2\"], [\"PLAY\", \"2\", \"u1\"], [\"PLAY\", \"2\", \"u1\"], [\"Song B\"]]"
+     "rawValue": "[[\"ADD_SONG\", \"Song B\", \"ADD_SONG\"], [\"ADD_SONG\", \"Song C\"], [\"PLAY\", \"1\", \"u1\"], [\"PLAY\", \"1\", \"u2\"], [\"PLAY\", \"2\", \"u1\"], [\"PLAY\", \"2\", \"u1\"], [\"PLAY\", \"99\", \"u3\"], [\"PLAY\", \"2\", \"u1\"], [\"ANALYTICS\"], [\"RECENT\", \"u1\", \"3\"]]"
     }
    ],
-   "expectedRaw": "[[\"1\"], [\"2\"], [\"3\"]]"
+   "expectedRaw": "[[\"1\"], [\"2\"], [\"Error: Song ID 99 does not exist.\"], [\"Song B(2)\", \"Song C(1)\"], [\"Song C\", \"Song B\"]]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"ADD_SONG\", \"Song A\"], [\"Song B\", \"ADD_SONG\", \"Song B\"], [\"ADD_SONG\", \"Song C\"], [\"PLAY\", \"1\", \"u1\"], [\"PLAY\", \"1\", \"u2\"], [\"PLAY\", \"2\", \"u1\"], [\"PLAY\", \"2\", \"u1\"], [\"ANALYTICS\"], [\"RECENT\", \"u1\", \"3\"]]"
+     "rawValue": "[[\"PLAY\", \"2\", \"u1\"], [\"RECENT\", \"u1\", \"3\"], [\"ANALYTICS\"], [\"PLAY\", \"1\", \"u2\"], [\"ADD_SONG\", \"Song B\"], [\"ADD_SONG\", \"Song A\"], [\"PLAY\", \"99\", \"u3\"], [\"PLAY\", \"2\", \"u1\"], [\"ADD_SONG\", \"Song C\"]]"
     }
    ],
-   "expectedRaw": "[[\"1\"], [\"2\"], [\"Song A(2)\", \"Song C(1)\"], [\"Song C\", \"Song A\"]]"
+   "expectedRaw": "[[\"Error: Song ID 2 does not exist.\"], [], [], [\"Error: Song ID 1 does not exist.\"], [\"1\"], [\"2\"], [\"Error: Song ID 99 does not exist.\"], [\"3\"]]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[]"
+     "rawValue": "[[\"ADD_SONG\", \"Song A\"], [\"ADD_SONG\", \"Song B\"], [\"ADD_SONG\", \"Song C\"], [\"ANALYTICS\"], [\"PLAY\", \"1\", \"u1\"], [\"PLAY\", \"1\", \"u2\"], [\"PLAY\", \"2\", \"u1\"], [\"PLAY\", \"2\", \"u1\"], [\"PLAY\", \"99\", \"u3\"], [\"ANALYTICS\"], [\"RECENT\", \"u1\", \"3\"]]"
     }
    ],
-   "expectedRaw": "[]"
+   "expectedRaw": "[[\"1\"], [\"2\"], [\"3\"], [\"Song A(0)\", \"Song B(0)\", \"Song C(0)\"], [\"Error: Song ID 99 does not exist.\"], [\"Song A(2)\", \"Song B(1)\", \"Song C(0)\"], [\"Song B\", \"Song A\"]]"
   }
  ]
 }
