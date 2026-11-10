@@ -1,0 +1,18 @@
+{
+  "statement": "<p>You are given a list of intervals, each <code>[start, end]</code> with <code>start &le; end</code>. First merge all overlapping intervals, exactly as in Merge Intervals: two intervals overlap if one starts at or before the other ends (so <code>[1, 3]</code> and <code>[3, 6]</code> merge into <code>[1, 6]</code>).</p><p>Sort the merged intervals by start. For each pair of neighbours, the gap is <code>start of the later one - end of the earlier one</code>. Return the <b>smallest</b> such gap. If merging leaves only one interval (there is no gap), return <code>0</code>.</p><p><b>Worked example:</b> <code>intervals = [[1, 4], [2, 5], [8, 11]]</code>. <code>[1, 4]</code> and <code>[2, 5]</code> overlap and merge into <code>[1, 5]</code>; <code>[8, 11]</code> stays. The only gap is 8 - 5 = <code>3</code>.</p>",
+  "constraints": "<ul><li>1 &le; N &le; about 10^5</li><li>0 &le; start &le; end &le; 10^9</li></ul>",
+  "pattern": "intervals",
+  "why": "This is Merge Intervals with one extra pass: after sorting by start, a single sweep merges any interval that starts no later than the current merged end, and the gaps between consecutive merged blocks are then just next.start - prev.end.",
+  "hints": [
+    "Start by solving plain Merge Intervals. What order makes merging a single pass?",
+    "Sort by start. Keep the last merged interval; if the next one starts at or before its end, extend the end (to the max of both ends), otherwise begin a new block.",
+    "After merging, return min(merged[i].start - merged[i-1].end) over neighbours, or 0 if there is one block. O(N log N)."
+  ],
+  "pitfalls": [
+    "When merging, keep the larger end: [1, 10] then [2, 3] must stay [1, 10].",
+    "Intervals that only touch (end == next start) merge, so a gap of 0 never appears between merged blocks.",
+    "Input is not sorted; compute gaps only after sorting and merging."
+  ],
+  "by": "claude",
+  "at": "2026-11-10"
+}

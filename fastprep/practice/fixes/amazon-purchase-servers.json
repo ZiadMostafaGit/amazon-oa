@@ -1,0 +1,19 @@
+{
+  "statement": "<p>There are <code>n</code> servers. Server <code>i</code> has computational power <code>power[i]</code> (called efficiency in the original) and costs <code>cost[i]</code> credits, where every <code>cost[i]</code> is either <code>1</code> or <code>2</code>. Each server can be bought at most once.</p><p>Choose a set of servers whose total power is at least <code>target</code> (called <code>k</code> in the original) and whose total cost is as small as possible. Return that minimum cost, or <code>-1</code> if even buying every server does not reach <code>target</code>. If <code>target &lt;= 0</code>, buying nothing works and the answer is 0.</p><p><b>Worked example:</b> <code>power = [4,4,6,7]</code>, <code>cost = [1,1,2,2]</code>, <code>target = 7</code>. No single server reaches 7 for cost 1 (the cost-1 servers have power 4). Cost 2 can buy both cost-1 servers (4 + 4 = 8 &gt;= 7) or the power-7 server alone; both reach 7. So the answer is <code>2</code>.</p>",
+  "constraints": "<ul><li><code>1 &lt;= n &lt;= 10^5</code>, <code>power.length == cost.length == n</code></li><li><code>1 &lt;= power[i] &lt;= 10^9</code></li><li><code>cost[i]</code> is 1 or 2</li><li><code>1 &lt;= target &lt;= 10^14</code></li></ul>",
+  "pattern": "greedy",
+  "why": "Within each cost class you always prefer the most powerful servers, so any optimal purchase is the top a cost-1 servers plus the top b cost-2 servers. With prefix sums of each class sorted descending, trying every a and binary searching the smallest sufficient b finds the optimum.",
+  "hints": [
+    "Suppose you decided to buy exactly a servers that cost 1. Which a should they be?",
+    "The a most powerful ones. The same holds for cost-2 servers, so the only real decision is the pair of counts (a, b). Prefix sums of each class sorted in decreasing order give the power of any such choice in O(1).",
+    "Sort both classes descending and build prefix sums P1, P2. For each a from 0 to |ones|, the remaining need is target - P1[a]; find the smallest b with P2[b] >= need by binary search and minimise a + 2b. If P1[last] + P2[last] < target return -1. O(n log n)."
+  ],
+  "pitfalls": [
+    "Greedy by power per credit fails: one cost-2 server can beat two cost-1 servers or vice versa depending on what is left to cover.",
+    "Return -1 only when the total power of all servers is below target.",
+    "a = 0 (only cost-2 servers) and b = 0 (only cost-1 servers) must both be considered.",
+    "Sums of power can exceed 32-bit range."
+  ],
+  "by": "claude",
+  "at": "2026-11-10"
+}

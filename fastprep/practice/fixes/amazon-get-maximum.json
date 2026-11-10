@@ -1,0 +1,17 @@
+{
+  "statement": "<p>There are <code>n</code> piles of products; pile <code>i</code> holds <code>numProducts[i]</code> products. Choose one contiguous subarray of piles <code>[l..r]</code> and pick <code>x_i</code> products from each pile <code>i</code> in it, where</p><ul><li><code>0 &le; x_i &le; numProducts[i]</code>, and</li><li>the amounts are strictly increasing from left to right: <code>x_l &lt; x_{l+1} &lt; ... &lt; x_r</code>.</li></ul><p>Return the maximum total number of products you can pick.</p><p><b>Worked example:</b> <code>numProducts = [2, 9, 4, 7, 5, 2]</code>. Ending at pile 4 (value 7, 1-based), go left: pile 3 can give at most min(4, 7-1) = 4, pile 2 at most min(9, 4-1) = 3, pile 1 at most min(2, 3-1) = 2. Total 2 + 3 + 4 + 7 = <code>16</code>. Ending at pile 5 (value 5) gives 1 + 2 + 3 + 4 + 5 = 15, and ending at pile 2 gives 2 + 9 = 11. The best is 16.</p>",
+  "pattern": "monotonic-stack",
+  "why": "Fix the right end r and take all of pile r; walking left, each pile gives min(its size, previous - 1). With c[i] = a[i] - i, the run back from r is a straight staircase until the previous index j with c[j] < c[r], and from j on it is exactly the best answer ending at j. A monotonic stack finds that j for every r, giving dp[r] = dp[j] + an arithmetic series in O(n).",
+  "hints": [
+    "Fix the last pile of the subarray. How many products should you take from it, and from the pile just before it?",
+    "Ending at r, take a[r]; going left each pile gives min(a[i], next - 1), stopping at 0. The staircase a[r], a[r]-1, ... continues until you hit a pile i whose a[i] - i is smaller than a[r] - r; from there it equals the best plan ending at i.",
+    "Keep a stack of indices with increasing a[i] - i. For each r pop while a[top]-top >= a[r]-r; then dp[r] = (arithmetic sum of a[r] down over indices (j, r], clipped at 1) + dp[j]. Answer max dp. O(n); an O(n^2) walk also passes n = 5000."
+  ],
+  "pitfalls": [
+    "The staircase must stop at 1: when a[r] is smaller than the run length, the leftmost piles contribute nothing.",
+    "Strictly increasing: equal amounts on adjacent piles are not allowed, so each step left subtracts at least 1.",
+    "Totals reach about 5000 * 10^9; use 64-bit integers outside Python."
+  ],
+  "by": "claude",
+  "at": "2026-11-10"
+}

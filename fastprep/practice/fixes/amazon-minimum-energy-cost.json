@@ -1,0 +1,18 @@
+{
+  "statement": "<p>There are <code>N</code> bags in a row with weights <code>weights[0..N-1]</code>. One at a time, you remove either the current <b>leftmost</b> bag or the current <b>rightmost</b> bag until none remain.</p><ul><li>Taking a bag of weight <code>w</code> from the left costs <code>w * X</code>; from the right costs <code>w * Y</code>.</li><li>If a take is from the same side as the <b>immediately previous</b> take, add <code>El</code> (two lefts in a row) or <code>Er</code> (two rights in a row). The first take never pays this extra.</li></ul><p>Return the minimum total energy needed to collect all the bags.</p><p><b>Worked example:</b> <code>weights = [42, 3, 99]</code>, <code>X = 4</code>, <code>Y = 4</code>, <code>El = 19</code>, <code>Er = 1</code>. Take left (42, cost 168), right (99, cost 396), left (3, cost 12): sides alternate, so no extra. Total <code>576</code>. Since X = Y every bag costs 4 * weight anyway, and 4 * 144 = 576 cannot be beaten.</p>",
+  "constraints": "<ul><li>1 &le; N &le; about 10^5</li><li>1 &le; weights[i] &le; 100</li><li>1 &le; X, Y &le; 100; 1 &le; El, Er &le; 10^4</li></ul>",
+  "pattern": "prefix-sums",
+  "why": "Whatever the order, the bags taken from the left are a prefix and those from the right are the complementary suffix, so the weight cost depends only on k = number of left takes. Given k, the best order alternates sides as long as possible, and only the surplus of the bigger side forces repeats: max(0, |k - (N-k)| - 1) penalties. Try every k with a running prefix sum.",
+  "hints": [
+    "If you took exactly k bags from the left in total, which bags were they?",
+    "They are always the first k bags; the rest come from the right. So the weight cost is X * prefix(k) + Y * (total - prefix(k)), independent of the order. The order only affects the same-side penalties.",
+    "For each k in 0..N: cost = X*pre[k] + Y*(total - pre[k]) + (k - r - 1)*El if k > r + 1, or (r - k - 1)*Er if r > k + 1, where r = N - k. Take the minimum. O(N)."
+  ],
+  "pitfalls": [
+    "With k = r + 1 you can alternate perfectly (start and end on the left), so there is no penalty.",
+    "Taking all bags from one side pays the penalty N - 1 times, not N.",
+    "A greedy that picks the cheaper end each step is wrong; consider every split."
+  ],
+  "by": "claude",
+  "at": "2026-11-10"
+}

@@ -1,0 +1,68 @@
+{
+ "problemId": "amazon-find-minimum-machines-size",
+ "generatedAt": "2026-11-10T15:26:05",
+ "from": "reference solution, verified 2026-11-10T15:25:39",
+ "rejected": 0,
+ "cases": [
+  {
+   "inputs": [
+    {
+     "name": "machineCapacity",
+     "type": "int[]",
+     "rawValue": "[2, 1]"
+    }
+   ],
+   "expectedRaw": "2"
+  },
+  {
+   "inputs": [
+    {
+     "name": "machineCapacity",
+     "type": "int[]",
+     "rawValue": "[1, 2, 2, 1, 1, 1]"
+    }
+   ],
+   "expectedRaw": "3"
+  },
+  {
+   "inputs": [
+    {
+     "name": "machineCapacity",
+     "type": "int[]",
+     "rawValue": "[2, 2, 1, 1]"
+    }
+   ],
+   "expectedRaw": "2"
+  },
+  {
+   "inputs": [
+    {
+     "name": "machineCapacity",
+     "type": "int[]",
+     "rawValue": "[1, 2, -2]"
+    }
+   ],
+   "expectedRaw": "3"
+  },
+  {
+   "inputs": [
+    {
+     "name": "machineCapacity",
+     "type": "int[]",
+     "rawValue": "[1, 2, 1, 1, 1]"
+    }
+   ],
+   "expectedRaw": "3"
+  },
+  {
+   "inputs": [
+    {
+     "name": "machineCapacity",
+     "type": "int[]",
+     "rawValue": "[]"
+    }
+   ],
+   "expectedRaw": "2"
+  }
+ ]
+}

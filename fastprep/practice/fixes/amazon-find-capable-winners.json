@@ -1,0 +1,17 @@
+{
+  "pattern": "sorting",
+  "why": "Sort each player's three boosters into (lo, mid, hi). X wins two rounds against Y exactly when X's best two beat Y's worst two in order: X.hi > Y.mid and X.mid > Y.lo. Beating every other player then means X.hi beats the largest mid of the others and X.mid beats the largest lo of the others, which a top-two scan gives in O(n).",
+  "hints": [
+    "To win 2 of 3 rounds, which of your boosters should you sacrifice, and which of the opponent's should you aim at?",
+    "With sorted triples, X beats Y iff X.hi > Y.mid and X.mid > Y.lo. Now you need this against all Y != X at once.",
+    "Keep the top two mid values and top two lo values over all players. For player i, use the best one that isn't i's own and check hi[i] > otherMid and mid[i] > otherLo. Count the passes."
+  ],
+  "pitfalls": [
+    "Compare against the other players only; using the global maximum includes the player itself and rejects true winners.",
+    "Ties across players: if two players share the top mid, the second best equals the best, and that is still correct.",
+    "Pairing hi vs hi is wrong; throw away your weakest booster against their strongest.",
+    "The pairwise O(n^2) check times out at n = 10^5."
+  ],
+  "by": "claude",
+  "at": "2026-11-10"
+}

@@ -1,0 +1,17 @@
+{
+  "statement": "<p>You are given three integers <code>x</code>, <code>y</code> and <code>n</code>, where <code>x</code> and <code>y</code> are digits from 1 to 9 (they may be equal).</p><p>Build the largest possible positive decimal number such that every digit is either <code>x</code> or <code>y</code> (you may use each any number of times, including zero) and the sum of its digits is exactly <code>n</code>. Return it as a string. It is guaranteed that at least one valid number exists.</p><p>Since no digit is 0, a number with more digits is always larger; among numbers with the same number of digits, the larger digits should come first.</p><p><b>Worked example:</b> <code>x = 3, y = 4, n = 13</code>. Using only 3s fails (13 is not a multiple of 3). With one 4, the remaining 9 is three 3s: 4 digits in total. With more 4s you get fewer digits (e.g. three 4s leave 1, impossible). So use one 4 and three 3s, and put the 4 first: <code>\"4333\"</code>.</p>",
+  "pattern": "greedy",
+  "why": "Length dominates the comparison, and each large digit used costs more of the sum than a small one, so the greedy choice is the fewest large digits that make the sum work, then ordering them first.",
+  "hints": [
+    "Which matters more when comparing two numbers without zeros: their length or their first digit?",
+    "Let a <= b be the two digits. With q copies of b, the number has q + (n - q*b)/a digits, which shrinks as q grows when b > a. So you want the smallest q for which n - q*b is divisible by a.",
+    "Try q = 0, 1, 2, ... until (n - q*b) % a == 0; answer is b repeated q times followed by a repeated (n - q*b)/a times. The loop runs at most a times before a valid q appears; building the string is O(n / a)."
+  ],
+  "pitfalls": [
+    "x and y can be equal, or given in either order: normalize to a = min, b = max.",
+    "The answer can have up to 10^6 digits; return a string, never convert to int.",
+    "Putting the large digits last gives a valid but smaller number."
+  ],
+  "by": "claude",
+  "at": "2026-11-10"
+}

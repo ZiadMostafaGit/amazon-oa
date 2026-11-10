@@ -1,0 +1,19 @@
+{
+ "statement": "<p>You are given an array <code>nums</code> of <code>n</code> nonnegative integers, an integer <code>k</code> (<code>1 &le; k &le; n</code>), and a nonnegative integer <code>budget</code>.</p><p>First you may increase elements: add a nonnegative integer <code>d[i]</code> to each <code>nums[i]</code>, with <code>d[0] + d[1] + ... + d[n-1] &le; budget</code>. Then choose exactly <code>k</code> distinct positions of the modified array.</p><p>Return the <b>maximum possible bitwise AND</b> of the <code>k</code> chosen values. Increments spent on elements you do not choose are simply wasted, so in effect you spend the budget only on the chosen ones.</p><p><b>Worked example:</b> <code>nums = [5,4,1,7,2]</code>, <code>k = 3</code>, <code>budget = 3</code>. Raise 4 to 6 (cost 2) and 5 to 6 (cost 1): total 3. Choose 6, 6, 7: <code>6 &amp; 6 &amp; 7 = 6</code> (binary <code>110</code>). Getting 7 would need three values that all have bits <code>111</code>; besides 7 itself, 5 and 4 would cost 2 + 3 = 5 &gt; 3. So the answer is <code>6</code>.</p>",
+ "constraints": "<ul><li><code>1 &le; k &le; n &le; 10^5</code> (about)</li><li><code>0 &le; nums[i] &le; 10^9</code></li><li><code>0 &le; budget &le; 10^9</code></li><li>The answer may exceed 32 bits; return a 64-bit integer.</li></ul>",
+ "pattern": "bit-manipulation",
+ "why": "Bits are decided greedily from the most significant: a higher bit beats all lower bits combined, and a target T is reachable iff the k smallest per-element costs to reach a superset of T fit the budget.",
+ "hints": [
+  "A higher bit in the answer is worth more than every lower bit together, so decide bits from the top down, keeping each one if it is still achievable together with the bits already kept.",
+  "For a candidate answer T, each element x has its own cost: the smallest v &ge; x with (v &amp; T) == T, minus x. T is achievable iff the k cheapest of those costs sum to at most budget.",
+  "That smallest v: if x already contains T the cost is 0; otherwise let h be the highest bit T has and x lacks, keep x's bits above h and set the bits 0..h to exactly T's bits. Per bit, compute all costs and sum the k smallest: O(B * n log n) with B about 31 + log(budget)."
+ ],
+ "pitfalls": [
+  "x | T is not the cheapest superset: for x = 7, T = 8 it gives 15, but 8 already works (cost 1).",
+  "Start from a bit high enough: max(nums) + budget can set a bit no element has yet.",
+  "Costs and their sum can exceed 32 bits; use 64-bit integers in typed languages.",
+  "k = n means every element is chosen, so the budget is shared by all of them."
+ ],
+ "by": "claude",
+ "at": "2026-11-10"
+}

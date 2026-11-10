@@ -1,0 +1,128 @@
+{
+ "problemId": "amazon-min-operations",
+ "generatedAt": "2026-11-10T15:26:06",
+ "from": "reference solution, verified 2026-11-10T15:25:39",
+ "rejected": 2,
+ "cases": [
+  {
+   "inputs": [
+    {
+     "name": "prices",
+     "type": "int[]",
+     "rawValue": "[9]"
+    },
+    {
+     "name": "k",
+     "type": "int",
+     "rawValue": "2"
+    },
+    {
+     "name": "d",
+     "type": "int",
+     "rawValue": "0"
+    }
+   ],
+   "expectedRaw": "-1"
+  },
+  {
+   "inputs": [
+    {
+     "name": "prices",
+     "type": "int[]",
+     "rawValue": "[5, 11, 9, 11]"
+    },
+    {
+     "name": "k",
+     "type": "int",
+     "rawValue": "-4"
+    },
+    {
+     "name": "d",
+     "type": "int",
+     "rawValue": "0"
+    }
+   ],
+   "expectedRaw": "-1"
+  },
+  {
+   "inputs": [
+    {
+     "name": "prices",
+     "type": "int[]",
+     "rawValue": "[4, 4, 6]"
+    },
+    {
+     "name": "k",
+     "type": "int",
+     "rawValue": "1"
+    },
+    {
+     "name": "d",
+     "type": "int",
+     "rawValue": "2"
+    }
+   ],
+   "expectedRaw": "1"
+  },
+  {
+   "inputs": [
+    {
+     "name": "prices",
+     "type": "int[]",
+     "rawValue": "[5, 0, 5, 9, 9, 11]"
+    },
+    {
+     "name": "k",
+     "type": "int",
+     "rawValue": "5"
+    },
+    {
+     "name": "d",
+     "type": "int",
+     "rawValue": "5"
+    }
+   ],
+   "expectedRaw": "1"
+  },
+  {
+   "inputs": [
+    {
+     "name": "prices",
+     "type": "int[]",
+     "rawValue": "[2, -2]"
+    },
+    {
+     "name": "k",
+     "type": "int",
+     "rawValue": "-1"
+    },
+    {
+     "name": "d",
+     "type": "int",
+     "rawValue": "-4"
+    }
+   ],
+   "expectedRaw": "-1"
+  },
+  {
+   "inputs": [
+    {
+     "name": "prices",
+     "type": "int[]",
+     "rawValue": "[-4, 4]"
+    },
+    {
+     "name": "k",
+     "type": "int",
+     "rawValue": "-5"
+    },
+    {
+     "name": "d",
+     "type": "int",
+     "rawValue": "2"
+    }
+   ],
+   "expectedRaw": "-1"
+  }
+ ]
+}

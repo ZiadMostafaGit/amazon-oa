@@ -1,0 +1,19 @@
+{
+  "statement": "<p>You are given a tree with <code>w</code> nodes, labeled <code>1..w</code>, and its <code>w - 1</code> edges as pairs <code>[u, v]</code>. Cut <b>one or more</b> edges; the tree falls apart into connected components. The score is the product of the component sizes (number of nodes in each).</p><p>Return the maximum possible score. For a single-node tree (no edges to cut) return <code>1</code>.</p><p>Unlike the integer-break problem, the tree's shape limits which part sizes you can make: each part must be connected.</p><p><b>Worked example:</b> <code>w = 5</code>, path <code>1-2-3-4-5</code>. Cutting edge 3-4 leaves parts {1,2,3} and {4,5}: 3 * 2 = <code>6</code>. Other options such as 2 * 2 * 1 = 4 or 4 * 1 = 4 are worse, so the answer is 6. On a star with center 1 and leaves 2..5, every cut isolates leaves, so the best is cutting one leaf: 4 * 1 = 4.</p>",
+  "constraints": "<ul><li>1 &le; w &le; about 700</li><li><code>edges</code> forms a tree on nodes <code>1..w</code></li><li>The answer can be very large (around 3^(w/3)); return it exactly</li></ul>",
+  "pattern": "tree-dp",
+  "why": "Root the tree. The only thing a parent needs to know about a child's subtree is the size of the component still attached to the child (if the edge is kept) or the best finished product (if the edge is cut). dp[v][s] = best product of closed components inside v's subtree when v's own open component has size s; children merge in knapsack style, which is O(w^2) overall.",
+  "hints": [
+    "When you look at a subtree from its root, which part of its configuration still matters to the rest of the tree?",
+    "Only the size of the root's own component matters, because it may still grow upward. Define dp[v][s] = best product of all finished components in v's subtree, given v's component currently has size s.",
+    "Merge each child u into v: either cut edge (v,u), multiplying by max_t dp[u][t]*t, or keep it, combining sizes s + t with product dp[v][s]*dp[u][t]. Answer max over s < w of dp[root][s]*s (s < w forces at least one cut). O(w^2) with big integers."
+  ],
+  "pitfalls": [
+    "At least one edge must be cut: for a 3-node path the answer is 2, not 3.",
+    "Do not assume any split of w is possible (integer break); a star cannot form two large parts.",
+    "Products overflow 64 bits quickly; use big integers.",
+    "Deep trees (a long path) overflow recursion; use an iterative DFS."
+  ],
+  "by": "claude",
+  "at": "2026-11-10"
+}

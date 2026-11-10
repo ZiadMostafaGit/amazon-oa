@@ -1,0 +1,16 @@
+{
+  "pattern": "two-pointers",
+  "why": "Each day is one mandatory task plus at most one optional task, so this is a maximum matching of pairs with sum <= maxDailyHours. Sorting both lists and pairing the shortest unused mandatory task with the longest optional task that still fits (dropping optionals that fit with nothing) is optimal by an exchange argument.",
+  "hints": [
+    "Every mandatory task fills one day regardless, so the question is how many (mandatory, optional) pairs with sum <= maxDailyHours you can form.",
+    "Consider the longest optional task. If it fits with anything, it fits with the shortest mandatory task; if it fits with nothing, discard it.",
+    "Sort both ascending. i at the shortest mandatory, j at the longest optional: if m[i]+o[j] <= H, count++ and i++; always j--. O(n log n)."
+  ],
+  "pitfalls": [
+    "Pairing in original index order is not required; tasks can go on any day.",
+    "Pairing the shortest optional with the shortest mandatory wastes small mandatory tasks.",
+    "Total equal to maxDailyHours is allowed (<=, not <)."
+  ],
+  "by": "claude",
+  "at": "2026-11-10"
+}

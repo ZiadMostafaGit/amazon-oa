@@ -1,0 +1,98 @@
+{
+ "problemId": "amazon-sum-after-query-update",
+ "generatedAt": "2026-11-10T15:26:06",
+ "from": "reference solution, verified 2026-11-10T15:25:39",
+ "rejected": 3,
+ "cases": [
+  {
+   "inputs": [
+    {
+     "name": "data",
+     "type": "int[]",
+     "rawValue": "[3, 4, 5, 6]"
+    },
+    {
+     "name": "queries",
+     "type": "int[][]",
+     "rawValue": "[[2, 4]]"
+    }
+   ],
+   "expectedRaw": "[18]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "data",
+     "type": "int[]",
+     "rawValue": "[2, 4, 5, 4]"
+    },
+    {
+     "name": "queries",
+     "type": "int[][]",
+     "rawValue": "[[2, 4]]"
+    }
+   ],
+   "expectedRaw": "[17]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "data",
+     "type": "int[]",
+     "rawValue": "[6, 3, 5, 2]"
+    },
+    {
+     "name": "queries",
+     "type": "int[][]",
+     "rawValue": "[[2, 4], [4, 10]]"
+    }
+   ],
+   "expectedRaw": "[18, 24]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "data",
+     "type": "int[]",
+     "rawValue": "[2, 5, 4, 5, 6]"
+    },
+    {
+     "name": "queries",
+     "type": "int[][]",
+     "rawValue": "[[2, 4], [4, 10], [2, 3]]"
+    }
+   ],
+   "expectedRaw": "[24, 36, 36]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "data",
+     "type": "int[]",
+     "rawValue": "[2, 3, 5, 4, 5, 5, 6]"
+    },
+    {
+     "name": "queries",
+     "type": "int[][]",
+     "rawValue": "[[2, 4], [4, 10]]"
+    }
+   ],
+   "expectedRaw": "[32, 44]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "data",
+     "type": "int[]",
+     "rawValue": "[2, 5, 6, -4]"
+    },
+    {
+     "name": "queries",
+     "type": "int[][]",
+     "rawValue": "[[4, 10], [0, 0], [2, 4], [4, 10]]"
+    }
+   ],
+   "expectedRaw": "[9, 9, 11, 17]"
+  }
+ ]
+}

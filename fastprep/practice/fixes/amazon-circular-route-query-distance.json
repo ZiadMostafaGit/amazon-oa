@@ -1,0 +1,18 @@
+{
+  "statement": "<p>A circular delivery route has <code>n</code> stops numbered <code>0</code> to <code>n - 1</code>. You are given an array <code>distances</code> of length <code>n</code>, where <code>distances[i]</code> is the distance of the road from stop <code>i</code> to stop <code>(i + 1) % n</code>. The last road connects stop <code>n - 1</code> back to stop <code>0</code>.</p><p>You are also given a list of <code>queries</code>, where each query <code>[start, end]</code> names two stops. Between two stops there are two ways around the circle: clockwise (increasing stop numbers, wrapping around) and counter-clockwise. The distance for a query is the <b>shorter</b> of the two. If <code>start == end</code> the distance is <code>0</code>.</p><p>Return the <b>sum</b> of the shortest distances over all queries.</p><p><b>Worked example:</b> <code>distances = [7,10,1,12]</code>, <code>queries = [[0,2],[2,1]]</code>. The whole circle has length 30. For <code>[0,2]</code>, clockwise is 7 + 10 = 17 and the other way is 30 - 17 = 13, so 13. For <code>[2,1]</code>, the road 1 -> 2 has length 10 and the other way is 20, so 10. The answer is 13 + 10 = 23.</p>",
+  "constraints": "<ul><li><code>2 &lt;= n &lt;= 10^5</code> (about)</li><li><code>1 &lt;= distances[i] &lt;= 10^4</code></li><li><code>1 &lt;= queries.length &lt;= 10^5</code></li><li><code>0 &lt;= start, end &lt; n</code></li><li>The source gave no numeric limits; these are typical OA bounds. Aim for O(n + q).</li></ul>",
+  "pattern": "prefix-sums",
+  "why": "With prefix sums over the roads, the clockwise distance between any two stops is a single subtraction, and the counter-clockwise distance is the circle's total minus that. Each query becomes O(1) instead of walking the circle.",
+  "hints": [
+    "If you knew the clockwise distance between two stops, how would you get the counter-clockwise one?",
+    "It is the total circumference minus the clockwise distance. And the clockwise distance from a to b (a < b) is the sum distances[a] + ... + distances[b-1], which a prefix-sum array gives in O(1).",
+    "Build pre where pre[k] = sum of distances[0..k-1]. For each query swap so a <= b, cw = pre[b] - pre[a], add min(cw, total - cw). O(n + q) time, O(n) space."
+  ],
+  "pitfalls": [
+    "Queries can have start > end; order them first (the shortest distance is symmetric).",
+    "start == end contributes 0, not the full circle.",
+    "Walking the circle per query is O(n*q) and times out on large inputs."
+  ],
+  "by": "claude",
+  "at": "2026-11-10"
+}

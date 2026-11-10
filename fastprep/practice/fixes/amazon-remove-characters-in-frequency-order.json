@@ -1,0 +1,18 @@
+{
+  "statement": "<p>You are given a string <code>s</code> of lowercase letters. In one <b>operation</b> you may pick any block of <b>consecutive</b> characters of the current string, of any length from 1 up to the current length, provided <b>every character in the block is the same</b>, and delete it. The remaining pieces close up, so characters that were separated can become adjacent and be deleted together later.</p><p>Return the <b>minimum number of operations</b> needed to make <code>s</code> empty. An empty string needs 0 operations.</p><p>This is LeetCode 664 (Strange Printer) run backwards: printing a layer of one letter over a range is the reverse of deleting a block of that letter.</p><p><b>Worked example:</b> <code>s = \"abaca\"</code>. Delete <code>\"b\"</code> to get <code>\"aaca\"</code> (1 op), delete <code>\"c\"</code> to get <code>\"aaa\"</code> (2 ops), and now all three <code>a</code>s are adjacent, so delete <code>\"aaa\"</code> at once (3 ops). Fewer is impossible, since <code>a</code>, <code>b</code> and <code>c</code> each need at least one deletion, so the answer is <code>3</code>.</p>",
+  "constraints": "<ul><li><code>1 &le; s.length &le;</code> about 100 (an O(n<sup>3</sup>) interval DP is expected)</li><li><code>s</code> consists of lowercase English letters</li></ul>",
+  "pattern": "dp-2d",
+  "why": "The last deletion that removes s[i] may also remove later copies of the same letter once everything between them is gone, so the answer for a substring depends on answers for its sub-ranges: classic interval DP, identical to Strange Printer.",
+  "hints": [
+    "Think about the leftmost character s[i] of a range. Either it is deleted on its own, or together with some later equal character s[k]. What has to happen to the characters between them first?",
+    "Let dp[i][j] be the minimum operations to clear s[i..j]. Deleting s[i] alone costs 1 + dp[i+1][j]. If s[k] == s[i], clear s[i+1..k-1] first, then s[i] joins s[k]'s deletion for free: dp[i+1][k-1] + dp[k][j].",
+    "Compress runs of equal letters first, then fill dp by increasing range length (or i from right to left), taking the minimum over all k with s[k] == s[i]. O(n^3) time, O(n^2) space."
+  ],
+  "pitfalls": [
+    "A run like \"aaa\" is always one deletion; compressing runs first shrinks n and keeps the recurrence simple.",
+    "When k = i+1 the middle range s[i+1..k-1] is empty and costs 0, not 1.",
+    "Greedy (always delete the rarest letter, or the shortest block) fails, e.g. on \"abcabc\" the answer is 5."
+  ],
+  "by": "claude",
+  "at": "2026-11-10"
+}

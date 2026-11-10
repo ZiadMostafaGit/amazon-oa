@@ -1,0 +1,19 @@
+{
+ "statement": "<p>A Reversi board is given as <code>board</code>, a list of equal-length strings. Each character is <code>'B'</code> (black piece), <code>'W'</code> (white piece) or <code>'.'</code> (empty). You are also given a zero-based target cell <code>row</code>, <code>col</code> and the moving player <code>player</code>, which is <code>'B'</code> or <code>'W'</code>.</p><p>Apply exactly one move for <code>player</code> at <code>(row, col)</code>:</p><ul><li>Look in each of the <b>8 directions</b> (horizontal, vertical, diagonal) from the target. That direction <b>captures</b> if it starts with <b>one or more consecutive opponent pieces</b> immediately next to the target, followed directly by a piece of the current player. Empty cells or the board edge before reaching the player's piece mean no capture in that direction.</li><li>The move is <b>legal</b> if the target cell is empty and at least one direction captures. Then place the player's piece at the target and flip <b>every</b> captured opponent piece in <b>all</b> capturing directions to the player's colour.</li><li>If the move is not legal (target occupied, or nothing captured), return the board <b>unchanged</b>.</li></ul><p>Return the resulting board as a list of strings.</p><p><b>Worked example:</b> <code>board = [\"....\", \".WB.\", \"....\"]</code>, <code>row = 1</code>, <code>col = 3</code>, <code>player = 'W'</code>. Looking left from (1,3): (1,2) is <code>B</code> (opponent), then (1,1) is <code>W</code>, so the black piece is captured. No other direction captures. Place <code>W</code> at (1,3) and flip (1,2): the result is <code>[\"....\", \".WWW\", \"....\"]</code>.</p>",
+ "constraints": "<ul><li><code>1 &le;</code> rows, columns <code>&le; 100</code> (a standard board is 8 x 8)</li><li><code>0 &le; row &lt;</code> rows, <code>0 &le; col &lt;</code> columns</li><li><code>player</code> is <code>'B'</code> or <code>'W'</code></li></ul>",
+ "pattern": "simulation",
+ "why": "A direct simulation: for each of the 8 direction vectors, walk over opponent pieces and flip them only if the walk ends on the player's own piece; legality is just 'at least one direction flipped something'.",
+ "hints": [
+  "Represent the 8 directions as (dr, dc) pairs and handle each one with the same loop.",
+  "In one direction, step while the cell is the opponent's, remembering those cells. The line is captured only if you stopped on the player's piece (not on '.', not off the board) and passed at least one opponent piece.",
+  "Collect captured cells from all directions first; if there are none (or the target is not empty) return the board unchanged, otherwise place the piece and flip them all. O(R + C) per direction."
+ ],
+ "pitfalls": [
+  "A direction with zero opponent pieces (the player's own piece right next to the target) captures nothing.",
+  "Stop at the board edge and at empty cells: a run of opponents that hits '.' or the edge is not captured.",
+  "Do not flip while scanning a direction before you know it is closed by the player's piece.",
+  "Illegal moves (occupied target or no capture) return the original board, without placing a piece."
+ ],
+ "by": "claude",
+ "at": "2026-11-10"
+}

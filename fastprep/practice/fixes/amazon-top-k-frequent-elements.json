@@ -1,0 +1,18 @@
+{
+ "statement": "<p>Given a non-empty integer array <code>nums</code> and an integer <code>k</code>, return the <code>k</code> distinct values that occur most frequently in <code>nums</code>.</p><p>Return them ordered by <b>frequency, highest first</b>. When two values have the same frequency, the <b>smaller value comes first</b>. This ordering also decides which values are included when there is a tie at the cut-off. <code>k</code> is between 1 and the number of distinct values.</p><p><b>Worked example:</b> <code>nums = [1,1,1,2,2,3]</code>, <code>k = 2</code>. Counts: 1 occurs 3 times, 2 occurs 2 times, 3 occurs once. The two most frequent are 1 then 2, so the answer is <code>[1,2]</code>.</p>",
+ "constraints": "<ul><li><code>1 &le; nums.length &le; 10^5</code></li><li><code>-10^4 &le; nums[i] &le; 10^4</code></li><li><code>1 &le; k &le;</code> number of distinct values in <code>nums</code></li></ul>",
+ "pattern": "top-k",
+ "why": "Count frequencies with a hash map, then select the k largest counts: bucket sort by frequency gives O(n), a size-k heap gives O(n log k).",
+ "hints": [
+  "First, how often does each distinct value appear? One pass with a hash map answers that.",
+  "Now you need the k entries with the largest counts. Full sorting works, but a frequency can never exceed n, so you can index buckets by count.",
+  "Put each value into bucket[count], walk buckets from n down to 1 (sorting each bucket so smaller values come first on ties), and stop after k values. O(n) time plus the tie sorts, O(n) space."
+ ],
+ "pitfalls": [
+  "Ties: [4,4,1,1,2], k = 1 must return [1] (same frequency as 4, smaller value).",
+  "Return distinct values, not repeated entries: [1,1,1] with k = 1 is [1].",
+  "Negative values are fine as hash keys but cannot index a plain array without an offset."
+ ],
+ "by": "claude",
+ "at": "2026-11-10"
+}

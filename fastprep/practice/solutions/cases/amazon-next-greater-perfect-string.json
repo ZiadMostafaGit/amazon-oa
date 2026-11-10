@@ -1,0 +1,68 @@
+{
+ "problemId": "amazon-next-greater-perfect-string",
+ "generatedAt": "2026-11-10T15:26:06",
+ "from": "reference solution, verified 2026-11-10T15:25:39",
+ "rejected": 0,
+ "cases": [
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"abbzzzcd\""
+    }
+   ],
+   "expectedRaw": "\"abcababa\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"abzzcd\""
+    }
+   ],
+   "expectedRaw": "\"acabab\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"1\""
+    }
+   ],
+   "expectedRaw": "\"2\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"zzaab\""
+    }
+   ],
+   "expectedRaw": "\"-1\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"abzzzzcd\""
+    }
+   ],
+   "expectedRaw": "\"acababab\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"dog\""
+    }
+   ],
+   "expectedRaw": "\"doh\""
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "problemId": "amazon-calculate-max-salary",
+ "generatedAt": "2026-11-10T15:26:05",
+ "from": "reference solution, verified 2026-11-10T15:25:39",
+ "rejected": 2,
+ "cases": [
+  {
+   "inputs": [
+    {
+     "name": "schedule",
+     "type": "String",
+     "rawValue": "\"ABCDDEEDCBA\""
+    }
+   ],
+   "expectedRaw": "30000"
+  },
+  {
+   "inputs": [
+    {
+     "name": "schedule",
+     "type": "String",
+     "rawValue": "\"ABCDEECBA\""
+    }
+   ],
+   "expectedRaw": "30000"
+  },
+  {
+   "inputs": [
+    {
+     "name": "schedule",
+     "type": "String",
+     "rawValue": "\"ABCDEEDCBAA\""
+    }
+   ],
+   "expectedRaw": "31001"
+  },
+  {
+   "inputs": [
+    {
+     "name": "schedule",
+     "type": "String",
+     "rawValue": "\"ABCDEEDDCBA\""
+    }
+   ],
+   "expectedRaw": "32000"
+  },
+  {
+   "inputs": [
+    {
+     "name": "schedule",
+     "type": "String",
+     "rawValue": "\"ABCDEEEDCBA\""
+    }
+   ],
+   "expectedRaw": "41000"
+  },
+  {
+   "inputs": [
+    {
+     "name": "schedule",
+     "type": "String",
+     "rawValue": "\"AABCDEEDCBA\""
+    }
+   ],
+   "expectedRaw": "30999"
+  }
+ ]
+}

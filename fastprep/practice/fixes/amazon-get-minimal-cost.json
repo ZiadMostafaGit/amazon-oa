@@ -1,0 +1,17 @@
+{
+  "statement": "<p>There are <code>n</code> products; product <code>i</code> has dimension <code>dimensions[i]</code>. Dimensions may only be <b>increased</b>: raising product <code>i</code>'s dimension by one unit costs <code>adjustmentCosts[i]</code>, so raising it by <code>d</code> units costs <code>d &times; adjustmentCosts[i]</code>. Dimensions can never be decreased.</p><p>Return the <b>minimum total cost</b> to make all <code>n</code> dimensions pairwise distinct. If they already are, return 0. (Same problem as Selling Shoes / Make Array Distinct.)</p><p><b>Worked example:</b> <code>dimensions = [3, 3, 4, 5]</code>, <code>adjustmentCosts = [5, 2, 2, 1]</code>. The two 3s clash. Keep the expensive one (cost 5) at 3 and push the cost-2 product up. At 4 it clashes with the other cost-2 product; one of them moves on to 5 (cost 2 so far for the first step, 2 more for the second). At 5 it meets the cost-1 product, so keep the cost-2 one at 5 and push the cost-1 product to 6. Total: 2 (3&rarr;4) + 2 (4&rarr;5) + 1 (5&rarr;6) = <code>5</code>.</p>",
+  "pattern": "heap",
+  "why": "Sweep values upward. At each value, every product currently waiting there competes for it; one keeps the value and the rest move up one and each pays its own cost. Letting the most expensive one stay is optimal by an exchange argument, and a max-heap of waiting costs picks it.",
+  "hints": [
+    "Several products want the same value and only one can keep it. If each step up costs that product's own unit cost, which one should stay?",
+    "The most expensive one stays; the cheaper ones shift up by one, paying their costs, and join whatever is already at the next value. Repeat value by value.",
+    "Sort by dimension. Sweep v upward (jumping ahead when nothing is waiting), push the costs of products with dimension v into a max-heap, pop the max (it keeps v), and add the sum of costs still in the heap to the answer. O(n log n)."
+  ],
+  "pitfalls": [
+    "Jump v directly to the next dimension when the heap is empty; stepping one unit at a time up to 10^9 times out.",
+    "Track the running sum of costs in the heap instead of summing it every step.",
+    "The total can exceed 32 bits (up to about 2*10^5 products moving up to 2*10^5 steps at cost 10^4)."
+  ],
+  "by": "claude",
+  "at": "2026-11-10"
+}

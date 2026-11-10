@@ -1,0 +1,18 @@
+{
+  "statement": "<p>You are given an integer array <code>arr</code>. A <b>combination</b> is a non-empty <b>contiguous subarray</b> <code>arr[i..j]</code>. A combination is <b>balanced</b> if its last element <code>arr[j]</code> is <b>strictly smaller</b> than the maximum of the combination, i.e. some element in it is larger than the last one. A combination whose last element ties for the maximum is not balanced, and a single element is never balanced.</p><p>Return the number of balanced combinations. Subarrays at different positions count separately even if their values are equal.</p><p><b>Worked example:</b> <code>arr = [3, 6, 3]</code>. The combinations are [3], [6], [3], [3,6], [6,3], [3,6,3]. Singles are not balanced; [3,6] ends with its maximum 6. [6,3] and [3,6,3] end with 3 while containing 6, so they are balanced. Return <code>2</code>. Another check: <code>[99, 25, 69, 28, 32]</code> gives <code>8</code>.</p>",
+  "constraints": "<ul><li><code>1 &le; arr.length &le;</code> about 10<sup>5</sup></li><li>Values fit in 32-bit integers; duplicates are allowed</li><li>The answer can be about n<sup>2</sup>/2, so use 64 bits</li></ul>",
+  "pattern": "monotonic-stack",
+  "why": "Fix the right end j. The subarray arr[i..j] is balanced exactly when it reaches back far enough to include an element greater than arr[j], i.e. when i <= p, where p is the nearest index to the left with a strictly greater value. That 'previous greater element' is what a monotonic stack computes for every j in one pass.",
+  "hints": [
+    "Fix the last index j. As the start i moves left from j, when does arr[i..j] first become balanced, and does it stay balanced?",
+    "It becomes balanced once it includes some value greater than arr[j], and stays balanced as it grows. So with p = the nearest index left of j holding a strictly greater value, exactly i = 0..p work: p + 1 subarrays (0 if there is no such p).",
+    "Keep a stack of indices with strictly decreasing values; for each j pop while arr[top] <= arr[j], then p = top or -1, add p + 1, push j. O(n)."
+  ],
+  "pitfalls": [
+    "Ties are not balanced: pop elements equal to arr[j] too (use <=), so p is the previous strictly greater element.",
+    "Combinations are contiguous subarrays, not arbitrary subsets; with subsets [3,6,3] would give more than 2.",
+    "Use a 64-bit counter for large inputs."
+  ],
+  "by": "claude",
+  "at": "2026-11-10"
+}

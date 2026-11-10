@@ -1,0 +1,16 @@
+{
+  "pattern": "prefix-sums",
+  "why": "A subarray sums to 0 exactly when two prefix sums are equal. Scanning left to right with a set of prefix sums of the current segment, the first repeat means a zero-sum subarray ends here; cutting right before the current element is the latest possible cut and breaks it, which is the classic greedy for 'fewest points stabbing intervals'.",
+  "hints": [
+    "How do you detect, while scanning, that some subarray ending at the current index sums to 0?",
+    "Two equal prefix sums bound a zero-sum subarray. Every zero-sum subarray needs a separator somewhere inside it, and among those ending here, placing the separator just before the current element is as late as possible, so it also breaks as many future ones as possible.",
+    "Keep a set of prefix sums of the current segment, starting with {0}. Add x to the running sum; if it is already in the set, count++, reset the set to {0} and the running sum to x. Then add the sum to the set. O(n) expected time."
+  ],
+  "pitfalls": [
+    "After a cut, the new segment starts with the current element: reset the running sum to x (and the set to {0, x}), not to 0.",
+    "Seed the set with 0 so a prefix that itself sums to 0 (like [2, -2]) is caught.",
+    "Prefix sums reach 2*10^14 in magnitude; use 64-bit integers in Java/C++."
+  ],
+  "by": "claude",
+  "at": "2026-11-10"
+}

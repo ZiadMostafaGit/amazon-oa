@@ -1,0 +1,18 @@
+{
+  "statement": "<p>There are <code>n</code> categories of goods. <code>inventory[i]</code> is how many items of category <code>i</code> are in stock (0-indexed). You want to pack items into a sequence of groups for delivery such that:</p><ul><li>Every item in a group comes from a different category (a group of size <code>s</code> uses <code>s</code> distinct categories, one item each).</li><li>Each group has <b>strictly more</b> items than the group before it, so the sizes form a strictly increasing sequence.</li><li>Each item is used at most once; leftover items are allowed.</li></ul><p>Return the maximum number of groups you can form. (The order of groups is yours to choose, so only the multiset of sizes matters; the best choice always uses sizes <code>1, 2, ..., k</code>.)</p><p><b>Worked example:</b> <code>inventory = [2, 3, 1, 4, 2]</code>. Group 1 = {category 4}. Group 2 = {0, 1}. Group 3 = {0, 1, 3}. Group 4 = {1, 2, 3, 4}. Category usage: 0 twice, 1 three times, 2 once, 3 twice, 4 twice, all within stock. Five groups would need 15 items but only 12 exist, so the answer is <code>4</code>.</p>",
+  "constraints": "<ul><li>1 &le; n &le; 10<sup>5</sup></li><li>1 &le; inventory[i] &le; 10<sup>9</sup></li></ul>",
+  "pattern": "greedy",
+  "why": "Only sizes 1..k matter, and a category can appear in at most one item per group. Processing categories in increasing stock order, small categories can fill the small groups, so k groups are possible exactly when the sorted prefix sums keep pace with the triangular numbers 1, 3, 6, ...; this is LeetCode 2790.",
+  "hints": [
+    "If you can make k groups, you can make them with sizes exactly 1, 2, ..., k. Why is shrinking sizes always safe?",
+    "A category with c items can contribute to at most min(c, k) groups. Think about which categories should feed the small groups.",
+    "Sort inventory ascending and keep a running total; each time total >= (g+1)(g+2)/2, increment g. Return g. O(n log n)."
+  ],
+  "pitfalls": [
+    "Simply checking sum(inventory) >= k(k+1)/2 overcounts: one huge category cannot fill several slots in the same group.",
+    "Use the sorted prefix, not the whole sum, when deciding each new group.",
+    "Values reach 10^9, so totals exceed 32-bit range in other languages."
+  ],
+  "by": "claude",
+  "at": "2026-11-10"
+}

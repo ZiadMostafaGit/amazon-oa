@@ -1,0 +1,16 @@
+{
+  "pattern": "sorting",
+  "why": "A subsequence's median depends only on which values are chosen, not their order, so sort the array. The median has m = (k-1)//2 chosen values below it and k-1-m above it; pushing everything as high (or as low) as possible pins the extreme medians to fixed positions in the sorted array.",
+  "hints": [
+    "Does the order of elements in nums matter at all for a median? What does sorting buy you?",
+    "In a chosen set of k sorted values the median has m = (k-1)//2 values before it and k-1-m after. To make the median as large as possible, take the k largest values; to make it as small as possible, take the k smallest.",
+    "Sort s. Maximum median = s[n-k+m] (median of the top k), minimum median = s[m] (median of the bottom k). O(n log n)."
+  ],
+  "pitfalls": [
+    "For even k the median is the lower-middle element (index (k-1)//2), not the average and not index k//2.",
+    "Return [maximum, minimum] in that order.",
+    "When k = n there is only one subsequence, so both answers are the same value."
+  ],
+  "by": "claude",
+  "at": "2026-11-10"
+}

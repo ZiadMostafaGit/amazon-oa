@@ -1,0 +1,17 @@
+{
+  "pattern": "binary-search-on-answer",
+  "why": "Whether a minimum of m is reachable is monotone in m. For a fixed m, each low element needs ceil((m-a)/incVal) increments and each high element can give up floor((a-m)/decVal) decrements while staying at least m; since every operation pairs one increment with one decrement on different positions, m is feasible exactly when the increments needed do not exceed the decrements available.",
+  "hints": [
+    "If you can make every element at least m, can you also make every element at least m-1? What does that suggest?",
+    "Fix a target m. Count increments needed by elements below m, and how many decrements elements at or above m can absorb without dropping below m.",
+    "Because incVal <= decVal, never both raise and lower the same element. Binary search m in [min(stockArr), max(stockArr)] with check need <= cap. O(n log max)."
+  ],
+  "pitfalls": [
+    "Rounding: increments needed use ceiling division, spare decrements use floor division.",
+    "The answer is never below min(stockArr) (zero operations), so start the search there.",
+    "Sums of needs can reach about 10^14; use 64-bit integers outside Python.",
+    "Don't simulate operations one at a time; values up to 10^9 make that hopeless."
+  ],
+  "by": "claude",
+  "at": "2026-11-10"
+}

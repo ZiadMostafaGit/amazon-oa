@@ -101,6 +101,15 @@ def catalogue(detail: dict) -> list[dict]:
                 "runnable": True, "starter": python_starter(detail),
                 "note": "Signature generated from this problem's example types; "
                         "the runner calls it with exactly these arguments."})
+    import cpp
+    if cpp.supported(detail):
+        out.append({"id": "cpp", "label": "C++17", "mode": "cpp",
+                    "runnable": _HAS_CPP, "starter": cpp.starter(detail),
+                    "note": "g++ -std=gnu++17 -O2. Write the function (or a class Solution "
+                            "with it as a method); bits/stdc++.h and namespace std are in. "
+                            "cout inside your function is shown per case."
+                            if _HAS_CPP else
+                            "No C++ compiler on this machine, so this is for reading only."})
     if detail.get("starterCode"):
         out.append({"id": "java", "label": "Java", "mode": "java",
                     "runnable": _HAS_JAVA,
@@ -129,12 +138,13 @@ def _probe_pandas() -> bool:
 
 
 _HAS_JAVA = bool(shutil.which("javac") and shutil.which("java"))
+_HAS_CPP = bool(shutil.which("g++"))
 _HAS_PANDAS = _probe_pandas()
 
 
 def environment() -> dict:
     import runner
     return {"sandbox": runner.sandbox_kind(), "sandboxNote": runner.sandbox_note(),
-            "java": _HAS_JAVA, "pandas": _HAS_PANDAS,
+            "java": _HAS_JAVA, "cpp": _HAS_CPP, "pandas": _HAS_PANDAS,
             "wallTimeout": runner.WALL_TIMEOUT, "cpuSeconds": runner.CPU_SECONDS,
             "memoryMB": runner.MEMORY_BYTES >> 20}

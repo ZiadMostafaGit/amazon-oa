@@ -1,0 +1,17 @@
+{
+  "statement": "<p>There are <code>n</code> processes; process <code>i</code> needs <code>process[i]</code> units of computation. Two different processes <code>i &lt; j</code> are <b>computationally the same</b> if <code>|process[i] - process[j]| &le; m</code>.</p><p>Return the number of unordered pairs of processes (by index, so equal values at different indices form separate pairs) that are computationally the same.</p><p><b>Worked example:</b> <code>process = [7, 10, 13, 11]</code>, <code>m = 3</code>. Sorted: 7, 10, 11, 13. Qualifying pairs: (7, 10) diff 3, (10, 11) diff 1, (10, 13) diff 3, (11, 13) diff 2. (7, 11) and (7, 13) differ by more than 3. The answer is <code>4</code>.</p>",
+  "pattern": "sliding-window",
+  "why": "Pair counting is order-independent, so sort first. Then for each element the partners it forms with earlier elements are a contiguous block ending just before it, and the block's left edge only moves right as values grow: a two-pointer sliding window counts all pairs in O(n) after sorting.",
+  "hints": [
+    "Does the order of the processes matter for counting pairs?",
+    "After sorting, the earlier elements within m of arr[r] form a contiguous range [left, r-1], and left never moves backwards as r grows.",
+    "Sort; for each r advance left while arr[r] - arr[left] > m, then add r - left. O(n log n) total."
+  ],
+  "pitfalls": [
+    "The bound is inclusive: a difference exactly equal to m counts.",
+    "Duplicates count as separate pairs (three equal values give 3 pairs).",
+    "The answer can reach about n^2/2 = 2 * 10^10; use 64-bit integers outside Python."
+  ],
+  "by": "claude",
+  "at": "2026-11-10"
+}

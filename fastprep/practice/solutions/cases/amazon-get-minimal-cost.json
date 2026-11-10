@@ -1,0 +1,98 @@
+{
+ "problemId": "amazon-get-minimal-cost",
+ "generatedAt": "2026-11-10T15:26:05",
+ "from": "reference solution, verified 2026-11-10T15:25:39",
+ "rejected": 0,
+ "cases": [
+  {
+   "inputs": [
+    {
+     "name": "dimensions",
+     "type": "int[]",
+     "rawValue": "[9, 8]"
+    },
+    {
+     "name": "adjustmentCosts",
+     "type": "int[]",
+     "rawValue": "[5, 7, 2, 5]"
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "dimensions",
+     "type": "int[]",
+     "rawValue": "[2, 3, 0, 2]"
+    },
+    {
+     "name": "adjustmentCosts",
+     "type": "int[]",
+     "rawValue": "[2, 4, 1, 2, 5, 1]"
+    }
+   ],
+   "expectedRaw": "4"
+  },
+  {
+   "inputs": [
+    {
+     "name": "dimensions",
+     "type": "int[]",
+     "rawValue": "[3, 2, 3, 2]"
+    },
+    {
+     "name": "adjustmentCosts",
+     "type": "int[]",
+     "rawValue": "[2, 1, 5, 1]"
+    }
+   ],
+   "expectedRaw": "5"
+  },
+  {
+   "inputs": [
+    {
+     "name": "dimensions",
+     "type": "int[]",
+     "rawValue": "[1, 3]"
+    },
+    {
+     "name": "adjustmentCosts",
+     "type": "int[]",
+     "rawValue": "[-7, -6]"
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "dimensions",
+     "type": "int[]",
+     "rawValue": "[5, 3, 3, 4, 4, 5]"
+    },
+    {
+     "name": "adjustmentCosts",
+     "type": "int[]",
+     "rawValue": "[0, 2, 2, 1]"
+    }
+   ],
+   "expectedRaw": "3"
+  },
+  {
+   "inputs": [
+    {
+     "name": "dimensions",
+     "type": "int[]",
+     "rawValue": "[3, 3, 4, 3, 5]"
+    },
+    {
+     "name": "adjustmentCosts",
+     "type": "int[]",
+     "rawValue": "[5, 2, 2, 1]"
+    }
+   ],
+   "expectedRaw": "7"
+  }
+ ]
+}

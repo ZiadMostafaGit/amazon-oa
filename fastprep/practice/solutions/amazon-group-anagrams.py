@@ -13,3 +13,6 @@ def solve(strs: List[str]) -> List[List[str]]:
     groups = [sorted(g) for g in buckets.values()]
     groups.sort(key=lambda g: g[0])
     return groups
+
+
+groupAnagrams = solve

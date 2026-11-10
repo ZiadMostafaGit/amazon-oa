@@ -1,0 +1,17 @@
+{
+ "pattern": "dp-2d",
+ "why": "A merge is a path through the (i, j) grid of prefixes; the inversions a newly placed character adds depend only on which prefixes are already placed, so dp[i][j] over prefix pairs with O(1) 'how many placed characters are greater' lookups gives O(n * m).",
+ "hints": [
+  "Inversions within one branch are fixed no matter how you merge. Only cross-branch pairs depend on your choices, and a merge is just a sequence of 'take from primary' / 'take from secondary' steps.",
+  "Let dp[i][j] be the minimum conflicts after placing primary[:i] and secondary[:j]. When you append a character c next, it creates one conflict with every already-placed character greater than c, and that set is exactly primary[:i] plus secondary[:j].",
+  "Precompute greaterCount[prefix][c] for each string (26 letters) so a transition is O(1): dp[i][j] = min(dp[i-1][j] + gt(primary[:i-1], c) + gt(secondary[:j], c) with c = primary[i-1], and the symmetric move from dp[i][j-1]). O(26(n+m) + n*m) time, keep two rows for O(m) memory."
+ ],
+ "pitfalls": [
+  "Equal characters never conflict: the condition is strictly merged[i] &gt; merged[j] (\"aaa\" + \"abb\" gives 0).",
+  "Count conflicts against everything already placed, including earlier characters of the same branch, consistently in both transitions.",
+  "A greedy 'take the smaller front character' fails on ties and look-ahead cases such as \"dae\" + \"add\"; use the DP.",
+  "n * m reaches 10^6 cells: avoid per-transition loops over the alphabet."
+ ],
+ "by": "claude",
+ "at": "2026-11-10"
+}

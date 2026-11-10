@@ -1,0 +1,18 @@
+{
+  "statement": "<p>Trucks arrive at a warehouse in a fixed order; truck <code>i</code> needs <code>truckCargoSize[i]</code> minutes at a dock bay to be unloaded. All trucks are waiting at time 0.</p><p>With <code>d</code> dock bays, trucks are dispatched strictly in their given order: the next truck in line starts at the first bay that becomes free (at time 0 every bay is free), and occupies it for its cargo time. A bay starts its next truck the moment it finishes the previous one. The total turnaround time is the moment the last truck finishes.</p><p>Return the smallest <code>d</code> for which the total turnaround time is at most <code>maxTurnaroundTime</code>. It is guaranteed that some <code>d</code> works (with <code>d = n</code> every truck starts at time 0).</p><p><b>Worked example:</b> <code>truckCargoSize = [3,4,3,2,3]</code>, <code>maxTurnaroundTime = 8</code>. With 2 bays: trucks 1 and 2 start at 0 (free at 3 and 4); truck 3 takes the bay free at 3 (until 6); truck 4 takes the bay free at 4 (until 6); truck 5 starts at 6 and ends at 9 &gt; 8. With 3 bays: trucks 1-3 start at 0 (free at 3, 4, 3); truck 4 starts at 3 (until 5); truck 5 starts at 3 (until 6); everything is done by 6 &lt;= 8. Answer <code>3</code>.</p>",
+  "pattern": "binary-search-on-answer",
+  "why": "More bays never make in-order dispatch finish later, so feasibility is monotone in d and the smallest feasible d can be binary searched. Each check is a min-heap simulation of bay free times.",
+  "hints": [
+    "If d bays finish in time, do d+1 bays also finish in time? What does that let you do instead of trying every d?",
+    "Binary search d between 1 and n. To test a given d, simulate: each truck goes to the bay that frees up earliest.",
+    "Check(d): heap of d zeros; for each truck pop the smallest free time f, push f + cargo, track the max. Binary search for the first d with max <= maxTurnaroundTime. O(n log^2 n)."
+  ],
+  "pitfalls": [
+    "Trucks must start in the given order; you cannot sort them by size or rebalance them like a partition problem.",
+    "maxTurnaroundTime can be up to 10^15; use 64-bit arithmetic in typed languages.",
+    "Simulating every d from 1 to n is O(n^2 log n) and too slow for n = 5 * 10^4.",
+    "If one bay already suffices (sum <= maxTurnaroundTime), the answer is 1."
+  ],
+  "by": "claude",
+  "at": "2026-11-10"
+}

@@ -1,0 +1,17 @@
+{
+  "statement": "<p>A snake starts at coordinate 0 on a number line. There are <code>n</code> apples at distinct integer coordinates <code>position[0..n-1]</code> (positive, negative, or 0). The snake moves left or right at 1 unit per second, and eats an apple instantly when it is at the apple's coordinate (passing over an apple eats it).</p><p>Given <code>n</code>, <code>k</code> and <code>position</code>, return the minimum number of seconds the snake needs to eat <b>at least</b> <code>k</code> apples. The snake does not need to return to 0.</p><p><b>Worked example:</b> <code>position = [-20, 5, 10]</code>, <code>k = 3</code>. The snake must reach both 10 and -20. Going right first: 0 &rarr; 10 (10 s, eating 5 and 10), then 10 &rarr; -20 (30 s): total 40. Going left first: 0 &rarr; -20 (20 s), then -20 &rarr; 10 (30 s): total 50. The answer is <code>40</code>.</p>",
+  "pattern": "two-pointers",
+  "why": "The snake always eats a contiguous block of apples around the origin: the i nearest on the left and the k-i nearest on the right. For each split, with L and R the farthest distances on each side, the cost is min(2L + R, L + 2R) (or just L or R if one side is empty). Sorting each side and trying every split is linear after the sort.",
+  "hints": [
+    "If the snake has visited coordinates as far as -L and +R, which apples has it eaten?",
+    "It eats every apple in [-L, R]. So choose i apples from the nearest on the left and k-i from the nearest on the right, and pay for visiting both extremes.",
+    "Sort distances on each side. For each i in 0..k (when both sides have enough apples), cost = R if i = 0, L if i = k, else min(2L + R, L + 2R). Take the minimum. O(n log n)."
+  ],
+  "pitfalls": [
+    "An apple at coordinate 0 is eaten for free at time 0.",
+    "Turning around costs the near side twice: choose which side to visit first.",
+    "Skip splits where one side has fewer apples than requested."
+  ],
+  "by": "claude",
+  "at": "2026-11-10"
+}

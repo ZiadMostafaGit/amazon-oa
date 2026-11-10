@@ -1,0 +1,18 @@
+{
+  "statement": "<p>A player must pass <code>n</code> rounds in order. Completing round <code>i</code> costs <code>power[i]</code> health. The player's health must stay <b>strictly greater than 0</b> at all times, including after the last round.</p><p>The player owns one armor piece with value <code>armor</code> and may use it in <b>at most one</b> round. In that round the damage is reduced by <code>min(armor, power[i])</code>, so the player loses <code>power[i] - min(armor, power[i])</code> instead.</p><p>Return the minimum starting health that lets the player finish all rounds.</p><p><b>Worked example:</b> <code>power = [1, 2, 6, 7]</code>, <code>armor = 5</code>. Total damage is 16. Using the armor on round 3 (power 6) saves 5; using it on round 4 (power 7) also saves 5; on round 1 it saves only 1. Best saving is 5, so total damage is 11 and the player needs 11 + 1 = <code>12</code> health: 12 &rarr; 11 &rarr; 9 &rarr; 8 &rarr; 1.</p>",
+  "constraints": "<ul><li>1 &le; n &le; 10^5</li><li>0 &le; power[i] &le; 10^5</li><li>0 &le; armor &le; 10^5</li></ul>",
+  "pattern": "greedy",
+  "why": "Health only decreases, so the binding moment is the end of the game: start must exceed total damage. The armor's saving min(armor, power[i]) depends only on the round chosen, so pick the round where that is largest. Answer = sum(power) - max(min(armor, p)) + 1.",
+  "hints": [
+    "Health never goes up. At which moment is it lowest?",
+    "Only the final health matters, so you need start > total damage after armor. Choose the round where the armor removes the most damage.",
+    "Return sum(power) - max over i of min(armor, power[i]) + 1. One pass, O(n)."
+  ],
+  "pitfalls": [
+    "Health must stay strictly positive, so add 1 to the total damage.",
+    "The armor saves min(armor, power[i]), not armor: on a weak round most of it is wasted.",
+    "Use a 64-bit-safe total: n * max(power) can exceed 32-bit in other languages."
+  ],
+  "by": "claude",
+  "at": "2026-11-10"
+}

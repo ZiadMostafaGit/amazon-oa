@@ -1,0 +1,17 @@
+{
+  "pattern": "greedy",
+  "why": "Every operation moves the same amount up on one product and down on another, so the price sum is fixed and the answer is about choosing the final window [L, L+d-1]. For a fixed window the forced moves are known, each product moved by m needs ceil(m/k) operations, and the lighter side tops up its total greedily using the largest available chunks; trying every L (prices are at most 10^3) gives the optimum.",
+  "hints": [
+    "The operation preserves the sum of prices. Fix where the final prices will lie: a window [L, L+d-1]. Which products are forced to move, and by at least how much?",
+    "A product that must move by m needs at least ceil(m/k) operations on its own, and each operation has exactly one 'up' product and one 'down' product. So the count is max(ops on the raised side, ops on the lowered side), and the total raised must equal the total lowered.",
+    "For each L: raise everything below L to L and lower everything above R = L+d-1 to R. The side with the smaller total must move extra: first use the free slack in its last partial chunk, then full chunks of k, then the largest remaining partial chunks. Take the max of both sides and minimise over L. O(V * n log n) with V <= 10^3."
+  ],
+  "pitfalls": [
+    "Count operations per product: two products each needing 1 more unit take 2 operations even when k is large, because one operation raises only one product.",
+    "The totals must balance: lowering a product forces an equal total raise elsewhere, and products already inside the window may have to move to supply it.",
+    "If max - min is already below d the answer is 0.",
+    "With d = 1 all prices must become equal, which is impossible when the sum is not divisible by n; this reference returns -1 in that case."
+  ],
+  "by": "claude",
+  "at": "2026-11-10"
+}

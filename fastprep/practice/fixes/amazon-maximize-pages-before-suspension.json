@@ -1,0 +1,18 @@
+{
+  "statement": "<p>There are <code>n</code> printers. Printer <code>i</code> prints <code>pages[i]</code> pages when activated and has a suspension threshold <code>threshold[i]</code>. Every printer is <b>idle</b>, <b>operational</b> or <b>suspended</b>; all start idle.</p><p>You activate idle printers one at a time, in any order you like. When a printer is activated it becomes operational and immediately prints its <code>pages[i]</code> pages. Then the suspension rule is applied: let <code>x</code> be the current number of operational printers; every printer (operational <i>or</i> idle) with <code>threshold[i] &lt;= x</code> is suspended. Suspended printers stop counting as operational and can never be activated, but pages already printed stay counted.</p><p>Return the maximum total number of pages that can be printed.</p><p><b>Worked example:</b> <code>pages = [4,1,5,2,3]</code>, <code>threshold = [3,3,2,3,3]</code> (1-based printers below). Activate printer 4 (2 pages, 1 operational). Activate printer 3 (5 pages, 2 operational): printer 3 has threshold 2, so it is suspended, leaving 1 operational. Activate printer 1 (4 pages, 2 operational). Activate printer 5 (3 pages, 3 operational): now every printer with threshold &lt;= 3 is suspended, including the idle printer 2. Total <code>2 + 5 + 4 + 3 = 14</code>. In general, from the printers with threshold <code>t</code> at most <code>t</code> can print, and the best plan reaches that bound for every <code>t</code>.</p>",
+  "constraints": "<ul><li><code>1 &lt;= n &lt;= 2 * 10^5</code>, <code>pages.length == threshold.length == n</code></li><li><code>1 &lt;= pages[i] &lt;= 10^9</code></li><li><code>1 &lt;= threshold[i] &lt;= n</code></li></ul>",
+  "pattern": "greedy",
+  "why": "Printers with threshold t can contribute at most t printers' worth of pages (the t-th activation among operational printers wipes them all), and activating groups in increasing threshold order, best pages first, achieves that bound for every group at once. So the answer is a per-group top-t sum, a greedy selection.",
+  "hints": [
+    "Look at all printers that share threshold t. What is the most of them that can ever print?",
+    "Once t printers are operational, every threshold-t printer is suspended, so at most t of that group print. Activating groups in increasing order of t, the count of operational printers keeps dropping back below the next group's threshold, so each group really can get t printers in.",
+    "Bucket pages by threshold, sort each bucket descending, and add the largest min(t, size) values of bucket t. O(n log n)."
+  ],
+  "pitfalls": [
+    "Suspension also hits idle printers whose threshold is at most x, so a printer you saved for later can be lost.",
+    "A threshold-1 printer is suspended right after printing, but its pages still count.",
+    "Totals can exceed 32-bit range."
+  ],
+  "by": "claude",
+  "at": "2026-11-10"
+}

@@ -1,0 +1,18 @@
+{
+ "statement": "<p>You are given a binary string <code>log</code> of length <code>n</code> (each character is <code>'0'</code> or <code>'1'</code>) and an integer <code>k</code> with <code>1 &le; k &le; n</code>.</p><p>You must choose <b>exactly one</b> contiguous substring of length exactly <code>k</code> and change every <code>'0'</code> inside it to <code>'1'</code>. Ones inside the window, and every character outside it, stay unchanged.</p><p>Return the <b>length of the longest run of consecutive <code>'1'</code>s</b> in the resulting string, maximized over all choices of the window.</p><p><b>Worked example:</b> <code>log = \"11001\"</code>, <code>k = 2</code>. Windows: indices 0-1 gives <code>11001</code> (longest run 2); 1-2 gives <code>11101</code> (3); 2-3 gives <code>11111</code> (5); 3-4 gives <code>11011</code> (2). The best is <code>5</code>: the window covers both zeros and joins the run of two ones on the left with the single one on the right.</p>",
+ "constraints": "<ul><li><code>1 &le; k &le; n &le; 10^5</code> (about)</li><li><code>log</code> contains only <code>'0'</code> and <code>'1'</code></li></ul>",
+ "pattern": "prefix-sums",
+ "why": "After filling window [i, i+k), the longest run through it is the ones run ending just before i, plus k, plus the ones run starting at i+k; precomputing those runs left-to-right and right-to-left makes every window O(1).",
+ "hints": [
+  "After filling, the window itself is all ones. What decides how far that block of ones extends?",
+  "It extends into the run of ones immediately to its left and the run immediately to its right. Precompute, for every index, the length of the ones run ending there and the one starting there.",
+  "For each start i, the candidate is leftRun(i-1) + k + rightRun(i+k). Take the maximum over all n-k+1 windows (and over existing runs, which the window can only extend). O(n) time and space."
+ ],
+ "pitfalls": [
+  "k = n: the whole string becomes ones, answer n.",
+  "A string that is already all ones: every window keeps it, answer n.",
+  "Index carefully at the edges: a window starting at 0 has no left run, one ending at n-1 has no right run."
+ ],
+ "by": "claude",
+ "at": "2026-11-10"
+}

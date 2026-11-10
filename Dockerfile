@@ -11,12 +11,22 @@ FROM python:3.12-alpine
 
 LABEL org.opencontainers.image.title="FastPrep practice" \
       org.opencontainers.image.description="Browse, filter and solve 4,596 reported \
-interview problems offline: rendered statements, source screenshots, a Python/SQL editor \
+interview problems offline: rendered statements, source screenshots, a Python/C++/SQL editor \
 with Vim keys, and a test runner that executes your code in a bubblewrap sandbox."
 
 # bubblewrap is what isolates user code. Without it the app still runs, but it
 # says so on startup and falls back to resource limits only.
 RUN apk add --no-cache bubblewrap
+
+# C++ solutions: g++, plus a precompiled <bits/stdc++.h> so a run compiles in
+# well under a second instead of three. The header itself sits next to its
+# .gch, so a second #include of it (the starter has one) still resolves.
+RUN apk add --no-cache g++ \
+ && H=$(echo '#include <bits/stdc++.h>' | g++ -std=gnu++17 -x c++ -H -fsyntax-only - 2>&1 | grep -m1 'stdc++.h' | awk '{print $2}') \
+ && mkdir -p /usr/local/share/fp-pch/bits \
+ && cp "$H" /usr/local/share/fp-pch/bits/stdc++.h \
+ && g++ -std=gnu++17 -O2 -pipe -fdiagnostics-color=never -w -x c++-header "$H" \
+        -o /usr/local/share/fp-pch/bits/stdc++.h.gch
 
 WORKDIR /app
 COPY fastprep/practice/ /app/practice/

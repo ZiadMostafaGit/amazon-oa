@@ -1,0 +1,17 @@
+{
+  "statement": "<p>You are given <code>transactions</code>, a list of transactions; each transaction is a list of product names (uppercase strings) bought together.</p><p>A <b>pair</b> is two <b>distinct</b> products; (A, B) and (B, A) are the same pair. A pair's frequency is the number of transactions that contain both products. A product repeated inside one transaction counts only once, and a transaction with k distinct products contributes all k(k-1)/2 of its pairs.</p><p>Return the most frequent pair as <code>[first, second]</code> with <code>first &lt; second</code> lexicographically. If several pairs tie for the highest frequency, return the lexicographically smallest pair (compare <code>first</code>, then <code>second</code>). If no transaction has two distinct products, return an empty list.</p><p><b>Worked example:</b> <code>transactions = [[\"A\",\"B\",\"C\"],[\"A\",\"B\"],[\"B\",\"C\"],[\"A\",\"C\"]]</code>. The first transaction contributes AB, AC, BC; the others contribute AB, BC and AC. Every pair has frequency 2, so the smallest pair wins: <code>[\"A\",\"B\"]</code>.</p>",
+  "pattern": "hash-tables",
+  "why": "Each transaction adds 1 to every pair of its distinct products, so a hash map keyed by the sorted pair counts co-occurrence directly. Deduplicating and sorting each transaction makes keys canonical, and the tie-break becomes a tuple comparison.",
+  "hints": [
+    "What is being counted, and what key would make (A, B) and (B, A) the same thing?",
+    "Deduplicate each transaction, sort it, and enumerate pairs (a, b) with a < b. Use the tuple as a key in a counter.",
+    "Count all pairs, then pick the key minimizing (-count, a, b). With t transactions of size up to k this is O(t * k^2) time and O(number of distinct pairs) space."
+  ],
+  "pitfalls": [
+    "[\"A\",\"A\",\"B\"] contributes only AB, once; never a pair (A, A).",
+    "Always return the pair in sorted order, even if the products appeared as B before A.",
+    "Lexicographic order is string order: \"AB\" < \"B\" because 'A' < 'B'."
+  ],
+  "by": "claude",
+  "at": "2026-11-10"
+}

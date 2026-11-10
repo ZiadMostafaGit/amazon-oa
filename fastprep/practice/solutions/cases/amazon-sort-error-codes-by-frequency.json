@@ -1,0 +1,68 @@
+{
+ "problemId": "amazon-sort-error-codes-by-frequency",
+ "generatedAt": "2026-11-10T15:26:06",
+ "from": "reference solution, verified 2026-11-10T15:25:39",
+ "rejected": 0,
+ "cases": [
+  {
+   "inputs": [
+    {
+     "name": "codes",
+     "type": "int[]",
+     "rawValue": "[6, 5, 4]"
+    }
+   ],
+   "expectedRaw": "[4, 5, 6]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "codes",
+     "type": "int[]",
+     "rawValue": "[5, 3, 6, 4, 4, 3, 5]"
+    }
+   ],
+   "expectedRaw": "[6, 3, 3, 4, 4, 5, 5]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "codes",
+     "type": "int[]",
+     "rawValue": "[2, 1, 1, 1, 3]"
+    }
+   ],
+   "expectedRaw": "[2, 3, 1, 1, 1]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "codes",
+     "type": "int[]",
+     "rawValue": "[2, 1, 1, -3]"
+    }
+   ],
+   "expectedRaw": "[-3, 2, 1, 1]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "codes",
+     "type": "int[]",
+     "rawValue": "[3, 1, 1, 3]"
+    }
+   ],
+   "expectedRaw": "[1, 1, 3, 3]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "codes",
+     "type": "int[]",
+     "rawValue": "[2, 2, 1, 1]"
+    }
+   ],
+   "expectedRaw": "[1, 1, 2, 2]"
+  }
+ ]
+}

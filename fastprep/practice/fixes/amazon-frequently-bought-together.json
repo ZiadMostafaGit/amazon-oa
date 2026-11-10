@@ -1,0 +1,18 @@
+{
+  "statement": "<p>Amazon's Retail Analytics team wants to find the pair of items most often bought together, to build \"Frequently Bought Together\" bundles.</p><p>You are given <code>orders</code>, a list of strings. Each string is one customer order: SKU strings separated by single spaces, e.g. <code>\"B07 B08 B09\"</code>. A SKU may repeat inside one order, but it counts only once for that order.</p><p>For every unordered pair of <b>distinct</b> SKUs, its count is the number of orders that contain both. Return the pair with the highest count as a two-element list <code>[first, second]</code> with <code>first &lt; second</code> (string comparison). If several pairs tie, return the lexicographically smallest one: compare <code>first</code>, then <code>second</code>. If no order has at least two distinct SKUs, return an empty list.</p><p><b>Worked example:</b> <code>orders = [\"B07 B08 B09\", \"B07 B08\", \"B08 B09\"]</code>. Order 1 contributes {B07,B08}, {B07,B09}, {B08,B09}; order 2 contributes {B07,B08}; order 3 contributes {B08,B09}. Counts: {B07,B08} = 2, {B07,B09} = 1, {B08,B09} = 2. Two pairs tie at 2; comparing first SKUs, B07 &lt; B08, so the answer is <code>[\"B07\", \"B08\"]</code>.</p>",
+  "constraints": "<ul><li><code>1 &lt;= orders.length &lt;= 10^4</code> (about)</li><li>Each order has at most about 50 SKUs</li><li>SKUs are non-empty strings of letters and digits</li></ul>",
+  "pattern": "hash-tables",
+  "why": "Every order contributes each of its distinct-SKU pairs exactly once, so a hash map keyed by the sorted pair counts co-occurrences directly. Deduplicating each order with a set and sorting it makes the key canonical and the tie-break a plain tuple comparison.",
+  "hints": [
+    "What exactly is being counted, and what would be a good key for it?",
+    "Count unordered pairs: deduplicate each order, sort its SKUs, and generate every (a, b) with a < b. Use the tuple (a, b) as a hash-map key.",
+    "For each order: set, sort, nested loop over pairs, increment the map. Then choose the key minimizing (-count, a, b). O(sum of k^2) for orders of size k, plus the map."
+  ],
+  "pitfalls": [
+    "Repeated SKUs in one order (\"B07 B07 B08\") must not create a pair (B07, B07) or count (B07, B08) twice.",
+    "Store pairs in sorted order so {B08, B07} and {B07, B08} are the same key.",
+    "Lexicographic means string comparison: \"B10\" < \"B9\"."
+  ],
+  "by": "claude",
+  "at": "2026-11-10"
+}

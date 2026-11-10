@@ -1,0 +1,18 @@
+{
+  "statement": "<p>You are given an integer array <code>codes</code> of error codes. Return a new array containing all the same values (duplicates kept) sorted by these rules:</p><ul><li>codes that occur <b>fewer times</b> in <code>codes</code> come first;</li><li>among codes with the same frequency, the <b>smaller numeric value</b> comes first.</li></ul><p>All copies of the same code end up next to each other.</p><p><b>Worked example:</b> <code>codes = [4, 5, 6, 5, 4, 3]</code>. Frequencies: 3 -> 1, 6 -> 1, 4 -> 2, 5 -> 2. Frequency-1 codes come first in numeric order (3, 6), then frequency-2 codes (4, 4, 5, 5). The answer is <code>[3, 6, 4, 4, 5, 5]</code>.</p>",
+  "constraints": "<ul><li><code>1 &lt;= codes.length &lt;= 10^5</code> (about)</li><li><code>-10^9 &lt;= codes[i] &lt;= 10^9</code></li></ul>",
+  "pattern": "custom-comparators",
+  "why": "The order is defined by a two-part key, frequency then value, which is exactly a custom sort key built on top of a frequency count. Sorting each element by (freq[x], x) both orders groups and keeps equal codes adjacent.",
+  "hints": [
+    "Before you can compare two codes, what do you need to know about each?",
+    "Count each code's frequency with a hash map. Then the comparison is: smaller frequency first, ties by smaller value.",
+    "Build freq, then sort codes by the key (freq[x], x). O(n log n) time, O(n) space."
+  ],
+  "pitfalls": [
+    "Sort by increasing frequency (rarest first), not the more common 'most frequent first'.",
+    "Ties go by numeric value, so negative codes come before positive ones.",
+    "Keep duplicates: return n values, not just the distinct codes."
+  ],
+  "by": "claude",
+  "at": "2026-11-10"
+}

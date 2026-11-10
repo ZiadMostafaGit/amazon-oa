@@ -1,0 +1,18 @@
+{
+  "statement": "<p>A sale list is a string <code>categories</code> of lowercase letters; each letter is an item's category. You must split it into two contiguous, non-empty parts: a prefix <code>categories[0..i-1]</code> and a suffix <code>categories[i..n-1]</code>, for some <code>1 &lt;= i &lt;= n-1</code>.</p><p>A split is <b>good</b> when the number of distinct letters that occur in <b>both</b> parts is strictly greater than <code>k</code>.</p><p>Return the number of good splits (0 if the string has length 1).</p><p><b>Worked example:</b> <code>categories = \"abbcac\", k = 1</code>. The five splits: <code>a|bbcac</code> shares {a} (1); <code>ab|bcac</code> shares {a, b} (2, good); <code>abb|cac</code> shares {a} (1); <code>abbc|ac</code> shares {a, c} (2, good); <code>abbca|c</code> shares {c} (1). Answer <code>2</code>.</p>",
+  "pattern": "frequency-counting",
+  "why": "Moving the split one position right moves a single letter from the suffix to the prefix, which changes the shared-letter count by at most one. Keeping 26-letter counts for both sides makes each step O(1).",
+  "hints": [
+    "Recomputing both sets for each of the n-1 splits is O(n * 26) at best. What changes when the split moves one step to the right?",
+    "Exactly one letter c moves from right to left. c becomes shared if the left had none of it and the right still has some; c stops being shared if this was the right side's last copy.",
+    "Fill right-side counts with the whole string, then sweep i from 0 to n-2: update shared using the two rules above, move c, and count the split if shared > k. O(n)."
+  ],
+  "pitfalls": [
+    "Both parts must be non-empty: there are n-1 splits, not n+1.",
+    "Strictly greater than k: shared == k does not count.",
+    "Count distinct letters, not occurrences: \"aa|aa\" shares one letter.",
+    "k can be as large as 26, in which case the answer is 0."
+  ],
+  "by": "claude",
+  "at": "2026-11-10"
+}

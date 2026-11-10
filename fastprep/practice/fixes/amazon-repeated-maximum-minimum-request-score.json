@@ -1,0 +1,17 @@
+{
+  "statement": "<p>You are given an integer array <code>values</code> and an integer <code>requests</code>. Start with a score of <code>0</code> and perform exactly <code>requests</code> operations. In each operation:</p><ul><li>take the current minimum value <code>mn</code> and current maximum value <code>mx</code> of the array (they are the same element when the array has one element or all values are equal);</li><li>add <code>mn + mx</code> to the score;</li><li>decrease one occurrence of the maximum by 1 (which occurrence does not matter: the multiset is the same).</li></ul><p>Return the final score. Values may become negative.</p><p><b>Worked example:</b> <code>values = [1, 1, 1]</code>, <code>requests = 4</code>. Op 1: min 1, max 1, score 2; array becomes [0, 1, 1]. Op 2: min 0, max 1, score 3; array [0, 0, 1]. Op 3: min 0, max 1, score 4; array [0, 0, 0]. Op 4: min 0, max 0, score 4; array [-1, 0, 0]. The answer is <code>4</code>.</p>",
+  "pattern": "heap",
+  "why": "Each request needs the current maximum and then modifies it, which is exactly what a max-heap does in O(log n). The minimum never needs its own heap: values only decrease, and only the decremented maximum changes, so the new minimum is min(old minimum, mx - 1).",
+  "hints": [
+    "Which values change between requests, and in which direction?",
+    "Only the current maximum changes, and it goes down by 1. So keep the maximum in a max-heap; the minimum can only change if that decremented value falls below it.",
+    "Heapify the negated values; per request read mx = -heap[0], add mx + mn, replace the top with mx - 1, and set mn = min(mn, mx - 1). O(n + requests * log n) time, O(n) space."
+  ],
+  "pitfalls": [
+    "With one element (or all equal) the same element is both min and max: [5] with 3 requests gives 10 + 8 + 6 = 24.",
+    "The minimum can drop below the original minimum once maxima are decremented far enough, as in [1,1,1].",
+    "Re-scanning for max and min each request is O(n * requests), too slow at 10^5 each."
+  ],
+  "by": "claude",
+  "at": "2026-11-10"
+}

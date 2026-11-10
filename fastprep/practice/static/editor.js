@@ -66,7 +66,7 @@ window.PyEditor = (function () {
     const lead = (line.match(/^[ \t]*/) || [''])[0];
     const width = lead.replace(/\t/g, ' '.repeat(tab)).length;
     const body = line.slice(lead.length).replace(/#.*$/, '').trim();
-    if (body && /:$/.test(body)) return width + unit;
+    if (body && /[:{]$/.test(body)) return width + unit;
     return width;
   }
 
@@ -429,6 +429,38 @@ window.PyEditor = (function () {
   }
   if (window.CodeMirror) CodeMirror.registerHelper('hint', 'python', pythonHint);
 
+  /* C++: keywords, the STL names a solution actually reaches for, and every
+     identifier already in the buffer. */
+  const CPP_WORDS = ('auto bool break case catch char class const constexpr continue default ' +
+    'delete do double else enum false float for if inline int long namespace new nullptr ' +
+    'operator private public return short signed sizeof static struct switch template ' +
+    'this throw true try typedef typename unsigned using void while ' +
+    'vector string map unordered_map set unordered_set multiset multimap pair tuple ' +
+    'queue priority_queue stack deque list array bitset make_pair make_tuple emplace_back ' +
+    'push_back pop_back push pop front back top begin end rbegin rend size empty clear ' +
+    'insert erase find count lower_bound upper_bound sort stable_sort reverse unique ' +
+    'accumulate iota min max min_element max_element swap fill memset abs gcd lcm ' +
+    'greater less to_string stoi stoll stod substr npos numeric_limits INT_MAX INT_MIN ' +
+    'LLONG_MAX LLONG_MIN cout cin endl first second resize reserve assign function ' +
+    'next_permutation partial_sum binary_search __builtin_popcount __builtin_popcountll ' +
+    'TreeNode ListNode val left right next').split(' ');
+  function cppHint(cm) {
+    const cur = cm.getCursor(), line = cm.getLine(cur.line);
+    let start = cur.ch;
+    while (start && /[\w]/.test(line.charAt(start - 1))) start--;
+    const word = line.slice(start, cur.ch);
+    if (!word) return null;
+    const seen = new Set(), list = [];
+    const local = cm.getValue().match(/[A-Za-z_]\w{2,}/g) || [];
+    for (const w of CPP_WORDS.concat(local)) {
+      if (w === word || seen.has(w) || !w.startsWith(word)) continue;
+      seen.add(w); list.push(w);
+    }
+    if (!list.length) return null;
+    list.sort((a, b) => a.length - b.length || a.localeCompare(b));
+    return { list: list.slice(0, 40), from: CodeMirror.Pos(cur.line, start), to: cur };
+  }
+
   /* ---------------------------------------------------------------- create */
   function create(textarea, opts) {
     opts = opts || {};
@@ -445,13 +477,17 @@ window.PyEditor = (function () {
       };
     }
 
+    const lang = opts.lang || 'python';
+    const isPy = lang === 'python';
+    const cmMode = { cpp: 'text/x-c++src', java: 'text/x-java' }[lang] || 'python';
     const cm = CodeMirror.fromTextArea(textarea, {
-      theme: 'material-darker', mode: 'python', lineNumbers: true,
+      theme: 'material-darker', mode: cmMode, lineNumbers: true,
       indentUnit: 4, tabSize: 4, indentWithTabs: false, smartIndent: true,
       electricChars: true, autoCloseBrackets: true, matchBrackets: true,
       styleActiveLine: true, lineWrapping: false, showCursorWhenSelecting: true,
       extraKeys: {
-        Tab: tabKey, 'Shift-Tab': shiftTabKey, Backspace: backspaceKey, Enter: enterKey,
+        Tab: tabKey, 'Shift-Tab': shiftTabKey, Backspace: backspaceKey,
+        Enter: isPy ? enterKey : (c) => vimCommandMode(c) ? CodeMirror.Pass : c.execCommand('newlineAndIndent'),
         'Ctrl-/': 'toggleComment', 'Cmd-/': 'toggleComment',
         'Ctrl-Enter': () => opts.onRun && opts.onRun(),
         'Shift-Ctrl-Enter': () => opts.onScratch && opts.onScratch(),
@@ -472,7 +508,7 @@ window.PyEditor = (function () {
        So Enter closes the list and falls through to the real Enter. */
     function complete(c) {
       c.showHint({
-        hint: pythonHint, completeSingle: false, closeOnUnfocus: true,
+        hint: isPy ? pythonHint : cppHint, completeSingle: false, closeOnUnfocus: true,
         extraKeys: {
           Tab: (cm2, h) => h.pick(),
           Enter: (cm2, h) => { h.close(); return CodeMirror.Pass; },

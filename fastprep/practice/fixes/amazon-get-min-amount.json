@@ -1,0 +1,18 @@
+{
+ "statement": "<p>The manager of an Amazon warehouse wants to reorganize the inventory. There are <code>n</code> products, and the quality of the <code>i</code>-th product is <code>quality[i]</code> (qualities may be negative).</p><p>An inventory is <b>optimal</b> when all occurrences of each quality value are <b>contiguous</b> (for every value, the products having it form one consecutive block).</p><p>To reach an optimal inventory the manager may perform this operation any number of times:</p><ul><li>Choose two quality values <code>x</code> and <code>y</code>.</li><li>Replace <b>every</b> product whose quality is <code>x</code> with quality <code>y</code>.</li><li>The operation costs the number of products whose quality changed (that is, the number of products that had quality <code>x</code>).</li></ul><p>Return the <b>minimum total cost</b> to make the inventory optimal. An already optimal inventory costs <code>0</code>.</p><p><b>Worked example:</b> <code>quality = [7, 7, 5, 7, 3, 5, 3]</code>. Replace all 5s with 7 (2 products, cost 2): <code>[7, 7, 7, 7, 3, 7, 3]</code>. Replace all 3s with 7 (2 products, cost 2): <code>[7, 7, 7, 7, 7, 7, 7]</code>. Total cost <code>4</code>. Every value's occurrences interleave with the others here, so the whole array must become a single value, and keeping the most frequent value (7, three times) is cheapest: <code>7 - 3 = 4</code>.</p>",
+ "constraints": "<ul><li><code>1 &le; n &le; 2 * 10^5</code></li><li><code>-10^9 &le; quality[i] &le; 10^9</code></li></ul>",
+ "pattern": "greedy",
+ "why": "Split the array into the smallest blocks that no value's first-to-last span crosses (partition-labels); each block must end up as a single value, so it is cheapest to keep its most frequent value and pay for everything else.",
+ "hints": [
+  "Each operation changes every copy of a value at once. If two values' occurrence ranges overlap, can they both survive as different values?",
+  "Overlapping ranges chain together: cut the array into the minimal segments such that every value lives entirely inside one segment (as in 'partition labels'). Each segment must become a single value.",
+  "Inside a segment, keep its most frequent value and recolour the rest: cost = segment length - max frequency. Sum over segments in one pass with a last-occurrence map and a counter: O(n) time."
+ ],
+ "pitfalls": [
+  "An already contiguous array such as [1,1,2,2] costs 0: each value is its own segment.",
+  "Negative qualities: use a hash map, not an array indexed by value.",
+  "Reset the frequency counter at each segment boundary; the maximum frequency is per segment, not global."
+ ],
+ "by": "claude",
+ "at": "2026-11-10"
+}

@@ -1,0 +1,68 @@
+{
+ "problemId": "amazon-longest-arithmetic-subarray-after-one-change",
+ "generatedAt": "2026-11-10T15:26:05",
+ "from": "reference solution, verified 2026-11-10T15:25:39",
+ "rejected": 0,
+ "cases": [
+  {
+   "inputs": [
+    {
+     "name": "deviation",
+     "type": "int[]",
+     "rawValue": "[2, 100]"
+    }
+   ],
+   "expectedRaw": "2"
+  },
+  {
+   "inputs": [
+    {
+     "name": "deviation",
+     "type": "int[]",
+     "rawValue": "[1, 5, 2, 100, 8, 100]"
+    }
+   ],
+   "expectedRaw": "3"
+  },
+  {
+   "inputs": [
+    {
+     "name": "deviation",
+     "type": "int[]",
+     "rawValue": "[2, 3, 4, 100, 6, 7, 8, 9, 10]"
+    }
+   ],
+   "expectedRaw": "9"
+  },
+  {
+   "inputs": [
+    {
+     "name": "deviation",
+     "type": "int[]",
+     "rawValue": "[1, 2, 4, 100, 6, 7, 5, 10]"
+    }
+   ],
+   "expectedRaw": "4"
+  },
+  {
+   "inputs": [
+    {
+     "name": "deviation",
+     "type": "int[]",
+     "rawValue": "[1, 2, 4, 100, 6, 7, 2, 8, 9, 10]"
+    }
+   ],
+   "expectedRaw": "4"
+  },
+  {
+   "inputs": [
+    {
+     "name": "deviation",
+     "type": "int[]",
+     "rawValue": "[]"
+    }
+   ],
+   "expectedRaw": "0"
+  }
+ ]
+}

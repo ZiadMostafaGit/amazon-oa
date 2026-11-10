@@ -1,0 +1,19 @@
+{
+  "statement": "<p>A string is <b>perfect</b> if no two adjacent characters are equal.</p><p>You are given a string <code>s</code> of lowercase English letters; <code>s</code> itself may or may not be perfect. Return the lexicographically smallest perfect string that has the same length as <code>s</code> and is <b>strictly greater</b> than <code>s</code>. If none exists, return the string <code>\"-1\"</code>.</p><p><b>Worked example:</b> <code>s = \"abzzzcd\"</code>. Any answer keeps some prefix of <code>s</code>, then puts a bigger letter at position <code>j</code>, then anything. The kept prefix must itself be perfect, and <code>\"abzz\"</code> is not, so <code>j &lt;= 3</code>. At <code>j = 3</code> and <code>j = 2</code> the letter is <code>'z'</code>, which cannot be increased. At <code>j = 1</code>, <code>'b'</code> becomes <code>'c'</code> (allowed, since the previous letter is <code>'a'</code>). Fill the rest as small as possible without repeats: <code>a, b, a, b, a</code>. Answer <code>\"acababa\"</code>. For <code>s = \"zzab\"</code> only <code>j &lt;= 1</code> is allowed and both letters are <code>'z'</code>, so the answer is <code>\"-1\"</code>.</p>",
+  "constraints": "<ul><li><code>1 &lt;= s.length &lt;= 10^5</code></li><li><code>s</code> consists of lowercase English letters.</li></ul>",
+  "pattern": "greedy",
+  "why": "The next greater string shares the longest possible prefix with s, increases one character, and makes the tail as small as possible. The perfect constraint only limits which prefixes are allowed (they must be perfect) and which characters fit (not equal to the left neighbour); the smallest valid tail is always alternating 'a'/'b'.",
+  "hints": [
+    "Compare with 'next number': the answer equals s up to some position j, has a larger letter at j, and then the smallest possible tail. Which positions j are allowed?",
+    "The kept prefix s[0..j-1] must already be perfect, so j cannot pass the first place where s has two equal neighbours. The new letter must be bigger than s[j] and differ from s[j-1]. Prefer the largest allowed j.",
+    "Find p, the length of the longest perfect prefix. For j from min(p, n-1) down to 0, look for the smallest letter > s[j] that differs from s[j-1]; at the first success, append 'a' or 'b' alternately (whichever differs from the previous letter) until length n. If no j works, return \"-1\". O(26 n)."
+  ],
+  "pitfalls": [
+    "Even when s is perfect, the answer must be strictly greater, so you still change something (the last position first).",
+    "The filled tail must avoid the letter just placed: after 'a' comes 'b', not 'a'.",
+    "Returning s itself when it is already perfect is wrong.",
+    "No answer exists when every allowed position holds 'z' (or only letters blocked by the left neighbour remain): return the string \"-1\", not the number."
+  ],
+  "by": "claude",
+  "at": "2026-11-10"
+}

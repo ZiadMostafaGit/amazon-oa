@@ -1,0 +1,128 @@
+{
+ "problemId": "amazon-center-a-package-benefit",
+ "generatedAt": "2026-11-10T15:26:05",
+ "from": "reference solution, verified 2026-11-10T15:25:39",
+ "rejected": 4,
+ "cases": [
+  {
+   "inputs": [
+    {
+     "name": "benefitA",
+     "type": "int[]",
+     "rawValue": "[2]"
+    },
+    {
+     "name": "benefitB",
+     "type": "int[]",
+     "rawValue": "[4, 8, -1]"
+    },
+    {
+     "name": "linkedPairs",
+     "type": "int[][]",
+     "rawValue": "[]"
+    }
+   ],
+   "expectedRaw": "2"
+  },
+  {
+   "inputs": [
+    {
+     "name": "benefitA",
+     "type": "int[]",
+     "rawValue": "[2, 9, 5]"
+    },
+    {
+     "name": "benefitB",
+     "type": "int[]",
+     "rawValue": "[1, 4, 4]"
+    },
+    {
+     "name": "linkedPairs",
+     "type": "int[][]",
+     "rawValue": "[]"
+    }
+   ],
+   "expectedRaw": "11"
+  },
+  {
+   "inputs": [
+    {
+     "name": "benefitA",
+     "type": "int[]",
+     "rawValue": "[6, 12]"
+    },
+    {
+     "name": "benefitB",
+     "type": "int[]",
+     "rawValue": "[2, 10, 1]"
+    },
+    {
+     "name": "linkedPairs",
+     "type": "int[][]",
+     "rawValue": "[[0, 1], [0, 1]]"
+    }
+   ],
+   "expectedRaw": "24"
+  },
+  {
+   "inputs": [
+    {
+     "name": "benefitA",
+     "type": "int[]",
+     "rawValue": "[8, 3, 7, 3]"
+    },
+    {
+     "name": "benefitB",
+     "type": "int[]",
+     "rawValue": "[-1, 9, 2, 9]"
+    },
+    {
+     "name": "linkedPairs",
+     "type": "int[][]",
+     "rawValue": "[[0, 1], [0, 1]]"
+    }
+   ],
+   "expectedRaw": "19"
+  },
+  {
+   "inputs": [
+    {
+     "name": "benefitA",
+     "type": "int[]",
+     "rawValue": "[3, 4, 8]"
+    },
+    {
+     "name": "benefitB",
+     "type": "int[]",
+     "rawValue": "[9, -2, 1]"
+    },
+    {
+     "name": "linkedPairs",
+     "type": "int[][]",
+     "rawValue": "[[0, 1], [0, 1]]"
+    }
+   ],
+   "expectedRaw": "16"
+  },
+  {
+   "inputs": [
+    {
+     "name": "benefitA",
+     "type": "int[]",
+     "rawValue": "[2, -9]"
+    },
+    {
+     "name": "benefitB",
+     "type": "int[]",
+     "rawValue": "[4, 8, 8, 1]"
+    },
+    {
+     "name": "linkedPairs",
+     "type": "int[][]",
+     "rawValue": "[]"
+    }
+   ],
+   "expectedRaw": "2"
+  }
+ ]
+}

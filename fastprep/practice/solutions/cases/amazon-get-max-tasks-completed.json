@@ -1,0 +1,128 @@
+{
+ "problemId": "amazon-get-max-tasks-completed",
+ "generatedAt": "2026-11-10T15:26:05",
+ "from": "reference solution, verified 2026-11-10T15:25:39",
+ "rejected": 0,
+ "cases": [
+  {
+   "inputs": [
+    {
+     "name": "maxDailyHours",
+     "type": "int",
+     "rawValue": "8"
+    },
+    {
+     "name": "mandatoryTasks",
+     "type": "int[]",
+     "rawValue": "[5, 2, 4]"
+    },
+    {
+     "name": "optionalTasks",
+     "type": "int[]",
+     "rawValue": "[6, 6, 3, 4, 6]"
+    }
+   ],
+   "expectedRaw": "3"
+  },
+  {
+   "inputs": [
+    {
+     "name": "maxDailyHours",
+     "type": "int",
+     "rawValue": "0"
+    },
+    {
+     "name": "mandatoryTasks",
+     "type": "int[]",
+     "rawValue": "[5, -2, -3]"
+    },
+    {
+     "name": "optionalTasks",
+     "type": "int[]",
+     "rawValue": "[5, -3, 4]"
+    }
+   ],
+   "expectedRaw": "1"
+  },
+  {
+   "inputs": [
+    {
+     "name": "maxDailyHours",
+     "type": "int",
+     "rawValue": "0"
+    },
+    {
+     "name": "mandatoryTasks",
+     "type": "int[]",
+     "rawValue": "[5, 2, 4]"
+    },
+    {
+     "name": "optionalTasks",
+     "type": "int[]",
+     "rawValue": "[6, 4, 3, 4]"
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "maxDailyHours",
+     "type": "int",
+     "rawValue": "6"
+    },
+    {
+     "name": "mandatoryTasks",
+     "type": "int[]",
+     "rawValue": "[2, 4]"
+    },
+    {
+     "name": "optionalTasks",
+     "type": "int[]",
+     "rawValue": "[5, 6, 3, 5, 4]"
+    }
+   ],
+   "expectedRaw": "1"
+  },
+  {
+   "inputs": [
+    {
+     "name": "maxDailyHours",
+     "type": "int",
+     "rawValue": "2"
+    },
+    {
+     "name": "mandatoryTasks",
+     "type": "int[]",
+     "rawValue": "[]"
+    },
+    {
+     "name": "optionalTasks",
+     "type": "int[]",
+     "rawValue": "[-1]"
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "maxDailyHours",
+     "type": "int",
+     "rawValue": "5"
+    },
+    {
+     "name": "mandatoryTasks",
+     "type": "int[]",
+     "rawValue": "[5, 4, 2]"
+    },
+    {
+     "name": "optionalTasks",
+     "type": "int[]",
+     "rawValue": "[5, 3, 6, 5, 4]"
+    }
+   ],
+   "expectedRaw": "1"
+  }
+ ]
+}

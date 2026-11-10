@@ -1,0 +1,68 @@
+{
+ "problemId": "amazon-get-maximum",
+ "generatedAt": "2026-11-10T15:26:05",
+ "from": "reference solution, verified 2026-11-10T15:25:39",
+ "rejected": 0,
+ "cases": [
+  {
+   "inputs": [
+    {
+     "name": "numProducts",
+     "type": "int[]",
+     "rawValue": "[5, 2, 6]"
+    }
+   ],
+   "expectedRaw": "9"
+  },
+  {
+   "inputs": [
+    {
+     "name": "numProducts",
+     "type": "int[]",
+     "rawValue": "[5, 2]"
+    }
+   ],
+   "expectedRaw": "5"
+  },
+  {
+   "inputs": [
+    {
+     "name": "numProducts",
+     "type": "int[]",
+     "rawValue": "[-1, 0, 4, -3, -4, 1]"
+    }
+   ],
+   "expectedRaw": "7"
+  },
+  {
+   "inputs": [
+    {
+     "name": "numProducts",
+     "type": "int[]",
+     "rawValue": "[5, 6, 7, 5]"
+    }
+   ],
+   "expectedRaw": "18"
+  },
+  {
+   "inputs": [
+    {
+     "name": "numProducts",
+     "type": "int[]",
+     "rawValue": "[7, 4, 5, 2]"
+    }
+   ],
+   "expectedRaw": "12"
+  },
+  {
+   "inputs": [
+    {
+     "name": "numProducts",
+     "type": "int[]",
+     "rawValue": "[3, -4, 1, -2]"
+    }
+   ],
+   "expectedRaw": "7"
+  }
+ ]
+}

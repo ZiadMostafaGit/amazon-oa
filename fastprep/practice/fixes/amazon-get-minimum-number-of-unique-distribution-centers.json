@@ -1,0 +1,18 @@
+{
+  "statement": "<p>Over <code>n</code> days the demand for a product is <code>dailyTrend[0..n-1]</code>. Each day one distribution hub is used; hubs are identified by positive integers. The hub sequence <code>h[0..n-1]</code> must follow the demand:</p><ul><li>if <code>dailyTrend[i] &gt; dailyTrend[i-1]</code>, then <code>h[i] &gt; h[i-1]</code>;</li><li>if <code>dailyTrend[i] &lt; dailyTrend[i-1]</code>, then <code>h[i] &lt; h[i-1]</code>;</li><li>if <code>dailyTrend[i] == dailyTrend[i-1]</code>, then <code>h[i] == h[i-1]</code>.</li></ul><p>The first day may use any hub. Return the minimum possible number of <b>distinct</b> hubs in a valid sequence.</p><p><b>Worked example:</b> <code>dailyTrend = [10,20,30,15,10]</code>. The demand rises twice in a row, so days 0, 1, 2 need three strictly increasing hubs: at least 3 distinct. Then it falls twice, which can reuse them: <code>[1,2,3,2,1]</code>. Answer <code>3</code>.</p>",
+  "constraints": "<ul><li><code>1 &lt;= n &lt;= 10^5</code>, <code>dailyTrend.length == n</code></li><li><code>1 &lt;= dailyTrend[i] &lt;= 10^9</code></li></ul>",
+  "pattern": "greedy",
+  "why": "A run of r consecutive strict rises (or falls), with flat days merged away, forces r+1 distinct hubs. Conversely, hubs 1..M with M = longest run + 1 always suffice: every rising run can climb to M and every falling run can drop to 1, since a single step may jump by any amount. So the answer is a one-pass longest-run count.",
+  "hints": [
+    "What does a stretch of days where demand keeps rising force on the hubs?",
+    "r rises in a row need r+1 different hubs, so the longest monotone run gives a lower bound. Days with equal demand keep the hub and do not break a run. Can you always meet that bound?",
+    "Yes: with hubs 1..M, end every rising run at M and every falling run at 1 (steps can jump). Scan once, skipping equal neighbours, tracking the current run length in the current direction; answer = longest run + 1. O(n)."
+  ],
+  "pitfalls": [
+    "Equal consecutive demands must reuse the same hub, and they neither end nor extend a run: [1,2,2,3] has a run of 2 rises.",
+    "A constant (or single-day) trend needs exactly 1 hub.",
+    "Counting all rises in total instead of the longest consecutive run overcounts: [1,2,1,2,1] needs only 2 hubs."
+  ],
+  "by": "claude",
+  "at": "2026-11-10"
+}

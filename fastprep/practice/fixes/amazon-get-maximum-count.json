@@ -1,0 +1,18 @@
+{
+  "statement": "<p>You are given an integer array <code>arr</code> of length <code>n</code> and a target integer <code>k</code>.</p><p>You may perform the following operation <b>at most once</b>: choose a contiguous subarray <code>arr[l..r]</code> and an integer <code>x</code> (positive, negative or zero), and add <code>x</code> to every element of that subarray.</p><p>Return the maximum possible number of elements equal to <code>k</code> in the whole array after the operation (or without it).</p><p><b>Worked example:</b> <code>arr = [2,3,2,4,3,2]</code>, <code>k = 2</code>. Without changes there are three 2s. Pick <code>arr[3..3] = [4]</code> with <code>x = -2</code>: the array becomes <code>[2,3,2,2,3,2]</code>, four 2s. Could we get five? The non-2 values are 3, 4, 3 at indices 1, 3, 4; one <code>x</code> can only turn equal values into 2, so we can convert at most the two 3s, and any subarray covering indices 1 and 4 also covers the 2 at index 2 and the 4 at index 3, turning that 2 into something else: still 4. Answer <code>4</code>.</p>",
+  "pattern": "kadane",
+  "why": "Fixing x means picking which value v = k - x gets converted; inside the chosen subarray each v gains one and each original k loses one, so for every v the best subarray is a maximum-sum subarray over a +1/-1 sequence. Running Kadane only over v's occurrences, with k's between them as penalties, makes the total O(n).",
+  "hints": [
+    "Once you choose x, which elements inside the subarray become k, and which elements that were k stop being k?",
+    "Only elements equal to v = k - x become k, and every original k inside stops being one. So for a fixed v you want the subarray maximising (#v) - (#k), added to the original count of k's. That is a maximum subarray sum.",
+    "Store prefix counts of k and the positions of each value v != k. For each v, run Kadane over its occurrences: cur = max(1, cur + 1 - (k's strictly between this occurrence and the previous one)). Answer = count(k) + max(0, best cur). O(n) overall."
+  ],
+  "pitfalls": [
+    "Running a full Kadane over the whole array for every distinct value is O(n * distinct), too slow; walk only each value's own positions.",
+    "Doing nothing (or x = 0) is allowed, so the answer is never below the original count of k.",
+    "An array made only of k's has nothing to convert: the answer is n.",
+    "The subarray may cover elements that are neither v nor k; they cost nothing."
+  ],
+  "by": "claude",
+  "at": "2026-11-10"
+}

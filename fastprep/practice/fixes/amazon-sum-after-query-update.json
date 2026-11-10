@@ -1,0 +1,18 @@
+{
+  "statement": "<p>You are given an integer array <code>data</code> and a list of queries, where <code>queries[i] = [oldValue, newValue]</code>. Process the queries in order. For query <code>i</code>, replace <b>every</b> element of <code>data</code> currently equal to <code>oldValue</code> with <code>newValue</code>, then record the sum of all elements of <code>data</code>.</p><p>Return an array whose <code>i</code>-th entry is that sum after query <code>i</code>. If no element equals <code>oldValue</code>, or <code>oldValue == newValue</code>, the array is unchanged and you simply record the current sum. Updates persist: later queries see the array as changed by earlier ones, so values can merge (e.g. after <code>[2,3]</code>, the old 2s and the original 3s are all 3s and move together).</p><p><b>Worked example:</b> <code>data = [2,3,4,5,6]</code>, <code>queries = [[2,3],[2,4],[4,10]]</code>. Query 1: the 2 becomes 3, giving <code>[3,3,4,5,6]</code>, sum 21. Query 2: no 2 remains, sum stays 21. Query 3: the 4 becomes 10, giving <code>[3,3,10,5,6]</code>, sum 27. Answer <code>[21, 21, 27]</code>.</p>",
+  "constraints": "<ul><li>1 &le; data.length, queries.length &le; 10<sup>5</sup></li><li>-10<sup>9</sup> &le; data[i], oldValue, newValue &le; 10<sup>9</sup></li></ul>",
+  "pattern": "frequency-counting",
+  "why": "Elements with the same value always move together, so the array is fully described by a value-to-count map. A query moves one bucket to another and changes the sum by (new - old) * count, which is O(1) per query instead of rescanning the array.",
+  "hints": [
+    "Do you need to know where each value sits, or only how many times it appears?",
+    "Keep a map value -> count and a running total. A query only touches the bucket for oldValue.",
+    "For each query: c = count[old]; if c and old != new: total += (new-old)*c, count[new] += c, delete count[old]. Append total. O(n + q)."
+  ],
+  "pitfalls": [
+    "When old == new, deleting count[old] before adding to count[new] wipes the bucket; skip the update in that case.",
+    "Merged buckets: after [2,3] the original 3s and converted 2s must all move on a later [3,x].",
+    "Rescanning the array per query is O(n*q) and times out at 10^5 each."
+  ],
+  "by": "claude",
+  "at": "2026-11-10"
+}

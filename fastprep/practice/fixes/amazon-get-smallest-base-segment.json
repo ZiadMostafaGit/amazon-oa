@@ -1,0 +1,18 @@
+{
+ "statement": "<p>In Amazon's distributed storage network some critical data is missing; it is represented by a string <code>missingData</code> of lowercase English letters.</p><p>To restore it, the system starts with an empty string <code>generatedData</code> and picks a <code>baseSegment</code>: any string of exactly <code>segmentSize</code> lowercase letters. It then repeats: append one copy of <code>baseSegment</code> to <code>generatedData</code>, until every character occurs in <code>generatedData</code> at least as many times as it occurs in <code>missingData</code>.</p><p>Among all base segments of length <code>segmentSize</code>, find the one that needs the <b>fewest replications</b>. If several need the same minimum number, return the <b>lexicographically smallest</b>. If no base segment can ever satisfy the requirement (there are more distinct characters in <code>missingData</code> than <code>segmentSize</code>), return the string <code>\"-1\"</code>.</p><p><b>Worked example:</b> <code>segmentSize = 2</code>, <code>missingData = \"aavvavv\"</code>: <code>'a'</code> occurs 3 times and <code>'v'</code> 4 times. A segment of length 2 must contain both letters, so it is <code>\"av\"</code> or <code>\"va\"</code>, each holding one <code>'v'</code>; 4 copies are needed to get four <code>'v'</code>s. Both need 4 replications, and <code>\"av\"</code> is lexicographically smaller, so the answer is <code>\"av\"</code>.</p>",
+ "constraints": "<ul><li><code>1 &le; segmentSize &le; 10^5</code> (about)</li><li><code>1 &le; |missingData| &le; 10^5</code>, lowercase English letters only</li></ul>",
+ "pattern": "binary-search-on-answer",
+ "why": "With k copies, a character needed c times must appear ceil(c/k) times in the segment; the smallest k whose total fits in segmentSize is found by binary search (monotone), and the lexicographically smallest arrangement is the sorted multiset with spare slots filled by 'a'.",
+ "hints": [
+  "Order inside the segment does not affect how many copies you need, only how many times each letter appears in it.",
+  "If you commit to k copies, a letter needed c times must appear at least ceil(c / k) times in the segment. The sum of those must fit in segmentSize, and larger k only makes it easier.",
+  "Binary search the smallest feasible k in [1, max count]. Then build the segment from those counts, put any leftover slots into 'a' (smallest letter), and output the letters in sorted order. O(26 log n) after counting."
+ ],
+ "pitfalls": [
+  "More distinct letters than segmentSize: return the string \"-1\", not the integer.",
+  "Leftover slots must be filled (the segment has exactly segmentSize letters): fill them with 'a', even if 'a' is not in missingData.",
+  "Sort the final characters; a segment like \"va\" uses the same copies as \"av\" but is not the smallest."
+ ],
+ "by": "claude",
+ "at": "2026-11-10"
+}

@@ -1,0 +1,19 @@
+{
+  "statement": "<p>A warehouse has <code>n</code> items; <code>items[i]</code> is the value of the item at index <code>i</code> (0-indexed).</p><p>There are <code>k</code> orders. Order <code>i</code> picks every item with index in the inclusive range <code>[startIndex[i], endIndex[i]]</code>. Orders may overlap, and an item picked by several orders is counted once per order. Together the orders form one combined multiset of picked values.</p><p>You are also given an array <code>query</code>. For each <code>query[j]</code>, count how many picked values (with multiplicity) are <b>strictly less than</b> <code>query[j]</code>. Return the counts as an array in query order.</p><p><b>Worked example:</b> <code>items = [1,2,5,4,5]</code>, orders <code>[0,1]</code>, <code>[0,2]</code>, <code>[1,2]</code>. They pick <code>[1,2]</code>, <code>[1,2,5]</code> and <code>[2,5]</code>, so the multiset is <code>{1,1,2,2,2,5,5}</code>. For query 2, the values below 2 are the two 1s, giving <code>2</code>. For query 4, the values below 4 are 1,1,2,2,2, giving <code>5</code>. Answer <code>[2,5]</code>.</p>",
+  "constraints": "<ul><li><code>1 &lt;= n &lt;= 10^5</code>, <code>1 &lt;= items[i] &lt;= 10^9</code></li><li><code>1 &lt;= k = startIndex.length = endIndex.length &lt;= 10^5</code></li><li><code>0 &lt;= startIndex[i] &lt;= endIndex[i] &lt; n</code></li><li><code>1 &lt;= query.length &lt;= 10^5</code>, <code>1 &lt;= query[j] &lt;= 10^9</code></li><li>Counts can exceed 2^31 (n * k up to 10^10).</li></ul>",
+  "pattern": "prefix-sums",
+  "why": "Each range order adds 1 to a contiguous stretch of pick counts, which a difference array turns into O(1) per order; then the count of picks below a threshold is a prefix sum over values in sorted order, found by binary search.",
+  "hints": [
+    "You do not need the multiset itself, only how many times each index gets picked. How can you add 1 to a whole range cheaply?",
+    "Use a difference array: +1 at start, -1 just after end, then a running sum gives each index's pick count. Now each value has a weight.",
+    "Sort the (value, weight) pairs by value, build prefix sums of weights, and answer each query with bisect_left on the values. O((n + k) + n log n + q log n)."
+  ],
+  "pitfalls": [
+    "Strictly less than: a picked value equal to the query does not count (use bisect_left, not bisect_right).",
+    "Overlapping orders pick the same item several times; each pick counts.",
+    "Items never picked must contribute nothing, even if their value is small.",
+    "Expanding every range explicitly is O(n * k) and too slow."
+  ],
+  "by": "claude",
+  "at": "2026-11-10"
+}

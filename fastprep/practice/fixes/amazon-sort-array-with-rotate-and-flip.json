@@ -1,0 +1,18 @@
+{
+ "statement": "<p>You are given an array <code>values</code> of <code>n</code> <b>distinct</b> integers. You may apply the following operations any number of times, in any order:</p><ul><li><b>Rotate:</b> remove the first element and append it to the end (<code>[a, b, c, d]</code> becomes <code>[b, c, d, a]</code>).</li><li><b>Flip:</b> reverse the whole array (<code>[a, b, c, d]</code> becomes <code>[d, c, b, a]</code>).</li></ul><p>Each operation counts as one. Return the <b>minimum number of operations</b> needed to make the array strictly increasing, or <code>-1</code> if it is impossible. An array that is already increasing (including any array of length 1) needs <code>0</code> operations.</p><p>Note that both operations preserve the <b>circular order</b> of the elements (a flip just reverses it), so the array can be sorted only if, read around the circle, it is the sorted order in one direction or the other.</p><p><b>Worked example:</b> <code>values = [3,2,1,4]</code>. Read circularly it is 3,2,1,4 &rarr; going backwards 1,2,3,4, so sorting is possible after a flip. Rotating alone never helps (the circular order is decreasing). Flip: <code>[4,1,2,3]</code>; rotate: <code>[1,2,3,4]</code>. No single operation sorts it, so the answer is <code>2</code>.</p>",
+ "pattern": "bfs",
+ "why": "Every reachable array is a rotation of values or the reverse of one, so there are only 2n states (offset, flipped); a rotate shifts the offset by +1 when unflipped and by -1 when flipped, and BFS (or a closed-form min over a few routes) finds the shortest path to the sorted state.",
+ "hints": [
+  "Rotations and flips never change which elements are neighbours around the circle. When is sorting possible at all?",
+  "Every array you can reach is rot(values, r) or reverse(rot(values, r)), so describe the state by (r, flipped). Work out what Rotate does to r when the array is currently flipped.",
+  "Unflipped, Rotate takes r to r+1; flipped, it takes r to r-1; Flip toggles the flag. Find the target state (the offset of the minimum with increasing circular order, or of the maximum with decreasing order), then BFS over the 2n states from (0, unflipped). O(n)."
+ ],
+ "pitfalls": [
+  "Return -1 when neither circular direction is sorted, e.g. [1,3,2,4].",
+  "Sometimes going the 'other way' is cheaper: flip, rotate a few times, flip back can beat many plain rotations (e.g. [2,3,4,5,1] needs 3, not 4).",
+  "Already sorted, or n = 1: answer 0. For n = 2 the array is always sortable in at most 1 operation.",
+  "Do not simulate on actual arrays: each state copy is O(n) and n is up to 2 * 10^5."
+ ],
+ "by": "claude",
+ "at": "2026-11-10"
+}

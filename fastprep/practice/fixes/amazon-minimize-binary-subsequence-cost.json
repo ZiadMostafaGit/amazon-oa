@@ -1,0 +1,18 @@
+{
+  "statement": "<p>You are given a string <code>binaryString</code> made of the characters <code>'0'</code>, <code>'1'</code> and <code>'!'</code>, and two integers <code>x</code> and <code>y</code>.</p><p>Replace every <code>'!'</code> independently with <code>'0'</code> or <code>'1'</code>. The cost of the resulting binary string is:</p><ul><li><code>x</code> for every pair of indices <code>i &lt; j</code> with <code>s[i] = '0'</code> and <code>s[j] = '1'</code> (each occurrence of <code>\"01\"</code> as a subsequence), plus</li><li><code>y</code> for every pair <code>i &lt; j</code> with <code>s[i] = '1'</code> and <code>s[j] = '0'</code> (each occurrence of <code>\"10\"</code> as a subsequence).</li></ul><p>Return the minimum possible cost over all replacements, modulo <code>1_000_000_007</code>.</p><p><b>Worked example:</b> <code>binaryString = \"101!1\", x = 2, y = 3</code>. Filling with 0 gives <code>\"10101\"</code>: \"01\" pairs = 3 (cost 6), \"10\" pairs = 3 (cost 9), total 15. Filling with 1 gives <code>\"10111\"</code>: the single 0 has three 1s after it (3 \"01\" pairs, cost 6) and one 1 before it (1 \"10\" pair, cost 3), total <code>9</code>, the minimum.</p>",
+  "pattern": "greedy-exchange",
+  "why": "An exchange argument shows that in some optimal fill the '!'s read as one bit followed by the other (all 0s then all 1s, or all 1s then all 0s), so only 2(m+1) candidate fills exist; each step between neighbouring candidates changes the cost by an O(1) amount computed from prefix counts.",
+  "hints": [
+    "Count the cost of a fixed binary string in one pass: when you see a 1, every earlier 0 forms a \"01\"; when you see a 0, every earlier 1 forms a \"10\".",
+    "Take two '!' positions i < j filled 0 and 1. Swapping them to 1 and 0 changes the cost by a fixed amount independent of other '!'s in a consistent direction, so an optimal fill puts all of one bit before the other among the '!'s: either 0...01...1 or 1...10...0.",
+    "For each of the two orders, start with every '!' set to the second bit and flip them left to right one at a time. Using prefix counts of fixed 0s/1s and how many '!'s lie before/after, each flip changes the cost by an O(1) delta. Track the minimum over all splits: O(n) total."
+  ],
+  "pitfalls": [
+    "Subsequences, not substrings: every pair (i < j) counts, not just adjacent ones. Counts reach about n^2/4, so compare exact costs and take the modulo only at the end.",
+    "x or y can be 0; then one direction is free and filling everything with a single bit is not always the only optimum, but a split is still found.",
+    "A string with no '!' must still return its own cost.",
+    "Trying only all-0 and all-1 fills is not enough when fixed characters sit between '!'s."
+  ],
+  "by": "claude",
+  "at": "2026-11-10"
+}

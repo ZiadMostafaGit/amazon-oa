@@ -1,0 +1,17 @@
+{
+  "constraints": "<ul><li>1 &le; |s| &le; about 10^5</li><li><code>s</code> contains only '0' and '1'</li></ul>",
+  "pattern": "palindromes",
+  "why": "Only mirror pairs (i, n-1-i) that disagree need fixing. One swap that exchanges the '1' of one bad pair with the '0' of another fixes both pairs at once, so m mismatched pairs need ceil(m/2) swaps, with an odd leftover pair fixed by swapping with the middle character. Feasibility is a parity check: an even-length string needs even counts of both characters.",
+  "hints": [
+    "Look at the mirror pairs (s[i], s[n-1-i]). Which ones actually need to change, and how many pairs can a single swap affect?",
+    "A swap touches two positions, so it can fix at most two mismatched pairs, and it can always fix two: take the '1' from one mismatched pair and the '0' from another.",
+    "Count mismatched pairs m. If n is even and m is odd (equivalently the count of '1's is odd), return -1. Otherwise return (m + 1) // 2; the odd leftover (only possible when n is odd) is fixed with the middle character. O(n)."
+  ],
+  "pitfalls": [
+    "Swaps are between any two positions, not adjacent ones: do not count adjacent-swap distance.",
+    "Even length with an odd number of '1's can never be a palindrome: return -1.",
+    "With odd length, a single leftover mismatched pair costs one swap with the middle character."
+  ],
+  "by": "claude",
+  "at": "2026-11-10"
+}

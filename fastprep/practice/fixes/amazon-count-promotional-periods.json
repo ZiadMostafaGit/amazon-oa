@@ -1,0 +1,16 @@
+{
+  "pattern": "monotonic-stack",
+  "why": "A period [i, j] is valid exactly when orders[i] and orders[j] can 'see' each other over strictly smaller values. A decreasing monotonic stack enumerates every such visible pair in O(n): each element sees everything it pops plus the first larger element left on the stack. Adjacent pairs see each other trivially, so subtract them.",
+  "hints": [
+    "Fix the right end j. Which left ends i make [i, j] valid? Think about what values between them are allowed.",
+    "Valid pairs are pairs that can see each other over strictly smaller heights. If you keep a stack of values in decreasing order, when x arrives every value it pops sees x, and so does the next value still on the stack (it is larger than x).",
+    "Scan once with a decreasing stack: pop while top < x (count each pop), then count one more if the stack is non-empty, push x. That counts all visible pairs including the n-1 adjacent ones; subtract n-1. O(n) time, O(n) space; the answer can exceed 32 bits."
+  ],
+  "pitfalls": [
+    "Adjacent days (length 2) always 'see' each other but are not periods: they must be excluded.",
+    "Strict inequality: the endpoints must be greater than every middle value; with distinct values this is automatic, but a non-strict stack pop would break on duplicates.",
+    "An O(n^2) scan of all (i, j) with a running max times out for n = 2*10^5."
+  ],
+  "by": "claude",
+  "at": "2026-11-10"
+}

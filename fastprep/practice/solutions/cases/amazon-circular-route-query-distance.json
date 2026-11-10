@@ -1,0 +1,98 @@
+{
+ "problemId": "amazon-circular-route-query-distance",
+ "generatedAt": "2026-11-10T15:26:05",
+ "from": "reference solution, verified 2026-11-10T15:25:39",
+ "rejected": 9,
+ "cases": [
+  {
+   "inputs": [
+    {
+     "name": "distances",
+     "type": "int[]",
+     "rawValue": "[10, 1, 12]"
+    },
+    {
+     "name": "queries",
+     "type": "int[][]",
+     "rawValue": "[[2, 1], [2, 1]]"
+    }
+   ],
+   "expectedRaw": "2"
+  },
+  {
+   "inputs": [
+    {
+     "name": "distances",
+     "type": "int[]",
+     "rawValue": "[1, 3, 2, 3, 4]"
+    },
+    {
+     "name": "queries",
+     "type": "int[][]",
+     "rawValue": "[[0, 1], [1, 2]]"
+    }
+   ],
+   "expectedRaw": "4"
+  },
+  {
+   "inputs": [
+    {
+     "name": "distances",
+     "type": "int[]",
+     "rawValue": "[7, 10, 1, 1, 12]"
+    },
+    {
+     "name": "queries",
+     "type": "int[][]",
+     "rawValue": "[[0, 0], [2, 1]]"
+    }
+   ],
+   "expectedRaw": "10"
+  },
+  {
+   "inputs": [
+    {
+     "name": "distances",
+     "type": "int[]",
+     "rawValue": "[7, 10, 1, 13]"
+    },
+    {
+     "name": "queries",
+     "type": "int[][]",
+     "rawValue": "[[0, 2], [2, 1]]"
+    }
+   ],
+   "expectedRaw": "24"
+  },
+  {
+   "inputs": [
+    {
+     "name": "distances",
+     "type": "int[]",
+     "rawValue": "[2, 1, 4, 3]"
+    },
+    {
+     "name": "queries",
+     "type": "int[][]",
+     "rawValue": "[[0, 1], [1, 3], [0, 1], [3, 0]]"
+    }
+   ],
+   "expectedRaw": "12"
+  },
+  {
+   "inputs": [
+    {
+     "name": "distances",
+     "type": "int[]",
+     "rawValue": "[9, 10, 1, 12]"
+    },
+    {
+     "name": "queries",
+     "type": "int[][]",
+     "rawValue": "[[2, 1]]"
+    }
+   ],
+   "expectedRaw": "10"
+  }
+ ]
+}

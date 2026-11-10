@@ -1,0 +1,17 @@
+{
+  "statement": "<p>You are given a permutation <code>arr</code> of <code>1..n</code>. In one operation you may either:</p><ul><li><b>rotate:</b> move the first element to the end (everything else shifts left by one), or</li><li><b>reverse:</b> reverse the whole array.</li></ul><p>It is guaranteed that <code>arr</code> can be sorted into <code>[1, 2, ..., n]</code> with these operations, which means <code>arr</code> is a cyclic rotation of <code>1..n</code> read forwards or backwards. Return the minimum number of operations (0 if already sorted).</p><p><b>Worked example:</b> <code>arr = [1, 5, 4, 3, 2]</code>. It is the decreasing cycle 5,4,3,2,1 started at 1. Rotating it alone never makes it increasing, so a reverse is needed. Reversing first gives [2,3,4,5,1], which then needs one rotation: 2 operations. Rotating first gives [5,4,3,2,1], then reversing gives [1,2,3,4,5]: also 2. Nothing shorter works, so the answer is <code>2</code>.</p>",
+  "pattern": "bfs",
+  "why": "Both operations keep the array a rotation of 1..n in one of two directions, so every reachable array is described by (direction, offset): only 2n states. A rotate changes the offset by one and a reverse flips direction with a fixed offset shift, giving an unweighted graph where BFS finds the fewest operations.",
+  "hints": [
+    "What do all arrays reachable from arr look like? How many of them are there?",
+    "Each is a rotation of 1..n, increasing or decreasing. Describe it by (direction, starting value): increasing with start s is arr[k] = (s+k) mod n + 1, decreasing is arr[k] = (t-k) mod n + 1. That is 2n states.",
+    "Rotate: increasing s -> s+1, decreasing t -> t-1. Reverse: increasing s -> decreasing s-1, decreasing t -> increasing t+1. BFS from the start state to (increasing, 0). O(n) time and space (a closed form also exists)."
+  ],
+  "pitfalls": [
+    "For n = 2, [2, 1] is both a rotation and a reversal of [1, 2]; it needs exactly 1 operation.",
+    "Simulating actual arrays in the BFS is O(n) per state and O(n^2) overall; use the (direction, offset) encoding.",
+    "Sometimes reversing first and sometimes rotating first is shorter; consider both orders rather than a fixed recipe."
+  ],
+  "by": "claude",
+  "at": "2026-11-10"
+}

@@ -1,0 +1,19 @@
+{
+  "statement": "<p>A queue of jobs <code>workList</code> must be processed in order by two handlers. Each job has a work type between <code>1</code> and <code>m</code>. Arrays <code>longPrepTime</code> and <code>shortPrepTime</code> have length <code>m</code>; the times for type <code>t</code> are <code>longPrepTime[t - 1]</code> and <code>shortPrepTime[t - 1]</code> (types are 1-based, arrays 0-based).</p><p>Every job is assigned to exactly one of the two handlers. When a handler takes a job of type <code>t</code>:</p><ul><li>if the <b>previous job that same handler</b> processed was also type <code>t</code>, it pays <code>shortPrepTime[t - 1]</code>;</li><li>otherwise (its first job, or its previous job had a different type) it pays <code>longPrepTime[t - 1]</code>.</li></ul><p>Only each handler's own history matters; a handler may stay idle. Return the minimum total preparation time over all assignments.</p><p><b>Worked example:</b> <code>workList = [1, 2, 2]</code>, <code>longPrepTime = [4, 5]</code>, <code>shortPrepTime = [2, 3]</code>. Give job 1 (type 1) to handler A: long time 4. Give both type-2 jobs to handler B: the first is its first job, long time 5; the second follows a type-2 job on B, short time 3. Total 4 + 5 + 3 = 12, and no assignment is cheaper.</p>",
+  "constraints": "<ul><li><code>1 &lt;= workList.length &lt;= 10^5</code> (about)</li><li><code>1 &lt;= m &lt;= 10^5</code>, <code>1 &lt;= workList[i] &lt;= m</code></li><li><code>1 &lt;= shortPrepTime[t] &lt;= longPrepTime[t] &lt;= 10^9</code> (typical; the solution does not rely on short &lt;= long)</li></ul>",
+  "pattern": "state-design",
+  "why": "After job i one handler's last type is always workList[i], so the full state is just the other handler's last type. That is O(n*m) states naively, but the 'same handler' transition adds the same cost to every state and the 'switch' transition writes a single state, so a dictionary with a lazy global offset and a running minimum makes it O(1) per job.",
+  "hints": [
+    "After processing job i, what do you know for certain about one of the two handlers?",
+    "One handler just did job i, so its last type is workList[i]. The only unknown is the other handler's last type. dp[o] = min cost so far with the other handler's last type o (0 for idle).",
+    "For job t with previous type p: keeping it on p's handler adds (short if p==t else long) to every dp[o]; giving it to the other handler creates state o=p with cost min(min_all + long, dp[t] + short). Keep a global offset for the add-to-all and a running minimum: O(n) time, O(distinct types) space."
+  ],
+  "pitfalls": [
+    "Types are 1-based but the time arrays are 0-based: use index t - 1.",
+    "A handler's first job always pays the long time, even if the other handler just did the same type.",
+    "Greedy 'give it to whoever did this type last' fails; you sometimes want to park a handler on a type that returns later.",
+    "A full dp over all m types per job is O(n*m) and too slow."
+  ],
+  "by": "claude",
+  "at": "2026-11-10"
+}

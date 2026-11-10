@@ -1,0 +1,16 @@
+{
+ "pattern": "greedy",
+ "why": "If the robots' slowest order has time T, every order with robotTime &gt; T must go to humans and nothing else should; so after sorting by robot time descending, the human side is always a prefix, and one sweep with a running human sum checks every split.",
+ "hints": [
+  "Suppose you decide the robot side may take at most T hours. Which orders are then forced onto the humans, and should any others go there too?",
+  "Exactly the orders with robotTime &gt; T go to humans; sending more only adds human time. So sort orders by robotTime descending: the human set is always some prefix.",
+  "Sweep j = 0..n: humans take the first j orders (running sum of humanTime), robots take the rest (time = robotTime of order j, or 0 if none). Answer = min over j of max(humanSum, robotTime). O(n log n)."
+ ],
+ "pitfalls": [
+  "Include both extremes: all orders to robots (human time 0) and all orders to humans (robot time 0, as in example 2).",
+  "Human time is a sum and can exceed 32 bits (2 * 10^5 orders of 10^9): use 64-bit integers.",
+  "Equal robot times: splitting inside a group of equal values is never better than taking or leaving the whole group, but the prefix sweep still evaluates it correctly."
+ ],
+ "by": "claude",
+ "at": "2026-11-10"
+}

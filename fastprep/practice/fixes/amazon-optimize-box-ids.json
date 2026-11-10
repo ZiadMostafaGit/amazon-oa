@@ -1,0 +1,16 @@
+{
+  "pattern": "greedy",
+  "why": "Any digit that has a smaller digit somewhere to its right blocks that smaller digit from reaching the front, so it should be removed and reinserted (becoming min(d+1, 9)) exactly once; digits that are suffix minima stay. Since reinserted digits can go anywhere, the final answer is just all resulting digits sorted.",
+  "hints": [
+    "Since reinserted boxes can go anywhere, think about which digits you would want to move at all, and how many times.",
+    "A digit d with some smaller digit to its right must be moved (otherwise d sits before a smaller digit), and moving it once (to d+1, capped at 9) is enough because you can place it in sorted position. A digit that is <= everything to its right never needs to move.",
+    "Scan right to left tracking the smallest digit seen. If the current digit is greater, replace it by min(d+1, 9); otherwise keep it and update the minimum. Then sort all digits (counting sort over 0..9). O(n) time."
+  ],
+  "pitfalls": [
+    "Moving a digit twice only makes it larger; each digit is moved at most once.",
+    "9 stays 9 when moved: min(9+1, 9) = 9.",
+    "Equal digits do not force a move: in \"22\" neither 2 moves; compare with strictly greater."
+  ],
+  "by": "claude",
+  "at": "2026-11-10"
+}

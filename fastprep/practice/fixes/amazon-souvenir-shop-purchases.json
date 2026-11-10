@@ -1,0 +1,18 @@
+{
+  "statement": "<p>A shopper in a souvenir shop walks along a shelf of <code>n</code> items from left to right. <code>cost[i]</code> is the initial price of item <code>i</code>, and the shopper starts with <code>m</code> units of money.</p><p>Prices rise with each purchase of the same item: the <code>j</code>-th time item <code>i</code> is bought it costs <code>j * cost[i]</code>.</p><p>The shopper buys exactly one copy of each item in order <code>0, 1, ..., n - 1</code>, then returns to item <code>0</code> and repeats, again and again. She stops <b>the first time</b> she reaches an item whose current price is greater than her remaining money (she does not skip it to look for cheaper items). Return the total number of items she buys.</p><p><b>Worked example:</b> <code>cost = [2, 5, 1, 1]</code>, <code>m = 18</code>. Round 1 costs 2 + 5 + 1 + 1 = 9, leaving 9 and buying 4 items. In round 2 every price is doubled: item 0 costs 4, leaving 5 (5 items bought). Item 1 now costs 10 &gt; 5, so she stops. The answer is <code>5</code>.</p>",
+  "constraints": "<ul><li><code>1 &lt;= n &lt;= 10^5</code></li><li><code>1 &lt;= cost[i] &lt;= 10^9</code></li><li><code>0 &lt;= m &lt;= 10^18</code> (about; the answer needs a 64-bit integer)</li></ul>",
+  "pattern": "binary-search-on-answer",
+  "why": "Round r (buying every item once) costs exactly r * S where S = sum(cost), so the first R full rounds cost S * R(R+1)/2, which is monotone in R. Binary search (or the quadratic formula) finds the number of complete rounds; only the one partial round needs to be simulated, so the walk is O(n) no matter how large m is.",
+  "hints": [
+    "Simulating purchase by purchase can take an enormous number of steps when m is huge. How much does one full pass over the shelf cost?",
+    "The r-th pass costs r * S, where S is the sum of the costs. So R full passes cost S * R * (R+1) / 2. Find the largest R that is affordable.",
+    "Binary search R with the condition S*R*(R+1)/2 <= m, subtract that, add R*n items, then walk the shelf once paying (R+1)*cost[i] until an item is unaffordable. O(n + log m) time, O(1) extra space."
+  ],
+  "pitfalls": [
+    "She stops at the first unaffordable item; she does not skip it and keep buying cheaper ones later in the row.",
+    "m may be smaller than cost[0]: the answer is 0.",
+    "Products like S * R * (R+1) overflow 64-bit in other languages if the search upper bound is too loose; bound R by about sqrt(2m/S)."
+  ],
+  "by": "claude",
+  "at": "2026-11-10"
+}

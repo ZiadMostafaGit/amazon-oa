@@ -1,0 +1,18 @@
+{
+  "statement": "<p>You are given a binary string <code>shipmentData</code> of length <code>m</code>. A string <code>finalSequence</code> is built from an ordering of its characters like this: start with an empty string, and for each character <code>c</code> of the ordering from left to right, <b>append</b> <code>c</code> and then <b>reverse</b> the whole string.</p><p>You may rearrange the characters of <code>shipmentData</code> any way you like before running the process. Return the <b>rearranged input string</b> (not <code>finalSequence</code>) that makes <code>finalSequence</code> lexicographically maximum. The answer is unique.</p><p>Tracing the process shows that <code>finalSequence</code> lists the input positions (1-based) in the order <code>m, m-2, m-4, ...</code> down to 1 or 2, followed by the remaining positions in increasing order. For <code>m = 5</code> that is 5, 3, 1, 2, 4.</p><p><b>Worked example:</b> <code>shipmentData = \"10100\"</code> has two '1's and <code>m = 5</code>. The best final sequence starts with both ones: \"11000\". The first two positions read are 5 and 3, so the input must have '1' at positions 3 and 5: <code>\"00101\"</code>. Check: \"0\" -> \"0\"; \"00\" -> \"00\"; \"001\" -> \"100\"; \"1000\" -> \"0001\"; \"00011\" -> \"11000\".</p>",
+  "constraints": "<ul><li><code>1 &lt;= shipmentData.length &lt;= 10^5</code> (about)</li><li><code>shipmentData</code> contains only '0' and '1'</li></ul>",
+  "pattern": "simulation",
+  "why": "Simulating the append-then-reverse process symbolically reveals a fixed permutation: the final string reads input positions m, m-2, ... and then the rest ascending. Once the permutation is known, the lexicographically maximum final string just puts all 1s first, so you place the 1s at the first k positions of that read order.",
+  "hints": [
+    "Run the process by hand on positions instead of characters, e.g. with input \"abcde\". Where does each input position end up?",
+    "The final string is input positions m, m-2, m-4, ... followed by the others in increasing order. With k ones, the best final string is k ones then zeros.",
+    "Build the read order (0-based: m-1, m-3, ..., then m%2, m%2+2, ...), put '1' at the first k positions of it and '0' elsewhere. O(m) time and space."
+  ],
+  "pitfalls": [
+    "Return the input arrangement, not the final sequence; for \"0011\" the answer is \"0101\", whose final sequence is \"1100\".",
+    "The tail of the read order depends on parity of m: for even m it is 1, 3, 5, ... (1-based), for odd m it is 2, 4, ....",
+    "Trying all arrangements or simulating with real reversals is O(m^2) or worse."
+  ],
+  "by": "claude",
+  "at": "2026-11-10"
+}

@@ -1,0 +1,17 @@
+{
+  "statement": "<p>Day <code>n</code>'s data depends on day <code>x</code> if there is some positive integer <code>k</code> with <code>floor(n / k) = x</code>. Note that any <code>k &gt; n</code> gives <code>x = 0</code>, so day 0 is always a dependency.</p><p>Given <code>n</code>, return the sum of all <b>distinct</b> days <code>x</code> that day <code>n</code> depends on, i.e. the sum of the distinct values of <code>floor(n / k)</code> over all <code>k &ge; 1</code>.</p><p><b>Worked example:</b> <code>n = 13</code>. k = 1 gives 13, k = 2 gives 6, k = 3 gives 4, k = 4 gives 3, k = 5 and 6 give 2, k = 7..13 give 1, k &ge; 14 gives 0. The distinct values are 0, 1, 2, 3, 4, 6, 13, whose sum is <code>29</code>.</p>",
+  "pattern": "number-theory",
+  "why": "floor(n/k) takes only O(sqrt(n)) distinct values, and they come in blocks: all k from k up to n // (n // k) share the same quotient. Jumping block to block visits each distinct value exactly once, which is the only way to handle n up to 10^10.",
+  "hints": [
+    "n can be 10^10, so you cannot try every k. How many different values can floor(n/k) actually take?",
+    "For k up to sqrt(n) the quotients are all different; for larger k the quotient is below sqrt(n). Equivalently, the k's sharing a quotient v form a block that ends at n // v.",
+    "Start at k = 1; v = n // k; add v; jump to k = n // v + 1; stop when k > n. 0 adds nothing. O(sqrt(n))."
+  ],
+  "pitfalls": [
+    "Sum distinct values only: many k share the same quotient.",
+    "A loop over all k up to n times out at n = 10^10.",
+    "The sum is roughly (n ln n) / 2, far beyond 32 bits for n = 10^10; use 64-bit integers outside Python."
+  ],
+  "by": "claude",
+  "at": "2026-11-10"
+}

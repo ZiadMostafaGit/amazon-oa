@@ -1,0 +1,18 @@
+{
+  "statement": "<p>A coding challenge has <code>n</code> participants; participant <code>i</code> scored <code>points[i]</code>. There are <code>m</code> prizes; <code>values[j]</code> is the value of prize <code>j</code>. Prizes with equal value are interchangeable copies, and each prize can be given to at most one participant.</p><p>Give every participant exactly one prize so that the distribution is <b>fair</b>:</p><ul><li>participants with the same score receive prizes of the same value;</li><li>a participant with a higher score receives a strictly higher prize value than any participant with a lower score.</li></ul><p>So if <code>c</code> participants share a score, their common value must have at least <code>c</code> copies in <code>values</code>, and different scores use different values ordered like the scores.</p><p>Return the array <code>result</code> where <code>result[i]</code> is the prize value given to participant <code>i</code>. If several fair distributions exist, return the lexicographically smallest <code>result</code> (compared in the original participant order). If no fair distribution exists, return <code>[-1]</code>.</p><p><b>Worked example:</b> <code>points = [5,5,5]</code>, <code>values = [2,2,2,3,3,3]</code>. All three share score 5, so they need one value with at least 3 copies. Both 2 and 3 qualify; the smaller, 2, gives <code>[2,2,2]</code>, which is lexicographically smaller than <code>[3,3,3]</code>.</p>",
+  "pattern": "greedy",
+  "why": "Group participants by score and process scores from lowest to highest, giving each group the smallest prize value that has enough copies and exceeds the previous group's value. An exchange argument shows this assignment is pointwise minimal, hence lexicographically smallest in any order.",
+  "hints": [
+    "Participants with the same score behave as one unit that needs a value with at least that many copies. What order should you assign the units in?",
+    "Go from the lowest score to the highest. Any fair assignment gives each group a value at least as large as the smallest one still possible, so taking the smallest eligible value each time never hurts later groups.",
+    "Count scores and values, sort the distinct values, and sweep one pointer through them: for each score group in increasing order, skip values with too few copies, assign the first one that fits, and advance. If the values run out, return [-1]. O(n log n + m log m)."
+  ],
+  "pitfalls": [
+    "A value with fewer copies than the group size cannot be used for that group, even if it is the smallest; skip it, but it stays skipped for higher groups too, since they need larger values.",
+    "Two different scores can never share a value, even if it has enough copies for both groups.",
+    "Return values in the original participant order, not sorted by score.",
+    "If there are not enough suitable distinct values, return [-1]."
+  ],
+  "by": "claude",
+  "at": "2026-11-10"
+}

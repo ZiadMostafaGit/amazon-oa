@@ -1,0 +1,17 @@
+{
+  "pattern": "hash-tables",
+  "why": "The occupied locations form a set that changes by one removal and one insertion per move. A hash set makes each move O(1), and sorting once at the end produces the required ascending order.",
+  "hints": [
+    "What data structure lets you remove one location and add another quickly?",
+    "Keep the occupied locations in a hash set. Each move is: remove movedFrom[i], add movedTo[i]. Moves must be applied in the given order.",
+    "Build a set from locations, apply every move in order, return sorted(set). O((n + m) + k log k) where k is the final number of locations."
+  ],
+  "pitfalls": [
+    "Data can move into a location and later move out again (1 -> 2, then 2 -> 5); process moves in order.",
+    "Return the locations sorted ascending, not in insertion order.",
+    "A list with remove() is O(n) per move and too slow for large inputs."
+  ],
+  "constraints": "<ul><li>1 &le; n, m &le; about 10^5</li><li>1 &le; locations[i], movedFrom[i], movedTo[i] &le; 10^9</li><li>locations are distinct; every move starts at an occupied location and ends at an empty one</li></ul>",
+  "by": "claude",
+  "at": "2026-11-10"
+}

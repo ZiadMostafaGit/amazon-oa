@@ -1,0 +1,18 @@
+{
+  "statement": "<p>There are <code>n</code> warehouses; <code>warehouse[i]</code> is the capacity of warehouse <code>i</code>. You must answer <code>q</code> independent shipments; shipment <code>j</code> is <code>catalog[j] = [need, backup]</code>.</p><p>To serve a shipment you <b>select</b> exactly one warehouse. The selected warehouse must have capacity at least <code>need</code>, and the <b>other</b> <code>n - 1</code> warehouses together must have total capacity at least <code>backup</code> (spare room in the selected warehouse does not count toward backup). You may raise any warehouse's capacity by 1 for 1 token, as often as you like.</p><p>Tokens are spent separately for each shipment: every shipment starts from the original capacities. Return an array whose <code>j</code>-th entry is the minimum number of tokens needed for shipment <code>j</code>.</p><p>If warehouse <code>i</code> is selected and <code>S</code> is the total capacity, the cost is <code>max(0, need - warehouse[i]) + max(0, backup - (S - warehouse[i]))</code>.</p><p><b>Worked example:</b> <code>warehouse = [2,4,1,3]</code> (S = 10), shipment <code>[5, 7]</code>. Select 2: <code>3 + max(0, 7-8) = 3</code>. Select 4: <code>1 + max(0, 7-6) = 2</code>. Select 1: <code>4 + 0 = 4</code>. Select 3: <code>2 + 0 = 2</code>. Minimum <code>2</code>, so the answer is <code>[2]</code>.</p>",
+  "pattern": "binary-search",
+  "why": "For warehouses with capacity >= need, the cost only grows as capacity grows (less backup left), so the smallest such one is best; for those below need, the cost shrinks as capacity grows (until reaching need), so the largest one is best. Sorting once and binary searching per shipment finds those two candidates.",
+  "hints": [
+    "Write the cost of selecting a warehouse with capacity x as a formula in x, need, backup and the total S. How does it change as x increases?",
+    "Among warehouses with x >= need the first term is 0 and the second grows with x, so take the smallest such x. Among x < need, increasing x lowers the first term by 1 and raises the second by at most 1, so take the largest such x.",
+    "Sort capacities and precompute S. For each shipment, bisect_left for need, evaluate the cost at the found index and the one before it, and keep the minimum. O((n + q) log n)."
+  ],
+  "pitfalls": [
+    "backup can be up to 10^15 and S up to 10^14: costs need 64-bit integers.",
+    "Shipments are independent; do not carry upgrades from one shipment to the next.",
+    "Handle need larger than every capacity (only the largest warehouse is a candidate) and need smaller than every capacity (only the smallest).",
+    "The selected warehouse's capacity never counts toward backup, even when it exceeds need."
+  ],
+  "by": "claude",
+  "at": "2026-11-10"
+}

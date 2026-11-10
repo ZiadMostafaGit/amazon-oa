@@ -172,7 +172,7 @@ def _bwrap_argv(python: str, flags: list | None = None) -> list[str]:
 _FUTURE_RE = re.compile(r"^from __future__ import .*$", re.M)
 
 
-def _assemble(source: str, payload: dict, nonce: str) -> str:
+def _assemble(source: str, payload: dict, nonce: str, preamble: str | None = None) -> str:
     """Build the one program the sandbox runs.
 
     The payload (user code + cases) travels as a base64 literal inside the
@@ -188,7 +188,7 @@ def _assemble(source: str, payload: dict, nonce: str) -> str:
     blob = base64.b64encode(json.dumps(payload).encode("utf-8")).decode("ascii")
     return "".join([
         "\n".join(futures), "\n",
-        LIMIT_PREAMBLE,
+        LIMIT_PREAMBLE if preamble is None else preamble,
         "_PAYLOAD_B64 = '", blob, "'\n",
         "_NONCE = '", nonce, "'\n",
         body,
@@ -201,14 +201,15 @@ def _assemble(source: str, payload: dict, nonce: str) -> str:
 _BWRAP_FAILED = re.compile(r"^bwrap:", re.M)
 
 
-def _run_child(source: str, payload: dict, _retry: bool = True) -> dict:
+def _run_child(source: str, payload: dict, _retry: bool = True, wall: int = 0,
+               preamble: str | None = None) -> dict:
     """Execute `source` over `payload` inside the sandbox. Returns its JSON."""
     kind, flags = _sandbox()
     nonce = secrets.token_hex(8)
     python = sys.executable or "python3"
     argv = _bwrap_argv(python, flags) if kind.startswith("bubblewrap") \
         else [python, "-I", "-S", "-"]
-    program = _assemble(source, payload, nonce)
+    program = _assemble(source, payload, nonce, preamble)
 
     try:
         proc = subprocess.Popen(
@@ -220,7 +221,7 @@ def _run_child(source: str, payload: dict, _retry: bool = True) -> dict:
         return {"error": "could not start the sandbox: %s" % e}
 
     try:
-        out, err = proc.communicate(program.encode(), timeout=WALL_TIMEOUT)
+        out, err = proc.communicate(program.encode(), timeout=wall or WALL_TIMEOUT)
     except subprocess.TimeoutExpired:
         try:
             os.killpg(proc.pid, signal.SIGKILL)
@@ -228,7 +229,7 @@ def _run_child(source: str, payload: dict, _retry: bool = True) -> dict:
             proc.kill()
         proc.communicate()
         return {"timeout": True,
-                "error": "took longer than %d s and was killed" % WALL_TIMEOUT}
+                "error": "took longer than %d s and was killed" % (wall or WALL_TIMEOUT)}
 
     text = out.decode("utf-8", "replace")
     tag = "\n#---RESULT:%s---\n" % nonce
@@ -250,7 +251,7 @@ def _run_child(source: str, payload: dict, _retry: bool = True) -> dict:
         if _retry:
             demote_sandbox()
             if sandbox_kind() != kind:
-                return _run_child(source, payload, _retry=False)
+                return _run_child(source, payload, _retry=False, wall=wall, preamble=preamble)
         return {"sandboxError": True,
                 "error": "Your code never ran: this machine would not let the "
                          "sandbox start.\n\n" + stderr_text.strip()[-2000:]}
@@ -359,3 +360,127 @@ def run_sql(query: str, tabular: dict) -> dict:
         return {"error": "the editor holds more than %d characters" % MAX_CODE}
     payload = {"query": query, "tabular": tabular, "maxOutput": MAX_OUTPUT}
     return _run_child(_harness("sql"), payload)
+
+
+# --------------------------------------------------------------------------
+# C++
+# --------------------------------------------------------------------------
+CXX = shutil.which("g++")
+# A precompiled <bits/stdc++.h> built into the image (see Dockerfile) turns a
+# 2-3 s compile into well under one. Without it everything still works.
+CPP_PCH = os.environ.get("FP_CPP_PCH", "/usr/local/share/fp-pch")
+CPP_COMPILE_TIMEOUT = 20
+CPP_RUN_TIMEOUT = 8
+
+
+# The compiler has to fork (cc1plus, as, ld), so the driver cannot carry the
+# process cap the Python runner does; the compiled program gets it instead,
+# set to zero in harness_cpp.py just before it starts.
+CPP_PREAMBLE = LIMIT_PREAMBLE.replace("(getattr(_r, 'RLIMIT_NPROC', None), 256)", "(None, 0)")
+assert CPP_PREAMBLE != LIMIT_PREAMBLE
+
+
+def _signal_name(sig: int) -> str:
+    try:
+        return signal.Signals(sig).name
+    except ValueError:
+        return "signal %d" % sig
+
+
+def run_cpp(code: str, cases: list, detail: dict) -> dict:
+    """Compile once, run every case in one process, judge each in Python."""
+    import cpp
+    import parsing
+    if len(code) > MAX_CODE:
+        return {"error": "the editor holds more than %d characters" % MAX_CODE}
+    good, bad = [], []
+    for c in cases:
+        try:
+            cpp.encode_case(c)
+            good.append(c)
+        except Exception as e:                      # a bad example, not the user's fault
+            bad.append({"id": c.get("id"), "ok": False,
+                        "error": "could not parse this example's input: %s" % e})
+    nonce = secrets.token_hex(8)
+    payload = {"source": cpp.program(code, detail, nonce),
+               "cases": [cpp.encode_case(c) for c in good], "caseTag": "#---CASE:%s:" % nonce,
+               "cxx": CXX or "g++", "maxOutput": MAX_OUTPUT,
+               "pch": CPP_PCH if os.path.isdir(CPP_PCH) else None,
+               "compileTimeout": CPP_COMPILE_TIMEOUT, "runTimeout": CPP_RUN_TIMEOUT}
+    raw = _run_child(_harness("cpp"), payload,
+                     wall=CPP_COMPILE_TIMEOUT + CPP_RUN_TIMEOUT + 5, preamble=CPP_PREAMBLE)
+    if "compileError" in raw:
+        return {"compileError": raw["compileError"],
+                "error": "compilation failed:\n" + raw["compileError"]}
+    if "runs" not in raw:
+        return raw                                   # the sandbox itself failed
+
+    found, loose, crash_at = {}, {}, {}
+    for run in raw["runs"]:
+        got, rest = cpp.parse_cases(run["stdout"], nonce)
+        off = run["offset"]
+        for k, v in got.items():
+            found[off + k] = v
+        why = None
+        rc = run.get("rc")
+        if run.get("timeout"):
+            why = "time limit: the cases from here on took longer than %d s in total" % CPP_RUN_TIMEOUT
+        elif rc not in (0, None):
+            if rc < 0:
+                sig = -rc
+                what = {signal.SIGSEGV: "segmentation fault (out-of-bounds index, null "
+                                        "pointer, or stack overflow from very deep recursion)",
+                        signal.SIGABRT: "aborted (a failed assert, or an exception escaped)",
+                        signal.SIGFPE: "arithmetic error (division or modulo by zero)",
+                        signal.SIGKILL: "killed (memory or CPU limit)",
+                        signal.SIGXCPU: "CPU limit of %d s exceeded" % CPU_SECONDS}.get(sig)
+                why = "runtime error: %s" % (what or _signal_name(sig))
+            else:
+                why = "runtime error: the program exited with code %d" % rc
+            if run.get("stderr"):
+                why += "\n" + run["stderr"].strip()[-2000:]
+        if why:
+            idx = off + len(got)
+            crash_at[idx] = why
+            if rest:
+                loose[idx] = rest
+
+    results = []
+    for n, case in enumerate(good):
+        entry = {"id": case.get("id")}
+        got_raw = found.get(n)
+        if got_raw is None:
+            entry.update(ok=False, error=crash_at.get(n) or
+                         "not run: the time limit was used up by earlier cases")
+            if n in loose:
+                entry["stdout"] = loose[n][-MAX_OUTPUT:]
+            results.append(entry)
+            continue
+        entry["stdout"] = got_raw.get("stdout") or ""
+        entry["ms"] = round(got_raw.get("ms") or 0, 2)
+        if "error" in got_raw:
+            entry.update(ok=False, error=got_raw["error"])
+            results.append(entry)
+            continue
+        try:
+            got = cpp.decode(got_raw.get("got"), case["outputType"])
+            if case.get("validator"):
+                args = {i["name"]: parsing.parse_value(i["rawValue"], i["type"])
+                        for i in case["inputs"]}
+                ok, got_s, why = parsing.validate_output(got, case["validator"], args,
+                                                         case["outputType"])
+                entry.update(ok=ok, got=got_s, validated=True)
+                if case.get("expectedRaw"):
+                    entry["expected"] = case["expectedRaw"] + "  (one valid answer)"
+                if why:
+                    entry["error"] = why
+            elif case.get("expectedRaw"):
+                ok, got_s, exp_s = parsing.compare_output(got, case["expectedRaw"],
+                                                          case["outputType"])
+                entry.update(ok=ok, got=got_s, expected=exp_s)
+            else:
+                entry.update(ok=None, got=parsing.format_value(got, case["outputType"]))
+        except Exception as e:
+            entry.update(ok=False, error="could not compare the result: %s" % e)
+        results.append(entry)
+    return {"results": results + bad}

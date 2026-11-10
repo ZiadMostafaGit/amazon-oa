@@ -1,0 +1,18 @@
+{
+ "constraints": "<ul><li><code>1 &le; n &le; 10^5</code> (about); all server locations are distinct</li><li><code>-10^9 &le; x, y &le; 10^9</code></li><li><code>0 &le; redirectRecords.length &le; 10^5</code>, each value in <code>{1, 2, 3, 4}</code></li></ul>",
+ "pattern": "hash-tables",
+ "why": "Every direction is a diagonal ray, so the candidates lie on the same x-y (directions 1, 4) or x+y (directions 2, 3) line; group servers by those keys, sort each group by x, and jump to the nearest unvisited neighbour with union-find style skip pointers.",
+ "hints": [
+  "(a+Z, b+Z) keeps x - y constant, and (a+Z, b-Z) keeps x + y constant. Which servers can a given redirect possibly reach?",
+  "Bucket servers by x - y and by x + y (hash maps), and sort each bucket by x. 'Nearest in direction 1' is then the next server to the right in the current server's x - y bucket that is not visited yet.",
+  "Visited servers must be skipped quickly: keep a 'next unvisited to the right' and 'next unvisited to the left' pointer array per bucket with path compression (like union-find), updated when a server is visited. O((n + q) * &alpha;(n)) after the O(n log n) sorts."
+ ],
+ "pitfalls": [
+  "The starting server locations[0] counts as visited from the beginning, so a later redirect can never return to it.",
+  "A skipped redirect (no unvisited server in that direction) leaves the request where it is; it is not an error.",
+  "Directions 1 and 4 share the x - y diagonal, 2 and 3 share the x + y diagonal; mixing the two keys up silently gives wrong neighbours.",
+  "Scanning the bucket linearly past visited servers can be O(n) per redirect; use skip pointers or an ordered set."
+ ],
+ "by": "claude",
+ "at": "2026-11-10"
+}

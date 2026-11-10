@@ -1,0 +1,68 @@
+{
+ "problemId": "amazon-lexicographically-maximum-final-sequence",
+ "generatedAt": "2026-11-10T15:26:05",
+ "from": "reference solution, verified 2026-11-10T15:25:39",
+ "rejected": 0,
+ "cases": [
+  {
+   "inputs": [
+    {
+     "name": "shipmentData",
+     "type": "String",
+     "rawValue": "\"00011\""
+    }
+   ],
+   "expectedRaw": "\"00101\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "shipmentData",
+     "type": "String",
+     "rawValue": "\"001\""
+    }
+   ],
+   "expectedRaw": "\"001\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "shipmentData",
+     "type": "String",
+     "rawValue": "\"1\""
+    }
+   ],
+   "expectedRaw": "\"1\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "shipmentData",
+     "type": "String",
+     "rawValue": "\"101000\""
+    }
+   ],
+   "expectedRaw": "\"000101\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "shipmentData",
+     "type": "String",
+     "rawValue": "\"00111\""
+    }
+   ],
+   "expectedRaw": "\"10101\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "shipmentData",
+     "type": "String",
+     "rawValue": "\"dog\""
+    }
+   ],
+   "expectedRaw": "\"000\""
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+  "statement": "<p>A company has 5 offices, ranked from lowest to highest priority: <code>A</code> ($1) &lt; <code>B</code> ($10) &lt; <code>C</code> ($100) &lt; <code>D</code> ($1,000) &lt; <code>E</code> ($10,000). Your schedule is a string <code>schedule</code> where character <code>i</code> is the office you work in on day <code>i</code>.</p><p>Your total salary is computed day by day:</p><ul><li>if <b>no strictly higher-priority office</b> appears on any later day, add that office's salary;</li><li>otherwise (some later day is in a strictly higher office), subtract it.</li></ul><p>Equal offices later do not count as higher. (This is how Roman numerals are read.)</p><p>You may change the office on <b>at most one</b> day to any of the five offices. Return the maximum total salary achievable.</p><p><b>Worked example:</b> <code>schedule = \"ABCDEEDCBA\"</code>. As is: A, B, C, D are each followed by an E, giving -1111; then E, E, D, C, B, A give +21111; total 20000. Changing the first <code>D</code> (day 3) to <code>E</code>: -1 - 10 - 100 + 10000 + 10000 + 10000 + 1000 + 100 + 10 + 1 = <code>31000</code>, which is the best.</p>",
+  "constraints": "<ul><li>1 &le; |schedule| &le; about 10^5</li><li><code>schedule</code> contains only the letters <code>A</code>-<code>E</code></li></ul>",
+  "pattern": "prefix-sums",
+  "why": "There are only 5n candidate changes, so the task is evaluating each in O(1). The days after the change are unaffected (precompute suffix sums and suffix maxima). Days before it are positive exactly when nothing later in the prefix beats them and they are at least the new maximum of the rest; a non-increasing stack of prefix days, kept as counts per letter, answers that for any letter in constant time.",
+  "hints": [
+    "With only 5 letters and one change, how many different schedules could you end up with? What makes evaluating each one slow?",
+    "Changing day i never affects the signs of days after i. For days before i, a day stays positive only if nothing after it in the prefix is higher and it is at least max(new letter, max of the suffix after i).",
+    "Precompute suffix salary and suffix max. Sweep left to right keeping 'already beaten' prefix days as a running sum and the unbeaten ones as counts per letter (a monotonic stack). For each i and each of 5 letters combine the three parts. O(25 n)."
+  ],
+  "pitfalls": [
+    "Only a strictly higher later office flips the sign; a later equal office does not.",
+    "\"At most one\" change: leaving the schedule unchanged must also be considered (changing a day to its own letter covers it).",
+    "Changing a letter affects earlier days' signs too, so you cannot evaluate a change by looking only at that day."
+  ],
+  "by": "claude",
+  "at": "2026-11-10"
+}

@@ -421,6 +421,14 @@ function renderSolution() {
 const DRAFT = 'fp:draft:';
 const DRAFT_MAX = 60;
 
+/* The language you last chose to solve in, wherever this problem offers it. */
+function pickLang(langs) {
+  let want = null;
+  try { want = localStorage.getItem('fp:lang'); } catch (e) {}
+  return ((want && langs.find(l => l.id === want && l.runnable)) ||
+          langs.find(l => l.runnable) || langs[0] || {}).id;
+}
+
 function draftKey(id, lang) { return DRAFT + id + ':' + lang; }
 
 function draftSave(id, lang, code) {
@@ -1223,7 +1231,11 @@ function renderWorkbench() {
                  l.label + (l.runnable ? '' : ' · read-only'));
     b.setAttribute('aria-pressed', l.id === spec.id ? 'true' : 'false');
     b.title = l.note || '';
-    b.onclick = () => { state.lang = l.id; renderWorkbench(); };
+    b.onclick = () => {
+      state.lang = l.id;
+      if (l.runnable) { try { localStorage.setItem('fp:lang', l.id); } catch (e) {} }
+      renderWorkbench();
+    };
     tabs.append(b);
   });
   top.append(tabs);
@@ -1397,6 +1409,7 @@ function renderWorkbench() {
   showOutput(false);                // nothing to read yet, so no room taken
 
   state.editor = window.PyEditor.create(ta, {
+    lang: spec.mode === 'cpp' ? 'cpp' : spec.mode === 'java' ? 'java' : 'python',
     vim: state.vim, relative: state.relno, fontSize: state.fontSize,
     onRun: () => runCode('all'), onScratch: () => { toggleScratch(true); runScratch(); },
     onRunPlain: () => runPlain(),
@@ -1623,7 +1636,7 @@ async function openProblem(id) {
   state.buffers = {};                // ...and never carry the buffers either
   const d = await api('api/problems/' + encodeURIComponent(id));
   state.current = d;
-  state.lang = (d.languages.find(l => l.runnable) || d.languages[0] || {}).id;
+  state.lang = pickLang(d.languages);
   document.querySelectorAll('.result').forEach(c =>
     c.classList.toggle('active', c.dataset.id === id));
   paintProblem();
@@ -1851,10 +1864,10 @@ function renderResults(out) {
   if (sandboxFailure(out, results)) return;
 
   if (out.error && !(out.results || []).length) {
-    verdict.innerHTML = '<span class="no">did not run</span>';
+    verdict.innerHTML = '<span class="no">' + (out.compileError ? 'did not compile' : 'did not run') + '</span>';
     const box = el('div', 'case fail');
-    box.append(el('div', 'case-head', out.timeout ? 'Stopped' : 'Error'));
-    const pre = el('pre'); pre.textContent = out.error; box.append(pre);
+    box.append(el('div', 'case-head', out.compileError ? 'Compile error' : out.timeout ? 'Stopped' : 'Error'));
+    const pre = el('pre'); pre.textContent = out.compileError || out.error; box.append(pre);
     results.append(box);
     return;
   }
@@ -2122,7 +2135,7 @@ async function boot() {
 
   if (boot && boot.detail) {
     state.current = boot.detail;
-    state.lang = (boot.detail.languages.find(l => l.runnable) || boot.detail.languages[0] || {}).id;
+    state.lang = pickLang(boot.detail.languages);
     paintProblem();
   } else if (wanted) {
     openProblem(wanted).catch(() => {});

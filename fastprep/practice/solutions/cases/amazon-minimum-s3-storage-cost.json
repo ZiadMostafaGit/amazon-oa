@@ -1,0 +1,158 @@
+{
+ "problemId": "amazon-minimum-s3-storage-cost",
+ "generatedAt": "2026-11-10T15:26:06",
+ "from": "reference solution, verified 2026-11-10T15:25:39",
+ "rejected": 2,
+ "cases": [
+  {
+   "inputs": [
+    {
+     "name": "n",
+     "type": "int",
+     "rawValue": "3"
+    },
+    {
+     "name": "encCost",
+     "type": "int",
+     "rawValue": "2"
+    },
+    {
+     "name": "flatCost",
+     "type": "int",
+     "rawValue": "1"
+    },
+    {
+     "name": "sensitiveFiles",
+     "type": "int[]",
+     "rawValue": "[2, 6, 2]"
+    }
+   ],
+   "expectedRaw": "8"
+  },
+  {
+   "inputs": [
+    {
+     "name": "n",
+     "type": "int",
+     "rawValue": "0"
+    },
+    {
+     "name": "encCost",
+     "type": "int",
+     "rawValue": "1"
+    },
+    {
+     "name": "flatCost",
+     "type": "int",
+     "rawValue": "-1"
+    },
+    {
+     "name": "sensitiveFiles",
+     "type": "int[]",
+     "rawValue": "[1, 2, 4, 5, 6, 7, 8]"
+    }
+   ],
+   "expectedRaw": "7"
+  },
+  {
+   "inputs": [
+    {
+     "name": "n",
+     "type": "int",
+     "rawValue": "1"
+    },
+    {
+     "name": "encCost",
+     "type": "int",
+     "rawValue": "2"
+    },
+    {
+     "name": "flatCost",
+     "type": "int",
+     "rawValue": "-2"
+    },
+    {
+     "name": "sensitiveFiles",
+     "type": "int[]",
+     "rawValue": "[3, 5, 1, 6, 2, 8, 4, 1, 7]"
+    }
+   ],
+   "expectedRaw": "16"
+  },
+  {
+   "inputs": [
+    {
+     "name": "n",
+     "type": "int",
+     "rawValue": "0"
+    },
+    {
+     "name": "encCost",
+     "type": "int",
+     "rawValue": "0"
+    },
+    {
+     "name": "flatCost",
+     "type": "int",
+     "rawValue": "-1"
+    },
+    {
+     "name": "sensitiveFiles",
+     "type": "int[]",
+     "rawValue": "[-2, 1, 2]"
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "n",
+     "type": "int",
+     "rawValue": "2"
+    },
+    {
+     "name": "encCost",
+     "type": "int",
+     "rawValue": "0"
+    },
+    {
+     "name": "flatCost",
+     "type": "int",
+     "rawValue": "-1"
+    },
+    {
+     "name": "sensitiveFiles",
+     "type": "int[]",
+     "rawValue": "[1, 2]"
+    }
+   ],
+   "expectedRaw": "1000000006"
+  },
+  {
+   "inputs": [
+    {
+     "name": "n",
+     "type": "int",
+     "rawValue": "3"
+    },
+    {
+     "name": "encCost",
+     "type": "int",
+     "rawValue": "5"
+    },
+    {
+     "name": "flatCost",
+     "type": "int",
+     "rawValue": "0"
+    },
+    {
+     "name": "sensitiveFiles",
+     "type": "int[]",
+     "rawValue": "[1, 7, 1, 1]"
+    }
+   ],
+   "expectedRaw": "10"
+  }
+ ]
+}

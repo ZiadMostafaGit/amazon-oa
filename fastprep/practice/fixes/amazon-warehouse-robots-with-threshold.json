@@ -1,0 +1,18 @@
+{
+  "statement": "<p>There are <code>n</code> warehouse robots. <code>arr[i]</code> is the threshold of robot <code>i</code>. Each robot is put in exactly one of two states, <b>Running</b> or <b>Waiting</b>. Let <code>R</code> be the number of running robots and <code>W = n - R</code> the number of waiting robots. The assignment is <b>valid</b> when every robot is satisfied:</p><ul><li>a Running robot <code>i</code> needs <code>R &gt;= arr[i]</code>;</li><li>a Waiting robot <code>i</code> needs <code>W &lt; arr[i]</code>.</li></ul><p>Robots are distinguishable, so two assignments differ if some robot has a different state. Return the number of valid assignments (an exact count; no modulus is applied).</p><p><b>Worked example:</b> <code>arr = [1, 2]</code>. Try each R. R = 0: both wait, W = 2, robot 0 needs 2 &lt; 1, fails. R = 1: robot 1 cannot run (1 &gt;= 2 is false), so robot 1 waits and robot 0 runs: robot 0 has 1 &gt;= 1, robot 1 has W = 1 &lt; 2, valid. R = 2: both run, 2 &gt;= 1 and 2 &gt;= 2, valid. The answer is <code>2</code>.</p>",
+  "constraints": "<ul><li><code>1 &lt;= n &lt;= 10^5</code></li><li><code>1 &lt;= arr[i] &lt;= n</code></li><li>The source gives no modulus. For most inputs the count is small, but contrived inputs (for example many equal thresholds just above n/2) make it grow like 2^n, so an exact count is only practical for moderate n.</li></ul>",
+  "pattern": "combinatorics",
+  "why": "Once the number of running robots R is fixed, each robot's constraint depends only on its own threshold: arr[i] <= n-R forces it to run, arr[i] > R forces it to wait, and the rest are free. Counting is then a single binomial C(free, R - forcedRun) per R, with sorted thresholds giving the group sizes by binary search.",
+  "hints": [
+    "The conditions depend on the totals R and W, not on which robots are which. What if you fix R first?",
+    "With R fixed (W = n - R): a robot with arr[i] > R cannot run, so it must wait; a robot with arr[i] <= W cannot wait, so it must run. If some robot is in both groups, this R is impossible. Everyone else may choose freely.",
+    "Sort arr. For each R in 0..n count forced-run F and forced-wait G with bisect, skip R if any threshold lies in (R, W], otherwise add C(n - F - G, R - F) when 0 <= R - F <= n - F - G. O(n log n) plus the binomials."
+  ],
+  "pitfalls": [
+    "R = 0 (everyone waits) and R = n (everyone runs) are valid candidates too; check them like any other R.",
+    "Robots are distinguishable: arr = [3,3,3,3] has 4 valid assignments (any 3 of 4 run), not 1.",
+    "Brute force over 2^n assignments is hopeless beyond n of about 20."
+  ],
+  "by": "claude",
+  "at": "2026-11-10"
+}

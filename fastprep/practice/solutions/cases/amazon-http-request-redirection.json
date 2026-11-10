@@ -1,0 +1,98 @@
+{
+ "problemId": "amazon-http-request-redirection",
+ "generatedAt": "2026-11-10T15:26:05",
+ "from": "reference solution, verified 2026-11-10T15:25:39",
+ "rejected": 2,
+ "cases": [
+  {
+   "inputs": [
+    {
+     "name": "locations",
+     "type": "int[][]",
+     "rawValue": "[[7, 8]]"
+    },
+    {
+     "name": "redirectRecords",
+     "type": "int[]",
+     "rawValue": "[4, 5]"
+    }
+   ],
+   "expectedRaw": "[7, 8]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "locations",
+     "type": "int[][]",
+     "rawValue": "[[1, 2], [7, 8], [5, 6], [3, 4], [7, 8]]"
+    },
+    {
+     "name": "redirectRecords",
+     "type": "int[]",
+     "rawValue": "[1, 4]"
+    }
+   ],
+   "expectedRaw": "[3, 4]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "locations",
+     "type": "int[][]",
+     "rawValue": "[[7, 8], [3, 4]]"
+    },
+    {
+     "name": "redirectRecords",
+     "type": "int[]",
+     "rawValue": "[1, 1, 4]"
+    }
+   ],
+   "expectedRaw": "[3, 4]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "locations",
+     "type": "int[][]",
+     "rawValue": "[]"
+    },
+    {
+     "name": "redirectRecords",
+     "type": "int[]",
+     "rawValue": "[-1]"
+    }
+   ],
+   "expectedRaw": "[]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "locations",
+     "type": "int[][]",
+     "rawValue": "[[1, 2], [7, 8]]"
+    },
+    {
+     "name": "redirectRecords",
+     "type": "int[]",
+     "rawValue": "[1]"
+    }
+   ],
+   "expectedRaw": "[7, 8]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "locations",
+     "type": "int[][]",
+     "rawValue": "[[3, 4], [1, 2], [7, 8], [1, 2]]"
+    },
+    {
+     "name": "redirectRecords",
+     "type": "int[]",
+     "rawValue": "[-1, 7]"
+    }
+   ],
+   "expectedRaw": "[3, 4]"
+  }
+ ]
+}

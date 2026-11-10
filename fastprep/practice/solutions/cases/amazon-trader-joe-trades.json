@@ -1,0 +1,128 @@
+{
+ "problemId": "amazon-trader-joe-trades",
+ "generatedAt": "2026-11-10T15:26:06",
+ "from": "reference solution, verified 2026-11-10T15:25:39",
+ "rejected": 0,
+ "cases": [
+  {
+   "inputs": [
+    {
+     "name": "tasks",
+     "type": "String",
+     "rawValue": "\"BAAAAB\""
+    },
+    {
+     "name": "rewards",
+     "type": "int[]",
+     "rawValue": "[4, 2, 10, 3]"
+    },
+    {
+     "name": "k",
+     "type": "int",
+     "rawValue": "0"
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "tasks",
+     "type": "String",
+     "rawValue": "\"BAAAB\""
+    },
+    {
+     "name": "rewards",
+     "type": "int[]",
+     "rawValue": "[10, 1, 4, 2]"
+    },
+    {
+     "name": "k",
+     "type": "int",
+     "rawValue": "0"
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "tasks",
+     "type": "String",
+     "rawValue": "\"x\""
+    },
+    {
+     "name": "rewards",
+     "type": "int[]",
+     "rawValue": "[]"
+    },
+    {
+     "name": "k",
+     "type": "int",
+     "rawValue": "5"
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "tasks",
+     "type": "String",
+     "rawValue": "\"BAAAAB\""
+    },
+    {
+     "name": "rewards",
+     "type": "int[]",
+     "rawValue": "[4, 2, 10, 3]"
+    },
+    {
+     "name": "k",
+     "type": "int",
+     "rawValue": "-2"
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "tasks",
+     "type": "String",
+     "rawValue": "\"dog\""
+    },
+    {
+     "name": "rewards",
+     "type": "int[]",
+     "rawValue": "[]"
+    },
+    {
+     "name": "k",
+     "type": "int",
+     "rawValue": "0"
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "tasks",
+     "type": "String",
+     "rawValue": "\"BBAAAB\""
+    },
+    {
+     "name": "rewards",
+     "type": "int[]",
+     "rawValue": "[1, 2, 10, 4]"
+    },
+    {
+     "name": "k",
+     "type": "int",
+     "rawValue": "2"
+    }
+   ],
+   "expectedRaw": "17"
+  }
+ ]
+}

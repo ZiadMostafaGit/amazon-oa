@@ -460,7 +460,7 @@ class Handler(BaseHTTPRequestHandler):
 
         if spec["mode"] == "sql":
             result = runner.run_sql(code, detail.get("tabular") or {})
-        elif spec["mode"] == "python":
+        elif spec["mode"] in ("python", "cpp"):
             include = (body.get("include") or "all").lower()
             cases = [] if include == "custom" else BANK.runnable_cases(detail)
             if include == "all":
@@ -483,7 +483,10 @@ class Handler(BaseHTTPRequestHandler):
             if validator:
                 for c in cases:
                     c["validator"] = validator
-            result = runner.run_python(code, cases, detail.get("functionName") or "solve")
+            if spec["mode"] == "cpp":
+                result = runner.run_cpp(code, cases, detail)
+            else:
+                result = runner.run_python(code, cases, detail.get("functionName") or "solve")
             by_id = {str(c["id"]): c for c in cases}
             for r in result.get("results") or []:
                 src = by_id.get(str(r.get("id"))) or {}

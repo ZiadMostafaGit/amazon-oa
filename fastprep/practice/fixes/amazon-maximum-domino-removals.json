@@ -1,0 +1,18 @@
+{
+  "statement": "<p>A game has <code>n</code> dominoes in a row; domino <code>i</code> has size <code>tiles[i]</code>. The <b>order</b> of a row of dominoes is the length of its longest <b>strictly increasing</b> subsequence (LIS) of sizes, read left to right.</p><p>You are also given <code>removalOrder</code>, a permutation of the indices <code>0..n-1</code>. Dominoes are removed one at a time in exactly this sequence: first the domino at original index <code>removalOrder[0]</code>, then <code>removalOrder[1]</code>, and so on. Removing a domino does not reindex the others; the remaining dominoes keep their relative order.</p><p>Return the largest <code>k</code> (0 &le; k &le; n) such that after performing the first <code>k</code> removals, the order of the remaining dominoes is still at least <code>minOrder</code>. Because removing more dominoes can never increase the LIS, this is the same as the number of removals you can make before the order would drop below <code>minOrder</code>. If the original row already has order below <code>minOrder</code>, return 0.</p><p>Sizes need not be distinct; equal sizes cannot both appear in a strictly increasing subsequence.</p><p><b>Worked example:</b> <code>tiles = [1, 4, 4, 2, 5, 3]</code>, <code>removalOrder = [2, 1, 4, 0, 5, 3]</code>, <code>minOrder = 3</code>. Remove index 2: <code>[1, 4, 2, 5, 3]</code>, LIS 3 (1, 2, 3). Remove index 1: <code>[1, 2, 5, 3]</code>, LIS 3. Remove index 4: <code>[1, 2, 3]</code>, LIS 3. Remove index 0: <code>[2, 3]</code>, LIS 2 &lt; 3. So 3 removals are possible; the answer is <code>3</code>.</p>",
+  "constraints": "<ul><li>1 &le; n &le; about 10^5</li><li>1 &le; tiles[i] &le; 10^9</li><li><code>removalOrder</code> is a permutation of <code>0..n-1</code></li><li>1 &le; minOrder &le; n</li></ul>",
+  "pattern": "binary-search-on-answer",
+  "why": "Feasibility is monotone in the number of removals k: once the LIS of the survivors drops below minOrder, removing more dominoes cannot raise it. So binary search the largest feasible k and check each candidate with an O(n log n) patience-sorting LIS over the dominoes not yet removed.",
+  "hints": [
+    "If k removals leave an LIS of at least minOrder, what can you say about k-1 removals?",
+    "The answer is monotone, so binary search on k. For a candidate k you only need to know which dominoes are gone: record for each index the step at which it is removed.",
+    "Store removedAt[idx] = step. To test k, run patience-sorting LIS (bisect_left on a tails array, strict increase) over indices with removedAt >= k and compare with minOrder. O(n log^2 n) overall."
+  ],
+  "pitfalls": [
+    "Sizes can repeat: use bisect_left so equal values do not extend a strictly increasing subsequence.",
+    "If the full row already has LIS below minOrder, the answer is 0, not -1.",
+    "Recomputing LIS after each single removal is O(n^2 log n) and too slow for large n."
+  ],
+  "by": "claude",
+  "at": "2026-11-10"
+}

@@ -1,0 +1,16 @@
+{
+  "pattern": "greedy",
+  "why": "The efficiency is the total variation of the sequence. Dropping an element in the middle of a monotone run keeps it unchanged, while dropping a strict peak or valley strictly lowers it (and no subsequence can exceed the original). So the answer is the number of endpoints plus turning points, found in one greedy pass.",
+  "hints": [
+    "Remove one middle element b between a and c. When does |a-b| + |b-c| equal |a-c|?",
+    "Exactly when b lies between a and c, i.e. the sequence does not turn at b. Elements equal to their neighbour and elements inside an increasing or decreasing run can go; strict peaks and valleys must stay, as must both ends.",
+    "Collapse runs of equal values, then count the first and last element plus every index where the direction changes sign. If everything collapsed to one value, answer 1. O(n)."
+  ],
+  "pitfalls": [
+    "Plateaus like [1,2,2,1]: merge equal neighbours first, or a peak spread over two equal values is missed or double counted.",
+    "All-equal input has efficiency 0 and the answer is 1, not 2.",
+    "A strictly monotone array needs only its two endpoints, so the answer is 2."
+  ],
+  "by": "claude",
+  "at": "2026-11-10"
+}

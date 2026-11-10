@@ -1,0 +1,18 @@
+{
+  "statement": "<p>You are given three arrays of equal length <code>n</code>: <code>starts</code>, <code>durations</code> and <code>costs</code>. Interval <code>i</code> covers the closed time range <code>[starts[i], starts[i] + durations[i]]</code> and is worth <code>costs[i]</code>.</p><p>Choose a set of intervals in which no two overlap, and return the <b>maximum total cost</b> of such a set. Intervals are closed, so two intervals that merely <b>touch</b> (one ends at time <code>t</code> and the other starts at <code>t</code>) <b>do overlap</b> and cannot both be chosen. Choosing nothing gives 0.</p><p><b>Worked example:</b> <code>starts = [4, 2, 7, 8]</code>, <code>durations = [3, 2, 3, 2]</code>, <code>costs = [7, 3, 1, 2]</code>. The intervals are [4,7] (7), [2,4] (3), [7,10] (1), [8,10] (2). [2,4] and [4,7] touch at 4, so they conflict; likewise [4,7] and [7,10]. Compatible pairs: [2,4] + [7,10] = 4, [2,4] + [8,10] = 5, [4,7] + [8,10] = 9. No three intervals are pairwise compatible, so the answer is <code>9</code>.</p>",
+  "constraints": "<ul><li><code>1 &le; n &le;</code> about 10<sup>5</sup></li><li><code>0 &le; starts[i], durations[i] &le;</code> about 10<sup>9</sup></li><li><code>1 &le; costs[i] &le;</code> about 10<sup>9</sup> (totals may need 64 bits)</li></ul>",
+  "pattern": "dp-1d",
+  "why": "This is weighted interval scheduling. Sorted by end time, the best answer over the first i intervals either skips interval i or takes it plus the best answer among intervals that end before it starts, found by binary search.",
+  "hints": [
+    "Greedy by earliest end works when every interval is worth the same. With different costs, what decision do you make for each interval?",
+    "Sort by end time. For interval i: skip it (best of the first i-1), or take it and add the best answer among intervals ending strictly before starts[i].",
+    "dp[i+1] = max(dp[i], cost_i + dp[j]) where j = number of intervals with end < start_i, found by bisect_left on the sorted ends. O(n log n)."
+  ],
+  "pitfalls": [
+    "Touching intervals overlap here: use end < start (bisect_left), not end <= start.",
+    "The end of interval i is starts[i] + durations[i], not durations[i].",
+    "Sort by end, not by start, or the 'best so far' prefix is not well defined."
+  ],
+  "by": "claude",
+  "at": "2026-11-10"
+}

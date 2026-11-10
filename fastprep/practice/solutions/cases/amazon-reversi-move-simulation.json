@@ -1,0 +1,158 @@
+{
+ "problemId": "amazon-reversi-move-simulation",
+ "generatedAt": "2026-11-10T15:26:06",
+ "from": "reference solution, verified 2026-11-10T15:25:39",
+ "rejected": 1,
+ "cases": [
+  {
+   "inputs": [
+    {
+     "name": "board",
+     "type": "String[]",
+     "rawValue": "[\"....\", \"....\"]"
+    },
+    {
+     "name": "row",
+     "type": "int",
+     "rawValue": "2"
+    },
+    {
+     "name": "col",
+     "type": "int",
+     "rawValue": "-3"
+    },
+    {
+     "name": "player",
+     "type": "char",
+     "rawValue": "\".WB.\""
+    }
+   ],
+   "expectedRaw": "[\"....\", \"....\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "board",
+     "type": "String[]",
+     "rawValue": "[\"abc\"]"
+    },
+    {
+     "name": "row",
+     "type": "int",
+     "rawValue": "2"
+    },
+    {
+     "name": "col",
+     "type": "int",
+     "rawValue": "5"
+    },
+    {
+     "name": "player",
+     "type": "char",
+     "rawValue": "\"c\""
+    }
+   ],
+   "expectedRaw": "[\"abc\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "board",
+     "type": "String[]",
+     "rawValue": "[\"ab\", \"0\"]"
+    },
+    {
+     "name": "row",
+     "type": "int",
+     "rawValue": "2"
+    },
+    {
+     "name": "col",
+     "type": "int",
+     "rawValue": "4"
+    },
+    {
+     "name": "player",
+     "type": "char",
+     "rawValue": "\"b\""
+    }
+   ],
+   "expectedRaw": "[\"ab\", \"0\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "board",
+     "type": "String[]",
+     "rawValue": "[\".WB.\", \"....\"]"
+    },
+    {
+     "name": "row",
+     "type": "int",
+     "rawValue": "-1"
+    },
+    {
+     "name": "col",
+     "type": "int",
+     "rawValue": "0"
+    },
+    {
+     "name": "player",
+     "type": "char",
+     "rawValue": "\"W\""
+    }
+   ],
+   "expectedRaw": "[\".WB.\", \"....\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "board",
+     "type": "String[]",
+     "rawValue": "[\"a\", \"x\", \"abc\"]"
+    },
+    {
+     "name": "row",
+     "type": "int",
+     "rawValue": "-2"
+    },
+    {
+     "name": "col",
+     "type": "int",
+     "rawValue": "2"
+    },
+    {
+     "name": "player",
+     "type": "char",
+     "rawValue": "\"c\""
+    }
+   ],
+   "expectedRaw": "[\"a\", \"x\", \"abc\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "board",
+     "type": "String[]",
+     "rawValue": "[\"....\"]"
+    },
+    {
+     "name": "row",
+     "type": "int",
+     "rawValue": "0"
+    },
+    {
+     "name": "col",
+     "type": "int",
+     "rawValue": "2"
+    },
+    {
+     "name": "player",
+     "type": "char",
+     "rawValue": "\".WB.\""
+    }
+   ],
+   "expectedRaw": "[\"....\"]"
+  }
+ ]
+}

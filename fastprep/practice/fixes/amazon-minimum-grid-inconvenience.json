@@ -1,0 +1,19 @@
+{
+ "statement": "<p>A city is an <code>n x m</code> binary grid. A cell with value <code>1</code> is a delivery center; a cell with value <code>0</code> is any other place.</p><p>The distance between cells <code>(r1, c1)</code> and <code>(r2, c2)</code> is the <b>Chebyshev distance</b> <code>max(|r1 - r2|, |c1 - c2|)</code> (a king's move count on a chessboard). The <b>inconvenience</b> of the grid is the maximum, over every <code>0</code> cell, of its distance to the nearest delivery center (it is <code>0</code> if there are no <code>0</code> cells).</p><p>You may build <b>at most one</b> new delivery center: choose any <code>0</code> cell and change it to <code>1</code>. Return the <b>minimum possible inconvenience</b> after this operation.</p><p>The grid may contain no delivery centers at all initially; then the one you build is the only one.</p><p><b>Worked example:</b> <code>grid = [[0,0,0,0],[0,0,0,0],[0,0,0,0]]</code> (3 rows, 4 columns, no centers). Build the center at <code>(1,1)</code>. Cells in column 0..2 are within distance 1, and the cells in column 3 are at distance <code>max(|r-1|, 2) = 2</code>. No single cell does better, because the columns span 0..3, so some cell is always at least 2 columns away. The answer is <code>2</code>.</p>",
+ "constraints": "<ul><li><code>1 &le; n, m</code> and <code>n * m</code> up to about <code>10^5</code></li><li><code>grid[i][j]</code> is <code>0</code> or <code>1</code></li></ul>",
+ "pattern": "binary-search-on-answer",
+ "why": "Multi-source BFS gives every cell's distance to the existing centers; then binary search the answer d, since the cells still farther than d can be covered by one new center iff their bounding box has both sides at most 2d.",
+ "hints": [
+  "First compute, for every cell, its distance to the nearest existing center. With Chebyshev distance, a BFS that moves to all 8 neighbours does this from all centers at once.",
+  "Fix a target inconvenience d. Only the cells with distance &gt; d need the new center, and a Chebyshev ball of radius d is a (2d+1) x (2d+1) square. When can one square cover a set of points?",
+  "Feasible(d) iff the bounding box of the cells with dist &gt; d has row span &le; 2d and column span &le; 2d (the box centre is a grid cell). Feasibility is monotone, so binary search d in [0, max(n, m)]. Total O(nm log(n+m))."
+ ],
+ "pitfalls": [
+  "No delivery centers at all: every distance is infinite, so the new center must cover the whole grid (answer is ceil of half the longer side's span).",
+  "A grid with no 0 cells has inconvenience 0.",
+  "Using Manhattan distance instead of Chebyshev: diagonal steps cost 1, so the BFS must use 8 neighbours.",
+  "Building the center can only help, so 'at most one' and 'exactly one' give the same answer whenever a 0 cell exists."
+ ],
+ "by": "claude",
+ "at": "2026-11-10"
+}

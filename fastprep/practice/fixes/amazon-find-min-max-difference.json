@@ -1,0 +1,18 @@
+{
+  "statement": "<p>You are given an unsorted integer array <code>arr</code> of length <code>n</code> and an integer <code>k</code> (<code>0 &le; k &lt; n</code>). Choose any <code>n - k</code> elements of <code>arr</code> (that is, delete exactly <code>k</code> of them; order does not matter). Sort the chosen elements and look at the differences between consecutive elements; call the largest of these differences the <b>max gap</b> of the choice (a choice of a single element has max gap 0).</p><p>Return the <b>minimum possible max gap</b> over all choices of <code>n - k</code> elements.</p><p><b>Worked example:</b> <code>arr = [1, 4, 3, 6, 5]</code>, <code>k = 2</code>, so choose 3 elements. Choosing {1, 4, 6} gives sorted [1, 4, 6] with gaps 3 and 2, max gap 3. Choosing {3, 6, 5} gives [3, 5, 6], gaps 2 and 1, max gap 2. Choosing {3, 4, 5} gives gaps 1 and 1, max gap <code>1</code>, and no choice can do better since distinct values differ by at least 1. Answer: <code>1</code>.</p>",
+  "constraints": "<ul><li><code>1 &le; n &le;</code> about 10<sup>5</sup></li><li><code>0 &le; k &lt; n</code></li><li>Values fit in 32-bit integers; duplicates are allowed</li></ul>",
+  "pattern": "sliding-window",
+  "why": "After sorting, the best choice is always a contiguous block of n-k sorted elements: skipping an element inside the range only merges two gaps into a larger one. So the answer is the minimum, over all windows of n-k-1 consecutive gaps, of the maximum gap in the window, a sliding-window maximum.",
+  "hints": [
+    "Sort the array first. Is there ever a reason to skip an element that lies between two elements you kept?",
+    "No: keeping it splits one gap into two smaller ones. So the chosen elements form a contiguous block of length n-k in sorted order, and its max gap is the max of n-k-1 consecutive adjacent differences.",
+    "Build gaps[i] = a[i+1] - a[i], then slide a window of size n-k-1 over gaps with a monotonic deque for the window maximum and keep the smallest such maximum. O(n log n) for the sort, O(n) for the slide; return 0 when n-k <= 1."
+  ],
+  "pitfalls": [
+    "n - k = 1: there are no gaps, the answer is 0.",
+    "k = 0: you must keep everything, so the answer is the largest adjacent gap in sorted order.",
+    "Duplicates produce gaps of 0, which are valid."
+  ],
+  "by": "claude",
+  "at": "2026-11-10"
+}

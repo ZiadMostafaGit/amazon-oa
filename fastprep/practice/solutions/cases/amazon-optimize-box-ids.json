@@ -1,0 +1,68 @@
+{
+ "problemId": "amazon-optimize-box-ids",
+ "generatedAt": "2026-11-10T15:26:06",
+ "from": "reference solution, verified 2026-11-10T15:25:39",
+ "rejected": 0,
+ "cases": [
+  {
+   "inputs": [
+    {
+     "name": "boxIds",
+     "type": "String",
+     "rawValue": "\"266547\""
+    }
+   ],
+   "expectedRaw": "\"246777\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "boxIds",
+     "type": "String",
+     "rawValue": "\"2657\""
+    }
+   ],
+   "expectedRaw": "\"2577\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "boxIds",
+     "type": "String",
+     "rawValue": "\"1\""
+    }
+   ],
+   "expectedRaw": "\"1\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "boxIds",
+     "type": "String",
+     "rawValue": "\"265477\""
+    }
+   ],
+   "expectedRaw": "\"246777\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "boxIds",
+     "type": "String",
+     "rawValue": "\"265447\""
+    }
+   ],
+   "expectedRaw": "\"244677\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "boxIds",
+     "type": "String",
+     "rawValue": "\"265547\""
+    }
+   ],
+   "expectedRaw": "\"246677\""
+  }
+ ]
+}

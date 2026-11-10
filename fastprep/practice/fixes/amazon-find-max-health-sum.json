@@ -1,0 +1,17 @@
+{
+  "statement": "<p>There are <code>n</code> servers. Server <code>i</code> has health <code>health[i]</code> (a positive integer) and type <code>serverType[i]</code>.</p><p>Choose any subset of the servers such that the chosen servers cover <b>at most <code>m</code> distinct types</b>. Return the maximum possible sum of the chosen servers' health values.</p><p>Since every health value is positive, once a type is chosen it is always best to take every server of that type; the question is which types to choose.</p><p><b>Worked example:</b> <code>health = [4, 5, 5, 6]</code>, <code>serverType = [1, 2, 1, 2]</code>, <code>m = 1</code>. Type 1 totals 4 + 5 = 9, type 2 totals 5 + 6 = 11. With room for one type, pick type 2: the answer is <code>11</code>.</p>",
+  "pattern": "top-k",
+  "why": "With positive health, choosing a type means taking all of its servers, so each type collapses to one number: its total health. The problem becomes picking the m largest of those totals, a top-k selection done with a sort or a heap.",
+  "hints": [
+    "If you decide to use type t, is there any reason to leave one of its servers out?",
+    "Replace each type by the sum of its servers' health. Now you just choose at most m of these sums.",
+    "Accumulate totals in a hash map, then add up the m largest (sort descending or heapq.nlargest). O(n log n)."
+  ],
+  "pitfalls": [
+    "There may be fewer than m distinct types; then take them all.",
+    "Totals can reach 10^5 * 10^9: use 64-bit integers outside Python.",
+    "Choosing the m servers with the highest individual health is wrong; group by type first."
+  ],
+  "by": "claude",
+  "at": "2026-11-10"
+}

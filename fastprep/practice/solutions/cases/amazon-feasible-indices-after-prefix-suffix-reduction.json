@@ -1,0 +1,68 @@
+{
+ "problemId": "amazon-feasible-indices-after-prefix-suffix-reduction",
+ "generatedAt": "2026-11-10T15:26:05",
+ "from": "reference solution, verified 2026-11-10T15:25:39",
+ "rejected": 0,
+ "cases": [
+  {
+   "inputs": [
+    {
+     "name": "arr",
+     "type": "int[]",
+     "rawValue": "[2, 4]"
+    }
+   ],
+   "expectedRaw": "\"11\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "arr",
+     "type": "int[]",
+     "rawValue": "[5, 3, 2, 4, 1, 4]"
+    }
+   ],
+   "expectedRaw": "\"111011\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "arr",
+     "type": "int[]",
+     "rawValue": "[3, 2, 5, 4]"
+    }
+   ],
+   "expectedRaw": "\"1111\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "arr",
+     "type": "int[]",
+     "rawValue": "[1, 2, 2]"
+    }
+   ],
+   "expectedRaw": "\"101\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "arr",
+     "type": "int[]",
+     "rawValue": "[1, 2, 5, 1, 4]"
+    }
+   ],
+   "expectedRaw": "\"10101\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "arr",
+     "type": "int[]",
+     "rawValue": "[]"
+    }
+   ],
+   "expectedRaw": "\"\""
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "problemId": "amazon-maximize-sum-of-array-multiplication",
+ "generatedAt": "2026-11-10T15:26:06",
+ "from": "reference solution, verified 2026-11-10T15:25:39",
+ "rejected": 0,
+ "cases": [
+  {
+   "inputs": [
+    {
+     "name": "data",
+     "type": "int[]",
+     "rawValue": "[1, 2]"
+    }
+   ],
+   "expectedRaw": "[1, 2]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "data",
+     "type": "int[]",
+     "rawValue": "[4, 6, 1, 2, 3, 2]"
+    }
+   ],
+   "expectedRaw": "[3, 4, 6, 5, 1, 2]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "data",
+     "type": "int[]",
+     "rawValue": "[6, 1, 4, 2]"
+    }
+   ],
+   "expectedRaw": "[2, 4, 3, 1]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "data",
+     "type": "int[]",
+     "rawValue": "[3, 1, 1]"
+    }
+   ],
+   "expectedRaw": "[2, 3, 1]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "data",
+     "type": "int[]",
+     "rawValue": "[3, 1, 4, 3, 2]"
+    }
+   ],
+   "expectedRaw": "[2, 5, 1, 4, 3]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "data",
+     "type": "int[]",
+     "rawValue": "[]"
+    }
+   ],
+   "expectedRaw": "[]"
+  }
+ ]
+}

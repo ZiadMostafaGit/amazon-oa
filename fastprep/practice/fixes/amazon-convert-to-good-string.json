@@ -1,0 +1,18 @@
+{
+  "statement": "<p>You are given a binary string <code>s</code> (only <code>'0'</code> and <code>'1'</code>). A string is <b>good</b> if it does not contain <code>\"010\"</code> or <code>\"101\"</code> as a <b>subsequence</b> (characters in order, not necessarily adjacent).</p><p>In one operation you may flip a single character (<code>'0'</code> to <code>'1'</code> or <code>'1'</code> to <code>'0'</code>). Return the <b>minimum</b> number of operations needed to make <code>s</code> good.</p><p>Equivalently, a good string switches between 0 and 1 at most once: it looks like <code>0...01...1</code> or <code>1...10...0</code> (all-zeros and all-ones count too).</p><p><b>Worked example:</b> <code>s = \"111101110100\"</code>. Aim for the shape <code>1...10...0</code> with the switch before the last two characters: the prefix <code>\"1111011101\"</code> has two zeros (indices 4 and 8, 0-indexed) to flip, and the suffix <code>\"00\"</code> has no ones. Result <code>\"111111111100\"</code> after <code>2</code> flips, and no split does better.</p>",
+  "constraints": "<ul><li><code>1 &le; s.length &le;</code> about 10<sup>5</sup></li><li><code>s</code> contains only <code>'0'</code> and <code>'1'</code></li></ul>",
+  "pattern": "prefix-sums",
+  "why": "Forbidding 010 and 101 as subsequences means at most one change of character, so a good string is a prefix of one bit followed by a suffix of the other. For each split point the cost is a count in the prefix plus a count in the suffix, which prefix counts give in O(1).",
+  "hints": [
+    "What do all strings with no 010 and no 101 subsequence look like? Try writing a few.",
+    "They change value at most once: 0*1* or 1*0*. So you only need to choose the split point and which bit goes first.",
+    "Sweep i from 0 to n keeping counts of ones and zeros in s[:i]. Cost for 0*1* is ones_prefix + zeros_suffix; for 1*0* it is zeros_prefix + ones_suffix. Take the minimum over all i. O(n)."
+  ],
+  "pitfalls": [
+    "Include the split points i = 0 and i = n (all one bit): \"0101\" style strings may be cheapest as all-zeros or all-ones.",
+    "Check both orientations; only trying 0*1* misses the example's answer.",
+    "Subsequence, not substring: \"0110\" is not good even though it has no \"010\" substring."
+  ],
+  "by": "claude",
+  "at": "2026-11-10"
+}

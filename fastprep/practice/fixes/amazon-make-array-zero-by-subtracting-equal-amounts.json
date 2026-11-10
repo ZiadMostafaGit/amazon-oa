@@ -1,0 +1,16 @@
+{
+  "pattern": "hash-tables",
+  "why": "The best move is always x = the current smallest positive value, which zeroes every element equal to it and leaves the relative differences of the rest intact. So each operation removes exactly one distinct positive value, and no operation can remove two. The answer is the size of the set of positive values.",
+  "hints": [
+    "Simulate the example with x always equal to the smallest positive element. What happens to the set of distinct values after each step?",
+    "Equal elements stay equal forever, and an operation can zero only the elements equal to the current minimum. So each operation eliminates at most one distinct positive value, and choosing x = minimum achieves exactly one.",
+    "Return the number of distinct values greater than 0, e.g. len(set(nums) - {0}). O(n)."
+  ],
+  "pitfalls": [
+    "Zeros do not need an operation; exclude 0 from the distinct count.",
+    "An all-zero array needs 0 operations.",
+    "Duplicates of the same value are cleared together, so count distinct values, not elements."
+  ],
+  "by": "claude",
+  "at": "2026-11-10"
+}

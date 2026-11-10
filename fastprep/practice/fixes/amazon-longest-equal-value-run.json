@@ -1,0 +1,18 @@
+{
+ "statement": "<p>You are given an integer array <code>nums</code>. A <b>run</b> is a maximal contiguous block of elements that all have the same value.</p><p>Return the length of the <b>longest run</b> in <code>nums</code>. If <code>nums</code> is empty, return <code>0</code>.</p><p>Only adjacent equal values count: equal values separated by a different value belong to different runs.</p><p><b>Worked example:</b> <code>nums = [4,4,2,2,2,4]</code>. Walk left to right: <code>4,4</code> is a run of length 2; then <code>2,2,2</code> is a run of length 3; then the final <code>4</code> starts a new run of length 1 (it is not joined with the first two 4s). The longest is <code>3</code>.</p>",
+ "constraints": "<ul><li><code>0 &le; n &le; 10^5</code></li><li><code>-10^9 &le; nums[i] &le; 10^9</code></li></ul>",
+ "pattern": "arrays",
+ "why": "One left-to-right scan with a counter that grows while the value repeats and resets to 1 when it changes finds every maximal run.",
+ "hints": [
+  "You only ever need to compare an element with the one right before it.",
+  "Keep a counter for the current run: if nums[i] equals nums[i-1] it grows, otherwise it restarts at 1.",
+  "Track the maximum counter value during the single pass: O(n) time, O(1) extra space."
+ ],
+ "pitfalls": [
+  "Empty array: return 0, not 1.",
+  "Do not count total occurrences: in [4,4,2,2,2,4] the value 4 appears three times but its longest run is 2.",
+  "Update the maximum inside the loop (or after it), so a run that ends at the last element is counted."
+ ],
+ "by": "claude",
+ "at": "2026-11-10"
+}

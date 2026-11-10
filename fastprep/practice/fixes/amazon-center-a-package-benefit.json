@@ -1,0 +1,17 @@
+{
+ "pattern": "greedy",
+ "why": "Linked pairs are decided independently (A keeps the larger A-benefit), and the independent packages follow the classic alternating pick by combined value A+B, since taking an item both gains its A-value and denies the other side its B-value.",
+ "hints": [
+  "Linked pairs and independent packages never interact. Handle them as two separate sums.",
+  "Each linked pair contributes max(benefitA[x], benefitA[y]) to A. For the rest, the statement fixes the procedure: sort and alternate.",
+  "Mark linked indices, add the pair maxima, sort the independent indices by (-(A+B), index), and add benefitA of positions 0, 2, 4, ... in that order. O(n log n) time; use 64-bit sums."
+ ],
+ "pitfalls": [
+  "The tie on combined benefit is broken by smaller index, which changes who gets which package (example 2: order 1,2,0).",
+  "Sort independent packages by benefitA + benefitB, not by benefitA alone.",
+  "With no independent packages (all linked) the alternating part contributes nothing; with no pairs everything is independent.",
+  "Totals reach about 2 * 10^14: use 64-bit integers."
+ ],
+ "by": "claude",
+ "at": "2026-11-10"
+}

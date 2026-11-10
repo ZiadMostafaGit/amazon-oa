@@ -1,0 +1,18 @@
+{
+  "statement": "<p>You are given a string <code>s</code> of lowercase letters and question marks <code>?</code>. Replace every <code>?</code> with any lowercase letter (each one independently).</p><p>A <b>repeated substring</b> (a tandem repeat) is a contiguous substring of even length <code>2d</code> whose first half equals its second half, i.e. <code>t[i] == t[i + d]</code> for every <code>0 &le; i &lt; d</code>.</p><p>Choose the replacements to make the longest repeated substring as long as possible, and return that length. If no repeated substring can be formed, return <code>0</code>.</p><p><b>Worked example:</b> <code>s = \"a??a\"</code>. Replace both <code>?</code> with <code>a</code> to get <code>\"aaaa\"</code>; its first half <code>\"aa\"</code> equals its second half, so the whole string (length <code>4</code>) is a repeated substring. It cannot be longer than the string, so the answer is 4.</p>",
+  "constraints": "<ul><li>1 &le; |s| &le; about 5000</li><li><code>s</code> contains only lowercase letters and <code>?</code></li></ul>",
+  "pattern": "strings",
+  "why": "Fix the half-length d. A tandem repeat of length 2d starting at i needs s[j] and s[j+d] compatible for d consecutive j; each position appears in exactly one such pair, so '?' choices never conflict. So for each d, scan the 'compatible with the character d ahead' flags for a run of d trues. Trying d from large to small gives O(n^2) total.",
+  "hints": [
+    "Suppose you already know the half-length d. What must be true about s at positions j and j + d?",
+    "For fixed d, a window works iff positions i..i+d-1 are each compatible with the character d to their right ('?' matches anything). Inside one window each '?' is paired only once, so the choices never clash.",
+    "For d from n//2 down to 1, scan j = 0..n-d-1 tracking the current run of compatible positions; the first d where the run reaches d gives the answer 2d. O(n^2), fine for n = 5000."
+  ],
+  "pitfalls": [
+    "Two '?' facing each other are always compatible.",
+    "Return 0 when even length 2 is impossible (e.g. \"ab\").",
+    "Reset the run on any incompatible pair; matches must be consecutive."
+  ],
+  "by": "claude",
+  "at": "2026-11-10"
+}

@@ -1,0 +1,68 @@
+{
+ "problemId": "amazon-lexicographically-smallest-after-one-substring-rotation",
+ "generatedAt": "2026-11-10T15:26:05",
+ "from": "reference solution, verified 2026-11-10T15:25:39",
+ "rejected": 0,
+ "cases": [
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"baaca\""
+    }
+   ],
+   "expectedRaw": "\"abaac\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"bac\""
+    }
+   ],
+   "expectedRaw": "\"abc\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"1\""
+    }
+   ],
+   "expectedRaw": "\"1\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"cbaa\""
+    }
+   ],
+   "expectedRaw": "\"acba\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"bacaa\""
+    }
+   ],
+   "expectedRaw": "\"abaca\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"bacca\""
+    }
+   ],
+   "expectedRaw": "\"abacc\""
+  }
+ ]
+}

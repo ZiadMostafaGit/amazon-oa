@@ -1,0 +1,68 @@
+{
+ "problemId": "amazon-most-common-product-pair",
+ "generatedAt": "2026-11-10T15:26:06",
+ "from": "reference solution, verified 2026-11-10T15:25:39",
+ "rejected": 0,
+ "cases": [
+  {
+   "inputs": [
+    {
+     "name": "transactions",
+     "type": "String[][]",
+     "rawValue": "[[\"A\", \"C\"], [\"A\", \"C\"]]"
+    }
+   ],
+   "expectedRaw": "[\"A\", \"C\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "transactions",
+     "type": "String[][]",
+     "rawValue": "[[\"yz\"], [\"red\", \"red\", \"b\", \"1\", \"1\"], [\"10\", \"yz\"]]"
+    }
+   ],
+   "expectedRaw": "[\"1\", \"b\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "transactions",
+     "type": "String[][]",
+     "rawValue": "[[\"cat\"]]"
+    }
+   ],
+   "expectedRaw": "[]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "transactions",
+     "type": "String[][]",
+     "rawValue": "[[\"B\", \"A\", \"B\", \"C\"], [\"A\", \"B\"], [\"B\", \"C\"], [\"A\", \"C\"]]"
+    }
+   ],
+   "expectedRaw": "[\"A\", \"B\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "transactions",
+     "type": "String[][]",
+     "rawValue": "[]"
+    }
+   ],
+   "expectedRaw": "[]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "transactions",
+     "type": "String[][]",
+     "rawValue": "[[\"A\", \"B\"], [\"C\"], [\"A\", \"C\"]]"
+    }
+   ],
+   "expectedRaw": "[\"A\", \"B\"]"
+  }
+ ]
+}

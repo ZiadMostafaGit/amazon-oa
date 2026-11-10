@@ -1,0 +1,18 @@
+{
+ "statement": "<p>You are given an array <code>values</code> of <code>n</code> positive integers (0-indexed). You may perform the following two operations any number of times, in any order:</p><ul><li><b>Left propagation at index <code>i</code>:</b> set every element <code>values[0..i-1]</code> equal to the current <code>values[i]</code>. Cost: <code>i * values[i]</code>.</li><li><b>Right propagation at index <code>i</code>:</b> set every element <code>values[i+1..n-1]</code> equal to the current <code>values[i]</code>. Cost: <code>(n - 1 - i) * values[i]</code>.</li></ul><p>The cost depends only on the index and the value being copied, not on how many elements actually change. Return the <b>minimum total cost</b> to make all elements of the array equal. If they are already equal, the answer is <code>0</code>. The answer can exceed 32-bit range.</p><p><b>Worked example:</b> <code>values = [5,2,4]</code>, <code>n = 3</code>. Keep the <code>2</code> at index 1: left propagation at 1 costs <code>1 * 2 = 2</code> giving <code>[2,2,4]</code>, then right propagation at 1 costs <code>(3-1-1) * 2 = 2</code> giving <code>[2,2,2]</code>. Total <code>4</code>. Keeping 5 would cost <code>2 * 5 = 10</code> and keeping 4 would cost <code>2 * 4 = 8</code>, so the answer is <code>4</code>.</p>",
+ "constraints": "<ul><li><code>1 &le; n &le; 10^5</code> (about)</li><li><code>1 &le; values[i] &le; 10^9</code></li><li>Return a 64-bit integer.</li></ul>",
+ "pattern": "greedy",
+ "why": "Only operations that copy the final value v are useful, and at most one left and one right propagation are needed; using both ends of a maximal run of v costs (n - runLength) * v, so take the minimum over all runs.",
+ "hints": [
+  "The final value must be one of the original values. Which operations can possibly help once you fix that final value v?",
+  "Copying any value other than v only destroys v's. With v fixed you need at most one left propagation (from index i) and one right propagation (from index j), and nothing strictly between i and j may differ from v.",
+  "So i..j is a maximal run of equal values and the cost is (i + n-1-j) * v = (n - runLength) * v. Scan the runs in one pass and take the minimum: O(n) time, O(1) space."
+ ],
+ "pitfalls": [
+  "All elements already equal: the answer is 0 (one run of length n).",
+  "Don't just keep the minimum value: for [5,5,5,5,5,5,5,1] keeping the run of seven 5s costs 1 * 5 = 5, while keeping the 1 costs 7 * 1 = 7. Compare (n - runLength) * value.",
+  "Products reach about 10^14, so use 64-bit arithmetic in typed languages."
+ ],
+ "by": "claude",
+ "at": "2026-11-10"
+}

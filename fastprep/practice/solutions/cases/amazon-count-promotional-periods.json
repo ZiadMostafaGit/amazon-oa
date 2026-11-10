@@ -1,0 +1,68 @@
+{
+ "problemId": "amazon-count-promotional-periods",
+ "generatedAt": "2026-11-10T15:26:05",
+ "from": "reference solution, verified 2026-11-10T15:25:39",
+ "rejected": 0,
+ "cases": [
+  {
+   "inputs": [
+    {
+     "name": "orders",
+     "type": "int[]",
+     "rawValue": "[8]"
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "orders",
+     "type": "int[]",
+     "rawValue": "[3, 11, 2, 6]"
+    }
+   ],
+   "expectedRaw": "1"
+  },
+  {
+   "inputs": [
+    {
+     "name": "orders",
+     "type": "int[]",
+     "rawValue": "[-5, 5]"
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "orders",
+     "type": "int[]",
+     "rawValue": "[2, 8, 6, 3, 8]"
+    }
+   ],
+   "expectedRaw": "2"
+  },
+  {
+   "inputs": [
+    {
+     "name": "orders",
+     "type": "int[]",
+     "rawValue": "[8, 2, 8, 2]"
+    }
+   ],
+   "expectedRaw": "1"
+  },
+  {
+   "inputs": [
+    {
+     "name": "orders",
+     "type": "int[]",
+     "rawValue": "[3, 2, 8]"
+    }
+   ],
+   "expectedRaw": "1"
+  }
+ ]
+}

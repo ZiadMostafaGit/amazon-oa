@@ -1,0 +1,17 @@
+{
+ "statement": "<p>You are given an integer array <code>packages</code> of length <code>n</code> (package priorities, possibly with duplicates and negative values) and a window size <code>k</code> with <code>1 &le; k &le; n</code>.</p><p>You must perform the following operation <b>exactly once</b>: choose a contiguous window of exactly <code>k</code> positions, <code>packages[i..i+k-1]</code>, and sort only the values inside it in <b>ascending</b> order. Everything outside the window stays where it is.</p><p>Return the <b>lexicographically smallest</b> complete array obtainable. (At the first index where two arrays differ, the one with the smaller value is lexicographically smaller.) If no window changes anything, the array is returned unchanged.</p><p><b>Worked example:</b> <code>packages = [1,4,3,2]</code>, <code>k = 2</code>. Window 0-1 sorts <code>[1,4]</code> (no change): <code>[1,4,3,2]</code>. Window 1-2 sorts <code>[4,3]</code>: <code>[1,3,4,2]</code>. Window 2-3 sorts <code>[3,2]</code>: <code>[1,4,2,3]</code>. Comparing, <code>[1,3,4,2]</code> wins at index 1 (3 &lt; 4), so it is the answer.</p>",
+ "pattern": "sorting",
+ "why": "With n at most 200 there are at most 200 windows; sorting each and comparing the resulting arrays is O(n^2 log n), well within limits, and avoids reasoning about tricky ties.",
+ "hints": [
+  "How many different windows of length k are there? Is trying them all affordable at n = 200?",
+  "For each start i, build the array with packages[i:i+k] sorted and compare it lexicographically with the best so far.",
+  "That is at most n windows times O(n log n) work each: O(n^2 log n). (A faster idea: the best window is the one whose first changed position is earliest, since sorting only lowers the first value it changes.)"
+ ],
+ "pitfalls": [
+  "k = 1 or an already-sorted array: every window leaves the array unchanged; return it as is.",
+  "Compare whole arrays, not just the window: different windows change different positions.",
+  "Duplicates: [2,1,1] with k = 2 gives [1,2,1] from window 0 versus [2,1,1] from window 1; the first is smaller."
+ ],
+ "by": "claude",
+ "at": "2026-11-10"
+}

@@ -1,0 +1,19 @@
+{
+  "statement": "<p>A batch holds files numbered <code>1</code> to <code>2^n</code>. Some of them are sensitive and must be encrypted; their (distinct) indices are given in <code>sensitiveFiles</code>.</p><p>You store files in contiguous batches. Storing one batch of <code>M</code> files that contains <code>X</code> sensitive files costs:</p><ul><li><code>M * X * encCost</code> if <code>X &gt; 0</code>;</li><li><code>flatCost</code> if <code>X = 0</code> (the size does not matter).</li></ul><p>Start with the whole batch <code>[1, 2^n]</code>. For any batch whose size is even, you may either store it whole, or split it into its two equal contiguous halves and handle each half the same way (store it or split it again). A batch of one file cannot be split.</p><p>Return the minimum total cost to store all <code>2^n</code> files, modulo <code>1_000_000_007</code>. (Minimize the true cost first, then take it modulo.)</p><p><b>Worked example:</b> <code>n = 3, encCost = 2, flatCost = 1, sensitiveFiles = [7, 1]</code>. Storing all 8 files costs <code>8 * 2 * 2 = 32</code>. Split into <code>[1..4]</code> and <code>[5..8]</code>. Left: whole costs <code>4*1*2 = 8</code>; splitting gives <code>[1,2]</code> and <code>[3,4]</code>. <code>[3,4]</code> has no sensitive file, cost 1. <code>[1,2]</code> whole costs <code>2*1*2 = 4</code>, split costs <code>[1]=2</code> + <code>[2]=1</code> = 3. So the left half costs <code>3 + 1 = 4</code>. The right half is symmetric (<code>[5,6]</code> = 1, <code>[7]</code> = 2, <code>[8]</code> = 1), also 4. Total <code>8</code>.</p>",
+  "constraints": "<ul><li><code>1 &lt;= n &lt;= 3 * 10^5</code> (so <code>2^n</code> can be astronomically large: never build the files)</li><li><code>1 &lt;= encCost, flatCost &lt;= 10^5</code></li><li><code>1 &lt;= sensitiveFiles.length &lt;= min(2^n, about 10^5)</code>, indices distinct, each in <code>[1, 2^n]</code></li></ul>",
+  "pattern": "divide-and-conquer",
+  "why": "The allowed splits form a complete binary tree over the files, and each node's best cost is min(store whole, best(left) + best(right)): a divide-and-conquer recurrence. The work is in visiting only nodes that contain sensitive files (empty nodes cost flatCost outright) and in noticing that big nodes always split.",
+  "hints": [
+    "Write cost(segment) recursively: what are the two choices for a segment of even size, and what does an empty segment cost no matter how big it is?",
+    "Only segments containing sensitive files need recursion; find how many fall in each half with binary search on the sorted indices. Also compare: splitting a segment of size M costs at most flatCost + (M/2)*X*encCost, which beats M*X*encCost once M/2 >= flatCost. So every segment of size 2^18 or more is always split.",
+    "Sort the indices. Recurse on (segment, index range); for large segments where all files lie in one half, jump straight down to the level where they separate, adding flatCost per skipped level. Below size 2^17 compare exactly. Roughly O(k * 18 + k log k) work for k sensitive files; take the modulo only at the end."
+  ],
+  "pitfalls": [
+    "Do not compute M * X * encCost for M = 2^n with huge n, and do not take the modulo before comparing costs: compare true values, which only matters for small segments.",
+    "A segment with no sensitive files costs flatCost even if it has millions of files; it is never worth splitting.",
+    "Naive recursion visits about n nodes per sensitive file, which is 3 * 10^5 levels deep: collapse chains where all files sit in one half.",
+    "Indices are 1-based; convert to 0-based before computing which half a file belongs to."
+  ],
+  "by": "claude",
+  "at": "2026-11-10"
+}

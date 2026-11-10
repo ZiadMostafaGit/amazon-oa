@@ -1,0 +1,17 @@
+{
+  "statement": "<p>You are given an array <code>feedback</code> of <code>n</code> positive integers, where <code>feedback[i]</code> is the current number of reviews of the <code>i</code>-th product, and an array <code>targetCounts</code> of <code>q</code> positive integers. One API call adds or removes exactly one review on one product.</p><p>Answer each query independently: for query <code>j</code>, compute the total number of API calls needed to make <b>every</b> product have exactly <code>targetCounts[j]</code> reviews, i.e. <code>sum over i of |feedback[i] - targetCounts[j]|</code>. Queries do not change <code>feedback</code>.</p><p>Return an array of length <code>q</code> with these totals, in query order. Totals can exceed 32 bits (up to about 10<sup>5</sup> &times; 10<sup>6</sup>).</p><p><b>Worked example:</b> <code>feedback = [3, 6, 6]</code>, <code>targetCounts = [5, 6]</code>. For target 5: |3-5| + |6-5| + |6-5| = 2 + 1 + 1 = 4. For target 6: |3-6| + 0 + 0 = 3. Return <code>[4, 3]</code>. (In the original source, <code>feedback = [3, 6, 2, 6, 3]</code> with targets <code>[6, 8]</code> gives <code>[3+0+4+0+3, 5+2+6+2+5] = [10, 20]</code>.)</p>",
+  "pattern": "prefix-sums",
+  "why": "Each query is a sum of absolute differences. Sorting feedback and keeping prefix sums splits the array at the target with one binary search: everything below costs target*cnt - sum, everything above costs sum - target*cnt, so each query is O(log n) instead of O(n).",
+  "hints": [
+    "With n and q both up to 10^5, recomputing the sum of |feedback[i] - t| per query is 10^10 work. What would let you treat all the smaller values as one group?",
+    "Sort feedback. For a target t, the values below t each need t - v calls and the values at or above t each need v - t calls. Both totals are expressible with a count and a sum of a contiguous block.",
+    "Sort, build prefix sums P. For each t, k = bisect_left(a, t); answer = t*k - P[k] + (P[n] - P[k]) - t*(n - k). O((n + q) log n)."
+  ],
+  "pitfalls": [
+    "Use 64-bit totals: 10^5 products times differences up to 10^6 overflows int in Java/C++.",
+    "Return answers in the original query order; do not sort targetCounts without remembering indices.",
+    "Targets below the minimum or above the maximum of feedback must still work (k = 0 or k = n)."
+  ],
+  "by": "claude",
+  "at": "2026-11-10"
+}

@@ -1,0 +1,18 @@
+{
+  "statement": "<p>There are <code>n</code> inventory processes, numbered 1 to <code>n</code>. Process <code>i</code> starts with <code>bots[i-1]</code> bots.</p><p>In each round you choose <b>any two</b> remaining processes to fight. The one with more bots wins and absorbs all of the loser's bots (its count becomes the sum); the loser is eliminated. On a tie, you may choose either one as the winner. Rounds continue until one process remains.</p><p>Return the <b>1-based indices</b> of every process that can be the final survivor for at least one sequence of rounds, in <b>ascending</b> order. If <code>n = 1</code>, return <code>[1]</code>.</p><p><b>Worked example:</b> <code>bots = [1, 6, 2, 7, 2]</code>. Process 2 (6 bots) beats process 1 (now 7), process 3 (now 9), process 4 with 7 bots (now 16) and process 5 (18): it can survive. Process 4 (7) can do the same. Process 5 (2 bots) can absorb processes 1 and 3 to reach 2 + 1 + 2 = 5, but then 5 &lt; 6 and it can grow no more, so it cannot survive; processes 1 and 3 are even weaker. Return <code>[2, 4]</code>.</p>",
+  "pattern": "greedy",
+  "why": "A process's best strategy is to always fight the weakest remaining opponent, so in sorted order it absorbs every smaller process and then succeeds iff its prefix sum keeps reaching the next value. Survivability is monotone in strength, so one pass over the sorted array with prefix sums finds the threshold.",
+  "hints": [
+    "If you want one particular process to win, which opponent should it fight next?",
+    "Always the weakest one left, so it grows as fast as possible. After sorting, process at sorted position j has absorbed everything up to j, with total prefix[j]. It gets stuck at the first later value larger than its current total.",
+    "Sort indices by bots, build prefix sums, and scan from the largest down: sorted position j can win iff prefix[j] >= a[j+1] and position j+1 can win (the top is always a winner). Collect winners' original indices, sort them. O(n log n)."
+  ],
+  "pitfalls": [
+    "Ties are wins: a total equal to the next opponent's count is enough.",
+    "Return 1-based original indices in ascending order, not sorted-position order.",
+    "Prefix sums reach 2*10^14; use 64-bit integers in Java/C++.",
+    "Equal values must get the same answer; the strict-prefix check handles this naturally since equal neighbors always pass."
+  ],
+  "by": "claude",
+  "at": "2026-11-10"
+}

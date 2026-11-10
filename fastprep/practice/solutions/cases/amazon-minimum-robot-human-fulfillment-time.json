@@ -1,0 +1,98 @@
+{
+ "problemId": "amazon-minimum-robot-human-fulfillment-time",
+ "generatedAt": "2026-11-10T15:26:06",
+ "from": "reference solution, verified 2026-11-10T15:25:39",
+ "rejected": 7,
+ "cases": [
+  {
+   "inputs": [
+    {
+     "name": "humanTime",
+     "type": "long[]",
+     "rawValue": "[9, 4, 6, 8, 6, 4, 4]"
+    },
+    {
+     "name": "robotTime",
+     "type": "long[]",
+     "rawValue": "[4, 3, 7, 7, 9, 8]"
+    }
+   ],
+   "expectedRaw": "8"
+  },
+  {
+   "inputs": [
+    {
+     "name": "humanTime",
+     "type": "long[]",
+     "rawValue": "[9, 6, 0, 6, 4, 4, 4, 6]"
+    },
+    {
+     "name": "robotTime",
+     "type": "long[]",
+     "rawValue": "[3, 7, 7, 9, 8]"
+    }
+   ],
+   "expectedRaw": "8"
+  },
+  {
+   "inputs": [
+    {
+     "name": "humanTime",
+     "type": "long[]",
+     "rawValue": "[5, 0, -4, -3, 6, 3]"
+    },
+    {
+     "name": "robotTime",
+     "type": "long[]",
+     "rawValue": "[3, 4, -3]"
+    }
+   ],
+   "expectedRaw": "1"
+  },
+  {
+   "inputs": [
+    {
+     "name": "humanTime",
+     "type": "long[]",
+     "rawValue": "[0, 3]"
+    },
+    {
+     "name": "robotTime",
+     "type": "long[]",
+     "rawValue": "[10, 2]"
+    }
+   ],
+   "expectedRaw": "2"
+  },
+  {
+   "inputs": [
+    {
+     "name": "humanTime",
+     "type": "long[]",
+     "rawValue": "[2, 3, 3]"
+    },
+    {
+     "name": "robotTime",
+     "type": "long[]",
+     "rawValue": "[10, 10]"
+    }
+   ],
+   "expectedRaw": "5"
+  },
+  {
+   "inputs": [
+    {
+     "name": "humanTime",
+     "type": "long[]",
+     "rawValue": "[9, 6, 8, 6, 4]"
+    },
+    {
+     "name": "robotTime",
+     "type": "long[]",
+     "rawValue": "[4, 3, 7, 9, 8]"
+    }
+   ],
+   "expectedRaw": "8"
+  }
+ ]
+}

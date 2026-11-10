@@ -1,0 +1,98 @@
+{
+ "problemId": "amazon-souvenir-shop-purchases",
+ "generatedAt": "2026-11-10T15:26:06",
+ "from": "reference solution, verified 2026-11-10T15:25:39",
+ "rejected": 0,
+ "cases": [
+  {
+   "inputs": [
+    {
+     "name": "cost",
+     "type": "int[]",
+     "rawValue": "[1]"
+    },
+    {
+     "name": "m",
+     "type": "long",
+     "rawValue": "18"
+    }
+   ],
+   "expectedRaw": "5"
+  },
+  {
+   "inputs": [
+    {
+     "name": "cost",
+     "type": "int[]",
+     "rawValue": "[-2, 1, 4]"
+    },
+    {
+     "name": "m",
+     "type": "long",
+     "rawValue": "4"
+    }
+   ],
+   "expectedRaw": "5"
+  },
+  {
+   "inputs": [
+    {
+     "name": "cost",
+     "type": "int[]",
+     "rawValue": "[2, 3, 1, 1]"
+    },
+    {
+     "name": "m",
+     "type": "long",
+     "rawValue": "0"
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "cost",
+     "type": "int[]",
+     "rawValue": "[5, 1, 1, 1]"
+    },
+    {
+     "name": "m",
+     "type": "long",
+     "rawValue": "-18"
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "cost",
+     "type": "int[]",
+     "rawValue": "[2, 1, 1, 2]"
+    },
+    {
+     "name": "m",
+     "type": "long",
+     "rawValue": "18"
+    }
+   ],
+   "expectedRaw": "8"
+  },
+  {
+   "inputs": [
+    {
+     "name": "cost",
+     "type": "int[]",
+     "rawValue": "[5, 1, 1, 1]"
+    },
+    {
+     "name": "m",
+     "type": "long",
+     "rawValue": "0"
+    }
+   ],
+   "expectedRaw": "0"
+  }
+ ]
+}

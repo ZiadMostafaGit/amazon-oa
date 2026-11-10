@@ -1,0 +1,17 @@
+{
+  "statement": "<p>Given a string <code>s</code> of lowercase English letters, return the number of its substrings that are palindromes.</p><p>A substring is a contiguous, non-empty run of characters. A palindrome reads the same forwards and backwards. Substrings are counted by <b>position</b>: two equal substrings starting at different indices count separately, and every single character is a palindrome.</p><p><b>Worked example:</b> <code>s = \"aaa\"</code>. Length 1: <code>\"a\"</code> at indices 0, 1, 2 (3). Length 2: <code>\"aa\"</code> at 0..1 and 1..2 (2). Length 3: <code>\"aaa\"</code> (1). Total <code>6</code>. For <code>\"abc\"</code> only the three single letters qualify, so the answer is 3.</p>",
+  "pattern": "palindromes",
+  "why": "Every palindrome has a center, either a character (odd length) or a gap between two characters (even length). Expanding outward from each of the 2n-1 centers while the ends match enumerates every palindromic substring exactly once, in O(n^2) time and O(1) space.",
+  "hints": [
+    "If s[l..r] is a palindrome and s[l-1] == s[r+1], what about s[l-1..r+1]?",
+    "Every palindrome grows out of a center. There are n odd centers (a character) and n-1 even centers (between two characters).",
+    "For each center, expand l--, r++ while in bounds and s[l] == s[r], adding 1 per step. O(n^2) time, O(1) space (Manacher's does it in O(n))."
+  ],
+  "pitfalls": [
+    "Forgetting even-length centers misses \"aa\"-style palindromes.",
+    "Count occurrences, not distinct palindromes: \"aaa\" has 6, not 3.",
+    "Checking every substring separately is O(n^3)."
+  ],
+  "by": "claude",
+  "at": "2026-11-10"
+}

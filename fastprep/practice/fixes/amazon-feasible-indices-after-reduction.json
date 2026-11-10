@@ -1,0 +1,17 @@
+{
+  "statement": "<p>You are given an integer array <code>arr</code> of size <code>n</code> with <b>distinct</b> elements. You may apply either operation any number of times, in any order, to the current array:</p><ul><li><b>Prefix operation:</b> choose a non-empty prefix of the current array and delete every element of it except its <b>minimum</b>.</li><li><b>Suffix operation:</b> choose a non-empty suffix of the current array and delete every element of it except its <b>maximum</b>.</li></ul><p>After each operation the remaining elements stay in their original relative order. Index <code>i</code> (0-based) is <b>feasible</b> if some sequence of operations reduces the array to exactly <code>[arr[i]]</code>.</p><p>Return a string of length <code>n</code> whose <code>i</code>-th character is <code>'1'</code> if index <code>i</code> is feasible and <code>'0'</code> otherwise. When <code>n = 1</code> the answer is <code>\"1\"</code>.</p><p><b>Worked example:</b> <code>arr = [1, 3, 2, 5, 4]</code>. Value 1 is the minimum of its prefix <code>[1]</code>; applying the prefix operation to the whole array leaves <code>[1]</code>, so index 0 is feasible. Value 5: the suffix operation on the whole array keeps the maximum, <code>[5]</code>. Value 4: the prefix operation on <code>[1,3,2,5]</code> leaves <code>[1,4]</code>, then the suffix operation on all of it leaves <code>[4]</code>. Values 3 and 2 each have a smaller value (1) to their left and a larger value (5) to their right, and no operation can ever remove both of those without also removing them. The answer is <code>\"10011\"</code>.</p>",
+  "pattern": "invariants",
+  "why": "The key is an invariant: if a value has something smaller on its left and something larger on its right, every operation either deletes it or keeps some smaller-on-left and larger-on-right witness. Conversely a prefix minimum or suffix maximum can always be isolated in two or three moves, so the answer is just prefix-minimum / suffix-maximum flags.",
+  "hints": [
+    "Try small arrays by hand. Which values can never survive? What do they have around them?",
+    "If arr[i] has a smaller value to its left and a larger value to its right, a prefix operation that skips i keeps something even smaller on the left, and one that covers i deletes it (same for suffixes). So it is stuck. Everything else, a prefix minimum or a suffix maximum, can be isolated.",
+    "Mark index i if arr[i] is smaller than everything before it (one left-to-right pass with a running min) or larger than everything after it (one right-to-left pass with a running max). O(n) time, O(n) for the output."
+  ],
+  "pitfalls": [
+    "Index 0 is always a prefix minimum and index n-1 always a suffix maximum, so both ends are always '1'.",
+    "An index can be both a prefix minimum and a suffix maximum; just mark it once.",
+    "Simulating operations or BFS over array states is exponential; you need the characterization."
+  ],
+  "by": "claude",
+  "at": "2026-11-10"
+}

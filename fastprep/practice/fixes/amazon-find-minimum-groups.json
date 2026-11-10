@@ -1,0 +1,18 @@
+{
+  "statement": "<p>A company's private cloud network has <code>n</code> servers; <code>security[i]</code> is the security grade server <code>i</code> needs. The servers must be split into <b>security groups</b> so that:</p><ul><li>every server is in exactly one group;</li><li>all servers in a group have the <b>same</b> security grade (servers of one grade may be spread over several groups);</li><li>the sizes of any two groups differ by <b>at most 1</b> (over all groups, not just groups of the same grade).</li></ul><p>Return the minimum possible number of groups.</p><p><b>Worked example:</b> <code>security = [2, 3, 3, 3, 2, 1]</code>. Counts: grade 1 -> 1, grade 2 -> 2, grade 3 -> 3. Grade 1 forces a group of size 1, so all sizes must be 1 or 2. Grade 2 fits in one group of 2; grade 3 needs a group of 2 and a group of 1. Total 1 + 1 + 2 = <code>4</code> groups. (Sizes {1} only would need 6 groups.)</p>",
+  "constraints": "<ul><li><code>1 &lt;= n &lt;= 10^5</code></li><li><code>1 &lt;= security[i] &lt;= 10^9</code></li></ul>",
+  "pattern": "frequency-counting",
+  "why": "Only how many servers share each grade matters, so the problem reduces to the frequency list. All group sizes are s or s+1 for some s no larger than the smallest frequency, and for a fixed s each frequency independently uses ceil(f/(s+1)) groups when that is feasible. Trying every s is cheap because (min frequency) * (distinct grades) <= n.",
+  "hints": [
+    "Do the actual grade values matter, or only how many servers have each grade?",
+    "All group sizes lie in {s, s+1} for some s, and s cannot exceed the smallest grade count. For a fixed s, a count f is best split into g = ceil(f/(s+1)) groups, which works iff g*s <= f.",
+    "Count frequencies. For each s from 1 to min frequency, sum ceil(f/(s+1)) over all counts, skipping s if any count fails g*s <= f. Return the minimum total. O(n + minFreq * distinct) = O(n)."
+  ],
+  "pitfalls": [
+    "The size limit is global: one grade with a single server forces every group to have size 1 or 2.",
+    "A count may be unsplittable for a given s (f = 5 with sizes {3,4}); that s must be skipped, not rounded.",
+    "Do not assume the largest feasible s is always best; just take the minimum over all feasible s."
+  ],
+  "by": "claude",
+  "at": "2026-11-10"
+}

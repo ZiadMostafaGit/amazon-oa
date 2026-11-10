@@ -1,0 +1,16 @@
+{
+  "pattern": "frequency-counting",
+  "why": "Removing products only to cut down the number of categories means removing whole categories. To remove as few products as possible, keep the k categories with the most products and delete everything in the rest: count frequencies, sort, sum the leftovers.",
+  "hints": [
+    "If you decide to drop a category, how many of its products must go? And if you keep it, how many?",
+    "Keep at most k categories and remove all products of the others. Which k categories should you keep to remove the fewest products?",
+    "Count each category, sort the counts descending, answer = n - sum of the top k counts (0 if there are at most k categories). O(n log n), or O(n) with counting sort."
+  ],
+  "pitfalls": [
+    "If the catalogue already has at most k categories, the answer is 0.",
+    "k can exceed the number of distinct categories; slicing the top k must not fail.",
+    "Removing part of a category never helps: it still counts as a distinct category."
+  ],
+  "by": "claude",
+  "at": "2026-11-10"
+}

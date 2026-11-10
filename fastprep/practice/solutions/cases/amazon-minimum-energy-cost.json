@@ -1,0 +1,188 @@
+{
+ "problemId": "amazon-minimum-energy-cost",
+ "generatedAt": "2026-11-10T15:26:06",
+ "from": "reference solution, verified 2026-11-10T15:25:39",
+ "rejected": 0,
+ "cases": [
+  {
+   "inputs": [
+    {
+     "name": "weights",
+     "type": "int[]",
+     "rawValue": "[99, 99]"
+    },
+    {
+     "name": "X",
+     "type": "int",
+     "rawValue": "5"
+    },
+    {
+     "name": "Y",
+     "type": "int",
+     "rawValue": "19"
+    },
+    {
+     "name": "El",
+     "type": "int",
+     "rawValue": "-19"
+    },
+    {
+     "name": "Er",
+     "type": "int",
+     "rawValue": "4"
+    }
+   ],
+   "expectedRaw": "971"
+  },
+  {
+   "inputs": [
+    {
+     "name": "weights",
+     "type": "int[]",
+     "rawValue": "[42, 3, 99, 3, 3]"
+    },
+    {
+     "name": "X",
+     "type": "int",
+     "rawValue": "4"
+    },
+    {
+     "name": "Y",
+     "type": "int",
+     "rawValue": "4"
+    },
+    {
+     "name": "El",
+     "type": "int",
+     "rawValue": "18"
+    },
+    {
+     "name": "Er",
+     "type": "int",
+     "rawValue": "0"
+    }
+   ],
+   "expectedRaw": "600"
+  },
+  {
+   "inputs": [
+    {
+     "name": "weights",
+     "type": "int[]",
+     "rawValue": "[3, 42]"
+    },
+    {
+     "name": "X",
+     "type": "int",
+     "rawValue": "4"
+    },
+    {
+     "name": "Y",
+     "type": "int",
+     "rawValue": "99"
+    },
+    {
+     "name": "El",
+     "type": "int",
+     "rawValue": "-19"
+    },
+    {
+     "name": "Er",
+     "type": "int",
+     "rawValue": "0"
+    }
+   ],
+   "expectedRaw": "161"
+  },
+  {
+   "inputs": [
+    {
+     "name": "weights",
+     "type": "int[]",
+     "rawValue": "[99, 42, 42]"
+    },
+    {
+     "name": "X",
+     "type": "int",
+     "rawValue": "3"
+    },
+    {
+     "name": "Y",
+     "type": "int",
+     "rawValue": "7"
+    },
+    {
+     "name": "El",
+     "type": "int",
+     "rawValue": "19"
+    },
+    {
+     "name": "Er",
+     "type": "int",
+     "rawValue": "-2"
+    }
+   ],
+   "expectedRaw": "587"
+  },
+  {
+   "inputs": [
+    {
+     "name": "weights",
+     "type": "int[]",
+     "rawValue": "[3, 102]"
+    },
+    {
+     "name": "X",
+     "type": "int",
+     "rawValue": "4"
+    },
+    {
+     "name": "Y",
+     "type": "int",
+     "rawValue": "-4"
+    },
+    {
+     "name": "El",
+     "type": "int",
+     "rawValue": "19"
+    },
+    {
+     "name": "Er",
+     "type": "int",
+     "rawValue": "1"
+    }
+   ],
+   "expectedRaw": "-419"
+  },
+  {
+   "inputs": [
+    {
+     "name": "weights",
+     "type": "int[]",
+     "rawValue": "[42, 99, 99]"
+    },
+    {
+     "name": "X",
+     "type": "int",
+     "rawValue": "-4"
+    },
+    {
+     "name": "Y",
+     "type": "int",
+     "rawValue": "5"
+    },
+    {
+     "name": "El",
+     "type": "int",
+     "rawValue": "0"
+    },
+    {
+     "name": "Er",
+     "type": "int",
+     "rawValue": "4"
+    }
+   ],
+   "expectedRaw": "-960"
+  }
+ ]
+}

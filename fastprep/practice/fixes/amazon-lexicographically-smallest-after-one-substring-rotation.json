@@ -1,0 +1,18 @@
+{
+  "statement": "<p>You are given a non-empty string <code>s</code>. You must perform exactly one operation: choose a non-empty substring <code>s[i..j]</code> (<code>i &lt;= j</code>) and rotate it right by one position, so its last character <code>s[j]</code> moves to the front of the substring and the others shift one place right. The result is <code>s[0..i-1] + s[j] + s[i..j-1] + s[j+1..]</code>.</p><p>Return the lexicographically smallest string obtainable. Choosing a substring of length 1 leaves <code>s</code> unchanged, so if no rotation helps (for example <code>s</code> is already sorted), return <code>s</code>.</p><p><b>Worked example:</b> <code>s = \"baca\"</code>. Index 0 holds 'b' and a smaller character 'a' appears later, so the result can start with 'a'. 'a' occurs at indices 1 and 3. Using j = 1 gives \"abca\"; using j = 3 (the whole string) gives \"abac\". \"abac\" &lt; \"abca\", so the answer is <code>\"abac\"</code>: taking the last occurrence of the minimum is best.</p>",
+  "constraints": "<ul><li><code>1 &lt;= s.length &lt;= 10^5</code> (about)</li><li><code>s</code> consists of lowercase English letters</li></ul>",
+  "pattern": "greedy",
+  "why": "The first position that can be made smaller decides everything: the earliest i with a strictly smaller character somewhere to its right, which then receives the smallest such character. The remaining choice, which occurrence of that character, is settled by an exchange argument: removing a later run of the minimum leaves a larger character earlier in place, so the last occurrence is always at least as good.",
+  "hints": [
+    "A rotation starting at i puts some later character at position i. Which position should you try to improve, and with what?",
+    "Find the first i where some character after it is strictly smaller than s[i]; put the smallest character of s[i+1..] there. Positions before i cannot be improved. If no such i exists, return s.",
+    "Several copies of that minimum c may exist. Compare pulling an earlier copy versus a later one: the later one keeps a smaller character earlier, so take the last occurrence j of c. Answer s[:i] + c + s[i:j] + s[j+1:]. Suffix minima make it O(n)."
+  ],
+  "pitfalls": [
+    "Taking the first occurrence of the minimum is wrong: \"baca\" would give \"abca\" instead of \"abac\".",
+    "A non-decreasing string (\"aab\") cannot be improved; return it unchanged.",
+    "Equal characters do not help: you need a strictly smaller one after i."
+  ],
+  "by": "claude",
+  "at": "2026-11-10"
+}

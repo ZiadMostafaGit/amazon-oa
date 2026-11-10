@@ -1,0 +1,18 @@
+{
+  "statement": "<p>You are given an array <code>data</code> of <code>n</code> integers, read <b>1-indexed</b>. Rearrange it: a rearrangement is a permutation <code>p</code> of <code>1..n</code>, where position <code>i</code> receives <code>data[p[i]]</code>. The score of the rearrangement is</p><p><code>1 * data[p[1]] + 2 * data[p[2]] + ... + n * data[p[n]]</code>.</p><p>Return <code>p</code> (a list of <code>n</code> 1-based indices) giving the largest possible score. If several permutations tie for the largest score, return the <b>lexicographically smallest</b> one (smaller value at the first position where they differ).</p><p><b>Worked example:</b> <code>data = [3, 6, 1, 4, 2]</code>. The values in ascending order are 1 (index 3), 2 (index 5), 3 (index 1), 4 (index 4), 6 (index 2). Placing them in that order gives <code>1*1 + 2*2 + 3*3 + 4*4 + 5*6 = 60</code>, the maximum, so <code>p = [3, 5, 1, 4, 2]</code>.</p>",
+  "constraints": "<ul><li>1 &le; n &le; about 10^5</li><li>|data[i]| &le; 10^9</li></ul>",
+  "pattern": "custom-comparators",
+  "why": "The rearrangement inequality says the weighted sum with weights 1..n is maximal when values are sorted ascending. Equal values can be swapped without changing the score, and lexicographic minimality puts the smaller index first, so the answer is the indices sorted by the pair (value, index).",
+  "hints": [
+    "Position n has the biggest multiplier. Which value belongs there?",
+    "Any order that is non-decreasing in value is optimal. Among equal values, which index should come first to make p lexicographically small?",
+    "Sort the 1-based indices by key (data[i], i) and return them. O(n log n)."
+  ],
+  "pitfalls": [
+    "Return indices (1-based), not the sorted values.",
+    "Ties in value must be ordered by increasing index.",
+    "Negative values still go first; do not sort by absolute value."
+  ],
+  "by": "claude",
+  "at": "2026-11-10"
+}

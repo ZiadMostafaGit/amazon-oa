@@ -1,0 +1,16 @@
+{
+  "pattern": "arrays",
+  "why": "Simulating passes is O(n^2) in the worst case. Instead record where each value sits: value v can be arranged in the same pass as v-1 exactly when it sits to the right of v-1, so every 'descent' pos[v] < pos[v-1] forces one more pass. A position-index array turns the simulation into one linear scan.",
+  "hints": [
+    "Within one left-to-right pass, when can value v be arranged right after value v-1?",
+    "Only if v appears to the right of v-1. If it appears to the left, the pass has already gone by it and v must wait for the next pass.",
+    "Build pos[v] = index of v. Start with 1 pass and add 1 for every v from 2 to n with pos[v] < pos[v-1]. O(n) time and space."
+  ],
+  "pitfalls": [
+    "An already sorted permutation still needs 1 operation, not 0.",
+    "A fully reversed permutation [n, ..., 1] needs n operations; a literal pass-by-pass simulation is O(n^2) there and times out for large n.",
+    "Compare positions of consecutive values, not consecutive elements of the array."
+  ],
+  "by": "claude",
+  "at": "2026-11-10"
+}

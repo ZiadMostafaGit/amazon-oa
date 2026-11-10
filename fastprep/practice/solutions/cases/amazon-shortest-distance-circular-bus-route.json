@@ -1,0 +1,128 @@
+{
+ "problemId": "amazon-shortest-distance-circular-bus-route",
+ "generatedAt": "2026-11-10T15:26:06",
+ "from": "reference solution, verified 2026-11-10T15:25:39",
+ "rejected": 0,
+ "cases": [
+  {
+   "inputs": [
+    {
+     "name": "distance",
+     "type": "int[]",
+     "rawValue": "[3]"
+    },
+    {
+     "name": "start",
+     "type": "int",
+     "rawValue": "2"
+    },
+    {
+     "name": "destination",
+     "type": "int",
+     "rawValue": "0"
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "distance",
+     "type": "int[]",
+     "rawValue": "[1, 0, 2, 4]"
+    },
+    {
+     "name": "start",
+     "type": "int",
+     "rawValue": "0"
+    },
+    {
+     "name": "destination",
+     "type": "int",
+     "rawValue": "2"
+    }
+   ],
+   "expectedRaw": "1"
+  },
+  {
+   "inputs": [
+    {
+     "name": "distance",
+     "type": "int[]",
+     "rawValue": "[2, 4, 3, 4]"
+    },
+    {
+     "name": "start",
+     "type": "int",
+     "rawValue": "0"
+    },
+    {
+     "name": "destination",
+     "type": "int",
+     "rawValue": "0"
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "distance",
+     "type": "int[]",
+     "rawValue": "[11, 1]"
+    },
+    {
+     "name": "start",
+     "type": "int",
+     "rawValue": "1"
+    },
+    {
+     "name": "destination",
+     "type": "int",
+     "rawValue": "3"
+    }
+   ],
+   "expectedRaw": "1"
+  },
+  {
+   "inputs": [
+    {
+     "name": "distance",
+     "type": "int[]",
+     "rawValue": "[2, 3, 4, 4]"
+    },
+    {
+     "name": "start",
+     "type": "int",
+     "rawValue": "0"
+    },
+    {
+     "name": "destination",
+     "type": "int",
+     "rawValue": "0"
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "distance",
+     "type": "int[]",
+     "rawValue": "[1]"
+    },
+    {
+     "name": "start",
+     "type": "int",
+     "rawValue": "3"
+    },
+    {
+     "name": "destination",
+     "type": "int",
+     "rawValue": "-4"
+    }
+   ],
+   "expectedRaw": "0"
+  }
+ ]
+}

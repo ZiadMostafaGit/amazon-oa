@@ -1,0 +1,17 @@
+{
+  "statement": "<p>There are <code>n</code> servers. Server <code>i</code> has a reliability <code>reliability[i]</code> and an availability <code>availability[i]</code>.</p><p>The <b>stability</b> of a non-empty set of servers is <code>(minimum availability in the set) &times; (sum of reliabilities in the set)</code>.</p><p>Find the maximum stability over all non-empty subsets of servers (the subset need not be contiguous). Compare stabilities by their exact values, and return the maximum <b>modulo 10<sup>9</sup> + 7</b>.</p><p><b>Worked example:</b> <code>reliability = [1, 2, 2]</code>, <code>availability = [1, 1, 3]</code>. The subset {2} alone has stability 3 &times; 2 = 6. Adding any other server drops the minimum availability to 1, and the best such set is all three servers with 1 &times; (1 + 2 + 2) = 5. So the answer is <code>6</code>.</p>",
+  "pattern": "greedy",
+  "why": "Fix which server supplies the minimum availability. Once the minimum is a, it is always best to include every server with availability at least a, because each adds reliability without lowering the minimum. Sorting by availability descending and growing a running reliability sum checks every candidate minimum in one pass.",
+  "hints": [
+    "Suppose you already know the minimum availability of the chosen set is exactly a. Which servers should you include?",
+    "All servers with availability >= a: each one only adds to the reliability sum and cannot lower the minimum. So there are only n candidate sets, one per possible minimum.",
+    "Sort servers by availability descending, keep a running sum of reliabilities, and at each server compute availability * runningSum; take the maximum exactly, then reduce mod 1e9+7. O(n log n)."
+  ],
+  "pitfalls": [
+    "Take the maximum of the exact products and apply the modulo only at the end; comparing values already reduced mod 1e9+7 picks the wrong set.",
+    "Ties in availability: process all servers of equal availability before evaluating, or just evaluate after each one (the later evaluation includes them all anyway).",
+    "Products reach about 10^6 * 10^11 = 10^17, so use 64-bit integers in Java/C++."
+  ],
+  "by": "claude",
+  "at": "2026-11-10"
+}

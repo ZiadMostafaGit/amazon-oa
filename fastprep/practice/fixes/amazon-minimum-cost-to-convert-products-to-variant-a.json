@@ -1,0 +1,18 @@
+{
+  "statement": "<p>An inventory array <code>product</code> contains only <code>0</code> and <code>1</code>: <code>0</code> is variant A and <code>1</code> is variant B. You are also given a window length <code>k</code>.</p><p>One operation: choose a contiguous subarray of length exactly <code>k</code> that contains at least one <code>1</code>. The operation costs the <b>sum of the values currently inside that window</b> (the number of 1s in it). Then pick one index inside the window whose value is <code>1</code> and change it to <code>0</code>.</p><p>Return the minimum total cost to turn every element into <code>0</code>. If there are no 1s, the answer is <code>0</code>.</p><p><b>Worked example:</b> <code>product = [1, 1, 1]</code>, <code>k = 2</code>. Every window holds two 1s, so the first operation must cost 2: use window [0,1] and clear index 1, giving <code>[1, 0, 1]</code>. Now window [0,1] contains one 1 (cost 1) and window [1,2] contains one 1 (cost 1). Total 2 + 1 + 1 = 4. Clearing an end first instead would leave <code>[0,1,1]</code> and force another cost-2 step, total 5.</p>",
+  "constraints": "<ul><li><code>1 &lt;= k &lt;= product.length &lt;= 10^5</code> (about; the source gave no length bound)</li><li><code>product[i]</code> is <code>0</code> or <code>1</code></li><li>The answer fits in a 64-bit integer.</li></ul>",
+  "pattern": "sliding-window",
+  "why": "Once any window is completely cleared, every remaining 1 next to cleared space can be removed with a window holding only itself (cost 1), and the cleared region keeps growing. So the only extra cost is clearing the first window, which is cheapest for the window with the fewest 1s, s: s + (s-1) + ... + 1. A fixed-size sliding window finds that minimum.",
+  "hints": [
+    "Each operation costs at least 1. When can you remove a 1 for exactly cost 1?",
+    "A 1 costs 1 when some length-k window contains no other 1, for example a window lying mostly over already-cleared cells. So after you fully clear one window, you can sweep outward paying 1 per remaining 1. Which window should you clear first?",
+    "Let s be the minimum number of 1s in any length-k window (fixed-size sliding sum). Clearing it costs s + (s-1) + ... + 1, and each other 1 costs 1: answer = total_ones + s*(s-1)/2. O(n) time, O(1) extra space."
+  ],
+  "pitfalls": [
+    "The order of removals inside the first window matters only for its count, but outside it greedily clearing the leftmost 1 first is not optimal ([1,1,1], k=2 gives 5 instead of 4).",
+    "If some window already has zero or one 1, the answer is just the number of 1s.",
+    "k = product.length means one window only: the cost is m + (m-1) + ... + 1 for m ones."
+  ],
+  "by": "claude",
+  "at": "2026-11-10"
+}

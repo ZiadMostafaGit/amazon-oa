@@ -1,0 +1,18 @@
+{
+  "statement": "<p>You are given an integer array <code>deviation</code>. You may change <b>at most one</b> element to any integer value (it stays at its index). After that, return the maximum length of a contiguous subarray that is an arithmetic progression, i.e. all consecutive differences inside it are equal. Any subarray of length 1 or 2 is arithmetic.</p><p>The changed element may extend an arithmetic run on one side, or bridge a run ending just before it and a run starting just after it, when both can share the same common difference with an integer value in between.</p><p><b>Worked example:</b> <code>deviation = [1, 2, 3, 4, 100, 6, 7, 8, 9, 10]</code>. The run [1,2,3,4] has difference 1 and ends at index 3; the run [6,...,10] has difference 1 and starts at index 5. Changing index 4 to 5 needs (6 - 4) / 2 = 1, which matches both runs, so the whole array of length <code>10</code> becomes arithmetic. For <code>[8, 5, 2, 1, 100]</code>, changing 1 to -1 extends [8,5,2] to length 4.</p>",
+  "constraints": "<ul><li><code>1 &lt;= deviation.length &lt;= 10^5</code></li><li><code>-10^9 &lt;= deviation[i] &lt;= 10^9</code></li></ul>",
+  "pattern": "dp-1d",
+  "why": "For every index precompute the length of the arithmetic run ending there and the run starting there (two linear passes). Changing a[i] can then be evaluated in O(1): extend the left run, extend the right run, or bridge both when a[i+1] - a[i-1] is even and its half equals both runs' differences.",
+  "hints": [
+    "If you change a[i], which arithmetic runs can it join? Think about what lies immediately to its left and right.",
+    "Precompute L[i] = length of the longest arithmetic subarray ending at i and R[i] = starting at i. Changing a[i] gives at least L[i-1] + 1 or R[i+1] + 1, because the new value can follow either run.",
+    "Also try bridging: if (a[i+1] - a[i-1]) is even, d = half of it; the left part is L[i-1] if its difference is d (or just a[i-1]), the right part R[i+1] if its difference is d (or just a[i+1]); total left + 1 + right. Take the max over all i and cap at n. O(n) time and space."
+  ],
+  "pitfalls": [
+    "The bridge needs an integer value: [1, x, 4] cannot use difference 1.5, though length 2 extensions still work.",
+    "A single element on either side always matches any d; do not require a full run of length 2 to bridge.",
+    "Arrays of length 1 or 2 are already arithmetic; L[i-1] + 1 can exceed n only by counting carelessly, so cap the answer at n."
+  ],
+  "by": "claude",
+  "at": "2026-11-10"
+}

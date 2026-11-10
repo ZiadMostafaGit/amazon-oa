@@ -1,0 +1,17 @@
+{
+ "statement": "<p>A bus route has <code>n</code> stops numbered <code>0</code> to <code>n - 1</code> arranged in a circle. <code>distance[i]</code> is the distance between stop <code>i</code> and stop <code>(i + 1) mod n</code>, so <code>distance[n-1]</code> connects the last stop back to stop 0.</p><p>Given two distinct stops <code>start</code> and <code>destination</code>, return the length of the <b>shorter</b> of the two ways between them: going clockwise (increasing stop numbers, wrapping around) or counterclockwise. The bus never changes direction mid-trip, and <code>start</code> may be greater than <code>destination</code>.</p><p><b>Worked example:</b> <code>distance = [7,10,1,12]</code>, <code>start = 1</code>, <code>destination = 3</code>. Clockwise 1 &rarr; 2 &rarr; 3 costs <code>distance[1] + distance[2] = 10 + 1 = 11</code>. The whole circle is <code>7 + 10 + 1 + 12 = 30</code>, so counterclockwise 1 &rarr; 0 &rarr; 3 costs <code>30 - 11 = 19</code> (= 7 + 12). The answer is <code>11</code>.</p>",
+ "pattern": "prefix-sums",
+ "why": "The two directions split the circle into complementary arcs, so one arc sum between the smaller and larger index gives both answers: arc and total - arc.",
+ "hints": [
+  "There are only two possible routes. How are their lengths related to the total length of the circle?",
+  "They add up to the total. So you only need the sum of distance[i] for i between the smaller and the larger of the two stops.",
+  "Let a = min(start, destination), b = max(...); arc = sum(distance[a..b-1]); answer = min(arc, total - arc). O(n) time, O(1) space (prefix sums if there are many queries)."
+ ],
+ "pitfalls": [
+  "start &gt; destination: swap them first (example: start = 3, destination = 1 has the same answer as 1 and 3).",
+  "The arc from a to b uses distance[a] through distance[b-1], not distance[b].",
+  "Do not forget the wrap-around edge distance[n-1] in the total."
+ ],
+ "by": "claude",
+ "at": "2026-11-10"
+}

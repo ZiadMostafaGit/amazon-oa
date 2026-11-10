@@ -1,0 +1,18 @@
+{
+  "statement": "<p>There are several VM types; <code>vmStock[i]</code> is the number of VMs of type <code>i</code> in stock. <code>customerRequests</code> customers arrive one at a time, and each rents one VM:</p><ul><li>the customer rents from a type with the <b>highest</b> remaining stock (which one does not matter when several tie);</li><li>the revenue of that rental is (current highest stock) + (current <b>lowest non-zero</b> stock), both measured before the rental;</li><li>then the chosen type's stock decreases by 1.</li></ul><p>Return the total revenue. If the stock runs out completely before all customers are served, the remaining customers earn nothing.</p><p><b>Worked example:</b> <code>vmStock = [1, 2, 4]</code>, <code>customerRequests = 4</code>. Rental 1: max 4, min 1, revenue 5, stock [1,2,3]. Rental 2: 3 + 1 = 4, stock [1,2,2]. Rental 3: 2 + 1 = 3, stock [1,1,2] (one of the 2s). Rental 4: 2 + 1 = 3. Total 5 + 4 + 3 + 3 = <code>15</code>.</p>",
+  "constraints": "<ul><li><code>1 &lt;= vmStock.length &lt;= 10^5</code></li><li><code>0 &lt;= vmStock[i] &lt;= 10^9</code></li><li><code>0 &lt;= customerRequests &lt;= sum(vmStock)</code> (can be about 10^14, so per-customer simulation is too slow at the top end)</li><li>The answer fits in a signed 64-bit integer.</li></ul>",
+  "pattern": "heap",
+  "why": "Each rental takes from the current maximum, the classic max-heap pattern, and the lowest non-zero stock only changes when a decremented maximum drops below it. When requests can be as large as the total stock, the same idea is done in bulk on the sorted stocks: the g tallest types drain one level per g requests, so whole levels are summed with arithmetic series.",
+  "hints": [
+    "Which stock values change after each rental, and how? What does that mean for the lowest non-zero stock?",
+    "Only the maximum drops by 1. A max-heap handles small request counts; the lowest non-zero stock is the old one unless the decremented maximum goes below it. For huge request counts, notice that the top g equal stocks are drained level by level: g requests per level.",
+    "Sort descending. Keep a group of the g tallest types at height h; while the next type is lower, each full level x earns g*(x + smallest) when other types remain below, and a closed form when the group is everything. Merge groups as levels meet and handle the final partial level. O(n log n)."
+  ],
+  "pitfalls": [
+    "The minimum ignores types at 0 stock: once a type is sold out it no longer counts as the lowest.",
+    "When all remaining stock sits in types of equal height, the minimum changes within a level (h, then h-1), except when h = 1.",
+    "Simulating one customer at a time is fine for small inputs but too slow when customerRequests is near the total stock."
+  ],
+  "by": "claude",
+  "at": "2026-11-10"
+}

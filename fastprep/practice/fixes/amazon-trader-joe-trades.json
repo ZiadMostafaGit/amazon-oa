@@ -1,0 +1,18 @@
+{
+  "statement": "<p>You are given a string <code>tasks</code> of length <code>n</code> made of uppercase letters <code>'A'</code>-<code>'Z'</code> (26 operation types), an array <code>rewards</code> of length <code>n</code>, and an integer <code>k</code>. Operation <code>i</code> has type <code>tasks[i]</code> and earns <code>rewards[i]</code> if executed.</p><p>You go through the operations in order and may <b>skip</b> any of them; the executed ones keep their original order. The executed sequence is <b>valid</b> if no operation type appears more than <code>k</code> times <b>in a row</b> in it. Note that skipping an operation can make two runs of the same type adjacent, merging them into one run.</p><p>Return the <b>maximum total reward</b> of a valid executed sequence (0 if you skip everything).</p><p><b>Worked example:</b> <code>tasks = \"BAAAB\"</code>, <code>rewards = [1, 4, 2, 10, 3]</code>, <code>k = 2</code>. Executing everything gives the run <code>AAA</code> of length 3 &gt; 2, so one <code>A</code> must go. Dropping the cheapest one (index 2, reward 2) leaves <code>\"BAAB\"</code>, which is valid, with total 1 + 4 + 10 + 3 = <code>18</code>.</p>",
+  "constraints": "<ul><li><code>1 &le; n &le;</code> about 10<sup>5</sup>, with <code>n &times; k</code> small enough for an O(n&middot;(k + 26)) DP</li><li><code>1 &le; k &le; n</code></li><li><code>1 &le; rewards[i] &le;</code> about 10<sup>9</sup></li><li><code>tasks</code> consists of uppercase English letters</li></ul>",
+  "pattern": "state-design",
+  "why": "Whether an operation can be added depends only on the last executed type and how long its current run is, so the DP state is (last type, run length). Each operation either is skipped (state unchanged), extends the run of its own type, or starts a new run after any other type.",
+  "hints": [
+    "Greedily dropping the cheapest element of each too-long run fails because skipping can merge runs. What do you need to remember about the executed prefix to decide if the next operation is allowed?",
+    "Only the last executed type and its current run length l. Let dp[c][l] be the best reward of a valid prefix ending in exactly l copies of c.",
+    "For operation (x, r): new dp[x][l] = max(dp[x][l], dp[x][l-1] + r) for l = 2..k, and new dp[x][1] = max(dp[x][1], r + best over all states whose last type is not x, or the empty prefix 0). Other types are unchanged (skip). Answer is the max over all states and 0. O(n (k + 26))."
+  ],
+  "pitfalls": [
+    "Skipping can merge runs: in \"ABA\" with k = 1, dropping B makes \"AA\" invalid, so the state must track the executed sequence, not the original one.",
+    "Starting a new run of x must come from a state whose last type differs from x (or the empty prefix), never from dp[x][*].",
+    "Update dp[x] from the old row, not the row you are writing, or one operation gets counted twice."
+  ],
+  "by": "claude",
+  "at": "2026-11-10"
+}
