@@ -410,8 +410,15 @@ def run_cpp(code: str, cases: list, detail: dict) -> dict:
     raw = _run_child(_harness("cpp"), payload,
                      wall=CPP_COMPILE_TIMEOUT + CPP_RUN_TIMEOUT + 5, preamble=CPP_PREAMBLE)
     if "compileError" in raw:
-        return {"compileError": raw["compileError"],
-                "error": "compilation failed:\n" + raw["compileError"]}
+        text = raw["compileError"]
+        fname, params, _ = cpp.signature(detail)
+        if "harness.cpp" in text and ("was not declared" in text or "no matching function" in text
+                                      or "has no member named" in text):
+            want = cpp.starter(detail).split("{")[0].splitlines()[-1].strip()
+            text = ("The runner calls %s(...) with these arguments:\n    %s\n"
+                    "Define a function (or a Solution method) with that name that accepts them.\n\n"
+                    % (fname, want)) + text
+        return {"compileError": text, "error": "compilation failed:\n" + text}
     if "runs" not in raw:
         return raw                                   # the sandbox itself failed
 
