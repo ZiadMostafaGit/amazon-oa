@@ -1,0 +1,17 @@
+{
+ "pattern": "parsing",
+ "why": "The work is careful string parsing plus a fixed priority of filters: split the payment so the memo keeps its commas, then try the ID tier, the exact-amount tier and the fuzzy tier in order, taking the earliest due date within the first tier that yields any candidate.",
+ "hints": [
+  "Get parsing right first: the payment's memo may contain \", \", so only the first two fields are fixed. What should you do with the rest?",
+  "Split on \", \", take id and amount, re-join the remainder as the memo. Then treat each matching rule as a filter over the parsed invoices, applied in strict priority order with an early return.",
+  "Tier 1: find \"paying for:\" or \"paying off:\" in memo.lower(), take the trimmed original-case text after it, and look for that invoice id. Tier 2: amount == payment. Tier 3 (only if forgiveness > 0): |amount - payment| <= forgiveness and not equal. In a tier, pick the minimum due date (string compare). O(n) per payment."
+ ],
+ "pitfalls": [
+  "The memo \"March rent, thanks\" contains a comma; splitting into exactly three fields would cut it.",
+  "An ID match wins even when the invoice amount differs from the payment (example 1: INV-7 for 250 settled by a 100 payment).",
+  "The fuzzy range is inclusive (a difference exactly equal to forgiveness counts) and the fuzzy tier never runs when forgiveness is 0.",
+  "Search for the marker case-insensitively but keep the invoice id's original casing when comparing ids."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

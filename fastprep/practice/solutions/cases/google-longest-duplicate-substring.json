@@ -1,0 +1,68 @@
+{
+ "problemId": "google-longest-duplicate-substring",
+ "generatedAt": "2026-11-30T01:14:51",
+ "from": "reference solution, verified 2026-11-30T01:14:03",
+ "rejected": 0,
+ "cases": [
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"baanana\""
+    }
+   ],
+   "expectedRaw": "\"ana\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"banna\""
+    }
+   ],
+   "expectedRaw": "\"a\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"1\""
+    }
+   ],
+   "expectedRaw": "\"\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"bananna\""
+    }
+   ],
+   "expectedRaw": "\"an\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"banaana\""
+    }
+   ],
+   "expectedRaw": "\"ana\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"bannana\""
+    }
+   ],
+   "expectedRaw": "\"an\""
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "pattern": "binary-search",
+ "why": "A valid team is a center employee plus any employees whose intervals overlap the center, so the answer is the maximum, over employees, of how many intervals overlap theirs. Interval j misses interval i only if it ends before i starts or starts after i ends, and both counts come from binary search on sorted start and end arrays.",
+ "hints": [
+  "The other members need not overlap each other. So once you fix the 'central' employee, who can join the team?",
+  "Everyone whose interval overlaps the center's. Counting overlaps directly is O(n^2); count the complement instead: intervals entirely before or entirely after.",
+  "Sort all starts and all ends. For employee [s, e]: before = number of ends < s, after = number of starts > e, team = n - before - after (this includes the employee). Take the max. O(n log n)."
+ ],
+ "pitfalls": [
+  "Intervals sharing an endpoint overlap: use 'end < s' and 'start > e' strictly (example 5: employee 1 meets employees 2 and 3 only at time 8).",
+  "This is not the maximum number of intervals at one point in time: example 4's answer 3 comes from a center that touches two others at different times.",
+  "The center counts itself, so the answer is at least 1 even when nothing overlaps.",
+  "n up to 2 * 10^5 rules out the O(n^2) pairwise check."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

@@ -1,0 +1,19 @@
+{
+ "statement": "<p>Given a lowercase string <code>s</code> and an integer <code>k</code>, repeatedly pick a group of exactly <code>k</code> adjacent, equal characters and delete it; the parts on either side join together. Keep going until no such group exists. The final string does not depend on the order of removals; return it.</p><p><b>Worked example:</b> <code>s = \"deeedbbcccbdaa\"</code>, <code>k = 3</code>. Delete <code>eee</code> to get <code>\"ddbbcccbdaa\"</code>, then <code>ccc</code> to get <code>\"ddbbbdaa\"</code>; the three b's are now adjacent, delete them to get <code>\"dddaa\"</code>, then <code>ddd</code> to get <code>\"aa\"</code>. Two a's are fewer than 3, so the answer is <code>\"aa\"</code>.</p>",
+ "constraints": "<ul><li><code>1 &le; s.length &le; 10^5</code></li><li><code>2 &le; k &le; s.length</code></li><li><code>s</code> contains only lowercase English letters.</li></ul>",
+ "pattern": "stack",
+ "why": "Removals cascade (deleting one group can join two runs into a new group), and the only place a new group can form is at the end of the text kept so far, which is exactly what a stack of (character, run length) tracks.",
+ "hints": [
+  "After a group of k is removed, which characters become neighbours? Where do you need to look to see whether a new group formed?",
+  "Only at the end of the text kept so far. Keep a stack of runs (char, count): an equal character increments the top count, a different one pushes (char, 1).",
+  "When the top count reaches k, pop it; the run below becomes the top and the next equal character continues it. Rebuild the string from the runs at the end. O(n) time and space."
+ ],
+ "pitfalls": [
+  "Rescanning the string after every removal is O(n^2/k), too slow for n = 10^5.",
+  "A run longer than k only loses k characters at a time: \"aaaa\" with k = 3 leaves \"a\".",
+  "Cascades: in \"pbbcggttciiippooaais\" with k = 2, removing pairs keeps creating new pairs until only \"ps\" is left.",
+  "Store the count with the character; a stack of single characters cannot tell you the run length in O(1)."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

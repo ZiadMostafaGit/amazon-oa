@@ -1,0 +1,19 @@
+{
+ "statement": "<p>Given a lowercase string <code>text</code> and integers <code>maxDistinct</code>, <code>minLength</code> and <code>maxLength</code>, consider every substring whose length is between <code>minLength</code> and <code>maxLength</code> inclusive and which contains at most <code>maxDistinct</code> distinct letters. Return the largest number of times any one such substring occurs in <code>text</code> (occurrences may overlap), or <code>0</code> if no substring qualifies.</p><p><b>Worked example:</b> <code>text = \"aababcaab\"</code>, <code>maxDistinct = 2</code>, <code>minLength = 3</code>, <code>maxLength = 4</code>. The length-3 windows are aab, aba, bab, abc, bca, caa, aab. Dropping abc and bca (3 letters), <code>aab</code> occurs twice, and no length-4 substring repeats, so the answer is <code>2</code>. For <code>\"aaaa\"</code> with lengths 3..3 the overlapping windows aaa, aaa give <code>2</code>.</p>",
+ "constraints": "<ul><li><code>1 &le; text.length &le; 10^5</code>, lowercase English letters</li><li><code>1 &le; maxDistinct &le; 26</code></li><li><code>1 &le; minLength &le; maxLength &le; min(26, text.length)</code></li></ul>",
+ "pattern": "sliding-window",
+ "why": "Any occurrence of a valid longer substring contains an occurrence of its length-minLength prefix, which is also valid, so the best frequency is always achieved at length minLength. That leaves one fixed-size sliding window with a letter counter and a hash map of window strings.",
+ "hints": [
+  "If a substring of length 5 occurs k times and is valid, what can you say about its first minLength characters?",
+  "Its prefix of length minLength is valid too (fewer or equal distinct letters) and occurs at least k times. So maxLength never matters: only check windows of length exactly minLength.",
+  "Slide a window of size minLength, maintaining letter counts; when the number of distinct letters is &le; maxDistinct, increment that window string's count in a hash map. Answer = max count. O(n &middot; minLength) time for the slices."
+ ],
+ "pitfalls": [
+  "Occurrences overlap: in \"aaaa\" the window aaa occurs twice.",
+  "Enumerating all lengths up to maxLength is correct but wasteful; it never beats length minLength.",
+  "Remove letters from the counter when their count drops to 0, or the distinct count is wrong.",
+  "Return 0 when no window qualifies (e.g. \"abcde\" with maxDistinct 2, length 3)."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

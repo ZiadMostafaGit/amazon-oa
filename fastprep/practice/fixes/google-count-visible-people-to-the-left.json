@@ -1,0 +1,17 @@
+{
+ "pattern": "monotonic-stack",
+ "why": "Let L be the nearest taller person to the left of i. Everyone between L and i is shorter than person i, so all of them are visible; at or beyond L, person i sees exactly the chain of successive previous-greater people starting from L. A decreasing monotonic stack holds exactly that chain, so its size after popping gives the count.",
+ "hints": [
+  "Split the people to the left of i at L, the nearest person taller than i. Who between L and i can i see, and who beyond L?",
+  "Everyone strictly between L and i is shorter than i, so no one between them can block: all i - L - 1 are visible. Beyond L, person j is visible only if it is taller than everyone between j and i, which is the previous-greater chain L, pg(L), pg(pg(L)), ...",
+  "Scan left to right with a stack of indices with decreasing heights. For i, pop indices shorter than heights[i]; L is the new top (or -1). answer[i] = (i - L - 1) + len(stack). Push i. O(n) time, O(n) space."
+ ],
+ "pitfalls": [
+  "A shorter person between i and j does not block: blocking needs someone taller than both endpoints, so the last person in [1,10,6,7,9,8,2,4,3,5] sees 8, 9 and 10 over the shorter 2, 4, 3.",
+  "This is not the 'count people you can see until someone taller' problem; counting only pops plus one gives [.., 3] instead of 6 for the last person.",
+  "The first person sees nobody (answer 0).",
+  "An O(n^2) scan of every pair is too slow for 2&middot;10^5 people."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

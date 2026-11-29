@@ -1,0 +1,68 @@
+{
+ "problemId": "epam-group-anagrams",
+ "generatedAt": "2026-11-30T01:14:48",
+ "from": "reference solution, verified 2026-11-30T01:14:03",
+ "rejected": 0,
+ "cases": [
+  {
+   "inputs": [
+    {
+     "name": "words",
+     "type": "String[]",
+     "rawValue": "[\"tan\", \"ate\", \"nat\"]"
+    }
+   ],
+   "expectedRaw": "[[\"ate\"], [\"nat\", \"tan\"]]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "words",
+     "type": "String[]",
+     "rawValue": "[\"ate\", \"bat\", \"tan\", \"nat\", \"eat\", \"bat\", \"tea\"]"
+    }
+   ],
+   "expectedRaw": "[[\"ate\", \"eat\", \"tea\"], [\"bat\", \"bat\"], [\"nat\", \"tan\"]]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "words",
+     "type": "String[]",
+     "rawValue": "[\"\", \"\"]"
+    }
+   ],
+   "expectedRaw": "[[\"\", \"\"]]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "words",
+     "type": "String[]",
+     "rawValue": "[\"tan\", \"bat\", \"eat\", \"ate\", \"nat\"]"
+    }
+   ],
+   "expectedRaw": "[[\"ate\", \"eat\"], [\"bat\"], [\"nat\", \"tan\"]]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "words",
+     "type": "String[]",
+     "rawValue": "[\"bat\", \"tea\", \"eat\", \"ate\", \"nat\", \"tan\", \"ate\"]"
+    }
+   ],
+   "expectedRaw": "[[\"ate\", \"ate\", \"eat\", \"tea\"], [\"bat\"], [\"nat\", \"tan\"]]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "words",
+     "type": "String[]",
+     "rawValue": "[\"ate\", \"ate\", \"nat\", \"bat\"]"
+    }
+   ],
+   "expectedRaw": "[[\"ate\", \"ate\"], [\"bat\"], [\"nat\"]]"
+  }
+ ]
+}

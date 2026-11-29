@@ -1,0 +1,17 @@
+{
+ "pattern": "design-data-structure",
+ "why": "An LFU cache must find the lowest-frequency, least-recent key in O(1). Group keys into buckets by frequency, each bucket an insertion-ordered (LRU) list, and keep a pointer to the minimum frequency; every operation then touches only one or two buckets.",
+ "hints": [
+  "Eviction needs two orderings at once: by frequency, and by recency within a frequency. What structure gives LRU order for free?",
+  "Keep key -> (value, freq) plus freq -> ordered dict of keys (oldest first). Track minFreq: it only changes to f+1 when the min bucket empties on a touch, and resets to 1 on any new insert.",
+  "On a hit, move the key from bucket f to the tail of bucket f+1 (fix minFreq if bucket f emptied). On a new put into a full cache, pop the head of bucket minFreq, then insert with freq 1 and set minFreq = 1. O(1) average per operation, O(capacity) space."
+ ],
+ "pitfalls": [
+  "A put on an existing key updates the value and counts as a use (frequency +1) but never evicts.",
+  "Evict before inserting the new key; otherwise the new key (frequency 1) would be evicted immediately.",
+  "A get that misses returns -1 and changes nothing; an evicted key that returns starts again at frequency 1.",
+  "Ties at the same frequency go to the least recently used key, so moving a key to a new bucket must append it at the most-recent end."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

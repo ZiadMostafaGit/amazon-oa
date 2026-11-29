@@ -1,0 +1,18 @@
+{
+ "statement": "<p>Given a string <code>text</code>, return the length of the longest <b>contiguous</b> substring in which no character appears more than once. Characters are compared exactly: uppercase and lowercase letters are different, and spaces, digits and symbols are characters too. If <code>text</code> is empty, return <code>0</code>.</p><p><b>Worked example:</b> <code>text = \"abcabcbb\"</code>. The window grows to <code>\"abc\"</code> (length 3). The next <code>a</code> repeats the a at index 0, so the window restarts after it: <code>\"bca\"</code>. Continuing, the window becomes <code>\"cab\"</code>, <code>\"abc\"</code>, then <code>\"cb\"</code> and <code>\"b\"</code>; it never exceeds 3, so the answer is <code>3</code>. For <code>\"bbbbb\"</code> every valid window is a single <code>b</code>, so the answer is <code>1</code>.</p>",
+ "constraints": "<ul><li><code>0 &le; text.length &le; 10^4</code></li><li>Every character is printable ASCII (codes 32 through 126).</li></ul>",
+ "pattern": "sliding-window",
+ "why": "The substring must be contiguous and duplicate-free, so keep a window [start, i] with no repeats: grow the right end one character at a time and, when the new character already sits inside the window, jump start just past its previous occurrence.",
+ "hints": [
+  "If the window s[start..i] has no repeats and the next character repeats one inside it, which start positions can still work?",
+  "Only starts after the previous occurrence of that character. Remember each character's last index; when that index is &ge; start, move start to last + 1.",
+  "One pass with a dict char &rarr; last index and a running best of i - start + 1. O(n) time, O(alphabet) space."
+ ],
+ "pitfalls": [
+  "Only move start forward: in \"abba\", when the last a arrives its previous index (0) is already left of the window start (2), so it must be ignored; jumping start back to 1 would wrongly report 3.",
+  "Characters are compared exactly: uppercase and lowercase differ, and spaces, digits and symbols count; a dict handles all of them.",
+  "A string of one repeated character such as \"bbbbb\" has answer 1; the empty string has answer 0."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

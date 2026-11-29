@@ -1,0 +1,17 @@
+{
+ "pattern": "heap",
+ "why": "Spending gift cards earliest-expiring first (ties by card_id) is repeated extract-min over a changing set, so each customer keeps a min-heap keyed by (valid_before, card_id). The surcharge is a lookup of the zip in sorted, non-overlapping ranges (binary search) applied only to the credit-card remainder.",
+ "hints": [
+  "Split the job in two: which gift cards pay for a charge, and what extra does the credit card pay on the rest?",
+  "Cards: a min-heap per customer on (valid_before, card_id); pop cards with T &ge; valid_before as void. Surcharge: sort the zip ranges by start and binary-search the zip; no match means rate 0.",
+  "On CHARGE: drain the heap top while amount &gt; 0, recording each card's debit; then cc = remainder + remainder &times; rate (exact, e.g. with integer or Fraction arithmetic). Output cc followed by positive debits sorted by card_id. O(E log E + E log R)."
+ ],
+ "pitfalls": [
+  "Surcharge applies only to the credit-card portion: 15000 with 5000 from gc1 at 5% is 10000 + 500 = 10500, not 15750.",
+  "Expiry is strict: at T == valid_before the card is void (example 2: g1 expiring at 3 is gone at T=3, so the charge is 1050).",
+  "Avoid floating point for the rate: 0.07 &times; 100 in floats is 7.000000000000001; parse the rate exactly.",
+  "A fully gift-card-covered charge still prints the credit amount 0 first (\"0,g1:500\"); a charge with no debits prints only the amount."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

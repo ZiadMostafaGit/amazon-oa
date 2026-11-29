@@ -1,0 +1,17 @@
+{
+ "pattern": "binary-search-on-answer",
+ "why": "Being able to make k easy tasks implies being able to make k-1, so the answer is monotone and can be binary searched; checking a fixed k is a greedy fit of the k smallest values into valleys between the k+1 largest values.",
+ "hints": [
+  "With all values distinct, how many valleys can an array of length n have at most? Duplicates are what make it harder.",
+  "If k easy tasks are possible, the best choice is the k smallest values as valleys, separated by the k+1 largest values as peaks, both sorted. Feasibility is monotone in k, so binary search k.",
+  "Sort. check(k): peaks = last k+1 values; for i in 0..k-1 need a[i] &lt; peaks[i] and a[i] &lt; peaks[i+1]. Binary search k in [0, (n-1)//2]; leftover values go after the last peak. O(n log n)."
+ ],
+ "pitfalls": [
+  "Easy needs strictly smaller than both neighbours: equal values cannot be valleys next to each other's copies ([2,2,2] gives 0).",
+  "The first and last positions can never be easy, so the upper bound is (n-1)//2; n &le; 2 gives 0.",
+  "Do not just return (n-1)//2: many duplicates of the smallest or largest value reduce the answer, e.g. [1,1,1,2,2] gives 1.",
+  "Placing valleys between sorted peaks in order matters: pair the i-th smallest valley with peaks i and i+1."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

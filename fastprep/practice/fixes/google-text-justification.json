@@ -1,0 +1,19 @@
+{
+ "statement": "<p>Given an array of non-empty strings <code>words</code> and an integer <code>maxWidth</code>, format the text into lines of exactly <code>maxWidth</code> characters and return them.</p><ul><li><b>Packing:</b> greedily put as many words as possible on each line, with at least one space between neighbouring words.</li><li><b>Full justification:</b> on every line except the last, add extra spaces so the line is exactly <code>maxWidth</code> long, spreading them as evenly as possible between the words; if they do not divide evenly, the gaps further left get one more space than the gaps on the right.</li><li><b>One-word lines</b> (not last) are left-justified: the word, then spaces on the right.</li><li><b>The last line</b> is left-justified: words separated by single spaces, then padded with spaces on the right.</li></ul><p><b>Worked example:</b> <code>words = [\"This\",\"is\",\"an\",\"example\",\"of\",\"text\",\"justification.\"]</code>, <code>maxWidth = 16</code>. Line 1 holds \"This is an\" (8 letters, 2 gaps): 8 spaces split 4 + 4 gives <code>\"This    is    an\"</code>. Line 2 holds \"example of text\" (13 letters, 2 gaps): 3 spaces split 2 + 1 gives <code>\"example  of text\"</code>. The last line is <code>\"justification.  \"</code>.</p>",
+ "constraints": "<ul><li><code>1 &le; words.length &le; 300</code></li><li><code>1 &le; words[i].length &le; maxWidth &le; 100</code></li><li>Words contain no spaces. (Bounds are not stated by the source; these are the standard LeetCode 68 bounds.)</li></ul>",
+ "pattern": "simulation",
+ "why": "There is no trick algorithm: greedily pack each line, then compute how many spaces each gap gets with divmod (the first remainder gaps get one extra). The difficulty is getting every special case of the formatting rules right.",
+ "hints": [
+  "Split the work in two: decide which words go on each line, then build each line's string.",
+  "A line takes words while total letters + (words - 1) single spaces stays &le; maxWidth. For a full-justified line, spaces = maxWidth - letters, and q, r = divmod(spaces, gaps): every gap gets q, the first r gaps get one more.",
+  "Special-case the last line and single-word lines: join with single spaces and pad right. One pass over the words, O(total characters)."
+ ],
+ "pitfalls": [
+  "The last line is left-justified even if it contains several words.",
+  "A single-word line has zero gaps: pad on the right rather than dividing by zero.",
+  "Extra spaces go to the leftmost gaps first.",
+  "A word exactly maxWidth long fills a line by itself with no padding."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

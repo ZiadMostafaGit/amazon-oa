@@ -1,0 +1,18 @@
+{
+ "statement": "<p>There are <code>numCourses</code> courses labeled <code>0</code> to <code>numCourses - 1</code>. Each pair <code>prerequisites[i] = [course, prerequisite]</code> means <code>prerequisite</code> must be completed before <code>course</code> can be taken.</p><p>Return <code>true</code> if it is possible to complete every course, or <code>false</code> if the prerequisites form a directed cycle (some course would indirectly require itself).</p><p><b>Worked example:</b> <code>numCourses = 4</code>, <code>prerequisites = [[1,0],[2,0],[3,1],[3,2]]</code>. Course 0 has no prerequisites; after it, 1 and 2 become available; after both, 3. The order 0, 1, 2, 3 works, so the answer is <code>true</code>. With <code>[[1,0],[0,1]]</code> each course needs the other first, so the answer is <code>false</code>.</p>",
+ "pattern": "topological-sort",
+ "why": "Courses are nodes and each [course, prerequisite] is a directed edge prerequisite -> course. Every course can be finished exactly when this graph has a topological order, that is, when it contains no directed cycle.",
+ "hints": [
+  "Draw each pair as an arrow from the prerequisite to the course that needs it. What shape in that drawing makes finishing impossible?",
+  "All courses can be completed iff the directed graph is acyclic. Kahn's algorithm checks this: repeatedly take any course whose prerequisites are all done.",
+  "Build adjacency lists and in-degrees, queue every in-degree-0 course, pop one and decrement its successors' in-degrees, queueing those that hit 0. Return processed == numCourses. O(V + E) time and space."
+ ],
+ "pitfalls": [
+  "Each pair is [course, prerequisite], so the edge goes prerequisite -> course; reading it backwards still finds cycles but breaks any ordering you build.",
+  "Courses that appear in no pair are free to take and must still be counted as processed.",
+  "A long chain (thousands of courses) can blow Python's recursion limit with recursive DFS; use Kahn's queue or an iterative DFS.",
+  "Disconnected components: a cycle in any one of them makes the answer false."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

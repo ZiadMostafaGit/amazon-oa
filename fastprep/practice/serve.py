@@ -100,7 +100,7 @@ def _filters_from_query(q: dict) -> tuple[dict, str, int, int, str]:
         # another id scope, intersected with whatever the progress facets left
         verified = solutions_mod.verified_ids()
         f["ids"] = sorted(set(f["ids"]) & verified) if f.get("ids") is not None else sorted(verified)
-    sort = (q.get("sort") or ["recent"])[0]
+    sort = (q.get("sort") or ["priority"])[0]
     direction = (q.get("dir") or [""])[0]
     limit = max(1, min(int((q.get("limit") or ["50"])[0] or 50), 500))
     offset = max(0, int((q.get("offset") or ["0"])[0] or 0))

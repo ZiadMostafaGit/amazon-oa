@@ -1,0 +1,19 @@
+{
+ "statement": "<p>Given two lowercase strings <code>first</code> and <code>second</code>, return the length of their <b>longest common subsequence</b>: the longest string that can be obtained from both by deleting zero or more characters without reordering the rest. Return <code>0</code> if they share no character.</p><p><b>Worked example:</b> <code>first = \"abcde\"</code>, <code>second = \"ace\"</code>. Deleting b and d from <code>first</code> leaves <code>\"ace\"</code>, which is all of <code>second</code>, so the answer is <code>3</code>. For <code>\"abc\"</code> and <code>\"def\"</code> the answer is <code>0</code>.</p>",
+ "constraints": "<ul><li><code>1 &le; first.length, second.length &le; 1000</code></li><li>Both strings contain only lowercase English letters.</li></ul>",
+ "pattern": "dp-strings",
+ "why": "Compare the strings prefix by prefix: if the last characters match they extend the LCS of both shorter prefixes, otherwise drop the last character of one string or the other. That is a 2-D DP over (i, j) prefix lengths.",
+ "hints": [
+  "Look at the last characters of first[:i] and second[:j]. If they are equal, what can you say? If not, which character can certainly be dropped?",
+  "dp[i][j] = dp[i-1][j-1] + 1 when first[i-1] == second[j-1], else max(dp[i-1][j], dp[i][j-1]). Base: an empty prefix gives 0.",
+  "Fill the table row by row (or memoize the recursion); keep only the previous row to cut memory. O(n&middot;m) time, O(min(n, m)) space."
+ ],
+ "pitfalls": [
+  "A subsequence need not be contiguous: \"ace\" counts for \"abcde\"; do not confuse this with longest common substring.",
+  "Plain recursion without memoization is exponential; cache (i, j) or tabulate.",
+  "With a rolling 1-D row, save the diagonal value dp[i-1][j-1] before overwriting it (or use two rows).",
+  "Repeated letters: \"aaa\" and \"aa\" give 2, not 3."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

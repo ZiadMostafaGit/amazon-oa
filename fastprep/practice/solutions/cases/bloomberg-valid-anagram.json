@@ -1,0 +1,98 @@
+{
+ "problemId": "bloomberg-valid-anagram",
+ "generatedAt": "2026-11-30T01:14:49",
+ "from": "reference solution, verified 2026-11-30T01:14:03",
+ "rejected": 0,
+ "cases": [
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"listen\""
+    },
+    {
+     "name": "t",
+     "type": "String",
+     "rawValue": "\"listen\""
+    }
+   ],
+   "expectedRaw": "1"
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"silent\""
+    },
+    {
+     "name": "t",
+     "type": "String",
+     "rawValue": "\"silent\""
+    }
+   ],
+   "expectedRaw": "1"
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"10\""
+    },
+    {
+     "name": "t",
+     "type": "String",
+     "rawValue": "\"blue\""
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"care\""
+    },
+    {
+     "name": "t",
+     "type": "String",
+     "rawValue": "\"race\""
+    }
+   ],
+   "expectedRaw": "1"
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"silent\""
+    },
+    {
+     "name": "t",
+     "type": "String",
+     "rawValue": "\"listen\""
+    }
+   ],
+   "expectedRaw": "1"
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"care\""
+    },
+    {
+     "name": "t",
+     "type": "String",
+     "rawValue": "\"care\""
+    }
+   ],
+   "expectedRaw": "1"
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "pattern": "hash-tables",
+ "why": "Each product's price is independent, so this is a direct simulation; the only data-structure step is a hash map from tag name to the list of its (type, amount) rows, since several discount rows can share one tag name.",
+ "hints": [
+  "Products do not interact: the total is just the sum of each product's own lowest price.",
+  "Group the discounts in a dictionary keyed by tag name. A tag name can appear in several rows, so map each name to a list of (type, amount) pairs.",
+  "For each product, start best = retail price, and for each non-EMPTY tag try every discount row of that tag, computing its price by type and keeping the minimum; add best to the total. O(total cells + discounts) time."
+ ],
+ "pitfalls": [
+  "Several discount rows can share a tag name: a dict that overwrites keeps only the last row and misses cheaper prices.",
+  "Skip \"EMPTY\" slots rather than looking them up.",
+  "Drop the fraction on percentage discounts using integer arithmetic (price * (100 - amount) // 100) to avoid floating-point error.",
+  "A fixed amount off must not go below 0.",
+  "Every field is a string: convert prices, types and amounts to integers before comparing.",
+  "A type 0 price can be higher than the retail price; the member still pays the retail price then."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

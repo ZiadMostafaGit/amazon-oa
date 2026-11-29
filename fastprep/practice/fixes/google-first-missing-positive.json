@@ -1,0 +1,19 @@
+{
+ "pattern": "hash-tables",
+ "why": "The array index as the hash, under an O(1)-space rule: the answer lies in 1..n+1, so place each value v in 1..n at index v-1 by swapping (cyclic sort); the first index i with nums[i] != i+1 gives the answer.",
+ "hints": [
+  "With a set this is easy. Which range can the answer possibly fall in, for an array of length n?",
+  "The answer is in 1..n+1, so values outside 1..n are irrelevant and each relevant value v has a home: index v-1. Can you put values home by swapping?",
+  "For each i, while 1 <= a[i] <= n and a[a[i]-1] != a[i], swap a[i] into its home. Then scan for the first i with a[i] != i+1; if none, return n+1. Each swap fixes one value, so O(n) total."
+ ],
+ "pitfalls": [
+  "The swap loop condition must compare a[a[i]-1] with a[i], not a[i] with i+1, or duplicates loop forever.",
+  "Negatives, zeros and values above n are simply left where they are.",
+  "All of 1..n present: the answer is n+1.",
+  "Sorting works but is O(n log n), and a hash set uses O(n) extra space: both miss the stated goal."
+ ],
+ "constraints": "<ul><li><code>1 &le; nums.length &le; 10^5</code></li><li><code>-2^31 &le; nums[i] &le; 2^31 - 1</code></li><li>Target O(n) time and O(1) extra space</li></ul>",
+ "by": "claude",
+ "at": "2026-11-30",
+ "statement": "<p>Given an unsorted integer array <code>nums</code>, return the smallest <b>positive</b> integer (1, 2, 3, ...) that does not appear in it. Negative numbers, zero and duplicates may appear. Your algorithm should run in O(n) time using O(1) extra space besides the input array.</p><p><b>Worked example:</b> <code>nums = [3,4,-1,1]</code>. The positive values present are 1, 3 and 4; 2 is missing, so the answer is <code>2</code>. For <code>[1,2,0]</code> both 1 and 2 are present and the answer is <code>3</code>; for <code>[7,8,9,11,12]</code> the answer is <code>1</code>.</p>"
+}

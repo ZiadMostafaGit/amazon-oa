@@ -1,0 +1,68 @@
+{
+ "problemId": "bloomberg-mutable-stock-price-top-k",
+ "generatedAt": "2026-11-30T01:14:50",
+ "from": "reference solution, verified 2026-11-30T01:14:03",
+ "rejected": 2,
+ "cases": [
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[][]",
+     "rawValue": "[[\"update\", \"GOOG\", \"310\"], [\"topK\", \"2\"], [\"update\", \"AAPL\", \"400\"]]"
+    }
+   ],
+   "expectedRaw": "[[\"GOOG\"]]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[][]",
+     "rawValue": "[[\"topK\", \"2\"], [\"topK\", \"3\"], [\"update\", \"GOOG\", \"310\"], [\"update\", \"AAPL\", \"400\"], [\"update\", \"AAPL\", \"150\"], [\"topK\", \"3\"], [\"update\", \"MSFT\", \"310\"]]"
+    }
+   ],
+   "expectedRaw": "[[], [], [\"GOOG\", \"AAPL\"]]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[][]",
+     "rawValue": "[[\"topK\", \"3\"], [\"update\", \"IBM\", \"90\"], [\"topK\", \"1\"]]"
+    }
+   ],
+   "expectedRaw": "[[], [\"IBM\"]]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[][]",
+     "rawValue": "[[\"topK\", \"1\"], [\"update\", \"IBM\", \"90\"]]"
+    }
+   ],
+   "expectedRaw": "[[]]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[][]",
+     "rawValue": "[[\"update\", \"AAPL\", \"150\"], [\"update\", \"GOOG\", \"310\"], [\"topK\", \"3\"], [\"update\", \"AAPL\", \"400\"], [\"topK\", \"3\"]]"
+    }
+   ],
+   "expectedRaw": "[[\"GOOG\", \"AAPL\"], [\"AAPL\", \"GOOG\"]]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[][]",
+     "rawValue": "[[\"update\", \"IBM\", \"90\"], [\"topK\", \"1\"], [\"topK\", \"3\"], [\"update\", \"IBM\", \"100\"]]"
+    }
+   ],
+   "expectedRaw": "[[\"IBM\"], [\"IBM\"]]"
+  }
+ ]
+}

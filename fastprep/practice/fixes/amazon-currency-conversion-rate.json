@@ -1,0 +1,18 @@
+{
+ "statement": "<p>You are given currency conversion rates. Each row <code>[from, to, rate]</code> says one unit of <code>from</code> is worth <code>rate</code> units of <code>to</code>. A listed rate may also be used in reverse (one unit of <code>to</code> is worth <code>1 / rate</code> units of <code>from</code>), and a conversion may chain several rates. Rates are consistent, and the query's currencies are always connected.</p><p>Answer one query. A two-field query <code>[from, to]</code> asks how many units of <code>to</code> one unit of <code>from</code> is worth. A three-field query <code>[from, to, amount]</code> converts <code>amount</code> units instead. Rates and amounts are decimal strings. Return the result as a string rounded to exactly two digits after the decimal point.</p><p><b>Worked example:</b> rates <code>[[\"USD\",\"JPY\",\"110\"],[\"USD\",\"AUD\",\"1.45\"],[\"JPY\",\"GBP\",\"0.0070\"]]</code>, query <code>[\"GBP\",\"AUD\"]</code>. Path GBP -> JPY -> USD -> AUD uses two reversed rates: <code>(1/0.0070) &times; (1/110) &times; 1.45 = 1.883116...</code>, so the answer is <code>\"1.88\"</code>. The query <code>[\"GBP\",\"AUD\",\"100\"]</code> would give <code>\"188.31\"</code>.</p>",
+ "pattern": "bfs",
+ "why": "Currencies are nodes and each rate is a weighted edge, with the reciprocal edge in the other direction. A conversion is the product of weights along any path from source to target, so a BFS/DFS that multiplies as it walks finds it.",
+ "hints": [
+  "Draw currencies as dots and each rate as an arrow labelled with the multiplier. What does converting along several arrows do to the multipliers?",
+  "Rates multiply along a path, and the reverse arrow carries 1/rate. Since rates are consistent, any path from source to target gives the same product.",
+  "Build an adjacency map with both directions, BFS from the source carrying the running product and a visited set, and stop when you reach the target; format to two decimals. O(V + E) per query."
+ ],
+ "pitfalls": [
+  "Remember the reverse edge: GBP -> JPY is 1 / 0.0070, not 0.0070.",
+  "Cycles among currencies: keep a visited set or the search never ends.",
+  "Querying a currency to itself is rate 1.",
+  "A three-field query [from, to, amount] multiplies the rate by amount before rounding; a two-field query converts one unit."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

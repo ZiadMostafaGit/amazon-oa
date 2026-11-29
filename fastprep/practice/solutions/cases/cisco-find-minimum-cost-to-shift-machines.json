@@ -1,8 +1,8 @@
 {
  "problemId": "cisco-find-minimum-cost-to-shift-machines",
- "generatedAt": "2026-09-19T00:11:45",
- "from": "reference solution, verified 2026-09-19T00:11:25",
- "rejected": 10,
+ "generatedAt": "2026-11-30T01:27:13",
+ "from": "reference solution, verified 2026-11-30T01:27:10",
+ "rejected": 24,
  "cases": [
   {
    "inputs": [
@@ -29,12 +29,52 @@
     {
      "name": "machineCount",
      "type": "int[]",
-     "rawValue": "[2, 4, 5, 4]"
+     "rawValue": "[2, 4, 3, 2]"
     },
     {
      "name": "finalMachineCount",
      "type": "int[]",
-     "rawValue": "[4, 4, 0]"
+     "rawValue": "[4, 4, 4]"
+    },
+    {
+     "name": "shiftingCost",
+     "type": "int",
+     "rawValue": "5"
+    }
+   ],
+   "expectedRaw": "3"
+  },
+  {
+   "inputs": [
+    {
+     "name": "machineCount",
+     "type": "int[]",
+     "rawValue": "[6, 2, 3]"
+    },
+    {
+     "name": "finalMachineCount",
+     "type": "int[]",
+     "rawValue": "[4, 4, 4]"
+    },
+    {
+     "name": "shiftingCost",
+     "type": "int",
+     "rawValue": "3"
+    }
+   ],
+   "expectedRaw": "5"
+  },
+  {
+   "inputs": [
+    {
+     "name": "machineCount",
+     "type": "int[]",
+     "rawValue": "[4, 2, 5, 3, 4]"
+    },
+    {
+     "name": "finalMachineCount",
+     "type": "int[]",
+     "rawValue": "[4, 4, 4]"
     },
     {
      "name": "shiftingCost",
@@ -49,52 +89,32 @@
     {
      "name": "machineCount",
      "type": "int[]",
-     "rawValue": "[2, 3, 0, 7]"
+     "rawValue": "[3, 2, 7]"
     },
     {
      "name": "finalMachineCount",
      "type": "int[]",
-     "rawValue": "[10, 5, 10, 10, 5]"
+     "rawValue": "[5, 10, 5]"
     },
     {
      "name": "shiftingCost",
      "type": "int",
-     "rawValue": "-2"
+     "rawValue": "2"
     }
    ],
-   "expectedRaw": "0"
+   "expectedRaw": "8"
   },
   {
    "inputs": [
     {
      "name": "machineCount",
      "type": "int[]",
-     "rawValue": "[2, 0, 5, 7]"
+     "rawValue": "[5, 3, 2, 7]"
     },
     {
      "name": "finalMachineCount",
      "type": "int[]",
-     "rawValue": "[-5, 5, 10]"
-    },
-    {
-     "name": "shiftingCost",
-     "type": "int",
-     "rawValue": "3"
-    }
-   ],
-   "expectedRaw": "2"
-  },
-  {
-   "inputs": [
-    {
-     "name": "machineCount",
-     "type": "int[]",
-     "rawValue": "[2, 4, 3, 2]"
-    },
-    {
-     "name": "finalMachineCount",
-     "type": "int[]",
-     "rawValue": "[4, 4, 4]"
+     "rawValue": "[5, 10, 5]"
     },
     {
      "name": "shiftingCost",
@@ -102,27 +122,7 @@
      "rawValue": "5"
     }
    ],
-   "expectedRaw": "2"
-  },
-  {
-   "inputs": [
-    {
-     "name": "machineCount",
-     "type": "int[]",
-     "rawValue": "[5, 2, 3, 5, 7]"
-    },
-    {
-     "name": "finalMachineCount",
-     "type": "int[]",
-     "rawValue": "[5, 5, 5]"
-    },
-    {
-     "name": "shiftingCost",
-     "type": "int",
-     "rawValue": "-2"
-    }
-   ],
-   "expectedRaw": "-3"
+   "expectedRaw": "5"
   }
  ]
 }

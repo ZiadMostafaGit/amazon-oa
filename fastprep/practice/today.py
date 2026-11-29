@@ -132,6 +132,27 @@ def today(bank, progress) -> dict:
         by_node.append({"id": n["id"], "title": n["title"], "total": len(lad),
                         "solved": sum(1 for p in lad if p in solved)})
 
+    # 1b. the most-asked questions you have not solved yet, one per question
+    #     (merge intervals at five companies is one item), repaired ones first
+    import priority as prio_mod
+    solved_titles = {prio_mod.norm_title(_title(bank, p)[0]) for p in solved}
+    seen_t, top = set(), []
+    ranked = sorted(bank.all_ids(), key=lambda p: -bank.priority(p)[0])
+    for want_fixed in (True, False):
+        for pid in ranked[:600]:
+            if len(top) >= 8:
+                break
+            if pid in solved or (fixes.get(pid) is not None) != want_fixed:
+                continue
+            t, diff, co = _title(bank, pid)
+            k = prio_mod.norm_title(t)
+            if k in seen_t or k in solved_titles:
+                continue
+            seen_t.add(k)
+            sc, why = bank.priority(pid)
+            top.append({"id": pid, "title": t, "difficulty": diff, "company": co,
+                        "priority": sc, "why": why, "tried": pid in tried})
+
     recent = []
     for r in progress.recent_solves(30):
         t, diff, co = _title(bank, r["id"])
@@ -139,6 +160,7 @@ def today(bank, progress) -> dict:
 
     return {
         "recent": recent,
+        "top": top,
         "plan": plan, "planWeek": week, "planDone": done_in_plan, "planTotal": len(khatt),
         "read": read, "reviews": due,
         "weak": weak[:5],

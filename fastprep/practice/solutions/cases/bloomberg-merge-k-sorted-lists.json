@@ -1,0 +1,68 @@
+{
+ "problemId": "bloomberg-merge-k-sorted-lists",
+ "generatedAt": "2026-11-30T01:14:49",
+ "from": "reference solution, verified 2026-11-30T01:14:03",
+ "rejected": 0,
+ "cases": [
+  {
+   "inputs": [
+    {
+     "name": "lists",
+     "type": "int[][]",
+     "rawValue": "[[2, 6], [2, 6]]"
+    }
+   ],
+   "expectedRaw": "[2, 2, 6, 6]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "lists",
+     "type": "int[][]",
+     "rawValue": "[[1], [4, 4, -2, 0, 1], [-2, -3, 2, 5, -3]]"
+    }
+   ],
+   "expectedRaw": "[-2, -3, 1, 2, 4, 4, -2, 0, 1, 5, -3]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "lists",
+     "type": "int[][]",
+     "rawValue": "[[], [2, 4, 6, -5, 1]]"
+    }
+   ],
+   "expectedRaw": "[2, 4, 6, -5, 1]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "lists",
+     "type": "int[][]",
+     "rawValue": "[[1, 4, 5], [2, 6], [1, 4, 5], [1, 3, 4]]"
+    }
+   ],
+   "expectedRaw": "[1, 1, 1, 2, 3, 4, 4, 4, 5, 5, 6]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "lists",
+     "type": "int[][]",
+     "rawValue": "[[1, 3, 4], [3, 3, 4], [2, 6]]"
+    }
+   ],
+   "expectedRaw": "[1, 2, 3, 3, 3, 4, 4, 6]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "lists",
+     "type": "int[][]",
+     "rawValue": "[[], [], [-2, 0, 7], []]"
+    }
+   ],
+   "expectedRaw": "[-2, 0, 7]"
+  }
+ ]
+}

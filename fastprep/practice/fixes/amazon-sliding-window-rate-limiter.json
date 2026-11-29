@@ -1,0 +1,19 @@
+{
+ "statement": "<p>You receive requests in nondecreasing timestamp order; request <code>i</code> comes from user <code>userIds[i]</code> at integer second <code>timestamps[i]</code>. Each user is limited independently.</p><p>A request at time <code>t</code> is <b>accepted</b> when that user has fewer than <b>100</b> previously accepted requests with timestamps in the window <code>(t - 60, t]</code>; otherwise it is <b>rejected</b>. Rejected requests do not count toward the limit. Requests with the same timestamp are processed in input order. Return one boolean per request: <code>true</code> if accepted, <code>false</code> if rejected.</p><p><b>Worked example:</b> <code>userIds = [\"a\",\"b\",\"a\",\"a\"]</code>, <code>timestamps = [0,0,59,60]</code> gives <code>[true,true,true,true]</code>: users have separate windows, and at time 60 the request from time 0 lies on the excluded boundary. If <code>\"amy\"</code> sends 101 requests all at time 10, the first 100 are accepted and the 101st is rejected.</p>",
+ "constraints": "<ul><li><code>0 &le; userIds.length == timestamps.length &le; 5000</code></li><li>User IDs are 1 to 50 lowercase letters or digits</li><li><code>0 &le; timestamps[i] &le; 10^9</code>, nondecreasing</li></ul>",
+ "pattern": "rate-limiting",
+ "why": "This is a sliding-window-log limiter: each user keeps a deque of its accepted timestamps, entries at or before t - 60 fall off the front, and a request is accepted while fewer than 100 remain. A hash map from user id to deque keeps users independent.",
+ "hints": [
+  "Users never affect each other, and only accepted requests count. What is the minimum you must remember per user?",
+  "Keep a queue of accepted timestamps per user. Since timestamps arrive in nondecreasing order, expired entries are always at the front.",
+  "Map userId -> deque. For each request at time t: pop the front while dq[0] <= t - 60, then if len(dq) < 100 append t and output true, else output false. Amortised O(1) per request, O(n) space."
+ ],
+ "pitfalls": [
+  "The window (t - 60, t] excludes its lower end: an accepted request at exactly t - 60 has expired (user a at 0 and 60 in example 2).",
+  "Rejected requests are not stored and do not use capacity.",
+  "Many requests can share one timestamp; the 101st in the same second is rejected, processed strictly in input order.",
+  "Empty input returns an empty list."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

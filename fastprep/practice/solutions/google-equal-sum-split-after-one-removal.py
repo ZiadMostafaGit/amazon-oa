@@ -1,9 +1,12 @@
+# After removal, both parts of the split are non-empty (for n >= 2).
 # Prefix sums plus hash sets: for each split point, check if a removable value exists on either side.
 from typing import List, Optional, Any
 
 
 def solve(nums: List[int]) -> bool:
     n = len(nums)
+    if n == 1:
+        return True  # the statement's singleton rule: two empty parts, both sum 0
     total = sum(nums)
 
     # Case A: removed index lies in the left group.

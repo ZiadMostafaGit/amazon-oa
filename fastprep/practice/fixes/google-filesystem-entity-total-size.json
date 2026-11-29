@@ -1,0 +1,17 @@
+{
+ "pattern": "dfs",
+ "why": "The parent pointers define a rooted tree; build child lists from them, then a directory's total is the sum of file sizes in its subtree, collected by a DFS (iterative, since the tree may be 2 * 10^5 deep) starting at the query.",
+ "hints": [
+  "The input only gives each entity's parent. To sum a directory's contents you need to go the other way. What do you build first?",
+  "Build a map parentId -> list of child ids (and id -> index). Then the query's total is the sum over its subtree of file sizes.",
+  "From queryId, run an explicit-stack DFS: a FILE adds its size, a DIRECTORY pushes its children. O(n) time and space. For the follow-up 'all directory totals', do one postorder pass adding each child's subtotal into its parent."
+ ],
+ "pitfalls": [
+  "If queryId is a FILE, the answer is just its own size.",
+  "A chain of 2 * 10^5 nested directories overflows recursive DFS in Python; use an explicit stack.",
+  "Only files contribute; directory stored sizes are 0 and must not be double counted with subtotals.",
+  "Files outside the queried directory (like \"outside\" in example 2) must not be included."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

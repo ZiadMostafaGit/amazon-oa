@@ -1,0 +1,19 @@
+{
+ "statement": "<p>You are given an array of lowercase strings <code>strs</code>. Put the strings into groups so that two strings share a group exactly when they are anagrams of each other (same letters with the same counts, in any order). Return the list of groups.</p><p><b>Output order:</b> sort the strings inside each group lexicographically, then sort the groups lexicographically (by their first string).</p><p><b>Worked example:</b> <code>strs = [\"eat\",\"tea\",\"tan\",\"ate\",\"nat\",\"bat\"]</code></p><ul><li><code>eat</code>, <code>tea</code>, <code>ate</code> each have one a, one e, one t: one group.</li><li><code>tan</code>, <code>nat</code>: a second group.</li><li><code>bat</code>: its own group.</li><li>Sorted inside: <code>[ate,eat,tea]</code>, <code>[nat,tan]</code>, <code>[bat]</code>; sorted by first word gives the answer <code>[[\"ate\",\"eat\",\"tea\"],[\"bat\"],[\"nat\",\"tan\"]]</code>.</li></ul>",
+ "constraints": "<ul><li><code>1 &le; strs.length &le; 10^4</code></li><li><code>0 &le; strs[i].length &le; 100</code></li><li>Every string contains only lowercase English letters.</li></ul>",
+ "pattern": "anagrams",
+ "why": "Two strings are anagrams exactly when their letter counts match, so a 26-entry count vector (as a tuple), or the sorted string, is a canonical key. Hash every string by that key and each bucket is one group.",
+ "hints": [
+  "Anagrams have the same letters with the same multiplicities. What value can you compute from a string that is identical for all of its anagrams?",
+  "Use the sorted string, or better a tuple of 26 letter counts, as a dictionary key; every anagram lands in the same bucket.",
+  "One pass: dict key &rarr; list of strings. Then sort each group and sort the list of groups so the output is deterministic. O(N&middot;L) to group (O(N&middot;L log L) with sorted-string keys), plus the final sorts."
+ ],
+ "pitfalls": [
+  "Lists are not hashable in Python; turn the count vector into a tuple (or use the sorted string) before using it as a key.",
+  "The output order is judged: words sorted inside each group, then groups sorted (by their first word, which is the same as by full contents since groups are disjoint).",
+  "The empty string is valid and forms its own group: [\"\"] returns [[\"\"]].",
+  "Duplicates such as [\"a\",\"a\"] stay together in one group, listed twice."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

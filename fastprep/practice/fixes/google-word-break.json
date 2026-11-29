@@ -1,0 +1,18 @@
+{
+ "pattern": "dp-strings",
+ "why": "Whether the first i characters can be segmented depends only on whether some shorter prefix j can be segmented and s[j:i] is a dictionary word, so a boolean DP over prefix lengths answers it without re-exploring the exponential number of splits.",
+ "hints": [
+  "Trying every way to cut the string is exponential. Notice that whether the suffix after a cut can be segmented does not depend on how you got to that cut.",
+  "Let dp[i] mean \"the first i characters can be split into words\". dp[0] is true, and dp[i] is true if some dp[j] is true and s[j:i] is in the dictionary.",
+  "Put the words in a set. For i from 1 to n, try only lengths L that occur in the dictionary: dp[i] |= dp[i-L] and s[i-L:i] in words. Return dp[n]. O(n * k * L) with k distinct word lengths, O(n) space."
+ ],
+ "pitfalls": [
+  "Words can be reused: s = \"applepenapple\", wordDict = [\"apple\",\"pen\"] is true.",
+  "Greedy longest-match fails: s = \"aaaaaaa\", wordDict = [\"aaaa\",\"aaa\"] is true (4 + 3), but greedily taking \"aaaa\" twice is impossible.",
+  "Every character must be covered: s = \"catsandog\", wordDict = [\"cats\",\"dog\",\"sand\",\"and\",\"cat\"] is false.",
+  "Plain recursion without memoization times out on inputs like \"aaaa...ab\" with words a, aa, aaa."
+ ],
+ "by": "claude",
+ "at": "2026-11-30",
+ "constraints": "<ul><li><code>1 &le; s.length &le; 300</code></li><li><code>1 &le; wordDict.length &le; 1000</code></li><li><code>1 &le; wordDict[i].length &le; 20</code></li><li><code>s</code> and every word consist of lowercase English letters</li><li>Duplicate dictionary entries do not change the answer</li></ul>"
+}

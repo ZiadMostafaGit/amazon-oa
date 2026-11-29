@@ -1,0 +1,19 @@
+{
+ "statement": "<p>You are given a string <code>s</code> made of digits <code>0</code>-<code>9</code> and question marks <code>?</code>. Replace every <code>?</code> with a digit so that no two adjacent characters are equal. Return the number of different valid replacements, modulo <code>10^9 + 7</code>. If two fixed adjacent digits are already equal, the answer is <code>0</code>.</p><p><b>Worked example:</b> <code>s = \"1?3?\"</code>. The first <code>?</code> sits between 1 and 3, so it may be any of the 8 other digits. The last <code>?</code> only follows 3, so it has 9 choices. Answer: <code>8 &times; 9 = 72</code>. For <code>\"??\"</code>: 10 choices then 9, so <code>90</code>.</p>",
+ "constraints": "<ul><li><code>1 &le; s.length &le; 10^5</code></li><li><code>s</code> contains only the digits <code>0</code>-<code>9</code> and <code>?</code></li></ul>",
+ "pattern": "dp-1d",
+ "why": "Whether a position can take digit d depends only on the digit just before it, so the state is (position, last digit). A 10-entry DP row per position counts all fillings: ways ending in d = total ways of the previous prefix minus those ending in d.",
+ "hints": [
+  "When you decide the digit at position i, what is the only earlier information that matters?",
+  "Only the previous digit. Let ways[d] be the number of valid fillings of the prefix that end with digit d.",
+  "For each character, new[d] = (sum(ways) - ways[d]) for every allowed d (all ten for '?', just the fixed digit otherwise); the first position starts with 1 per allowed digit. Answer = sum(ways) mod 10^9+7. O(10n) time, O(10) space."
+ ],
+ "pitfalls": [
+  "Fixed equal neighbours such as \"11\" make the answer 0; the DP gives this naturally.",
+  "Neighbouring question marks interact (\"???\" is 10 &times; 9 &times; 9), so counting each ? independently from fixed digits only is wrong.",
+  "Take the modulus after the subtraction too, so the value never goes negative.",
+  "A string with no ? and no equal neighbours has exactly 1 way."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

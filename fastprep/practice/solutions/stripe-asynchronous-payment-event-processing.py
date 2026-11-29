@@ -16,7 +16,7 @@ def processEvents(events: List[str]) -> List[str]:
             continue
         seen.add(event_id)
         if etype == "merchant_update":
-            if merchant_id != "-" and amount != "-" and int(amount) >= 80:
+            if merchant_id != "-" and amount.isdigit() and 80 <= int(amount) <= 100:
                 blocked.add(merchant_id)
             continue
         if etype == "refund":

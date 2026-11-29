@@ -1,0 +1,17 @@
+{
+ "pattern": "prefix-sums",
+ "why": "The sum of nums[i..j] is prefix[j+1] - prefix[i]. For a fixed right end j with value v, the best left end is the index i with nums[i] == v and the smallest prefix[i], so a hash map from value to its minimum earlier prefix turns the pair search into one pass.",
+ "hints": [
+  "Write the subarray sum nums[i] + ... + nums[j] using prefix sums. For a fixed j, what should i minimise?",
+  "For fixed j, maximise prefix[j+1] - prefix[i] over i &le; j with nums[i] == nums[j]: you need the minimum prefix[i] among indices with the same value. Keep it in a map value -> (min prefix, earliest index achieving it).",
+  "Scan j left to right: before adding nums[j], offer (prefix, j) to map[nums[j]] (so i = j is allowed), then score = prefix after adding - map[nums[j]].prefix. Keep the best with ties broken by smaller i, then smaller j. O(n) time, O(distinct values) space."
+ ],
+ "pitfalls": [
+  "A single element (i == j) is valid, so update the map before scoring j; with all-negative input the answer is the largest element alone.",
+  "Ties: on equal minimum prefixes keep the earliest index (strict &lt; when updating), and on equal scores prefer smaller i, then smaller j.",
+  "Values can be negative, so a longer span between equal endpoints is not always better: [2,-5,2,4,2] picks [2,4] (sum 8) rather than [0,4] (sum 5).",
+  "Return indices [i, j], not the sum."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

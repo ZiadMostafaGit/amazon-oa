@@ -1,0 +1,19 @@
+{
+ "statement": "<p>You are given an array <code>height</code>. Each value is the height of one bar, every bar is one unit wide, and the bars stand side by side.</p><p>After it rains, water collects between the bars. Return the total units of water that stay on top of the bars. The water above bar <code>i</code> rises to <code>min(tallest bar left of i, tallest bar right of i)</code>; if that level is not above <code>height[i]</code>, the bar holds nothing. Water cannot stay past the two ends of the array.</p><p><b>Worked example:</b> <code>height = [3,0,2,0,4]</code>. The tallest bar on the left is 3 and on the right is 4, so the level between them is 3. The three inner bars (heights 0, 2, 0) hold 3, 1 and 3 units: total <code>7</code>. For <code>[5,4,3]</code> no bar has a taller bar to its right, so the answer is 0.</p>",
+ "constraints": "<ul><li><code>1 &le; height.length &le; 2 &times; 10^4</code></li><li><code>0 &le; height[i] &le; 10^5</code></li></ul>",
+ "pattern": "two-pointers",
+ "why": "Water above bar i is min(tallest bar to its left, tallest bar to its right) - height[i]. With pointers at both ends, the side whose running max is smaller already knows its water level (the other side has a wall at least that tall), so settle that bar and move that pointer inward.",
+ "hints": [
+  "The water on one bar depends only on the tallest bar to its left and the tallest bar to its right. How could you get both for every index?",
+  "Two prefix/suffix max arrays give O(n) time and O(n) space. To drop the arrays, keep leftMax and rightMax while two pointers close in: if leftMax <= rightMax, the bar at the left pointer is bounded by leftMax, because a wall at least that tall exists on the right.",
+  "lo = 0, hi = n-1; move the side with the smaller max, update its max, and add max - height to the total. O(n) time, O(1) space."
+ ],
+ "pitfalls": [
+  "The two end bars never hold water, and arrays of length 1 or 2 answer 0.",
+  "Update the running max before adding water so a bar taller than the max adds 0, never a negative amount.",
+  "Monotone arrays such as [5,4,3] or [1,2,3] trap nothing.",
+  "Flat plateaus between walls ([3,0,0,3]) each hold water: do not require a strictly lower neighbour."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

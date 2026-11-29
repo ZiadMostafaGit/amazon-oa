@@ -1,68 +1,68 @@
 {
  "problemId": "stripe-request-routing-system",
- "generatedAt": "2026-09-18T23:33:58",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T01:27:15",
+ "from": "reference solution, verified 2026-11-30T01:27:10",
  "rejected": 0,
  "cases": [
   {
    "inputs": [
     {
-     "name": "input",
-     "type": "String",
-     "rawValue": "\"REGISTER us-west 38 -122 100\\nREGISTER us-east 41 -74 150\\nREEGISTER us-west 50 -100 50\\nREGISTER invalid-node 91 0 100\\nREGISTER invalid-cap 0 0 0\\nSET_HEALTHY us-east false\\nSET_HEALTHY fake-node true\""
+     "name": "commands",
+     "type": "String[]",
+     "rawValue": "[\"DISTANCE 91 0 0 0\", \"DISTANCE 91 0 0 0\"]"
     }
    ],
-   "expectedRaw": "[\"OK\", \"OK\", \"ERROR\", \"ERROR\", \"ERROR\", \"OK\", \"ERROR\"]"
+   "expectedRaw": "[\"ERROR\", \"ERROR\"]"
   },
   {
    "inputs": [
     {
-     "name": "input",
-     "type": "String",
-     "rawValue": "\"REGISTER us-west 38 -122 100\\nREGISTER us-east 41 -74 150\\nREGISTER us-west 50 -100 50\\nREGISTER invaid-node 91 0 100\\nREGISTER invalid-cap 0 0 0\\nSET_HEALTHY us-east false\\nSET_HEALTHY fake-node true\""
+     "name": "commands",
+     "type": "String[]",
+     "rawValue": "[\"b\", \"yz\", \"0\"]"
     }
    ],
-   "expectedRaw": "[\"OK\", \"OK\", \"ERROR\", \"ERROR\", \"ERROR\", \"OK\", \"ERROR\"]"
+   "expectedRaw": "[\"ERROR\", \"ERROR\", \"ERROR\"]"
   },
   {
    "inputs": [
     {
-     "name": "input",
-     "type": "String",
-     "rawValue": "\"REGISTER node-A 0 0 1\\nREGISTER node-B 0 0 1\\nREGISTER node-C 10 10 100\\nSET_HEALTHY node-C false\\nROUTE 0 0\\nROUTE 0 0\\nROUTE  0 0\""
+     "name": "commands",
+     "type": "String[]",
+     "rawValue": "[\"DISTANCE 38 -122 41 -74\", \"DISTANCE 0 0 0 0\", \"DISTANCE 91 0  0\"]"
     }
    ],
-   "expectedRaw": "[\"OK\", \"OK\", \"OK\", \"OK\", \"node-A 0 node-A,node-B\", \"node-B 0 node-A,node-B\", \"None node-A,node-B\"]"
+   "expectedRaw": "[\"4080\", \"0\", \"ERROR\"]"
   },
   {
    "inputs": [
     {
-     "name": "input",
-     "type": "String",
-     "rawValue": "\"REGISTER us-west 38 -122 100\\nREGISTER us-east 41 -74 150\\nREGISTER us-west 50 -100 50\\nREGISTER invalid-node 91 0 100\\nREGISTER invalid-cap 0 0 0\\nSET_HEALTHY uss-east false\\nSET_HEALTHY fake-node true\""
+     "name": "commands",
+     "type": "String[]",
+     "rawValue": "[\"REGISTER us-east 41 -74 150\", \"REGISTER eu-west 52 0 200\", \"REGISTER invalid 91 0 100\", \"ST_HEALTHY us-east false\", \"REGISTER us-west 50 -100 50\", \"REGISTER invalid 91 0 100\", \"REGISTER invalid2 0 0 0\"]"
     }
    ],
-   "expectedRaw": "[\"OK\", \"OK\", \"ERROR\", \"ERROR\", \"ERROR\", \"ERROR\", \"ERROR\"]"
+   "expectedRaw": "[\"OK\", \"OK\", \"ERROR\", \"ERROR\", \"OK\", \"ERROR\", \"ERROR\"]"
   },
   {
    "inputs": [
     {
-     "name": "input",
-     "type": "String",
-     "rawValue": "\"REGISTER node-A 0 0 1\\nREGISTER node-B 0 0 1\\nREGISTER node-C 10 10 100\\nSE_HEALTHY node-C false\\nROUTE 0 0\\nROUTE 0 0\\nROUTE 0 0\""
+     "name": "commands",
+     "type": "String[]",
+     "rawValue": "[\"SET_HEALTHY us-east false\", \"REGISTER invalid2 0 0 0\", \"REGISTER invalid 91 0 100\", \"REGISTER us-west 50 -100 50\", \"REGISTER us-east 41 -74 150\", \"REGISTER eu-west 52 0 200\", \"REGISTER us-west 38 -122 100\"]"
     }
    ],
-   "expectedRaw": "[\"OK\", \"OK\", \"OK\", \"ERROR\", \"node-A 0 node-A,node-B,node-C\", \"node-B 0 node-A,node-B,node-C\", \"node-C 1569 node-A,node-B,node-C\"]"
+   "expectedRaw": "[\"ERROR\", \"ERROR\", \"ERROR\", \"OK\", \"OK\", \"OK\", \"ERROR\"]"
   },
   {
    "inputs": [
     {
-     "name": "input",
-     "type": "String",
-     "rawValue": "\"REGISTER node-A 0 0 1\\nREGISTER node-B 0 0 1\\nREGISTER node-C 10 10 100\\nSET_HEALTHY node-C false\\nROUTEE 0 0\\nROUTE 0 0\\nROUTE 0 0\""
+     "name": "commands",
+     "type": "String[]",
+     "rawValue": "[\"REGISTER a 0 0 1.5\", \"\", \"ROUTE 91 0\", \"DISTANCE 0 0 0\", \"REGISTER a 1.5 -2 1\", \"REGISTER a 0 0\", \"PING\", \"ROUTE 1.5 -2\", \"REGISTER a abc 0 1\"]"
     }
    ],
-   "expectedRaw": "[\"OK\", \"OK\", \"OK\", \"OK\", \"ERROR\", \"node-A 0 node-A,node-B\", \"node-B 0 node-A,node-B\"]"
+   "expectedRaw": "[\"ERROR\", \"ERROR\", \"ERROR\", \"OK\", \"ERROR\", \"ERROR\", \"a 0 a\", \"ERROR\"]"
   }
  ]
 }

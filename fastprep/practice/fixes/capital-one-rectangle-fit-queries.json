@@ -1,0 +1,17 @@
+{
+ "pattern": "greedy",
+ "why": "A rectangle fits a box (rotation allowed) exactly when its shorter side fits the box's shorter side and its longer side fits the box's longer side. So every saved rectangle fits iff the running maximum of shorter sides and the running maximum of longer sides both fit, and two counters answer each query in O(1).",
+ "hints": [
+  "With rotation allowed, when does one rectangle fit inside a box? Try sorting each pair of sides.",
+  "Normalize to (short, long). It fits iff short &le; boxShort and long &le; boxLong. For all saved rectangles at once you only need the largest short side and the largest long side seen so far.",
+  "Keep maxShort and maxLong; on [0,a,b] update them with min(a,b) and max(a,b); on [1,a,b] answer maxShort &le; min(a,b) and maxLong &le; max(a,b). O(1) per operation."
+ ],
+ "pitfalls": [
+  "Normalize the box too: a 3 &times; 4 box and a 4 &times; 3 box are the same.",
+  "A query before any rectangle is saved is vacuously true.",
+  "Rectangles are tested separately, not packed together, so do not add areas or sides.",
+  "Only rectangles saved before the query count."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

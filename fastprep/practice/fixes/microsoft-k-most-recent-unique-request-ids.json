@@ -1,0 +1,17 @@
+{
+ "pattern": "hash-tables",
+ "why": "The most recent occurrence of an ID is the first one met when scanning from the end, so a right-to-left pass with a seen-set collects distinct IDs in most-recent-first order and can stop as soon as it has k.",
+ "hints": [
+  "Which occurrence of a repeated ID decides its recency, and from which end should you read to meet it first?",
+  "Scan from the end. The first time you see an ID is its most recent request; later (older) sightings are duplicates to skip, which a hash set detects in O(1).",
+  "Walk i from n-1 down to 0, append unseen IDs to the result and add them to the set, and break once the result has k IDs. O(n) time worst case, O(k) extra space."
+ ],
+ "pitfalls": [
+  "Order the output from most recent to least recent, not in left-to-right input order.",
+  "Use an ID's latest occurrence: in [\"a\",\"b\",\"a\"] with k = 2 the answer is [\"a\",\"b\"], not [\"b\",\"a\"].",
+  "Stop at exactly k IDs even when more distinct IDs remain.",
+  "Skipping duplicates with a list lookup is O(n k); use a set."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

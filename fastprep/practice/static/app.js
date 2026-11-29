@@ -19,7 +19,7 @@ const FLAGS = ['hasImages', 'bookmarked', 'hasNotes', 'hasSolution'];
 
 const state = {
   filters: Object.fromEntries(MULTI.map(k => [k, new Set()])),
-  q: '', sort: 'recent', dir: '', seenFrom: '', seenTo: '', seenOnFrom: '', seenOnTo: '',
+  q: '', sort: 'priority', dir: '', seenFrom: '', seenTo: '', seenOnFrom: '', seenOnTo: '',
   minSeen: '', maxSeen: '', status: '', hasImages: false, bookmarked: false, hasNotes: false,
   hasSolution: false, solutionStats: null,
   offset: 0, limit: 50, total: 0, items: [], current: null, facets: null,
@@ -651,6 +651,8 @@ function resultRow(p, index) {
   b.append(title);
 
   const sub = el('div', 'sub');
+  if (p.priority) sub.append(Object.assign(el('span', 'tag prio ' + prioClass(p.priority), String(p.priority)),
+    { title: 'Interview priority ' + p.priority + '/100: company, how often and how recently it is asked' }));
   if (p.company) sub.append(el('span', 'tag company', p.company));
   if (p.difficulty) sub.append(el('span', 'tag ' + p.difficulty, p.difficulty));
   (p.stages || []).slice(0, 2).forEach(s => sub.append(el('span', 'tag stage', s)));
@@ -886,6 +888,8 @@ function renderProblem() {
     k.title = 'Scheduled in the KHATT plan: ' + (d.khatt.label || '');
     meta.append(k);
   }
+  if (d.priority) meta.append(Object.assign(el('span', 'tag prio ' + prioClass(d.priority), 'priority ' + d.priority),
+    { title: 'Why: ' + (d.priorityWhy || []).join(' · ') }));
   if (d.seenCount > 1) meta.append(el('span', 'tag faint', 'seen ' + d.seenCount + '×'));
   head.append(meta);
 
@@ -1666,6 +1670,7 @@ const Look = {
   },
   paintTheme() {
     const cur = document.documentElement.dataset.theme || 'system';
+    if (window.fpPaintLight) window.fpPaintLight();
     $('#themeBtn').title = 'Theme: ' + cur + ' (click to change)';
   },
 };
@@ -1996,7 +2001,10 @@ async function setProgress(fields, quiet) {
 /* ------------------------------------------------------------ sort control */
 /* One entry per sortable field plus a direction button, instead of a fixed
    list of one-way sorts: every field can be read in either order. */
+const prioClass = (n) => n >= 85 ? 'p-top' : n >= 70 ? 'p-high' : n >= 55 ? 'p-mid' : 'p-low';
+
 const DIR_LABEL = {
+  priority:   { desc: 'most worth it first', asc: 'least worth it first' },
   recent:     { desc: 'newest first',      asc: 'oldest first' },
   frequent:   { desc: 'most seen first',   asc: 'least seen first' },
   difficulty: { asc: 'easiest first',      desc: 'hardest first' },
@@ -2042,7 +2050,7 @@ function renderSortControl() {
     o.value = f.key;
     sel.append(o);
   });
-  if (!sortFields().some(f => f.key === state.sort)) state.sort = 'recent';
+  if (!sortFields().some(f => f.key === state.sort)) state.sort = 'priority';
   sel.value = state.sort;
   paintDirButton();
 }
@@ -2225,8 +2233,8 @@ async function boot() {
   let t = null;
   $('#q').oninput = (e) => {
     state.q = e.target.value;
-    if (state.q && state.sort === 'recent') { state.sort = 'relevance'; $('#sort').value = 'relevance'; }
-    if (!state.q && state.sort === 'relevance') { state.sort = 'recent'; $('#sort').value = 'recent'; }
+    if (state.q && state.sort === 'priority') { state.sort = 'relevance'; $('#sort').value = 'relevance'; }
+    if (!state.q && state.sort === 'relevance') { state.sort = 'priority'; $('#sort').value = 'priority'; }
     paintDirButton();
     clearTimeout(t); t = setTimeout(reload, 180);
   };

@@ -1,68 +1,68 @@
 {
  "problemId": "snowflake-design-in-memory-file-system",
- "generatedAt": "2026-09-18T23:33:57",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 1,
+ "generatedAt": "2026-11-30T01:27:14",
+ "from": "reference solution, verified 2026-11-30T01:27:10",
+ "rejected": 68,
  "cases": [
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"addContentToFile\", \"/a/b/c/d\", \"hello\"], [\"readContentFromFile\", \"/a/b/c/d\"]]"
+     "rawValue": "[[\"mkdir\", \"/work/logs\"], [\"addContentToFile\", \"/work/logs/run\", \" world\"], [\"mkdir\", \"/work/cache\"], [\"ls\", \"/work\"], [\"ls\", \"/work/logs/run\"], [\"readContentFromFile\", \"/work/logs/run\"]]"
     }
    ],
-   "expectedRaw": "[[\"hello\"]]"
+   "expectedRaw": "[[\"cache\", \"logs\"], [\"run\"], [\" world\"]]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"ls\", \"/\"], [\"mkdir\", \"/a/b/c\"], [\"addContentToFile\", \"/a/b/c/d\", \"hello\"], [\"readContentFromFile\", \"/a/b/c/d\"], [\"ls\", \"/\"], [\"readContentFromFile\", \"/a/b/c/d\"]]"
+     "rawValue": "[[\"mkdir\", \"/work/logs\"], [\"addContentToFile\", \"/work/logs/run\", \"hello\"], [\"addContentToFile\", \"/work/logs/run\", \" world\"], [\"ls\", \"/work/logs/run\"], [\"readContentFromFile\", \"/work/logs/run\"]]"
     }
    ],
-   "expectedRaw": "[[], [\"hello\"], [\"a\"], [\"hello\"]]"
+   "expectedRaw": "[[\"run\"], [\"hello world\"]]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"addContentToFile\", \"/work/logs/run\", \"hello\"], [\"addContentToFile\", \"/work/logs/run\", \" world\"], [\"mkdir\", \"/work/cache\"], [\"ls\", \"/work\"], [\"ls\", \"/work/logs/run\"], [\"readContentFromFile\", \"/work/logs/run\"]]"
+     "rawValue": "[[\"mkdir\", \"/a/b\"], [\"rm\", \"/a/b\"], [\"addContentToFile\", \"/a/g\", \"keep\"], [\"mkdir\", \"/a/b\"], [\"ls\", \"/a\"], [\"addContentToFile\", \"/a/b/f\", \"new\"], [\"readContentFromFile\", \"/a/b/f\"], [\"addContentToFile\", \"/a/b/f\", \"old\"], [\"ls\", \"/a\"]]"
     }
    ],
-   "expectedRaw": "[[\"cache\", \"logs\"], [\"run\"], [\"hello world\"]]"
+   "expectedRaw": "[[\"b\", \"g\"], [\"new\"], [\"b\", \"g\"]]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"mkdir\", \"mkdir\", \"mkdir\"], [\"addContentToFile\", \"/work/logs/run\", \"hello\"], [\"addContentToFile\", \"/work/logs/run\", \" world\"], [\"mkdir\", \"/work/cache\"], [\"ls\", \"/work\"], [\"ls\", \"/work/logs/run\"], [\"addContentToFile\", \"/work/logs/run\", \"hello\"], [\"readContentFromFile\", \"/work/logs/run\"]]"
+     "rawValue": "[[\"mkdir\", \"/work/logs\"], [\"addContentToFile\", \"/work/logs/run\", \"hello\"], [\"addContentToFile\", \"/work/logs/run\", \" world\"], [\"mkdir\", \"/work/cache\"], [\"ls\", \"/work\"], [\"readContentFromFile\", \"/work/logs/run\"]]"
     }
    ],
-   "expectedRaw": "[[\"cache\", \"logs\"], [\"run\"], [\"hello worldhello\"]]"
+   "expectedRaw": "[[\"cache\", \"logs\"], [\"hello world\"]]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"1\", \"0\", \"abc\", \"red\"]]"
+     "rawValue": "[[\"mkdir\", \"/a/b/c\"], [\"ls\", \"/\"], [\"addContentToFile\", \"/a/b/c/d\", \"hello\"], [\"readContentFromFile\", \"/a/b/c/d\"]]"
     }
    ],
-   "expectedRaw": "[]"
+   "expectedRaw": "[[\"a\"], [\"hello\"]]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[]"
+     "rawValue": "[[\"ls\", \"/\"], [\"mkdir\", \"/a/b/c\"], [\"addContentToFile\", \"/a/b/c/d\", \"hello\"], [\"readContentFromFile\", \"/a/b/c/d\"]]"
     }
    ],
-   "expectedRaw": "[]"
+   "expectedRaw": "[[], [\"hello\"]]"
   }
  ]
 }

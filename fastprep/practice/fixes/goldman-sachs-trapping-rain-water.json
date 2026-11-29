@@ -1,0 +1,19 @@
+{
+ "statement": "<p>You are given an array <code>heights</code> describing an elevation map; each bar has width 1. Return the total units of rain water trapped between the bars.</p><p>The water above bar <code>i</code> rises to <code>min(tallest bar at or left of i, tallest bar at or right of i)</code>; bar <code>i</code> holds that level minus <code>heights[i]</code>. Water spills off both ends, so the end bars hold nothing.</p><p><b>Worked example:</b> <code>heights = [3,0,0,2,0,4]</code>. The walls are 3 on the left and 4 on the right, so every inner bar fills to level 3: the bars 0, 0, 2, 0 hold 3, 3, 1, 3 units. Answer: <code>10</code>.</p>",
+ "constraints": "<ul><li><code>0 &le; heights.length &le; 10^6</code></li><li><code>0 &le; heights[i] &le; 10^9</code></li><li>The answer fits in a signed 64-bit integer.</li></ul>",
+ "pattern": "two-pointers",
+ "why": "Water above a bar is min(left max, right max) minus its height. With pointers at both ends, the side with the lower bar is bounded by its own running max (the other side already has a wall at least that tall), so settle that bar and move that pointer inward.",
+ "hints": [
+  "The water on one bar depends only on the tallest bar to its left and the tallest bar to its right. How could you get both for every index?",
+  "Prefix-max and suffix-max arrays give O(n) time and O(n) space. To drop the arrays, close two pointers in: whichever side has the lower bar knows its water level from its own running max.",
+  "lo = 0, hi = n-1; if heights[lo] &le; heights[hi], update leftMax and add leftMax - heights[lo], else do the same on the right. O(n) time, O(1) space."
+ ],
+ "pitfalls": [
+  "Empty arrays and arrays of length 1 or 2 trap 0.",
+  "Update the running max before adding water so a new tallest bar adds 0, never a negative amount.",
+  "Several basins add up independently: [8,1,8,2,4] traps 7 + 2 = 9.",
+  "Heights up to 10^9 over 10^6 bars: in C++ or Java the total needs a 64-bit integer."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

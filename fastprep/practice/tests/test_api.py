@@ -251,7 +251,7 @@ class TestBrowsing(ServerCase):
     def test_every_field_sorts_both_ways(self):
         fields = [f["key"] for f in self.get("/api/facets")["sorts"]]
         self.assertEqual(set(fields),
-                         {"recent", "frequent", "difficulty", "title", "company", "default",
+                         {"priority", "recent", "frequent", "difficulty", "title", "company", "default",
                           "added"})
         for key in fields:
             asc = self.get("/api/problems?sort=%s&dir=asc&limit=3" % key)

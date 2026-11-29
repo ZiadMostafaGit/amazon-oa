@@ -1,0 +1,19 @@
+{
+ "statement": "<p>You are given a sorted (non-decreasing) integer array <code>nums</code> in which every value appears exactly twice, except for one value that appears exactly once. Return the value that appears once. Aim for <code>O(log n)</code> time and <code>O(1)</code> extra space.</p><p><b>Worked example:</b> <code>nums = [1,1,2,3,3,4,4]</code>. Before the single value, each pair starts at an even index (<code>1,1</code> at indices 0 and 1). The single <code>2</code> sits at index 2, and after it pairs start at odd indices (<code>3,3</code> at 3 and 4). The answer is <code>2</code>.</p>",
+ "constraints": "<ul><li>The source gives no numeric bounds; reasonable practice bounds:</li><li><code>1 &le; nums.length &le; 10^5</code>, and <code>nums.length</code> is odd</li><li><code>-10^9 &le; nums[i] &le; 10^9</code></li><li><code>nums</code> is sorted; exactly one value occurs once and every other value occurs exactly twice</li></ul>",
+ "pattern": "binary-search",
+ "why": "The single element splits the array into a prefix where every pair starts at an even index and a suffix where pairs start at odd indices, so 'does the pair at even index 2m match?' is a monotone yes/no predicate that binary search can locate.",
+ "hints": [
+  "XOR of everything works in O(n). What does sortedness add? Look at the index where each pair starts, before and after the single element.",
+  "Left of the single value, nums[2m] == nums[2m+1] for every m; from the single value on, that equality fails. That boundary is what you binary search for.",
+  "Search m in [0, n//2]: if nums[2m] == nums[2m+1] go right (lo = m + 1), else go left (hi = m). Return nums[2*lo]. O(log n) time, O(1) space."
+ ],
+ "pitfalls": [
+  "A one-element array returns that element.",
+  "The single value can be first ([1,2,2]) or last ([1,1,2]); make sure 2m+1 never runs past the end (searching m &lt; n//2 guarantees it).",
+  "Comparing nums[mid] with an arbitrary neighbour without fixing parity leads to off-by-one loops; normalise to an even index first.",
+  "Negative values and large magnitudes are fine; do not use arithmetic tricks that assume small non-negative values."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

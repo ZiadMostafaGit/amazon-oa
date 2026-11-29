@@ -1,0 +1,19 @@
+{
+ "statement": "<p>You are given a rectangular grid whose cells contain <code>0</code> (empty), <code>1</code> (fresh) or <code>2</code> (already active, like a rotten orange). Every minute, each active cell activates all fresh cells directly up, down, left or right of it; all active cells spread at the same time. Return the number of minutes until no fresh cell remains. Return <code>0</code> if there are no fresh cells to begin with, and <code>-1</code> if some fresh cell can never be reached.</p><p><b>Worked example:</b> <code>grid = [[2,1,1],[1,1,0],[0,1,1]]</code>. Minute 1 activates (0,1) and (1,0); minute 2 activates (0,2) and (1,1); minute 3 activates (2,1); minute 4 activates (2,2). No fresh cell is left, so the answer is <code>4</code>.</p>",
+ "constraints": "<ul><li><code>1 &le; rows, cols</code>; each cell is 0, 1 or 2.</li><li>Bounds are not stated by the source; the standard version has at most 10 &times; 10 cells, and an O(rows &times; cols) BFS handles far larger grids.</li></ul>",
+ "pattern": "multi-source-bfs",
+ "why": "All active cells spread simultaneously, one ring per minute, which is exactly BFS started from every source at once: the minute a fresh cell activates is its BFS distance from the nearest active cell, and the answer is the largest such distance.",
+ "hints": [
+  "Running a separate BFS from each active cell and taking minimums is slow. Can one traversal model all sources spreading at the same time?",
+  "Put every active cell in the queue at distance 0 and run one BFS level by level; each level is one minute. Count fresh cells so you know when they are all gone.",
+  "Process the queue a level at a time, decrementing the fresh count as cells activate. Answer the number of levels used, or -1 if fresh cells remain when the queue empties. O(rows &times; cols)."
+ ],
+ "pitfalls": [
+  "No fresh cells at all: answer 0 even if there are no active cells.",
+  "A fresh cell walled off by empty cells (or with no active cell anywhere) makes the answer -1.",
+  "Do not count the final BFS level that activates nothing as an extra minute.",
+  "Only 4-directional neighbours spread; diagonals do not."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

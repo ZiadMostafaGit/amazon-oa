@@ -1,0 +1,17 @@
+{
+ "pattern": "bfs",
+ "why": "Every edge has the same cost, so the fewest-nodes path is found by breadth-first search from start that simply refuses to enqueue broken nodes. The 0/1 cost follow-up turns into 0-1 BFS with a deque.",
+ "hints": [
+  "All edges are equal length. Which traversal visits nodes in order of their distance from the start?",
+  "Run BFS from start over the directed edges, treating broken nodes as if they were not in the graph. The first time you reach destination, its BFS layer is the answer.",
+  "Check the endpoints first (broken -> -1, start == destination -> 1). dist[start] = 1; pop u, for each unseen non-broken v set dist[v] = dist[u] + 1 and enqueue. Return dist[destination] or -1. O(V + E) time and memory; store broken in a set or boolean array."
+ ],
+ "pitfalls": [
+  "Count nodes, not edges: the path 0 -> 2 -> 4 has length 3.",
+  "A broken start or destination returns -1, even when start == destination.",
+  "Edges are directed: an edge u -> v does not let you go from v to u (example 2 is unreachable).",
+  "Checking 'v in broken' against a list is O(|broken|) per edge; with 3*10^5 edges use a set."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

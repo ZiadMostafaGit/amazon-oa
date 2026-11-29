@@ -1,0 +1,19 @@
+{
+ "statement": "<p>You are given variable pairs <code>equations</code> and positive real numbers <code>values</code>: <code>equations[i] = [a, b]</code> with <code>values[i] = v</code> means <code>a / b = v</code>. The equations are consistent.</p><p>For each <code>[c, d]</code> in <code>queries</code>, return <code>c / d</code> if it can be derived from the equations, otherwise <code>-1.0</code>. A variable that appears in no equation is undefined, so even <code>[\"x\",\"x\"]</code> answers <code>-1.0</code> for such a variable; a known variable divided by itself is <code>1.0</code>. The interviewer's follow-up: answer millions of queries quickly.</p><p><b>Worked example:</b> <code>equations = [[\"a\",\"b\"],[\"b\",\"c\"]]</code>, <code>values = [2.0, 3.0]</code>. Then <code>a/c = (a/b)(b/c) = 6.0</code>, <code>b/a = 1/2 = 0.5</code>, <code>a/e = -1.0</code> (e is unknown), <code>a/a = 1.0</code>, <code>x/x = -1.0</code>. Answer: <code>[6.0, 0.5, -1.0, 1.0, -1.0]</code>.</p>",
+ "constraints": "<ul><li><code>equations.length == values.length</code></li><li><code>values[i] &gt; 0</code>; the equations never contradict each other.</li><li>Variable names are non-empty strings.</li><li>Bounds are not stated by the source; the solution should handle many repeated queries efficiently.</li></ul>",
+ "pattern": "union-find",
+ "why": "Each equation is a weighted edge, and c / d is the product of ratios along any path from c to d. A weighted union-find that stores each variable's ratio to its set's root answers every query in near-constant time, which is what the 'millions of queries' follow-up wants.",
+ "hints": [
+  "Model variables as nodes and a / b = v as an edge a &rarr; b with weight v (and b &rarr; a with 1/v). What is c / d in terms of a path?",
+  "The product of edge weights along the path. Instead of searching per query, store for every variable its ratio to one representative of its group: then c / d = ratio(c) / ratio(d) when they share a representative.",
+  "Weighted union-find: weight[v] = v / parent[v], multiplied together during path compression; union(a, b, v) sets weight[root_a] = v * weight[b] / weight[a]. O((E + Q) &alpha;(n)). Per-query BFS/DFS is O(E) each and also acceptable for small inputs."
+ ],
+ "pitfalls": [
+  "A variable absent from every equation answers -1.0 even when divided by itself.",
+  "A known variable divided by itself is 1.0 even with no direct equation for it.",
+  "Variables in different components answer -1.0, not 0.",
+  "When merging roots, get the direction of the ratio right: check that b / a comes out as 1 / v."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

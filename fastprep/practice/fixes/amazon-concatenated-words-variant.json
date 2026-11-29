@@ -1,0 +1,19 @@
+{
+ "statement": "<p>Given a list of strings <code>words</code>, return every word that can be written as the concatenation of <b>at least two</b> words from the same list, each strictly shorter than it (a shorter word may be reused). Return the qualifying words in their original input order.</p><p><b>Worked example:</b> <code>words = [\"cat\",\"cats\",\"dog\",\"catsdog\",\"dogcat\",\"rat\"]</code>. <code>catsdog</code> = cats + dog and <code>dogcat</code> = dog + cat; <code>cats</code> cannot be split into shorter list words (\"s\" is not a word). Answer: <code>[\"catsdog\",\"dogcat\"]</code>. With <code>[\"a\",\"aa\",\"aaa\"]</code> the answer is <code>[\"aa\",\"aaa\"]</code>, since a word may be reused.</p>",
+ "constraints": "<ul><li><code>1 &le; words.length &le; 10^4</code></li><li><code>1 &le; words[i].length &le; 30</code>, lowercase English letters</li><li>Total length of all words &le; 10^5</li></ul>",
+ "pattern": "dp-strings",
+ "why": "Checking one word is Word Break against the dictionary of strictly shorter words. Processing words in increasing length lets the dictionary grow exactly as needed, and any full split automatically has at least two pieces because the word itself is not yet in the dictionary.",
+ "hints": [
+  "Ignore the list for a moment: given one word and a dictionary, how do you decide if it splits into dictionary words?",
+  "That is Word Break: ok[p] is true when some ok[q] is true and word[q:p] is in the dictionary. Use only words shorter than the current one as the dictionary.",
+  "Sort words by length; for each length group run the Word Break DP against the set of all shorter words, then add the group to the set. Return the matching words in input order. O(sum of L^2) substring checks (a trie makes the inner loop prefix-driven)."
+ ],
+ "pitfalls": [
+  "A word must not count itself as one of its parts; using only strictly shorter words guarantees two or more pieces.",
+  "Parts may repeat: \"aaa\" = a + a + a.",
+  "Keep the output in input order even though processing is by length.",
+  "Ignore empty strings; with them in the dictionary the DP would accept anything trivially."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

@@ -1,0 +1,16 @@
+{
+ "pattern": "greedy-exchange",
+ "why": "Give every task to the second intern first; moving task i to the first intern changes the total by reward_1[i] - reward_2[i], so the best k moves are simply the k largest differences.",
+ "hints": [
+  "Suppose the second intern starts with all n tasks. What happens to the total when you hand one task over to the first intern?",
+  "The change is exactly reward_1[i] - reward_2[i], independent of every other choice. You must make exactly k such moves, so pick the k largest gains, even if some are negative.",
+  "total = sum(reward_2) + sum of the k largest values of reward_1[i] - reward_2[i] (sort descending, or heapq.nlargest). O(n log n) time, O(n) space."
+ ],
+ "pitfalls": [
+  "The first intern must take exactly k tasks: when k is large you still add negative gains, you cannot skip them.",
+  "k = 0 means the answer is sum(reward_2); k = n means sum(reward_1).",
+  "Sorting the two reward arrays independently breaks the pairing between a task's two rewards; sort the differences instead."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

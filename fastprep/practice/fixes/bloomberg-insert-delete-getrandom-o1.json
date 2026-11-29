@@ -1,0 +1,17 @@
+{
+ "pattern": "design-data-structure",
+ "why": "A hash set gives O(1) insert/remove but no O(1) random access; an array gives random access but slow removal. Combining an array of values with a value -> index map, and removing by swapping with the last element, gets all three in O(1).",
+ "hints": [
+  "Which structure picks a uniformly random element in O(1), and which one tests membership in O(1)? Can you keep both in sync?",
+  "Store values in a dynamic array and their positions in a hash map. Removing from the middle of the array is the only slow part; fix that by moving the last element into the hole.",
+  "insert: if absent, append and record the index. remove: look up i, overwrite vals[i] with the last value, update its index, pop the end, delete x from the map. getRandom: vals[randrange(len)]. All average O(1)."
+ ],
+ "pitfalls": [
+  "When removing the last element itself, do not re-insert it into the map after the swap.",
+  "Duplicate insert returns \"false\" and must not append a second copy; removing a missing value returns \"false\".",
+  "Update the moved element's index in the map, or later removes delete the wrong slot.",
+  "Values can be negative; parse with int(), not by character checks."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

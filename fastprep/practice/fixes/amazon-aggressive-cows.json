@@ -1,0 +1,19 @@
+{
+ "statement": "<p>You are given the positions of <code>n</code> stalls on a line, <code>stalls</code> (distinct integers, in any order), and an integer <code>cows</code>. Place exactly <code>cows</code> cows, each in a different stall, so that the <b>minimum distance between any two cows is as large as possible</b>. Return that largest possible minimum distance.</p><p><b>Worked example:</b> <code>stalls = [1,2,4,8,9]</code>, <code>cows = 3</code>. Placing cows at 1, 4 and 8 gives gaps 3 and 4, so the minimum is 3. Asking for a minimum of 4 fails: from 1 the next stall at distance &ge; 4 is 8, and nothing is &ge; 4 beyond 8, so only two cows fit. The answer is <code>3</code>.</p>",
+ "constraints": "<ul><li><code>2 &le; n == stalls.length &le; 10^5</code></li><li><code>0 &le; stalls[i] &le; 10^9</code>, all distinct, not necessarily sorted</li><li><code>2 &le; cows &le; n</code></li></ul>",
+ "pattern": "binary-search-on-answer",
+ "why": "Feasibility is monotone in the distance: if cows can be placed at least d apart they can be placed at least d-1 apart, and a greedy left-to-right placement tests a given d in O(n), so binary search finds the largest feasible d.",
+ "hints": [
+  "Turn the question around: for a fixed distance d, can you decide whether cows can be placed at least d apart?",
+  "Sort the stalls and place greedily: the first cow in the first stall, each next cow in the first stall at least d past the previous cow. If that places all cows, d is feasible, and feasibility only gets easier as d shrinks.",
+  "Binary search d over [0, max - min], keeping the largest d where the greedy check succeeds. O(n log n) for the sort plus O(n log(range)) for the search."
+ ],
+ "pitfalls": [
+  "The stalls are not guaranteed sorted: sort before the greedy check.",
+  "Use the largest feasible d (upper-bound style binary search); an off-by-one returns d+1, which is infeasible.",
+  "With cows == n the answer is the smallest adjacent gap; with cows == 2 it is max - min.",
+  "Greedy must always place the first cow in the leftmost stall; skipping it can only hurt."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

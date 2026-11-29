@@ -1,0 +1,68 @@
+{
+ "problemId": "google-biggest-number-from-digits",
+ "generatedAt": "2026-11-30T01:14:48",
+ "from": "reference solution, verified 2026-11-30T01:14:03",
+ "rejected": 0,
+ "cases": [
+  {
+   "inputs": [
+    {
+     "name": "digits",
+     "type": "int[]",
+     "rawValue": "[3, 3, 4]"
+    }
+   ],
+   "expectedRaw": "334"
+  },
+  {
+   "inputs": [
+    {
+     "name": "digits",
+     "type": "int[]",
+     "rawValue": "[3, 9, 3, 4, 7, 9, 2]"
+    }
+   ],
+   "expectedRaw": "992"
+  },
+  {
+   "inputs": [
+    {
+     "name": "digits",
+     "type": "int[]",
+     "rawValue": "[2, 3, 3, 4, 9]"
+    }
+   ],
+   "expectedRaw": "349"
+  },
+  {
+   "inputs": [
+    {
+     "name": "digits",
+     "type": "int[]",
+     "rawValue": "[7, 3, 3, -9]"
+    }
+   ],
+   "expectedRaw": "733"
+  },
+  {
+   "inputs": [
+    {
+     "name": "digits",
+     "type": "int[]",
+     "rawValue": "[3, 3, 3, 9]"
+    }
+   ],
+   "expectedRaw": "339"
+  },
+  {
+   "inputs": [
+    {
+     "name": "digits",
+     "type": "int[]",
+     "rawValue": "[2, 7, 3, 4]"
+    }
+   ],
+   "expectedRaw": "734"
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "problemId": "bloomberg-design-underground-system",
+ "generatedAt": "2026-11-30T01:14:49",
+ "from": "reference solution, verified 2026-11-30T01:14:03",
+ "rejected": 10,
+ "cases": [
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[][]",
+     "rawValue": "[]"
+    }
+   ],
+   "expectedRaw": "[]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[][]",
+     "rawValue": "[[\"bc\", \"dog\", \"yz\"]]"
+    }
+   ],
+   "expectedRaw": "[]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[][]",
+     "rawValue": "[[\"0\", \"cat\"]]"
+    }
+   ],
+   "expectedRaw": "[]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[][]",
+     "rawValue": "[[\"red\", \"yz\"]]"
+    }
+   ],
+   "expectedRaw": "[]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[][]",
+     "rawValue": "[[\"cat\", \"b\", \"bc\", \"10\", \"blue\", \"b\"], [\"0\", \"bc\", \"ab\", \"10\", \"0\"], [\"x\", \"b\", \"1\", \"1\", \"0\"]]"
+    }
+   ],
+   "expectedRaw": "[]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[][]",
+     "rawValue": "[[\"0\", \"1\", \"10\"], [\"yz\"]]"
+    }
+   ],
+   "expectedRaw": "[]"
+  }
+ ]
+}

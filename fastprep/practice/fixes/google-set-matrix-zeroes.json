@@ -1,0 +1,17 @@
+{
+ "pattern": "matrix-traversal",
+ "why": "Which rows and columns to clear is just a set of row flags and column flags. To get O(1) extra space, store those flags inside the matrix itself in the first row and first column, with two extra booleans for whether that row and column were originally zero.",
+ "hints": [
+  "With O(m + n) extra space this is easy: remember which rows and columns contained a zero, then clear them. Where could you keep those m + n flags without extra memory?",
+  "Use matrix[i][0] as the flag for row i and matrix[0][j] as the flag for column j. Since the first row and column are themselves overwritten, record first whether they held a zero.",
+  "1) row0/col0 = whether row 0 / column 0 contain a zero. 2) For i, j &ge; 1 with a zero, set matrix[i][0] = matrix[0][j] = 0. 3) For i, j &ge; 1 zero the cell if its row or column marker is 0. 4) Finally clear row 0 and column 0 if flagged. O(mn) time, O(1) space."
+ ],
+ "pitfalls": [
+  "Zeroing cells during the first scan creates new zeros that wrongly spread; only original zeros count.",
+  "matrix[0][0] is shared by row 0 and column 0, which is why you need the two separate booleans.",
+  "Clear the first row and column last, after the inner cells have read their markers.",
+  "1 x n and m x 1 matrices: the marker row/column is the whole matrix; make sure the loops from index 1 do nothing harmful."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

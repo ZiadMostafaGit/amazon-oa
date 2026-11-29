@@ -1,0 +1,19 @@
+{
+ "statement": "<p>You are given an array <code>digits</code> of decimal digits (each 0 through 9). Choose <b>at most three</b> elements, not necessarily adjacent, keeping their original relative order. Concatenate the chosen digits and read the result as an integer. Return the largest integer you can form.</p><p>Leading zeros are allowed in the concatenation and simply do not count, so choosing <code>0,0,5</code> forms 5. If the array has fewer than three digits, you may use all of them.</p><p><b>Worked example:</b> <code>digits = [7,2,3,3,4,9]</code>. The first chosen digit must leave two digits after it, so it is the largest of <code>7,2,3,3</code>: 7. The second is the largest of <code>2,3,3,4</code> (leaving one after it): 4. The third is the largest after the 4: 9. Answer: <code>749</code>.</p>",
+ "constraints": "<ul><li><code>1 &le; digits.length &le; 10^5</code></li><li><code>0 &le; digits[i] &le; 9</code></li></ul>",
+ "pattern": "greedy",
+ "why": "With at least three digits a three-digit pick always beats a shorter one, and a larger leading digit beats anything after it, so pick each position greedily as the largest digit that still leaves enough digits to finish (equivalently, a tiny DP over best 1-, 2- and 3-digit values per prefix).",
+ "hints": [
+  "Is it ever better to choose fewer than three digits when three are available?",
+  "No: inserting any extra digit into a shorter pick never makes it smaller. And the hundreds digit dominates, so make it as large as possible while leaving two digits to its right.",
+  "Either pick greedily (largest digit in the allowed range, leftmost occurrence, then continue after it), or keep best1, best2, best3 for the prefix: best3 = max(best3, best2&middot;10 + d), best2 = max(best2, best1&middot;10 + d), best1 = max(best1, d). O(n) time, O(1) space."
+ ],
+ "pitfalls": [
+  "Relative order must be kept: [9,1,8] gives 918, not 981.",
+  "When the largest digit appears several times, take its leftmost occurrence so more digits remain to its right ([9,9,1,9] gives 999).",
+  "Fewer than three digits: use them all ([5] gives 5, [3,7] gives 37).",
+  "Zeros: [0,0,5] gives 5 and [0,0,0] gives 0."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

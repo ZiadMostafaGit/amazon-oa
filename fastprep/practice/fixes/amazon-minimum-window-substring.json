@@ -1,0 +1,19 @@
+{
+ "statement": "<p>Given non-empty strings <code>s</code> and <code>t</code>, return the shortest contiguous substring of <code>s</code> that contains every character of <code>t</code>, <b>including duplicates</b> (if <code>t</code> has two <code>'a'</code>, the window needs at least two <code>'a'</code>). Characters are case-sensitive.</p><p>If no such window exists, return the empty string <code>\"\"</code>. If several windows share the minimum length, return the one that <b>starts earliest</b>.</p><p><b>Worked example:</b> <code>s = \"ADOBECODEBANC\"</code>, <code>t = \"ABC\"</code>. The first valid window is <code>\"ADOBEC\"</code> (length 6). Sliding on, <code>\"CODEBA\"</code> and <code>\"BANC\"</code> also contain A, B and C; the shortest is <code>\"BANC\"</code> (length 4), so the answer is <code>\"BANC\"</code>. With <code>t = \"AA\"</code> and <code>s = \"A\"</code> the answer is <code>\"\"</code>.</p>",
+ "constraints": "<ul><li><code>1 &le; s.length, t.length &le; 10^5</code></li><li><code>s</code> and <code>t</code> consist of printable ASCII characters (case-sensitive)</li></ul>",
+ "pattern": "sliding-window",
+ "why": "The shortest valid window with a frequency map: a window is valid when it covers every character of t with multiplicity, and validity only improves as the window grows. Expand right until valid, then shrink left as far as it stays valid, recording the shortest; a 'missing' counter makes each validity check O(1).",
+ "hints": [
+  "Brute force checks every substring. If a window is valid, is every longer window with the same right end also valid?",
+  "Yes, so use two pointers. Keep need[c] from t and a counter of characters still missing. Move right, decrementing need; while nothing is missing, shrink from the left.",
+  "Before removing s[left], record the window if it is strictly shorter than the best so far (strict keeps the earliest start on ties). Removing s[left] increments need; if it becomes positive, missing++. O(|s| + |t|) time, O(alphabet) space."
+ ],
+ "pitfalls": [
+  "Multiplicity matters: t = \"AA\" needs two A's in the window.",
+  "Return \"\" when no window exists, including when t is longer than s.",
+  "Ties go to the earliest start: update the best only on a strictly shorter window.",
+  "Case-sensitive: 'a' does not satisfy 'A'."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

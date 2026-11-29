@@ -1,0 +1,17 @@
+{
+ "pattern": "intervals",
+ "why": "Deployable time is (union of allowed windows) minus (union of freeze windows): merge each list by sorting, subtract with a sweep, and merge again. Part 2 only adds a preprocessing step (shift by the offset modulo 10080, splitting at the week boundary) and a post-filter (clip to utc_now + lead, drop short windows, keep the first k).",
+ "hints": [
+  "Think of each window as a half-open interval [start, end). Which two interval operations turn the allowed and freeze lists into deployable time?",
+  "Union (sort by start, merge overlapping or touching intervals) and difference (walk each allowed block and cut out every freeze block that overlaps it). For Part 2 convert first: utc = (local - offset) mod 10080, and split an interval that runs past 10080 into [s,10080) and [0, rest).",
+  "Parse, convert, union allowed, union freeze, subtract, union again; then for Part 2 set start = max(start, utc_now + lead), keep windows with end - start &ge; min_continuous, sort by start and return the first k. O(m log m) for m rows."
+ ],
+ "pitfalls": [
+  "Half-open windows: [540,570) and [570,600) touch and form one continuous window; a freeze [570,585) leaves [540,570) and [585,600).",
+  "Converting to UTC subtracts the offset (local = UTC + offset): 540 at offset -480 becomes 1020.",
+  "Apply the minimum-duration check after clipping to the earliest permitted start, not before.",
+  "Part 2's first CSV row is the header utc_now,lead,min,k, not a window; return fewer than k windows when not enough survive."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

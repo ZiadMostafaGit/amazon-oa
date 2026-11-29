@@ -1,0 +1,17 @@
+{
+ "pattern": "numerical-stability",
+ "why": "Without projections, multi-head attention is plain nested loops over query rows, heads and keys; the only real trap is the softmax, which must subtract the maximum score before exponentiating to stay stable, plus exact six-decimal formatting.",
+ "hints": [
+  "Write out the shapes: one query row, one head, n key rows. What does that head produce, and how wide is it?",
+  "Head h uses columns [h*hd, (h+1)*hd) with hd = d/heads. Scores are dot products of the query slice with each key slice divided by sqrt(hd); softmax them and take the weighted sum of the value slices. Concatenate heads in order.",
+  "For each query, for each head: s_j = (q_h . k_j,h) / sqrt(hd); m = max(s); w_j = exp(s_j - m); out = sum_j w_j * v_j,h / sum_j w_j. Format each coordinate with '%.6f' and join by commas. O(Q * K * d) time."
+ ],
+ "pitfalls": [
+  "Scale by sqrt(d / heads), the head width, not sqrt(d).",
+  "Subtract the max score before exp: entries up to 100 with d = 40 give scores in the thousands, and exp overflows without the shift.",
+  "Each head slices the value matrix too; heads produce hd output coordinates each, concatenated in head order (example 2 gives two independent 1-D heads).",
+  "Format every coordinate to exactly six decimals (\"5.000000\", not \"5.0\" or \"5\"), comma-joined with no spaces, one string per query row."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

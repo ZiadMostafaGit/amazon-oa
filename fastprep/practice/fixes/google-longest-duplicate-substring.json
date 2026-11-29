@@ -1,0 +1,19 @@
+{
+ "statement": "<p>You are given a lowercase string <code>s</code>. A <b>duplicate substring</b> is a non-empty contiguous substring that occurs at least twice in <code>s</code>; the occurrences may overlap.</p><p>Return the <b>longest</b> duplicate substring. If several duplicates share the maximum length, return the <b>lexicographically smallest</b> one. If <code>s</code> has no duplicate substring, return the empty string <code>\"\"</code>.</p><p><b>Worked example:</b> <code>s = \"banana\"</code>. <code>\"ana\"</code> occurs at indices 1 and 3 (overlapping), and no substring of length 4 occurs twice, so the answer is <code>\"ana\"</code>. For <code>s = \"abcd\"</code> the answer is <code>\"\"</code>.</p>",
+ "constraints": "<ul><li><code>2 &le; s.length &le; 3 * 10^4</code></li><li><code>s</code> consists of lowercase English letters</li></ul>",
+ "pattern": "suffix-structures",
+ "why": "Every duplicate substring is a common prefix of two suffixes, and in a sorted suffix array the longest common prefix of any two suffixes is achieved by some adjacent pair. So the answer is the largest LCP between neighbours in the suffix array (binary search on length plus rolling hash is the alternative).",
+ "hints": [
+  "If a substring of length L appears twice, so does every shorter prefix of it. What does that monotonicity let you do with the length?",
+  "Either binary search the length L and test 'does any length-L substring repeat?' with a rolling hash, or note that a repeated substring is a common prefix of two suffixes, which in sorted suffix order are close together.",
+  "Build the suffix array (prefix doubling) and the LCP array (Kasai). The answer length is max LCP of adjacent suffixes; the first adjacent pair in sorted order with that LCP gives the lexicographically smallest answer. O(n log^2 n) to build, O(n) for LCP."
+ ],
+ "pitfalls": [
+  "Occurrences may overlap: \"aaaa\" gives \"aaa\".",
+  "No repeat at all returns \"\", not a single character.",
+  "With rolling hashes, verify candidate matches (or use double hashing) to avoid false positives from collisions.",
+  "Ties at the maximum length go to the lexicographically smallest substring, not the first occurrence."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

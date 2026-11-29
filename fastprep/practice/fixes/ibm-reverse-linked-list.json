@@ -1,0 +1,19 @@
+{
+ "statement": "<p>Given the <code>head</code> of a finite, acyclic singly linked list, reverse the order of its nodes and return the new head. An empty list stays empty. Values (including duplicates and negatives) are unchanged; only the links are reversed.</p><p><b>Worked example:</b> <code>head = [2,5,8]</code>. Point 2 at nothing, 5 at 2, and 8 at 5; node 8 is the new head, so following the links gives <code>[8,5,2]</code>. For <code>[]</code> return <code>[]</code>.</p>",
+ "constraints": "<ul><li>The list has between 0 and 5000 nodes.</li><li><code>-5000 &le; node value &le; 5000</code></li><li>The list is finite and has no cycle.</li></ul>",
+ "pattern": "linked-list",
+ "why": "Reversing a list is a pointer rewiring walk: keep the already-reversed prefix in prev, and for each node save its next, point it back at prev, and advance.",
+ "hints": [
+  "If you change node.next to point backwards, how do you still reach the rest of the list?",
+  "Save nxt = node.next before rewiring. Keep prev (head of the reversed part) and cur (head of the unreversed part).",
+  "Loop: nxt = cur.next; cur.next = prev; prev = cur; cur = nxt. Return prev. O(n) time, O(1) space (recursion would use O(n) stack)."
+ ],
+ "pitfalls": [
+  "Empty list: return None, not a crash on head.next.",
+  "Single node: it is its own reversal; its next must stay None.",
+  "Forgetting to save next before rewiring loses the rest of the list.",
+  "A recursive version can hit Python's recursion limit near 5000 nodes; iterate."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

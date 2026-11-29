@@ -9,7 +9,7 @@ vector<string> returnRecords(vector<string>& attempts) {
         in >> action >> user >> pwd;
         if (action == "register") {
             if (passwords.count(user)) {
-                out.push_back("Register Unsuccessfully");
+                out.push_back("Username already exists");
             } else {
                 passwords[user] = pwd;
                 out.push_back("Registered Successfully");
@@ -20,11 +20,11 @@ vector<string> returnRecords(vector<string>& attempts) {
                 loggedIn.insert(user);
                 out.push_back("Logged In Successfully");
             } else {
-                out.push_back("Login Unsuccessfully");
+                out.push_back("Login Unsuccessful");
             }
         } else {
             if (loggedIn.erase(user)) out.push_back("Logged Out Successfully");
-            else out.push_back("Logout Unsuccessfully");
+            else out.push_back("Logout Unsuccessful");
         }
     }
     return out;

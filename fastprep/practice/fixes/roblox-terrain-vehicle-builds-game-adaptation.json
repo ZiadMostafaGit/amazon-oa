@@ -1,0 +1,17 @@
+{
+ "pattern": "bit-manipulation",
+ "why": "Brute force is up to 8^16 builds, but only which required bits are covered so far matters, so a DP over the at most 2^10 OR-masks (one row at a time) counts the builds: ways[m | part] += ways[m].",
+ "hints": [
+  "Enumerating every build is up to 8^16. When you have chosen parts for the first few rows, what is the only thing about that partial build that affects the future?",
+  "Only the OR of its masks (in fact only its bits inside requiredMask). Count partial builds per mask: there are at most 1024 masks.",
+  "ways = {0: 1}; for each row, nxt[m | (part &amp; requiredMask)] += ways[m] for every mask m and part; answer ways[requiredMask]. O(rows &middot; choices &middot; 1024) time."
+ ],
+ "pitfalls": [
+  "Equal masks in one row are different choices and each counts: [[1,1]] with requiredMask 1 gives 2.",
+  "Zero rows: one empty build, which succeeds only if requiredMask is 0 ([] with 0 gives 1).",
+  "Extra bits outside requiredMask do not hurt; mask them off so they do not split the DP states.",
+  "The count can reach 8^16, beyond 32-bit; use 64-bit integers in typed languages."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

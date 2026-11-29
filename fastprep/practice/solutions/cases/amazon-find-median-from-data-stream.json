@@ -1,8 +1,8 @@
 {
  "problemId": "amazon-find-median-from-data-stream",
- "generatedAt": "2026-09-18T23:33:29",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 2,
+ "generatedAt": "2026-11-30T01:14:48",
+ "from": "reference solution, verified 2026-11-30T01:14:03",
+ "rejected": 0,
  "cases": [
   {
    "inputs": [
@@ -19,47 +19,47 @@
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"median\"], [\"median\"], [\"add\", \"1\"], [\"add\", \"9\"], [\"add\", \"5\"], [\"median\"], [\"median\"]]"
+     "rawValue": "[[\"add\", \"1000000000\"], [\"1000000000\", \"999999999\", \"1000000000\"], [\"add\", \"999999999\"]]"
     }
    ],
-   "expectedRaw": "[5.0, 5.0]"
+   "expectedRaw": "[]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"median\"], [\"add\", \"1\"], [\"median\"], [\"add\", \"9\"], [\"median\"]]"
+     "rawValue": "[[\"add\", \"999999999\"], [\"median\"], [\"add\", \"999999999\"], [\"add\", \"1000000000\"]]"
     }
    ],
-   "expectedRaw": "[1.0, 5.0]"
+   "expectedRaw": "[999999999.0]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"median\"], [\"add\", \"1\"], [\"add\", \"5\"], [\"5\", \"5\"], [\"median\"]]"
+     "rawValue": "[]"
     }
    ],
-   "expectedRaw": "[5.0]"
+   "expectedRaw": "[]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"add\", \"5\", \"add\"], [\"median\"], [\"add\", \"1\"], [\"median\"], [\"median\"], [\"add\", \"9\"]]"
+     "rawValue": "[[\"add\", \"1\"], [\"add\", \"5\"], [\"median\"], [\"median\"], [\"median\"]]"
     }
    ],
-   "expectedRaw": "[5.0, 3.0, 3.0]"
+   "expectedRaw": "[3.0, 3.0, 3.0]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"10\", \"0\", \"red\", \"1\", \"0\"]]"
+     "rawValue": "[[\"median\"], [\"median\"], [\"median\"], [\"add\", \"5\"], [\"add\", \"9\"]]"
     }
    ],
    "expectedRaw": "[]"

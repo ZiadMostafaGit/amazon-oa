@@ -1,0 +1,18 @@
+{
+ "statement": "<p>Given an integer array <code>nums</code>, return the length of its longest <b>strictly increasing subsequence</b>. A subsequence keeps the original order but may skip elements; strictly increasing means every element is larger than the one before it, so equal values cannot both be used.</p><p><b>Worked example:</b> <code>nums = [10,9,2,5,3,7,101,18]</code>. One longest choice is <code>2, 3, 7, 101</code> (or <code>2, 5, 7, 18</code>); no increasing subsequence of length 5 exists, so the answer is <code>4</code>. For <code>[7,7,7]</code> the answer is <code>1</code>.</p>",
+ "constraints": "<ul><li><code>0 &le; nums.length &le; 2500</code> (an O(n log n) solution handles much larger inputs)</li><li><code>-10^4 &le; nums[i] &le; 10^4</code></li><li>An empty array has answer <code>0</code></li></ul>",
+ "pattern": "lis",
+ "why": "This is the textbook longest increasing subsequence: either a DP where dp[i] is the best length ending at i, or the patience-sorting array of smallest tails that is updated by binary search.",
+ "hints": [
+  "For each index, what is the longest strictly increasing subsequence that ends exactly there, and how does it depend on earlier indices?",
+  "dp[i] = 1 + max(dp[j]) over j < i with nums[j] < nums[i] gives O(n^2). To go faster, keep tails[k] = the smallest possible last value of an increasing subsequence of length k+1; tails stays sorted.",
+  "For each x, find the first tail &ge; x with bisect_left: replace it, or append x if none exists. The answer is len(tails). O(n log n) time, O(n) space."
+ ],
+ "pitfalls": [
+  "Strictly increasing: duplicates like [7,7,7] give 1, so use bisect_left (bisect_right would count equal values).",
+  "tails is not itself a valid subsequence; only its length is meaningful.",
+  "Empty input returns 0; a single element returns 1."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

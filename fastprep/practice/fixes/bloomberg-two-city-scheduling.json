@@ -1,0 +1,17 @@
+{
+ "pattern": "greedy-exchange",
+ "why": "Pretend everyone flies to San Francisco, then choose ceil(n/2) people to switch to New York; switching candidate i changes the total by ny_i - sf_i, so take the ceil(n/2) smallest differences. An exchange argument shows any other choice can be improved by swapping.",
+ "hints": [
+  "Start from a baseline: what if everyone went to San Francisco? What does moving one person to New York cost you?",
+  "Moving candidate i to New York adds costs[i][0] - costs[i][1], which may be negative. The New York group is just the ceil(n/2) candidates with the smallest such deltas.",
+  "Sort by ny - sf, send the first ceil(n/2) to New York and the rest to San Francisco, and sum. O(n log n) time (or O(n) with quickselect)."
+ ],
+ "pitfalls": [
+  "With odd n, New York gets the extra person: ceil(n/2), i.e. (n + 1) // 2.",
+  "n = 1 must go to New York even if San Francisco is cheaper ([[7,3]] gives 7).",
+  "Greedily picking each candidate's cheaper city ignores the quota; sort by the difference, not by either cost.",
+  "Totals can reach 10^10, beyond 32-bit; fine in Python but use long elsewhere."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

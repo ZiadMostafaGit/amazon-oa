@@ -1,0 +1,17 @@
+{
+ "pattern": "unbounded-knapsack",
+ "why": "Every coin kind can be reused any number of times and you want the fewest coins for an exact total: unbounded knapsack minimising item count, best[a] = 1 + min over coins c of best[a - c].",
+ "hints": [
+  "Greedy (largest coin first) fails: with coins [1,3,4] and amount 6 it takes 4+1+1 while 3+3 is better. You must consider every possible last coin.",
+  "Let best[a] be the fewest coins for total a. The last coin is some c <= a, so best[a] = 1 + min(best[a - c]), with best[0] = 0.",
+  "Fill best[0..amount] left to right, using a sentinel like amount+1 for unreachable totals, and return -1 if best[amount] is still the sentinel. O(amount * coins) time, O(amount) space."
+ ],
+ "pitfalls": [
+  "amount = 0 answers 0, not -1.",
+  "Coins larger than amount (up to 2^31 - 1) must be skipped, never used as array offsets.",
+  "Keep 'unreachable' distinct from a real count so sentinel + 1 is never returned as an answer.",
+  "Duplicate values in coins are the same kind of coin; deduplicating is safe."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

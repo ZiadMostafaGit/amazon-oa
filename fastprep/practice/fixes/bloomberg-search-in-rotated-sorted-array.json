@@ -1,0 +1,18 @@
+{
+ "pattern": "search-rotated",
+ "why": "The classic rotated search: at every mid, at least one half [lo, mid] or [mid, hi] is sorted, and checking whether the target lies inside that sorted half tells you which half to keep.",
+ "hints": [
+  "A rotated array is not sorted, but cut it anywhere and one of the two pieces is.",
+  "If nums[lo] <= nums[mid], the left half is sorted: keep it if nums[lo] <= target < nums[mid], else go right. Otherwise the right half is sorted: keep it if nums[mid] < target <= nums[hi], else go left.",
+  "Standard lo <= hi loop returning mid on a hit, -1 at the end. O(log n). (Alternative: find the minimum's index first, then binary search the right run.)"
+ ],
+ "pitfalls": [
+  "Use <= in nums[lo] <= nums[mid]: when lo == mid the left half is one element and is sorted.",
+  "The range test must be strict on the side of mid (target < nums[mid]) since nums[mid] was already checked.",
+  "Single-element arrays ([1], target 0) and unrotated arrays must work: return -1 or the plain binary-search index."
+ ],
+ "constraints": "<ul><li>1 &lt;= nums.length &lt;= 10<sup>5</sup></li><li>-10<sup>9</sup> &lt;= nums[i], target &lt;= 10<sup>9</sup></li><li>All values are distinct.</li><li>nums is a strictly increasing array rotated at an unknown pivot (possibly not rotated at all).</li><li>Aim for O(log n) time.</li></ul>",
+ "by": "claude",
+ "at": "2026-11-30",
+ "statement": "<p>An array of <b>distinct</b> integers was sorted in strictly increasing order and then rotated at an unknown pivot (for example <code>[0,1,2,4,5,6,7]</code> may become <code>[4,5,6,7,0,1,2]</code>; it may also be left unrotated). Given this array <code>nums</code> and an integer <code>target</code>, return the index of <code>target</code> in <code>nums</code>, or <code>-1</code> if it does not appear. The solution must run in O(log n) time.</p><p><b>Worked example:</b> <code>nums = [4,5,6,7,0,1,2]</code>, <code>target = 0</code>. Start with <code>lo = 0, hi = 6, mid = 3</code> (value 7). <code>nums[0] = 4 &le; 7</code>, so the left half [4..7] is sorted, and 0 is not in [4, 7), so search right: <code>lo = 4</code>. Now <code>mid = 5</code> (value 1); the left half [0..1] is sorted and 0 lies in it, so <code>hi = 4</code>; <code>mid = 4</code> holds 0. Answer: <code>4</code>.</p>"
+}

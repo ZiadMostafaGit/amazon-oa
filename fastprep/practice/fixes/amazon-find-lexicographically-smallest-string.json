@@ -1,0 +1,19 @@
+{
+ "statement": "<p>Given a lowercase string <code>s</code> of length <code>n</code>, find the lexicographically smallest lowercase string <code>t</code> such that:</p><ul><li><code>t</code> has length <code>n</code>;</li><li><code>t</code> is strictly greater than <code>s</code>;</li><li>no two adjacent characters of <code>t</code> are equal.</li></ul><p>Return <code>t</code>, or the empty string <code>\"\"</code> if no such string exists (for example <code>s = \"z\"</code>). Note that <code>s</code> itself may contain equal adjacent characters.</p><p><b>Worked example:</b> <code>s = \"abbcd\"</code>. Any <code>t</code> keeping the prefix <code>\"abb\"</code> is invalid, so the longest prefix we can keep is <code>\"ab\"</code>. Raise position 2 from <code>b</code> to the smallest larger letter different from the previous <code>b</code>: <code>c</code>. Then fill the rest as small as possible while avoiding the previous letter: <code>a</code>, then <code>b</code>. Answer: <code>\"abcab\"</code>.</p>",
+ "constraints": "<ul><li><code>1 &le; s.length &le; 10^5</code></li><li><code>s</code> consists of lowercase English letters</li></ul>",
+ "pattern": "greedy",
+ "why": "The smallest string greater than s keeps the longest possible prefix of s, increases the next character by as little as possible, and makes the remainder as small as possible. The adjacency rule only limits which prefixes can be kept (they must already be valid) and which letters may follow the previous one.",
+ "hints": [
+  "To be just barely bigger than s, how much of s's beginning would you like to keep unchanged, and what should the part after the changed position look like?",
+  "Pick the rightmost position i where s[:i] has no equal neighbours and s[i] can be raised to some letter &gt; s[i] that differs from s[i-1]. Everything after i should be the smallest valid filler.",
+  "Compute p = length of the longest valid prefix of s. For i from min(p, n-1) down to 0, try letters s[i]+1..'z' skipping s[i-1]; at the first hit, fill positions i+1.. with 'a', or 'b' when the previous letter is 'a'. Return \"\" if nothing works. O(26n)."
+ ],
+ "pitfalls": [
+  "You cannot keep a prefix that already contains equal neighbours: in \"abbcd\" the change must happen at index 2 or earlier.",
+  "The raised letter must differ from the letter before it, but nothing after it constrains it, since the suffix is rebuilt.",
+  "If s is already valid you still need a strictly greater string: start from the last index.",
+  "No answer when no position can be raised (e.g. \"z\", \"zy\"): return \"\"."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

@@ -1,0 +1,17 @@
+{
+ "pattern": "sliding-window",
+ "why": "For start i, the shortest valid team ends at the first index where all talents have been seen. As i moves right that end can only move right too, so a two-pointer window with talent counts answers every start in one linear pass.",
+ "hints": [
+  "If the shortest valid team starting at i ends at index e, can the shortest valid team starting at i+1 end before e?",
+  "No: its window would also be inside the window for i, which was minimal. So both pointers only move forward: grow the right end until every talent is present, record the length, then drop the left student.",
+  "Keep count[talent] and distinct. For each i: while distinct &lt; talentsCount and j &lt; n, add talent[j++]. If distinct == talentsCount the answer is j - i, else -1 (and every later start is -1 too). Then remove talent[i]. O(n + talentsCount)."
+ ],
+ "pitfalls": [
+  "Once the right pointer reaches the end without covering all talents, every remaining start is -1.",
+  "When removing the left student, only decrement distinct if that talent's count drops to 0.",
+  "talentsCount may exceed the number of students, in which case every answer is -1.",
+  "Size the count array by talentsCount (up to 2&middot;10^5), not by the array length."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

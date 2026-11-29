@@ -11,7 +11,7 @@ class _Cell:
         self.duration = duration
 
     def is_spent(self, now):
-        return now - self.load_ts >= 2.0 * self.duration
+        return now - self.load_ts >= 2 * self.duration
 
     def is_charged(self, now):
         return now - self.load_ts < self.duration
@@ -112,13 +112,19 @@ class PowerCellBank:
         return out
 
 
+def _ms(x):
+    # Inputs have millisecond precision; integer milliseconds make the
+    # state thresholds (t < d, t < 2d) exact, with no float rounding.
+    return int(round(float(x) * 1000))
+
+
 def powerCellBank(numRacks: int, operations: List[List[str]]) -> List[List[str]]:
     bank = PowerCellBank(numRacks)
     result = []
     for op in operations:
         if op[0] == "load_cell":
-            ok = bank.load_cell(float(op[1]), op[2], float(op[3]))
+            ok = bank.load_cell(_ms(op[1]), op[2], _ms(op[3]))
             result.append(["true" if ok else "false"])
         else:
-            result.append(bank.discharge(float(op[1]), int(op[2])))
+            result.append(bank.discharge(_ms(op[1]), int(op[2])))
     return result

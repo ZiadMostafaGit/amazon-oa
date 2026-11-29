@@ -1,0 +1,68 @@
+{
+ "problemId": "amazon-find-lexicographically-smallest-string",
+ "generatedAt": "2026-11-30T01:14:49",
+ "from": "reference solution, verified 2026-11-30T01:14:03",
+ "rejected": 0,
+ "cases": [
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"abbbcd\""
+    }
+   ],
+   "expectedRaw": "\"abcaba\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"abbd\""
+    }
+   ],
+   "expectedRaw": "\"abca\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"1\""
+    }
+   ],
+   "expectedRaw": "\"2\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"abbcdd\""
+    }
+   ],
+   "expectedRaw": "\"abcaba\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"abbccd\""
+    }
+   ],
+   "expectedRaw": "\"abcaba\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"dog\""
+    }
+   ],
+   "expectedRaw": "\"doh\""
+  }
+ ]
+}

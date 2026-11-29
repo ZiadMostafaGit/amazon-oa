@@ -1813,3 +1813,62 @@ body.mocking .stuck, body.mocking .linkbtn.reveal, body.mocking .fixwhy, body.mo
 
 .modal-card.share{max-width:1100px}
 .share-img{display:block;max-width:100%;max-height:62vh;margin:8px auto 14px;border:1px solid var(--line);border-radius:8px}
+
+/* =====================================================================
+   The editor whenever the page is light: picked by data-theme="light" OR
+   by the system setting (html.is-light is set for both). Every token the
+   dark base theme paints white or near-white gets a dark colour here, so
+   nothing - brackets, punctuation, errors - vanishes on the white page.
+   ===================================================================== */
+:root.is-light .cm-s-material-darker.CodeMirror,
+:root.is-light .cm-s-material-darker .CodeMirror-gutters{background:#ffffff;color:#1f2328;border-color:#eaeef2}
+:root.is-light .cm-s-material-darker .CodeMirror-linenumber,
+:root.is-light .cm-s-material-darker .CodeMirror-guttermarker-subtle{color:#9198a1}
+:root.is-light .cm-s-material-darker .CodeMirror-guttermarker{color:#1f2328}
+:root.is-light .cm-s-material-darker .CodeMirror-cursor{border-left:2px solid #0d1117}
+:root.is-light .cm-s-material-darker .CodeMirror-activeline-background{background:#f6f8fa}
+:root.is-light .cm-s-material-darker div.CodeMirror-selected,
+:root.is-light .cm-s-material-darker.CodeMirror-focused div.CodeMirror-selected{background:#add6ff}
+:root.is-light .cm-s-material-darker .CodeMirror-line::selection,
+:root.is-light .cm-s-material-darker .CodeMirror-line > span::selection,
+:root.is-light .cm-s-material-darker .CodeMirror-line > span > span::selection{background:#add6ff}
+:root.is-light .cm-s-material-darker .cm-keyword{color:#0000ff}
+:root.is-light .cm-s-material-darker .cm-type,
+:root.is-light .cm-s-material-darker .cm-variable-3{color:#267f99}
+:root.is-light .cm-s-material-darker .cm-string{color:#a31515}
+:root.is-light .cm-s-material-darker .cm-string-2{color:#811f3f}
+:root.is-light .cm-s-material-darker .cm-number,
+:root.is-light .cm-s-material-darker .cm-atom{color:#098658}
+:root.is-light .cm-s-material-darker .cm-comment{color:#008000;font-style:normal}
+:root.is-light .cm-s-material-darker .cm-meta{color:#af00db}
+:root.is-light .cm-s-material-darker .cm-def{color:#795e26}
+:root.is-light .cm-s-material-darker .cm-builtin{color:#795e26}
+:root.is-light .cm-s-material-darker .cm-variable,
+:root.is-light .cm-s-material-darker .cm-variable-2,
+:root.is-light .cm-s-material-darker .cm-property{color:#001080}
+:root.is-light .cm-s-material-darker .cm-operator,
+:root.is-light .cm-s-material-darker .cm-bracket,
+:root.is-light .cm-s-material-darker .cm-punctuation,
+:root.is-light .cm-s-material-darker .cm-hr{color:#1f2328}
+:root.is-light .cm-s-material-darker .cm-tag{color:#800000}
+:root.is-light .cm-s-material-darker .cm-attribute{color:#e50000}
+:root.is-light .cm-s-material-darker .cm-qualifier{color:#267f99}
+:root.is-light .cm-s-material-darker .cm-link,
+:root.is-light .cm-s-material-darker .cm-header{color:#0451a5}
+:root.is-light .cm-s-material-darker .cm-error{color:#cf222e;background:#ffebe9}
+:root.is-light .cm-s-material-darker .CodeMirror-matchingbracket{color:#1f2328 !important;background:#d7e8ff;
+  outline:1px solid #b9d4f5;text-decoration:none}
+:root.is-light .cm-s-material-darker .CodeMirror-nonmatchingbracket{color:#cf222e !important;background:#ffebe9}
+:root.is-light .CodeMirror-hints{background:#ffffff;border-color:#d0d7de;box-shadow:0 8px 24px rgba(140,149,159,.25)}
+:root.is-light .CodeMirror-hint{color:#1f2328}
+:root.is-light li.CodeMirror-hint-active{background:#0969da;color:#ffffff}
+:root.is-light .CodeMirror-hint .hk{color:#57606a}
+:root.is-light li.CodeMirror-hint-active .hk{color:#dbeafe}
+
+/* interview priority badge */
+.tag.prio{font-variant-numeric:tabular-nums;font-weight:650}
+.tag.prio.p-top{color:var(--good)}
+.problem-head .tag.prio{color:var(--good)}
+.tag.prio.p-high{color:var(--good);opacity:.8}
+.tag.prio.p-mid{color:var(--ink-dim)}
+.tag.prio.p-low{color:var(--ink-faint)}

@@ -1,0 +1,98 @@
+{
+ "problemId": "amazon-word-search",
+ "generatedAt": "2026-11-30T01:14:46",
+ "from": "reference solution, verified 2026-11-30T01:14:03",
+ "rejected": 0,
+ "cases": [
+  {
+   "inputs": [
+    {
+     "name": "board",
+     "type": "char[][]",
+     "rawValue": "[[\"A\", \"D\", \"E\", \"E\"], [\"A\", \"D\", \"E\", \"E\"]]"
+    },
+    {
+     "name": "word",
+     "type": "String",
+     "rawValue": "\"S\""
+    }
+   ],
+   "expectedRaw": "false"
+  },
+  {
+   "inputs": [
+    {
+     "name": "board",
+     "type": "char[][]",
+     "rawValue": "[[\"A\", \"B\", \"C\", \"E\"], [\"S\", \"F\", \"C\", \"S\"], [\"A\", \"E\", \"E\"]]"
+    },
+    {
+     "name": "word",
+     "type": "String",
+     "rawValue": "\"E\""
+    }
+   ],
+   "expectedRaw": "true"
+  },
+  {
+   "inputs": [
+    {
+     "name": "board",
+     "type": "char[][]",
+     "rawValue": "[[\"S\", \"F\", \"C\", \"S\"], [\"S\", \"F\", \"C\", \"S\"], [\"A\", \"D\", \"E\", \"E\"], [\"S\", \"F\", \"C\", \"S\"]]"
+    },
+    {
+     "name": "word",
+     "type": "String",
+     "rawValue": "\"S\""
+    }
+   ],
+   "expectedRaw": "true"
+  },
+  {
+   "inputs": [
+    {
+     "name": "board",
+     "type": "char[][]",
+     "rawValue": "[[\"x\", \"c\"], [\"c\", \"c\", \"a\", \"b\", \"a\", \"c\", \"1\"]]"
+    },
+    {
+     "name": "word",
+     "type": "String",
+     "rawValue": "\"blue\""
+    }
+   ],
+   "expectedRaw": "false"
+  },
+  {
+   "inputs": [
+    {
+     "name": "board",
+     "type": "char[][]",
+     "rawValue": "[]"
+    },
+    {
+     "name": "word",
+     "type": "String",
+     "rawValue": "\"yz\""
+    }
+   ],
+   "expectedRaw": "false"
+  },
+  {
+   "inputs": [
+    {
+     "name": "board",
+     "type": "char[][]",
+     "rawValue": "[[\"A\", \"B\", \"C\", \"E\"], [\"S\", \"F\", \"C\", \"S\"]]"
+    },
+    {
+     "name": "word",
+     "type": "String",
+     "rawValue": "\"C\""
+    }
+   ],
+   "expectedRaw": "true"
+  }
+ ]
+}

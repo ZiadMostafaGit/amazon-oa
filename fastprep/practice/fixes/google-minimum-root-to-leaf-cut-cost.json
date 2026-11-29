@@ -1,0 +1,17 @@
+{
+ "pattern": "tree-dp",
+ "why": "Each child subtree is independent: for every child edge you either cut that edge or pay whatever it costs to cut all leaves below the child, so a post-order DP f(v) = sum over children of min(edgeCost, f(child)) solves it, with leaves forcing their parent edge.",
+ "hints": [
+  "Think about one child c of node v. What are the only two ways to make sure no leaf under c stays connected to v?",
+  "Either cut the edge v-c, or disconnect every leaf of c's subtree using edges below c. Define f(v) = cheapest way to separate v from all original leaves in its subtree using edges strictly below v; a leaf has f = infinity because nothing below it can be cut.",
+  "Post-order: f(leaf) = inf; f(v) = sum over present children c of min(cost(v,c), f(c)). Answer f(0), or 0 for an empty or root-only tree. O(n) time; use an explicit stack since a path-shaped tree is n deep."
+ ],
+ "pitfalls": [
+  "A leaf cannot be separated from below: f(leaf) must be infinity so the min picks its parent edge, not 0.",
+  "The root alone (or n = 0) returns 0 even though it is technically a leaf.",
+  "A chain (example 2) has one leaf; the answer is the cheapest edge on the path, 3, not the edge next to the leaf.",
+  "Recursive DFS on a degenerate tree with many nodes overflows Python's stack; iterate."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

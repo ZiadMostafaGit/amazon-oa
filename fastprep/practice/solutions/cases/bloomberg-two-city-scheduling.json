@@ -1,0 +1,68 @@
+{
+ "problemId": "bloomberg-two-city-scheduling",
+ "generatedAt": "2026-11-30T01:14:50",
+ "from": "reference solution, verified 2026-11-30T01:14:03",
+ "rejected": 0,
+ "cases": [
+  {
+   "inputs": [
+    {
+     "name": "costs",
+     "type": "int[][]",
+     "rawValue": "[[400, 50]]"
+    }
+   ],
+   "expectedRaw": "400"
+  },
+  {
+   "inputs": [
+    {
+     "name": "costs",
+     "type": "int[][]",
+     "rawValue": "[[7, 3], [5, 0], [7, 3]]"
+    }
+   ],
+   "expectedRaw": "14"
+  },
+  {
+   "inputs": [
+    {
+     "name": "costs",
+     "type": "int[][]",
+     "rawValue": "[[400, 50], [30, 200], [10, 20], [30, 20]]"
+    }
+   ],
+   "expectedRaw": "110"
+  },
+  {
+   "inputs": [
+    {
+     "name": "costs",
+     "type": "int[][]",
+     "rawValue": "[[400, 50], [10, 20]]"
+    }
+   ],
+   "expectedRaw": "60"
+  },
+  {
+   "inputs": [
+    {
+     "name": "costs",
+     "type": "int[][]",
+     "rawValue": "[[30, 200], [10, 30], [30, 200], [400, 50], [400, 50], [30, 20]]"
+    }
+   ],
+   "expectedRaw": "190"
+  },
+  {
+   "inputs": [
+    {
+     "name": "costs",
+     "type": "int[][]",
+     "rawValue": "[[10, 20], [30, 20], [400, 50], [30, 20]]"
+    }
+   ],
+   "expectedRaw": "110"
+  }
+ ]
+}

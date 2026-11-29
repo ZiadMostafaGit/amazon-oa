@@ -1,0 +1,17 @@
+{
+ "pattern": "parsing",
+ "why": "There is no algorithmic trick: split the CSV, trim fields, and run four ordered checks per row where the first failure wins. The only computation is the Part 4 set overlap of normalised name tokens; the challenge is following every rule exactly.",
+ "hints": [
+  "Write one function per check and run them in order on each row, stopping at the first failure. How do you split the input into rows and fields?",
+  "Skip the header line, drop trailing empty lines, split each row on commas and strip every field. Part 1 fails when a field is missing or empty; Part 2 checks 5 &le; len(full descriptor) &le; 31; Part 3 compares the descriptor case-insensitively to the blocklist by exact equality.",
+  "Part 4: uppercase each name, split on non-alphanumerics, drop the ignored legal words, and make sets A and B; they match when both are non-empty and 2&middot;|A &cap; B| &ge; min(|A|, |B|). Format \"VERIFIED: name | OK\" or \"NOT VERIFIED: name | CODE\". O(total input length)."
+ ],
+ "pitfalls": [
+  "The blocklist is exact equality after trimming and case-folding: \"RETAIL GOODS\" is not generic.",
+  "The half threshold is inclusive: 2 shared tokens out of a smaller set of 4 passes.",
+  "Trailing empty lines are ignored, but an empty interior row is validated and fails with MISSING_FIELD.",
+  "Tokens are distinct and \"Inc.\" normalises to INC, which is ignored; a name made only of ignored words gives an empty set and NAME_MISMATCH."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

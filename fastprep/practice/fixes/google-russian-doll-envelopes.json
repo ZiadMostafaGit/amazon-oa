@@ -1,0 +1,18 @@
+{
+ "statement": "<p>You are given an array <code>envelopes</code> where <code>envelopes[i] = [width, height]</code>. One envelope fits inside another only if <b>both</b> its width and its height are strictly smaller. Envelopes may not be rotated. Return the maximum number of envelopes you can nest inside one another (a single envelope counts as 1).</p><p><b>Worked example:</b> <code>envelopes = [[4,6],[2,3],[4,8],[3,5],[9,9]]</code>. The chain <code>[2,3] &rarr; [3,5] &rarr; [4,6] &rarr; [9,9]</code> nests 4 envelopes. <code>[4,8]</code> cannot join <code>[4,6]</code> because their widths are equal, so the answer is <code>4</code>.</p><p><i>Follow-up asked in interviews (not judged):</i> what changes if an envelope may be turned 90 degrees? (Normalise each to [min, max] first.)</p>",
+ "constraints": "<ul><li><code>1 &le; envelopes.length &le; 10^5</code></li><li><code>1 &le; width, height &le; 10^5</code></li><li>Bounds are not stated by the source; these are the standard LeetCode 354 bounds, so an O(n log n) solution is expected.</li></ul>",
+ "pattern": "lis",
+ "why": "Once envelopes are sorted by width, a nesting chain is a strictly increasing subsequence of heights. Sorting equal widths by height descending stops two same-width envelopes from both entering the chain, so the answer is exactly the LIS of the heights.",
+ "hints": [
+  "If you sort by width, what does a valid chain look like in the sorted order?",
+  "It is a strictly increasing subsequence of heights, except that equal widths cannot both be used. Sort equal widths by height descending so their heights can never increase within the group.",
+  "Sort by (width asc, height desc), then run the O(n log n) LIS with bisect_left on a 'tails' array. O(n log n) time, O(n) space; the O(n^2) DP is too slow for 10^5."
+ ],
+ "pitfalls": [
+  "Equal widths must not nest: sorting heights ascending within equal widths overcounts ([4,6],[4,8] would chain).",
+  "Strictly larger is required, so use bisect_left (not bisect_right) to keep equal heights from extending the chain.",
+  "Duplicate envelopes such as [3,3],[3,3] nest only once."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

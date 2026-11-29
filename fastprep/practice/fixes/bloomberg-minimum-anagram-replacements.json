@@ -1,0 +1,18 @@
+{
+ "statement": "<p>You are given two strings <code>first</code> and <code>second</code> of lowercase English letters. In one move you may replace any single character of <code>first</code> with any other lowercase letter. Return the minimum number of characters of <code>first</code> that must be replaced so that <code>first</code> becomes an anagram of <code>second</code> (the same letters with the same counts, in any order). If the strings have different lengths, no number of replacements can work, so return <code>-1</code>.</p><p><b>Worked example:</b> <code>first = \"bab\"</code>, <code>second = \"aba\"</code>. <code>first</code> has a:1, b:2 and <code>second</code> has a:2, b:1. <code>first</code> has one b too many and one a too few, so replacing one <code>b</code> with <code>a</code> gives <code>\"aab\"</code>, an anagram of <code>\"aba\"</code>. Answer: <code>1</code>.</p>",
+ "constraints": "<ul><li><code>0 &le; first.length, second.length &le; 10^5</code></li><li>Both strings contain only lowercase English letters.</li><li>Return <code>-1</code> when the lengths differ.</li></ul>",
+ "pattern": "frequency-counting",
+ "why": "Order does not matter for an anagram, only letter counts. Each replacement turns one surplus letter of first into one missing letter, so the answer is the total surplus.",
+ "hints": [
+  "Does the position of a letter matter for being an anagram, or only how many times it appears?",
+  "Count the 26 letters in each string. Wherever first has more copies of a letter than second, those extra copies must be replaced; nothing else does.",
+  "If lengths differ return -1; otherwise return sum over letters of max(0, countFirst[c] - countSecond[c]). One pass to count, O(n) time, O(1) extra space."
+ ],
+ "pitfalls": [
+  "Different lengths return -1 before counting anything.",
+  "Do not sum the absolute differences: that counts each replacement twice (once as surplus, once as deficit). Sum only the positive side, or half of the absolute total.",
+  "Strings that are already anagrams (including two empty strings) need 0 replacements."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

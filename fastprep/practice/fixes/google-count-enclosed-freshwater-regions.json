@@ -1,0 +1,19 @@
+{
+ "statement": "<p>You are given a rectangular grid <code>grid</code> where <code>1</code> is land and <code>0</code> is freshwater. Freshwater cells that touch horizontally or vertically (not diagonally) belong to the same region. A region is <b>enclosed</b> when none of its cells lies on the outer border of the grid, so it is completely surrounded by land. Return the number of enclosed freshwater regions.</p><p><b>Worked example:</b> <code>grid = [[1,1,1,1,1],[1,0,0,1,1],[1,0,1,0,1],[1,1,1,1,1]]</code>. The zeros at (1,1), (1,2) and (2,1) form one region and the zero at (2,3) forms another. Neither touches the border, so the answer is <code>2</code>. A region containing any border cell would not be counted.</p>",
+ "constraints": "<ul><li>The source gives no numeric bounds; reasonable practice bounds:</li><li><code>1 &le; rows, cols &le; 100</code>; every row has the same length</li><li><code>grid[r][c]</code> is <code>0</code> or <code>1</code></li></ul>",
+ "pattern": "flood-fill",
+ "why": "Regions are connected components of 0-cells, found by flood fill; a component is counted only if the fill never reaches the border, which is the closed-island variant of counting islands.",
+ "hints": [
+  "How would you count all freshwater regions, ignoring the 'enclosed' rule?",
+  "Flood-fill each unvisited 0 with BFS/DFS over its four neighbours. While filling, note whether any cell of the region is on the border row/column.",
+  "For every unvisited 0 start a BFS, mark cells as seen, set closed = False if any cell has r in {0, R-1} or c in {0, C-1}; finish the whole fill before deciding, then count it if closed. O(R*C) time and space. (Alternative: first flood-fill from all border zeros to erase them, then count the remaining regions.)"
+ ],
+ "pitfalls": [
+  "Do not stop the flood fill as soon as you hit the border: the rest of the region must still be marked visited or it will be counted later as a separate region.",
+  "Only four-directional adjacency connects water; diagonal zeros are separate regions.",
+  "A single-row or single-column grid has every cell on the border, so the answer is 0.",
+  "Recursive DFS on a 100x100 all-water grid can exceed Python's recursion limit; use an explicit stack or queue."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

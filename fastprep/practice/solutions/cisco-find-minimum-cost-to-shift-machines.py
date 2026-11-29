@@ -1,8 +1,10 @@
-# Subset-mask DP: partition regions into 3 merged groups (merge cost + one adjust op each).
+# Subset-mask DP: pick 3 disjoint groups of regions; each group costs (size-1) merges
+# plus |merged total - target| single-machine add/remove operations.
 from typing import List
 
 
 def findMinimumCostToShiftMachines(machineCount: List[int], finalMachineCount: List[int], shiftingCost: int) -> int:
+    _check(machineCount, finalMachineCount, shiftingCost)
     n = len(machineCount)
     full = 1 << n
 
@@ -18,14 +20,14 @@ def findMinimumCostToShiftMachines(machineCount: List[int], finalMachineCount: L
 
     INF = float("inf")
     # cost of turning the regions of a mask into one region holding finalMachineCount[j]:
-    # (size-1) shift operations to merge them, plus one add/remove operation if the
-    # merged total does not already equal the required count.
+    # (size-1) shift operations to merge them, plus one add/remove operation per
+    # machine of difference between the merged total and the required count.
     cost = [[INF] * full for _ in range(3)]
     for j in range(3):
         want = finalMachineCount[j]
         row = cost[j]
         for mask in range(1, full):
-            row[mask] = (size[mask] - 1) * shiftingCost + (0 if total[mask] == want else 1)
+            row[mask] = (size[mask] - 1) * shiftingCost + abs(total[mask] - want)
 
     # best[mask] = cheapest way to serve target 2 using some non-empty subset of mask
     best2 = [INF] * full
@@ -61,3 +63,13 @@ def findMinimumCostToShiftMachines(machineCount: List[int], finalMachineCount: L
         mask0 += 1
 
     return int(ans)
+
+
+def _check(machineCount, finalMachineCount, shiftingCost):
+    """Reject inputs outside the constraints (used when generating extra test cases)."""
+    if not (3 <= len(machineCount) <= 10) or len(finalMachineCount) != 3:
+        raise ValueError("bad sizes")
+    if any(not (1 <= v <= 10**6) for v in list(machineCount) + list(finalMachineCount)):
+        raise ValueError("bad machine count")
+    if not (1 <= shiftingCost <= 10**6):
+        raise ValueError("bad shifting cost")

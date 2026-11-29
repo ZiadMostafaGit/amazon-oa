@@ -9,9 +9,9 @@
   "pitfalls": [
     "Logging in an already logged-in user fails, even with the right password.",
     "Passwords are case-sensitive: \"1adam1\" is not \"1Adam1\".",
-    "Copy the exact messages: \"Register Unsuccessfully\" and \"Login Unsuccessfully\" are not grammatical but must match.",
-    "Logout of a registered but not logged-in user fails."
+    "Logout of a registered but not logged-in user fails.",
+    "Copy the exact messages: a duplicate register returns \"Username already exists\", and failures are \"Login Unsuccessful\" / \"Logout Unsuccessful\"."
   ],
   "by": "claude",
-  "at": "2026-11-06"
+  "at": "2026-11-30"
 }

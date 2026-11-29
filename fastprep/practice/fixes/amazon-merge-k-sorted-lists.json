@@ -1,0 +1,18 @@
+{
+ "pitfalls": [
+  "Empty input (no lists) and lists that are all empty both return an empty result.",
+  "Equal values across lists: break heap ties with the list index so the heap never has to compare nodes or lists.",
+  "Merging lists one after another into an accumulator is O(N k), too slow for k = 10^4."
+ ],
+ "statement": "<p>You are given an array <code>lists</code> of <code>k</code> linked-list heads; each linked list is sorted in ascending order (some may be empty). Merge all of them into one ascending linked list and return its head. Return an empty list when there are no nodes at all.</p><p><b>Worked example:</b> <code>lists = [[1,4,5],[1,3,4],[2,6]]</code>. The heads are 1, 1, 2; take a 1, then the other 1, then 2, then 3, and so on, always taking the smallest current head. Result: <code>[1,1,2,3,4,4,5,6]</code>. For <code>lists = []</code> or <code>[[]]</code> the result is <code>[]</code>.</p>",
+ "constraints": "<ul><li><code>0 &le; k &le; 10^4</code></li><li><code>0 &le; lists[i].length &le; 500</code>, total nodes &le; 10^4</li><li><code>-10^4 &le; node value &le; 10^4</code></li><li>Each list is sorted in ascending order.</li></ul>",
+ "pattern": "k-way-merge",
+ "why": "The next value of the merged output is always the smallest of the k current heads, so a min-heap holding one head per list yields the merge in sorted order with O(log k) work per element.",
+ "hints": [
+  "At any moment, which values are candidates for the next element of the merged output?",
+  "Only the current head of each list. Keep those k heads in a min-heap keyed by value; pop the smallest, then push the next element from the same list.",
+  "Heap entries (value, list index, next pointer/position) so ties never compare nodes. O(N log k) time for N total elements, O(k) extra space. Pairwise divide-and-conquer merging has the same bound."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

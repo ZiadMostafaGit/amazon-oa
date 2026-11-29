@@ -1,0 +1,19 @@
+{
+ "statement": "<p>Given a non-empty string <code>s</code> of lowercase letters (up to 200,000 characters), return its longest palindromic <b>substring</b>. A single character is a palindrome. If several longest answers exist, return the <b>leftmost</b> one. The input size requires a linear-time algorithm.</p><p><b>Worked example:</b> <code>s = \"babad\"</code>. <code>\"bab\"</code> and <code>\"aba\"</code> both have length 3, the maximum; <code>\"bab\"</code> starts first, so return <code>\"bab\"</code>. For <code>s = \"cbbd\"</code> the answer is <code>\"bb\"</code>.</p>",
+ "constraints": "<ul><li><code>1 &le; s.length &le; 2 &middot; 10^5</code></li><li><code>s</code> consists of lowercase English letters</li><li>Target O(n) time</li><li>Ties: return the leftmost longest palindrome</li></ul>",
+ "pattern": "palindromes",
+ "why": "Expanding around every center is O(n^2) on strings like \"aaaa...\"; Manacher's algorithm reuses the mirror image of radii already computed inside the rightmost known palindrome, so every center is settled in amortised O(1).",
+ "hints": [
+  "Expand-around-center is quadratic on \"aaaa...a\". Inside a big palindrome, what do you already know about the radius at position i from its mirror position?",
+  "Interleave separators (\"#a#b#a#\") so every palindrome has odd length. Keep the center c and right edge r of the rightmost palindrome; for i < r start the radius at min(r - i, p[2c - i]) and only expand beyond r.",
+  "Run Manacher to fill p[i] (radius in the transformed string equals the palindrome length in s, start = (i - p[i]) / 2). Pick the max length, breaking ties by smallest start. Each expansion pushes r right, so O(n) total time and O(n) space."
+ ],
+ "pitfalls": [
+  "All-same strings (\"aaaa...\" of length 2*10^5) make center expansion O(n^2) and time out.",
+  "Ties must return the leftmost: \"babad\" -> \"bab\". Compare starts explicitly when lengths are equal.",
+  "Even-length palindromes (\"cbbd\" -> \"bb\"): the separator trick handles them; without it you need two passes.",
+  "Off-by-one when mapping a transformed index back to s: use sentinels (^ and $) to avoid bounds checks."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

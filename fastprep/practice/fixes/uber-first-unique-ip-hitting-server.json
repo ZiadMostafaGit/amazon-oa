@@ -1,0 +1,17 @@
+{
+ "pattern": "design-data-structure",
+ "why": "First Unique Number on a stream: a count map tells whether an IP is still unique, and an insertion-ordered set of the currently unique IPs keeps the earliest one at the front, so both operations are O(1).",
+ "hints": [
+  "Scanning all IPs on every FIRST_UNIQUE query is far too slow for 10^7 events. What has to be ready at the moment of the query?",
+  "The answer is the oldest IP among those seen exactly once. Keep them in arrival order in a structure that also supports O(1) deletion when an IP becomes a duplicate.",
+  "count: ip -> hits; unique: insertion-ordered dict (or a doubly linked list plus map). ADD: on the first hit insert into unique, on the second hit delete it. FIRST_UNIQUE: the first key of unique, or \"\". O(1) per operation, O(distinct IPs) space."
+ ],
+ "pitfalls": [
+  "An IP seen a third time must not come back: only the transition from 1 to 2 hits removes it, and it is never re-added.",
+  "Return the empty string when no unique IP exists.",
+  "A queue with lazy popping also works, but must skip IPs whose count is now above 1 at query time.",
+  "Treat IPs as opaque strings; do not parse or validate them."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

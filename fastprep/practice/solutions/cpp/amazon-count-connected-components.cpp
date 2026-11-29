@@ -22,3 +22,6 @@ int countConnectedComponents(int n, vector<vector<int>>& edges) {
     }
     return components;
 }
+
+// the bank renamed the entry point
+int solve(int n, vector<vector<int>>& edges) { return countConnectedComponents(n, edges); }

@@ -1,0 +1,98 @@
+{
+ "problemId": "bloomberg-currency-conversion-rate",
+ "generatedAt": "2026-11-30T01:14:48",
+ "from": "reference solution, verified 2026-11-30T01:14:03",
+ "rejected": 27,
+ "cases": [
+  {
+   "inputs": [
+    {
+     "name": "rates",
+     "type": "String[][]",
+     "rawValue": "[[\"USD\", \"JPY\", \"110\"], [\"USD\", \"AUD\", \"1.45\"], [\"JPY\", \"GBP\", \"0.0070\"], [\"USD\", \"AUD\", \"1.45\"], [\"USD\", \"AUD\", \"1.45\"]]"
+    },
+    {
+     "name": "query",
+     "type": "String[]",
+     "rawValue": "[\"GBP\", \"AUD\"]"
+    }
+   ],
+   "expectedRaw": "\"1.88\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "rates",
+     "type": "String[][]",
+     "rawValue": "[[\"USD\", \"JPY\", \"110\"], [\"USD\", \"AUD\", \"1.45\"]]"
+    },
+    {
+     "name": "query",
+     "type": "String[]",
+     "rawValue": "[\"JPY\", \"AUD\"]"
+    }
+   ],
+   "expectedRaw": "\"0.01\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "rates",
+     "type": "String[][]",
+     "rawValue": "[[\"USD\", \"JPY\", \"110\"], [\"USD\", \"AUD\", \"1.45\"], [\"JPY\", \"GBP\", \"0.0070\"], [\"JPY\", \"GBP\", \"0.0070\"]]"
+    },
+    {
+     "name": "query",
+     "type": "String[]",
+     "rawValue": "[\"GBP\", \"AUD\"]"
+    }
+   ],
+   "expectedRaw": "\"1.88\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "rates",
+     "type": "String[][]",
+     "rawValue": "[[\"CAD\", \"EUR\", \"0.70\"]]"
+    },
+    {
+     "name": "query",
+     "type": "String[]",
+     "rawValue": "[\"USD\", \"USD\"]"
+    }
+   ],
+   "expectedRaw": "\"1.00\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "rates",
+     "type": "String[][]",
+     "rawValue": "[[\"USD\", \"JPY\", \"110\"], [\"USD\", \"JPY\", \"110\"], [\"USD\", \"AUD\", \"1.45\"], [\"USD\", \"JPY\", \"110\"]]"
+    },
+    {
+     "name": "query",
+     "type": "String[]",
+     "rawValue": "[\"GBP\", \"0.0070\"]"
+    }
+   ],
+   "expectedRaw": "\"-1.00\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "rates",
+     "type": "String[][]",
+     "rawValue": "[[\"USD\", \"JPY\", \"110\"], [\"USD\", \"AUD\", \"110\"], [\"JPY\", \"GBP\", \"0.0070\"]]"
+    },
+    {
+     "name": "query",
+     "type": "String[]",
+     "rawValue": "[\"110\", \"AUD\"]"
+    }
+   ],
+   "expectedRaw": "\"-1.00\""
+  }
+ ]
+}

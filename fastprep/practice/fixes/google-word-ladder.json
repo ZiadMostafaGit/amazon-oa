@@ -1,0 +1,19 @@
+{
+ "pattern": "bfs",
+ "why": "Treat each word as a node and connect words that differ in exactly one letter; every edge costs one step, so the shortest ladder is the BFS distance from beginWord to endWord in that implicit graph.",
+ "hints": [
+  "Think of every word as a node in a graph. Which pairs of words share an edge, and what does the shortest ladder correspond to?",
+  "All edges have the same cost, so breadth-first search from beginWord finds the fewest words. Generate neighbours by changing one position to each of the 26 letters instead of comparing every pair of words.",
+  "Put wordList in a set (return 0 if endWord is missing). BFS with (word, length) starting at (beginWord, 1); for each position and letter build the candidate, and if it is in the set, remove it (marks visited) and enqueue with length + 1. Return the length when endWord is popped. O(N * L * 26) time, O(N * L) space."
+ ],
+ "by": "claude",
+ "at": "2026-11-30",
+ "statement": "<p>A <b>transformation sequence</b> from <code>beginWord</code> to <code>endWord</code> is a list of words <code>beginWord -&gt; s1 -&gt; s2 -&gt; ... -&gt; endWord</code> in which consecutive words differ in exactly one letter, and every word after <code>beginWord</code> (including <code>endWord</code>) appears in <code>wordList</code>. <code>beginWord</code> itself does not need to be in the list.</p><p>Given two distinct words <code>beginWord</code> and <code>endWord</code> and the list <code>wordList</code>, return the <b>number of words</b> in the shortest transformation sequence (counting both ends), or <code>0</code> if none exists.</p><p><b>Worked example:</b> <code>beginWord = \"hit\"</code>, <code>endWord = \"cog\"</code>, <code>wordList = [\"hot\",\"dot\",\"dog\",\"lot\",\"log\",\"cog\"]</code>. One shortest sequence is <code>hit -&gt; hot -&gt; dot -&gt; dog -&gt; cog</code>, which has 5 words, so the answer is <code>5</code>. Without <code>\"cog\"</code> in the list the answer would be <code>0</code>.</p>",
+ "constraints": "<ul><li><code>1 &le; beginWord.length &le; 10</code></li><li><code>endWord.length == beginWord.length</code> and every word in <code>wordList</code> has that length</li><li><code>1 &le; wordList.length &le; 5000</code></li><li>All words are lowercase English letters; <code>beginWord != endWord</code></li></ul>",
+ "pitfalls": [
+  "endWord missing from wordList: return 0 immediately.",
+  "The count includes both endpoints: hit -> hot -> dot -> dog -> cog is 5, not 4.",
+  "beginWord need not be in wordList, and if it is, it must not be revisited.",
+  "Comparing every pair of words is O(N^2 * L) and slow for N = 5000; generate the 26 * L one-letter variants instead."
+ ]
+}

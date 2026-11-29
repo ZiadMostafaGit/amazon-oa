@@ -1,0 +1,19 @@
+{
+ "statement": "<p>You are given the running intervals of processes, <code>intervals[i] = [start_i, end_i]</code> with <code>start_i &le; end_i</code>. Both ends are <b>inclusive</b>: a process is running at every time <code>t</code> with <code>start_i &le; t &le; end_i</code>. Return the maximum number of processes running at the same time.</p><p>Because ends are inclusive, two intervals that only touch, such as <code>[1,3]</code> and <code>[3,6]</code>, are both running at time 3.</p><p><b>Worked example:</b> <code>intervals = [[1,3],[2,5],[3,6]]</code>. At time 2, two processes run; at time 3, all three run (<code>[1,3]</code> ends there and <code>[3,6]</code> starts there). The answer is <code>3</code>.</p>",
+ "constraints": "<ul><li><code>1 &le; intervals.length &le; 10^5</code></li><li><code>0 &le; start_i &le; end_i &le; 10^9</code></li><li>Both endpoints are inclusive</li></ul>",
+ "pattern": "sweep-line",
+ "why": "Each process adds 1 to the running count over [start, end]; the answer is the peak of that count. Turn intervals into start and end events, sort them, and sweep, ordering starts before ends at equal times because ends are inclusive. This is Meeting Rooms II with closed intervals.",
+ "hints": [
+  "Picture a counter that goes up when a process starts and down when it stops. When does the counter peak?",
+  "Make 2n events, (start, +1) and (end, -1), and sort by time. At the same time, a start must be counted before an end, since an interval ending at t is still running at t.",
+  "Sort events by (time, starts first), sweep keeping a running count and its maximum. O(n log n) time, O(n) space. Equivalent: put the -1 at end + 1."
+ ],
+ "pitfalls": [
+  "Touching intervals overlap: [1,3] and [3,6] give 2, so process starts before ends at a tie.",
+  "A zero-length process [5,5] still counts at time 5.",
+  "Unsorted input: sort the events, not just the intervals by start.",
+  "Identical intervals each count separately."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

@@ -1,0 +1,17 @@
+{
+ "pattern": "stack",
+ "why": "Only a left-mover arriving after right-movers can collide, and it hits the most recent surviving right-mover first, which is last-in first-out: keep survivors on a stack and let each new left-mover fight the top until it dies or no right-mover remains.",
+ "hints": [
+  "Which pairs can collide at all? Think about the direction of the left asteroid and the right asteroid in the pair.",
+  "Only a positive asteroid followed (later in the array) by a negative one. Scan left to right keeping survivors; a new negative asteroid meets the nearest surviving positive one first.",
+  "Stack: while the incoming asteroid is negative and the top is positive, pop smaller tops, pop and stop on a tie, or stop if the top is bigger; push it if it survived. Each asteroid is pushed and popped at most once: O(n)."
+ ],
+ "pitfalls": [
+  "Equal sizes destroy both asteroids ([8,-8] gives []).",
+  "A negative followed by a positive ([-2, 3]) never collides.",
+  "One left-mover can destroy several right-movers in a row ([1,2,3,-10] gives [-10]).",
+  "Left-movers at the start with nothing to their left survive."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

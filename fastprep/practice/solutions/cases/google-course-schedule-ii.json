@@ -1,0 +1,98 @@
+{
+ "problemId": "google-course-schedule-ii",
+ "generatedAt": "2026-11-30T01:14:48",
+ "from": "reference solution, verified 2026-11-30T01:14:03",
+ "rejected": 23,
+ "cases": [
+  {
+   "inputs": [
+    {
+     "name": "numCourses",
+     "type": "int",
+     "rawValue": "3"
+    },
+    {
+     "name": "prerequisites",
+     "type": "int[][]",
+     "rawValue": "[[1, 0], [1, 0]]"
+    }
+   ],
+   "expectedRaw": "[[0, 2], [1]]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "numCourses",
+     "type": "int",
+     "rawValue": "3"
+    },
+    {
+     "name": "prerequisites",
+     "type": "int[][]",
+     "rawValue": "[[-1, 0]]"
+    }
+   ],
+   "expectedRaw": "[[0, 1], [-1]]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "numCourses",
+     "type": "int",
+     "rawValue": "2"
+    },
+    {
+     "name": "prerequisites",
+     "type": "int[][]",
+     "rawValue": "[[1, 0], [1, 0]]"
+    }
+   ],
+   "expectedRaw": "[[0], [1]]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "numCourses",
+     "type": "int",
+     "rawValue": "2"
+    },
+    {
+     "name": "prerequisites",
+     "type": "int[][]",
+     "rawValue": "[[0, 1]]"
+    }
+   ],
+   "expectedRaw": "[[1], [0]]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "numCourses",
+     "type": "int",
+     "rawValue": "3"
+    },
+    {
+     "name": "prerequisites",
+     "type": "int[][]",
+     "rawValue": "[]"
+    }
+   ],
+   "expectedRaw": "[[0, 1, 2]]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "numCourses",
+     "type": "int",
+     "rawValue": "0"
+    },
+    {
+     "name": "prerequisites",
+     "type": "int[][]",
+     "rawValue": "[]"
+    }
+   ],
+   "expectedRaw": "[]"
+  }
+ ]
+}

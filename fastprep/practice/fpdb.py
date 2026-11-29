@@ -64,6 +64,7 @@ SCALAR_FACETS = {
 # sort runs: "hardest first" should start at hard, not at the 76 problems whose
 # difficulty was never recorded.
 SORT_FIELDS = {
+    "priority":   ("fp_priority(p.id)", "desc", "interview priority", None),
     "recent":     ("p.last_seen_max", "desc", "date last seen",
                    "p.last_seen_max IS NULL"),
     "frequent":   ("COALESCE(p.seen_count, 0)", "desc", "times seen", None),
@@ -84,12 +85,12 @@ TIEBREAK = "p.title COLLATE NOCASE ASC"
 
 def resolve_sort(sort: str, direction: str | None = None) -> tuple[str, str]:
     """(key, 'asc'|'desc'), accepting the legacy one-way sort names."""
-    key = (sort or "recent").strip()
+    key = (sort or "priority").strip()
     if key in LEGACY_SORTS:
         key, implied = LEGACY_SORTS[key]
         direction = direction or implied
     if key not in SORT_FIELDS and key != "relevance":
-        key = "recent"
+        key = "priority"
     d = (direction or "").lower()
     if d not in ("asc", "desc"):
         d = SORT_FIELDS.get(key, ("", "desc"))[1]
@@ -125,6 +126,19 @@ class Bank:
         cols = {r["name"] for r in self.conn.execute("PRAGMA table_info(problems)")}
         self._delisted = "p.delisted_at" if "delisted_at" in cols else "NULL"
         self.columns = LIST_COLUMNS % self._delisted
+        self._prio = None
+        self.conn.create_function("fp_priority", 1, lambda pid: self.priority(pid)[0],
+                                  deterministic=True)
+
+    def priority(self, pid: str) -> tuple[int, list]:
+        """(0-100 interview priority, reasons) - see priority.py."""
+        if self._prio is None:
+            import priority as _p
+            try:
+                self._prio = _p.compute(self.conn)
+            except Exception:                 # a broken config must not break the list
+                self._prio = {}
+        return self._prio.get(pid, (0, []))
 
     def all_ids(self) -> list[str]:
         return [r[0] for r in self.conn.execute("SELECT id FROM problems ORDER BY id")]
@@ -133,6 +147,7 @@ class Bank:
         """Forget derived state after the bank changed underneath us."""
         with self._search_lock:
             self._search = None
+        self._prio = None
 
     # ---------------------------------------------------------------- search
     def _ensure_search_index(self):
@@ -237,9 +252,10 @@ class Bank:
             args += ids
         return (" AND ".join(sql) if sql else "1"), args
 
-    def query(self, f: dict, sort: str = "recent", limit: int = 50, offset: int = 0,
+    def query(self, f: dict, sort: str = "priority", limit: int = 50, offset: int = 0,
               direction: str | None = None):
         """Returns {total, items, ...}. `f['q']` is full-text; `f['ids']` scopes."""
+        self.priority("")                 # load scores before SQL calls fp_priority
         f = dict(f or {})
         ranked = None
         if (f.get("q") or "").strip():
@@ -272,8 +288,13 @@ class Bank:
         return {"total": total, "items": items, "limit": limit, "offset": offset,
                 "sort": sort if sort == "relevance" else key, "direction": d}
 
+    def _row(self, r: sqlite3.Row) -> dict:
+        out = self._plain_row(r)
+        out["priority"] = self.priority(r["id"])[0]
+        return out
+
     @staticmethod
-    def _row(r: sqlite3.Row) -> dict:
+    def _plain_row(r: sqlite3.Row) -> dict:
         j = lambda s: json.loads(s) if s else []
         return {
             "id": r["id"], "title": r["title"], "company": r["company"],
@@ -360,6 +381,7 @@ class Bank:
         if not d.get("lastSeen"):
             d["lastSeen"] = json.loads(r["last_seen"] or "[]")
         d["images"] = list(d.get("sourceImages") or [])
+        d["priority"], d["priorityWhy"] = self.priority(r["id"])
         return d
 
     def neighbours(self, pid: str, f: dict, sort: str,

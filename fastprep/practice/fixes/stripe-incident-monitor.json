@@ -1,0 +1,17 @@
+{
+ "pattern": "sliding-window",
+ "why": "Logs are sorted by time, so the 30-second window [T-29, T] is a two-pointer window: add the new log, evict logs older than T-29, and keep per-merchant per-status-code totals. Each alert is then a small state machine (inactive/active) checked against those totals.",
+ "hints": [
+  "For each log you need the totals per (merchant, status code) over the last 30 seconds. Recomputing from scratch is too slow; what can you maintain incrementally as time moves forward?",
+  "Keep a left pointer: after adding the log at T, evict every log with timestamp &lt; T-29 and subtract its count. Store counts in merchant -> code -> total, with code 200 as the success volume.",
+  "After each log, for its merchant check every error code in the window plus every currently active code: fires = failures &ge; 5 and failures * 100 &gt; successes. Inactive and fires: TRIGGER; active and not fires: RESOLVE. Collect events and sort by (timestamp, merchant, code, type). O(n log n)."
+ ],
+ "pitfalls": [
+  "The impact rule is strictly greater than 1%: 6 failures against 600 successes does not fire. Compare failures * 100 &gt; successes in integers, no floats.",
+  "Only the merchant whose log just arrived is evaluated; another merchant's stale alert stays active until its own log comes (example 3).",
+  "Check active alerts whose code has fully left the window (count 0): they must RESOLVE, so do not iterate only over codes present.",
+  "The window is inclusive [T-29, T]: a log at T-29 still counts, one at T-30 does not."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

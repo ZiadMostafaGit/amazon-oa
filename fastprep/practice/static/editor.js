@@ -501,9 +501,8 @@ window.PyEditor = (function () {
         hint: isPy ? pythonHint : cppHint, completeSingle: false, closeOnUnfocus: true,
         extraKeys: {
           Tab: (cm2, h) => h.pick(),
-          // C++: Enter takes the suggestion, as in every C++ IDE. Python keeps
-          // Enter for the newline, because there Enter is also the indent.
-          Enter: isPy ? (cm2, h) => { h.close(); return CodeMirror.Pass; } : (cm2, h) => h.pick(),
+          // Enter is always a newline, in every language: only Tab picks.
+          Enter: (cm2, h) => { h.close(); return CodeMirror.Pass; },
           Home: (cm2, h) => { h.close(); return CodeMirror.Pass; },
           End: (cm2, h) => { h.close(); return CodeMirror.Pass; },
         },

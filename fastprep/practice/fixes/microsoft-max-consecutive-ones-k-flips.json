@@ -1,0 +1,18 @@
+{
+ "statement": "<p>You are given a binary array <code>nums</code> (every value is 0 or 1) and an integer <code>k</code>. You may change at most <code>k</code> zeros into ones. Return the maximum length of a contiguous subarray that consists only of ones after the changes. Equivalently: the longest subarray of <code>nums</code> that contains at most <code>k</code> zeros.</p><p><b>Worked example:</b> <code>nums = [1,1,1,0,0,0,1,1,1,1,0], k = 2</code>. Flip the zeros at indices 5 and 10: the subarray from index 5 to 10, <code>[0,1,1,1,1,0]</code>, becomes six ones, and no window with at most two zeros is longer. The answer is <code>6</code>. With <code>k = 0</code> the answer is the longest existing run of ones.</p>",
+ "constraints": "<ul><li><code>1 &le; nums.length &le; 10^5</code></li><li><code>nums[i]</code> is 0 or 1</li><li><code>0 &le; k &le; nums.length</code></li></ul>",
+ "pattern": "sliding-window",
+ "why": "Flipping at most k zeros means finding the longest subarray containing at most k zeros; that condition is monotone in the window, so a two-pointer sliding window that shrinks whenever it holds k+1 zeros finds it in one pass.",
+ "hints": [
+  "Rephrase the question: after flipping, the run of ones is just a subarray. What must be true about that subarray in the original array?",
+  "It contains at most k zeros. Grow a window to the right and count its zeros; when the count exceeds k, move the left edge until it is back to k.",
+  "One pass: right expands, left advances while zeros > k, answer = max(right - left + 1). O(n) time, O(1) space."
+ ],
+ "pitfalls": [
+  "k = 0: the answer is the longest existing run of ones (possibly 0 if the array is all zeros).",
+  "k at least the number of zeros: the whole array qualifies.",
+  "Shrink the left edge past exactly one zero, not to the position after the right pointer."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

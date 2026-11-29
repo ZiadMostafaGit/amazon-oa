@@ -52,3 +52,7 @@ def expandTemplate(mappings: List[List[str]], source: str) -> str:
         return expand(source)
     except _Fail:
         return "ERROR"
+
+
+# the runner calls solve
+solve = expandTemplate

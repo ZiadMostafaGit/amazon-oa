@@ -1,0 +1,68 @@
+{
+ "problemId": "amazon-concatenated-words-variant",
+ "generatedAt": "2026-11-30T01:14:49",
+ "from": "reference solution, verified 2026-11-30T01:14:03",
+ "rejected": 0,
+ "cases": [
+  {
+   "inputs": [
+    {
+     "name": "words",
+     "type": "String[]",
+     "rawValue": "[\"dog\", \"catsdog\", \"dogcat\"]"
+    }
+   ],
+   "expectedRaw": "[]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "words",
+     "type": "String[]",
+     "rawValue": "[\"catsdog\", \"rat\", \"dog\", \"dogcat\", \"cat\", \"rat\", \"cats\"]"
+    }
+   ],
+   "expectedRaw": "[\"catsdog\", \"dogcat\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "words",
+     "type": "String[]",
+     "rawValue": "[\"cats\", \"dog\", \"catsdog\", \"dogcat\", \"rat\"]"
+    }
+   ],
+   "expectedRaw": "[\"catsdog\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "words",
+     "type": "String[]",
+     "rawValue": "[\"cat\", \"cats\", \"cats\", \"catsdog\", \"dog\"]"
+    }
+   ],
+   "expectedRaw": "[\"catsdog\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "words",
+     "type": "String[]",
+     "rawValue": "[\"cats\", \"dog\", \"catsdog\", \"cats\", \"cats\"]"
+    }
+   ],
+   "expectedRaw": "[\"catsdog\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "words",
+     "type": "String[]",
+     "rawValue": "[\"cat\", \"cats\", \"dog\", \"catsdog\", \"dogcat\", \"cat\"]"
+    }
+   ],
+   "expectedRaw": "[\"catsdog\", \"dogcat\"]"
+  }
+ ]
+}

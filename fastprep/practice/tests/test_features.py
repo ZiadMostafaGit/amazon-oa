@@ -3,7 +3,7 @@ import os, sys, tempfile, unittest
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, HERE)
-import auth, bigcases, fpdb, progress, solutions, today  # noqa: E402
+import auth, bigcases, fpdb, priority, progress, solutions, today  # noqa: E402
 
 
 class Headers(dict):
@@ -98,6 +98,30 @@ class TestToday(unittest.TestCase):
         m = today.mock(self.bank, self.prog)
         self.assertEqual(len(m["problems"]), 2)
         self.assertEqual(m["minutes"], 90)
+
+
+class TestPriority(unittest.TestCase):
+    def test_tier_one_fresh_frequent_beats_unknown_stale(self):
+        import datetime as dt
+        tier = {"amazon": "1"}
+        w = {"1": 1.0, "2": .7, "other": .35}
+        today = dt.date(2026, 11, 30)
+        hot = dict(company="Amazon", seen_count=12, last_seen_max="2026-11-20",
+                   problem_types='["OA"]', employment_types='["NEW GRAD"]', target_roles='["software_engineer"]')
+        cold = dict(company="Nobody Inc", seen_count=1, last_seen_max="2024-01-01",
+                    problem_types='["ONSITE INTERVIEW"]', employment_types='[]', target_roles='["quant"]')
+        a, why = priority.score_row(hot, tier, w, 3, today)
+        b, _ = priority.score_row(cold, tier, w, 1, today)
+        self.assertGreater(a, 85)
+        self.assertLess(b, 35)
+        self.assertIn("asked at 3 companies", why)
+
+    def test_bank_sorts_by_priority_by_default(self):
+        bank = fpdb.Bank()
+        items = bank.query({}, limit=20)["items"]
+        scores = [i["priority"] for i in items]
+        self.assertEqual(scores, sorted(scores, reverse=True))
+        self.assertTrue(bank.detail(items[0]["id"])["priorityWhy"])
 
 
 class TestHfSync(unittest.TestCase):

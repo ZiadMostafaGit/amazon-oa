@@ -1,0 +1,98 @@
+{
+ "problemId": "amazon-shopping-cart-billing",
+ "generatedAt": "2026-11-30T01:27:12",
+ "from": "reference solution, verified 2026-11-30T01:27:10",
+ "rejected": 19,
+ "cases": [
+  {
+   "inputs": [
+    {
+     "name": "products",
+     "type": "String[][]",
+     "rawValue": "[[\"9\", \"half\", \"half\"]]"
+    },
+    {
+     "name": "discounts",
+     "type": "String[][]",
+     "rawValue": "[[\"half\", \"1\", \"50\"]]"
+    }
+   ],
+   "expectedRaw": "4"
+  },
+  {
+   "inputs": [
+    {
+     "name": "products",
+     "type": "String[][]",
+     "rawValue": "[[\"50\"], [\"9\", \"half\"], [\"9\", \"half\", \"half\"]]"
+    },
+    {
+     "name": "discounts",
+     "type": "String[][]",
+     "rawValue": "[[\"half\", \"1\", \"50\"]]"
+    }
+   ],
+   "expectedRaw": "58"
+  },
+  {
+   "inputs": [
+    {
+     "name": "products",
+     "type": "String[][]",
+     "rawValue": "[[\"100\", \"sale\", \"off50\"], [\"30\", \"sale\", \"EMPTY\"], [\"40\", \"off50\", \"pct\"], [\"40\", \"off50\", \"pct\"]]"
+    },
+    {
+     "name": "discounts",
+     "type": "String[][]",
+     "rawValue": "[[\"sale\", \"0\", \"60\"], [\"pct\", \"1\", \"15\"], [\"off50\", \"2\", \"50\"], [\"pct\", \"1\", \"15\"]]"
+    }
+   ],
+   "expectedRaw": "80"
+  },
+  {
+   "inputs": [
+    {
+     "name": "products",
+     "type": "String[][]",
+     "rawValue": "[[\"50\", \"sale\", \"EMPTY\"]]"
+    },
+    {
+     "name": "discounts",
+     "type": "String[][]",
+     "rawValue": "[[\"sale\", \"2\", \"30\"], [\"sale\", \"2\", \"30\"], [\"sale\", \"2\", \"30\"], [\"sale\", \"1\", \"40\"]]"
+    }
+   ],
+   "expectedRaw": "20"
+  },
+  {
+   "inputs": [
+    {
+     "name": "products",
+     "type": "String[][]",
+     "rawValue": "[[\"9\", \"half\"], [\"7\"], [\"9\", \"half\"], [\"9\", \"half\", \"half\"]]"
+    },
+    {
+     "name": "discounts",
+     "type": "String[][]",
+     "rawValue": "[[\"half\", \"1\", \"50\"], [\"half\", \"1\", \"50\"]]"
+    }
+   ],
+   "expectedRaw": "19"
+  },
+  {
+   "inputs": [
+    {
+     "name": "products",
+     "type": "String[][]",
+     "rawValue": "[[\"100\", \"sale\"], [\"50\", \"sale\", \"sale\", \"sale\"]]"
+    },
+    {
+     "name": "discounts",
+     "type": "String[][]",
+     "rawValue": "[[\"sale\", \"1\", \"40\"], [\"sale\", \"2\", \"30\"]]"
+    }
+   ],
+   "expectedRaw": "80"
+  }
+ ]
+}

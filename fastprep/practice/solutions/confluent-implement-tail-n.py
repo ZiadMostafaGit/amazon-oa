@@ -1,4 +1,4 @@
-# Reverse scan from the end of the buffer, collecting at most n line boundaries (no full split).
+# Backward scan from the end with rfind, collecting at most n lines (no full split).
 from typing import List, Optional, Any
 
 
@@ -7,16 +7,14 @@ def tailLastNLines(n: int, fileContents: str) -> List[str]:
         return []
     end = len(fileContents)
     if fileContents.endswith("\n"):
-        end -= 1          # a trailing newline terminates the last line, it does not start a new one
-    if end <= 0:
-        return []
+        end -= 1  # a final LF terminates the last line; it does not start a new one
     lines = []
     stop = end
-    while stop > 0 and len(lines) < n:
+    while len(lines) < n:
         idx = fileContents.rfind("\n", 0, stop)
         lines.append(fileContents[idx + 1:stop])
-        stop = idx
         if idx == -1:
             break
+        stop = idx
     lines.reverse()
     return lines

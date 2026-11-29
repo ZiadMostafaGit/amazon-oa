@@ -1,14 +1,18 @@
-# Command interpreter: dictionary of datacenters plus Haversine distance sorting for routing.
+# Command interpreter with strict field validation: dictionary of datacenters plus Haversine distance sorting for routing.
 import math
+import re
 from typing import List
+
+_NUMBER = re.compile(r"-?[0-9]+(\.[0-9]+)?")
+_DIGITS = re.compile(r"[0-9]+")
 
 EARTH_RADIUS = 6371.0
 
 
 def _parse_coord(text: str, limit: float) -> float:
-    value = float(text)
-    if math.isnan(value) or math.isinf(value):
+    if not _NUMBER.fullmatch(text):
         raise ValueError("bad coordinate")
+    value = float(text)
     if value < -limit or value > limit:
         raise ValueError("out of range")
     return value
@@ -26,11 +30,15 @@ def _round_km(value: float) -> int:
     return int(math.floor(value + 0.5))
 
 
-def solveRequestRoutingSystem(input: str) -> List[str]:
+def routeRequests(commands: List[str]) -> List[str]:
+    if sum(len(c) for c in commands) + max(len(commands) - 1, 0) > 20000 or any(
+            len(f) > 15 or not all(32 <= ord(ch) <= 126 for ch in f)
+            for c in commands for f in c.split(" ")):
+        raise ValueError("input outside the constraints")
     centers = {}  # name -> [lat, lon, capacity, healthy, load]
     out = []
-    for raw in input.split("\n"):
-        line = raw.strip()
+    for raw in commands:
+        line = raw.strip(" ")
         if not line:
             continue
         parts = line.split()
@@ -44,8 +52,10 @@ def solveRequestRoutingSystem(input: str) -> List[str]:
                     raise ValueError("duplicate")
                 lat = _parse_coord(parts[2], 90.0)
                 lon = _parse_coord(parts[3], 180.0)
+                if not _DIGITS.fullmatch(parts[4]):
+                    raise ValueError("capacity")
                 capacity = int(parts[4])
-                if capacity <= 0:
+                if capacity <= 0 or capacity > 1000000000:
                     raise ValueError("capacity")
                 centers[name] = [lat, lon, capacity, True, 0]
                 out.append("OK")
@@ -101,3 +111,6 @@ def solveRequestRoutingSystem(input: str) -> List[str]:
         except (ValueError, IndexError):
             out.append("ERROR")
     return out
+
+
+

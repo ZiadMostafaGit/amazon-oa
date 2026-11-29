@@ -1,0 +1,98 @@
+{
+ "problemId": "bloomberg-minimum-anagram-replacements",
+ "generatedAt": "2026-11-30T01:14:47",
+ "from": "reference solution, verified 2026-11-30T01:14:03",
+ "rejected": 0,
+ "cases": [
+  {
+   "inputs": [
+    {
+     "name": "first",
+     "type": "String",
+     "rawValue": "\"aba\""
+    },
+    {
+     "name": "second",
+     "type": "String",
+     "rawValue": "\"aba\""
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "first",
+     "type": "String",
+     "rawValue": "\"bab\""
+    },
+    {
+     "name": "second",
+     "type": "String",
+     "rawValue": "\"bab\""
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "first",
+     "type": "String",
+     "rawValue": "\"b\""
+    },
+    {
+     "name": "second",
+     "type": "String",
+     "rawValue": "\"abc\""
+    }
+   ],
+   "expectedRaw": "-1"
+  },
+  {
+   "inputs": [
+    {
+     "name": "first",
+     "type": "String",
+     "rawValue": "\"dog\""
+    },
+    {
+     "name": "second",
+     "type": "String",
+     "rawValue": "\"blue\""
+    }
+   ],
+   "expectedRaw": "-1"
+  },
+  {
+   "inputs": [
+    {
+     "name": "first",
+     "type": "String",
+     "rawValue": "\"cat\""
+    },
+    {
+     "name": "second",
+     "type": "String",
+     "rawValue": "\"x\""
+    }
+   ],
+   "expectedRaw": "-1"
+  },
+  {
+   "inputs": [
+    {
+     "name": "first",
+     "type": "String",
+     "rawValue": "\"aba\""
+    },
+    {
+     "name": "second",
+     "type": "String",
+     "rawValue": "\"bab\""
+    }
+   ],
+   "expectedRaw": "1"
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "statement": "<p>There are <code>n</code> guests at a party. Guest <code>k</code> arrives at time <code>S[k]</code> and leaves at time <code>E[k]</code>, and is present during the half-open interval <code>[S[k], E[k])</code>: a guest leaving at time <i>t</i> frees a chair for a guest arriving at <i>t</i>. Return the minimum number of chairs so that every guest present can sit down.</p><p><b>Worked example:</b> <code>S = [1,2,6,5,3]</code>, <code>E = [5,5,7,6,8]</code>. Guests arrive at 1, 2 and 3 (3 present). At 5 two guests leave and one arrives (2 present), at 6 one leaves and one arrives (2 present). The peak is 3, so the answer is <code>3</code>.</p>",
+ "pattern": "intervals",
+ "why": "A guest needs a chair for every moment they are present, so the answer is the maximum number of guests present at once: an intervals sweep over sorted arrival and leaving times.",
+ "hints": [
+  "When is the party most crowded, and how many chairs does that moment force you to have?",
+  "Sort S and E separately. Walk arrivals in order; every leaving time &le; the current arrival has already freed a chair.",
+  "Two pointers over sorted S and E: if S[i] &lt; E[j] a guest sits (count+1, update max), else a guest leaves (count-1). O(n log n) time."
+ ],
+ "pitfalls": [
+  "Half-open attendance: a guest leaving at t frees a chair for one arriving at t, so compare with strict S[i] &lt; E[j].",
+  "S and E are paired by index but can be sorted independently: only the counts at each time matter.",
+  "Several guests arriving at the same time each need a chair."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

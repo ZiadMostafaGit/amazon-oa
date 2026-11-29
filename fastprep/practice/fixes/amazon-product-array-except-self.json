@@ -1,0 +1,18 @@
+{
+ "statement": "<p>Given an integer array <code>nums</code>, return an array <code>answer</code> where <code>answer[i]</code> is the product of every element of <code>nums</code> except <code>nums[i]</code>. Solve it in O(n) time <b>without using division</b>.</p><p><b>Worked example:</b> <code>nums = [1,2,3,4]</code>. Products of everything to the left: <code>[1,1,2,6]</code>; to the right: <code>[24,12,4,1]</code>. Multiplying position by position gives <code>[24,12,8,6]</code>. For <code>[-1,1,0,-3,3]</code> the answer is <code>[0,0,9,0,0]</code>.</p>",
+ "constraints": "<ul><li><code>2 &le; nums.length &le; 10^5</code></li><li><code>-30 &le; nums[i] &le; 30</code></li><li>Every prefix and suffix product fits in a 32-bit integer</li></ul>",
+ "pattern": "prefix-sums",
+ "why": "Prefix and suffix arrays: the product of everything except index i is (product of everything left of i) times (product of everything right of i). One left-to-right pass builds the prefix products, one right-to-left pass multiplies in the suffix products, with no division.",
+ "hints": [
+  "Without division, split 'everything except i' into two parts you can precompute.",
+  "left[i] = product of nums[0..i-1], right[i] = product of nums[i+1..n-1]; answer[i] = left[i] * right[i].",
+  "Fill answer with prefix products in one pass, then sweep from the right with a running suffix product, multiplying it in. O(n) time, O(1) extra besides the output."
+ ],
+ "pitfalls": [
+  "Zeros: one zero makes every other entry 0 and its own entry the product of the rest; two zeros make all entries 0. Prefix/suffix products handle both without special cases.",
+  "The first prefix and the last suffix are the empty product, 1.",
+  "Negative numbers need no special handling; do not take absolute values."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

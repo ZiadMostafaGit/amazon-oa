@@ -1,0 +1,17 @@
+{
+ "pattern": "sliding-window",
+ "why": "Only allowed requests in the last t seconds matter, and timestamps arrive in order, so a queue of allowed timestamps is a sliding window: evict from the front everything older than x - t + 1, then compare the queue size with n.",
+ "hints": [
+  "To decide a request at time x, which past requests do you need to remember, and which can you forget forever?",
+  "Only allowed requests with timestamps &ge; x - t + 1. Because time never goes backwards, once a timestamp falls out of the window it never matters again: a FIFO queue fits.",
+  "Keep a deque of allowed timestamps. For each x: pop the front while it is &lt; x - t + 1; if len &lt; n, append x and output true, else output false. Each timestamp is pushed and popped at most once: O(m) total."
+ ],
+ "pitfalls": [
+  "Rejected requests are not stored and do not count against later ones (example 2: the rejected request at 2 does not block time 4).",
+  "The window [x - t + 1, x] is inclusive: with t = 3 a request at time 1 is still active at time 3 but gone at time 4.",
+  "Several requests can share a timestamp; each takes its own slot (example 3: two at time 5 block the one at 6).",
+  "A fixed-window counter (bucket by x // t) gives different answers at bucket edges; use the true sliding window."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

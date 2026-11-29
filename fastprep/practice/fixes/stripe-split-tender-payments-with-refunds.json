@@ -1,0 +1,17 @@
+{
+ "pattern": "heap",
+ "why": "Each charge must always spend the customer's gift card that expires soonest (ties by card_id, never-expiring cards last), which is exactly the minimum of a per-customer priority queue keyed by (expiry, card_id); everything else is bookkeeping per event.",
+ "hints": [
+  "For one customer, which gift card gets spent first, and what single structure keeps handing you that card as cards are added, drained and expire?",
+  "Keep a min-heap per customer of (valid_before, card_id) with refund cards at expiry = infinity. On a CHARGE at time T, pop cards from the top while T >= expiry or the balance is 0, otherwise drain the top card. Remember each charge's final credit-card amount for later refunds.",
+  "CHARGE: drain from the heap, surcharge only the remainder (find the zip range by binary search over sorted range starts), print cc then the used cards sorted by card_id. REFUND: cc_ref = min(amount, charged cc incl. surcharge), the rest becomes gift card REFUND_<charge_id> with no expiry. O((n + m) log(n + m)) overall."
+ ],
+ "pitfalls": [
+  "A card is expired when T >= valid_before (equality already expired), and an expired balance is gone for good.",
+  "The output lists debited cards sorted by card_id, not in the order they were spent: \"0,gc1:2000,gc2:4000\" even though gc2 was drained first.",
+  "The surcharge applies only to the credit-card portion, and the refundable credit-card amount includes that surcharge (10500 in the sample, not 10000).",
+  "Refund-created cards never expire and are spent after every valid finite-expiry card; a charge with no gift cards prints only the credit-card amount."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

@@ -1,7 +1,7 @@
 {
  "problemId": "amazon-longest-substring-without-repeating-characters",
- "generatedAt": "2026-09-18T23:33:31",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T01:14:48",
+ "from": "reference solution, verified 2026-11-30T01:14:03",
  "rejected": 0,
  "cases": [
   {
@@ -39,27 +39,27 @@
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"bbbbbb\""
+     "rawValue": "\"abcabccbb\""
     }
    ],
-   "expectedRaw": "1"
+   "expectedRaw": "3"
   },
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"bbbb\""
+     "rawValue": "\"abcabcbbb\""
     }
    ],
-   "expectedRaw": "1"
+   "expectedRaw": "3"
   },
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"acabcbb\""
+     "rawValue": "\"dog\""
     }
    ],
    "expectedRaw": "3"

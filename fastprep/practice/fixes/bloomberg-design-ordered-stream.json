@@ -1,0 +1,16 @@
+{
+ "pattern": "design-data-structure",
+ "why": "The stream only ever emits from the smallest unreturned id, so an array of slots plus one pointer is enough: each insert fills a slot, then the pointer walks forward over every filled slot and emits them as the chunk.",
+ "hints": [
+  "After an insert, which ids can possibly be emitted? Where must the chunk start?",
+  "It always starts at the smallest id not yet returned. Keep that id in a pointer and store values in an array indexed by id.",
+  "Insert: slot[id] = value; then while slot[ptr] is filled, append it and advance ptr. The pointer moves at most n times in total, so all n inserts cost O(n) overall."
+ ],
+ "pitfalls": [
+  "An insert that does not fill the pointer's slot returns an empty chunk [] (it still produces one entry in the output).",
+  "One insert can release a long run of stored ids: inserting 3 in ids [2,4,1,3] emits both c and d.",
+  "Stop the pointer at n so it never reads past the last slot."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

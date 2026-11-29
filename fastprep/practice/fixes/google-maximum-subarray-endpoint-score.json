@@ -1,0 +1,19 @@
+{
+ "statement": "<p>You are given an integer array <code>nums</code>, which may contain negative values. Choose a contiguous section <code>nums[i..j]</code> with at least two elements (<code>i &lt; j</code>). Its score is the sum of its two endpoints <b>minus</b> the sum of every value strictly between them:</p><p><code>score(i, j) = nums[i] + nums[j] - sum(nums[i+1..j-1])</code></p><p>For adjacent endpoints (<code>j = i + 1</code>) nothing lies between, so the score is just <code>nums[i] + nums[j]</code>. Return the maximum score over all valid sections.</p><p><b>Worked example:</b> <code>nums = [5,-100,5]</code>. The pairs (0,1) and (1,2) score <code>5 + (-100) = -95</code>. The whole array scores <code>5 + 5 - (-100) = 110</code>, because subtracting a negative interior adds to the score. Answer: <code>110</code>.</p>",
+ "constraints": "<ul><li><code>2 &le; nums.length &le; 10^5</code></li><li><code>-10^9 &le; nums[i] &le; 10^9</code></li><li>The answer fits in a signed 64-bit integer.</li></ul>",
+ "pattern": "prefix-sums",
+ "why": "With prefix sums P (P[x] = sum of nums[0..x-1]) the interior sum is P[j] - P[i+1], so the score splits into a term depending only on i, nums[i] + P[i+1], and one depending only on j, nums[j] - P[j]. Sweep j and keep the best i-term seen so far.",
+ "hints": [
+  "Trying every pair (i, j) is O(n^2). Can you write sum(nums[i+1..j-1]) with prefix sums?",
+  "It is P[j] - P[i+1], so score(i, j) = (nums[i] + P[i+1]) + (nums[j] - P[j]): a left part that depends only on i plus a right part that depends only on j.",
+  "Scan j from left to right; answer = max(answer, bestLeft + nums[j] - P[j]) using bestLeft over i &lt; j, then update bestLeft with nums[j] + P[j+1]. O(n) time, O(1) space."
+ ],
+ "pitfalls": [
+  "The answer can be negative (e.g. [-3,-4] gives -7): initialise with the first real pair, not 0.",
+  "Adjacent endpoints are allowed and have an empty interior: [1,2] gives 3.",
+  "Update bestLeft only after using it for j, so i &lt; j strictly (a single element is not a section).",
+  "Values up to 10^9 over 10^5 elements overflow 32-bit integers; use 64-bit in typed languages."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

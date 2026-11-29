@@ -1,0 +1,19 @@
+{
+ "pitfalls": [
+  "Empty input (no lists) and lists that are all empty both return an empty result.",
+  "Equal values across lists: break heap ties with the list index so the heap never has to compare nodes or lists.",
+  "Merging lists one after another into an accumulator is O(N k), too slow for k = 10^4.",
+  "Values reach &plusmn;10^9; that is fine in Python but needs 64-bit care elsewhere."
+ ],
+ "statement": "<p>You are given <code>k</code> singly linked lists, each sorted in nondecreasing order. For the runner, <code>lists[i]</code> holds the values of the i-th list from head to tail. Merge all of them into one sorted list and return its values from head to tail.</p><p><b>Worked example:</b> <code>lists = [[1,4,5],[1,3,4],[2,6]]</code>. Repeatedly take the smallest current head: 1, 1, 2, 3, 4, 4, 5, 6, giving <code>[1,1,2,3,4,4,5,6]</code>. Empty lists contribute nothing: <code>[[],[-2,0,7],[]]</code> gives <code>[-2,0,7]</code>, and <code>[]</code> gives <code>[]</code>.</p>",
+ "constraints": "<ul><li><code>0 &le; lists.length &le; 10^4</code></li><li><code>0 &le; lists[i].length &le; 500</code>, total values &le; 10^5</li><li><code>-10^9 &le; lists[i][j] &le; 10^9</code></li><li>Each <code>lists[i]</code> is sorted in nondecreasing order.</li></ul>",
+ "pattern": "k-way-merge",
+ "why": "The next value of the merged output is always the smallest of the k current heads, so a min-heap holding one head per list yields the merge in sorted order with O(log k) work per element.",
+ "hints": [
+  "At any moment, which values are candidates for the next element of the merged output?",
+  "Only the current head of each list. Keep those k heads in a min-heap keyed by value; pop the smallest, then push the next element from the same list.",
+  "Heap entries (value, list index, next pointer/position) so ties never compare nodes. O(N log k) time for N total elements, O(k) extra space. Pairwise divide-and-conquer merging has the same bound."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

@@ -1,0 +1,17 @@
+{
+ "pattern": "frequency-counting",
+ "why": "Count occurrences with a hash map, then bucket values by count: a count lies in 1..n, so bucket[f] holds the values seen f times and reading buckets from n downward yields the most frequent values without sorting everything.",
+ "hints": [
+  "First find how many times each value appears; after that the question is only about those counts.",
+  "Counts are integers in 1..n. Rather than sorting values by count, drop each value into bucket[count]. If you fill buckets in first-occurrence order, ties are already in the required order.",
+  "Build an insertion-ordered count map, append each value to bucket[count] in that order, then walk f from n down to 1 collecting values until you have k. O(n) time and space; a size-k heap keyed by (-count, firstIndex) is the O(n log k) alternative."
+ ],
+ "pitfalls": [
+  "Return distinct values, not repeated occurrences.",
+  "Ties go to the value whose first occurrence is earlier, not the smaller value: [4,6,4,6,5], k=2 gives [4,6], and [-3,-3,7,7,7,-3,9] gives [-3,7].",
+  "The bucket array needs n+1 slots because one value can appear n times.",
+  "Negative values are fine as keys; do not index an array by value."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

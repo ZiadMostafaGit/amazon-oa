@@ -1,0 +1,19 @@
+{
+ "statement": "<p>There are <code>numCourses</code> courses labeled <code>0</code> to <code>numCourses - 1</code>. Each pair <code>prerequisites[i] = [course, prerequisite]</code> means <code>prerequisite</code> must be completed before <code>course</code>.</p><p>Courses are taken in <b>rounds</b>. In each round you take every course whose prerequisites have all been completed in earlier rounds. Return the list of rounds, each round's courses sorted ascending. If the prerequisites contain a cycle so that not every course can be finished, return an empty list.</p><p><b>Worked example:</b> <code>numCourses = 4</code>, <code>prerequisites = [[1,0],[2,0],[3,1],[3,2]]</code>. Round 1: only 0 is free. That unlocks 1 and 2 for round 2. Both done, 3 is free in round 3. Answer: <code>[[0],[1,2],[3]]</code>. With <code>[[1,0],[0,1]]</code> the answer is <code>[]</code>.</p>",
+ "constraints": "<ul><li><code>1 &le; numCourses &le; 2000</code></li><li><code>0 &le; prerequisites.length &le; numCourses &middot; (numCourses - 1)</code></li><li><code>prerequisites[i] = [course, prerequisite]</code>, both in <code>[0, numCourses - 1]</code> and distinct</li><li>All pairs are distinct</li></ul>",
+ "pattern": "topological-sort",
+ "why": "Courses are nodes and each pair is an edge prerequisite -> course. Running Kahn's algorithm level by level (BFS over in-degree-0 frontiers) yields exactly the rounds; if some course is never reached, the graph has a cycle.",
+ "hints": [
+  "Which courses can be taken in the very first round, and what changes once they are done?",
+  "Keep each course's count of unfinished prerequisites. A round is the whole set of courses at count 0; finishing them decrements their dependants, and the ones reaching 0 form the next round.",
+  "Compute in-degrees; frontier = all zero in-degree courses. Repeatedly sort the frontier, record it, and build the next frontier from successors whose in-degree drops to 0. If the rounds cover fewer than numCourses courses, return []. O(V log V + E)."
+ ],
+ "pitfalls": [
+  "The pair is [course, prerequisite]: the edge goes prerequisite -> course.",
+  "Process a whole frontier before starting the next round; mixing new zero in-degree courses into the current round merges levels.",
+  "Sort each round, since successor discovery order is arbitrary.",
+  "A cycle anywhere returns [] even if other components finish."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

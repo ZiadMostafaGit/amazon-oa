@@ -1,7 +1,7 @@
 {
  "problemId": "confluent-implement-tail-n",
- "generatedAt": "2026-09-18T23:33:37",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T01:14:47",
+ "from": "reference solution, verified 2026-11-30T01:14:03",
  "rejected": 0,
  "cases": [
   {
@@ -17,7 +17,7 @@
      "rawValue": "\"\\nb\\nc\\n\""
     }
    ],
-   "expectedRaw": "[\"b\", \"c\"]"
+   "expectedRaw": "[\"\", \"b\", \"c\"]"
   },
   {
    "inputs": [

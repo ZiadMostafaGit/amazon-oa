@@ -1,0 +1,17 @@
+{
+ "pattern": "simulation",
+ "why": "This is Lloyd's algorithm implemented by hand: alternate an assignment step (nearest centroid, lower index on ties) and an update step (mean of each cluster) until assignments stop changing. Determinism comes from fixed initial centroids and the tie rule.",
+ "hints": [
+  "Write the two steps separately: one that assigns points given centroids, and one that recomputes centroids given assignments. When do you stop?",
+  "Stop when an assignment pass produces exactly the same labels as the previous pass. Compare squared distances (no square roots) and pick the smallest index on ties by only replacing the best on a strictly smaller distance.",
+  "Loop: assign, break if unchanged, then set each non-empty cluster's centroid to its coordinate means (empty clusters keep theirs). Each pass is O(n &middot; k &middot; d); use exact fractions (or compare n&middot;sum-based integers) so ties are not broken by floating-point noise."
+ ],
+ "pitfalls": [
+  "Ties go to the smaller cluster index: [[0],[4],[2]] with k = 2 puts [2] in cluster 0.",
+  "An empty cluster keeps its previous centroid instead of becoming NaN or being dropped.",
+  "Floating-point means can turn an exact tie into a near-tie; exact rational arithmetic avoids that.",
+  "When k equals the number of points, each point stays in its own cluster."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

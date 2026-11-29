@@ -1,0 +1,17 @@
+{
+ "pattern": "design-data-structure",
+ "why": "The system needs two lookups: where and when an active passenger checked in, and a running total and count per directed (start, end) route. Two hash maps make every operation O(1), and keeping sums instead of trip lists keeps memory small.",
+ "hints": [
+  "What must you remember between a passenger's check-in and their check-out, and what do you need to answer an average query?",
+  "Map passenger id &rarr; (start station, check-in time). On check-out, pop that entry and add the trip duration to the route (start, end).",
+  "Second map (start, end) &rarr; (total time, trip count); getAverageTime returns total / count as a float. O(1) per operation, O(P + R) memory for active passengers and routes."
+ ],
+ "pitfalls": [
+  "Routes are directed: A &rarr; B and B &rarr; A are separate averages.",
+  "IDs and times arrive as strings; convert times to integers before subtracting.",
+  "Remove the passenger's check-in on check-out so the same id can travel again.",
+  "Return a float average (e.g. 14.0), and keep integer totals to avoid drift."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

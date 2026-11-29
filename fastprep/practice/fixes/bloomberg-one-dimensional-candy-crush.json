@@ -1,0 +1,19 @@
+{
+ "statement": "<p>You are given a string <code>s</code> of lowercase letters and an integer <code>k &ge; 2</code>. A <b>run</b> is a maximal block of equal adjacent characters. Repeatedly remove the leftmost run whose length is at least <code>k</code> (the whole run disappears, however long it is). After a removal the characters on either side become adjacent and may merge into a new, longer run that can itself qualify. Stop when no run of length &ge; <code>k</code> remains and return what is left (possibly the empty string).</p><p><b>Worked example:</b> <code>s = \"aabbbacd\"</code>, <code>k = 3</code>. The run <code>bbb</code> is removed, giving <code>\"aaacd\"</code>; the two a's on the left and the one on the right have merged into <code>aaa</code>, which is removed next, leaving <code>\"cd\"</code>.</p>",
+ "constraints": "<ul><li><code>0 &le; s.length &le; 10^5</code></li><li><code>2 &le; k &le; 10^5</code></li><li><code>s</code> contains only lowercase English letters.</li></ul>",
+ "pattern": "stack",
+ "why": "Removing a run makes its left and right neighbours adjacent, exactly like popping the top of a stack and comparing the new top with the next character. A stack of (character, run length) crushes each run as soon as it is complete, in one left-to-right pass.",
+ "hints": [
+  "Re-scanning the whole string after every removal is O(n^2). After a removal, which part of the string can possibly change?",
+  "Only the run just to the left of the removed block can merge with what comes next. Keep runs on a stack as (char, count) so that run is always on top.",
+  "For each character: if it equals the top's char, increment; otherwise, if the top's count &ge; k pop it, then either merge into the new top (same char) or push (c, 1). At the end pop a final qualifying run. Rebuild from the stack. O(n) time and space."
+ ],
+ "pitfalls": [
+  "Maximal-run variant: \"aaaa\" with k = 3 removes all four a's, not three; do not crush the moment a count reaches k, wait until the run is complete.",
+  "After popping, merge the incoming character into the newly exposed run when they match (\"aabbbacd\" &rarr; \"cd\").",
+  "Check the last run after the loop: \"abbb\" with k = 3 must return \"a\".",
+  "Empty input returns \"\"; a fully crushed string also returns \"\"."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

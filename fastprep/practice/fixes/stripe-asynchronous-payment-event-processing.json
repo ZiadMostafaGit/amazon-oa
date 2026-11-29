@@ -1,0 +1,17 @@
+{
+ "pattern": "state-design",
+ "why": "Each payment is a small finite-state machine (created -> authorized -> partially_captured/successful -> refunded); processing the stream means deduplicating event ids, looking up the payment, and applying an event only when the transition table allows it, with a blocked-merchant set gating authorizations.",
+ "hints": [
+  "Write the transition table down as data: for each state, which event types are allowed? Everything not in the table is simply ignored.",
+  "Keep a set of seen event_ids (the first row with an id consumes it even if it turns out invalid), a dict payment_id -> record, a list of payment ids in creation order, and a set of blocked merchants.",
+  "Per row: skip seen ids; merchant_update with score >= 80 blocks the merchant forever; refund flips successful -> refunded; create adds a record; authorize (only from created/authorized and merchant not blocked) adds to amount_authorized; capture (from authorized/partially_captured) adds to amount_captured and sets successful when it equals the authorized total. Update last_event_at only on applied payment events. O(n) time."
+ ],
+ "pitfalls": [
+  "A duplicate event_id is ignored even when the first copy was itself rejected as an invalid transition.",
+  "authorize is not allowed once a payment is partially_captured, and a capture on a merely created payment is ignored.",
+  "Blocking applies to payments created before the block too, and a later low score never unblocks; captures and refunds keep working for blocked merchants.",
+  "Ignored events must not touch last_event_at, and merchant updates never change any payment's fields. Output follows creation order, not payment_id order."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

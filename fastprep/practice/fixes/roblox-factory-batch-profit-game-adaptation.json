@@ -1,0 +1,17 @@
+{
+ "pattern": "unbounded-knapsack",
+ "why": "Each product type can be made any number of times, each batch uses cost units of a fixed budget and adds revenue - cost profit, and batches are independent: that is exactly unbounded knapsack with capacity = budget, weight = cost, value = revenue - cost.",
+ "hints": [
+  "Would you ever produce a batch whose revenue does not exceed its cost? What is the real 'value' of one batch?",
+  "Value per batch is revenue - cost, weight is cost, and you can repeat a type, so this is unbounded knapsack over budget. Greedy by profit ratio fails because leftover budget can be wasted.",
+  "dp[b] = best profit spending at most b: dp[b] = max(dp[b-1], max over profitable i with cost_i &le; b of dp[b - cost_i] + revenue_i - cost_i). Answer dp[budget]. O(budget * n) time, O(budget) space."
+ ],
+ "pitfalls": [
+  "Unprofitable types (revenue &le; cost) must never be chosen; the answer is never negative (example 2 returns 0).",
+  "Profit-ratio greedy is wrong: costs [3,2], revenues [8,5], budget 4. The first type has the better ratio (5 per 3) but leaves 1 unit idle for profit 5; two batches of the second type earn 6.",
+  "Budget 0 returns 0; the capital need not be fully spent.",
+  "Iterate budget in increasing order (or items outer, budget inner ascending) so a type can be reused; descending order would make it 0/1 knapsack."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

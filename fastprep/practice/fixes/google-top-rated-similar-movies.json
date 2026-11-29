@@ -1,0 +1,19 @@
+{
+ "statement": "<p>There are <code>n</code> movies with IDs <code>0</code> to <code>n - 1</code>. Movie <code>i</code> has rating <code>ratings[i]</code> and a list <code>similar[i]</code> of movie IDs it points to. Similarity is <b>directed</b>: <code>j</code> in <code>similar[i]</code> does not imply <code>i</code> in <code>similar[j]</code>.</p><p>A movie is <b>eligible</b> if it can be reached from <code>start</code> by following one or more similarity links; <code>start</code> itself is never eligible, even if a cycle leads back to it. Return the IDs of the <code>k</code> highest-rated eligible movies, ordered by rating from highest to lowest, with equal ratings ordered by smaller ID first. If fewer than <code>k</code> movies are eligible, return all of them in that order.</p><p><b>Worked example:</b> <code>ratings = [60,80,95,95,100]</code>, <code>similar = [[1,2],[3],[],[],[]]</code>, <code>start = 0</code>, <code>k = 2</code>. From 0 we reach 1 and 2, and from 1 we reach 3, so movies 1 (80), 2 (95) and 3 (95) are eligible. Movie 4 has the best rating but cannot be reached. The top two are 2 and 3 (tied at 95, smaller ID first): <code>[2,3]</code>.</p>",
+ "constraints": "<ul><li><code>1 &le; n == ratings.length == similar.length &le; 10^5</code></li><li>Total number of links <code>&le; 2 &middot; 10^5</code>; every ID in <code>similar[i]</code> is in <code>[0, n-1]</code></li><li><code>0 &le; start &lt; n</code>, <code>1 &le; k &le; n</code></li><li><code>0 &le; ratings[i] &le; 10^9</code></li></ul>",
+ "pattern": "top-k",
+ "why": "The eligible set is everything reachable from start in a directed graph (one BFS/DFS with a visited set), and picking the best k of those by (rating desc, id asc) is a classic top-k selection with a size-k heap or a sort.",
+ "hints": [
+  "Split it in two: which movies are eligible at all, and then which k of them are best?",
+  "Eligibility is reachability: BFS from start along the directed links with a visited array (mark start visited up front so it is never added). Cycles are harmless once you track visited.",
+  "Collect the reached IDs, then take the k smallest by key (-rating, id) with heapq.nsmallest (or a min-heap of size k keyed by (rating, -id)). O(V + E + R log k) time, O(V) space."
+ ],
+ "pitfalls": [
+  "The start movie is excluded even when a cycle leads back to it.",
+  "Links are directed: a movie that only points to start is not reachable from it.",
+  "Ties on rating go to the smaller ID (2 before 3 in the example).",
+  "If fewer than k movies are reachable, return all of them rather than padding or failing."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

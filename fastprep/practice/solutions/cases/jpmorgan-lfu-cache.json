@@ -1,0 +1,98 @@
+{
+ "problemId": "jpmorgan-lfu-cache",
+ "generatedAt": "2026-11-30T01:14:50",
+ "from": "reference solution, verified 2026-11-30T01:14:03",
+ "rejected": 4,
+ "cases": [
+  {
+   "inputs": [
+    {
+     "name": "capacity",
+     "type": "int",
+     "rawValue": "3"
+    },
+    {
+     "name": "operations",
+     "type": "String[]",
+     "rawValue": "[\"PUT 2 20\", \"GET 1\", \"PUT 3 30\", \"GET 2\", \"GET 3\", \"GET 1\"]"
+    }
+   ],
+   "expectedRaw": "[-1, 20, 30, -1]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "capacity",
+     "type": "int",
+     "rawValue": "2"
+    },
+    {
+     "name": "operations",
+     "type": "String[]",
+     "rawValue": "[\"PUT 1 1\", \"PUT 2 2\", \"GET 1\", \"PUT 3 3\", \"GET 1\", \"GET 2\", \"GET 3\"]"
+    }
+   ],
+   "expectedRaw": "[1, 1, -1, 3]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "capacity",
+     "type": "int",
+     "rawValue": "2"
+    },
+    {
+     "name": "operations",
+     "type": "String[]",
+     "rawValue": "[\"GET 3\", \"PUT 2 20\", \"PUT 1 10\", \"GET 1\", \"PUT 3 30\", \"PUT 1 10\", \"GET 1\"]"
+    }
+   ],
+   "expectedRaw": "[-1, 10, 10]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "capacity",
+     "type": "int",
+     "rawValue": "2"
+    },
+    {
+     "name": "operations",
+     "type": "String[]",
+     "rawValue": "[\"PUT 4 40\", \"PUT 5 50\", \"PUT 4 44\", \"PUT 4 44\", \"GET 4\", \"GET 5\", \"GET 6\"]"
+    }
+   ],
+   "expectedRaw": "[44, 50, -1]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "capacity",
+     "type": "int",
+     "rawValue": "2"
+    },
+    {
+     "name": "operations",
+     "type": "String[]",
+     "rawValue": "[\"PUT 3 3\", \"PUT 2 2\", \"PUT 1 1\", \"GET 1\", \"GET 1\", \"GET 2\", \"GET 3\", \"GET 2\"]"
+    }
+   ],
+   "expectedRaw": "[1, 1, 2, -1, 2]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "capacity",
+     "type": "int",
+     "rawValue": "0"
+    },
+    {
+     "name": "operations",
+     "type": "String[]",
+     "rawValue": "[\"PUT 1 10\", \"PUT 2 20\", \"GET 1\", \"GET 2\", \"PUT 3 30\", \"GET 2\", \"GET 3\", \"GET 1\"]"
+    }
+   ],
+   "expectedRaw": "[-1, -1, -1, -1, -1]"
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "statement": "<p>Characters arrive one at a time in the order of the string <code>stream</code>. After each arrival, look at the prefix processed so far and output the <b>earliest-arriving</b> character whose count in that prefix is exactly one; output <code>#</code> if every character seen so far repeats. Return all per-arrival outputs concatenated into one string (its length equals <code>stream.length</code>). Comparisons are case-sensitive.</p><p><b>Worked example:</b> <code>stream = \"aabc\"</code>.</p><ul><li>After <code>a</code>: a is unique, output <code>a</code>.</li><li>After <code>aa</code>: nothing is unique, output <code>#</code>.</li><li>After <code>aab</code>: b, output <code>b</code>.</li><li>After <code>aabc</code>: b and c are unique; b arrived first, output <code>b</code>.</li></ul><p>Answer: <code>\"a#bb\"</code>.</p>",
+ "constraints": "<ul><li><code>1 &le; stream.length &le; 10^5</code></li><li><code>stream</code> contains ASCII letters and digits; <code>'a'</code> and <code>'A'</code> are different.</li></ul>",
+ "pattern": "queue",
+ "why": "The first unique character only changes when the current front repeats, and a character that repeats never becomes unique again, so a FIFO queue of candidates plus a frequency map works: push each arrival, then pop the front while it is no longer unique.",
+ "hints": [
+  "Rescanning the prefix after every arrival is O(n^2). Once a character has appeared twice, can it ever be the answer again?",
+  "No. So keep candidates in arrival order in a queue and a count per character; a front whose count exceeds 1 can be discarded forever.",
+  "For each character: count[ch] += 1, push ch; while the front has count &gt; 1, pop it; output the front or '#'. Each character is pushed and popped once, so O(n) total."
+ ],
+ "pitfalls": [
+  "A character that has repeated never becomes unique again: in \"abab\" the outputs are a, a, b, # (after the second b nothing is unique).",
+  "Output '#' when the queue is empty, and output one character per arrival, so the result has the same length as the stream.",
+  "Case matters: \"aA\" outputs \"aa\" since a and A are different characters.",
+  "Keep the earliest unique, not the latest: in \"abc\" the output stays \"aaa\"."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

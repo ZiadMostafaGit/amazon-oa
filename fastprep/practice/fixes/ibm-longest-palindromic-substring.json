@@ -1,0 +1,19 @@
+{
+ "statement": "<p>Given a string <code>s</code>, return its longest palindromic <b>substring</b> (a contiguous slice that reads the same forwards and backwards). If several palindromic substrings share the maximum length, return the one with the <b>smallest starting index</b>. Characters are compared exactly, so <code>'A'</code> and <code>'a'</code> are different.</p><p><b>Worked example:</b> <code>s = \"babad\"</code>. Both <code>\"bab\"</code> (start 0) and <code>\"aba\"</code> (start 1) have length 3 and nothing longer is a palindrome, so the answer is the earlier one, <code>\"bab\"</code>. For <code>s = \"cbbd\"</code> the answer is the even-length <code>\"bb\"</code>.</p>",
+ "constraints": "<ul><li><code>1 &le; s.length &le; 1000</code></li><li><code>s</code> contains only ASCII letters and digits (case-sensitive)</li></ul>",
+ "pattern": "palindromes",
+ "why": "Every palindrome is symmetric around a center (one character or the gap between two), so trying all 2n-1 centers and expanding outward while the ends match finds the longest one.",
+ "hints": [
+  "A palindrome mirrors around its middle. Instead of checking every substring, what if you grew palindromes outward from each possible middle?",
+  "There are 2n-1 centers: each character (odd length) and each gap between neighbours (even length). Expand while s[lo] == s[hi].",
+  "For each center expand both the odd and the even case and record (length, start); only replace the best on a strictly longer length so the earliest start wins ties. O(n^2) time, O(1) space, fine for n = 1000 (Manacher gives O(n))."
+ ],
+ "pitfalls": [
+  "Even-length answers like \"cbbd\" -> \"bb\": you must also expand from gaps, not only characters.",
+  "Ties go to the smallest start: \"babad\" -> \"bab\", not \"aba\". Use a strict > when updating.",
+  "Case matters: \"Aa\" has no length-2 palindrome, answer \"A\".",
+  "A single-character string is its own answer."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

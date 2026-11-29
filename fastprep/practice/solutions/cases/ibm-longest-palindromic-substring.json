@@ -1,0 +1,68 @@
+{
+ "problemId": "ibm-longest-palindromic-substring",
+ "generatedAt": "2026-11-30T01:14:50",
+ "from": "reference solution, verified 2026-11-30T01:14:03",
+ "rejected": 0,
+ "cases": [
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"baabad\""
+    }
+   ],
+   "expectedRaw": "\"baab\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"babd\""
+    }
+   ],
+   "expectedRaw": "\"bab\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"1\""
+    }
+   ],
+   "expectedRaw": "\"1\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"cbbbd\""
+    }
+   ],
+   "expectedRaw": "\"bbb\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"babaad\""
+    }
+   ],
+   "expectedRaw": "\"bab\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"babbad\""
+    }
+   ],
+   "expectedRaw": "\"abba\""
+  }
+ ]
+}

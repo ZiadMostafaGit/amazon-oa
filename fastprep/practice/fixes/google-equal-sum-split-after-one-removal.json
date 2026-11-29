@@ -1,0 +1,19 @@
+{
+ "statement": "<p>Given an array <code>nums</code> of positive integers, remove <b>exactly one</b> element, keeping the others in their original order. Return <code>true</code> if the remaining sequence can then be cut into two contiguous, non-empty parts (a prefix and the following suffix) with equal sums, otherwise <code>false</code>.</p><p>Special case: if <code>nums</code> has one element, return <code>true</code> (removing it leaves an empty sequence, treated as two empty parts with equal sum 0). With two elements one value remains, which cannot be cut into two non-empty parts, so the answer is <code>false</code>.</p><p><b>Worked example:</b> <code>nums = [1,2,3,3]</code>. Remove the last 3 to get <code>[1,2,3]</code>, which splits into <code>[1,2]</code> and <code>[3]</code>, both summing to 3. Answer: <code>true</code>. For <code>[1,2,3]</code> no removal works: the leftovers <code>[2,3]</code>, <code>[1,3]</code>, <code>[1,2]</code> all have unequal halves, so the answer is <code>false</code>.</p>",
+ "constraints": "<ul><li><code>1 &le; nums.length &le; 10^5</code></li><li><code>1 &le; nums[i] &le; 10^9</code></li></ul>",
+ "pattern": "prefix-sums",
+ "why": "Fix where the cut falls in the original array (prefix sum P, total T). If the removed value x lies left of the cut, P - x = T - P, so x = 2P - T must occur in the prefix; if it lies right, x = T - 2P must occur in the suffix. Sweeping the cut while keeping a set of values seen on that side answers each check in O(1).",
+ "hints": [
+  "Trying every removal and every cut is O(n^2). Instead fix the cut position in the original array: what value would the removed element need to have?",
+  "With prefix sum P and total T: removing x from the left part needs x = 2P - T; removing it from the right part needs x = T - 2P. Each part must stay non-empty after the removal.",
+  "Sweep left to right with a set of prefix values (check 2P - T, the prefix must have at least 2 elements), then right to left with a set of suffix values (check T - 2P, the suffix must have at least 2 elements). Handle n = 1 first. O(n) time and space."
+ ],
+ "pitfalls": [
+  "One element returns true by the statement's rule; two elements return false.",
+  "Both parts must be non-empty after the removal: when the removed element is in the left part, that part needed at least 2 elements.",
+  "The removed element may sit at either end or in the middle; check both sides of every cut.",
+  "Sums reach 10^14, beyond 32-bit; use 64-bit integers in typed languages."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

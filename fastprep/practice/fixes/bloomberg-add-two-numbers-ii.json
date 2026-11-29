@@ -1,0 +1,19 @@
+{
+ "statement": "<p>Two non-negative integers are stored in linked lists <code>l1</code> and <code>l2</code>, one decimal digit per node, with the <b>most significant digit first</b>. Return their sum as a new linked list in the same forward digit order. Do not reverse or modify the input lists. The inputs have no leading zeros except the number 0 itself.</p><p><b>Worked example:</b> <code>l1 = [7,2,4,3]</code>, <code>l2 = [5,6,4]</code>. Aligning from the right: 3+4 = 7, 4+6 = 10 (write 0, carry 1), 2+5+1 = 8, 7 = 7. Reading back from the most significant digit gives <code>[7,8,0,7]</code> (7243 + 564 = 7807). For <code>[9,9] + [1]</code> the final carry creates a new head: <code>[1,0,0]</code>.</p>",
+ "constraints": "<ul><li>Each list has between 1 and 100 nodes</li><li><code>0 &le; Node.val &le; 9</code></li><li>No leading zeros, except the number 0 itself</li></ul>",
+ "pattern": "linked-list",
+ "why": "Addition runs from the least significant digit, but forward-order lists can only be walked from the most significant end. Pushing each list's digits onto a stack reverses access without touching the lists, and prepending each result node builds the answer in forward order.",
+ "hints": [
+  "Column addition starts at the ones digit. Where is that digit in these lists, and how can you reach the digits in reverse order without reversing the lists?",
+  "Copy each list's digits into a stack. Popping gives digits from least significant upward, so you can add with a carry as usual.",
+  "While either stack is non-empty or carry &gt; 0: sum = carry + popped digits (0 if empty), create a node for sum % 10 and make it the new head, carry = sum // 10. O(m + n) time and space."
+ ],
+ "pitfalls": [
+  "A final carry must become a new leading node: [9,9] + [1] = [1,0,0].",
+  "The lists can have different lengths; treat a missing digit as 0.",
+  "Do not reverse the inputs in place, as the task forbids mutating them.",
+  "Converting to Python ints works here but misses the point in an interview; in other languages 100 digits overflow."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

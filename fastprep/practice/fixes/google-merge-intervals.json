@@ -1,0 +1,19 @@
+{
+ "statement": "<p>You are given an array of closed intervals <code>intervals</code>, where <code>intervals[i] = [start_i, end_i]</code> and <code>start_i &le; end_i</code>. The intervals may be given in any order.</p><p>Merge all overlapping intervals and return the resulting non-overlapping intervals that cover exactly the same points, <b>sorted by start</b>. Because intervals are closed, two intervals that merely touch (one ends where the other starts, such as <code>[1,4]</code> and <code>[4,5]</code>) overlap and must be merged. An empty input returns an empty list.</p><p><b>Worked example:</b> <code>intervals = [[1,3],[2,6],[8,10],[15,18]]</code>. Sorted by start they stay in this order. Start with <code>[1,3]</code>; <code>[2,6]</code> starts at 2 &le; 3, so extend to <code>[1,6]</code>; <code>[8,10]</code> starts at 8 &gt; 6, so it begins a new interval; <code>[15,18]</code> starts after 10, another new interval. Result: <code>[[1,6],[8,10],[15,18]]</code>.</p>",
+ "constraints": "<ul><li><code>0 &le; intervals.length &le; 2 &middot; 10^5</code></li><li>Each interval is <code>[start, end]</code></li><li><code>-10^9 &le; start &le; end &le; 10^9</code></li></ul>",
+ "pattern": "intervals",
+ "why": "After sorting by start, any interval that overlaps the current merged block must start no later than the block's end, so one linear sweep that extends or opens blocks merges everything.",
+ "hints": [
+  "If the intervals were sorted by start, which earlier intervals could a given interval possibly overlap?",
+  "After sorting, it can only overlap the most recent merged block. Compare its start with that block's end.",
+  "Sort by start; for each interval, if start &le; last.end set last.end = max(last.end, end), else append it as a new block. O(n log n) for the sort, O(n) for the sweep."
+ ],
+ "pitfalls": [
+  "Touching intervals like [1,4] and [4,5] merge into [1,5] (closed intervals).",
+  "A contained interval ([1,10] then [2,3]) must not shrink the end: use max(last.end, end).",
+  "Unsorted input such as [[8,10],[1,3],[2,6]]: sort first, and return the result ordered by start.",
+  "Empty input returns []; with up to 2*10^5 intervals, avoid any O(n^2) pairwise merging."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

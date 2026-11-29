@@ -1,0 +1,17 @@
+{
+ "pattern": "linked-list",
+ "why": "Flattening is a preorder walk where a node's child list must be fully spliced in before its original next node, which is exactly DFS with a stack that remembers the 'resume here' next pointers.",
+ "hints": [
+  "When you meet a node with a child, the child list goes next. What must you remember so you can come back to the node's original next afterwards?",
+  "A stack of pending next nodes: on a node with a child, push its next (if any) and continue into the child; when a chain ends, pop the most recent pending node and continue there.",
+  "Produce the visiting order with that loop, then emit row p as [value, p-1, p+1] with -1 at the two ends. With real pointers you would instead rewire prev/next as you go and clear child. O(n) time, O(depth) extra space."
+ ],
+ "pitfalls": [
+  "Nested children (example 1): 11, 12 must come right after 8 and before 9, and only then does traversal return to 4.",
+  "A child chain's tail must link to the parent's original next, not to the parent itself.",
+  "Empty input (headIndex = -1) returns []; the first row's previous and the last row's next are -1.",
+  "Deep nesting with recursion can hit Python's recursion limit; an explicit stack avoids it."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

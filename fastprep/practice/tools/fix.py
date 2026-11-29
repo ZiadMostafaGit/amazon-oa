@@ -12,8 +12,8 @@ A problem needs work when any of these hold:
   onecase   one published example and no generated cases
   nofix     no fixes/<id>.json (no hints, no "which pattern is this")
 
-Order: problems the KHATT plan schedules (earliest week first), then Amazon OA problems
-(most recently reported first), then everything else by how often it is reported.
+Order: problems the KHATT plan schedules (earliest week first), then everything else by
+interview priority (priority.py: company tier, how often and how recently it is asked).
 
 To repair one: `python3 tools/brief.py <id>` for the problem, write solutions/<id>.py and
 `python3 tools/verify.py <id>`, write fixes/<id>.json (see fixes.py for the shape), then
@@ -48,10 +48,8 @@ def _state(bank, pid, verified, khatt):
     last = max(d.get("lastSeen") or [""])
     if k:
         rank = (0, k["week"], "SunMonTueWedThu".find(k.get("day", "")[:3]))
-    elif d.get("company") == "Amazon" and "OA" in stages:
-        rank = (1, -int(last.replace("-", "") or 0), 0)
     else:
-        rank = (2, -(d.get("seenCount") or 0), -int(last.replace("-", "") or 0))
+        rank = (1, -bank.priority(pid)[0], -int(last.replace("-", "") or 0))
     return dict(id=pid, flags=flags, rank=rank, khatt=k, company=d.get("company"), title=d.get("title"))
 
 
@@ -77,6 +75,8 @@ def todo(argv):
         if not s or not s["flags"]:
             continue
         if "--amazon" in argv and s["company"] != "Amazon":
+            continue
+        if "--min" in argv and bank.priority(pid)[0] < int(argv[argv.index("--min") + 1]):
             continue
         rows.append(s)
     rows.sort(key=lambda r: r["rank"])

@@ -1,0 +1,19 @@
+{
+ "statement": "<p>Given the <code>root</code> of a binary tree, imagine standing on its right side. Return the values of the nodes you can see, one per depth, ordered from the root level downward. At each depth the visible node is the <b>rightmost</b> node at that depth, which is not necessarily a right child.</p><p><b>Worked example:</b> <code>root = [1,2,3,null,5,null,4]</code> (level order). Depth 0 holds 1; depth 1 holds 2, 3, so 3 is visible; depth 2 holds 5, 4, so 4 is visible. Answer: <code>[1,3,4]</code>. For <code>[1,2,3,4]</code> the answer is <code>[1,3,4]</code>: the 4 is a left child but the only node at its depth. An empty tree returns <code>[]</code>.</p>",
+ "constraints": "<ul><li>The tree has between <code>0</code> and <code>10^5</code> nodes.</li><li>Every node value fits in a signed 32-bit integer.</li></ul>",
+ "pattern": "bfs",
+ "why": "Level-order BFS: process the queue one level at a time and keep the last node of each level. (A DFS that visits right before left and records the first node at each new depth also works.)",
+ "hints": [
+  "Which node is visible from the right at depth d? Think about all nodes at that depth in left-to-right order.",
+  "BFS level by level: at the start of a round the queue holds exactly one level; the last node popped in that round is the visible one.",
+  "Loop: n = len(queue); pop n nodes, pushing left then right children; append the value of the n-th popped node. O(n) time, O(width) space."
+ ],
+ "pitfalls": [
+  "The visible node is not always a right child: in [1,2,3,4] the deepest visible node is 4, a left child.",
+  "An empty tree returns [].",
+  "Fix the level size before popping, or children added during the round get mixed into the current level.",
+  "With up to 10^5 nodes a skewed tree is 10^5 deep: recursive DFS can overflow Python's stack, so prefer BFS or an explicit stack."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

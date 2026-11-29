@@ -1,0 +1,17 @@
+{
+ "pattern": "simulation",
+ "why": "There is no clever algorithm here: keep a dictionary of datacenters and apply each command in order, with a strict validator in front of every command; ROUTE is just a sort of the healthy centers by (exact distance, name) followed by a first-fit scan for spare capacity.",
+ "hints": [
+  "Most of the points come from rejecting bad commands without changing state. Validate every field of a command before you touch the dictionary.",
+  "Write small helpers: one regex for a plain decimal (-?digits(.digits)?), one for a capacity (digits only, 1..10^9), a range check for lat/lon, and a Haversine function. Each command first checks its exact field count.",
+  "Store name -> [lat, lon, capacity, healthy, load]. For ROUTE build (exact distance, name) for healthy centers, sort, join all names with commas, then take the first with load < capacity and increment it. Round only when printing (floor(d + 0.5)). O(n log n) per ROUTE with n datacenters."
+ ],
+ "pitfalls": [
+  "Python's float() accepts \"+5\", \".5\", \"1e2\", \"nan\" and \"inf\", and int() accepts \"+5\": all of these must be ERROR, so use a regex before converting.",
+  "No healthy centers prints exactly \"None\" (no trailing space); healthy but all full prints \"None \" followed by the candidate list.",
+  "Sort by the exact distance, not the rounded one, and break exact ties by name in character-code order (\"Z\" before \"a\").",
+  "Blank or whitespace-only commands produce no result (the output can be shorter than the input); a failed REGISTER must not reserve the name."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

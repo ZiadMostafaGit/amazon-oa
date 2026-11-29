@@ -1,0 +1,19 @@
+{
+ "statement": "<p>A rooted N-ary tree has <code>n</code> nodes labelled <code>0</code> to <code>n - 1</code>. It is given as an array <code>parent</code>, where <code>parent[root] = -1</code> and, for every other node <code>v</code>, <code>parent[v]</code> is the direct parent of <code>v</code>. A node may have any number of children.</p><p>Given two nodes <code>p</code> and <code>q</code>, return their <b>lowest common ancestor</b>: the deepest node that is an ancestor of both. A node counts as its own ancestor, so if <code>p</code> is an ancestor of <code>q</code> the answer is <code>p</code>, and if <code>p = q</code> the answer is <code>p</code>.</p><p><b>Worked example:</b> <code>parent = [-1,0,0,1,1,2,2,3]</code>, <code>p = 7</code>, <code>q = 4</code>. The path from 7 to the root is 7 &rarr; 3 &rarr; 1 &rarr; 0, and from 4 it is 4 &rarr; 1 &rarr; 0. The first node of 4's path that also lies on 7's path is <code>1</code>, so the answer is 1.</p>",
+ "constraints": "<ul><li>The source gives no numeric bounds; reasonable practice bounds:</li><li><code>1 &le; n = parent.length &le; 10^5</code></li><li>Exactly one entry of <code>parent</code> is <code>-1</code>; the array describes a single rooted tree (no cycles).</li><li><code>0 &le; p, q &lt; n</code></li></ul>",
+ "pattern": "lca",
+ "why": "With parent pointers given directly, the lowest common ancestor is the first node where the two root-ward paths meet: record one node's ancestors and walk the other up until it hits the record.",
+ "hints": [
+  "You can only move upward from a node. What do the paths from p and from q to the root have in common?",
+  "Both paths end at the root, and they share a suffix. The LCA is where they first meet: mark all ancestors of p (including p), then climb from q.",
+  "seen = {p, parent[p], ..., root}; u = q; while u not in seen: u = parent[u]; return u. O(depth) time and space, O(n) worst case for a path-shaped tree. (Alternative: compute depths, lift the deeper node, then lift both together.)"
+ ],
+ "pitfalls": [
+  "A node is its own ancestor: if p is on q's root path, the answer is p itself (include p in the set before climbing).",
+  "p == q returns p.",
+  "If the root is one of the nodes, the answer is the root.",
+  "A path-shaped tree has depth n; use loops, not recursion, to avoid Python's recursion limit."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

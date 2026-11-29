@@ -1,0 +1,17 @@
+{
+ "pattern": "heap",
+ "why": "Ranking by (price desc, symbol asc) is a heap order, and price changes are handled with lazy deletion: every update pushes a fresh entry tagged with a version, and stale entries are discarded whenever they surface at the top during a query.",
+ "hints": [
+  "Re-sorting all stocks for every topK query is O(n log n) per query. Which structure gives you the best few quickly?",
+  "A max-heap keyed by (-price, symbol). You cannot update an entry in place, so push a new one on each update and remember each symbol's latest version; entries with an old version are stale.",
+  "For topK k: pop until you have k live entries (dropping stale ones for good), record their symbols, then push the live ones back. Each update is O(log n); a query is O(k log n) plus amortised cleanup of stale entries."
+ ],
+ "pitfalls": [
+  "An update replaces a stock's price; it must never appear twice in a result (IBM updated from 100 to 90 is still one stock).",
+  "Equal prices order lexicographically by symbol: GOOG before MSFT at 310.",
+  "k can exceed the number of stocks: return all of them.",
+  "Updating a stock to the same price it already had still leaves a stale duplicate in the heap; compare versions, not prices, to tell them apart."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

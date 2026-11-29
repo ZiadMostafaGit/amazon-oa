@@ -1,0 +1,68 @@
+{
+ "problemId": "oracle-trapping-rain-water",
+ "generatedAt": "2026-11-30T01:14:49",
+ "from": "reference solution, verified 2026-11-30T01:14:03",
+ "rejected": 0,
+ "cases": [
+  {
+   "inputs": [
+    {
+     "name": "height",
+     "type": "int[]",
+     "rawValue": "[2, 4]"
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "height",
+     "type": "int[]",
+     "rawValue": "[5, 8, 4]"
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "height",
+     "type": "int[]",
+     "rawValue": "[5, 3, 3]"
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "height",
+     "type": "int[]",
+     "rawValue": "[0, 2, 4, 0, 3, 2]"
+    }
+   ],
+   "expectedRaw": "3"
+  },
+  {
+   "inputs": [
+    {
+     "name": "height",
+     "type": "int[]",
+     "rawValue": "[2, 3, 0, 0]"
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "height",
+     "type": "int[]",
+     "rawValue": "[0, 2, 0, 0, 4, -3]"
+    }
+   ],
+   "expectedRaw": "4"
+  }
+ ]
+}

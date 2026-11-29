@@ -1,37 +1,39 @@
-# Approach: build a bidirectional weighted graph (edge and its reciprocal) and BFS for the product.
+# BFS over a bidirectional weighted graph (each rate plus its reciprocal), exact
+# arithmetic with Fraction, then round half-up to two decimals.
 from collections import deque
+from fractions import Fraction
 from typing import List, Optional, Any
 
 
 def solve(rates: List[List[str]], query: List[str]) -> str:
     graph = {}
-    for row in rates:
-        if len(row) < 3:
-            continue
-        src, dst, val = row[0], row[1], float(row[2])
-        graph.setdefault(src, []).append((dst, val))
+    for src, dst, val in rates:
+        r = Fraction(val)
+        graph.setdefault(src, []).append((dst, r))
         graph.setdefault(dst, [])
-        if val != 0:
-            graph[dst].append((src, 1.0 / val))
-
-    if len(query) < 2:
-        return "-1.00"
+        if r != 0:
+            graph[dst].append((src, 1 / r))
     start, end = query[0], query[1]
-    if start not in graph or end not in graph:
-        return "-1.00"
+    amount = Fraction(query[2]) if len(query) > 2 else Fraction(1)
+    rate = None
     if start == end:
-        return "%.2f" % 1.0
-
-    seen = {start}
-    dq = deque([(start, 1.0)])
-    while dq:
-        node, acc = dq.popleft()
-        for nxt, w in graph.get(node, []):
-            if nxt in seen:
-                continue
-            product = acc * w
-            if nxt == end:
-                return "%.2f" % product
-            seen.add(nxt)
-            dq.append((nxt, product))
-    return "-1.00"
+        rate = Fraction(1)
+    else:
+        seen = {start}
+        dq = deque([(start, Fraction(1))])
+        while dq and rate is None:
+            node, acc = dq.popleft()
+            for nxt, w in graph.get(node, []):
+                if nxt in seen:
+                    continue
+                if nxt == end:
+                    rate = acc * w
+                    break
+                seen.add(nxt)
+                dq.append((nxt, acc * w))
+    if rate is None:
+        return "-1.00"
+    v = rate * amount
+    cents = (abs(v) * 100 + Fraction(1, 2)).__floor__()
+    sign = "-" if v < 0 and cents else ""
+    return "%s%d.%02d" % (sign, cents // 100, cents % 100)

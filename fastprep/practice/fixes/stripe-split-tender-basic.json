@@ -1,0 +1,17 @@
+{
+ "pattern": "simulation",
+ "why": "There is no clever algorithm: replay the event stream in order, keep a per-customer gift-card balance in a hash map, and for each CHARGE take min(balance, amount) from the card and send the rest to the credit card. The work is parsing and exact output formatting.",
+ "hints": [
+  "What state must survive from one event to the next? Keep only that, keyed by customer.",
+  "Map customer -> their active card (id and remaining cents). ADD_GIFTCARD sets/tops it up and outputs \"\"; CHARGE uses take = min(balance, amount) from the card and charges amount - take to the credit card.",
+  "Split each line on commas; dispatch on field 1. For CHARGE output str(cc) followed by \",card:take\" only when take > 0. A deque of cards per customer generalises cleanly to Part 2's multiple cards. O(n) total, all integer cents."
+ ],
+ "pitfalls": [
+  "A customer with no card (or a drained one) outputs just the credit amount, e.g. \"1250\", with no trailing comma or \":0\" entry.",
+  "When the card covers everything, the output still starts with \"0\": \"0,gc1:3000\".",
+  "Field positions differ by event type: CHARGE is timestamp,CHARGE,charge_id,customer_id,amount,zip, so the customer is field 3, not field 2.",
+  "Every event produces exactly one output entry; ADD_GIFTCARD gives \"\". The valid_before and zip_code fields are ignored in this part."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

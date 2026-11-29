@@ -37,8 +37,6 @@ def reconcilePayment(payment: str, invoices: List[str], forgiveness: int) -> str
     if pos != -1:
         target = memo[pos + mlen:].strip()
         cands = [c for c in parsed if c[0] == target]
-        if not cands:
-            cands = [c for c in parsed if c[0].lower() == target.lower()]
         best = pick(cands)
         if best is not None:
             return "Payment {} paid {} for invoice {} due on {}".format(pay_id, amount, best[0], best[1])

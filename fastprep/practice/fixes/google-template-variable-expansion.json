@@ -1,0 +1,19 @@
+{
+ "statement": "<p>You are given a list of key-value pairs <code>mappings</code> (each <code>[key, value]</code>) and a string <code>source</code>. A <b>placeholder</b> is a key wrapped in percent signs, such as <code>%name%</code>. Return <code>source</code> with every placeholder replaced by its key's value.</p><p>A value may itself contain placeholders; these are expanded as well, recursively, before being inserted. Text produced by an expansion is final and is not scanned again. If any placeholder that has to be expanded refers to a key that is not in <code>mappings</code>, or the expansion would loop forever (a key that depends on itself, directly or through other keys), return the string <code>\"ERROR\"</code> instead.</p><p><b>Worked example:</b> <code>mappings = [[\"x\",\"%y%/home\"],[\"y\",\"user\"]]</code>, <code>source = \"/%x%/docs\"</code>. <code>%x%</code> expands to <code>%y%/home</code>, whose <code>%y%</code> expands to <code>user</code>, so <code>%x%</code> becomes <code>user/home</code> and the result is <code>\"/user/home/docs\"</code>. With <code>mappings = [[\"a\",\"%b%\"],[\"b\",\"%a%\"]]</code> and <code>source = \"%a%\"</code> the answer is <code>\"ERROR\"</code> (cycle).</p>",
+ "constraints": "<ul><li>Keys in <code>mappings</code> are distinct and non-empty, made of letters, digits and underscores</li><li>Every <code>%</code> in <code>source</code> and in the values belongs to a well-formed <code>%key%</code> placeholder</li><li><code>0 &le; mappings.length &le; 1000</code>; total length of all strings <code>&le; 10^5</code></li><li>The expanded result stays within a reasonable size (no exponential blow-up is tested)</li></ul>",
+ "pattern": "dfs",
+ "why": "Keys form a dependency graph (a key's value mentions other keys); expanding a placeholder is a DFS over that graph, memoizing finished keys and using an on-stack set to detect cycles, exactly like cycle detection in a directed graph.",
+ "hints": [
+  "Expanding %x% requires first fully expanding every key mentioned in x's value. What kind of traversal does that describe, and what can go wrong?",
+  "Do a DFS: resolve(key) scans the key's value, recursively resolving each placeholder it finds. Keep a 'currently resolving' set; meeting a key already in it means a cycle. Unknown keys are an error too.",
+  "Memoize resolved keys so each value is expanded once; scan source with the same routine and return ERROR on any failure. O(total input length + output length) time."
+ ],
+ "pitfalls": [
+  "Cycles, including a key that refers to itself (\"a\" -> \"%a%\"), must return ERROR rather than recurse forever.",
+  "A missing key anywhere in the expansion chain makes the whole answer ERROR.",
+  "Do not rescan the text after inserting a value with str.replace in a loop: expansion order and termination get wrong; expand each value fully exactly once.",
+  "The same key can appear many times; memoization keeps repeated placeholders cheap."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

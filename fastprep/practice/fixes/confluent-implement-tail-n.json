@@ -1,0 +1,17 @@
+{
+ "pattern": "strings",
+ "why": "The judged core is string slicing around LF delimiters: only the last n line boundaries matter, so scan backward from the end for n newlines instead of splitting the whole file. The same backward search, done in fixed-size blocks with seek, is the real-file follow-up.",
+ "hints": [
+  "You only need the last n lines. Do you need to look at the beginning of the file at all?",
+  "Treat a final LF as the end of the last line, then search backward for newlines (rfind / reading blocks from EOF). The text between consecutive newlines is one line; stop after n lines or when you reach the start.",
+  "end = len(s) - (1 if s ends with LF else 0); repeat n times: i = s.rfind('\\n', 0, end); take s[i+1:end]; if i == -1 stop; end = i. Reverse the collected lines. O(size of the answer) time and memory. For a real file, read B-byte blocks backward from EOF counting LFs to find the suffix start, then stream forward from there in O(B) memory."
+ ],
+ "pitfalls": [
+  "A trailing LF does not create an extra empty line: \"a\\nb\\nc\\n\" has 3 lines, so n=2 gives [\"b\",\"c\"].",
+  "Blank lines are real lines: \"\\n\" is one empty line ([\"\"] for n &ge; 1), and \"\\nb\" with n=2 is [\"\", \"b\"]; do not stop the scan before the line that starts at index 0.",
+  "n = 0 or an empty file returns []; n larger than the line count returns every line.",
+  "Real-file follow-up: a single line may be longer than your buffer, so do not assume one block holds a whole line."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

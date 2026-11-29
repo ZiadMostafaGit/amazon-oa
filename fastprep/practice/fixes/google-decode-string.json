@@ -1,0 +1,18 @@
+{
+ "statement": "<p>You are given a valid encoded string <code>s</code>. Return its fully decoded form.</p><p>The encoding rule is <code>k[encoded]</code>: the text inside the brackets is repeated exactly <code>k</code> times, where <code>k</code> is a positive decimal integer that may have several digits. Groups may be nested, and adjacent letters or groups are simply concatenated. Literal characters are lowercase English letters; digits only ever appear as a repeat count immediately before a <code>[</code>.</p><p><b>Worked example:</b> <code>s = \"3[a2[c]]\"</code>. The inner group <code>2[c]</code> decodes to <code>cc</code>, so the outer group becomes <code>3[acc]</code>, which decodes to <code>\"accaccacc\"</code>. Likewise <code>\"2[abc]3[cd]ef\"</code> decodes to <code>\"abcabc\" + \"cdcdcd\" + \"ef\" = \"abcabccdcdcdef\"</code>.</p>",
+ "pattern": "stack",
+ "why": "Nested k[...] groups close in last-opened-first-closed order, so a stack of saved contexts decodes them: '[' pushes (text so far, repeat count) and starts fresh, ']' pops it and appends the inner text repeated.",
+ "hints": [
+  "When you reach a ']', what three pieces of information do you need to finish that group?",
+  "You need the text decoded inside the group, the count written before its '[', and the text that came before that count. The innermost open group is always the one closing, so keep the saved pieces on a stack.",
+  "Scan once: digits build num = num*10 + d; on '[' push (current, num) and reset both; on ']' pop (prev, k) and set current = prev + current * k; a letter appends to current. O(n + output length) time and space."
+ ],
+ "pitfalls": [
+  "Repeat counts can have several digits (\"12[a]\" or \"100[b]\"): accumulate the number, do not read one digit.",
+  "Letters after a group (\"2[ab]cd\") belong to the outer text, not to the group.",
+  "Nested groups (\"3[a2[c]]\"): the inner result must be joined with the outer prefix before the outer repeat is applied.",
+  "Build pieces in lists and join; repeated string += inside deep nesting can go quadratic."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

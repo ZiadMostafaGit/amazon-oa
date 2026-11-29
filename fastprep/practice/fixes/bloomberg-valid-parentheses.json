@@ -1,0 +1,18 @@
+{
+ "statement": "<p>Given a string <code>s</code> made only of the characters <code>( ) [ ] { }</code>, return <code>true</code> if it is valid and <code>false</code> otherwise.</p><p>A string is valid when:</p><ul><li>every opening bracket is closed by a bracket of the same type,</li><li>brackets are closed in the reverse order in which they were opened, and</li><li>every closing bracket has an earlier opening bracket to match.</li></ul><p>The empty string is valid.</p><p><b>Worked example:</b> <code>s = \"([)]\"</code>: after <code>(</code> and <code>[</code> the most recent pending opener is <code>[</code>, but the next character is <code>)</code>, so the answer is <code>false</code>. <code>\"([{}])\"</code> closes each bracket in reverse opening order, so it is <code>true</code>.</p>",
+ "constraints": "<ul><li><code>0 &le; s.length &le; 10^5</code></li><li>Every character of <code>s</code> is one of <code>()[]{}</code>.</li></ul>",
+ "pattern": "stack",
+ "why": "Brackets must close in the reverse order they opened, which is last-in first-out: push each opener and, at each closer, the top of the stack must be its matching opener.",
+ "hints": [
+  "When you reach a closing bracket, which opening bracket must it match?",
+  "The most recent unmatched opener. Keep openers on a stack; a closer pops the top and must be the same type.",
+  "One pass with a list as stack and a dict mapping closer -> opener; valid if no mismatch occurs and the stack is empty at the end. O(n) time and space."
+ ],
+ "pitfalls": [
+  "A closer when the stack is empty (\")(\" or \"]\") is invalid.",
+  "Leftover openers at the end (\"((\") make the string invalid.",
+  "Balanced counts per type are not enough: \"([)]\" has them but is invalid."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

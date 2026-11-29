@@ -1,0 +1,17 @@
+{
+ "pattern": "lru-cache",
+ "why": "The story is the textbook LRU cache: a hash map finds a key in O(1) and a recency-ordered doubly linked list gives O(1) refresh and O(1) eviction of the oldest key.",
+ "hints": [
+  "You need two things in O(1): look up a key, and find the least recently used key. Which single structure gives you both? (None does; combine two.)",
+  "Pair a hash map key -> node with a doubly linked list ordered by recency. A hit or a PUT moves the node to the front; eviction removes the node at the back and deletes its key from the map.",
+  "Use head/tail sentinels so unlink and insert never special-case an empty list. Parse each op, update the list, and collect GET results. O(1) per operation, O(capacity) space; Python's OrderedDict (move_to_end, popitem(last=False)) is the same structure."
+ ],
+ "pitfalls": [
+  "Updating an existing key replaces its value and refreshes recency but must not evict anything (size does not grow).",
+  "A GET that misses returns -1 and must not touch recency.",
+  "Operations and arguments are parallel arrays: a get row has one integer, a put row has two. Only get produces an output.",
+  "Capacity 1: every PUT of a new key evicts the previous one."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

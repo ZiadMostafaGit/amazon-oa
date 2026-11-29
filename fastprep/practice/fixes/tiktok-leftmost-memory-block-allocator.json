@@ -1,0 +1,17 @@
+{
+ "pattern": "intervals",
+ "why": "The free memory is a set of disjoint free intervals: an allocation carves x units off the front of the leftmost interval long enough, and an erase puts the block back and merges it with adjacent free intervals, so the problem is interval bookkeeping plus an id -> block map.",
+ "hints": [
+  "Rather than scanning units one by one, describe the free memory as maximal runs of zeros. What happens to those runs on an allocation and on an erase?",
+  "Keep the free runs sorted by start. Allocation: the first run with length >= x; its start is the answer, and the run shrinks from the left. Erase: look the id up in a dict of (start, length), insert the run back and merge with a neighbour that ends at start-1 or begins at end+1.",
+  "Build the runs in one pass; per query use the sorted list (bisect for the erase position). Allocation is O(F) for F free runs (a segment tree over 'longest free run' makes it O(log n)), erase is O(F) for the list insert. Return one result per query."
+ ],
+ "pitfalls": [
+  "Allocation ids advance only on successful allocations: a failed [0, x] does not consume an id.",
+  "Units occupied in the initial memory have no id and can never be freed.",
+  "Erasing the same id twice, or an id never issued, returns -1.",
+  "After an erase the freed block must merge with free neighbours on both sides, otherwise a later large allocation misses a block that does fit (example 3)."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

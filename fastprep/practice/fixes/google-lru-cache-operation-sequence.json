@@ -1,0 +1,18 @@
+{
+ "constraints": "<ul><li><code>0 &le; capacity &le; 3000</code></li><li><code>0 &le; operations.length &le; 2 &middot; 10^5</code></li><li>Each operation is <code>[1, key, value]</code> (put) or <code>[0, key]</code> (get)</li><li><code>0 &le; key, value &le; 10^9</code></li><li>Target O(1) per operation</li></ul>",
+ "pattern": "lru-cache",
+ "why": "An LRU cache needs O(1) lookup by key and O(1) 'move to newest' and 'remove oldest'; a hash map pointing into a doubly linked list ordered by recency (or Python's OrderedDict) provides all three.",
+ "hints": [
+  "You need to find a key fast and also know which key was used longest ago. Which two structures together give both in O(1)?",
+  "A hash map from key to a node in a doubly linked list kept in recency order: the head is the least recently used, the tail the most recent. Any successful get or put moves the node to the tail.",
+  "put: if the key exists, update and move to tail; else if size == capacity remove the head, then append. get: on a hit move to tail and output the value, on a miss output -1. Handle capacity 0 by ignoring puts. O(1) per operation, O(capacity) space."
+ ],
+ "pitfalls": [
+  "A get counts as a use: in the example, getting key 1 makes key 2 the one evicted when key 3 arrives.",
+  "Updating an existing key refreshes its recency and must not evict anything, even when the cache is full.",
+  "Capacity 0: every put stores nothing, every get returns -1.",
+  "A missed get must not change recency, and only gets produce output."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

@@ -1,0 +1,18 @@
+{
+ "statement": "<p>You are given an integer array <code>scores</code>, each between 0 and 100. Classify every score into exactly one category:</p><ul><li><b>fail</b>: score &lt; 50</li><li><b>pass</b>: 50 &le; score &le; 80</li><li><b>honors</b>: score &gt; 80 (81 through 100)</li></ul><p>Return <code>[failCount, passCount, honorsCount]</code>, always in that order, even when a count is 0.</p><p><b>Worked example:</b> <code>scores = [49,50,80,81,100]</code>. 49 fails; 50 and 80 are passes (both boundaries are inclusive); 81 and 100 are honors. Answer: <code>[1,2,2]</code>.</p>",
+ "constraints": "<ul><li><code>0 &le; scores.length &le; 10^5</code></li><li><code>0 &le; scores[i] &le; 100</code></li></ul>",
+ "pattern": "frequency-counting",
+ "why": "Each score falls into one of three fixed buckets decided by two thresholds, so a single pass incrementing one of three counters gives the answer.",
+ "hints": [
+  "You do not need to sort or store anything: what do you need to know about each score in isolation?",
+  "Only which of three ranges it falls in: below 50, 50 through 80, or above 80.",
+  "Keep three counters, test s &lt; 50, else s &le; 80, else honors; return them as a list in fail, pass, honors order. O(n) time, O(1) space."
+ ],
+ "pitfalls": [
+  "Boundaries: 50 and 80 are passes, 81 is honors, 49 fails.",
+  "Always return three numbers, including zeros: an empty array returns [0,0,0].",
+  "Order is fixed: fail first, then pass, then honors."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

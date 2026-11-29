@@ -1,0 +1,17 @@
+{
+ "pattern": "heap",
+ "why": "Total cost is a running sum, and PAY_UP_TO always settles the unpaid deliveries with the smallest end times first, so a min-heap keyed by endTime lets each payment pop exactly the newly paid deliveries and subtract them from a running unpaid sum. Money is kept as exact integers (cents times seconds) to avoid float error.",
+ "hints": [
+  "Each query only needs two numbers: the total cost and the unpaid cost. What changes those numbers, and how do you avoid floating-point money?",
+  "Store the rate in integer cents and keep cost as rateCents * duration (scaled by 3600); divide only when formatting. PAY_UP_TO removes deliveries with endTime <= payTime, which are the smallest end times still unpaid.",
+  "Keep totalScaled, unpaidScaled and a min-heap of (endTime, scaledCost). RECORD adds to both sums and pushes; PAY_UP_TO pops while heap top endTime <= payTime and subtracts; queries format scaled // 3600 cents as d.cc. O(log n) per delivery, amortised."
+ ],
+ "pitfalls": [
+  "Parse \"10.5\" and \"10\" as well as \"10.00\": pad the fractional part to two digits before converting to cents.",
+  "Using floats for rates accumulates rounding error over 10^5 deliveries; keep integer cents.",
+  "PAY_UP_TO is inclusive (endTime <= payTime), and deliveries recorded after a payment with an earlier endTime stay unpaid until the next PAY_UP_TO.",
+  "Overlapping deliveries of the same driver are both charged; always print exactly two decimals (\"0.00\")."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

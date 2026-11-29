@@ -98,6 +98,23 @@ const Today = {
     }
     page.append(plan);
 
+    /* 1b. the questions companies actually ask, most likely first */
+    if (d.top && d.top.length) {
+      const top = el('section', 'tsec');
+      top.append(el('h2', null, 'Most likely to be asked'));
+      top.append(el('p', 'hint', 'Unsolved, ranked by company, how often and how recently each question is reported.'));
+      const list = el('div', 'tlist');
+      d.top.forEach(p => {
+        const r = this.row(p, (p.company || '') + (p.tried ? ' · tried' : ''));
+        const b = el('span', 'tag prio ' + (p.priority >= 85 ? 'p-top' : p.priority >= 70 ? 'p-high' : 'p-mid'), String(p.priority));
+        b.title = (p.why || []).join(' · ');
+        r.querySelector('.trow-meta').prepend(b);
+        list.append(r);
+      });
+      top.append(list);
+      page.append(top);
+    }
+
     /* 2. re-solves */
     const due = (d.reviews && d.reviews.due) || [];
     const rs = el('section', 'tsec');

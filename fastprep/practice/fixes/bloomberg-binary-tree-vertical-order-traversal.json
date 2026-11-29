@@ -1,0 +1,18 @@
+{
+ "statement": "<p>Given the <code>root</code> of a binary tree, return its <b>vertical order traversal</b>. The root is in column 0; a left child is one column to the left of its parent (column &minus; 1) and a right child one column to the right (column + 1). Return one list per occupied column, from the leftmost column to the rightmost.</p><p>Inside a column, list nodes from top to bottom. When two nodes share both row and column, keep the order in which a left-to-right breadth-first traversal meets them (do <b>not</b> sort them by value).</p><p><b>Worked example:</b> <code>root = [1,2,3,4,5,6,7]</code>. Columns: 4 is at &minus;2, 2 at &minus;1, 1 at 0, 3 at 1, 7 at 2. Nodes 5 (right child of 2) and 6 (left child of 3) are both at row 2, column 0; BFS meets 5 first. Result: <code>[[4],[2],[1,5,6],[3],[7]]</code>.</p>",
+ "pattern": "bfs",
+ "why": "Breadth-first search visits nodes row by row and left to right, which is exactly the required order inside each column; carrying a column offset with each node and bucketing by it gives the answer without any sorting.",
+ "hints": [
+  "Give every node a column number (left child = col - 1, right child = col + 1). Which traversal visits nodes in the order the output wants within a column?",
+  "BFS visits shallower nodes first and, within a row, left before right, so appending values to a column bucket in BFS order is already correct, including for same-row ties.",
+  "Queue of (node, col); append node.val to buckets[col], track min and max column, push children with col - 1 and col + 1. Output buckets from min to max column. O(n) time and space."
+ ],
+ "pitfalls": [
+  "DFS visits a deeper left-subtree node before a shallower right-subtree node in the same column; it needs (row, order) tracking and a sort to be correct.",
+  "Same row and column ties keep BFS order (5 before 6), not value order: this differs from the 'sort ties by value' variant of the problem.",
+  "Columns can be negative: track the minimum column, or use a dict and sort its keys.",
+  "Empty tree returns []."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

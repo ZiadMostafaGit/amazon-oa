@@ -1,0 +1,19 @@
+{
+ "statement": "<p>You are given <code>head</code>, the first node of a singly linked list (each node has <code>val</code> and <code>next</code>). Reverse the list in place by turning every <code>next</code> pointer around, and return the new head (the old tail).</p><p>An empty list (<code>head = None</code>) returns <code>None</code>, and a single node returns itself. Values may repeat; you are reversing nodes, not sorting values.</p><p><b>Worked example:</b> <code>1 &rarr; 2 &rarr; 3 &rarr; 4 &rarr; 5</code> becomes <code>5 &rarr; 4 &rarr; 3 &rarr; 2 &rarr; 1</code>. Walking from the front with <code>prev = None</code>: node 1 points to None, node 2 points to 1, and so on until node 5 points to 4 and is returned.</p>",
+ "constraints": "<ul><li>The source gives no numeric bounds; reasonable practice bounds:</li><li><code>0 &le;</code> number of nodes <code>&le; 5000</code></li><li><code>-5000 &le; Node.val &le; 5000</code></li><li>Aim for O(1) extra space (iterative).</li></ul>",
+ "pattern": "linked-list",
+ "why": "Reversal is the core linked-list pointer manipulation: walk the list once and flip each node's next to point at the node before it, keeping a saved pointer to the rest of the list.",
+ "hints": [
+  "If you set cur.next = prev, you lose the rest of the list. What must you save first?",
+  "Keep three pointers: prev (already reversed part), cur (node being flipped), and nxt (the remainder). Flip, then slide all three one step right.",
+  "prev = None; while cur: nxt = cur.next; cur.next = prev; prev = cur; cur = nxt. Return prev. O(n) time, O(1) space (recursion would use O(n) stack)."
+ ],
+ "pitfalls": [
+  "Empty list: return None without dereferencing head.",
+  "Return prev, not cur: when the loop ends cur is None and prev is the new head.",
+  "Forgetting that the old head's next must become None leaves a two-node cycle at the end.",
+  "Recursive reversal on a long list can hit Python's recursion limit; prefer the loop."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

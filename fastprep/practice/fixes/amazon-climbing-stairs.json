@@ -1,0 +1,18 @@
+{
+ "statement": "<p>You are climbing a staircase with <code>n</code> steps, starting below the first step. Each move climbs either <b>1</b> or <b>2</b> steps. Return the number of distinct move sequences that land exactly on step <code>n</code>. Sequences with the same moves in a different order count separately.</p><p><b>Worked example:</b> <code>n = 3</code> has three sequences: <code>1+1+1</code>, <code>1+2</code> and <code>2+1</code>, so the answer is 3. For <code>n = 2</code> the answer is 2 (<code>1+1</code> and <code>2</code>).</p>",
+ "constraints": "<ul><li><code>1 &le; n &le; 45</code></li></ul>",
+ "pattern": "dp-1d",
+ "why": "The last move onto step n is either a 1-step from n-1 or a 2-step from n-2, so ways(n) = ways(n-1) + ways(n-2): the Fibonacci recurrence, the most basic 1-D DP.",
+ "hints": [
+  "Think about the very last move you make to reach step n. Where could you have been just before it?",
+  "ways(n) = ways(n-1) + ways(n-2), with ways(0) = 1 (the empty climb) and ways(1) = 1.",
+  "Iterate upward from the base cases keeping only the last two values. O(n) time, O(1) space."
+ ],
+ "pitfalls": [
+  "Plain recursion without memoisation is exponential and times out around n = 40.",
+  "Base cases: ways(1) = 1 and ways(2) = 2, not 1.",
+  "Order matters: 1+2 and 2+1 are different sequences, so this is not a partition count."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

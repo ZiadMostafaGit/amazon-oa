@@ -1,0 +1,17 @@
+{
+ "pattern": "heap",
+ "why": "The classic two-heaps pattern: a max-heap holds the smaller half of the values and a min-heap the larger half, kept within one element of each other, so every median query reads only the heap tops.",
+ "hints": [
+  "Sorting before every query is O(n log n) per query. You only ever need the middle one or two values.",
+  "Split the values into a lower half (max-heap) and an upper half (min-heap); the median lives at their tops.",
+  "On add, push into the lower heap, move its top to the upper heap, then move one back if the upper heap became larger. Median = lower top (odd count) or the mean of both tops (even). O(log n) per add, O(1) per query."
+ ],
+ "pitfalls": [
+  "The value arrives as a string inside the row: convert it with int(row[1]).",
+  "Python's heapq is a min-heap; store negated values for the max-heap.",
+  "Return floats and use true division: [-4,8] gives 2.0, and [999999999, 1000000000] gives 999999999.5.",
+  "Duplicates go into the heaps like any other value: [-4,8,8] has median 8.0."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

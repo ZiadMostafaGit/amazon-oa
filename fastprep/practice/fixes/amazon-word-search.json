@@ -1,0 +1,19 @@
+{
+ "statement": "<p>You are given an <code>m x n</code> grid of letters <code>board</code> and a string <code>word</code>. Return <code>true</code> if <code>word</code> can be spelled by a path through the grid, and <code>false</code> otherwise.</p><p>A path starts at any cell and moves one step at a time to a horizontally or vertically adjacent cell (no diagonals). The letters of the visited cells, in order, must spell <code>word</code>, and the same cell may not be used twice in one path. Letters are case-sensitive.</p><p><b>Worked example:</b> <code>board = [[A,B,C,E],[S,F,C,S],[A,D,E,E]]</code>. For <code>word = \"ABCCED\"</code> go A(0,0) &rarr; B(0,1) &rarr; C(0,2) &rarr; down to C(1,2) &rarr; down to E(2,2) &rarr; left to D(2,1): <code>true</code>. For <code>word = \"ABCB\"</code> the only B next to the C is the one already used, so the answer is <code>false</code>.</p>",
+ "constraints": "<ul><li><code>1 &le; m, n &le; 6</code>; every row has the same length</li><li><code>1 &le; word.length &le; 15</code></li><li><code>board</code> and <code>word</code> contain only uppercase and lowercase English letters</li></ul>",
+ "pattern": "backtracking",
+ "why": "Each step of the word chooses one unused neighbour, so the search is a DFS over paths that marks a cell on the way in and unmarks it on the way out: classic backtracking on a grid.",
+ "hints": [
+  "Try every cell as the start. From a cell holding word[i], where can word[i+1] be?",
+  "Recurse into the four neighbours that match the next letter, but a cell already on the current path is off limits: mark it before recursing and restore it after.",
+  "dfs(r, c, i): fail if out of bounds, visited, or board[r][c] != word[i]; succeed at i == len-1; otherwise mark, try 4 neighbours, unmark. Prune early if the board lacks enough copies of some letter. O(m*n*3^L) worst case, O(L) stack."
+ ],
+ "pitfalls": [
+  "Restore the cell after exploring it, including on the success path if you keep using the board; otherwise later starts see a corrupted grid.",
+  "A cell cannot be reused: \"ABCB\" on the sample board is false even though B is adjacent to C.",
+  "Single-cell board and one-letter word (board [[A]], word \"A\") is true: check the end condition before looking at neighbours.",
+  "Words longer than m*n, or needing more copies of a letter than the board has, are false immediately; this prune avoids timeouts on adversarial inputs like all 'A's."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

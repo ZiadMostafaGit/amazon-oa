@@ -1,0 +1,17 @@
+{
+ "pattern": "bfs",
+ "why": "Currencies are nodes and each rate is a weighted edge, with the reciprocal edge in the other direction. A conversion is the product of weights along any path from source to target, so a BFS/DFS that multiplies as it walks finds it.",
+ "hints": [
+  "Draw currencies as dots and each rate as an arrow labelled with the multiplier. What does converting along several arrows do to the multipliers?",
+  "Rates multiply along a path, and the reverse arrow carries 1/rate. Since rates are consistent, any path from source to target gives the same product.",
+  "Build an adjacency map with both directions, BFS from the source carrying the running product and a visited set, and stop when you reach the target; format to two decimals. O(V + E) per query."
+ ],
+ "pitfalls": [
+  "Remember the reverse edge: GBP -> JPY is 1 / 0.0070, not 0.0070.",
+  "Cycles among currencies: keep a visited set or the search never ends.",
+  "Querying a currency to itself is rate 1.",
+  "Round only the final result; rounding intermediate products drifts (the example is 1.883116... -> 1.88)."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

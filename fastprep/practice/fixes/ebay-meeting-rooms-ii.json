@@ -1,0 +1,16 @@
+{
+ "pattern": "intervals",
+ "why": "Every meeting running at the same moment needs its own room, so the answer is the maximum number of intervals overlapping at any instant: an intervals sweep over sorted starts and ends (or a min-heap of end times).",
+ "hints": [
+  "Think about the busiest moment of the day. How many meetings are running then, and could you ever manage with fewer rooms than that?",
+  "The answer is the maximum overlap. Sort start times and end times separately; walking the starts in order, every end that is &le; the current start has freed a room.",
+  "Sort starts and ends; for each start, advance the end pointer past all ends &le; start (freeing rooms), then take a room and track the maximum in use. O(n log n) time, O(n) space. A min-heap of end times after sorting by start works equally well."
+ ],
+ "pitfalls": [
+  "Half-open intervals: [1,5] and [5,9] share one room, so free rooms for ends &le; start (process ends before starts at equal times).",
+  "Unsorted input such as [[7,10],[2,4]]: sort before sweeping.",
+  "[[1,5],[5,9],[9,12],[4,6]] needs 2 rooms: the back-to-back chain shares one room, [4,6] takes the second."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

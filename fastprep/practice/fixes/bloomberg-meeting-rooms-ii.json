@@ -1,0 +1,18 @@
+{
+ "statement": "<p>You are given a list of meetings <code>intervals</code>, where <code>intervals[i] = [start_i, end_i]</code>. A meeting occupies a room from <code>start_i</code> up to, but not including, <code>end_i</code>, so a room freed at time <i>t</i> can host a meeting that starts at <i>t</i>. The intervals may come in any order. Return the minimum number of rooms needed so every meeting has a room for its whole time. Return <code>0</code> when there are no meetings.</p><p><b>Worked example:</b> <code>intervals = [[0,30],[5,10],[15,20]]</code>. At time 5, [0,30] and [5,10] are both running: 2 rooms. At 10, [5,10] ends and frees its room; at 15, [15,20] reuses it while [0,30] keeps the other. Never more than 2 meetings overlap, so the answer is <code>2</code>. For <code>[[1,5],[5,9],[5,6]]</code> the answer is also 2: [1,5]'s room is free at 5, but the two meetings starting at 5 need two rooms.</p>",
+ "constraints": "<ul><li><code>0 &le; intervals.length &le; 10^5</code></li><li><code>intervals[i].length == 2</code></li><li><code>0 &le; start_i &lt; end_i &le; 10^9</code></li></ul>",
+ "pattern": "intervals",
+ "why": "Every meeting running at the same moment needs its own room, so the answer is the maximum number of intervals overlapping at any instant: an intervals sweep over sorted starts and ends (or a min-heap of end times).",
+ "hints": [
+  "Think about the busiest moment of the day. How many meetings are running then, and could you ever manage with fewer rooms than that?",
+  "The answer is the maximum overlap. Sort start times and end times separately; walking the starts in order, every end that is &le; the current start has freed a room.",
+  "Sort starts and ends; for each start, advance the end pointer past all ends &le; start (freeing rooms), then take a room and track the maximum in use. O(n log n) time, O(n) space. A min-heap of end times after sorting by start works equally well."
+ ],
+ "pitfalls": [
+  "Half-open intervals: [1,5] and [5,9] share one room, so free rooms for ends &le; start (process ends before starts at equal times).",
+  "Several meetings starting at the same time, e.g. [[1,5],[5,9],[5,6]], still each need a room: answer 2.",
+  "Input is not sorted; sort before sweeping."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

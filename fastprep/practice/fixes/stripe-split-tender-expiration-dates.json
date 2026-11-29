@@ -1,0 +1,17 @@
+{
+ "pattern": "heap",
+ "why": "Each charge must spend the customer's earliest-expiring valid card first (ties by card_id), which is repeated extract-min over a changing set: one min-heap per customer keyed by (valid_before, card_id), popping expired or drained cards lazily.",
+ "hints": [
+  "For one customer, which card is spent next during a charge, and how does that order change as cards are added and drained?",
+  "Always the card with the smallest (valid_before, card_id) among cards that are not expired at time T. Keep a min-heap per customer and a balance per card_id.",
+  "On CHARGE at T: while amount &gt; 0 and the heap is non-empty, pop cards with T &ge; valid_before (void them) or zero balance; otherwise take min(amount, balance) from the top card. Output the leftover amount, then the debited cards sorted by card_id. O(E log E)."
+ ],
+ "pitfalls": [
+  "Expiry is strict: a card is usable only while T &lt; valid_before; at T == valid_before it is void (example 2: card z expiring at 5 is still spent at T=3 but gone at T=5).",
+  "Spending order (earliest expiration, then card_id) differs from output order (card_id only): \"0,gc1:2000,gc2:4000\" spends gc2 first.",
+  "List only cards actually debited, and output just the credit-card amount (e.g. \"1000\") when no card was used; ADD_GIFTCARD events output \"\".",
+  "Cards belong to one customer: never spend another customer's cards."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

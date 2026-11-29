@@ -1,0 +1,19 @@
+{
+ "statement": "<p>Given strings <code>x</code> and <code>y</code>, find the longest string that is both a <b>subsequence</b> of <code>x</code> (characters taken in order, gaps allowed) and a <b>substring</b> of <code>y</code> (consecutive characters). Return its length, or <code>0</code> if either string is empty or no non-empty string qualifies.</p><p><b>Worked example:</b> <code>x = \"abcd\"</code>, <code>y = \"abdc\"</code>. The substring <code>\"abd\"</code> (the first three characters of y) is a subsequence of abcd (skip the c). The only length-4 candidate is all of <code>\"abdc\"</code>, which needs d before c, but in x the c comes first. The answer is <code>3</code>.</p>",
+ "constraints": "<ul><li><code>0 &le; x.length, y.length &le; 2000</code></li><li><code>x</code> and <code>y</code> contain only lowercase English letters.</li></ul>",
+ "pattern": "dp-strings",
+ "why": "Fix where the substring of y ends. dp[i][j] = the longest substring of y ending at position j that is a subsequence of x[:i]; each cell either matches x[i-1] with y[j-1] or skips x[i-1], so it is an LCS-style two-string table with one side forced contiguous.",
+ "hints": [
+  "Plain LCS lets both strings skip characters, but y may not skip. What if every state is forced to end exactly at a position of y?",
+  "Let dp[i][j] be the longest substring of y ending at index j-1 that is a subsequence of x[:i]. If x[i-1] == y[j-1] it can extend dp[i-1][j-1]; otherwise x[i-1] is unused and dp[i][j] = dp[i-1][j].",
+  "dp[i][j] = dp[i-1][j-1] + 1 if the characters match, else dp[i-1][j]; the answer is the maximum cell. O(|x| &middot; |y|) time, O(|y|) space with rolling rows."
+ ],
+ "pitfalls": [
+  "Unlike LCS, a mismatch must not inherit dp[i][j-1]: that would let y skip characters.",
+  "The answer is the maximum over all cells, not dp[|x|][|y|].",
+  "Empty x or empty y answers 0.",
+  "The roles are asymmetric: x = \"axb\", y = \"ab\" gives 2, but x = \"ab\", y = \"axb\" gives 1."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

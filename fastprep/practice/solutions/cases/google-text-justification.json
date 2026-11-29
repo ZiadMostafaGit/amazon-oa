@@ -1,0 +1,98 @@
+{
+ "problemId": "google-text-justification",
+ "generatedAt": "2026-11-30T01:14:49",
+ "from": "reference solution, verified 2026-11-30T01:14:03",
+ "rejected": 4,
+ "cases": [
+  {
+   "inputs": [
+    {
+     "name": "words",
+     "type": "String[]",
+     "rawValue": "[\"an\", \"example\", \"of\", \"justification.\"]"
+    },
+    {
+     "name": "maxWidth",
+     "type": "int",
+     "rawValue": "16"
+    }
+   ],
+   "expectedRaw": "[\"an   example  of\", \"justification.  \"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "words",
+     "type": "String[]",
+     "rawValue": "[\"an\", \"text\", \"justification.\", \"This\", \"example\", \"is\"]"
+    },
+    {
+     "name": "maxWidth",
+     "type": "int",
+     "rawValue": "16"
+    }
+   ],
+   "expectedRaw": "[\"an          text\", \"justification.  \", \"This example is \"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "words",
+     "type": "String[]",
+     "rawValue": "[\"This\", \"is\", \"an\", \"example\", \"of\", \"text\", \"This\", \"justification.\"]"
+    },
+    {
+     "name": "maxWidth",
+     "type": "int",
+     "rawValue": "16"
+    }
+   ],
+   "expectedRaw": "[\"This    is    an\", \"example  of text\", \"This            \", \"justification.  \"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "words",
+     "type": "String[]",
+     "rawValue": "[\"This\", \"is\", \"an\", \"This\", \"of\", \"text\"]"
+    },
+    {
+     "name": "maxWidth",
+     "type": "int",
+     "rawValue": "16"
+    }
+   ],
+   "expectedRaw": "[\"This  is an This\", \"of text         \"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "words",
+     "type": "String[]",
+     "rawValue": "[]"
+    },
+    {
+     "name": "maxWidth",
+     "type": "int",
+     "rawValue": "-5"
+    }
+   ],
+   "expectedRaw": "[]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "words",
+     "type": "String[]",
+     "rawValue": "[\"ab\", \"10\"]"
+    },
+    {
+     "name": "maxWidth",
+     "type": "int",
+     "rawValue": "3"
+    }
+   ],
+   "expectedRaw": "[\"ab \", \"10 \"]"
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "pattern": "stack",
+ "why": "Brackets must close in the reverse order they opened, which is last-in first-out: push each opener and, at each closer, the top of the stack must be its matching opener.",
+ "hints": [
+  "When you reach a closing bracket, which opening bracket must it match?",
+  "The most recent unmatched opener. Keep openers on a stack; a closer pops the top and must be the same type.",
+  "One pass with a list as stack and a dict mapping closer -> opener; valid if no mismatch occurs and the stack is empty at the end. O(n) time and space."
+ ],
+ "pitfalls": [
+  "A closer when the stack is empty (\")(\" or \"]\") is invalid.",
+  "Leftover openers at the end (\"((\") make the string invalid.",
+  "Balanced counts per type are not enough: \"([)]\" has them but is invalid."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}

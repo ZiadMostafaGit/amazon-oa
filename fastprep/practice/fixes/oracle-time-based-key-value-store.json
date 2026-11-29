@@ -1,0 +1,17 @@
+{
+ "pattern": "binary-search",
+ "why": "Each key's history is a list of (timestamp, value) appended in increasing timestamp order, so a get is 'the last entry with timestamp <= t', which is one upper-bound binary search on that sorted list.",
+ "hints": [
+  "For a single key, in what order do its set timestamps arrive? What does that make the list of its versions?",
+  "Keep a map key -> list of timestamps (and a parallel list of values). Sets append and the list stays sorted. A get needs the rightmost timestamp that is <= the query.",
+  "set: append (ts, value), output \"null\". get: pos = bisect_right(times[key], t); output values[key][pos-1] if pos > 0 else \"\". O(1) per set, O(log n) per get, O(n) space."
+ ],
+ "pitfalls": [
+  "A get whose timestamp is earlier than every stored version (or for a key never set) returns the empty string, not \"null\".",
+  "A get at exactly a stored timestamp returns that version: use bisect_right (upper bound), not bisect_left.",
+  "Every set produces the literal string \"null\" in the output; there is one output per operation.",
+  "Operations interleave: a get only sees sets that came before it in the array, as in example 2 where get at t=4 runs before any set at or before 4."
+ ],
+ "by": "claude",
+ "at": "2026-11-30"
+}
