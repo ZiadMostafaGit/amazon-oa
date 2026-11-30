@@ -1,8 +1,8 @@
 {
  "problemId": "purestorage-find-repetitions",
- "generatedAt": "2026-09-18T23:33:54",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:57",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 1,
  "cases": [
   {
    "inputs": [
@@ -14,6 +14,36 @@
     {
      "name": "long_s",
      "type": "String",
+     "rawValue": "\"CCCAC\""
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "short_s",
+     "type": "String",
+     "rawValue": "\"AB\""
+    },
+    {
+     "name": "long_s",
+     "type": "String",
+     "rawValue": "\"CA\""
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "short_s",
+     "type": "String",
+     "rawValue": "\"AB\""
+    },
+    {
+     "name": "long_s",
+     "type": "String",
      "rawValue": "\"AB\""
     }
    ],
@@ -24,27 +54,27 @@
     {
      "name": "short_s",
      "type": "String",
-     "rawValue": "\"ABBAC\""
+     "rawValue": "\"AB\""
     },
     {
      "name": "long_s",
      "type": "String",
-     "rawValue": "\"ABBAC\""
+     "rawValue": "\"A\""
     }
    ],
-   "expectedRaw": "1"
+   "expectedRaw": "0"
   },
   {
    "inputs": [
     {
      "name": "short_s",
-     "type": "String",
-     "rawValue": "\"ABBAC\""
-    },
-    {
-     "name": "long_s",
      "type": "String",
      "rawValue": "\"AB\""
+    },
+    {
+     "name": "long_s",
+     "type": "String",
+     "rawValue": "\"BACB\""
     }
    ],
    "expectedRaw": "0"
@@ -54,45 +84,15 @@
     {
      "name": "short_s",
      "type": "String",
-     "rawValue": "\"b\""
+     "rawValue": "\"AB\""
     },
     {
      "name": "long_s",
      "type": "String",
-     "rawValue": "\"abc\""
+     "rawValue": "\"ABBCBA\""
     }
    ],
    "expectedRaw": "1"
-  },
-  {
-   "inputs": [
-    {
-     "name": "short_s",
-     "type": "String",
-     "rawValue": "\"dog\""
-    },
-    {
-     "name": "long_s",
-     "type": "String",
-     "rawValue": "\"blue\""
-    }
-   ],
-   "expectedRaw": "0"
-  },
-  {
-   "inputs": [
-    {
-     "name": "short_s",
-     "type": "String",
-     "rawValue": "\"cat\""
-    },
-    {
-     "name": "long_s",
-     "type": "String",
-     "rawValue": "\"x\""
-    }
-   ],
-   "expectedRaw": "0"
   }
  ]
 }

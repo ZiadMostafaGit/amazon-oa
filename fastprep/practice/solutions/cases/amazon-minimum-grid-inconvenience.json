@@ -1,8 +1,8 @@
 {
  "problemId": "amazon-minimum-grid-inconvenience",
- "generatedAt": "2026-09-19T00:11:44",
- "from": "reference solution, verified 2026-09-19T00:11:25",
- "rejected": 1,
+ "generatedAt": "2026-11-30T22:35:24",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 3,
  "cases": [
   {
    "inputs": [
@@ -19,50 +19,50 @@
     {
      "name": "grid",
      "type": "int[][]",
-     "rawValue": "[[1], [4, 4, -2, 0, 1], [-2, -3, 2, 5, -3]]"
+     "rawValue": "[[0, 0, 1], [0, 1, 1]]"
     }
    ],
-   "expectedRaw": "0"
+   "expectedRaw": "1"
   },
   {
    "inputs": [
     {
      "name": "grid",
      "type": "int[][]",
-     "rawValue": "[[], [2, 4, 6, -5, 1]]"
+     "rawValue": "[[0, 0], [1, 1], [1, 0], [1, 1]]"
     }
    ],
-   "expectedRaw": "0"
+   "expectedRaw": "1"
   },
   {
    "inputs": [
     {
      "name": "grid",
      "type": "int[][]",
-     "rawValue": "[[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]"
+     "rawValue": "[[0, 0, 0, 1, 1]]"
     }
    ],
-   "expectedRaw": "2"
+   "expectedRaw": "1"
   },
   {
    "inputs": [
     {
      "name": "grid",
      "type": "int[][]",
-     "rawValue": "[]"
+     "rawValue": "[[0, 0, 1, 1], [0, 1, 0, 1]]"
     }
    ],
-   "expectedRaw": "0"
+   "expectedRaw": "1"
   },
   {
    "inputs": [
     {
      "name": "grid",
      "type": "int[][]",
-     "rawValue": "[[0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]"
+     "rawValue": "[[1, 0, 0, 1, 0]]"
     }
    ],
-   "expectedRaw": "2"
+   "expectedRaw": "1"
   }
  ]
 }

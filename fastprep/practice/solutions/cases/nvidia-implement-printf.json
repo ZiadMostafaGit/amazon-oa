@@ -1,45 +1,60 @@
 {
  "problemId": "nvidia-implement-printf",
- "generatedAt": "2026-09-18T23:33:52",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 1,
+ "generatedAt": "2026-11-30T22:35:54",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 2,
  "cases": [
   {
    "inputs": [
     {
      "name": "pattern",
      "type": "String",
-     "rawValue": "\"[%s] %d\""
+     "rawValue": "\"[d\""
     },
     {
      "name": "values",
      "type": "String[]",
-     "rawValue": "[\"[%s] %d\", \"-0000\", \"-0000\"]"
+     "rawValue": "[\"0aB\"]"
     }
    ],
-   "expectedRaw": "\"[[%s] %d] 0\""
+   "expectedRaw": "\"[d\""
   },
   {
    "inputs": [
     {
      "name": "pattern",
      "type": "String",
-     "rawValue": "\"b\""
+     "rawValue": "\"b]d]a\""
     },
     {
      "name": "values",
      "type": "String[]",
-     "rawValue": "[\"cat\"]"
+     "rawValue": "[\"d+\", \"3-\"]"
     }
    ],
-   "expectedRaw": "\"b\""
+   "expectedRaw": "\"b]d]a\""
   },
   {
    "inputs": [
     {
      "name": "pattern",
      "type": "String",
-     "rawValue": "\"%%%\""
+     "rawValue": "\"a[%c[\""
+    },
+    {
+     "name": "values",
+     "type": "String[]",
+     "rawValue": "[\"a2dCe0B\", \"-cA3C+a\", \"3%\"]"
+    }
+   ],
+   "expectedRaw": "\"a[%c[\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "pattern",
+     "type": "String",
+     "rawValue": "\"cd%]\""
     },
     {
      "name": "values",
@@ -47,52 +62,37 @@
      "rawValue": "[]"
     }
    ],
-   "expectedRaw": "\"%%\""
+   "expectedRaw": "\"cd%]\""
   },
   {
    "inputs": [
     {
      "name": "pattern",
      "type": "String",
-     "rawValue": "\"s scored %d%%\""
+     "rawValue": "\"e]b]\""
     },
     {
      "name": "values",
      "type": "String[]",
-     "rawValue": "[\"+007\", \"+007\"]"
+     "rawValue": "[\"-0000\", \"0c++\"]"
     }
    ],
-   "expectedRaw": "\"s scored 7%\""
+   "expectedRaw": "\"e]b]\""
   },
   {
    "inputs": [
     {
      "name": "pattern",
      "type": "String",
-     "rawValue": "\"x\""
+     "rawValue": "\"[ce\""
     },
     {
      "name": "values",
      "type": "String[]",
-     "rawValue": "[\"b\"]"
+     "rawValue": "[\"21%123\", \"dBA+\", \"Aa\"]"
     }
    ],
-   "expectedRaw": "\"x\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "pattern",
-     "type": "String",
-     "rawValue": "\"0\""
-    },
-    {
-     "name": "values",
-     "type": "String[]",
-     "rawValue": "[\"0\"]"
-    }
-   ],
-   "expectedRaw": "\"0\""
+   "expectedRaw": "\"[ce\""
   }
  ]
 }

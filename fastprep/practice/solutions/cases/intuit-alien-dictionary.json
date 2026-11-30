@@ -1,7 +1,7 @@
 {
  "problemId": "intuit-alien-dictionary",
- "generatedAt": "2026-09-18T23:33:48",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:47",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,30 +9,30 @@
     {
      "name": "words",
      "type": "String[]",
-     "rawValue": "[\"er\", \"rftt\"]"
+     "rawValue": "[\"eebc\", \"rftt\"]"
     }
    ],
-   "expectedRaw": "\"efrt\""
+   "expectedRaw": "\"bcefrt\""
   },
   {
    "inputs": [
     {
      "name": "words",
      "type": "String[]",
-     "rawValue": "[\"ab\", \"abc\"]"
+     "rawValue": "[\"ab\"]"
     }
    ],
-   "expectedRaw": "\"abc\""
+   "expectedRaw": "\"ab\""
   },
   {
    "inputs": [
     {
      "name": "words",
      "type": "String[]",
-     "rawValue": "[\"rftt\", \"wrf\", \"er\", \"ett\", \"wrt\"]"
+     "rawValue": "[\"adcda\", \"ead\", \"ce\", \"d\", \"bedac\", \"bb\"]"
     }
    ],
-   "expectedRaw": "\"\""
+   "expectedRaw": "\"aecdb\""
   },
   {
    "inputs": [
@@ -49,20 +49,20 @@
     {
      "name": "words",
      "type": "String[]",
-     "rawValue": "[]"
+     "rawValue": "[\"abc\", \"adc\"]"
     }
    ],
-   "expectedRaw": "\"\""
+   "expectedRaw": "\"abcd\""
   },
   {
    "inputs": [
     {
      "name": "words",
      "type": "String[]",
-     "rawValue": "[\"ab\", \"abc\", \"bc\", \"red\", \"a\"]"
+     "rawValue": "[\"ab\", \"cedb\", \"dab\", \"ed\"]"
     }
    ],
-   "expectedRaw": "\"\""
+   "expectedRaw": "\"abcde\""
   }
  ]
 }

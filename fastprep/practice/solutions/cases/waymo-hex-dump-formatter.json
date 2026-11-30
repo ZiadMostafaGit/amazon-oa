@@ -1,8 +1,8 @@
 {
  "problemId": "waymo-hex-dump-formatter",
- "generatedAt": "2026-09-18T23:34:01",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 1,
+ "generatedAt": "2026-11-30T22:36:06",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 0,
  "cases": [
   {
    "inputs": [
@@ -24,7 +24,37 @@
     {
      "name": "bytes",
      "type": "int[]",
-     "rawValue": "[-2, 1, 4]"
+     "rawValue": "[67, 66, 0]"
+    },
+    {
+     "name": "bytesPerRow",
+     "type": "int",
+     "rawValue": "7"
+    }
+   ],
+   "expectedRaw": "[\"00000000  43 42 00              |CB.|\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "bytes",
+     "type": "int[]",
+     "rawValue": "[2, 14, 16, 6, 14]"
+    },
+    {
+     "name": "bytesPerRow",
+     "type": "int",
+     "rawValue": "1"
+    }
+   ],
+   "expectedRaw": "[\"00000000  02  |.|\", \"00000001  0E  |.|\", \"00000002  10  |.|\", \"00000003  06  |.|\", \"00000004  0E  |.|\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "bytes",
+     "type": "int[]",
+     "rawValue": "[0, 108, 108, 72, 35, 101]"
     },
     {
      "name": "bytesPerRow",
@@ -32,67 +62,37 @@
      "rawValue": "4"
     }
    ],
-   "expectedRaw": "[\"00000000  -2 01 04     |...|\"]"
+   "expectedRaw": "[\"00000000  00 6C 6C 48  |.llH|\", \"00000004  23 65        |#e|\"]"
   },
   {
    "inputs": [
     {
      "name": "bytes",
      "type": "int[]",
-     "rawValue": "[63, 0, 67]"
+     "rawValue": "[0, 108, 101, 255, 108, 111, 72, 35]"
     },
     {
      "name": "bytesPerRow",
      "type": "int",
-     "rawValue": "4"
+     "rawValue": "10"
     }
    ],
-   "expectedRaw": "[\"00000000  3F 00 43     |?.C|\"]"
+   "expectedRaw": "[\"00000000  00 6C 65 FF 6C 6F 48 23        |.le.loH#|\"]"
   },
   {
    "inputs": [
     {
      "name": "bytes",
      "type": "int[]",
-     "rawValue": "[72, 108, 108, 0, 111, 0, 35, 255]"
+     "rawValue": "[1, 1, 1, 2]"
     },
     {
      "name": "bytesPerRow",
      "type": "int",
-     "rawValue": "-4"
+     "rawValue": "5"
     }
    ],
-   "expectedRaw": "[]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "bytes",
-     "type": "int[]",
-     "rawValue": "[72, 101, 108, 111, 0, 35, 72, 255]"
-    },
-    {
-     "name": "bytesPerRow",
-     "type": "int",
-     "rawValue": "4"
-    }
-   ],
-   "expectedRaw": "[\"00000000  48 65 6C 6F  |Helo|\", \"00000004  00 23 48 FF  |.#H.|\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "bytes",
-     "type": "int[]",
-     "rawValue": "[65, 66, 67, 65]"
-    },
-    {
-     "name": "bytesPerRow",
-     "type": "int",
-     "rawValue": "66"
-    }
-   ],
-   "expectedRaw": "[\"00000000  41 42 43 41                                                                                                                                                                                            |ABCA|\"]"
+   "expectedRaw": "[\"00000000  01 01 01 02     |....|\"]"
   }
  ]
 }

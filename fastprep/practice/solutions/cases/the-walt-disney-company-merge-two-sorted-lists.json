@@ -1,98 +1,98 @@
 {
  "problemId": "the-walt-disney-company-merge-two-sorted-lists",
- "generatedAt": "2026-11-06T15:50:06",
- "from": "reference solution, verified 2026-11-06T15:49:26",
- "rejected": 23,
+ "generatedAt": "2026-11-30T22:36:02",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 0,
  "cases": [
   {
    "inputs": [
     {
      "name": "list1",
      "type": "ListNode",
-     "rawValue": "[-4]"
+     "rawValue": "[]"
     },
     {
      "name": "list2",
      "type": "ListNode",
-     "rawValue": "[]"
+     "rawValue": "[-2, 5]"
     }
    ],
-   "expectedRaw": "[-4]"
+   "expectedRaw": "[-2, 5]"
   },
   {
    "inputs": [
     {
      "name": "list1",
      "type": "ListNode",
-     "rawValue": "[]"
+     "rawValue": "[8]"
     },
     {
      "name": "list2",
      "type": "ListNode",
-     "rawValue": "[0, -3, 1]"
+     "rawValue": "[-2, -1, 1]"
     }
    ],
-   "expectedRaw": "[0, -3, 1]"
+   "expectedRaw": "[-2, -1, 1, 8]"
   },
   {
    "inputs": [
     {
      "name": "list1",
      "type": "ListNode",
-     "rawValue": "[4]"
+     "rawValue": "[1, 2, 2, 3]"
     },
     {
      "name": "list2",
      "type": "ListNode",
-     "rawValue": "[]"
+     "rawValue": "[-1, 1, 5, 7]"
     }
    ],
-   "expectedRaw": "[4]"
+   "expectedRaw": "[-1, 1, 1, 2, 2, 3, 5, 7]"
   },
   {
    "inputs": [
     {
      "name": "list1",
      "type": "ListNode",
-     "rawValue": "[-1, 0, -2]"
+     "rawValue": "[1, 3]"
     },
     {
      "name": "list2",
      "type": "ListNode",
-     "rawValue": "[]"
+     "rawValue": "[-2, 0]"
     }
    ],
-   "expectedRaw": "[-1, 0, -2]"
+   "expectedRaw": "[-2, 0, 1, 3]"
   },
   {
    "inputs": [
     {
      "name": "list1",
      "type": "ListNode",
-     "rawValue": "[-7, 7]"
+     "rawValue": "[1, 1, 5, 5, 6]"
     },
     {
      "name": "list2",
      "type": "ListNode",
-     "rawValue": "[]"
+     "rawValue": "[-1, 3, 5, 6]"
     }
    ],
-   "expectedRaw": "[-7, 7]"
+   "expectedRaw": "[-1, 1, 1, 3, 5, 5, 5, 6, 6]"
   },
   {
    "inputs": [
     {
      "name": "list1",
      "type": "ListNode",
-     "rawValue": "[0, -4, -6, 5, 3]"
+     "rawValue": "[1, 3, 4, 7]"
     },
     {
      "name": "list2",
      "type": "ListNode",
-     "rawValue": "[]"
+     "rawValue": "[-2, 1, 7]"
     }
    ],
-   "expectedRaw": "[0, -4, -6, 5, 3]"
+   "expectedRaw": "[-2, 1, 1, 3, 4, 7, 7]"
   }
  ]
 }

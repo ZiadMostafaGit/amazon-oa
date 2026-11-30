@@ -1,98 +1,98 @@
 {
  "problemId": "visa-planning-production",
- "generatedAt": "2026-09-18T23:34:00",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 2,
+ "generatedAt": "2026-11-30T22:36:06",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 16,
  "cases": [
   {
    "inputs": [
     {
      "name": "worstCase",
      "type": "int[]",
-     "rawValue": "[7, 7]"
+     "rawValue": "[8]"
     },
     {
      "name": "expected",
      "type": "int[]",
-     "rawValue": "[4, -1, 1, 2]"
-    }
-   ],
-   "expectedRaw": "7"
-  },
-  {
-   "inputs": [
-    {
-     "name": "worstCase",
-     "type": "int[]",
-     "rawValue": "[-4, 3]"
-    },
-    {
-     "name": "expected",
-     "type": "int[]",
-     "rawValue": "[-4, 2, 0, 1, -5]"
-    }
-   ],
-   "expectedRaw": "3"
-  },
-  {
-   "inputs": [
-    {
-     "name": "worstCase",
-     "type": "int[]",
-     "rawValue": "[5]"
-    },
-    {
-     "name": "expected",
-     "type": "int[]",
-     "rawValue": "[2, 5, 1]"
-    }
-   ],
-   "expectedRaw": "5"
-  },
-  {
-   "inputs": [
-    {
-     "name": "worstCase",
-     "type": "int[]",
-     "rawValue": "[0, 5, 7]"
-    },
-    {
-     "name": "expected",
-     "type": "int[]",
-     "rawValue": "[1, 5, 4]"
-    }
-   ],
-   "expectedRaw": "10"
-  },
-  {
-   "inputs": [
-    {
-     "name": "worstCase",
-     "type": "int[]",
-     "rawValue": "[7, 5, 7]"
-    },
-    {
-     "name": "expected",
-     "type": "int[]",
-     "rawValue": "[4, -1, 1]"
-    }
-   ],
-   "expectedRaw": "7"
-  },
-  {
-   "inputs": [
-    {
-     "name": "worstCase",
-     "type": "int[]",
-     "rawValue": "[6, 7, 7]"
-    },
-    {
-     "name": "expected",
-     "type": "int[]",
-     "rawValue": "[4, 2, 0]"
+     "rawValue": "[2]"
     }
    ],
    "expectedRaw": "8"
+  },
+  {
+   "inputs": [
+    {
+     "name": "worstCase",
+     "type": "int[]",
+     "rawValue": "[7, 6, 14, 13]"
+    },
+    {
+     "name": "expected",
+     "type": "int[]",
+     "rawValue": "[7, 7, 6, 9]"
+    }
+   ],
+   "expectedRaw": "29"
+  },
+  {
+   "inputs": [
+    {
+     "name": "worstCase",
+     "type": "int[]",
+     "rawValue": "[5, 6]"
+    },
+    {
+     "name": "expected",
+     "type": "int[]",
+     "rawValue": "[5, 4]"
+    }
+   ],
+   "expectedRaw": "9"
+  },
+  {
+   "inputs": [
+    {
+     "name": "worstCase",
+     "type": "int[]",
+     "rawValue": "[6, 12, 5, 14, 4, 11]"
+    },
+    {
+     "name": "expected",
+     "type": "int[]",
+     "rawValue": "[3, 5, 7, 4, 7, 6]"
+    }
+   ],
+   "expectedRaw": "32"
+  },
+  {
+   "inputs": [
+    {
+     "name": "worstCase",
+     "type": "int[]",
+     "rawValue": "[4, 13, 4, 2]"
+    },
+    {
+     "name": "expected",
+     "type": "int[]",
+     "rawValue": "[3, 5, 5, 6]"
+    }
+   ],
+   "expectedRaw": "19"
+  },
+  {
+   "inputs": [
+    {
+     "name": "worstCase",
+     "type": "int[]",
+     "rawValue": "[13, 9]"
+    },
+    {
+     "name": "expected",
+     "type": "int[]",
+     "rawValue": "[6, 9]"
+    }
+   ],
+   "expectedRaw": "15"
   }
  ]
 }

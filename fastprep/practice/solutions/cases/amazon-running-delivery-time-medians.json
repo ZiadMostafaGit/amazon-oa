@@ -1,7 +1,7 @@
 {
  "problemId": "amazon-running-delivery-time-medians",
- "generatedAt": "2026-09-18T23:33:32",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:25",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,60 +9,60 @@
     {
      "name": "deliveryTimes",
      "type": "int[]",
-     "rawValue": "[100]"
+     "rawValue": "[14]"
     }
    ],
-   "expectedRaw": "[100]"
+   "expectedRaw": "[14]"
   },
   {
    "inputs": [
     {
      "name": "deliveryTimes",
      "type": "int[]",
-     "rawValue": "[5, 103, 17, 11]"
+     "rawValue": "[14, 15, 4, 11]"
     }
    ],
-   "expectedRaw": "[5, 5, 17, 11]"
+   "expectedRaw": "[14, 14, 14, 11]"
   },
   {
    "inputs": [
     {
      "name": "deliveryTimes",
      "type": "int[]",
-     "rawValue": "[-5, 5]"
+     "rawValue": "[5, 11, 98, 17]"
     }
    ],
-   "expectedRaw": "[-5, -5]"
+   "expectedRaw": "[5, 5, 11, 11]"
   },
   {
    "inputs": [
     {
      "name": "deliveryTimes",
      "type": "int[]",
-     "rawValue": "[17, 100, 11, 5, 100]"
+     "rawValue": "[17, 11]"
     }
    ],
-   "expectedRaw": "[17, 17, 17, 11, 17]"
+   "expectedRaw": "[17, 11]"
   },
   {
    "inputs": [
     {
      "name": "deliveryTimes",
      "type": "int[]",
-     "rawValue": "[100, 17, 100, 17]"
+     "rawValue": "[1, 7, 6]"
     }
    ],
-   "expectedRaw": "[100, 17, 100, 17]"
+   "expectedRaw": "[1, 1, 6]"
   },
   {
    "inputs": [
     {
      "name": "deliveryTimes",
      "type": "int[]",
-     "rawValue": "[5, 17, 100]"
+     "rawValue": "[4, 13, 1, 11]"
     }
    ],
-   "expectedRaw": "[5, 5, 17]"
+   "expectedRaw": "[4, 4, 4, 4]"
   }
  ]
 }

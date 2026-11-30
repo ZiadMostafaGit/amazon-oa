@@ -1,7 +1,7 @@
 {
  "problemId": "amazon-anagram-start-indices",
- "generatedAt": "2026-09-18T23:33:29",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:19",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -14,10 +14,10 @@
     {
      "name": "p",
      "type": "String",
-     "rawValue": "\"aabc\""
+     "rawValue": "\"eaedb\""
     }
    ],
-   "expectedRaw": "[0]"
+   "expectedRaw": "[]"
   },
   {
    "inputs": [
@@ -39,12 +39,12 @@
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"b\""
+     "rawValue": "\"beca\""
     },
     {
      "name": "p",
      "type": "String",
-     "rawValue": "\"abc\""
+     "rawValue": "\"eadcda\""
     }
    ],
    "expectedRaw": "[]"
@@ -54,12 +54,12 @@
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"dog\""
+     "rawValue": "\"d\""
     },
     {
      "name": "p",
      "type": "String",
-     "rawValue": "\"blue\""
+     "rawValue": "\"ce\""
     }
    ],
    "expectedRaw": "[]"
@@ -69,12 +69,12 @@
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"cat\""
+     "rawValue": "\"bed\""
     },
     {
      "name": "p",
      "type": "String",
-     "rawValue": "\"x\""
+     "rawValue": "\"c\""
     }
    ],
    "expectedRaw": "[]"
@@ -84,12 +84,12 @@
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"aabc\""
+     "rawValue": "\"de\""
     },
     {
      "name": "p",
      "type": "String",
-     "rawValue": "\"acbadabcaa\""
+     "rawValue": "\"eb\""
     }
    ],
    "expectedRaw": "[]"

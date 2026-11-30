@@ -1,8 +1,8 @@
 {
  "problemId": "google-shortest-round-trip-all-deliveries",
- "generatedAt": "2026-09-18T23:33:43",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:42",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 4,
  "cases": [
   {
    "inputs": [
@@ -19,7 +19,7 @@
     {
      "name": "grid",
      "type": "String[]",
-     "rawValue": "[\"b\", \"yz\", \"0\"]"
+     "rawValue": "[\"C#AC\", \"B.#AC\"]"
     }
    ],
    "expectedRaw": "-1"
@@ -29,27 +29,7 @@
     {
      "name": "grid",
      "type": "String[]",
-     "rawValue": "[\"S.D\", \"...\"]"
-    }
-   ],
-   "expectedRaw": "4"
-  },
-  {
-   "inputs": [
-    {
-     "name": "grid",
-     "type": "String[]",
-     "rawValue": "[\"S..#\", \"##.#\", \"S..#\"]"
-    }
-   ],
-   "expectedRaw": "0"
-  },
-  {
-   "inputs": [
-    {
-     "name": "grid",
-     "type": "String[]",
-     "rawValue": "[\"x\", \"yz\", \"a\"]"
+     "rawValue": "[\".#\", \"AB\", \"C.#B\"]"
     }
    ],
    "expectedRaw": "-1"
@@ -59,7 +39,27 @@
     {
      "name": "grid",
      "type": "String[]",
-     "rawValue": "[\"...\"]"
+     "rawValue": "[\"A\", \"B#\"]"
+    }
+   ],
+   "expectedRaw": "-1"
+  },
+  {
+   "inputs": [
+    {
+     "name": "grid",
+     "type": "String[]",
+     "rawValue": "[\"CA.AC\"]"
+    }
+   ],
+   "expectedRaw": "-1"
+  },
+  {
+   "inputs": [
+    {
+     "name": "grid",
+     "type": "String[]",
+     "rawValue": "[\"CBB\", \"C#B\"]"
     }
    ],
    "expectedRaw": "-1"

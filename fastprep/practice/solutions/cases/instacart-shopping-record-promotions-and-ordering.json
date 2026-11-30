@@ -1,20 +1,20 @@
 {
  "problemId": "instacart-shopping-record-promotions-and-ordering",
- "generatedAt": "2026-09-18T23:33:47",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:47",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 2,
  "cases": [
   {
    "inputs": [
     {
      "name": "rows",
      "type": "String[]",
-     "rawValue": "[\"bad|row\", \"bad|row\"]"
+     "rawValue": "[\"|c3c\", \"b\"]"
     },
     {
      "name": "promotions",
      "type": "String[]",
-     "rawValue": "[\"a100|PERCENT|10\", \"i200|ice cream|2|450|frozen|true\"]"
+     "rawValue": "[\"C2\"]"
     }
    ],
    "expectedRaw": "[\"units=0\", \"base=$0.00\", \"promoted=$0.00\"]"
@@ -24,27 +24,27 @@
     {
      "name": "rows",
      "type": "String[]",
-     "rawValue": "[\"b|bread|1|199|bakery|false\", \"m|milk|3|101|dairy|false\", \"p|ppeas|0|75|a01|true\"]"
+     "rawValue": "[\"bad|row\", \"a100|apple|6|123|produce|false\", \"i200|ice cream|2|450|frozen|true\"]"
     },
     {
      "name": "promotions",
      "type": "String[]",
-     "rawValue": "[\"m|BUY_X_GET_Y|1|1\", \"m|PERCENT|50\", \"m|BUY_X_GET_Y|1|1\", \"m|PERCENT|101\"]"
+     "rawValue": "[\"a100|BUY_X_GET_Y|2|1\", \"a100|PERCENT|10\"]"
     }
    ],
-   "expectedRaw": "[\"units=4\", \"base=$5.02\", \"promoted=$3.51\", \"b|bread|1|199|bakery|false\", \"m|milk|3|101|dairy|false\", \"p|ppeas|0|75|a01|true\"]"
+   "expectedRaw": "[\"units=8\", \"base=$16.38\", \"promoted=$13.92\", \"a100|apple|6|123|produce|false\", \"i200|ice cream|2|450|frozen|true\"]"
   },
   {
    "inputs": [
     {
      "name": "rows",
      "type": "String[]",
-     "rawValue": "[\"ab\", \"cat\", \"dog\", \"b\"]"
+     "rawValue": "[\"cat\", \"bc\", \"dog\"]"
     },
     {
      "name": "promotions",
      "type": "String[]",
-     "rawValue": "[\"cat\", \"a\", \"x\", \"abc\"]"
+     "rawValue": "[\"10\", \"1\", \"abc\", \"x\", \"0\", \"cat\"]"
     }
    ],
    "expectedRaw": "[\"units=0\", \"base=$0.00\", \"promoted=$0.00\"]"
@@ -54,45 +54,45 @@
     {
      "name": "rows",
      "type": "String[]",
-     "rawValue": "[\"i200|ice cream|2|450|frozen|true\", \"a100|apple|6|123|produce|false\"]"
+     "rawValue": "[\"0\"]"
     },
     {
      "name": "promotions",
      "type": "String[]",
-     "rawValue": "[\"a100|PERCENT|10\"]"
+     "rawValue": "[\"red\"]"
     }
    ],
-   "expectedRaw": "[\"units=8\", \"base=$16.38\", \"promoted=$15.64\", \"a100|apple|6|123|produce|false\", \"i200|ice cream|2|450|frozen|true\"]"
+   "expectedRaw": "[\"units=0\", \"base=$0.00\", \"promoted=$0.00\"]"
   },
   {
    "inputs": [
     {
      "name": "rows",
      "type": "String[]",
-     "rawValue": "[\"b|bread|1|199|bakery|false\", \"m|milk|3|101|dairy|false\", \"p|peas|0|5|a01|true\"]"
+     "rawValue": "[\"c1\", \"d3\", \"2de\"]"
     },
     {
      "name": "promotions",
      "type": "String[]",
-     "rawValue": "[\"m|PERCENT|50\", \"m|PERCENT|50\"]"
+     "rawValue": "[\"c2b\"]"
     }
    ],
-   "expectedRaw": "[\"units=4\", \"base=$5.02\", \"promoted=$3.51\", \"b|bread|1|199|bakery|false\", \"m|milk|3|101|dairy|false\", \"p|peas|0|5|a01|true\"]"
+   "expectedRaw": "[\"units=0\", \"base=$0.00\", \"promoted=$0.00\"]"
   },
   {
    "inputs": [
     {
      "name": "rows",
      "type": "String[]",
-     "rawValue": "[\"b|bread|1|199|bakery|false\", \"m|milk|3|101|dairy|false\", \"p|peas|0|75|a01|true\", \"b|bread|1|199|bakery|false\"]"
+     "rawValue": "[\"a100|apple|6|123|produce|false\", \"i200|ice cream|2|450|frozn|true\", \"a100|apple|6|123|produce|false\", \"bad|row\", \"i200|ice cream|2|450|frozn|true\"]"
     },
     {
      "name": "promotions",
      "type": "String[]",
-     "rawValue": "[\"m|PERCENT|50\", \"m|BUY_X_GET_Y|1|1\", \"m|PERCENT|1001\"]"
+     "rawValue": "[\"a100|PERCENT|10\", \"a100|PERCENT|10\"]"
     }
    ],
-   "expectedRaw": "[\"units=5\", \"base=$7.01\", \"promoted=$5.50\", \"b|bread|1|199|bakery|false\", \"b|bread|1|199|bakery|false\", \"m|milk|3|101|dairy|false\", \"p|peas|0|75|a01|true\"]"
+   "expectedRaw": "[\"units=16\", \"base=$32.76\", \"promoted=$31.28\", \"a100|apple|6|123|produce|false\", \"a100|apple|6|123|produce|false\", \"i200|ice cream|2|450|frozn|true\", \"i200|ice cream|2|450|frozn|true\"]"
   }
  ]
 }

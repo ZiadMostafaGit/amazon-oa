@@ -1,68 +1,68 @@
 {
  "problemId": "amazon-optimize-box-ids",
- "generatedAt": "2026-11-10T15:26:06",
- "from": "reference solution, verified 2026-11-10T15:25:39",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:24",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 2,
  "cases": [
   {
    "inputs": [
     {
      "name": "boxIds",
      "type": "String",
-     "rawValue": "\"266547\""
+     "rawValue": "\"03131\""
     }
    ],
-   "expectedRaw": "\"246777\""
+   "expectedRaw": "\"01144\""
   },
   {
    "inputs": [
     {
      "name": "boxIds",
      "type": "String",
-     "rawValue": "\"2657\""
+     "rawValue": "\"20\""
     }
    ],
-   "expectedRaw": "\"2577\""
+   "expectedRaw": "\"03\""
   },
   {
    "inputs": [
     {
      "name": "boxIds",
      "type": "String",
-     "rawValue": "\"1\""
+     "rawValue": "\"303012\""
     }
    ],
-   "expectedRaw": "\"1\""
+   "expectedRaw": "\"001244\""
   },
   {
    "inputs": [
     {
      "name": "boxIds",
      "type": "String",
-     "rawValue": "\"265477\""
+     "rawValue": "\"312\""
     }
    ],
-   "expectedRaw": "\"246777\""
+   "expectedRaw": "\"124\""
   },
   {
    "inputs": [
     {
      "name": "boxIds",
      "type": "String",
-     "rawValue": "\"265447\""
+     "rawValue": "\"13\""
     }
    ],
-   "expectedRaw": "\"244677\""
+   "expectedRaw": "\"13\""
   },
   {
    "inputs": [
     {
      "name": "boxIds",
      "type": "String",
-     "rawValue": "\"265547\""
+     "rawValue": "\"23\""
     }
    ],
-   "expectedRaw": "\"246677\""
+   "expectedRaw": "\"23\""
   }
  ]
 }

@@ -1,20 +1,60 @@
 {
  "problemId": "snowflake-effective-access-control",
- "generatedAt": "2026-09-18T23:33:57",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 12,
+ "generatedAt": "2026-11-30T22:36:00",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 84,
  "cases": [
   {
    "inputs": [
     {
      "name": "allowLists",
      "type": "String[][]",
-     "rawValue": "[[\"READ\"], [\"WRITE\", \"WRITE\", \"WRITE\"], [\"DEPLOY\"]]"
+     "rawValue": "[[\"READ\"], [\"WRITE\"], [\"AUDIT\", \"AUDIT\"], [\"DEPLOY\", \"DEPLOY\"], [\"AUDIT\", \"AUDIT\"]]"
     },
     {
      "name": "denyLists",
      "type": "String[][]",
-     "rawValue": "[[], [\"WRITE\"], [\"WRITE\", \"WRITE\"]]"
+     "rawValue": "[[], [\"BCBAA\"], [], [\"READ\"], []]"
+    },
+    {
+     "name": "edges",
+     "type": "int[][]",
+     "rawValue": "[[2, 3], [0, 2], [2, 3]]"
+    }
+   ],
+   "expectedRaw": "[[\"READ\"], [\"WRITE\"], [\"AUDIT\", \"READ\"], [\"AUDIT\", \"DEPLOY\"], [\"AUDIT\"]]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "allowLists",
+     "type": "String[][]",
+     "rawValue": "[[\"WRITE\", \"WRITE\", \"WRITE\"], [\"DEPLOY\"], [\"READ\"]]"
+    },
+    {
+     "name": "denyLists",
+     "type": "String[][]",
+     "rawValue": "[[\"ACAAAA\"], [], []]"
+    },
+    {
+     "name": "edges",
+     "type": "int[][]",
+     "rawValue": "[[0, 1], [1, 0], [1, 2]]"
+    }
+   ],
+   "expectedRaw": "[[\"WRITE\"], [\"DEPLOY\"], [\"READ\"]]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "allowLists",
+     "type": "String[][]",
+     "rawValue": "[[\"A\", \"B\"], [\"C\", \"D\"], [], [\"D\"]]"
+    },
+    {
+     "name": "denyLists",
+     "type": "String[][]",
+     "rawValue": "[[\"B\"], [], [\"C\"], []]"
     },
     {
      "name": "edges",
@@ -22,107 +62,67 @@
      "rawValue": "[[0, 2], [1, 2]]"
     }
    ],
-   "expectedRaw": "[[\"READ\"], [], [\"DEPLOY\", \"READ\"]]"
+   "expectedRaw": "[[\"A\"], [\"C\", \"D\"], [\"A\", \"D\"], [\"D\"]]"
   },
   {
    "inputs": [
     {
      "name": "allowLists",
      "type": "String[][]",
-     "rawValue": "[[\"C\"], [\"B\", \"B\"], [], [\"D\"]]"
+     "rawValue": "[[\"A\", \"B\"], [\"B\", \"C\"], [], [\"D\"]]"
     },
     {
      "name": "denyLists",
      "type": "String[][]",
-     "rawValue": "[[\"B\"], [], [\"D\", \"D\"], []]"
+     "rawValue": "[[], [], [\"A\"], [\"C\"]]"
     },
     {
      "name": "edges",
      "type": "int[][]",
-     "rawValue": "[[0, 0], [2, 1], [2, 3], [0, 0]]"
+     "rawValue": "[[1, 2], [2, 3]]"
     }
    ],
-   "expectedRaw": "[[\"C\"], [\"B\"], [], []]"
+   "expectedRaw": "[[\"A\", \"B\"], [\"B\", \"C\"], [\"B\", \"C\"], [\"B\", \"D\"]]"
   },
   {
    "inputs": [
     {
      "name": "allowLists",
      "type": "String[][]",
-     "rawValue": "[[\"B\", \"C\"], [\"A\", \"B\"], [\"D\"], []]"
+     "rawValue": "[[\"READ\"], [\"WRITE\", \"WRITE\"], [\"BCCBAB\"], [\"DEPLOY\"]]"
     },
     {
      "name": "denyLists",
      "type": "String[][]",
-     "rawValue": "[[\"C\"], [], [], [\"C\"], []]"
+     "rawValue": "[[], [], [], [\"READ\"]]"
     },
     {
      "name": "edges",
      "type": "int[][]",
-     "rawValue": "[[0, 2], [0, 2]]"
+     "rawValue": "[[0, 2], [0, 2], [1, 2]]"
     }
    ],
-   "expectedRaw": "[[\"B\"], [\"A\", \"B\"], [\"B\", \"D\"], []]"
+   "expectedRaw": "[[\"READ\"], [\"WRITE\"], [\"BCCBAB\", \"READ\", \"WRITE\"], [\"DEPLOY\"]]"
   },
   {
    "inputs": [
     {
      "name": "allowLists",
      "type": "String[][]",
-     "rawValue": "[[\"ab\", \"cat\", \"yz\", \"1\"], [\"a\"]]"
+     "rawValue": "[[\"DEPLOY\"], [\"ACC\"], [\"READ\"], [\"DEPLOY\"]]"
     },
     {
      "name": "denyLists",
      "type": "String[][]",
-     "rawValue": "[[\"red\", \"blue\"], [\"10\", \"x\", \"blue\", \"x\", \"1\"]]"
+     "rawValue": "[[], [\"READ\", \"READ\"], [\"READ\", \"READ\"], []]"
     },
     {
      "name": "edges",
      "type": "int[][]",
-     "rawValue": "[]"
+     "rawValue": "[[3, 1]]"
     }
    ],
-   "expectedRaw": "[[\"1\", \"ab\", \"cat\", \"yz\"], [\"a\"]]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "allowLists",
-     "type": "String[][]",
-     "rawValue": "[]"
-    },
-    {
-     "name": "denyLists",
-     "type": "String[][]",
-     "rawValue": "[[\"abc\", \"b\", \"0\", \"red\"], [\"b\", \"0\", \"10\"]]"
-    },
-    {
-     "name": "edges",
-     "type": "int[][]",
-     "rawValue": "[]"
-    }
-   ],
-   "expectedRaw": "[]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "allowLists",
-     "type": "String[][]",
-     "rawValue": "[[\"A\", \"B\"], [\"B\", \"C\"], [\"D\"]]"
-    },
-    {
-     "name": "denyLists",
-     "type": "String[][]",
-     "rawValue": "[[\"B\", \"B\"], [\"B\"], [], [\"C\"], []]"
-    },
-    {
-     "name": "edges",
-     "type": "int[][]",
-     "rawValue": "[[0, 2], [2, 2]]"
-    }
-   ],
-   "expectedRaw": "[[\"A\"], [\"C\"], [\"A\", \"D\"]]"
+   "expectedRaw": "[[\"DEPLOY\"], [\"ACC\", \"DEPLOY\"], [], [\"DEPLOY\"]]"
   }
  ]
 }

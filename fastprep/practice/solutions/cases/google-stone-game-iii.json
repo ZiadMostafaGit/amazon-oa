@@ -1,7 +1,7 @@
 {
  "problemId": "google-stone-game-iii",
- "generatedAt": "2026-11-06T16:49:24",
- "from": "reference solution, verified 2026-11-06T16:48:47",
+ "generatedAt": "2026-11-30T22:35:42",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,7 +9,7 @@
     {
      "name": "stoneValue",
      "type": "int[]",
-     "rawValue": "[3]"
+     "rawValue": "[4]"
     }
    ],
    "expectedRaw": "\"Alice\""
@@ -19,7 +19,7 @@
     {
      "name": "stoneValue",
      "type": "int[]",
-     "rawValue": "[2, 1]"
+     "rawValue": "[7, 2, 6, 1]"
     }
    ],
    "expectedRaw": "\"Alice\""
@@ -29,7 +29,7 @@
     {
      "name": "stoneValue",
      "type": "int[]",
-     "rawValue": "[-1, 0, 4, -3, -4, 1]"
+     "rawValue": "[3, -9, 1]"
     }
    ],
    "expectedRaw": "\"Alice\""
@@ -39,7 +39,17 @@
     {
      "name": "stoneValue",
      "type": "int[]",
-     "rawValue": "[2, 3, 6, 2]"
+     "rawValue": "[-8, -5]"
+    }
+   ],
+   "expectedRaw": "\"Bob\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "stoneValue",
+     "type": "int[]",
+     "rawValue": "[1, 2, -9]"
     }
    ],
    "expectedRaw": "\"Alice\""
@@ -49,20 +59,10 @@
     {
      "name": "stoneValue",
      "type": "int[]",
-     "rawValue": "[2, 7, 3, 7]"
+     "rawValue": "[-7]"
     }
    ],
-   "expectedRaw": "\"Alice\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "stoneValue",
-     "type": "int[]",
-     "rawValue": "[1, 2, 7]"
-    }
-   ],
-   "expectedRaw": "\"Alice\""
+   "expectedRaw": "\"Bob\""
   }
  ]
 }

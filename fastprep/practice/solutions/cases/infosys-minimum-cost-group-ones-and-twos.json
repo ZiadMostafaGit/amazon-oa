@@ -1,7 +1,7 @@
 {
  "problemId": "infosys-minimum-cost-group-ones-and-twos",
- "generatedAt": "2026-09-18T23:33:46",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:45",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,7 +9,7 @@
     {
      "name": "values",
      "type": "int[]",
-     "rawValue": "[1]"
+     "rawValue": "[6]"
     }
    ],
    "expectedRaw": "0"
@@ -19,17 +19,7 @@
     {
      "name": "values",
      "type": "int[]",
-     "rawValue": "[0, 1, 0, 2, 2, 0, 1]"
-    }
-   ],
-   "expectedRaw": "2"
-  },
-  {
-   "inputs": [
-    {
-     "name": "values",
-     "type": "int[]",
-     "rawValue": "[2, 2, 1, 0, 1, 0]"
+     "rawValue": "[0, 1, 0, 1, 2, 0, 0]"
     }
    ],
    "expectedRaw": "0"
@@ -39,17 +29,7 @@
     {
      "name": "values",
      "type": "int[]",
-     "rawValue": "[2, 2, 1, 2]"
-    }
-   ],
-   "expectedRaw": "1"
-  },
-  {
-   "inputs": [
-    {
-     "name": "values",
-     "type": "int[]",
-     "rawValue": "[1, 2, 2]"
+     "rawValue": "[10, 2, 9, 5]"
     }
    ],
    "expectedRaw": "0"
@@ -59,7 +39,27 @@
     {
      "name": "values",
      "type": "int[]",
-     "rawValue": "[1, 2, 1]"
+     "rawValue": "[8, 10, 1, 7, 5, 6]"
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "values",
+     "type": "int[]",
+     "rawValue": "[0, 6, 3]"
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "values",
+     "type": "int[]",
+     "rawValue": "[0, 1, 3, 2, 1, 2, 0, 2]"
     }
    ],
    "expectedRaw": "1"

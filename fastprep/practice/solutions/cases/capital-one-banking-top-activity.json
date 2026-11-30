@@ -1,68 +1,68 @@
 {
  "problemId": "capital-one-banking-top-activity",
- "generatedAt": "2026-11-30T01:27:13",
- "from": "reference solution, verified 2026-11-30T01:27:10",
- "rejected": 15,
+ "generatedAt": "2026-11-30T22:35:33",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 33,
  "cases": [
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"CREATE_ACCOUNT\", \"alice\"], [\"WITHDRAW\", \"alice\", \"200\"], [\"BALANCE\", \"carol\"], [\"DEPOSIT\", \"alice\", \"500\"], [\"CREATE_ACCOUNT\", \"bob\"], [\"WITHDRAW\", \"carol\", \"10\"], [\"BALANCE\", \"bob\"], [\"TOP_ACTIVITY\", \"2\"], [\"BALANCE\", \"alice\"], [\"WITHDRAW\", \"alice\", \"301\"]]"
+     "rawValue": "[[\"CREATE_ACCOUNT\", \"account1\"], [\"CREATE_ACCOUNT\", \"account2\"], [\"DEPOSIT\", \"account1\", \"2700\"], [\"TRANSFER\", \"account1\", \"account2\", \"2701\"], [\"TRANSFER\", \"311d\", \"account2\", \"200\"], [\"TRANSFER\", \"account1\", \"account2\", \"2500\"], [\"CREATE_ACCOUNT\", \"account3\"], [\"DEPOSIT\", \"account3\", \"4000\"], [\"TOP_ACTIVITY\", \"3\"], [\"DEPOSIT\", \"account2\", \"1000\"], [\"TOP_ACTIVITY\", \"2\"], [\"TOP_ACTIVITY\", \"5\"]]"
     }
    ],
-   "expectedRaw": "[[\"true\"], [\"-1\"], [\"-1\"], [\"500\"], [\"true\"], [\"-1\"], [\"0\"], [\"alice(500)\", \"bob(0)\"], [\"500\"], [\"199\"]]"
+   "expectedRaw": "[[\"true\"], [\"true\"], [\"2700\"], [\"-1\"], [\"-1\"], [\"200\"], [\"true\"], [\"4000\"], [\"account1(5200)\", \"account3(4000)\", \"account2(2500)\"], [\"3500\"], [\"account1(5200)\", \"account3(4000)\"], [\"account1(5200)\", \"account3(4000)\", \"account2(3500)\"]]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"CREATE_ACCOUNT\", \"alice\"], [\"CREATE_ACCOUNT\", \"bob\"], [\"DEPOSIT\", \"alice\", \"500\"], [\"WITHDRAW\", \"alice\", \"200\"], [\"WITHDRAW\", \"alice\", \"301\"], [\"WITHDRAW\", \"carol\", \"10\"], [\"BALANCE\", \"alice\"], [\"BALANCE\", \"carol\"], [\"TRANSFER\", \"alice\", \"bob\", \"300\"], [\"BALANCE\", \"bob\"], [\"TOP_ACTIVITY\", \"2\"], [\"CREATE_ACCOUNT\", \"alice\"]]"
+     "rawValue": "[[\"CREATE_ACCOUNT\", \"bob\"], [\"DEPOSIT\", \"alice\", \"500\"], [\"WITHDRAW\", \"alice\", \"200\"], [\"WITHDRAW\", \"alice\", \"301\"], [\"WITHDRAW\", \"carol\", \"10\"], [\"BALANCE\", \"carol\"], [\"TRANSFER\", \"alice\", \"bob\", \"300\"], [\"BALANCE\", \"bob\"], [\"TOP_ACTIVITY\", \"2\"]]"
     }
    ],
-   "expectedRaw": "[[\"true\"], [\"true\"], [\"500\"], [\"300\"], [\"-1\"], [\"-1\"], [\"300\"], [\"-1\"], [\"0\"], [\"300\"], [\"alice(1000)\", \"bob(300)\"], [\"false\"]]"
+   "expectedRaw": "[[\"true\"], [\"-1\"], [\"-1\"], [\"-1\"], [\"-1\"], [\"-1\"], [\"-1\"], [\"0\"], [\"bob(0)\"]]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"DEPOSIT\", \"alice\", \"500\"], [\"WITHDRAW\", \"alice\", \"301\"], [\"BALANCE\", \"carol\"], [\"BALANCE\", \"bob\"], [\"CREATE_ACCOUNT\", \"bob\"], [\"WITHDRAW\", \"alice\", \"200\"], [\"DEPOSIT\", \"alice\", \"500\"], [\"TRANSFER\", \"alice\", \"bob\", \"300\"], [\"TOP_ACTIVITY\", \"2\"], [\"BALANCE\", \"alice\"], [\"CREATE_ACCOUNT\", \"alice\"]]"
+     "rawValue": "[[\"CREATE_ACCOUNT\", \"alice\"], [\"CREATE_ACCOUNT\", \"bob\"], [\"DEPOSIT\", \"alice\", \"500\"], [\"WITHDRAW\", \"alice\", \"200\"], [\"WITHDRAW\", \"alice\", \"301\"], [\"WITHDRAW\", \"carol\", \"10\"], [\"BALANCE\", \"alice\"], [\"BALANCE\", \"carol\"], [\"TRANSFER\", \"alice\", \"bob\", \"300\"], [\"BALANCE\", \"bob\"], [\"TOP_ACTIVITY\", \"2\"], [\"BALANCE\", \"carol\"]]"
     }
    ],
-   "expectedRaw": "[[\"-1\"], [\"-1\"], [\"-1\"], [\"-1\"], [\"true\"], [\"-1\"], [\"-1\"], [\"-1\"], [\"bob(0)\"], [\"-1\"], [\"true\"]]"
+   "expectedRaw": "[[\"true\"], [\"true\"], [\"500\"], [\"300\"], [\"-1\"], [\"-1\"], [\"300\"], [\"-1\"], [\"0\"], [\"300\"], [\"alice(1000)\", \"bob(300)\"], [\"-1\"]]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"CREATE_ACCOUNT\", \"alice\"], [\"CREATE_ACCOUNT\", \"bob\"], [\"DEPOSIT\", \"alice\", \"500\"], [\"DEPOSIT\", \"alice\", \"500\"], [\"WITHDRAW\", \"alice\", \"200\"], [\"WITHDRAW\", \"alice\", \"301\"], [\"WITHDRAW\", \"carol\", \"10\"], [\"BALANCE\", \"alice\"], [\"BALANCE\", \"carol\"], [\"TRANSFER\", \"alice\", \"bob\", \"300\"], [\"BALANCE\", \"bob\"], [\"TOP_ACTIVITY\", \"2\"]]"
+     "rawValue": "[[\"CREATE_ACCOUNT\", \"alice\"], [\"CREATE_ACCOUNT\", \"bob\"], [\"DEPOSIT\", \"alice\", \"500\"], [\"WITHDRAW\", \"alice\", \"200\"], [\"WITHDRAW\", \"alice\", \"301\"], [\"WITHDRAW\", \"carol\", \"10\"], [\"BALANCE\", \"alice\"], [\"BALANCE\", \"carol\"], [\"TRANSFER\", \"alice\", \"bob\", \"300\"], [\"BALANCE\", \"bob\"], [\"WITHDRAW\", \"alice\", \"301\"], [\"TOP_ACTIVITY\", \"2\"], [\"TOP_ACTIVITY\", \"2\"]]"
     }
    ],
-   "expectedRaw": "[[\"true\"], [\"true\"], [\"500\"], [\"1000\"], [\"800\"], [\"499\"], [\"-1\"], [\"499\"], [\"-1\"], [\"199\"], [\"300\"], [\"alice(1801)\", \"bob(300)\"]]"
+   "expectedRaw": "[[\"true\"], [\"true\"], [\"500\"], [\"300\"], [\"-1\"], [\"-1\"], [\"300\"], [\"-1\"], [\"0\"], [\"300\"], [\"-1\"], [\"alice(1000)\", \"bob(300)\"], [\"alice(1000)\", \"bob(300)\"]]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"BALANCE\", \"bob\"], [\"WITHDRAW\", \"carol\", \"10\"], [\"BALANCE\", \"carol\"], [\"DEPOSIT\", \"alice\", \"500\"], [\"TOP_ACTIVITY\", \"2\"], [\"CREATE_ACCOUNT\", \"bob\"], [\"TRANSFER\", \"alice\", \"bob\", \"300\"], [\"WITHDRAW\", \"alice\", \"200\"], [\"WITHDRAW\", \"alice\", \"301\"], [\"BALANCE\", \"alice\"], [\"CREATE_ACCOUNT\", \"alice\"], [\"DEPOSIT\", \"alice\", \"500\"]]"
+     "rawValue": "[[\"CREATE_ACCOUNT\", \"alice\"], [\"CREATE_ACCOUNT\", \"bob\"], [\"DEPOSIT\", \"alice\", \"500\"], [\"WITHDRAW\", \"alice\", \"200\"], [\"TRANSFER\", \"alice\", \"bob\", \"300\"], [\"WITHDRAW\", \"alice\", \"301\"], [\"WITHDRAW\", \"carol\", \"10\"], [\"BALANCE\", \"alice\"], [\"BALANCE\", \"carol\"], [\"TRANSFER\", \"alice\", \"bob\", \"300\"], [\"BALANCE\", \"bob\"], [\"TOP_ACTIVITY\", \"2\"]]"
     }
    ],
-   "expectedRaw": "[[\"-1\"], [\"-1\"], [\"-1\"], [\"-1\"], [], [\"true\"], [\"-1\"], [\"-1\"], [\"-1\"], [\"-1\"], [\"true\"], [\"500\"]]"
+   "expectedRaw": "[[\"true\"], [\"true\"], [\"500\"], [\"300\"], [\"0\"], [\"-1\"], [\"-1\"], [\"0\"], [\"-1\"], [\"-1\"], [\"300\"], [\"alice(1000)\", \"bob(300)\"]]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"CREATE_ACCOUNT\", \"alice\"], [\"CREATE_ACCOUNT\", \"bob\"], [\"DEPOSIT\", \"alice\", \"500\"], [\"WITHDRAW\", \"alice\", \"200\"], [\"WITHDRAW\", \"alice\", \"301\"], [\"WITHDRAW\", \"carol\", \"10\"], [\"BALANCE\", \"alice\"], [\"BALANCE\", \"carol\"], [\"TRANSFER\", \"alice\", \"bob\", \"300\"], [\"BALANCE\", \"bob\"]]"
+     "rawValue": "[[\"CREATE_ACCOUNT\", \"alice\"], [\"CREATE_ACCOUNT\", \"bob\"], [\"DEPOSIT\", \"e2-e1a\", \"500\"], [\"WITHDRAW\", \"alice\", \"200\"], [\"WITHDRAW\", \"alice\", \"301\"], [\"WITHDRAW\", \"carol\", \"10\"], [\"BALANCE\", \"alice\"], [\"BALANCE\", \"carol\"], [\"BALANCE\", \"carol\"], [\"TRANSFER\", \"alice\", \"bob\", \"300\"], [\"BALANCE\", \"bob\"], [\"TOP_ACTIVITY\", \"2\"]]"
     }
    ],
-   "expectedRaw": "[[\"true\"], [\"true\"], [\"500\"], [\"300\"], [\"-1\"], [\"-1\"], [\"300\"], [\"-1\"], [\"0\"], [\"300\"]]"
+   "expectedRaw": "[[\"true\"], [\"true\"], [\"-1\"], [\"-1\"], [\"-1\"], [\"-1\"], [\"0\"], [\"-1\"], [\"-1\"], [\"-1\"], [\"0\"], [\"alice(0)\", \"bob(0)\"]]"
   }
  ]
 }

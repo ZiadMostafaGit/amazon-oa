@@ -1,28 +1,48 @@
 {
  "problemId": "drw-largest-number-even-digit-frequencies",
- "generatedAt": "2026-09-18T23:33:39",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:37",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 2,
  "cases": [
   {
    "inputs": [
     {
      "name": "digits",
      "type": "String",
-     "rawValue": "\"1221212\""
+     "rawValue": "\"03131\""
     }
    ],
-   "expectedRaw": "\"221212\""
+   "expectedRaw": "\"03131\""
   },
   {
    "inputs": [
     {
      "name": "digits",
      "type": "String",
-     "rawValue": "\"12112\""
+     "rawValue": "\"20\""
     }
    ],
-   "expectedRaw": "\"2112\""
+   "expectedRaw": "\"20\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "digits",
+     "type": "String",
+     "rawValue": "\"303012\""
+    }
+   ],
+   "expectedRaw": "\"3030\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "digits",
+     "type": "String",
+     "rawValue": "\"312\""
+    }
+   ],
+   "expectedRaw": "\"32\""
   },
   {
    "inputs": [
@@ -39,30 +59,10 @@
     {
      "name": "digits",
      "type": "String",
-     "rawValue": "\"1\""
+     "rawValue": "\"2\""
     }
    ],
    "expectedRaw": "\"\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "digits",
-     "type": "String",
-     "rawValue": "\"21211222\""
-    }
-   ],
-   "expectedRaw": "\"221122\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "digits",
-     "type": "String",
-     "rawValue": "\"1212212\""
-    }
-   ],
-   "expectedRaw": "\"212212\""
   }
  ]
 }

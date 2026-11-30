@@ -1,7 +1,7 @@
 {
  "problemId": "atlassian-error-digit-range",
- "generatedAt": "2026-09-18T23:33:34",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:28",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,17 +9,17 @@
     {
      "name": "num",
      "type": "int",
-     "rawValue": "112"
+     "rawValue": "17"
     }
    ],
-   "expectedRaw": "882"
+   "expectedRaw": "87"
   },
   {
    "inputs": [
     {
      "name": "num",
      "type": "int",
-     "rawValue": "0"
+     "rawValue": "6"
     }
    ],
    "expectedRaw": "8"
@@ -29,10 +29,30 @@
     {
      "name": "num",
      "type": "int",
-     "rawValue": "-2"
+     "rawValue": "14"
     }
    ],
-   "expectedRaw": "9"
+   "expectedRaw": "84"
+  },
+  {
+   "inputs": [
+    {
+     "name": "num",
+     "type": "int",
+     "rawValue": "18"
+    }
+   ],
+   "expectedRaw": "88"
+  },
+  {
+   "inputs": [
+    {
+     "name": "num",
+     "type": "int",
+     "rawValue": "9"
+    }
+   ],
+   "expectedRaw": "8"
   },
   {
    "inputs": [
@@ -40,26 +60,6 @@
      "name": "num",
      "type": "int",
      "rawValue": "3"
-    }
-   ],
-   "expectedRaw": "8"
-  },
-  {
-   "inputs": [
-    {
-     "name": "num",
-     "type": "int",
-     "rawValue": "-111"
-    }
-   ],
-   "expectedRaw": "999"
-  },
-  {
-   "inputs": [
-    {
-     "name": "num",
-     "type": "int",
-     "rawValue": "1"
     }
    ],
    "expectedRaw": "8"

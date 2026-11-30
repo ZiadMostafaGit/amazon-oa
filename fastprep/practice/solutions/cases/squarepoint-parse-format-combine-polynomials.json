@@ -1,28 +1,58 @@
 {
  "problemId": "squarepoint-parse-format-combine-polynomials",
- "generatedAt": "2026-09-18T23:33:57",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 3,
+ "generatedAt": "2026-11-30T22:36:00",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 15,
  "cases": [
   {
    "inputs": [
     {
      "name": "polynomials",
      "type": "String[]",
-     "rawValue": "[\"922332036854775807\", \"9223372036854775807\"]"
+     "rawValue": "[\"0\"]"
     }
    ],
-   "expectedRaw": "\"OVERFLOW\""
+   "expectedRaw": "\"0\""
   },
   {
    "inputs": [
     {
      "name": "polynomials",
      "type": "String[]",
-     "rawValue": "[\"-x^3+x\"]"
+     "rawValue": "[\"1\"]"
     }
    ],
-   "expectedRaw": "\"-x^3+x\""
+   "expectedRaw": "\"1\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "polynomials",
+     "type": "String[]",
+     "rawValue": "[\"9223372036854775807\"]"
+    }
+   ],
+   "expectedRaw": "\"9223372036854775807\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "polynomials",
+     "type": "String[]",
+     "rawValue": "[\"x^3-x\"]"
+    }
+   ],
+   "expectedRaw": "\"x^3-x\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "polynomials",
+     "type": "String[]",
+     "rawValue": "[\"0\", \"3x^2-x+4\", \"-x^2+5x-4\"]"
+    }
+   ],
+   "expectedRaw": "\"2x^2+4x\""
   },
   {
    "inputs": [
@@ -33,36 +63,6 @@
     }
    ],
    "expectedRaw": "\"OVERFLOW\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "polynomials",
-     "type": "String[]",
-     "rawValue": "[\"3x^2-x+4\"]"
-    }
-   ],
-   "expectedRaw": "\"3x^2-x+4\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "polynomials",
-     "type": "String[]",
-     "rawValue": "[\"3x^2-x+4\", \"-x^2+5x-4\", \"-x^2+5x-4\"]"
-    }
-   ],
-   "expectedRaw": "\"x^2+9x-4\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "polynomials",
-     "type": "String[]",
-     "rawValue": "[]"
-    }
-   ],
-   "expectedRaw": "\"0\""
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
  "problemId": "amazon-num-of-suitable-places",
- "generatedAt": "2026-09-18T23:33:31",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:24",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,7 +9,37 @@
     {
      "name": "center",
      "type": "int[]",
-     "rawValue": "[0, 0]"
+     "rawValue": "[0, 6]"
+    },
+    {
+     "name": "d",
+     "type": "int",
+     "rawValue": "7"
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "center",
+     "type": "int[]",
+     "rawValue": "[1, -3, 7, 4, 6]"
+    },
+    {
+     "name": "d",
+     "type": "int",
+     "rawValue": "3"
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "center",
+     "type": "int[]",
+     "rawValue": "[0, 3, -4]"
     },
     {
      "name": "d",
@@ -17,19 +47,19 @@
      "rawValue": "9"
     }
    ],
-   "expectedRaw": "5"
+   "expectedRaw": "0"
   },
   {
    "inputs": [
     {
      "name": "center",
      "type": "int[]",
-     "rawValue": "[-5, 0]"
+     "rawValue": "[10, -1, 5, 3, -4]"
     },
     {
      "name": "d",
      "type": "int",
-     "rawValue": "8"
+     "rawValue": "12"
     }
    ],
    "expectedRaw": "0"
@@ -39,27 +69,12 @@
     {
      "name": "center",
      "type": "int[]",
-     "rawValue": "[1]"
+     "rawValue": "[-2, 3, 5]"
     },
     {
      "name": "d",
      "type": "int",
-     "rawValue": "8"
-    }
-   ],
-   "expectedRaw": "9"
-  },
-  {
-   "inputs": [
-    {
-     "name": "center",
-     "type": "int[]",
-     "rawValue": "[0, -2]"
-    },
-    {
-     "name": "d",
-     "type": "int",
-     "rawValue": "0"
+     "rawValue": "3"
     }
    ],
    "expectedRaw": "0"
@@ -69,30 +84,15 @@
     {
      "name": "center",
      "type": "int[]",
-     "rawValue": "[2, 0]"
+     "rawValue": "[-4]"
     },
     {
      "name": "d",
      "type": "int",
-     "rawValue": "20"
+     "rawValue": "1"
     }
    ],
-   "expectedRaw": "11"
-  },
-  {
-   "inputs": [
-    {
-     "name": "center",
-     "type": "int[]",
-     "rawValue": "[-3, 2]"
-    },
-    {
-     "name": "d",
-     "type": "int",
-     "rawValue": "2"
-    }
-   ],
-   "expectedRaw": "0"
+   "expectedRaw": "1"
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
  "problemId": "samsara-lightweight-markup-renderer",
- "generatedAt": "2026-09-18T23:33:56",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:59",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,60 +9,60 @@
     {
      "name": "text",
      "type": "String",
-     "rawValue": "\"Hello, **world***!\\nNext line.\\n\\n> quoted\\n> ~~old~~\""
+     "rawValue": "\",~.b*\""
     }
    ],
-   "expectedRaw": "\"<p>Hello, <strong>world</strong>*!<br>Next line.</p><blockquote>quoted<br><del>old</del></blockquote>\""
+   "expectedRaw": "\"<p>,~.b*</p>\""
   },
   {
    "inputs": [
     {
      "name": "text",
      "type": "String",
-     "rawValue": "\"Hello, **world**!\\nNext lne.\\n\\n> quoted\\n> ~~old~~\""
+     "rawValue": "\"\\nd*Ca\""
     }
    ],
-   "expectedRaw": "\"<p>Hello, <strong>world</strong>!<br>Next lne.</p><blockquote>quoted<br><del>old</del></blockquote>\""
+   "expectedRaw": "\"<p>d*Ca</p>\""
   },
   {
    "inputs": [
     {
      "name": "text",
      "type": "String",
-     "rawValue": "\"1\""
+     "rawValue": "\"Keep ***open\\n\\nNew ~~text~~.\""
     }
    ],
-   "expectedRaw": "\"<p>1</p>\""
+   "expectedRaw": "\"<p>Keep ***open</p><p>New <del>text</del>.</p>\""
   },
   {
    "inputs": [
     {
      "name": "text",
      "type": "String",
-     "rawValue": "\"Keep **open\\n\\nNew ~~~text~~.\""
+     "rawValue": "\"C\\nac~!\""
     }
    ],
-   "expectedRaw": "\"<p>Keep **open</p><p>New <del>~text</del>.</p>\""
+   "expectedRaw": "\"<p>C<br>ac~!</p>\""
   },
   {
    "inputs": [
     {
      "name": "text",
      "type": "String",
-     "rawValue": "\"Hello, **world**!\\nNext linne.\\n\\n> quoted\\n> ~~old~~\""
+     "rawValue": "\"cB\""
     }
    ],
-   "expectedRaw": "\"<p>Hello, <strong>world</strong>!<br>Next linne.</p><blockquote>quoted<br><del>old</del></blockquote>\""
+   "expectedRaw": "\"<p>cB</p>\""
   },
   {
    "inputs": [
     {
      "name": "text",
      "type": "String",
-     "rawValue": "\"Hello, **world**!\\nNext lline.\\n\\n> quoted\\n> ~~old~~\""
+     "rawValue": "\"\\n.\""
     }
    ],
-   "expectedRaw": "\"<p>Hello, <strong>world</strong>!<br>Next lline.</p><blockquote>quoted<br><del>old</del></blockquote>\""
+   "expectedRaw": "\"<p>.</p>\""
   }
  ]
 }

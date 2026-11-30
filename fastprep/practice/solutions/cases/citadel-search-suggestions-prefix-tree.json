@@ -1,7 +1,7 @@
 {
  "problemId": "citadel-search-suggestions-prefix-tree",
- "generatedAt": "2026-09-18T23:33:37",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:34",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -24,52 +24,22 @@
     {
      "name": "products",
      "type": "String[]",
-     "rawValue": "[\"alpha\", \"cat\", \"beta\"]"
+     "rawValue": "[\"alpine\", \"alpha\"]"
     },
     {
      "name": "query",
      "type": "String",
-     "rawValue": "\"alpine\""
+     "rawValue": "\"beta\""
     }
    ],
-   "expectedRaw": "[[\"alpha\"], [\"alpha\"], [\"alpha\"], [], [], []]"
+   "expectedRaw": "[[], [], [], []]"
   },
   {
    "inputs": [
     {
      "name": "products",
      "type": "String[]",
-     "rawValue": "[\"alpha\", \"alpha\", \"beta\"]"
-    },
-    {
-     "name": "query",
-     "type": "String",
-     "rawValue": "\"alpha\""
-    }
-   ],
-   "expectedRaw": "[[\"alpha\", \"alpha\"], [\"alpha\", \"alpha\"], [\"alpha\", \"alpha\"], [\"alpha\", \"alpha\"], [\"alpha\", \"alpha\"]]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "products",
-     "type": "String[]",
-     "rawValue": "[\"baggage\", \"banner\", \"box\", \"cloths\"]"
-    },
-    {
-     "name": "query",
-     "type": "String",
-     "rawValue": "\"box\""
-    }
-   ],
-   "expectedRaw": "[[\"baggage\", \"banner\", \"box\"], [\"box\"], [\"box\"]]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "products",
-     "type": "String[]",
-     "rawValue": "[\"alpha\", \"beta\", \"alpine\", \"beta\"]"
+     "rawValue": "[\"abc\"]"
     },
     {
      "name": "query",
@@ -84,15 +54,45 @@
     {
      "name": "products",
      "type": "String[]",
-     "rawValue": "[\"abc\", \"b\"]"
+     "rawValue": "[\"alpine\", \"alpha\"]"
     },
     {
      "name": "query",
      "type": "String",
-     "rawValue": "\"0\""
+     "rawValue": "\"bcea\""
     }
    ],
-   "expectedRaw": "[[]]"
+   "expectedRaw": "[[], [], [], []]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "products",
+     "type": "String[]",
+     "rawValue": "[\"moneypot\", \"mobile\", \"mouse\", \"monitor\"]"
+    },
+    {
+     "name": "query",
+     "type": "String",
+     "rawValue": "\"mousepad\""
+    }
+   ],
+   "expectedRaw": "[[\"mobile\", \"moneypot\", \"monitor\"], [\"mobile\", \"moneypot\", \"monitor\"], [\"mouse\"], [\"mouse\"], [\"mouse\"], [], [], []]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "products",
+     "type": "String[]",
+     "rawValue": "[\"a\", \"b\"]"
+    },
+    {
+     "name": "query",
+     "type": "String",
+     "rawValue": "\"dada\""
+    }
+   ],
+   "expectedRaw": "[[], [], [], []]"
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
  "problemId": "akuna-vowel-substring-game",
- "generatedAt": "2026-09-18T23:33:29",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:19",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,60 +9,60 @@
     {
      "name": "datasets",
      "type": "String[]",
-     "rawValue": "[\"dry\", \"dry\", \"dry\"]"
+     "rawValue": "[\"cdac\", \"bbdbec\"]"
     }
    ],
-   "expectedRaw": "[\"Chris\", \"Chris\", \"Chris\"]"
+   "expectedRaw": "[\"Alex\", \"Alex\"]"
   },
   {
    "inputs": [
     {
      "name": "datasets",
      "type": "String[]",
-     "rawValue": "[\"dry\", \"dry\", \"git\"]"
+     "rawValue": "[\"bbb\", \"baaab\", \"lchxlo\", \"xnwzg\"]"
     }
    ],
-   "expectedRaw": "[\"Chris\", \"Chris\", \"Alex\"]"
+   "expectedRaw": "[\"Chris\", \"Alex\", \"Alex\", \"Chris\"]"
   },
   {
    "inputs": [
     {
      "name": "datasets",
      "type": "String[]",
-     "rawValue": "[\"dry\"]"
+     "rawValue": "[\"lgzpc\", \"ed\", \"lchxlo\"]"
     }
    ],
-   "expectedRaw": "[\"Chris\"]"
+   "expectedRaw": "[\"Chris\", \"Alex\", \"Alex\"]"
   },
   {
    "inputs": [
     {
      "name": "datasets",
      "type": "String[]",
-     "rawValue": "[\"git\"]"
+     "rawValue": "[\"b\", \"cedb\", \"dab\", \"ebedaa\", \"b\", \"bbd\", \"be\"]"
+    }
+   ],
+   "expectedRaw": "[\"Chris\", \"Alex\", \"Alex\", \"Alex\", \"Chris\", \"Chris\", \"Alex\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "datasets",
+     "type": "String[]",
+     "rawValue": "[\"c\", \"c\"]"
+    }
+   ],
+   "expectedRaw": "[\"Chris\", \"Chris\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "datasets",
+     "type": "String[]",
+     "rawValue": "[\"aea\"]"
     }
    ],
    "expectedRaw": "[\"Alex\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "datasets",
-     "type": "String[]",
-     "rawValue": "[\"git\", \"dry\", \"dry\"]"
-    }
-   ],
-   "expectedRaw": "[\"Alex\", \"Chris\", \"Chris\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "datasets",
-     "type": "String[]",
-     "rawValue": "[\"a\", \"abc\", \"0\", \"10\", \"0\", \"red\", \"1\"]"
-    }
-   ],
-   "expectedRaw": "[\"Alex\", \"Alex\", \"Chris\", \"Chris\", \"Chris\", \"Alex\", \"Chris\"]"
   }
  ]
 }

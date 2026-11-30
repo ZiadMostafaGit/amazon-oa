@@ -1,15 +1,75 @@
 {
  "problemId": "confluent-windowed-key-value-map",
- "generatedAt": "2026-09-18T23:33:37",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:35",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 12,
  "cases": [
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"average 2\", \"average 5\"]"
+     "rawValue": "[\"put 3 x 4\", \"get 7 x\", \"average 7\", \"delete 8 x\", \"average 8\"]"
+    },
+    {
+     "name": "windowSeconds",
+     "type": "int",
+     "rawValue": "12"
+    }
+   ],
+   "expectedRaw": "[\"4\", \"4\", \"EMPTY\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[]",
+     "rawValue": "[\"put 0 a 10\", \"average 5\", \"average 2\", \"get 5 a\", \"get 5 a\", \"average 5\"]"
+    },
+    {
+     "name": "windowSeconds",
+     "type": "int",
+     "rawValue": "9"
+    }
+   ],
+   "expectedRaw": "[\"10\", \"10\", \"10\", \"10\", \"10\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[]",
+     "rawValue": "[\"put 0 b 5\", \"average 0\"]"
+    },
+    {
+     "name": "windowSeconds",
+     "type": "int",
+     "rawValue": "11"
+    }
+   ],
+   "expectedRaw": "[\"5\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[]",
+     "rawValue": "[\"get 7 x\", \"put 4 x 9\", \"get 7 x\", \"average 7\", \"delete 8 x\", \"average 8\"]"
+    },
+    {
+     "name": "windowSeconds",
+     "type": "int",
+     "rawValue": "2"
+    }
+   ],
+   "expectedRaw": "[\"NOT_FOUND\", \"NOT_FOUND\", \"EMPTY\", \"EMPTY\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[]",
+     "rawValue": "[\"put 1 b 20\", \"average 5\", \"get 5 a\", \"put 0 a 10\"]"
     },
     {
      "name": "windowSeconds",
@@ -17,14 +77,14 @@
      "rawValue": "5"
     }
    ],
-   "expectedRaw": "[\"EMPTY\", \"EMPTY\"]"
+   "expectedRaw": "[\"20\", \"NOT_FOUND\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"average 8\", \"put 3 x 4\", \"delete 8 x\", \"average 7\"]"
+     "rawValue": "[\"put 0 a 10\", \"average 2\", \"get 5 a\", \"average 5\"]"
     },
     {
      "name": "windowSeconds",
@@ -32,67 +92,7 @@
      "rawValue": "5"
     }
    ],
-   "expectedRaw": "[\"EMPTY\", \"EMPTY\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "operations",
-     "type": "String[]",
-     "rawValue": "[\"get 5 a\", \"average 2\", \"average 5\", \"put 1 b 20\", \"put 0 a 10\", \"average 2\"]"
-    },
-    {
-     "name": "windowSeconds",
-     "type": "int",
-     "rawValue": "5"
-    }
-   ],
-   "expectedRaw": "[\"NOT_FOUND\", \"EMPTY\", \"EMPTY\", \"15\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "operations",
-     "type": "String[]",
-     "rawValue": "[\"put 0 a 10\", \"average 2\", \"get 5 a\", \"put 1 b 20\"]"
-    },
-    {
-     "name": "windowSeconds",
-     "type": "int",
-     "rawValue": "5"
-    }
-   ],
-   "expectedRaw": "[\"10\", \"NOT_FOUND\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "operations",
-     "type": "String[]",
-     "rawValue": "[\"average 2\", \"average 5\", \"put 1 b 20\", \"put 0 a 10\"]"
-    },
-    {
-     "name": "windowSeconds",
-     "type": "int",
-     "rawValue": "-5"
-    }
-   ],
-   "expectedRaw": "[\"EMPTY\", \"EMPTY\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "operations",
-     "type": "String[]",
-     "rawValue": "[\"put 4 x 9\", \"put 4 x 9\", \"get 7 x\", \"average 7\", \"delete 8 x\", \"average 8\"]"
-    },
-    {
-     "name": "windowSeconds",
-     "type": "int",
-     "rawValue": "-5"
-    }
-   ],
-   "expectedRaw": "[\"NOT_FOUND\", \"EMPTY\", \"EMPTY\"]"
+   "expectedRaw": "[\"10\", \"NOT_FOUND\", \"EMPTY\"]"
   }
  ]
 }

@@ -1,20 +1,20 @@
 {
  "problemId": "mongodb-recursive-nested-object-key-search",
- "generatedAt": "2026-09-18T23:33:51",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:53",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 1,
  "cases": [
   {
    "inputs": [
     {
      "name": "json",
      "type": "String",
-     "rawValue": "\"{\\\"departments\\\":[{\\\"name\\\":\\\"Strattegy\\\",\\\"lead_strategist\\\":\\\"Sarah Chen\\\"},{\\\"name\\\":\\\"Data\\\",\\\"lead_strategist\\\":\\\"Omar Ali\\\"}]}\""
+     "rawValue": "\"a\\\"B}c\""
     },
     {
      "name": "targetKey",
      "type": "String",
-     "rawValue": "\"lead_strategst\""
+     "rawValue": "\"e_adcd\""
     }
    ],
    "expectedRaw": "\"NOT_FOUND\""
@@ -24,12 +24,12 @@
     {
      "name": "json",
      "type": "String",
-     "rawValue": "\"{\\\"a\\\":{\\\"target\\\":\\\"deep\\\"},\\\"target\\\":\\\"sallow\\\"}\""
+     "rawValue": "\"{\\\"deparrtments\\\":[{\\\"name\\\":\\\"Strategy\\\",\\\"lead_strategist\\\":\\\"Sarah Chen\\\"},{\\\"name\\\":\\\"Data\\\",\\\"lead_strategist\\\":\\\"Omar Ali\\\"}]}\""
     },
     {
      "name": "targetKey",
      "type": "String",
-     "rawValue": "\"targt\""
+     "rawValue": "\"lea_strategist\""
     }
    ],
    "expectedRaw": "\"NOT_FOUND\""
@@ -39,12 +39,12 @@
     {
      "name": "json",
      "type": "String",
-     "rawValue": "\"10\""
+     "rawValue": "\"A\""
     },
     {
      "name": "targetKey",
      "type": "String",
-     "rawValue": "\"blue\""
+     "rawValue": "\"_dad\""
     }
    ],
    "expectedRaw": "\"NOT_FOUND\""
@@ -54,12 +54,12 @@
     {
      "name": "json",
      "type": "String",
-     "rawValue": "\"{\\\"teams\\\":{\\\"primary\\\":{\\\"team\\\":\\\"search\\\",\\\"members\\\":[\\\"Ada\\\",\\\"Lin\\\"]},\\\"backup\\\":{\\\"\\\"team\\\":\\\"ads\\\"}}}\""
+     "rawValue": "\"B_\""
     },
     {
      "name": "targetKey",
      "type": "String",
-     "rawValue": "\"primay\""
+     "rawValue": "\"acb\""
     }
    ],
    "expectedRaw": "\"NOT_FOUND\""
@@ -69,12 +69,12 @@
     {
      "name": "json",
      "type": "String",
-     "rawValue": "\"{\\\"departments\\\":[{\\\"name\\\":\\\"Strategy\\\",\\\"lead_strategist\\\"\\\":\\\"Sarah Chen\\\"},{\\\"name\\\":\\\"Data\\\",\\\"lead_strategist\\\":\\\"Omar Ali\\\"}]}\""
+     "rawValue": "\"[]c]\""
     },
     {
      "name": "targetKey",
      "type": "String",
-     "rawValue": "\"lead_strtegist\""
+     "rawValue": "\"_ca__c\""
     }
    ],
    "expectedRaw": "\"NOT_FOUND\""
@@ -84,15 +84,15 @@
     {
      "name": "json",
      "type": "String",
-     "rawValue": "\"{\\\"departments\\\":[{\\\"name\\\":\\\"Strategy\\\",\\\"lead_strategist\\\":\\\"Sarah Chen\\\"},{name\\\":\\\"Data\\\",\\\"lead_strategist\\\":\\\"Omar Ali\\\"}]}\""
+     "rawValue": "\"{\\\"teams\\\":{\\\"primary\\\":{\\\"team\\\":\\\"search\\\",members\\\":[\\\"Ada\\\",\\\"Lin\\\"]},\\\"backup\\\":{\\\"team\\\":\\\"ads\\\"}}}\""
     },
     {
      "name": "targetKey",
      "type": "String",
-     "rawValue": "\"lead_strtegist\""
+     "rawValue": "\"primary\""
     }
    ],
-   "expectedRaw": "\"NOT_FOUND\""
+   "expectedRaw": "\"{\\\"team\\\":\\\"search\\\",members\\\":[\\\"Ada\\\",\\\"Lin\\\"]}\""
   }
  ]
 }

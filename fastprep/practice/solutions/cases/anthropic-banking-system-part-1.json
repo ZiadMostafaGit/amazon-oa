@@ -1,68 +1,68 @@
 {
  "problemId": "anthropic-banking-system-part-1",
- "generatedAt": "2026-09-19T00:11:44",
- "from": "reference solution, verified 2026-09-19T00:11:25",
- "rejected": 1,
+ "generatedAt": "2026-11-30T22:35:26",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 2,
  "cases": [
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"DEPOSIT\", \"3\", \"alice\", \"1000\"], [\"DEPOSIT\", \"5\", \"bob\", \"50\"]]"
+     "rawValue": "[[\"CREATE_ACCOUNT\", \"1\", \"alice\"], [\"CREATE_ACCOUNT\", \"bob\", \"2\", \"bob\"], [\"DEPOSIT\", \"3\", \"alice\", \"1000\"], [\"TRANSFER\", \"4\", \"alice\", \"bob\", \"250\"], [\"DEPOSIT\", \"5\", \"bob\", \"50\"], [\"DEPOSIT\", \"5\", \"bob\", \"50\"]]"
     }
    ],
-   "expectedRaw": "[[\"null\"], [\"null\"]]"
+   "expectedRaw": "[[\"true\"], [\"true\"], [\"1000\"], [\"null\"], [\"null\"], [\"null\"]]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"TRANSFER\", \"4\", \"alice\", \"bob\", \"250\"], [\"CREATE_ACCOUNT\", \"2\", \"bob\"], [\"DEPOSIT\", \"3\", \"alice\", \"1000\"], [\"DEPOSIT\", \"5\", \"bob\", \"50\"], [\"CREATE_ACCOUNT\", \"1\", \"alice\"], [\"DEPOSIT\", \"5\", \"bob\", \"50\"]]"
+     "rawValue": "[[\"0aB\"], [\"0bC\", \"d1CaA\"], [\"3c\", \"_C1c02\"]]"
     }
    ],
-   "expectedRaw": "[[\"null\"], [\"true\"], [\"null\"], [\"50\"], [\"true\"], [\"100\"]]"
+   "expectedRaw": "[[\"null\"], [\"null\"], [\"null\"]]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"CREATE_ACCOUNT\", \"2\", \"alice\"], [\"DEPOSIT\", \"3\", \"missing\", \"100\"], [\"TRANSFER\", \"4\", \"alice\", \"alice\", \"10\"], [\"CREATE_ACCOUNT\", \"5\", \"bob\"], [\"TRANSFER\", \"6\", \"alice\", \"bob\", \"10\"], [\"DEPOSIT\", \"7\", \"alice\", \"100\"], [\"TRANSFER\", \"8\", \"alice\", \"bob\", \"40\"]]"
+     "rawValue": "[[\"2BbB\", \"bce1aB\"]]"
     }
    ],
-   "expectedRaw": "[[\"true\"], [\"null\"], [\"null\"], [\"true\"], [\"null\"], [\"100\"], [\"60\"]]"
+   "expectedRaw": "[[\"null\"]]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"CREATE_ACCOUNT\", \"5\", \"bob\"], [\"TRANSFER\", \"8\", \"alice\", \"bob\", \"40\"], [\"DEPOSIT\", \"7\", \"alice\", \"100\"], [\"4\", \"alice\", \"bob\"], [\"CREATE_ACCOUNT\", \"2\", \"alice\"], [\"DEPOSIT\", \"3\", \"missing\", \"100\"], [\"CREATE_ACCOUNT\", \"1\", \"alice\"]]"
+     "rawValue": "[[\"2\"], [\"e0\"], [\"A\", \"Cac\"]]"
     }
    ],
-   "expectedRaw": "[[\"true\"], [\"null\"], [\"null\"], [\"null\"], [\"true\"], [\"null\"], [\"false\"]]"
+   "expectedRaw": "[[\"null\"], [\"null\"], [\"null\"]]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"DEPOSIT\", \"3\", \"missing\", \"100\"], [\"DEPOSIT\", \"7\", \"alice\", \"100\"], [\"TRANSFER\", \"6\", \"alice\", \"bob\", \"10\"], [\"TRANSFER\", \"4\", \"alice\", \"alice\", \"10\"], [\"CREATE_ACCOUNT\", \"2\", \"alice\"], [\"CREATE_ACCOUNT\", \"1\", \"alice\"], [\"TRANSFER\", \"8\", \"alice\", \"bob\", \"40\"]]"
+     "rawValue": "[[\"CREATE_ACCOUNT\", \"1\", \"alice\"], [\"CREATE_ACCOUNT\", \"2\", \"A\"], [\"3\", \"1000\", \"DEPOSIT\", \"3\"], [\"BBA0\", \"4\", \"alice\", \"bob\", \"e2\"], [\"DEPOSIT\", \"5\", \"bob\", \"50\"]]"
     }
    ],
-   "expectedRaw": "[[\"null\"], [\"null\"], [\"null\"], [\"null\"], [\"true\"], [\"false\"], [\"null\"]]"
+   "expectedRaw": "[[\"true\"], [\"true\"], [\"null\"], [\"null\"], [\"null\"]]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[]"
+     "rawValue": "[[\"alice\", \"CREATE_ACCOUNT\", \"1\", \"CREATE_ACCOUNT\"], [\"DEPOSIT\", \"3\", \"alice\", \"1000\"], [\"B3_3dB\", \"22\", \"bob\", \"alice\"], [\"b\", \"4\", \"alice\", \"bob\", \"250\"], [\"CREATE_ACCOUNT\", \"2\", \"bob\"]]"
     }
    ],
-   "expectedRaw": "[]"
+   "expectedRaw": "[[\"null\"], [\"null\"], [\"null\"], [\"null\"], [\"true\"]]"
   }
  ]
 }

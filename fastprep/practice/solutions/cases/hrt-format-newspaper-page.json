@@ -1,20 +1,40 @@
 {
  "problemId": "hrt-format-newspaper-page",
- "generatedAt": "2026-09-18T23:33:44",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:43",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 25,
  "cases": [
   {
    "inputs": [
     {
      "name": "paragraphs",
      "type": "String[][]",
-     "rawValue": "[[\"Please look\", \"and align\", \"to right\"], [\"Please look\", \"and align\", \"to right\"]]"
+     "rawValue": "[[\"d\", \"eC\"], [\"Be\"], [\"eAC\"]]"
     },
     {
      "name": "aligns",
      "type": "String[]",
-     "rawValue": "[\"LEFT\", \"Please look\", \"RIGHT\", \"RIGHT\"]"
+     "rawValue": "[\"B\", \"BB\", \"CAB\"]"
+    },
+    {
+     "name": "width",
+     "type": "int",
+     "rawValue": "7"
+    }
+   ],
+   "expectedRaw": "[\"*********\", \"*d eC   *\", \"*Be     *\", \"*eAC    *\", \"*********\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "paragraphs",
+     "type": "String[][]",
+     "rawValue": "[[\"How\", \"areYou\", \"doing\"], [\"and align\", \"hello\"], [\"How\", \"areYou\", \"doing\"], [\"Please look\", \"and align\", \"to right\"]]"
+    },
+    {
+     "name": "aligns",
+     "type": "String[]",
+     "rawValue": "[\"RIGHT\", \"RIGHT\", \"LEFT\", \"LEFT\"]"
     },
     {
      "name": "width",
@@ -22,54 +42,34 @@
      "rawValue": "16"
     }
    ],
-   "expectedRaw": "[\"******************\", \"*Please look     *\", \"*and align       *\", \"*to right        *\", \"*Please look     *\", \"*and align       *\", \"*to right        *\", \"******************\"]"
+   "expectedRaw": "[\"******************\", \"*How areYou doing*\", \"* and align hello*\", \"*How areYou doing*\", \"*Please look     *\", \"*and align       *\", \"*to right        *\", \"******************\"]"
   },
   {
    "inputs": [
     {
      "name": "paragraphs",
      "type": "String[][]",
-     "rawValue": "[[\"How\", \"areYou\", \"doing\"], [\"hello\", \"world\"], [\"How\", \"areYou\", \"doing\"], [\"Please look\", \"and align\", \"to right\"]]"
+     "rawValue": "[[\"CBAdbe\", \"dbeC\", \"CAbaab\", \"cBdBaa\"]]"
     },
     {
      "name": "aligns",
      "type": "String[]",
-     "rawValue": "[\"LEFT\", \"LEFT\", \"How\"]"
+     "rawValue": "[\"AAC\"]"
     },
     {
      "name": "width",
      "type": "int",
-     "rawValue": "16"
+     "rawValue": "4"
     }
    ],
-   "expectedRaw": "[\"******************\", \"*How areYou doing*\", \"*hello world     *\", \"*How areYou doing*\", \"*Please look     *\", \"*and align       *\", \"*to right        *\", \"******************\"]"
+   "expectedRaw": "[\"******\", \"*CBAdbe*\", \"*dbeC*\", \"*CAbaab*\", \"*cBdBaa*\", \"******\"]"
   },
   {
    "inputs": [
     {
      "name": "paragraphs",
      "type": "String[][]",
-     "rawValue": "[[\"blue\", \"abc\", \"a\", \"ab\"]]"
-    },
-    {
-     "name": "aligns",
-     "type": "String[]",
-     "rawValue": "[]"
-    },
-    {
-     "name": "width",
-     "type": "int",
-     "rawValue": "-4"
-    }
-   ],
-   "expectedRaw": "[\"\", \"*blue*\", \"*abc*\", \"*a*\", \"*ab*\", \"\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "paragraphs",
-     "type": "String[][]",
-     "rawValue": "[[\"hello\", \"world\"], [\"How\", \"areYou\", \"doing\"], [\"Please look\", \"and align\"]]"
+     "rawValue": "[[\"hello\", \"world\"], [\"Please look\", \"and align\", \"to right\"], [\"How\", \"areYou\", \"doing\"], [\"Please look\", \"and align\", \"to right\"]]"
     },
     {
      "name": "aligns",
@@ -79,50 +79,50 @@
     {
      "name": "width",
      "type": "int",
-     "rawValue": "16"
+     "rawValue": "8"
     }
    ],
-   "expectedRaw": "[\"******************\", \"*hello world     *\", \"*How areYou doing*\", \"*     Please look*\", \"*       and align*\", \"******************\"]"
+   "expectedRaw": "[\"**********\", \"*hello   *\", \"*world   *\", \"*Please look*\", \"*and align*\", \"*to right*\", \"*     How*\", \"*  areYou*\", \"*   doing*\", \"*Please look*\", \"*and align*\", \"*to right*\", \"**********\"]"
   },
   {
    "inputs": [
     {
      "name": "paragraphs",
      "type": "String[][]",
-     "rawValue": "[[\"Please look\", \"and align\", \"to right\"], [\"How\", \"areYou\"], [\"hello\", \"world\"]]"
+     "rawValue": "[[\"cC\", \"aB\"], [\"dC\"], [\"A\", \"e\"]]"
     },
     {
      "name": "aligns",
      "type": "String[]",
-     "rawValue": "[\"LEFT\", \"RIGHT\"]"
+     "rawValue": "[\"CA\", \"ACA\", \"C\"]"
     },
     {
      "name": "width",
      "type": "int",
-     "rawValue": "0"
+     "rawValue": "9"
     }
    ],
-   "expectedRaw": "[\"**\", \"*Please look*\", \"*and align*\", \"*to right*\", \"*How*\", \"*areYou*\", \"*hello*\", \"*world*\", \"**\"]"
+   "expectedRaw": "[\"***********\", \"*cC aB    *\", \"*dC       *\", \"*A e      *\", \"***********\"]"
   },
   {
    "inputs": [
     {
      "name": "paragraphs",
      "type": "String[][]",
-     "rawValue": "[[\"How\", \"areYou\", \"doing\"], [\"Please look\", \"and align\", \"to right\"], [\"hello\", \"world\"]]"
+     "rawValue": "[[\"Bdb\"], [\"Cb\"]]"
     },
     {
      "name": "aligns",
      "type": "String[]",
-     "rawValue": "[\"LEFT\", \"RIGHT\", \"RIGHT\"]"
+     "rawValue": "[\"AA\", \"ACBA\"]"
     },
     {
      "name": "width",
      "type": "int",
-     "rawValue": "16"
+     "rawValue": "13"
     }
    ],
-   "expectedRaw": "[\"******************\", \"*How areYou doing*\", \"*     Please look*\", \"*       and align*\", \"*        to right*\", \"*     hello world*\", \"******************\"]"
+   "expectedRaw": "[\"***************\", \"*Bdb          *\", \"*Cb           *\", \"***************\"]"
   }
  ]
 }

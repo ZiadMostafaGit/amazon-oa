@@ -1,18 +1,28 @@
 {
  "problemId": "mathworks-longest-valid-parentheses",
- "generatedAt": "2026-11-06T16:49:32",
- "from": "reference solution, verified 2026-11-06T16:48:47",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:50",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 2,
  "cases": [
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"((()\""
+     "rawValue": "\"()()\""
     }
    ],
-   "expectedRaw": "2"
+   "expectedRaw": "4"
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\")(\""
+    }
+   ],
+   "expectedRaw": "0"
   },
   {
    "inputs": [
@@ -29,7 +39,17 @@
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"1\""
+     "rawValue": "\")()\""
+    }
+   ],
+   "expectedRaw": "2"
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\")\""
     }
    ],
    "expectedRaw": "0"
@@ -39,27 +59,7 @@
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\")()()))\""
-    }
-   ],
-   "expectedRaw": "4"
-  },
-  {
-   "inputs": [
-    {
-     "name": "s",
-     "type": "String",
-     "rawValue": "\")()()\""
-    }
-   ],
-   "expectedRaw": "4"
-  },
-  {
-   "inputs": [
-    {
-     "name": "s",
-     "type": "String",
-     "rawValue": "\"((\""
+     "rawValue": "\")))\""
     }
    ],
    "expectedRaw": "0"

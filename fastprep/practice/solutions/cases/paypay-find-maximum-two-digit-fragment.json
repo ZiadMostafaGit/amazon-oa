@@ -1,68 +1,68 @@
 {
  "problemId": "paypay-find-maximum-two-digit-fragment",
- "generatedAt": "2026-09-18T23:33:54",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 1,
+ "generatedAt": "2026-11-30T22:35:56",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 2,
  "cases": [
   {
    "inputs": [
     {
      "name": "S",
      "type": "String",
-     "rawValue": "\"500552\""
+     "rawValue": "\"03131\""
     }
    ],
-   "expectedRaw": "55"
+   "expectedRaw": "31"
   },
   {
    "inputs": [
     {
      "name": "S",
      "type": "String",
-     "rawValue": "\"5052\""
+     "rawValue": "\"20\""
     }
    ],
-   "expectedRaw": "52"
+   "expectedRaw": "20"
   },
   {
    "inputs": [
     {
      "name": "S",
      "type": "String",
-     "rawValue": "\"1\""
+     "rawValue": "\"303012\""
     }
    ],
-   "expectedRaw": "-1"
+   "expectedRaw": "30"
   },
   {
    "inputs": [
     {
      "name": "S",
      "type": "String",
-     "rawValue": "\"505522\""
+     "rawValue": "\"312\""
     }
    ],
-   "expectedRaw": "55"
+   "expectedRaw": "31"
   },
   {
    "inputs": [
     {
      "name": "S",
      "type": "String",
-     "rawValue": "\"505552\""
+     "rawValue": "\"13\""
     }
    ],
-   "expectedRaw": "55"
+   "expectedRaw": "13"
   },
   {
    "inputs": [
     {
      "name": "S",
      "type": "String",
-     "rawValue": "\"550552\""
+     "rawValue": "\"23\""
     }
    ],
-   "expectedRaw": "55"
+   "expectedRaw": "23"
   }
  ]
 }

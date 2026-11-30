@@ -1,7 +1,7 @@
 {
  "problemId": "microsoft-roll-the-string",
- "generatedAt": "2026-09-18T23:33:51",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:52",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,7 +9,7 @@
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"aabz\""
+     "rawValue": "\"dac\""
     },
     {
      "name": "roll",
@@ -17,22 +17,7 @@
      "rawValue": "[2, 1]"
     }
    ],
-   "expectedRaw": "\"cbbz\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "s",
-     "type": "String",
-     "rawValue": "\"abzz\""
-    },
-    {
-     "name": "roll",
-     "type": "int[]",
-     "rawValue": "[3, 6, 2]"
-    }
-   ],
-   "expectedRaw": "\"deba\""
+   "expectedRaw": "\"fbc\""
   },
   {
    "inputs": [
@@ -44,55 +29,70 @@
     {
      "name": "roll",
      "type": "int[]",
-     "rawValue": "[3, 2, 0]"
+     "rawValue": "[1]"
     }
    ],
-   "expectedRaw": "\"cda\""
+   "expectedRaw": "\"bbz\""
   },
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"bz\""
+     "rawValue": "\"edb\""
     },
     {
      "name": "roll",
      "type": "int[]",
-     "rawValue": "[2]"
+     "rawValue": "[1]"
     }
    ],
-   "expectedRaw": "\"ca\""
+   "expectedRaw": "\"fdb\""
   },
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"bz\""
+     "rawValue": "\"abz\""
     },
     {
      "name": "roll",
      "type": "int[]",
-     "rawValue": "[1, 3]"
+     "rawValue": "[3, 1, 2]"
     }
    ],
-   "expectedRaw": "\"da\""
+   "expectedRaw": "\"dda\""
   },
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"az\""
+     "rawValue": "\"c\""
     },
     {
      "name": "roll",
      "type": "int[]",
-     "rawValue": "[3, 1, 1]"
+     "rawValue": "[1]"
     }
    ],
-   "expectedRaw": "\"da\""
+   "expectedRaw": "\"d\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"dd\""
+    },
+    {
+     "name": "roll",
+     "type": "int[]",
+     "rawValue": "[1, 3, 2]"
+    }
+   ],
+   "expectedRaw": "\"gf\""
   }
  ]
 }

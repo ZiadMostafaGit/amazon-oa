@@ -1,8 +1,8 @@
 {
  "problemId": "oracle-longest-continuous-subarray-with-limit",
- "generatedAt": "2026-09-18T23:33:53",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 1,
+ "generatedAt": "2026-11-30T22:35:55",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 0,
  "cases": [
   {
    "inputs": [
@@ -14,7 +14,7 @@
     {
      "name": "limit",
      "type": "int",
-     "rawValue": "4"
+     "rawValue": "1"
     }
    ],
    "expectedRaw": "1"
@@ -24,12 +24,12 @@
     {
      "name": "nums",
      "type": "int[]",
-     "rawValue": "[-2, 1, 4]"
+     "rawValue": "[7, 12, 13, 7, 5]"
     },
     {
      "name": "limit",
      "type": "int",
-     "rawValue": "4"
+     "rawValue": "5"
     }
    ],
    "expectedRaw": "2"
@@ -39,7 +39,7 @@
     {
      "name": "nums",
      "type": "int[]",
-     "rawValue": "[10, -1, 2, 4, 7, 2]"
+     "rawValue": "[11, 3, 17, 3, 16]"
     },
     {
      "name": "limit",
@@ -47,14 +47,14 @@
      "rawValue": "5"
     }
    ],
-   "expectedRaw": "4"
+   "expectedRaw": "1"
   },
   {
    "inputs": [
     {
      "name": "nums",
      "type": "int[]",
-     "rawValue": "[]"
+     "rawValue": "[4, 10, 2, 4, 7, 10, 2]"
     },
     {
      "name": "limit",
@@ -62,37 +62,37 @@
      "rawValue": "0"
     }
    ],
-   "expectedRaw": "0"
+   "expectedRaw": "1"
   },
   {
    "inputs": [
     {
      "name": "nums",
      "type": "int[]",
-     "rawValue": "[4, 2, 4, 2]"
+     "rawValue": "[7, 2, 7]"
     },
     {
      "name": "limit",
      "type": "int",
-     "rawValue": "4"
+     "rawValue": "1"
     }
    ],
-   "expectedRaw": "4"
+   "expectedRaw": "1"
   },
   {
    "inputs": [
     {
      "name": "nums",
      "type": "int[]",
-     "rawValue": "[8, 4, 7, 2]"
+     "rawValue": "[7]"
     },
     {
      "name": "limit",
      "type": "int",
-     "rawValue": "4"
+     "rawValue": "0"
     }
    ],
-   "expectedRaw": "3"
+   "expectedRaw": "1"
   }
  ]
 }

@@ -1,50 +1,50 @@
 {
  "problemId": "zoom-design-hash-map",
- "generatedAt": "2026-09-18T23:34:01",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 7,
+ "generatedAt": "2026-11-30T22:36:07",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 45,
  "cases": [
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"get\", \"put\", \"get\", \"get\"]"
+     "rawValue": "[\"put\", \"get\"]"
     },
     {
      "name": "arguments",
      "type": "int[][]",
-     "rawValue": "[[1], [2, 20], [2], [1, 15], [5], [1]]"
+     "rawValue": "[[15, 7, 8], [11]]"
     }
    ],
-   "expectedRaw": "[-1, 20, -1]"
+   "expectedRaw": "[-1]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"put\", \"get\", \"remove\", \"remove\", \"remove\"]"
+     "rawValue": "[\"put\", \"put\", \"get\", \"put\", \"get\", \"remove\", \"get\"]"
     },
     {
      "name": "arguments",
      "type": "int[][]",
-     "rawValue": "[[0, 0], [0], [0], [0, 0], [0], [0]]"
+     "rawValue": "[[1, 10], [2, 20], [3], [1, 15], [1], [1], [2]]"
     }
    ],
-   "expectedRaw": "[0]"
+   "expectedRaw": "[-1, 15, 20]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"abc\", \"b\", \"dog\"]"
+     "rawValue": "[\"put\"]"
     },
     {
      "name": "arguments",
      "type": "int[][]",
-     "rawValue": "[[-1, 0, -3], [-2, -3]]"
+     "rawValue": "[[1, 9]]"
     }
    ],
    "expectedRaw": "[]"
@@ -54,45 +54,45 @@
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"red\", \"bc\", \"b\", \"1\"]"
+     "rawValue": "[\"get\", \"remove\", \"get\", \"put\"]"
     },
     {
      "name": "arguments",
      "type": "int[][]",
-     "rawValue": "[]"
+     "rawValue": "[[12, 12, 5, 8], [9, 11], [4], [12, 3, 1, 9]]"
     }
    ],
-   "expectedRaw": "[]"
+   "expectedRaw": "[-1, -1]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"yz\", \"1\", \"abc\"]"
+     "rawValue": "[\"remove\", \"get\", \"put\"]"
     },
     {
      "name": "arguments",
      "type": "int[][]",
-     "rawValue": "[[0, -3, -3], [1, 1, 3]]"
+     "rawValue": "[[11, 6, 11, 4, 1], [7, 6, 13], [5, 11, 5, 9]]"
     }
    ],
-   "expectedRaw": "[]"
+   "expectedRaw": "[-1]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"x\"]"
+     "rawValue": "[\"get\", \"get\", \"get\"]"
     },
     {
      "name": "arguments",
      "type": "int[][]",
-     "rawValue": "[[-2], [3, 5, 0]]"
+     "rawValue": "[[9], [12], [0, 10]]"
     }
    ],
-   "expectedRaw": "[]"
+   "expectedRaw": "[-1, -1, -1]"
   }
  ]
 }

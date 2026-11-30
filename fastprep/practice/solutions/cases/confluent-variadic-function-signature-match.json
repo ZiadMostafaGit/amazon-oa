@@ -1,20 +1,70 @@
 {
  "problemId": "confluent-variadic-function-signature-match",
- "generatedAt": "2026-09-18T23:33:37",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 5,
+ "generatedAt": "2026-11-30T22:35:35",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 30,
  "cases": [
   {
    "inputs": [
     {
      "name": "functionNames",
      "type": "String[]",
-     "rawValue": "[\"FuncC\", \"FuncD\", \"FuncE\", \"FuncG\"]"
+     "rawValue": "[\"FuncD\", \"FuncB\"]"
     },
     {
      "name": "functionArgumentTypes",
      "type": "String[][]",
-     "rawValue": "[[\"Integer\"], [\"Integer\", \"String\", \"Integer\"], [\"String\"], [\"Integer\", \"Integer\"], [\"FuncG\"], [\"String\", \"Integer\", \"Integer\"], [\"Integer\", \"Integer\", \"Integer\"]]"
+     "rawValue": "[[\"String\", \"Integer\", \"String\"], [\"String\"]]"
+    },
+    {
+     "name": "isVariadic",
+     "type": "boolean[]",
+     "rawValue": "[false, false]"
+    },
+    {
+     "name": "callArgumentTypes",
+     "type": "String[]",
+     "rawValue": "[\"Integer\"]"
+    }
+   ],
+   "expectedRaw": "[]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "functionNames",
+     "type": "String[]",
+     "rawValue": "[\"FuncD\", \"FuncC\", \"FuncG\", \"FuncG\"]"
+    },
+    {
+     "name": "functionArgumentTypes",
+     "type": "String[][]",
+     "rawValue": "[[\"String\", \"Integer\", \"Integer\", \"Integer\"], [\"String\", \"String\", \"Integer\"], [\"Integer\", \"String\", \"Integer\"], [\"String\", \"Integer\", \"Integer\", \"String\", \"String\", \"String\", \"Integer\"]]"
+    },
+    {
+     "name": "isVariadic",
+     "type": "boolean[]",
+     "rawValue": "[true, false, true, true]"
+    },
+    {
+     "name": "callArgumentTypes",
+     "type": "String[]",
+     "rawValue": "[\"String\", \"String\", \"Integer\", \"String\", \"String\", \"String\"]"
+    }
+   ],
+   "expectedRaw": "[]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "functionNames",
+     "type": "String[]",
+     "rawValue": "[\"FuncC\", \"FuncA\", \"FuncB\", \"FuncA\", \"FuncE\", \"FuncG\", \"FuncF\"]"
+    },
+    {
+     "name": "functionArgumentTypes",
+     "type": "String[][]",
+     "rawValue": "[[\"String\", \"Integer\", \"Integer\"], [\"Integer\", \"Integer\"], [\"Integer\"], [\"Integer\", \"Integer\", \"Integer\"], [\"String\", \"Integer\"], [\"Integer\"], [\"String\"]]"
     },
     {
      "name": "isVariadic",
@@ -24,127 +74,77 @@
     {
      "name": "callArgumentTypes",
      "type": "String[]",
-     "rawValue": "[\"String\", \"Integer\", \"Integer\", \"String\"]"
-    }
-   ],
-   "expectedRaw": "[]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "functionNames",
-     "type": "String[]",
-     "rawValue": "[\"FuncA\", \"FuncB\", \"FuncC\", \"FuncD\", \"FuncG\"]"
-    },
-    {
-     "name": "functionArgumentTypes",
-     "type": "String[][]",
-     "rawValue": "[[\"Integer\", \"Integer\"], [\"Integer\"], [\"String\"], [\"Integer\", \"Integer\", \"Integer\"], [\"String\", \"Integer\"], [\"Integer\"], [\"String\", \"Integer\", \"Integer\"]]"
-    },
-    {
-     "name": "isVariadic",
-     "type": "boolean[]",
-     "rawValue": "[true, true, true, false, false, false]"
-    },
-    {
-     "name": "callArgumentTypes",
-     "type": "String[]",
-     "rawValue": "[\"Integer\", \"FuncG\", \"Integer\"]"
-    }
-   ],
-   "expectedRaw": "[]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "functionNames",
-     "type": "String[]",
-     "rawValue": "[]"
-    },
-    {
-     "name": "functionArgumentTypes",
-     "type": "String[][]",
-     "rawValue": "[[]]"
-    },
-    {
-     "name": "isVariadic",
-     "type": "boolean[]",
-     "rawValue": "[false, true]"
-    },
-    {
-     "name": "callArgumentTypes",
-     "type": "String[]",
-     "rawValue": "[\"b\", \"bc\", \"10\"]"
-    }
-   ],
-   "expectedRaw": "[]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "functionNames",
-     "type": "String[]",
-     "rawValue": "[\"FuncA\", \"FuncC\", \"FuncG\", \"FuncE\", \"FuncB\", \"FuncF\", \"FuncG\"]"
-    },
-    {
-     "name": "functionArgumentTypes",
-     "type": "String[][]",
-     "rawValue": "[[\"String\", \"Integer\", \"Integer\"], [\"Integer\"], [\"Integer\"], [\"String\", \"Integer\"], [\"String\", \"Integer\", \"Integer\"], [\"Integer\", \"Integer\"], [\"String\"], [\"Integer\", \"Integer\", \"Integer\"]]"
-    },
-    {
-     "name": "isVariadic",
-     "type": "boolean[]",
-     "rawValue": "[false, true, true, true, true, false, false, true, false]"
-    },
-    {
-     "name": "callArgumentTypes",
-     "type": "String[]",
      "rawValue": "[\"String\"]"
     }
    ],
-   "expectedRaw": "[\"FuncG\"]"
+   "expectedRaw": "[\"FuncF\"]"
   },
   {
    "inputs": [
     {
      "name": "functionNames",
      "type": "String[]",
-     "rawValue": "[\"FuncA\", \"FuncB\", \"FuncC\", \"FuncC\", \"FuncA\", \"FuncF\", \"FuncG\"]"
+     "rawValue": "[\"FuncF\", \"FuncA\", \"FuncA\"]"
     },
     {
      "name": "functionArgumentTypes",
      "type": "String[][]",
-     "rawValue": "[[\"String\", \"Integer\", \"Integer\"], [\"String\", \"Integer\"], [\"Integer\"], [\"Integer\", \"Integer\"], [\"Integer\", \"Integer\", \"Integer\"], [\"String\"], [\"Integer\"], [\"String\", \"Integer\", \"Integer\"]]"
+     "rawValue": "[[\"Integer\", \"Integer\", \"String\"], [\"String\", \"Integer\", \"Integer\"], [\"String\", \"Integer\"]]"
     },
     {
      "name": "isVariadic",
      "type": "boolean[]",
-     "rawValue": "[false, true, false, false, false, true, true]"
+     "rawValue": "[true, true, false]"
     },
     {
      "name": "callArgumentTypes",
      "type": "String[]",
-     "rawValue": "[\"Integer\", \"Integer\"]"
+     "rawValue": "[\"String\", \"String\", \"String\"]"
     }
    ],
-   "expectedRaw": "[\"FuncC\", \"FuncG\"]"
+   "expectedRaw": "[]"
   },
   {
    "inputs": [
     {
      "name": "functionNames",
      "type": "String[]",
-     "rawValue": "[\"FuncD\", \"FuncF\", \"FuncA\", \"FuncC\", \"FuncB\", \"FuncE\", \"FuncG\"]"
+     "rawValue": "[\"FuncA\"]"
     },
     {
      "name": "functionArgumentTypes",
      "type": "String[][]",
-     "rawValue": "[[\"String\", \"Integer\", \"Integer\"], [\"String\", \"Integer\"], [\"Integer\"], [\"Integer\", \"FuncD\"], [\"String\", \"Integer\"], [\"Integer\", \"Integer\", \"Integer\"], [\"String\"], [\"Integer\"]]"
+     "rawValue": "[[\"String\", \"String\", \"String\"]]"
     },
     {
      "name": "isVariadic",
      "type": "boolean[]",
-     "rawValue": "[false, true, true, true, false, false, true]"
+     "rawValue": "[true]"
+    },
+    {
+     "name": "callArgumentTypes",
+     "type": "String[]",
+     "rawValue": "[\"Integer\", \"String\", \"Integer\"]"
+    }
+   ],
+   "expectedRaw": "[]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "functionNames",
+     "type": "String[]",
+     "rawValue": "[\"FuncA\", \"FuncC\", \"FuncB\", \"FuncC\", \"FuncE\", \"FuncF\", \"FuncG\"]"
+    },
+    {
+     "name": "functionArgumentTypes",
+     "type": "String[][]",
+     "rawValue": "[[\"String\", \"Integer\", \"Integer\"], [\"String\", \"Integer\"], [\"Integer\"], [\"Integer\", \"Integer\"], [\"String\"], [\"String\", \"Integer\"], [\"Integer\"]]"
+    },
+    {
+     "name": "isVariadic",
+     "type": "boolean[]",
+     "rawValue": "[false, true, false, true, false, false, true]"
     },
     {
      "name": "callArgumentTypes",
@@ -152,7 +152,7 @@
      "rawValue": "[\"String\", \"String\"]"
     }
    ],
-   "expectedRaw": "[\"FuncG\"]"
+   "expectedRaw": "[]"
   }
  ]
 }

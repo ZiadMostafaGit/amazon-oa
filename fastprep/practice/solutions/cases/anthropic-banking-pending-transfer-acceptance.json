@@ -1,68 +1,68 @@
 {
  "problemId": "anthropic-banking-pending-transfer-acceptance",
- "generatedAt": "2026-09-18T23:33:32",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:26",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 2,
  "cases": [
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"DEPOSIT\", \"3\", \"alice\", \"500\"], [\"TRANSFER\", \"4\", \"alice\", \"bob\", \"200\"], [\"TOP_ACTIVITY\", \"5\", \"2\"], [\"TOP_ACTIVITY\", \"7\", \"2\"]]"
+     "rawValue": "[[\"0aB\"], [\"0bC\", \"d1CaA\"], [\"3c\", \"_C1c02\"]]"
     }
    ],
-   "expectedRaw": "[[\"null\"], [\"null\"], [], []]"
+   "expectedRaw": "[[], [], []]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"CREATE_ACCOUNT\", \"2\", \"bob\"], [\"CREATE_ACCOUNT\", \"1\", \"alice\"], [\"TOP_ACTIVITY\", \"5\", \"2\"], [\"ACCEPT_TRANSFER\", \"6\", \"bob\", \"transfer1\"], [\"TOP_ACTIVITY\", \"7\", \"2\"], [\"TRANSFER\", \"4\", \"alice\", \"bob\", \"200\"], [\"ACCEPT_TRANSFER\", \"6\", \"bob\", \"transfer1\"], [\"DEPOSIT\", \"3\", \"alice\", \"500\"]]"
+     "rawValue": "[[\"2BbB\", \"bce1aB\"]]"
     }
    ],
-   "expectedRaw": "[[\"true\"], [\"true\"], [\"alice(0)\", \"bob(0)\"], [\"false\"], [\"alice(0)\", \"bob(0)\"], [\"null\"], [\"false\"], [\"500\"]]"
+   "expectedRaw": "[[]]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"CREATE_ACCOUNT\", \"1\", \"a\"], [\"CREATE_ACCOUNT\", \"1\", \"a\"], [\"DEPOSIT\", \"3\", \"a\", \"100\"], [\"TRANSFER\", \"10\", \"a\", \"b\", \"70\"], [\"ACCEPT_TRANSFER\", \"86400011\", \"b\", \"transfer1\"], [\"CREATE_ACCOUNT\", \"1\", \"a\"], [\"PAY\", \"86400012\", \"a\", \"20\"]]"
+     "rawValue": "[[\"2\"], [\"e0\"], [\"A\", \"Cac\"]]"
     }
    ],
-   "expectedRaw": "[[\"true\"], [\"false\"], [\"100\"], [\"null\"], [\"false\"], [\"false\"], [\"80\"]]"
+   "expectedRaw": "[[], [], []]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"CREATE_ACCOUNT\", \"1\", \"alice\"], [\"CREATE_ACCOUNT\", \"2\", \"bob\"], [\"DEPOSIT\", \"3\", \"alice\", \"500\"], [\"TOP_ACTIVITY\", \"5\", \"2\"], [\"TOP_ACTIVITY\", \"7\", \"2\"]]"
+     "rawValue": "[[\"aAdBB\", \"alice\"], [\"ACCEPT_TRANSFER\", \"6\", \"bob\", \"transfer1\"], [\"DEPOSIT\", \"3\", \"A\", \"500\"], [\"TRANSFER\", \"4\", \"BA0b\", \"bob\", \"200\"], [\"TOP_ACTIVITY\", \"5\", \"2\"], [\"ACCEPT_TRANSFER\", \"6\", \"bob\", \"0\"], [\"TOP_ACTIVITY\", \"7\", \"2\"]]"
     }
    ],
-   "expectedRaw": "[[\"true\"], [\"true\"], [\"500\"], [\"alice(500)\", \"bob(0)\"], [\"alice(500)\", \"bob(0)\"]]"
+   "expectedRaw": "[[], [\"false\"], [\"null\"], [\"null\"], [], [\"false\"], []]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"ACCEPT_TRANSFER\", \"6\", \"bob\", \"transfer1\"], [\"TOP_ACTIVITY\", \"7\", \"2\"], [\"CREATE_ACCOUNT\", \"1\", \"alice\"], [\"TOP_ACTIVITY\", \"5\", \"2\"], [\"TRANSFER\", \"4\", \"alice\", \"bob\", \"200\"], [\"DEPOSIT\", \"3\", \"alice\", \"500\"]]"
+     "rawValue": "[[\"de2d\", \"b33\", \"d__\", \"Be\"]]"
     }
    ],
-   "expectedRaw": "[[\"false\"], [], [\"true\"], [\"alice(0)\"], [\"null\"], [\"500\"]]"
+   "expectedRaw": "[[]]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"a\", \"CREATE_ACCOUNT\", \"CREATE_ACCOUNT\"], [\"CREATE_ACCOUNT\", \"2\", \"b\"], [\"DEPOSIT\", \"3\", \"a\", \"100\"], [\"TRANSFER\", \"10\", \"a\", \"b\", \"70\"], [\"ACCEPT_TRANSFER\", \"86400011\", \"b\", \"transfer1\"], [\"PAY\", \"86400012\", \"a\", \"20\"]]"
+     "rawValue": "[[\"CREATE_ACCOUNT\", \"1\", \"alice\"], [\"DEPOSIT\", \"3\", \"alice\", \"500\"], [\"TOP_ACTIVITY\", \"7\", \"2\"], [\"CREATE_ACCOUNT\", \"2\", \"bob\"], [\"CREATE_ACCOUNT\", \"1\", \"alice\"], [\"TRANSFER\", \"4\", \"alice\", \"bob\", \"200\"], [\"ACCEPT_TRANSFER\", \"6\", \"bob\", \"transfer1\"], [\"TOP_ACTIVITY\", \"5\", \"2\"]]"
     }
    ],
-   "expectedRaw": "[[], [\"true\"], [\"null\"], [\"null\"], [\"false\"], [\"null\"]]"
+   "expectedRaw": "[[\"true\"], [\"500\"], [\"alice(500)\"], [\"true\"], [\"false\"], [\"transfer1\"], [\"true\"], [\"alice(700)\", \"bob(200)\"]]"
   }
  ]
 }

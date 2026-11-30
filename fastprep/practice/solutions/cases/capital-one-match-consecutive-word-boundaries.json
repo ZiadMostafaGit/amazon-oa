@@ -1,7 +1,7 @@
 {
  "problemId": "capital-one-match-consecutive-word-boundaries",
- "generatedAt": "2026-09-18T23:33:36",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:33",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,7 +9,7 @@
     {
      "name": "words",
      "type": "String[]",
-     "rawValue": "[\"da\"]"
+     "rawValue": "[\"eebc\"]"
     }
    ],
    "expectedRaw": "[]"
@@ -19,17 +19,7 @@
     {
      "name": "words",
      "type": "String[]",
-     "rawValue": "[\"abcd\", \"abdd\", \"dd\", \"abdd\", \"dd\"]"
-    }
-   ],
-   "expectedRaw": "[true, false, false, false]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "words",
-     "type": "String[]",
-     "rawValue": "[\"abdd\", \"da\", \"abcd\", \"dd\", \"abcd\"]"
+     "rawValue": "[\"abcd\", \"da\", \"acea\", \"da\", \"dd\"]"
     }
    ],
    "expectedRaw": "[false, false, false, false]"
@@ -49,20 +39,30 @@
     {
      "name": "words",
      "type": "String[]",
-     "rawValue": "[\"abdd\", \"da\", \"abdd\", \"da\", \"da\", \"dd\"]"
+     "rawValue": "[\"abdd\", \"dd\"]"
     }
    ],
-   "expectedRaw": "[false, false, false, true, false]"
+   "expectedRaw": "[false]"
   },
   {
    "inputs": [
     {
      "name": "words",
      "type": "String[]",
-     "rawValue": "[\"a\", \"abc\", \"0\"]"
+     "rawValue": "[\"d\", \"be\", \"ba\"]"
     }
    ],
    "expectedRaw": "[false, false]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "words",
+     "type": "String[]",
+     "rawValue": "[\"a\", \"a\", \"a\"]"
+    }
+   ],
+   "expectedRaw": "[true, true]"
   }
  ]
 }

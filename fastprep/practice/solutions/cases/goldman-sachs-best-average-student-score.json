@@ -1,15 +1,25 @@
 {
  "problemId": "goldman-sachs-best-average-student-score",
- "generatedAt": "2026-09-18T23:33:40",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 5,
+ "generatedAt": "2026-11-30T22:35:39",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 20,
  "cases": [
   {
    "inputs": [
     {
      "name": "records",
      "type": "String[][]",
-     "rawValue": "[[\"Alice\", \"70\"]]"
+     "rawValue": "[[\"311d\", \"70\"]]"
+    }
+   ],
+   "expectedRaw": "\"311d\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "records",
+     "type": "String[][]",
+     "rawValue": "[[\"Alice\", \"90\"], [\"Bob\", \"80\"], [\"Alice\", \"70\"]]"
     }
    ],
    "expectedRaw": "\"Alice\""
@@ -19,17 +29,7 @@
     {
      "name": "records",
      "type": "String[][]",
-     "rawValue": "[[\"Alice\", \"90\"], [\"Bob\", \"80\"], [\"70\", \"70\", \"70\"], [\"Bob\", \"80\"]]"
-    }
-   ],
-   "expectedRaw": "\"Alice\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "records",
-     "type": "String[][]",
-     "rawValue": "[[\"Bob\", \"80\"], [\"Alice\", \"70\"], [\"Bob\", \"100\"], [\"Alice\", \"90\"], [\"Alice\", \"70\"]]"
+     "rawValue": "[[\"b2cBd\", \"90\"], [\"Alice\", \"90\"], [\"Bob\", \"100\"], [\"Alice\", \"70\"], [\"Bob\", \"80\"]]"
     }
    ],
    "expectedRaw": "\"Bob\""
@@ -39,17 +39,17 @@
     {
      "name": "records",
      "type": "String[][]",
-     "rawValue": "[]"
+     "rawValue": "[[\"Amy\", \"10\"]]"
     }
    ],
-   "expectedRaw": "null"
+   "expectedRaw": "\"Amy\""
   },
   {
    "inputs": [
     {
      "name": "records",
      "type": "String[][]",
-     "rawValue": "[[\"Alice\", \"90\"], [\"Bob\", \"100\"], [\"Alice\", \"70\"], [\"Bob\", \"100\"]]"
+     "rawValue": "[[\"Bob\", \"80\"], [\"Bob\", \"100\"], [\"Alice\", \"90\"], [\"Bob\", \"100\"]]"
     }
    ],
    "expectedRaw": "\"Bob\""
@@ -59,10 +59,10 @@
     {
      "name": "records",
      "type": "String[][]",
-     "rawValue": "[[\"Alice\", \"90\"], [\"Bob\", \"80\"], [\"Alice\", \"70\"], [\"Bob\", \"80\"]]"
+     "rawValue": "[[\"x\", \"1\", \"0\", \"dog\", \"a\"]]"
     }
    ],
-   "expectedRaw": "\"Alice\""
+   "expectedRaw": "\"x\""
   }
  ]
 }

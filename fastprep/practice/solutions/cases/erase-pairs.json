@@ -1,7 +1,7 @@
 {
  "problemId": "erase-pairs",
- "generatedAt": "2026-09-19T00:11:45",
- "from": "reference solution, verified 2026-09-19T00:11:25",
+ "generatedAt": "2026-11-30T22:35:38",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,27 +9,7 @@
     {
      "name": "S",
      "type": "String",
-     "rawValue": "\"CBBCAAXA\""
-    }
-   ],
-   "expectedRaw": "\"AX\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "S",
-     "type": "String",
-     "rawValue": "\"CBCAXA\""
-    }
-   ],
-   "expectedRaw": "\"BX\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "S",
-     "type": "String",
-     "rawValue": "\"ABCBACDDAAA\""
+     "rawValue": "\"CCCAC\""
     }
    ],
    "expectedRaw": "\"A\""
@@ -39,30 +19,50 @@
     {
      "name": "S",
      "type": "String",
-     "rawValue": "\"1\""
+     "rawValue": "\"ACBAB\""
     }
    ],
-   "expectedRaw": "\"1\""
+   "expectedRaw": "\"C\""
   },
   {
    "inputs": [
     {
      "name": "S",
      "type": "String",
-     "rawValue": "\"ZYXZYZYY\""
+     "rawValue": "\"ACBCAC\""
     }
    ],
-   "expectedRaw": "\"XZ\""
+   "expectedRaw": "\"BC\""
   },
   {
    "inputs": [
     {
      "name": "S",
      "type": "String",
-     "rawValue": "\"CBCAAAXA\""
+     "rawValue": "\"CCCACB\""
     }
    ],
-   "expectedRaw": "\"BX\""
+   "expectedRaw": "\"AB\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "S",
+     "type": "String",
+     "rawValue": "\"A\""
+    }
+   ],
+   "expectedRaw": "\"A\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "S",
+     "type": "String",
+     "rawValue": "\"BA\""
+    }
+   ],
+   "expectedRaw": "\"BA\""
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
  "problemId": "uber-minimum-operations-to-reduce-to-zero",
- "generatedAt": "2026-11-06T15:18:37",
- "from": "reference solution, verified 2026-11-06T15:17:56",
+ "generatedAt": "2026-11-30T22:36:05",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,7 +9,7 @@
     {
      "name": "n",
      "type": "long",
-     "rawValue": "7"
+     "rawValue": "17"
     }
    ],
    "expectedRaw": "2"
@@ -19,20 +19,30 @@
     {
      "name": "n",
      "type": "long",
-     "rawValue": "0"
+     "rawValue": "14"
     }
    ],
-   "expectedRaw": "0"
+   "expectedRaw": "2"
   },
   {
    "inputs": [
     {
      "name": "n",
      "type": "long",
-     "rawValue": "-2"
+     "rawValue": "18"
     }
    ],
-   "expectedRaw": "1"
+   "expectedRaw": "2"
+  },
+  {
+   "inputs": [
+    {
+     "name": "n",
+     "type": "long",
+     "rawValue": "9"
+    }
+   ],
+   "expectedRaw": "2"
   },
   {
    "inputs": [
@@ -40,16 +50,6 @@
      "name": "n",
      "type": "long",
      "rawValue": "3"
-    }
-   ],
-   "expectedRaw": "2"
-  },
-  {
-   "inputs": [
-    {
-     "name": "n",
-     "type": "long",
-     "rawValue": "-6"
     }
    ],
    "expectedRaw": "2"

@@ -1,35 +1,20 @@
 {
  "problemId": "atlassian-peeking-iterator",
- "generatedAt": "2026-09-18T23:33:34",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 2,
+ "generatedAt": "2026-11-30T22:35:29",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 1,
  "cases": [
   {
    "inputs": [
     {
      "name": "nums",
      "type": "int[]",
-     "rawValue": "[2, 3]"
+     "rawValue": "[2, 1]"
     },
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"peek\", \"peek\", \"next\"]"
-    }
-   ],
-   "expectedRaw": "[\"2\", \"2\", \"2\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "nums",
-     "type": "int[]",
-     "rawValue": "[-5]"
-    },
-    {
-     "name": "operations",
-     "type": "String[]",
-     "rawValue": "[\"red\", \"a\", \"yz\", \"x\"]"
+     "rawValue": "[\"cabac\", \"BbBb\"]"
     }
    ],
    "expectedRaw": "[]"
@@ -39,27 +24,12 @@
     {
      "name": "nums",
      "type": "int[]",
-     "rawValue": "[0, 2, 3]"
+     "rawValue": "[1]"
     },
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"peek\", \"peek\", \"next\", \"peek\", \"next\"]"
-    }
-   ],
-   "expectedRaw": "[\"0\", \"0\", \"0\", \"2\", \"2\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "nums",
-     "type": "int[]",
-     "rawValue": "[-2, 2, -3, -3]"
-    },
-    {
-     "name": "operations",
-     "type": "String[]",
-     "rawValue": "[]"
+     "rawValue": "[\"Bd\", \"d\", \"eBcA\"]"
     }
    ],
    "expectedRaw": "[]"
@@ -69,30 +39,60 @@
     {
      "name": "nums",
      "type": "int[]",
-     "rawValue": "[1, 3, 2, 3]"
+     "rawValue": "[5, 4, 7, 6, 3, 2, 1]"
     },
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"peek\", \"next\", \"next\", \"hasNext\"]"
+     "rawValue": "[\"red\", \"yz\"]"
     }
    ],
-   "expectedRaw": "[\"1\", \"1\", \"3\", \"true\"]"
+   "expectedRaw": "[]"
   },
   {
    "inputs": [
     {
      "name": "nums",
      "type": "int[]",
-     "rawValue": "[1, 0, 0]"
+     "rawValue": "[1]"
     },
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"next\", \"peek\", \"next\", \"hasNext\"]"
+     "rawValue": "[\"de\", \"A\"]"
     }
    ],
-   "expectedRaw": "[\"1\", \"0\", \"0\", \"true\"]"
+   "expectedRaw": "[]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "nums",
+     "type": "int[]",
+     "rawValue": "[1]"
+    },
+    {
+     "name": "operations",
+     "type": "String[]",
+     "rawValue": "[\"a\", \"dBB\", \"BBB\"]"
+    }
+   ],
+   "expectedRaw": "[]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "nums",
+     "type": "int[]",
+     "rawValue": "[3, 2, 1]"
+    },
+    {
+     "name": "operations",
+     "type": "String[]",
+     "rawValue": "[\"peek\", \"next\", \"peek\", \"next\", \"hasNext\", \"next\"]"
+    }
+   ],
+   "expectedRaw": "[\"3\", \"3\", \"2\", \"2\", \"true\", \"1\"]"
   }
  ]
 }

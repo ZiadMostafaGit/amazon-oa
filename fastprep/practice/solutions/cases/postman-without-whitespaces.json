@@ -1,7 +1,7 @@
 {
  "problemId": "postman-without-whitespaces",
- "generatedAt": "2026-09-18T23:33:54",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:57",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 4,
  "cases": [
   {
@@ -14,12 +14,12 @@
     {
      "name": "c",
      "type": "long",
-     "rawValue": "1234567"
+     "rawValue": "3"
     },
     {
      "name": "k",
      "type": "int",
-     "rawValue": "0"
+     "rawValue": "9"
     },
     {
      "name": "s",
@@ -34,47 +34,22 @@
     {
      "name": "n",
      "type": "int",
+     "rawValue": "3"
+    },
+    {
+     "name": "c",
+     "type": "long",
+     "rawValue": "6"
+    },
+    {
+     "name": "k",
+     "type": "int",
      "rawValue": "12"
     },
     {
-     "name": "c",
-     "type": "long",
-     "rawValue": "-12"
-    },
-    {
-     "name": "k",
-     "type": "int",
-     "rawValue": "6"
-    },
-    {
      "name": "s",
      "type": "String",
-     "rawValue": "\"2\""
-    }
-   ],
-   "expectedRaw": "0"
-  },
-  {
-   "inputs": [
-    {
-     "name": "n",
-     "type": "int",
-     "rawValue": "0"
-    },
-    {
-     "name": "c",
-     "type": "long",
-     "rawValue": "1234567"
-    },
-    {
-     "name": "k",
-     "type": "int",
-     "rawValue": "6"
-    },
-    {
-     "name": "s",
-     "type": "String",
-     "rawValue": "\"123467\""
+     "rawValue": "\"12344567\""
     }
    ],
    "expectedRaw": "1"
@@ -89,45 +64,70 @@
     {
      "name": "c",
      "type": "long",
-     "rawValue": "1234566"
+     "rawValue": "6"
     },
     {
      "name": "k",
      "type": "int",
-     "rawValue": "0"
+     "rawValue": "13"
     },
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"12234567\""
+     "rawValue": "\"12345567\""
     }
    ],
-   "expectedRaw": "0"
+   "expectedRaw": "1"
   },
   {
    "inputs": [
     {
      "name": "n",
      "type": "int",
-     "rawValue": "0"
+     "rawValue": "3"
     },
     {
      "name": "c",
      "type": "long",
-     "rawValue": "0"
+     "rawValue": "7"
     },
     {
      "name": "k",
      "type": "int",
-     "rawValue": "-9"
+     "rawValue": "9"
     },
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"1234567\""
+     "rawValue": "\"12345667\""
     }
    ],
-   "expectedRaw": "9.999999377184086e-10"
+   "expectedRaw": "1"
+  },
+  {
+   "inputs": [
+    {
+     "name": "n",
+     "type": "int",
+     "rawValue": "2"
+    },
+    {
+     "name": "c",
+     "type": "long",
+     "rawValue": "3"
+    },
+    {
+     "name": "k",
+     "type": "int",
+     "rawValue": "3"
+    },
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"12\""
+    }
+   ],
+   "expectedRaw": "1"
   },
   {
    "inputs": [
@@ -139,20 +139,20 @@
     {
      "name": "c",
      "type": "long",
-     "rawValue": "0"
+     "rawValue": "7"
     },
     {
      "name": "k",
      "type": "int",
-     "rawValue": "-9"
+     "rawValue": "9"
     },
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"123456\""
+     "rawValue": "\"12234567\""
     }
    ],
-   "expectedRaw": "0.0"
+   "expectedRaw": "1"
   }
  ]
 }

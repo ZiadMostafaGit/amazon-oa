@@ -1,35 +1,35 @@
 {
  "problemId": "airbnb-city-price-medians",
- "generatedAt": "2026-09-18T23:33:28",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 1,
+ "generatedAt": "2026-11-30T22:35:18",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 22,
  "cases": [
   {
    "inputs": [
     {
      "name": "entries",
      "type": "String[]",
-     "rawValue": "[\"sf 20\", \"sf 30\"]"
+     "rawValue": "[\"21\"]"
     }
    ],
-   "expectedRaw": "[\"sf=25\"]"
+   "expectedRaw": "[\"=21\"]"
   },
   {
    "inputs": [
     {
      "name": "entries",
      "type": "String[]",
-     "rawValue": "[\"z 0\", \"z 0\", \"z 0\"]"
+     "rawValue": "[\"3\"]"
     }
    ],
-   "expectedRaw": "[\"z=0\"]"
+   "expectedRaw": "[\"=3\"]"
   },
   {
    "inputs": [
     {
      "name": "entries",
      "type": "String[]",
-     "rawValue": "[\"ny 8\", \"sf 20\", \"sf 30\", \"ny 4\", \"sf 10\", \"sf 20\"]"
+     "rawValue": "[\"sf 10\", \"sf 30\", \"ny 4\", \"sf 20\", \"ny 8\", \"ny 4\", \"ny 8\"]"
     }
    ],
    "expectedRaw": "[\"ny=6\", \"sf=20\"]"
@@ -39,30 +39,30 @@
     {
      "name": "entries",
      "type": "String[]",
-     "rawValue": "[\"sf 20\", \"sf 10\", \"ny 4\", \"ny 8\"]"
+     "rawValue": "[\"ny 8\", \"ny 4\", \"sf 20\", \"ny 8\", \"ny 4\"]"
     }
    ],
-   "expectedRaw": "[\"ny=6\", \"sf=15\"]"
+   "expectedRaw": "[\"ny=6\", \"sf=20\"]"
   },
   {
    "inputs": [
     {
      "name": "entries",
      "type": "String[]",
-     "rawValue": "[\"ny 4\", \"sf 20\", \"ny 8\", \"ny 4\", \"sf 30\", \"ny 4\"]"
+     "rawValue": "[\"sf 20\", \"sf 10\", \"ny 8\", \"sf 30\", \"sf 30\"]"
     }
    ],
-   "expectedRaw": "[\"ny=4\", \"sf=25\"]"
+   "expectedRaw": "[\"ny=8\", \"sf=25\"]"
   },
   {
    "inputs": [
     {
      "name": "entries",
      "type": "String[]",
-     "rawValue": "[\"z 0\", \"z 0\"]"
+     "rawValue": "[\"sf 10\", \"ny 4\", \"sf 10\", \"sf 30\", \"ny 8\", \"sf 30\"]"
     }
    ],
-   "expectedRaw": "[\"z=0\"]"
+   "expectedRaw": "[\"ny=6\", \"sf=20\"]"
   }
  ]
 }

@@ -1,8 +1,8 @@
 {
  "problemId": "epic-first-mingo-line",
- "generatedAt": "2026-09-18T23:33:39",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 5,
+ "generatedAt": "2026-11-30T22:35:38",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 7,
  "cases": [
   {
    "inputs": [
@@ -10,21 +10,6 @@
      "name": "board",
      "type": "int[][]",
      "rawValue": "[[7, 8, 9], [7, 8, 9]]"
-    },
-    {
-     "name": "called",
-     "type": "int[]",
-     "rawValue": "[1, 5, 5, 9]"
-    }
-   ],
-   "expectedRaw": "[0, 4]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "board",
-     "type": "int[][]",
-     "rawValue": "[[4, 5, 6], [7, 8, 9]]"
     },
     {
      "name": "called",
@@ -39,12 +24,12 @@
     {
      "name": "board",
      "type": "int[][]",
-     "rawValue": "[]"
+     "rawValue": "[[1, 13], [3, 4]]"
     },
     {
      "name": "called",
      "type": "int[]",
-     "rawValue": "[-3, 5]"
+     "rawValue": "[7, 9]"
     }
    ],
    "expectedRaw": "[0, 2]"
@@ -54,12 +39,12 @@
     {
      "name": "board",
      "type": "int[][]",
-     "rawValue": "[[3, 4], [1, 2]]"
+     "rawValue": "[[13, 8, 9], [3, 5, 7], [5, 7, 11]]"
     },
     {
      "name": "called",
      "type": "int[]",
-     "rawValue": "[4, -4]"
+     "rawValue": "[5, 7]"
     }
    ],
    "expectedRaw": "[0, 2]"
@@ -69,30 +54,45 @@
     {
      "name": "board",
      "type": "int[][]",
-     "rawValue": "[[1, 2, 3], [4, 5, 6], [9, 6, 8]]"
+     "rawValue": "[[4, 7, 6, 4, 6]]"
     },
     {
      "name": "called",
      "type": "int[]",
-     "rawValue": "[1, 8, 2, 2, 9]"
+     "rawValue": "[7, 5, 6, 1]"
     }
    ],
-   "expectedRaw": "[0, 5]"
+   "expectedRaw": "[0, 4]"
   },
   {
    "inputs": [
     {
      "name": "board",
      "type": "int[][]",
-     "rawValue": "[[0]]"
+     "rawValue": "[[7, 8, 9], [7, 8, 9]]"
     },
     {
      "name": "called",
      "type": "int[]",
-     "rawValue": "[-1, 2, 1]"
+     "rawValue": "[1, 2, 5, 9]"
     }
    ],
-   "expectedRaw": "[0, 3]"
+   "expectedRaw": "[0, 4]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "board",
+     "type": "int[][]",
+     "rawValue": "[[1, 2, 3], [6, 8, 9]]"
+    },
+    {
+     "name": "called",
+     "type": "int[]",
+     "rawValue": "[2, 5, 12, 9]"
+    }
+   ],
+   "expectedRaw": "[0, 4]"
   }
  ]
 }

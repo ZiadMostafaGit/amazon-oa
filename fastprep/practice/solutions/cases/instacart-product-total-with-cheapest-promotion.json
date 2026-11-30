@@ -1,98 +1,98 @@
 {
  "problemId": "instacart-product-total-with-cheapest-promotion",
- "generatedAt": "2026-09-18T23:33:47",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:47",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 21,
  "cases": [
   {
    "inputs": [
     {
      "name": "products",
      "type": "String[]",
-     "rawValue": "[\"C|Bad|-1|900\", \"C|Bad|-1|900\"]"
+     "rawValue": "[\"B|B|7|80\", \"C|C|2|200\", \"C|C|2|200\"]"
     },
     {
      "name": "promotions",
      "type": "String[]",
-     "rawValue": "[\"A|pct|20\", \"A|pct|20\", \"B|pct|10\", \"A|bxyf|2|1\"]"
+     "rawValue": "[\"A|pct|33\", \"A|pct|33\", \"|Cde\"]"
     }
    ],
-   "expectedRaw": "0"
+   "expectedRaw": "1360"
   },
   {
    "inputs": [
     {
      "name": "products",
      "type": "String[]",
-     "rawValue": "[\"A|Apple|3|100\", \"B|Bread|2|250\", \"C|Bad|-1|900\", \"B|Bread|2|250\", \"B|Bread|2|250\"]"
+     "rawValue": "[\"X|Again|2|99\", \"Y|Free|0|500\", \"Z|Skip|1|-5\"]"
     },
     {
      "name": "promotions",
      "type": "String[]",
-     "rawValue": "[\"B|pct|10\", \"A|pct|20\", \"A|pct|20\"]"
+     "rawValue": "[\"X|bxyf|2|1\"]"
     }
    ],
-   "expectedRaw": "1590"
+   "expectedRaw": "198"
   },
   {
    "inputs": [
     {
      "name": "products",
      "type": "String[]",
-     "rawValue": "[\"A|A|1|101\", \"C|C|2|200\", \"C|C|2|200\"]"
+     "rawValue": "[\"Y|Free|0|500\", \"X|Again|2|99\", \"Y|Free|0|500\", \"Z|Skip|1|-5\"]"
     },
     {
      "name": "promotions",
      "type": "String[]",
-     "rawValue": "[\"A|A|1|101\", \"B|bxyf|2|1\"]"
+     "rawValue": "[\"Y|pct|100\", \"X|Item|5|99\"]"
     }
    ],
-   "expectedRaw": "901"
+   "expectedRaw": "198"
   },
   {
    "inputs": [
     {
      "name": "products",
      "type": "String[]",
-     "rawValue": "[\"C|Bad|-1|900\", \"A|Apple|3|100\", \"B|Brad|2|250\"]"
+     "rawValue": "[\"A|A|1|101\", \"B|B|7|80\", \"B|B|7|80\", \"C|C|2|200\"]"
     },
     {
      "name": "promotions",
      "type": "String[]",
-     "rawValue": "[\"A|pct|20\", \"A|pct|20\"]"
+     "rawValue": "[\"A|pct|33\", \"B|bxyf|2|1\"]"
     }
    ],
-   "expectedRaw": "740"
+   "expectedRaw": "1267"
   },
   {
    "inputs": [
     {
      "name": "products",
      "type": "String[]",
-     "rawValue": "[\"B|B|7|80\", \"A|A|1|101\", \"C|C|2|200\"]"
+     "rawValue": "[\"X|bxyf|2|1\", \"X|bxyf|2|1\", \"Z|Skip|1|-5\", \"Y|Free|0|500\", \"X|Again|2|99\"]"
     },
     {
      "name": "promotions",
      "type": "String[]",
-     "rawValue": "[\"C|C|2|200\", \"B|bxyf|2|1\"]"
+     "rawValue": "[\"Y|pct|100\"]"
     }
    ],
-   "expectedRaw": "901"
+   "expectedRaw": "202"
   },
   {
    "inputs": [
     {
      "name": "products",
      "type": "String[]",
-     "rawValue": "[]"
+     "rawValue": "[\"B|Bread|2|250\", \"C|Bad|-1|900\", \"A|Apple|3|100\"]"
     },
     {
      "name": "promotions",
      "type": "String[]",
-     "rawValue": "[]"
+     "rawValue": "[\"A|pct|20\", \"A|pct|20\", \"B|pct|10\"]"
     }
    ],
-   "expectedRaw": "0"
+   "expectedRaw": "690"
   }
  ]
 }

@@ -1,35 +1,15 @@
 {
  "problemId": "linkedin-nested-list-weight-sum-ii",
- "generatedAt": "2026-09-18T23:33:48",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 1,
+ "generatedAt": "2026-11-30T22:35:49",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 4,
  "cases": [
   {
    "inputs": [
     {
      "name": "nestedList",
      "type": "String",
-     "rawValue": "\"[2,[[3,[4]],5]\""
-    }
-   ],
-   "expectedRaw": "33"
-  },
-  {
-   "inputs": [
-    {
-     "name": "nestedList",
-     "type": "String",
-     "rawValue": "\"[2,[3,4]],5]\""
-    }
-   ],
-   "expectedRaw": "11"
-  },
-  {
-   "inputs": [
-    {
-     "name": "nestedList",
-     "type": "String",
-     "rawValue": "\"1\""
+     "rawValue": "\"1]3,3\""
     }
    ],
    "expectedRaw": "0"
@@ -39,7 +19,7 @@
     {
      "name": "nestedList",
      "type": "String",
-     "rawValue": "\"[-2,[5],[[[[]]],0]\""
+     "rawValue": "\"[1\""
     }
    ],
    "expectedRaw": "1"
@@ -49,17 +29,37 @@
     {
      "name": "nestedList",
      "type": "String",
-     "rawValue": "\"[2,[3,[[4]],5]\""
+     "rawValue": "\",1,12-\""
     }
    ],
-   "expectedRaw": "36"
+   "expectedRaw": "0"
   },
   {
    "inputs": [
     {
      "name": "nestedList",
      "type": "String",
-     "rawValue": "\"dog\""
+     "rawValue": "\"2,\""
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "nestedList",
+     "type": "String",
+     "rawValue": "\"[]\""
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "nestedList",
+     "type": "String",
+     "rawValue": "\",,\""
     }
    ],
    "expectedRaw": "0"

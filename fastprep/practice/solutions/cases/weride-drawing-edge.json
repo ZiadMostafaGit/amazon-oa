@@ -1,7 +1,7 @@
 {
  "problemId": "weride-drawing-edge",
- "generatedAt": "2026-09-18T23:34:01",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:36:06",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,30 +9,20 @@
     {
      "name": "n",
      "type": "int",
-     "rawValue": "0"
+     "rawValue": "9"
     }
    ],
-   "expectedRaw": "1"
+   "expectedRaw": "719476260"
   },
   {
    "inputs": [
     {
      "name": "n",
      "type": "int",
-     "rawValue": "-2"
+     "rawValue": "7"
     }
    ],
-   "expectedRaw": "8"
-  },
-  {
-   "inputs": [
-    {
-     "name": "n",
-     "type": "int",
-     "rawValue": "-3"
-    }
-   ],
-   "expectedRaw": "64"
+   "expectedRaw": "2097152"
   },
   {
    "inputs": [
@@ -49,6 +39,16 @@
     {
      "name": "n",
      "type": "int",
+     "rawValue": "8"
+    }
+   ],
+   "expectedRaw": "268435456"
+  },
+  {
+   "inputs": [
+    {
+     "name": "n",
+     "type": "int",
      "rawValue": "2"
     }
    ],
@@ -59,10 +59,10 @@
     {
      "name": "n",
      "type": "int",
-     "rawValue": "-4"
+     "rawValue": "6"
     }
    ],
-   "expectedRaw": "1024"
+   "expectedRaw": "32768"
   }
  ]
 }

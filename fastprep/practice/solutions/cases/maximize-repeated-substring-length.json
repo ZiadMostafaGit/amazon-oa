@@ -1,7 +1,7 @@
 {
  "problemId": "maximize-repeated-substring-length",
- "generatedAt": "2026-11-10T15:26:22",
- "from": "reference solution, verified 2026-11-10T15:25:39",
+ "generatedAt": "2026-11-30T22:35:50",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,7 +9,7 @@
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"a???a\""
+     "rawValue": "\"??eae\""
     }
    ],
    "expectedRaw": "4"
@@ -19,7 +19,17 @@
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"a??\""
+     "rawValue": "\"bedac\""
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"b?debe\""
     }
    ],
    "expectedRaw": "2"
@@ -29,7 +39,17 @@
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"1\""
+     "rawValue": "\"?e?bed\""
+    }
+   ],
+   "expectedRaw": "6"
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"b\""
     }
    ],
    "expectedRaw": "0"
@@ -39,30 +59,10 @@
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"a??aa\""
-    }
-   ],
-   "expectedRaw": "4"
-  },
-  {
-   "inputs": [
-    {
-     "name": "s",
-     "type": "String",
-     "rawValue": "\"dog\""
+     "rawValue": "\"db\""
     }
    ],
    "expectedRaw": "0"
-  },
-  {
-   "inputs": [
-    {
-     "name": "s",
-     "type": "String",
-     "rawValue": "\"aa??a\""
-    }
-   ],
-   "expectedRaw": "4"
   }
  ]
 }

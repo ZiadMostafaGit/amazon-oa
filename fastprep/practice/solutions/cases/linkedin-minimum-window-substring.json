@@ -1,80 +1,20 @@
 {
  "problemId": "linkedin-minimum-window-substring",
- "generatedAt": "2026-09-18T23:33:48",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:49",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 1,
  "cases": [
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"ADOBBECODEBANC\""
+     "rawValue": "\"Ab\""
     },
     {
      "name": "t",
      "type": "String",
-     "rawValue": "\"BC\""
-    }
-   ],
-   "expectedRaw": "\"BEC\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "s",
-     "type": "String",
-     "rawValue": "\"ab\""
-    },
-    {
-     "name": "t",
-     "type": "String",
-     "rawValue": "\"abdcab\""
-    }
-   ],
-   "expectedRaw": "\"\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "s",
-     "type": "String",
-     "rawValue": "\"10\""
-    },
-    {
-     "name": "t",
-     "type": "String",
-     "rawValue": "\"blue\""
-    }
-   ],
-   "expectedRaw": "\"\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "s",
-     "type": "String",
-     "rawValue": "\"DOBECODEBANC\""
-    },
-    {
-     "name": "t",
-     "type": "String",
-     "rawValue": "\"ABBC\""
-    }
-   ],
-   "expectedRaw": "\"BECODEBA\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "s",
-     "type": "String",
-     "rawValue": "\"dog\""
-    },
-    {
-     "name": "t",
-     "type": "String",
-     "rawValue": "\"ab\""
+     "rawValue": "\"dcCcAb\""
     }
    ],
    "expectedRaw": "\"\""
@@ -93,6 +33,66 @@
     }
    ],
    "expectedRaw": "\"BEC\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"Bbbbc\""
+    },
+    {
+     "name": "t",
+     "type": "String",
+     "rawValue": "\"BcACa\""
+    }
+   ],
+   "expectedRaw": "\"\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"B\""
+    },
+    {
+     "name": "t",
+     "type": "String",
+     "rawValue": "\"d\""
+    }
+   ],
+   "expectedRaw": "\"\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"ADOBECODEBANC\""
+    },
+    {
+     "name": "t",
+     "type": "String",
+     "rawValue": "\"aAdBB\""
+    }
+   ],
+   "expectedRaw": "\"\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"BBAb\""
+    },
+    {
+     "name": "t",
+     "type": "String",
+     "rawValue": "\"aA\""
+    }
+   ],
+   "expectedRaw": "\"\""
   }
  ]
 }

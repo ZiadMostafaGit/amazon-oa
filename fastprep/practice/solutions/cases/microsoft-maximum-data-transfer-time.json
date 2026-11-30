@@ -1,28 +1,48 @@
 {
  "problemId": "microsoft-maximum-data-transfer-time",
- "generatedAt": "2026-11-06T15:18:35",
- "from": "reference solution, verified 2026-11-06T15:17:56",
- "rejected": 12,
+ "generatedAt": "2026-11-30T22:35:52",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 74,
  "cases": [
   {
    "inputs": [
     {
      "name": "g_nodes",
      "type": "int",
-     "rawValue": "4"
+     "rawValue": "5"
     },
     {
      "name": "g_from",
      "type": "int[]",
-     "rawValue": "[2]"
+     "rawValue": "[3, 2]"
     },
     {
      "name": "g_to",
      "type": "int[]",
-     "rawValue": "[3, 3, 3]"
+     "rawValue": "[2, 3]"
     }
    ],
    "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "g_nodes",
+     "type": "int",
+     "rawValue": "9"
+    },
+    {
+     "name": "g_from",
+     "type": "int[]",
+     "rawValue": "[1, 6]"
+    },
+    {
+     "name": "g_to",
+     "type": "int[]",
+     "rawValue": "[4, 3]"
+    }
+   ],
+   "expectedRaw": "1"
   },
   {
    "inputs": [
@@ -39,7 +59,7 @@
     {
      "name": "g_to",
      "type": "int[]",
-     "rawValue": "[3, 2, 3, 3]"
+     "rawValue": "[2]"
     }
    ],
    "expectedRaw": "1"
@@ -49,40 +69,20 @@
     {
      "name": "g_nodes",
      "type": "int",
-     "rawValue": "3"
+     "rawValue": "6"
     },
     {
      "name": "g_from",
      "type": "int[]",
-     "rawValue": "[1, 2]"
+     "rawValue": "[3, 5]"
     },
     {
      "name": "g_to",
      "type": "int[]",
-     "rawValue": "[2, 3, 3]"
+     "rawValue": "[3, 1]"
     }
    ],
-   "expectedRaw": "2"
-  },
-  {
-   "inputs": [
-    {
-     "name": "g_nodes",
-     "type": "int",
-     "rawValue": "3"
-    },
-    {
-     "name": "g_from",
-     "type": "int[]",
-     "rawValue": "[-2]"
-    },
-    {
-     "name": "g_to",
-     "type": "int[]",
-     "rawValue": "[3, 2, 0]"
-    }
-   ],
-   "expectedRaw": "0"
+   "expectedRaw": "1"
   },
   {
    "inputs": [
@@ -99,7 +99,7 @@
     {
      "name": "g_to",
      "type": "int[]",
-     "rawValue": "[2]"
+     "rawValue": "[3, 3, 2]"
     }
    ],
    "expectedRaw": "1"
@@ -109,20 +109,20 @@
     {
      "name": "g_nodes",
      "type": "int",
-     "rawValue": "3"
+     "rawValue": "10"
     },
     {
      "name": "g_from",
      "type": "int[]",
-     "rawValue": "[1]"
+     "rawValue": "[10, 2, 8]"
     },
     {
      "name": "g_to",
      "type": "int[]",
-     "rawValue": "[3, 2]"
+     "rawValue": "[10, 3, 8]"
     }
    ],
-   "expectedRaw": "1"
+   "expectedRaw": "0"
   }
  ]
 }

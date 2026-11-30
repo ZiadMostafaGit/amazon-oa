@@ -1,7 +1,7 @@
 {
  "problemId": "grammarly-transactional-key-value-store",
- "generatedAt": "2026-09-18T23:33:44",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:42",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,57 +9,57 @@
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"GET\", \"item\"], [\"BEGIN\"], [\"GET\", \"item\"], [\"COMMIT\"], [\"GET\", \"item\"]]"
+     "rawValue": "[[\"GET\", \"item\"], [\"BEGIN\"], [\"311d\", \"item\"], [\"COMMIT\"], [\"GET\", \"item\"]]"
     }
    ],
-   "expectedRaw": "[\"null\", \"null\", \"true\", \"null\"]"
+   "expectedRaw": "[\"null\", \"true\", \"null\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"SET\", \"draft\", \"9\"], [\"ROLLBACK\"], [\"BEGIN\"], [\"GET\", \"draft\"], [\"GET\", \"draft\"], [\"GET\", \"draft\"], [\"SET\", \"draft\", \"7\"]]"
+     "rawValue": "[[\"SET\", \"balance\", \"10\"], [\"BEGIN\", \"BEGIN\"], [\"ae0a\", \"balance\", \"-5\"], [\"GET\", \"balance\"], [\"ROLLBACK\"], [\"COMMIT\"]]"
     }
    ],
-   "expectedRaw": "[\"false\", \"9\", \"9\", \"9\"]"
+   "expectedRaw": "[\"10\", \"true\", \"false\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"GET\", \"draft\"], [\"GET\", \"draft\"], [\"SET\", \"draft\", \"7\"], [\"GET\", \"draft\"], [\"ROLLBACK\"], [\"BEGIN\"]]"
+     "rawValue": "[[\"SET\", \"balance\", \"10\"], [\"BEGIN\"], [\"SET\", \"balance\", \"-5\"], [\"balance\", \"balance\"], [\"BEGIN\"], [\"COMMIT\"]]"
     }
    ],
-   "expectedRaw": "[\"null\", \"null\", \"7\", \"false\"]"
+   "expectedRaw": "[\"true\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"SET\", \"item\", \"1\"], [\"BEGIN\"], [\"SET\", \"item\", \"2\"], [\"GET\", \"missing\"], [\"GET\", \"item\"], [\"GET\", \"missing\"], [\"COMMIT\"], [\"GET\", \"item\"]]"
+     "rawValue": "[[\"GET\", \"missing\"], [\"BEGIN\"], [\"GET\", \"item\"], [\"GET\", \"item\"], [\"SET\", \"item\", \"2\"], [\"GET\", \"item\"], [\"SET\", \"item\", \"1\"], [\"COMMIT\"]]"
     }
    ],
-   "expectedRaw": "[\"null\", \"2\", \"null\", \"true\", \"2\"]"
+   "expectedRaw": "[\"null\", \"null\", \"null\", \"2\", \"true\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"SET\", \"item\", \"1\"], [\"GET\", \"item\"], [\"SET\", \"item\", \"2\"], [\"item\", \"item\"], [\"GET\", \"missing\"], [\"COMMIT\"], [\"GET\", \"item\"]]"
+     "rawValue": "[[\"1\", \"bb\", \"c\"], [\"c\", \"cd\"], [\"-C\", \"e\", \"A\"]]"
     }
    ],
-   "expectedRaw": "[\"1\", \"null\", \"false\", \"2\"]"
+   "expectedRaw": "[]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[]"
+     "rawValue": "[[\"A\"]]"
     }
    ],
    "expectedRaw": "[]"

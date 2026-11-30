@@ -1,8 +1,8 @@
 {
  "problemId": "nuro-reveal-minesweeper-region",
- "generatedAt": "2026-09-18T23:33:51",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 2,
+ "generatedAt": "2026-11-30T22:35:53",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 4,
  "cases": [
   {
    "inputs": [
@@ -29,27 +29,47 @@
     {
      "name": "board",
      "type": "int[][]",
-     "rawValue": "[[0, 0, -1], [0, 0, -1, 0], [0, 0, -1], [0, 0, 0]]"
+     "rawValue": "[[0, 0, 0], [0, 0, 0]]"
     },
     {
      "name": "startRow",
      "type": "int",
-     "rawValue": "1"
+     "rawValue": "0"
     },
     {
      "name": "startCol",
      "type": "int",
-     "rawValue": "1"
+     "rawValue": "0"
     }
    ],
-   "expectedRaw": "[[0, 0, -1], [0, 3, -1, 0], [0, 0, -1], [0, 0, 0]]"
+   "expectedRaw": "[[-2, -2, -2], [-2, -2, -2]]"
   },
   {
    "inputs": [
     {
      "name": "board",
      "type": "int[][]",
-     "rawValue": "[[0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, -1, 0]]"
+     "rawValue": "[[0, -1], [0, -1], [1, -1], [1, 0]]"
+    },
+    {
+     "name": "startRow",
+     "type": "int",
+     "rawValue": "0"
+    },
+    {
+     "name": "startCol",
+     "type": "int",
+     "rawValue": "0"
+    }
+   ],
+   "expectedRaw": "[[2, -1], [0, -1], [1, -1], [1, 0]]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "board",
+     "type": "int[][]",
+     "rawValue": "[[0, 0, 0, 0], [0, 1, -1, -1], [-1, 0, 1, 0], [0, -1, 0, 1]]"
     },
     {
      "name": "startRow",
@@ -59,37 +79,37 @@
     {
      "name": "startCol",
      "type": "int",
-     "rawValue": "1"
-    }
-   ],
-   "expectedRaw": "[[-2, -2, -2, -2, -2], [-2, -2, -2, -2, -2], [-2, -2, 1, 1, 1], [-2, -2, 1, -1, 0]]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "board",
-     "type": "int[][]",
-     "rawValue": "[]"
-    },
-    {
-     "name": "startRow",
-     "type": "int",
      "rawValue": "2"
-    },
-    {
-     "name": "startCol",
-     "type": "int",
-     "rawValue": "-2"
     }
    ],
-   "expectedRaw": "[]"
+   "expectedRaw": "[[0, 0, 0, 0], [0, 1, -1, -1], [-1, 0, 1, 0], [0, -1, 1, 1]]"
   },
   {
    "inputs": [
     {
      "name": "board",
      "type": "int[][]",
-     "rawValue": "[[0, 0, 0], [0, 0, -1]]"
+     "rawValue": "[[0, -1, 1, 1, 1, -1], [0, 0, 0, -1, 0, 0], [0, -1, 1, 0, 1, 0], [0, 1, -1, 0, 0, 0], [0, 1, 1, -1, 0, 0], [1, 1, 1, 1, 1, 1]]"
+    },
+    {
+     "name": "startRow",
+     "type": "int",
+     "rawValue": "3"
+    },
+    {
+     "name": "startCol",
+     "type": "int",
+     "rawValue": "3"
+    }
+   ],
+   "expectedRaw": "[[0, -1, 1, 1, 1, -1], [0, 0, 0, -1, 0, 0], [0, -1, 1, 0, 1, 0], [0, 1, -1, 2, 0, 0], [0, 1, 1, -1, 0, 0], [1, 1, 1, 1, 1, 1]]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "board",
+     "type": "int[][]",
+     "rawValue": "[[-1, 1]]"
     },
     {
      "name": "startRow",
@@ -99,30 +119,10 @@
     {
      "name": "startCol",
      "type": "int",
-     "rawValue": "1"
-    }
-   ],
-   "expectedRaw": "[[0, 1, 0], [0, 0, -1]]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "board",
-     "type": "int[][]",
-     "rawValue": "[[0, -1, 0], [0, 0, 0], [0, 0, -1], [0, 0, 0]]"
-    },
-    {
-     "name": "startRow",
-     "type": "int",
-     "rawValue": "0"
-    },
-    {
-     "name": "startCol",
-     "type": "int",
      "rawValue": "0"
     }
    ],
-   "expectedRaw": "[[1, -1, 0], [0, 0, 0], [0, 0, -1], [0, 0, 0]]"
+   "expectedRaw": "[[-1, 1]]"
   }
  ]
 }

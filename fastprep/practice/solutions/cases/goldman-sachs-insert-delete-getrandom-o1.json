@@ -1,68 +1,68 @@
 {
  "problemId": "goldman-sachs-insert-delete-getrandom-o1",
- "generatedAt": "2026-09-18T23:33:41",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 2,
+ "generatedAt": "2026-11-30T22:35:39",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 11,
  "cases": [
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"remove 1\"]"
+     "rawValue": "[\"insert 3\", \"insert 3\", \"ae0a\", \"insert 3\", \"getRandom\"]"
     }
    ],
-   "expectedRaw": "[\"false\"]"
+   "expectedRaw": "[\"true\", \"false\", \"3\", \"false\", \"3\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"insert 1\", \"insert 1\", \"remove 1\", \"insert 2\", \"getRandom\"]"
+     "rawValue": "[\"insert 3\", \"Cde33\", \"insert 3\", \"02121\"]"
     }
    ],
-   "expectedRaw": "[\"true\", \"false\", \"true\", \"true\", \"2\"]"
+   "expectedRaw": "[\"true\", \"3\", \"false\", \"3\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"insert 2\", \"remove 1\", \"insert 1\", \"getRandom\", \"insert 1\"]"
+     "rawValue": "[\"insert 3\", \"bC\", \"2Ab\", \"3\"]"
     }
    ],
-   "expectedRaw": "[\"true\", \"false\", \"true\", \"2\", \"false\"]"
+   "expectedRaw": "[\"true\", \"3\", \"3\", \"3\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"remove 4\", \"insert 3\", \"getRandom\"]"
+     "rawValue": "[\"insert 1\", \"insert 1\", \"getRandom\"]"
     }
    ],
-   "expectedRaw": "[\"false\", \"true\", \"3\"]"
+   "expectedRaw": "[\"true\", \"false\", \"1\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"insert 3\", \"remove 4\"]"
+     "rawValue": "[\"insert 3\", \"insert 3\", \"insert 3\", \"getRandom\"]"
     }
    ],
-   "expectedRaw": "[\"true\", \"false\"]"
+   "expectedRaw": "[\"true\", \"false\", \"false\", \"3\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"insert 2\", \"getRandom\"]"
+     "rawValue": "[\"insert 2\", \"AeA1\", \"insert 2\", \"remove 1\", \"getRandom\"]"
     }
    ],
-   "expectedRaw": "[\"true\", \"2\"]"
+   "expectedRaw": "[\"true\", \"2\", \"false\", \"false\", \"2\"]"
   }
  ]
 }

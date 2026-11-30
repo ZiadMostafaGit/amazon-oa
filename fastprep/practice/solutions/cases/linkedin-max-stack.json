@@ -1,25 +1,25 @@
 {
  "problemId": "linkedin-max-stack",
- "generatedAt": "2026-09-18T23:33:48",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 9,
+ "generatedAt": "2026-11-30T22:35:49",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 17,
  "cases": [
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"PUSH 1\", \"PUSH 5\", \"PEEK\", \"POP_MAX\", \"PEEK\", \"PUSH 5\", \"PEEK_MAX\", \"POP\", \"PUSH 1\", \"PEEK\"]"
+     "rawValue": "[\"PUSH 5\", \"PUSH 1\", \"PEEK\", \"PUSH 5\", \"PEEK_MAX\", \"POP_MAX\", \"PEEK\", \"PEEK_MAX\", \"POP\", \"PEEK\"]"
     }
    ],
-   "expectedRaw": "[5, 5, 1, 5, 5, 1]"
+   "expectedRaw": "[1, 5, 5, 1, 5, 1, 5]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"abc\", \"b\", \"dog\"]"
+     "rawValue": "[\"PUSH 1\"]"
     }
    ],
    "expectedRaw": "[]"
@@ -29,40 +29,40 @@
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"blue\"]"
+     "rawValue": "[\"PUSH 2\", \"PUSH 2\", \"PEEK_MAX\"]"
     }
    ],
-   "expectedRaw": "[]"
+   "expectedRaw": "[2]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"x\", \"1\", \"cat\", \"dog\", \"abc\", \"bc\"]"
+     "rawValue": "[\"PUSH 2\", \"PUSH 2\", \"POP_MAX\", \"PUSH 2\", \"PEEK\", \"POP\", \"POP_MAX\"]"
     }
    ],
-   "expectedRaw": "[]"
+   "expectedRaw": "[2, 2, 2, 2]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"PUSH 2\", \"PUSH 2\", \"PUSH 1\", \"PEEK\", \"POP\", \"PUSH 1\"]"
+     "rawValue": "[\"PUSH 5\", \"PUSH 1\", \"PUSH 5\", \"PEEK\", \"POP_MAX\", \"PEEK_MAX\", \"POP\", \"PEEK\", \"POP\"]"
     }
    ],
-   "expectedRaw": "[1, 1]"
+   "expectedRaw": "[5, 5, 5, 1, 5, 5]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"PUSH 2\", \"PUSH 2\", \"PUSH 1\", \"PUSH 1\", \"POP_MAX\", \"PEEK\", \"POP\", \"PEEK_MAX\"]"
+     "rawValue": "[\"PUSH 2\", \"PUSH 2\", \"PUSH 1\", \"PUSH 1\", \"PEEK\", \"POP\", \"PEEK_MAX\"]"
     }
    ],
-   "expectedRaw": "[2, 1, 1, 2]"
+   "expectedRaw": "[1, 1, 2]"
   }
  ]
 }

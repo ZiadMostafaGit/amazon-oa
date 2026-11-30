@@ -1,8 +1,8 @@
 {
  "problemId": "amazon-return-records",
- "generatedAt": "2026-11-30T01:27:12",
- "from": "reference solution, verified 2026-11-30T01:27:10",
- "rejected": 4,
+ "generatedAt": "2026-11-30T22:35:25",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 25,
  "cases": [
   {
    "inputs": [
@@ -19,50 +19,50 @@
     {
      "name": "attempts",
      "type": "String[]",
-     "rawValue": "[\"register user05 qwerty\", \"login user05 qwerty\", \"logout ser05\"]"
+     "rawValue": "[\"login adam 1adam1\", \"logout david\", \"login david davi123\", \"register adam 1Adam1\"]"
     }
    ],
-   "expectedRaw": "[\"Registered Successfully\", \"Logged In Successfully\", \"Logout Unsuccessful\"]"
+   "expectedRaw": "[\"Login Unsuccessful\", \"Logout Unsuccessful\", \"Login Unsuccessful\", \"Registered Successfully\"]"
   },
   {
    "inputs": [
     {
      "name": "attempts",
      "type": "String[]",
-     "rawValue": "[\"login user05 qwerty\", \"register user05 qwerty\", \"login user05 qwerty\", \"logout user05\"]"
+     "rawValue": "[\"register adam 1Adam1\", \"register david david123\", \"logout david\", \"login adam 1adam1\", \"login david david123\"]"
     }
    ],
-   "expectedRaw": "[\"Login Unsuccessful\", \"Registered Successfully\", \"Logged In Successfully\", \"Logged Out Successfully\"]"
+   "expectedRaw": "[\"Registered Successfully\", \"Registered Successfully\", \"Logout Unsuccessful\", \"Login Unsuccessful\", \"Logged In Successfully\"]"
   },
   {
    "inputs": [
     {
      "name": "attempts",
      "type": "String[]",
-     "rawValue": "[\"register david davi123\", \"register adam 1Adam1\", \"login david david123\", \"login adam 1adam1\", \"logout david\"]"
+     "rawValue": "[\"register user05 qwerty\", \"logout user05\"]"
     }
    ],
-   "expectedRaw": "[\"Registered Successfully\", \"Registered Successfully\", \"Login Unsuccessful\", \"Login Unsuccessful\", \"Logout Unsuccessful\"]"
+   "expectedRaw": "[\"Registered Successfully\", \"Logout Unsuccessful\"]"
   },
   {
    "inputs": [
     {
      "name": "attempts",
      "type": "String[]",
-     "rawValue": "[\"logout david\", \"login adam 1adam1\", \"login david david123\", \"register david david123\", \"register adam 1Adam1\"]"
+     "rawValue": "[\"register user05 qwerty\", \"login user05 qwety\", \"logout user05\"]"
     }
    ],
-   "expectedRaw": "[\"Logout Unsuccessful\", \"Login Unsuccessful\", \"Login Unsuccessful\", \"Registered Successfully\", \"Registered Successfully\"]"
+   "expectedRaw": "[\"Registered Successfully\", \"Login Unsuccessful\", \"Logout Unsuccessful\"]"
   },
   {
    "inputs": [
     {
      "name": "attempts",
      "type": "String[]",
-     "rawValue": "[\"register david david123\", \"register adam 1Adam1\", \"login david david123\", \"login adam 1adam1\", \"logout david\", \"login adam 1adam1\"]"
+     "rawValue": "[\"login user05 qwerty\", \"logout user05\"]"
     }
    ],
-   "expectedRaw": "[\"Registered Successfully\", \"Registered Successfully\", \"Logged In Successfully\", \"Login Unsuccessful\", \"Logged Out Successfully\", \"Login Unsuccessful\"]"
+   "expectedRaw": "[\"Login Unsuccessful\", \"Logout Unsuccessful\"]"
   }
  ]
 }

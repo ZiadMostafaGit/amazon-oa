@@ -1,7 +1,7 @@
 {
  "problemId": "meta-minimum-removal-for-balanced-parentheses",
- "generatedAt": "2026-09-18T23:33:49",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:50",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,60 +9,60 @@
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"lee((t(c)o)de)\""
+     "rawValue": "\"((eae\""
     }
    ],
-   "expectedRaw": "\"lee((t(c)o)de)\""
+   "expectedRaw": "\"eae\""
   },
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"lee(t()o)de)\""
+     "rawValue": "\"bedac\""
     }
    ],
-   "expectedRaw": "\"lee(t()o)de\""
+   "expectedRaw": "\"bedac\""
   },
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"))(((\""
+     "rawValue": "\"b()deb\""
     }
    ],
-   "expectedRaw": "\"\""
+   "expectedRaw": "\"b()deb\""
   },
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\")))((\""
+     "rawValue": "\"blue\""
     }
    ],
-   "expectedRaw": "\"\""
+   "expectedRaw": "\"blue\""
   },
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"1\""
+     "rawValue": "\"a\""
     }
    ],
-   "expectedRaw": "\"1\""
+   "expectedRaw": "\"a\""
   },
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"a)b(c)dd\""
+     "rawValue": "\"ad(a\""
     }
    ],
-   "expectedRaw": "\"ab(c)dd\""
+   "expectedRaw": "\"ada\""
   }
  ]
 }

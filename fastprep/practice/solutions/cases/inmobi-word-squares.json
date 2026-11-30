@@ -1,15 +1,15 @@
 {
  "problemId": "inmobi-word-squares",
- "generatedAt": "2026-09-18T23:33:47",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:47",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 1,
  "cases": [
   {
    "inputs": [
     {
      "name": "words",
      "type": "String[]",
-     "rawValue": "[\"leap\", \"lady\"]"
+     "rawValue": "[\"eebc\", \"lady\"]"
     }
    ],
    "expectedRaw": "[]"
@@ -19,7 +19,7 @@
     {
      "name": "words",
      "type": "String[]",
-     "rawValue": "[\"abc\", \"def\", \"def\"]"
+     "rawValue": "[\"cdac\", \"bedac\"]"
     }
    ],
    "expectedRaw": "[]"
@@ -29,7 +29,17 @@
     {
      "name": "words",
      "type": "String[]",
-     "rawValue": "[\"abc\"]"
+     "rawValue": "[\"ed\", \"ab\", \"cedb\"]"
+    }
+   ],
+   "expectedRaw": "[[\"cedb\", \"ed\"]]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "words",
+     "type": "String[]",
+     "rawValue": "[\"db\", \"ae\", \"dbc\"]"
     }
    ],
    "expectedRaw": "[]"
@@ -39,17 +49,7 @@
     {
      "name": "words",
      "type": "String[]",
-     "rawValue": "[\"lady\", \"area\", \"leap\", \"lead\", \"ball\"]"
-    }
-   ],
-   "expectedRaw": "[[\"ball\", \"area\", \"lead\", \"lady\"]]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "words",
-     "type": "String[]",
-     "rawValue": "[\"atal\", \"atan\"]"
+     "rawValue": "[\"bdd\"]"
     }
    ],
    "expectedRaw": "[]"
@@ -59,7 +59,7 @@
     {
      "name": "words",
      "type": "String[]",
-     "rawValue": "[]"
+     "rawValue": "[\"dcea\", \"ac\", \"dbcb\", \"acb\"]"
     }
    ],
    "expectedRaw": "[]"

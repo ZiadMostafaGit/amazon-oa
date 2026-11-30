@@ -1,7 +1,7 @@
 {
  "problemId": "roblox-most-frequent-call-stack-per-thread",
- "generatedAt": "2026-11-10T17:22:21",
- "from": "reference solution, verified 2026-11-10T17:21:53",
+ "generatedAt": "2026-11-30T22:35:58",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,7 +9,7 @@
     {
      "name": "logs",
      "type": "String[]",
-     "rawValue": "[\"t|<- B\"]"
+     "rawValue": "[\"B3-B\"]"
     }
    ],
    "expectedRaw": "[]"
@@ -19,17 +19,7 @@
     {
      "name": "logs",
      "type": "String[]",
-     "rawValue": "[\"worker-2|-> main\", \"worker-1|-> main\", \"worker-2|-> parse\", \"worker-1|-> cache\", \"worker-2|<- parse\", \"worker-2|-> parse\", \"worker-1|-> db\", \"worker-2|<- parse\", \"worker-1|<- db\", \"worker-1|-> cache\", \"worker-2|-> parse\", \"worker-1|<- main\", \"worker-2|-> parse\", \"worker-2|<- main\", \"worker-3|-> run\", \"worker-3|<- run\"]"
-    }
-   ],
-   "expectedRaw": "[\"worker-1|main>cache>db|1\", \"worker-2|main>parse|3\", \"worker-3|run|1\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "logs",
-     "type": "String[]",
-     "rawValue": "[\"ab\", \"0\"]"
+     "rawValue": "[\"2c\", \"c>2-b\", \"a|B\", \"c<B\", \"<b3eB\"]"
     }
    ],
    "expectedRaw": "[]"
@@ -39,30 +29,40 @@
     {
      "name": "logs",
      "type": "String[]",
-     "rawValue": "[\"worker-1|<- db\", \"worker-2|<- parse\", \"worker-3|-> run\", \"worker-1|-> cache\", \"worker-2|<- main\", \"worker-1|<- cache\", \"worker-1|-> main\", \"worker-2|-> main\", \"worker-1|-> cache\", \"worker-2|-> parse\", \"worker-3|<- run\", \"worker-2|-> parse\", \"worker-2|<- parse\", \"worker-1|-> db\", \"worker-2|<- parse\", \"worker-1|<- cache\", \"worker-1|<- main\"]"
+     "rawValue": "[\"abc\", \"0\", \"1\", \"cat\", \"red\"]"
     }
    ],
-   "expectedRaw": "[\"worker-1|main>cache>db|1\", \"worker-2|main>parse>parse|1\", \"worker-3|run|1\"]"
+   "expectedRaw": "[]"
   },
   {
    "inputs": [
     {
      "name": "logs",
      "type": "String[]",
-     "rawValue": "[\"t|-> B\", \"t|<- A\"]"
+     "rawValue": "[\"dog\", \"blue\"]"
     }
    ],
-   "expectedRaw": "[\"t|B|1\"]"
+   "expectedRaw": "[]"
   },
   {
    "inputs": [
     {
      "name": "logs",
      "type": "String[]",
-     "rawValue": "[\"t|<- A\", \"t|-> B\", \"t|<- B\", \"t|-> A\"]"
+     "rawValue": "[\"c|ce\", \"a-2\", \"-B\"]"
     }
    ],
-   "expectedRaw": "[\"t|B|1\"]"
+   "expectedRaw": "[]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "logs",
+     "type": "String[]",
+     "rawValue": "[\"0\", \"10\"]"
+    }
+   ],
+   "expectedRaw": "[]"
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
  "problemId": "goldman-sachs-longest-palindromic-subsequence",
- "generatedAt": "2026-11-06T16:49:23",
- "from": "reference solution, verified 2026-11-06T16:48:47",
+ "generatedAt": "2026-11-30T22:35:39",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,37 +9,7 @@
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"bbbbab\""
-    }
-   ],
-   "expectedRaw": "5"
-  },
-  {
-   "inputs": [
-    {
-     "name": "s",
-     "type": "String",
-     "rawValue": "\"bbbb\""
-    }
-   ],
-   "expectedRaw": "4"
-  },
-  {
-   "inputs": [
-    {
-     "name": "s",
-     "type": "String",
-     "rawValue": "\"1\""
-    }
-   ],
-   "expectedRaw": "1"
-  },
-  {
-   "inputs": [
-    {
-     "name": "s",
-     "type": "String",
-     "rawValue": "\"cbbbd\""
+     "rawValue": "\"eaedb\""
     }
    ],
    "expectedRaw": "3"
@@ -49,20 +19,50 @@
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"bbbaab\""
+     "rawValue": "\"b\""
     }
    ],
-   "expectedRaw": "4"
+   "expectedRaw": "1"
   },
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"dog\""
+     "rawValue": "\"becaea\""
+    }
+   ],
+   "expectedRaw": "3"
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"cbb\""
+    }
+   ],
+   "expectedRaw": "2"
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"adcbe\""
     }
    ],
    "expectedRaw": "1"
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"cdbca\""
+    }
+   ],
+   "expectedRaw": "3"
   }
  ]
 }

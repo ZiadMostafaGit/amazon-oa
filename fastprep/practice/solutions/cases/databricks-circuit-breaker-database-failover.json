@@ -1,8 +1,8 @@
 {
  "problemId": "databricks-circuit-breaker-database-failover",
- "generatedAt": "2026-09-18T23:33:38",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 3,
+ "generatedAt": "2026-11-30T22:35:36",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 6,
  "cases": [
   {
    "inputs": [
@@ -19,50 +19,50 @@
     {
      "name": "outcomes",
      "type": "String[][]",
-     "rawValue": "[[\"FAILURE\", \"FAILURE\", \"FAILURE\"], [\"SUCCESS\", \"SUCCESS\", \"SUCCESS\", \"SUCCESS\"], [\"FAILURE\", \"FAILURE\", \"FAILURE\"], [\"FAILURE\", \"SUCCESS\", \"SUCCESS\"], [\"SUCCESS\", \"SUCCESS\", \"SUCCESS\"], [\"SUCCESS\", \"SUCCESS\", \"SUCCESS\"]]"
+     "rawValue": "[[\"SUCCESS\", \"SUCCESS\", \"SUCCESS\"], [\"SUCCESS\", \"SUCCESS\", \"SUCCESS\"], [\"FAILURE\", \"FAILURE\", \"FAILURE\"], [\"SUCCESS\", \"SUCCESS\", \"SUCCESS\"], [\"FAILURE\", \"FAILURE\", \"FAILURE\"]]"
     }
    ],
-   "expectedRaw": "[\"FAILED\", \"PRIMARY\", \"FAILED\", \"FAILED\", \"FAILED\", \"FAILED\"]"
+   "expectedRaw": "[\"PRIMARY\", \"PRIMARY\", \"FAILED\", \"PRIMARY\", \"FAILED\"]"
   },
   {
    "inputs": [
     {
      "name": "outcomes",
      "type": "String[][]",
-     "rawValue": "[[\"FAILURE\", \"FAILURE\", \"SUCCESS\"], [\"SUCCESS\", \"SUCCESS\", \"SUCCESS\"], [\"FAILURE\", \"FAILURE\", \"SUCCESS\"], [\"FAILURE\", \"SUCCESS\", \"SUCCESS\"], [\"SUCCESS\", \"SUCCESS\", \"SUCCESS\"]]"
+     "rawValue": "[[\"FAILURE\", \"FAILURE\", \"FAILURE\", \"SUCCESS\"], [\"FAILURE\", \"FAILURE\", \"FAILURE\", \"FAILURE\"], [\"SUCCESS\", \"FAILURE\", \"FAILURE\", \"SUCCESS\"], [\"FAILURE\", \"FAILURE\", \"SUCCESS\", \"SUCCESS\"], [\"FAILURE\", \"SUCCESS\", \"FAILURE\", \"SUCCESS\"]]"
     }
    ],
-   "expectedRaw": "[\"REPLICA_2\", \"PRIMARY\", \"REPLICA_2\", \"REPLICA_2\", \"REPLICA_2\"]"
+   "expectedRaw": "[\"FAILED\", \"FAILED\", \"FAILED\", \"FAILED\", \"FAILED\"]"
   },
   {
    "inputs": [
     {
      "name": "outcomes",
      "type": "String[][]",
-     "rawValue": "[[\"SUCCESS\", \"SUCCESS\", \"SUCCESS\"], [\"SUCCESS\", \"SUCCESS\", \"SUCCESS\"], [\"FAILURE\", \"SUCCESS\", \"SUCCESS\"], [\"FAILURE\", \"FAILURE\", \"FAILURE\"]]"
+     "rawValue": "[[\"FAILURE\", \"SUCCESS\", \"SUCCESS\"], [\"FAILURE\", \"FAILURE\", \"SUCCESS\"], [\"SUCCESS\", \"FAILURE\", \"SUCCESS\"]]"
     }
    ],
-   "expectedRaw": "[\"PRIMARY\", \"PRIMARY\", \"REPLICA_1\", \"FAILED\"]"
+   "expectedRaw": "[\"REPLICA_1\", \"REPLICA_2\", \"REPLICA_2\"]"
   },
   {
    "inputs": [
     {
      "name": "outcomes",
      "type": "String[][]",
-     "rawValue": "[[\"1\", \"0\", \"abc\", \"red\"]]"
+     "rawValue": "[[\"SUCCESS\", \"FAILURE\", \"FAILURE\", \"FAILURE\"], [\"SUCCESS\", \"FAILURE\", \"FAILURE\", \"FAILURE\"], [\"SUCCESS\", \"SUCCESS\", \"SUCCESS\", \"SUCCESS\"]]"
     }
    ],
-   "expectedRaw": "[\"FAILED\"]"
+   "expectedRaw": "[\"PRIMARY\", \"PRIMARY\", \"PRIMARY\"]"
   },
   {
    "inputs": [
     {
      "name": "outcomes",
      "type": "String[][]",
-     "rawValue": "[[\"SUCCESS\", \"SUCCESS\", \"SUCCESS\"], [\"FAILURE\", \"FAILURE\", \"FAILURE\"], [\"SUCCESS\"]]"
+     "rawValue": "[[\"SUCCESS\", \"SUCCESS\", \"SUCCESS\"], [\"SUCCESS\", \"SUCCESS\", \"SUCCESS\"], [\"SUCCESS\", \"SUCCESS\", \"SUCCESS\"], [\"FAILURE\", \"SUCCESS\", \"SUCCESS\"], [\"FAILURE\", \"FAILURE\", \"FAILURE\"]]"
     }
    ],
-   "expectedRaw": "[\"PRIMARY\", \"FAILED\", \"PRIMARY\"]"
+   "expectedRaw": "[\"PRIMARY\", \"PRIMARY\", \"PRIMARY\", \"REPLICA_1\", \"FAILED\"]"
   }
  ]
 }

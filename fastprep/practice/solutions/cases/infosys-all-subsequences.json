@@ -1,7 +1,7 @@
 {
  "problemId": "infosys-all-subsequences",
- "generatedAt": "2026-09-18T23:33:46",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:45",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,60 +9,60 @@
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"aabc\""
+     "rawValue": "\"eaedb\""
     }
    ],
-   "expectedRaw": "[\"\", \"a\", \"a\", \"aa\", \"aab\", \"aabc\", \"aac\", \"ab\", \"ab\", \"abc\", \"abc\", \"ac\", \"ac\", \"b\", \"bc\", \"c\"]"
+   "expectedRaw": "[\"\", \"a\", \"ab\", \"ad\", \"adb\", \"ae\", \"aeb\", \"aed\", \"aedb\", \"b\", \"d\", \"db\", \"e\", \"e\", \"ea\", \"eab\", \"ead\", \"eadb\", \"eae\", \"eaeb\", \"eaed\", \"eaedb\", \"eb\", \"eb\", \"ed\", \"ed\", \"edb\", \"edb\", \"ee\", \"eeb\", \"eed\", \"eedb\"]"
   },
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"ac\""
+     "rawValue": "\"b\""
     }
    ],
-   "expectedRaw": "[\"\", \"a\", \"ac\", \"c\"]"
+   "expectedRaw": "[\"\", \"b\"]"
   },
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"1\""
+     "rawValue": "\"a\""
     }
    ],
-   "expectedRaw": "[\"\", \"1\"]"
+   "expectedRaw": "[\"\", \"a\"]"
   },
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"aaa\""
+     "rawValue": "\"adcbe\""
     }
    ],
-   "expectedRaw": "[\"\", \"a\", \"a\", \"a\", \"aa\", \"aa\", \"aa\", \"aaa\"]"
+   "expectedRaw": "[\"\", \"a\", \"ab\", \"abe\", \"ac\", \"acb\", \"acbe\", \"ace\", \"ad\", \"adb\", \"adbe\", \"adc\", \"adcb\", \"adcbe\", \"adce\", \"ade\", \"ae\", \"b\", \"be\", \"c\", \"cb\", \"cbe\", \"ce\", \"d\", \"db\", \"dbe\", \"dc\", \"dcb\", \"dcbe\", \"dce\", \"de\", \"e\"]"
   },
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"abbc\""
+     "rawValue": "\"cdbca\""
     }
    ],
-   "expectedRaw": "[\"\", \"a\", \"ab\", \"ab\", \"abb\", \"abbc\", \"abc\", \"abc\", \"ac\", \"b\", \"b\", \"bb\", \"bbc\", \"bc\", \"bc\", \"c\"]"
+   "expectedRaw": "[\"\", \"a\", \"b\", \"ba\", \"bc\", \"bca\", \"c\", \"c\", \"ca\", \"ca\", \"cb\", \"cba\", \"cbc\", \"cbca\", \"cc\", \"cca\", \"cd\", \"cda\", \"cdb\", \"cdba\", \"cdbc\", \"cdbca\", \"cdc\", \"cdca\", \"d\", \"da\", \"db\", \"dba\", \"dbc\", \"dbca\", \"dc\", \"dca\"]"
   },
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"dog\""
+     "rawValue": "\"x\""
     }
    ],
-   "expectedRaw": "[\"\", \"d\", \"dg\", \"do\", \"dog\", \"g\", \"o\", \"og\"]"
+   "expectedRaw": "[\"\", \"x\"]"
   }
  ]
 }

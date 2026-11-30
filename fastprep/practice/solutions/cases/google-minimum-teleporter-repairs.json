@@ -1,8 +1,8 @@
 {
  "problemId": "google-minimum-teleporter-repairs",
- "generatedAt": "2026-11-06T16:49:24",
- "from": "reference solution, verified 2026-11-06T16:48:47",
- "rejected": 36,
+ "generatedAt": "2026-11-30T22:35:41",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 21,
  "cases": [
   {
    "inputs": [
@@ -39,12 +39,132 @@
     {
      "name": "n",
      "type": "int",
+     "rawValue": "7"
+    },
+    {
+     "name": "connections",
+     "type": "int[][]",
+     "rawValue": "[[0, 1], [0, 2], [1, 2], [1, 5], [2, 3], [2, 4], [2, 5], [4, 4], [3, 6], [5, 6]]"
+    },
+    {
+     "name": "broken",
+     "type": "int[]",
+     "rawValue": "[5, 5]"
+    },
+    {
+     "name": "source",
+     "type": "int",
+     "rawValue": "2"
+    },
+    {
+     "name": "destination",
+     "type": "int",
+     "rawValue": "6"
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "n",
+     "type": "int",
+     "rawValue": "12"
+    },
+    {
+     "name": "connections",
+     "type": "int[][]",
+     "rawValue": "[[1, 1], [0, 1]]"
+    },
+    {
+     "name": "broken",
+     "type": "int[]",
+     "rawValue": "[]"
+    },
+    {
+     "name": "source",
+     "type": "int",
+     "rawValue": "2"
+    },
+    {
+     "name": "destination",
+     "type": "int",
+     "rawValue": "2"
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "n",
+     "type": "int",
+     "rawValue": "13"
+    },
+    {
+     "name": "connections",
+     "type": "int[][]",
+     "rawValue": "[[2, 5], [1, 2], [5, 6], [3, 6], [0, 2], [0, 3], [2, 4], [0, 1], [1, 5]]"
+    },
+    {
+     "name": "broken",
+     "type": "int[]",
+     "rawValue": "[2]"
+    },
+    {
+     "name": "source",
+     "type": "int",
+     "rawValue": "3"
+    },
+    {
+     "name": "destination",
+     "type": "int",
+     "rawValue": "2"
+    }
+   ],
+   "expectedRaw": "-1"
+  },
+  {
+   "inputs": [
+    {
+     "name": "n",
+     "type": "int",
      "rawValue": "2"
     },
     {
      "name": "connections",
      "type": "int[][]",
-     "rawValue": "[[0, 1], [0, 1]]"
+     "rawValue": "[[6, 2, 5]]"
+    },
+    {
+     "name": "broken",
+     "type": "int[]",
+     "rawValue": "[10]"
+    },
+    {
+     "name": "source",
+     "type": "int",
+     "rawValue": "1"
+    },
+    {
+     "name": "destination",
+     "type": "int",
+     "rawValue": "1"
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "n",
+     "type": "int",
+     "rawValue": "6"
+    },
+    {
+     "name": "connections",
+     "type": "int[][]",
+     "rawValue": "[[0, 1]]"
     },
     {
      "name": "broken",
@@ -63,126 +183,6 @@
     }
    ],
    "expectedRaw": "-1"
-  },
-  {
-   "inputs": [
-    {
-     "name": "n",
-     "type": "int",
-     "rawValue": "2"
-    },
-    {
-     "name": "connections",
-     "type": "int[][]",
-     "rawValue": "[[0, 1], [0, 1]]"
-    },
-    {
-     "name": "broken",
-     "type": "int[]",
-     "rawValue": "[]"
-    },
-    {
-     "name": "source",
-     "type": "int",
-     "rawValue": "1"
-    },
-    {
-     "name": "destination",
-     "type": "int",
-     "rawValue": "-1"
-    }
-   ],
-   "expectedRaw": "0"
-  },
-  {
-   "inputs": [
-    {
-     "name": "n",
-     "type": "int",
-     "rawValue": "7"
-    },
-    {
-     "name": "connections",
-     "type": "int[][]",
-     "rawValue": "[[0, 1], [0, 2], [0, 3], [1, 2], [1, 5], [2, 3], [2, 4], [2, 5], [3, 4], [3, 6], [5, 6], [2, 5], [2, 3]]"
-    },
-    {
-     "name": "broken",
-     "type": "int[]",
-     "rawValue": "[0, 0]"
-    },
-    {
-     "name": "source",
-     "type": "int",
-     "rawValue": "1"
-    },
-    {
-     "name": "destination",
-     "type": "int",
-     "rawValue": "6"
-    }
-   ],
-   "expectedRaw": "0"
-  },
-  {
-   "inputs": [
-    {
-     "name": "n",
-     "type": "int",
-     "rawValue": "2"
-    },
-    {
-     "name": "connections",
-     "type": "int[][]",
-     "rawValue": "[[0, 1]]"
-    },
-    {
-     "name": "broken",
-     "type": "int[]",
-     "rawValue": "[]"
-    },
-    {
-     "name": "source",
-     "type": "int",
-     "rawValue": "0"
-    },
-    {
-     "name": "destination",
-     "type": "int",
-     "rawValue": "1"
-    }
-   ],
-   "expectedRaw": "0"
-  },
-  {
-   "inputs": [
-    {
-     "name": "n",
-     "type": "int",
-     "rawValue": "-2"
-    },
-    {
-     "name": "connections",
-     "type": "int[][]",
-     "rawValue": "[[0, 1], [0, 1], [0, 1], [0, 1]]"
-    },
-    {
-     "name": "broken",
-     "type": "int[]",
-     "rawValue": "[]"
-    },
-    {
-     "name": "source",
-     "type": "int",
-     "rawValue": "0"
-    },
-    {
-     "name": "destination",
-     "type": "int",
-     "rawValue": "0"
-    }
-   ],
-   "expectedRaw": "0"
   }
  ]
 }

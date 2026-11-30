@@ -1,18 +1,68 @@
 {
  "problemId": "airbnb-print-sentences-as-table",
- "generatedAt": "2026-09-18T23:33:28",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 16,
+ "generatedAt": "2026-11-30T22:35:18",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 53,
  "cases": [
   {
    "inputs": [
     {
      "name": "input",
      "type": "String",
-     "rawValue": "\"3 5\\nHello world\\nHow are you today\\nBye\""
+     "rawValue": "\"\\n\""
     }
    ],
-   "expectedRaw": "[\"+-------+\", \"| Hello world |\", \"+-------+\", \"| How are you today |\", \"+-------+\", \"| Bye   |\", \"+-------+\"]"
+   "expectedRaw": "[]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "input",
+     "type": "String",
+     "rawValue": "\"\\necCa\""
+    }
+   ],
+   "expectedRaw": "[]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "input",
+     "type": "String",
+     "rawValue": "\"\\nb\""
+    }
+   ],
+   "expectedRaw": "[]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "input",
+     "type": "String",
+     "rawValue": "\"\\nb2\""
+    }
+   ],
+   "expectedRaw": "[]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "input",
+     "type": "String",
+     "rawValue": "\"\\n\\nbA\""
+    }
+   ],
+   "expectedRaw": "[]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "input",
+     "type": "String",
+     "rawValue": "\"\\nCC23\""
+    }
+   ],
+   "expectedRaw": "[]"
   }
  ]
 }

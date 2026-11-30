@@ -1,8 +1,8 @@
 {
  "problemId": "amazon-is-regex-matching",
- "generatedAt": "2026-09-18T23:33:30",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:22",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 3,
  "cases": [
   {
    "inputs": [
@@ -24,51 +24,6 @@
     {
      "name": "regex",
      "type": "String",
-     "rawValue": "\"bc\""
-    },
-    {
-     "name": "arr",
-     "type": "String[]",
-     "rawValue": "[\"yz\", \"dog\", \"blue\", \"0\", \"dog\"]"
-    }
-   ],
-   "expectedRaw": "[\"NO\", \"NO\", \"NO\", \"NO\", \"NO\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "regex",
-     "type": "String",
-     "rawValue": "\"abeee\""
-    },
-    {
-     "name": "arr",
-     "type": "String[]",
-     "rawValue": "[\"code\", \"code\", \"abeee\"]"
-    }
-   ],
-   "expectedRaw": "[\"NO\", \"NO\", \"YES\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "regex",
-     "type": "String",
-     "rawValue": "\"b\""
-    },
-    {
-     "name": "arr",
-     "type": "String[]",
-     "rawValue": "[\"cat\", \"blue\"]"
-    }
-   ],
-   "expectedRaw": "[\"NO\", \"NO\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "regex",
-     "type": "String",
      "rawValue": "\"..()*e*\""
     },
     {
@@ -84,15 +39,60 @@
     {
      "name": "regex",
      "type": "String",
-     "rawValue": "\"dog\""
+     "rawValue": "\"abeee\""
     },
     {
      "name": "arr",
      "type": "String[]",
-     "rawValue": "[]"
+     "rawValue": "[\"abeee\", \"abeee\", \"cd\"]"
     }
    ],
-   "expectedRaw": "[]"
+   "expectedRaw": "[\"YES\", \"YES\", \"NO\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "regex",
+     "type": "String",
+     "rawValue": "\"*bbbc\""
+    },
+    {
+     "name": "arr",
+     "type": "String[]",
+     "rawValue": "[\"dbcda\"]"
+    }
+   ],
+   "expectedRaw": "[\"NO\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "regex",
+     "type": "String",
+     "rawValue": "\"*c\""
+    },
+    {
+     "name": "arr",
+     "type": "String[]",
+     "rawValue": "[\"dbc\", \"c\"]"
+    }
+   ],
+   "expectedRaw": "[\"NO\", \"NO\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "regex",
+     "type": "String",
+     "rawValue": "\"code\""
+    },
+    {
+     "name": "arr",
+     "type": "String[]",
+     "rawValue": "[\"code\", \"cd\", \"abeee\", \"cd\"]"
+    }
+   ],
+   "expectedRaw": "[\"YES\", \"NO\", \"NO\", \"NO\"]"
   }
  ]
 }

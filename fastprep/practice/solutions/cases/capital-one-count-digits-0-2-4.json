@@ -1,7 +1,7 @@
 {
  "problemId": "capital-one-count-digits-0-2-4",
- "generatedAt": "2026-09-18T23:33:36",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:33",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,30 +9,50 @@
     {
      "name": "n",
      "type": "int",
-     "rawValue": "11"
+     "rawValue": "17"
     }
    ],
-   "expectedRaw": "4"
+   "expectedRaw": "6"
   },
   {
    "inputs": [
     {
      "name": "n",
      "type": "int",
-     "rawValue": "0"
+     "rawValue": "6"
     }
    ],
-   "expectedRaw": "1"
+   "expectedRaw": "3"
   },
   {
    "inputs": [
     {
      "name": "n",
      "type": "int",
-     "rawValue": "-2"
+     "rawValue": "14"
     }
    ],
-   "expectedRaw": "0"
+   "expectedRaw": "6"
+  },
+  {
+   "inputs": [
+    {
+     "name": "n",
+     "type": "int",
+     "rawValue": "18"
+    }
+   ],
+   "expectedRaw": "6"
+  },
+  {
+   "inputs": [
+    {
+     "name": "n",
+     "type": "int",
+     "rawValue": "9"
+    }
+   ],
+   "expectedRaw": "3"
   },
   {
    "inputs": [
@@ -43,26 +63,6 @@
     }
    ],
    "expectedRaw": "2"
-  },
-  {
-   "inputs": [
-    {
-     "name": "n",
-     "type": "int",
-     "rawValue": "-10"
-    }
-   ],
-   "expectedRaw": "0"
-  },
-  {
-   "inputs": [
-    {
-     "name": "n",
-     "type": "int",
-     "rawValue": "1"
-    }
-   ],
-   "expectedRaw": "1"
   }
  ]
 }

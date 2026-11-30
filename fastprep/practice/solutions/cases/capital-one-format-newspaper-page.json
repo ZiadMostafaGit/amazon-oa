@@ -1,15 +1,75 @@
 {
  "problemId": "capital-one-format-newspaper-page",
- "generatedAt": "2026-09-18T23:33:36",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:33",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 24,
  "cases": [
   {
    "inputs": [
     {
      "name": "paragraphs",
      "type": "String[][]",
-     "rawValue": "[[\"jumps\", \"The\", \"it\", \"over\"], [\"jumps\", \"over\", \"it\"]]"
+     "rawValue": "[[\"aC\", \"e\", \"bAb\"], [\"Aa\"], [\"AA\"]]"
+    },
+    {
+     "name": "aligns",
+     "type": "String[]",
+     "rawValue": "[\"CB\", \"CB\", \"AC\"]"
+    },
+    {
+     "name": "width",
+     "type": "int",
+     "rawValue": "4"
+    }
+   ],
+   "expectedRaw": "[\"aC e\", \"bAb \", \"Aa  \", \"AA  \"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "paragraphs",
+     "type": "String[][]",
+     "rawValue": "[[\"jumps\", \"over\", \"it\"], [\"The\", \"quick\", \"brown\", \"fox\"]]"
+    },
+    {
+     "name": "aligns",
+     "type": "String[]",
+     "rawValue": "[\"RIGHT\", \"LEFT\"]"
+    },
+    {
+     "name": "width",
+     "type": "int",
+     "rawValue": "4"
+    }
+   ],
+   "expectedRaw": "[\"jumps\", \"over\", \"  it\", \"The \", \"quick\", \"brown\", \"fox \"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "paragraphs",
+     "type": "String[][]",
+     "rawValue": "[[\"BcaAA\", \"Be\", \"ccaa\"], [\"e\", \"Cca\"]]"
+    },
+    {
+     "name": "aligns",
+     "type": "String[]",
+     "rawValue": "[\"CBC\", \"ABA\"]"
+    },
+    {
+     "name": "width",
+     "type": "int",
+     "rawValue": "2"
+    }
+   ],
+   "expectedRaw": "[\"BcaAA\", \"Be\", \"ccaa\", \"e \", \"Cca\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "paragraphs",
+     "type": "String[][]",
+     "rawValue": "[[\"The\", \"quick\", \"dCbeBd\", \"fox\"]]"
     },
     {
      "name": "aligns",
@@ -19,110 +79,50 @@
     {
      "name": "width",
      "type": "int",
-     "rawValue": "0"
+     "rawValue": "7"
     }
    ],
-   "expectedRaw": "[\"jumps\", \"The\", \"it\", \"over\", \"jumps\", \"over\", \"it\"]"
+   "expectedRaw": "[\"    The\", \"  quick\", \" dCbeBd\", \"    fox\"]"
   },
   {
    "inputs": [
     {
      "name": "paragraphs",
      "type": "String[][]",
-     "rawValue": "[[\"jumps\", \"over\", \"it\"], [\"jumps\", \"over\", \"it\"]]"
+     "rawValue": "[[\"d\"]]"
     },
     {
      "name": "aligns",
      "type": "String[]",
-     "rawValue": "[\"LEFT\", \"LEFT\", \"RIGHT\"]"
+     "rawValue": "[\"C\"]"
     },
     {
      "name": "width",
      "type": "int",
-     "rawValue": "10"
+     "rawValue": "7"
     }
    ],
-   "expectedRaw": "[\"jumps over\", \"it        \", \"jumps over\", \"it        \"]"
+   "expectedRaw": "[\"d      \"]"
   },
   {
    "inputs": [
     {
      "name": "paragraphs",
      "type": "String[][]",
-     "rawValue": "[[\"blue\", \"abc\", \"a\", \"ab\"]]"
+     "rawValue": "[[\"The\", \"quick\", \"brown\", \"fox\"], [\"The\", \"quick\", \"brown\", \"fox\"]]"
     },
     {
      "name": "aligns",
      "type": "String[]",
-     "rawValue": "[]"
+     "rawValue": "[\"LEFT\", \"RIGHT\"]"
     },
     {
      "name": "width",
      "type": "int",
-     "rawValue": "-4"
+     "rawValue": "4"
     }
    ],
-   "expectedRaw": "[\"blue\", \"abc\", \"a\", \"ab\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "paragraphs",
-     "type": "String[][]",
-     "rawValue": "[[\"fox\", \"The\", \"quick\", \"brown\", \"fox\"], [\"jumps\", \"over\", \"it\"]]"
-    },
-    {
-     "name": "aligns",
-     "type": "String[]",
-     "rawValue": "[\"LEFT\", \"LEFT\"]"
-    },
-    {
-     "name": "width",
-     "type": "int",
-     "rawValue": "10"
-    }
-   ],
-   "expectedRaw": "[\"fox The   \", \"quick     \", \"brown fox \", \"jumps over\", \"it        \"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "paragraphs",
-     "type": "String[][]",
-     "rawValue": "[[\"jumps\", \"over\"], [\"The\", \"quick\", \"brown\", \"fox\"]]"
-    },
-    {
-     "name": "aligns",
-     "type": "String[]",
-     "rawValue": "[\"RIGHT\", \"RIGHT\"]"
-    },
-    {
-     "name": "width",
-     "type": "int",
-     "rawValue": "10"
-    }
-   ],
-   "expectedRaw": "[\"jumps over\", \" The quick\", \" brown fox\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "paragraphs",
-     "type": "String[][]",
-     "rawValue": "[[\"brown\", \"fox\", \"quick\"], [\"jumps\", \"over\", \"it\"]]"
-    },
-    {
-     "name": "aligns",
-     "type": "String[]",
-     "rawValue": "[\"LEFT\", \"LEFT\"]"
-    },
-    {
-     "name": "width",
-     "type": "int",
-     "rawValue": "10"
-    }
-   ],
-   "expectedRaw": "[\"brown fox \", \"quick     \", \"jumps over\", \"it        \"]"
+   "expectedRaw": "[\"The \", \"quick\", \"brown\", \"fox \", \" The\", \"quick\", \"brown\", \" fox\"]"
   }
  ]
 }

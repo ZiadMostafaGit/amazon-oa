@@ -1,0 +1,68 @@
+{
+ "problemId": "google-binary-tree-root-to-leaf-paths",
+ "generatedAt": "2026-11-30T22:35:40",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 0,
+ "cases": [
+  {
+   "inputs": [
+    {
+     "name": "root",
+     "type": "TreeNode",
+     "rawValue": "[]"
+    }
+   ],
+   "expectedRaw": "[]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "root",
+     "type": "TreeNode",
+     "rawValue": "[-2]"
+    }
+   ],
+   "expectedRaw": "[\"-2\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "root",
+     "type": "TreeNode",
+     "rawValue": "[2, -1, 0, null, 0]"
+    }
+   ],
+   "expectedRaw": "[\"2->-1->0\", \"2->0\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "root",
+     "type": "TreeNode",
+     "rawValue": "[2]"
+    }
+   ],
+   "expectedRaw": "[\"2\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "root",
+     "type": "TreeNode",
+     "rawValue": "[-4, null, -2]"
+    }
+   ],
+   "expectedRaw": "[\"-4->-2\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "root",
+     "type": "TreeNode",
+     "rawValue": "[0]"
+    }
+   ],
+   "expectedRaw": "[\"0\"]"
+  }
+ ]
+}

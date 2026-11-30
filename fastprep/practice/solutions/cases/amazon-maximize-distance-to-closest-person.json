@@ -1,7 +1,7 @@
 {
  "problemId": "amazon-maximize-distance-to-closest-person",
- "generatedAt": "2026-11-30T01:14:48",
- "from": "reference solution, verified 2026-11-30T01:14:03",
+ "generatedAt": "2026-11-30T22:35:23",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,47 +9,7 @@
     {
      "name": "seats",
      "type": "int[]",
-     "rawValue": "[0, 0, 1]"
-    }
-   ],
-   "expectedRaw": "0"
-  },
-  {
-   "inputs": [
-    {
-     "name": "seats",
-     "type": "int[]",
-     "rawValue": "[0, 1, 0, 1, 1, 1, 0]"
-    }
-   ],
-   "expectedRaw": "0"
-  },
-  {
-   "inputs": [
-    {
-     "name": "seats",
-     "type": "int[]",
-     "rawValue": "[0, 0, 0, 1, 1]"
-    }
-   ],
-   "expectedRaw": "0"
-  },
-  {
-   "inputs": [
-    {
-     "name": "seats",
-     "type": "int[]",
-     "rawValue": "[1, 0, 0, -1]"
-    }
-   ],
-   "expectedRaw": "2"
-  },
-  {
-   "inputs": [
-    {
-     "name": "seats",
-     "type": "int[]",
-     "rawValue": "[1, 0, 0, 1]"
+     "rawValue": "[1, 0, 1]"
     }
    ],
    "expectedRaw": "1"
@@ -59,7 +19,47 @@
     {
      "name": "seats",
      "type": "int[]",
-     "rawValue": "[0, 1, 0, 1]"
+     "rawValue": "[1, 1, 0, 0, 0, 1]"
+    }
+   ],
+   "expectedRaw": "3"
+  },
+  {
+   "inputs": [
+    {
+     "name": "seats",
+     "type": "int[]",
+     "rawValue": "[0, 1, 0, 0, 0, 0]"
+    }
+   ],
+   "expectedRaw": "5"
+  },
+  {
+   "inputs": [
+    {
+     "name": "seats",
+     "type": "int[]",
+     "rawValue": "[1, 0, 1, 0]"
+    }
+   ],
+   "expectedRaw": "1"
+  },
+  {
+   "inputs": [
+    {
+     "name": "seats",
+     "type": "int[]",
+     "rawValue": "[0, 1, 1]"
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "seats",
+     "type": "int[]",
+     "rawValue": "[0, 0, 0, 1]"
     }
    ],
    "expectedRaw": "0"

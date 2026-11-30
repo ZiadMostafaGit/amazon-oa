@@ -1,7 +1,7 @@
 {
  "problemId": "odoo-html-elements-single-tag-correction",
- "generatedAt": "2026-09-18T23:33:52",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:54",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,17 +9,7 @@
     {
      "name": "str",
      "type": "String",
-     "rawValue": "\"<div><i>>hello</i>world</b>\""
-    }
-   ],
-   "expectedRaw": "\"div\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "str",
-     "type": "String",
-     "rawValue": "\"<div><b><p>hello world</></b></div>\""
+     "rawValue": "\"b<d/d\""
     }
    ],
    "expectedRaw": "\"true\""
@@ -29,7 +19,7 @@
     {
      "name": "str",
      "type": "String",
-     "rawValue": "\"1\""
+     "rawValue": "\">b\""
     }
    ],
    "expectedRaw": "\"true\""
@@ -39,17 +29,7 @@
     {
      "name": "str",
      "type": "String",
-     "rawValue": "\"<div>abc</div><p><em><i>test test tesst</b></em></p>\""
-    }
-   ],
-   "expectedRaw": "\"i\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "str",
-     "type": "String",
-     "rawValue": "\"<div><b><p>hello world</p>></b></div>\""
+     "rawValue": "\"/b/bce\""
     }
    ],
    "expectedRaw": "\"true\""
@@ -59,7 +39,27 @@
     {
      "name": "str",
      "type": "String",
-     "rawValue": "\"<div><b><p>hello world<//p></b></div>\""
+     "rawValue": "\"/c>\""
+    }
+   ],
+   "expectedRaw": "\"true\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "str",
+     "type": "String",
+     "rawValue": "\"cat\""
+    }
+   ],
+   "expectedRaw": "\"true\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "str",
+     "type": "String",
+     "rawValue": "\"abc\""
     }
    ],
    "expectedRaw": "\"true\""

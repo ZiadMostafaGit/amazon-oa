@@ -1,128 +1,128 @@
 {
  "problemId": "spacex-timestamped-telemetry-differences",
- "generatedAt": "2026-09-18T23:33:57",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 6,
+ "generatedAt": "2026-11-30T22:36:00",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 105,
  "cases": [
   {
    "inputs": [
     {
      "name": "timestamps",
      "type": "int[]",
-     "rawValue": "[30, 30]"
+     "rawValue": "[10, 30, 30]"
     },
     {
      "name": "leftValues",
      "type": "int[]",
-     "rawValue": "[7, 7, 9, 4]"
+     "rawValue": "[7, 4, 9]"
     },
     {
      "name": "rightValues",
      "type": "int[]",
-     "rawValue": "[2, 6, 3, 6, 6]"
+     "rawValue": "[3, 6, 3]"
     }
    ],
-   "expectedRaw": "[[30, 5], [30, 1]]"
+   "expectedRaw": "[[10, 4], [30, -2], [30, 6]]"
   },
   {
    "inputs": [
     {
      "name": "timestamps",
-     "type": "int[]",
-     "rawValue": "[3]"
-    },
-    {
-     "name": "leftValues",
-     "type": "int[]",
-     "rawValue": "[-3, -3]"
-    },
-    {
-     "name": "rightValues",
-     "type": "int[]",
-     "rawValue": "[-4]"
-    }
-   ],
-   "expectedRaw": "[[3, 1]]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "timestamps",
-     "type": "int[]",
-     "rawValue": "[1]"
-    },
-    {
-     "name": "leftValues",
-     "type": "int[]",
-     "rawValue": "[8, 5, 6]"
-    },
-    {
-     "name": "rightValues",
-     "type": "int[]",
-     "rawValue": "[5, 0, 5, 9]"
-    }
-   ],
-   "expectedRaw": "[[1, 3]]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "timestamps",
-     "type": "int[]",
-     "rawValue": "[10, 20]"
-    },
-    {
-     "name": "leftValues",
-     "type": "int[]",
-     "rawValue": "[7, -4, 9]"
-    },
-    {
-     "name": "rightValues",
-     "type": "int[]",
-     "rawValue": "[2, 6, 6, 3]"
-    }
-   ],
-   "expectedRaw": "[[10, 5], [20, -10]]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "timestamps",
-     "type": "int[]",
-     "rawValue": "[7]"
-    },
-    {
-     "name": "leftValues",
-     "type": "int[]",
-     "rawValue": "[-3, -3]"
-    },
-    {
-     "name": "rightValues",
-     "type": "int[]",
-     "rawValue": "[4, 4]"
-    }
-   ],
-   "expectedRaw": "[[7, -7]]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "timestamps",
-     "type": "int[]",
-     "rawValue": "[1]"
-    },
-    {
-     "name": "leftValues",
-     "type": "int[]",
-     "rawValue": "[6, 11, -5]"
-    },
-    {
-     "name": "rightValues",
      "type": "int[]",
      "rawValue": "[9]"
+    },
+    {
+     "name": "leftValues",
+     "type": "int[]",
+     "rawValue": "[4]"
+    },
+    {
+     "name": "rightValues",
+     "type": "int[]",
+     "rawValue": "[10]"
     }
    ],
-   "expectedRaw": "[[1, -3]]"
+   "expectedRaw": "[[9, -6]]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "timestamps",
+     "type": "int[]",
+     "rawValue": "[10, 20, 20, 30]"
+    },
+    {
+     "name": "leftValues",
+     "type": "int[]",
+     "rawValue": "[-1, 4, 4, 9]"
+    },
+    {
+     "name": "rightValues",
+     "type": "int[]",
+     "rawValue": "[2, 6, 3, 3]"
+    }
+   ],
+   "expectedRaw": "[[10, -3], [20, -2], [20, 1], [30, 6]]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "timestamps",
+     "type": "int[]",
+     "rawValue": "[10, 20, 30]"
+    },
+    {
+     "name": "leftValues",
+     "type": "int[]",
+     "rawValue": "[7, 4, 0]"
+    },
+    {
+     "name": "rightValues",
+     "type": "int[]",
+     "rawValue": "[3, 6, 2]"
+    }
+   ],
+   "expectedRaw": "[[10, 4], [20, -2], [30, -2]]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "timestamps",
+     "type": "int[]",
+     "rawValue": "[4, 6, 12, 19]"
+    },
+    {
+     "name": "leftValues",
+     "type": "int[]",
+     "rawValue": "[2, 14, 2, 0]"
+    },
+    {
+     "name": "rightValues",
+     "type": "int[]",
+     "rawValue": "[13, 3, 6, 3]"
+    }
+   ],
+   "expectedRaw": "[[4, -11], [6, 11], [12, -4], [19, -3]]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "timestamps",
+     "type": "int[]",
+     "rawValue": "[2, 9]"
+    },
+    {
+     "name": "leftValues",
+     "type": "int[]",
+     "rawValue": "[5, 8]"
+    },
+    {
+     "name": "rightValues",
+     "type": "int[]",
+     "rawValue": "[5, 9]"
+    }
+   ],
+   "expectedRaw": "[[2, 0], [9, -1]]"
   }
  ]
 }

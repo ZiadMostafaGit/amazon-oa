@@ -1,8 +1,8 @@
 {
  "problemId": "amazon-next-palindromic-time",
- "generatedAt": "2026-09-18T23:33:31",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 4,
+ "generatedAt": "2026-11-30T22:35:24",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 17,
  "cases": [
   {
    "inputs": [
@@ -19,50 +19,50 @@
     {
      "name": "time",
      "type": "String",
-     "rawValue": "\"12:1\""
-    }
-   ],
-   "expectedRaw": "\"12:21\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "time",
-     "type": "String",
-     "rawValue": "\"12:211\""
-    }
-   ],
-   "expectedRaw": "\"15:51\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "time",
-     "type": "String",
-     "rawValue": "\"12:221\""
-    }
-   ],
-   "expectedRaw": "\"15:51\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "time",
-     "type": "String",
-     "rawValue": "\"112:21\""
-    }
-   ],
-   "expectedRaw": "\"20:02\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "time",
-     "type": "String",
-     "rawValue": "\"2:21\""
+     "rawValue": "\"3:1\""
     }
    ],
    "expectedRaw": "\"03:30\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "time",
+     "type": "String",
+     "rawValue": "\"21:31\""
+    }
+   ],
+   "expectedRaw": "\"22:22\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "time",
+     "type": "String",
+     "rawValue": "\"33:122\""
+    }
+   ],
+   "expectedRaw": "\"11:11\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "time",
+     "type": "String",
+     "rawValue": "\"0111:0\""
+    }
+   ],
+   "expectedRaw": "\"15:51\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "time",
+     "type": "String",
+     "rawValue": "\"1:21\""
+    }
+   ],
+   "expectedRaw": "\"02:20\""
   }
  ]
 }

@@ -1,8 +1,8 @@
 {
  "problemId": "salesforce-maximal-square",
- "generatedAt": "2026-09-18T23:33:56",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 2,
+ "generatedAt": "2026-11-30T22:35:59",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 1,
  "cases": [
   {
    "inputs": [
@@ -19,17 +19,7 @@
     {
      "name": "matrix",
      "type": "char[][]",
-     "rawValue": "[[\"0\"], [\"0\"], [\"0\"]]"
-    }
-   ],
-   "expectedRaw": "0"
-  },
-  {
-   "inputs": [
-    {
-     "name": "matrix",
-     "type": "char[][]",
-     "rawValue": "[[\"1\", \"0\"]]"
+     "rawValue": "[[\"1\"]]"
     }
    ],
    "expectedRaw": "1"
@@ -39,30 +29,40 @@
     {
      "name": "matrix",
      "type": "char[][]",
-     "rawValue": "[[\"0\", \"b\", \"b\", \"b\"]]"
+     "rawValue": "[[\"1\", \"0\"], [\"0\", \"0\"], [\"0\", \"0\"], [\"0\", \"1\"], [\"1\", \"0\"], [\"1\", \"0\"]]"
     }
    ],
-   "expectedRaw": "0"
+   "expectedRaw": "1"
   },
   {
    "inputs": [
     {
      "name": "matrix",
      "type": "char[][]",
-     "rawValue": "[[\"1\", \"0\", \"1\", \"0\", \"0\"], [\"1\", \"1\", \"1\", \"1\", \"1\"], [\"1\", \"0\", \"1\", \"1\", \"1\"], [\"1\", \"1\", \"1\", \"1\", \"1\"], [\"1\", \"0\", \"0\", \"1\", \"0\"]]"
+     "rawValue": "[[\"1\"], [\"1\"], [\"0\"], [\"1\"], [\"0\"]]"
     }
    ],
-   "expectedRaw": "9"
+   "expectedRaw": "1"
   },
   {
    "inputs": [
     {
      "name": "matrix",
      "type": "char[][]",
-     "rawValue": "[[\"b\", \"z\", \"c\", \"b\"]]"
+     "rawValue": "[[\"1\", \"0\"], [\"0\", \"1\"], [\"0\", \"1\"]]"
     }
    ],
-   "expectedRaw": "0"
+   "expectedRaw": "1"
+  },
+  {
+   "inputs": [
+    {
+     "name": "matrix",
+     "type": "char[][]",
+     "rawValue": "[[\"1\", \"0\"], [\"0\", \"0\"], [\"0\", \"1\"], [\"0\", \"0\"], [\"1\", \"0\"]]"
+    }
+   ],
+   "expectedRaw": "1"
   }
  ]
 }

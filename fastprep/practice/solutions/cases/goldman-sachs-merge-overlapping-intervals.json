@@ -1,25 +1,55 @@
 {
  "problemId": "goldman-sachs-merge-overlapping-intervals",
- "generatedAt": "2026-11-30T01:14:50",
- "from": "reference solution, verified 2026-11-30T01:14:03",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:39",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 8,
  "cases": [
   {
    "inputs": [
     {
      "name": "intervals",
      "type": "int[][]",
-     "rawValue": "[[8, 10]]"
+     "rawValue": "[[14, 10]]"
     }
    ],
-   "expectedRaw": "[[8, 10]]"
+   "expectedRaw": "[[14, 10]]"
   },
   {
    "inputs": [
     {
      "name": "intervals",
      "type": "int[][]",
-     "rawValue": "[[6, 0], [1, 3], [2, 6], [6, 0], [2, 6], [15, 18]]"
+     "rawValue": "[[1, 3], [10, 10], [15, 18]]"
+    }
+   ],
+   "expectedRaw": "[[1, 3], [10, 10], [15, 18]]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "intervals",
+     "type": "int[][]",
+     "rawValue": "[[15, 4], [10, 6], [8, 16], [1, 3]]"
+    }
+   ],
+   "expectedRaw": "[[1, 3], [8, 16]]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "intervals",
+     "type": "int[][]",
+     "rawValue": "[[3, 4]]"
+    }
+   ],
+   "expectedRaw": "[[3, 4]]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "intervals",
+     "type": "int[][]",
+     "rawValue": "[[1, 3], [2, 6], [15, 18], [1, 3]]"
     }
    ],
    "expectedRaw": "[[1, 6], [15, 18]]"
@@ -29,40 +59,10 @@
     {
      "name": "intervals",
      "type": "int[][]",
-     "rawValue": "[[1, 4], [4, 5], [1, 4]]"
+     "rawValue": "[[1, 18], [1, 4]]"
     }
    ],
-   "expectedRaw": "[[1, 5]]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "intervals",
-     "type": "int[][]",
-     "rawValue": "[[8, 10], [2, 6], [8, 10], [18, 18]]"
-    }
-   ],
-   "expectedRaw": "[[2, 6], [8, 10], [18, 18]]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "intervals",
-     "type": "int[][]",
-     "rawValue": "[]"
-    }
-   ],
-   "expectedRaw": "[]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "intervals",
-     "type": "int[][]",
-     "rawValue": "[[2, 6], [8, 10], [15, 18], [15, 18]]"
-    }
-   ],
-   "expectedRaw": "[[2, 6], [8, 10], [15, 18]]"
+   "expectedRaw": "[[1, 18]]"
   }
  ]
 }

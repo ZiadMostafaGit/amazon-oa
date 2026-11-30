@@ -1,7 +1,7 @@
 {
  "problemId": "google-maximum-programmer-problem-matching",
- "generatedAt": "2026-09-18T23:33:43",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:41",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -24,75 +24,75 @@
     {
      "name": "problemTags",
      "type": "List<List<String>>",
-     "rawValue": "[[\"python\", \"sql\"], [\"java\"], [\"python\", \"sql\"], [\"go\"]]"
+     "rawValue": "[[\"ce\", \"d\", \"bedac\", \"bb\"], [\"bebaa\", \"b\", \"dada\", \"ce\"], [\"cbed\"], [\"b\", \"cedb\"], [\"abeb\", \"daaab\", \"bbd\"]]"
     },
     {
      "name": "programmerSkills",
      "type": "List<List<String>>",
-     "rawValue": "[[\"java\", \"python\"], [\"sql\"]]"
+     "rawValue": "[[\"python\", \"rust\", \"java\", \"python\", \"go\"], [\"java\", \"go\", \"python\"]]"
     }
    ],
-   "expectedRaw": "2"
+   "expectedRaw": "0"
   },
   {
    "inputs": [
     {
      "name": "problemTags",
      "type": "List<List<String>>",
-     "rawValue": "[[\"java\"], [\"python\"], [\"sql\", \"sql\"]]"
+     "rawValue": "[[\"dcdd\", \"ceab\"]]"
     },
     {
      "name": "programmerSkills",
      "type": "List<List<String>>",
-     "rawValue": "[[\"java\", \"python\"], [\"java\", \"python\"]]"
+     "rawValue": "[[\"rust\", \"rust\", \"java\", \"python\", \"java\", \"python\"]]"
     }
    ],
-   "expectedRaw": "2"
+   "expectedRaw": "0"
   },
   {
    "inputs": [
     {
      "name": "problemTags",
      "type": "List<List<String>>",
-     "rawValue": "[[\"java\"], [\"python\"], [\"sql\"], [\"java\"]]"
+     "rawValue": "[[\"bd\", \"dad\", \"caec\"], [\"cdebcdc\", \"ebcd\", \"eedbdc\", \"ca\", \"ccbbcd\", \"bdcdaa\"], [\"baecb\", \"dbcdd\", \"eeecb\", \"aacaea\", \"d\"], [\"eee\", \"bad\", \"bcdc\"], [\"dd\", \"ebcc\"], [\"ded\", \"de\"]]"
     },
     {
      "name": "programmerSkills",
      "type": "List<List<String>>",
-     "rawValue": "[[\"java\", \"java\"], [\"python\"]]"
+     "rawValue": "[[\"java\", \"go\", \"java\", \"rust\", \"go\", \"go\"], [\"rust\", \"go\", \"python\"], [\"go\", \"python\", \"go\", \"python\", \"rust\", \"python\"], [\"java\", \"go\"], [\"go\", \"go\", \"python\", \"java\"], [\"python\", \"java\", \"rust\", \"go\", \"rust\"]]"
     }
    ],
-   "expectedRaw": "2"
+   "expectedRaw": "0"
   },
   {
    "inputs": [
     {
      "name": "problemTags",
      "type": "List<List<String>>",
-     "rawValue": "[[\"java\"], [\"python\", \"sql\"], [\"go\"], [\"java\"], [\"java\"]]"
+     "rawValue": "[[\"c\", \"ca\"]]"
     },
     {
      "name": "programmerSkills",
      "type": "List<List<String>>",
-     "rawValue": "[[\"java\", \"python\"], [\"java\"], [\"python\", \"go\"]]"
+     "rawValue": "[[\"java\", \"python\", \"go\"], [\"go\", \"java\", \"java\"], [\"go\"]]"
     }
    ],
-   "expectedRaw": "3"
+   "expectedRaw": "0"
   },
   {
    "inputs": [
     {
      "name": "problemTags",
      "type": "List<List<String>>",
-     "rawValue": "[[\"java\"], [\"python\"], [\"python\", \"python\", \"python\"]]"
+     "rawValue": "[[\"ee\", \"ca\", \"dbc\"], [\"b\", \"eabd\"], [\"ed\"], [\"bd\"]]"
     },
     {
      "name": "programmerSkills",
      "type": "List<List<String>>",
-     "rawValue": "[[\"java\", \"python\", \"java\"], [\"java\", \"python\", \"java\"]]"
+     "rawValue": "[[\"go\", \"rust\", \"go\"], [\"java\", \"java\", \"go\"], [\"python\", \"python\", \"go\"]]"
     }
    ],
-   "expectedRaw": "2"
+   "expectedRaw": "0"
   }
  ]
 }

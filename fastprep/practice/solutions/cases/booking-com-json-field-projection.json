@@ -1,38 +1,68 @@
 {
  "problemId": "booking-com-json-field-projection",
- "generatedAt": "2026-09-18T23:33:35",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 7,
+ "generatedAt": "2026-11-30T22:35:31",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 46,
  "cases": [
   {
    "inputs": [
     {
      "name": "sourceFields",
      "type": "String[][]",
-     "rawValue": "[[\"active\", \"true\"], [\"active\", \"true\"]]"
+     "rawValue": "[[\"Name\", \"\\\"upper\\\"\"], [\"Name\", \"\\\"upper\\\"\"], [\"name\", \"\\\"lower\\\"\"]]"
     },
     {
      "name": "targetFields",
      "type": "String[][]",
-     "rawValue": "[[\"displayName\", \"user.name\"], [\"user.city\", \"city\", \"user.city\"], [\"city\", \"user.city\"], [\"years\", \"user.age\"]]"
+     "rawValue": "[[\"first\", \"name\"], [\"first\", \"name\"], [\"second\", \"Name\"]]"
     }
    ],
-   "expectedRaw": "[[\"displayName\", \"null\"], [\"user.city\", \"null\"], [\"city\", \"null\"], [\"years\", \"null\"]]"
+   "expectedRaw": "[[\"first\", \"\\\"lower\\\"\"], [\"first\", \"\\\"lower\\\"\"], [\"second\", \"\\\"upper\\\"\"]]"
   },
   {
    "inputs": [
     {
      "name": "sourceFields",
      "type": "String[][]",
-     "rawValue": "[[\"name\", \"\\\"lower\\\"\"], [\"Name\", \"\\\"upper\\\"\"]]"
+     "rawValue": "[[\"user.name\", \"\\\"Ada\\\"\"], [\"user.age\", \"37\"]]"
     },
     {
      "name": "targetFields",
      "type": "String[][]",
-     "rawValue": "[[\"second\", \"Name\"], [\"second\", \"Name\"]]"
+     "rawValue": "[[\"years\", \"user.age\"], [\"city\", \"user.city\"]]"
     }
    ],
-   "expectedRaw": "[[\"second\", \"\\\"upper\\\"\"], [\"second\", \"\\\"upper\\\"\"]]"
+   "expectedRaw": "[[\"years\", \"37\"], [\"city\", \"null\"]]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "sourceFields",
+     "type": "String[][]",
+     "rawValue": "[[\"[\", \"Bae}}\"], [\"0dc\", \"\\\"upper\\\"\"]]"
+    },
+    {
+     "name": "targetFields",
+     "type": "String[][]",
+     "rawValue": "[[\"first\", \"name\"], [\"second\", \"Name\"]]"
+    }
+   ],
+   "expectedRaw": "[[\"first\", \"null\"], [\"second\", \"null\"]]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "sourceFields",
+     "type": "String[][]",
+     "rawValue": "[[\"2\", \"37\"], [\"user.name\", \"\\\"Ada\\\"\"], [\"active\", \"d0[.a\"]]"
+    },
+    {
+     "name": "targetFields",
+     "type": "String[][]",
+     "rawValue": "[[\"displayName\", \"user.name\"], [\"years\", \"user.age\"], [\"de\", \"user.city\"]]"
+    }
+   ],
+   "expectedRaw": "[[\"displayName\", \"\\\"Ada\\\"\"], [\"years\", \"null\"], [\"de\", \"null\"]]"
   },
   {
    "inputs": [
@@ -44,55 +74,25 @@
     {
      "name": "targetFields",
      "type": "String[][]",
-     "rawValue": "[[\"metadata\", \"order.meta\"], [\"metadata\", \"order.meta\"]]"
+     "rawValue": "[[\"items\", \"order.meta\"]]"
     }
    ],
-   "expectedRaw": "[[\"metadata\", \"{\\\"priority\\\":true}\"], [\"metadata\", \"{\\\"priority\\\":true}\"]]"
+   "expectedRaw": "[[\"items\", \"{\\\"priority\\\":true}\"]]"
   },
   {
    "inputs": [
     {
      "name": "sourceFields",
      "type": "String[][]",
-     "rawValue": "[[\"bc\", \"cat\", \"1\"]]"
+     "rawValue": "[[\"user.name\", \"\\\"Ada\\\"\"], [\":BCd\", \"true\"]]"
     },
     {
      "name": "targetFields",
      "type": "String[][]",
-     "rawValue": "[]"
+     "rawValue": "[[\".Cbb\", \"user.age\"], [\"years\", \"user.age\"]]"
     }
    ],
-   "expectedRaw": "[]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "sourceFields",
-     "type": "String[][]",
-     "rawValue": "[[\"ab\", \"dog\", \"bc\", \"blue\"], [\"1\", \"cat\", \"dog\", \"abc\", \"bc\"], [\"bc\", \"yz\", \"blue\", \"10\", \"red\", \"abc\"]]"
-    },
-    {
-     "name": "targetFields",
-     "type": "String[][]",
-     "rawValue": "[[\"blue\", \"blue\", \"red\", \"10\", \"red\", \"blue\"], [\"b\", \"yz\", \"x\", \"b\", \"x\", \"a\", \"blue\"]]"
-    }
-   ],
-   "expectedRaw": "[[\"blue\", \"null\"], [\"b\", \"null\"]]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "sourceFields",
-     "type": "String[][]",
-     "rawValue": "[[\"\\\"Ada\\\"\", \"user.name\"], [\"user.age\", \"37\"], [\"active\", \"true\"]]"
-    },
-    {
-     "name": "targetFields",
-     "type": "String[][]",
-     "rawValue": "[[\"city\", \"user.city\"], [\"years\", \"user.age\"]]"
-    }
-   ],
-   "expectedRaw": "[[\"city\", \"null\"], [\"years\", \"37\"]]"
+   "expectedRaw": "[[\".Cbb\", \"null\"], [\"years\", \"null\"]]"
   }
  ]
 }

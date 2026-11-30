@@ -1,18 +1,58 @@
 {
  "problemId": "stripe-organization-role-tree-renderer",
- "generatedAt": "2026-11-06T15:18:36",
- "from": "reference solution, verified 2026-11-06T15:17:56",
- "rejected": 5,
+ "generatedAt": "2026-11-30T22:36:01",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 8,
  "cases": [
   {
    "inputs": [
     {
      "name": "relations",
      "type": "String[]",
-     "rawValue": "[\"designer,manager\", \"ceo,\", \"manager,ceo\", \"finance,ceo\", \"engineer,manager\", \"finance,ceo\"]"
+     "rawValue": "[\"ceo,\", \"manager,ceo\", \"designer,manager\", \"ceo,\", \"finance,ceo\", \"engineer,anager\"]"
     }
    ],
-   "expectedRaw": "[\"ceo\", \"--finance\", \"--finance\", \"--manager\", \"----designer\", \"----engineer\"]"
+   "expectedRaw": "[\"ceo\", \"--finance\", \"--manager\", \"----designer\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "relations",
+     "type": "String[]",
+     "rawValue": "[\"ceo,\", \"engineer,manage\", \"ceo,\", \"manager,ceo\", \"manager,ceo\", \"designer,manager\", \"finance,ceo\"]"
+    }
+   ],
+   "expectedRaw": "[\"ceo\", \"--finance\", \"--manager\", \"----designer\", \"--manager\", \"----designer\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "relations",
+     "type": "String[]",
+     "rawValue": "[\",cb,,,\", \"ceo,\", \"ddbc,b\", \"ceo,\", \"designer,manager\", \"finance,ceo\", \"designer,manager\"]"
+    }
+   ],
+   "expectedRaw": "[\"ceo\", \"--finance\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "relations",
+     "type": "String[]",
+     "rawValue": "[\"intern,engneer\", \"engineer,lead\", \"lead,\"]"
+    }
+   ],
+   "expectedRaw": "[\"lead\", \"--engineer\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "relations",
+     "type": "String[]",
+     "rawValue": "[\"finance,ceo\", \"engineer,manager\", \"designer,manager\", \"ceo,\"]"
+    }
+   ],
+   "expectedRaw": "[\"ceo\", \"--finance\"]"
   },
   {
    "inputs": [
@@ -23,46 +63,6 @@
     }
    ],
    "expectedRaw": "[\"lead\", \"--engineer\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "relations",
-     "type": "String[]",
-     "rawValue": "[\"intern,engineer\", \"engineer,lead\", \"led,\"]"
-    }
-   ],
-   "expectedRaw": "[\"led\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "relations",
-     "type": "String[]",
-     "rawValue": "[\"lead,\"]"
-    }
-   ],
-   "expectedRaw": "[\"lead\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "relations",
-     "type": "String[]",
-     "rawValue": "[\"lead,\", \"engineer,lead\", \"intern,engineer\"]"
-    }
-   ],
-   "expectedRaw": "[\"lead\", \"--engineer\", \"----intern\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "relations",
-     "type": "String[]",
-     "rawValue": "[\"engineer,manager\", \"ceo,\", \"manager,ceo\", \"finance,ceo\", \"finance,ceo\"]"
-    }
-   ],
-   "expectedRaw": "[\"ceo\", \"--finance\", \"--finance\", \"--manager\", \"----engineer\"]"
   }
  ]
 }

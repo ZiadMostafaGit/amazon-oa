@@ -1,50 +1,20 @@
 {
  "problemId": "kickdrum-wormhole-spacecraft-overtakes",
- "generatedAt": "2026-09-18T23:33:48",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 4,
+ "generatedAt": "2026-11-30T22:35:48",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 14,
  "cases": [
   {
    "inputs": [
     {
      "name": "entryOrder",
      "type": "String[]",
-     "rawValue": "[\"abc\"]"
+     "rawValue": "[\"B\", \"A\", \"A\"]"
     },
     {
      "name": "exitOrder",
      "type": "String[]",
-     "rawValue": "[\"blue\", \"abc\", \"10\"]"
-    }
-   ],
-   "expectedRaw": "0"
-  },
-  {
-   "inputs": [
-    {
-     "name": "entryOrder",
-     "type": "String[]",
-     "rawValue": "[\"D\", \"C\", \"A\", \"D\", \"B\", \"A\"]"
-    },
-    {
-     "name": "exitOrder",
-     "type": "String[]",
-     "rawValue": "[\"A\", \"D\", \"C\", \"B\", \"D\"]"
-    }
-   ],
-   "expectedRaw": "6"
-  },
-  {
-   "inputs": [
-    {
-     "name": "entryOrder",
-     "type": "String[]",
-     "rawValue": "[\"C\", \"B\", \"B\"]"
-    },
-    {
-     "name": "exitOrder",
-     "type": "String[]",
-     "rawValue": "[\"B\", \"A\", \"C\"]"
+     "rawValue": "[\"A\", \"B\", \"B\"]"
     }
    ],
    "expectedRaw": "3"
@@ -54,27 +24,12 @@
     {
      "name": "entryOrder",
      "type": "String[]",
-     "rawValue": "[\"A\", \"C\", \"B\", \"C\", \"D\"]"
+     "rawValue": "[\"B\", \"B\", \"B\", \"B\"]"
     },
     {
      "name": "exitOrder",
      "type": "String[]",
-     "rawValue": "[\"A\", \"C\", \"B\", \"D\"]"
-    }
-   ],
-   "expectedRaw": "2"
-  },
-  {
-   "inputs": [
-    {
-     "name": "entryOrder",
-     "type": "String[]",
-     "rawValue": "[\"C\", \"B\", \"A\"]"
-    },
-    {
-     "name": "exitOrder",
-     "type": "String[]",
-     "rawValue": "[\"C\", \"B\", \"B\", \"A\"]"
+     "rawValue": "[\"B\", \"C\", \"A\", \"A\"]"
     }
    ],
    "expectedRaw": "0"
@@ -84,15 +39,60 @@
     {
      "name": "entryOrder",
      "type": "String[]",
-     "rawValue": "[\"B\"]"
+     "rawValue": "[\"B\", \"A\", \"C\"]"
     },
     {
      "name": "exitOrder",
      "type": "String[]",
-     "rawValue": "[\"A\", \"B\", \"C\"]"
+     "rawValue": "[\"B\", \"A\", \"C\"]"
     }
    ],
    "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "entryOrder",
+     "type": "String[]",
+     "rawValue": "[\"C\", \"A\", \"C\", \"B\", \"C\", \"B\"]"
+    },
+    {
+     "name": "exitOrder",
+     "type": "String[]",
+     "rawValue": "[\"C\", \"A\", \"B\", \"B\", \"C\", \"B\"]"
+    }
+   ],
+   "expectedRaw": "4"
+  },
+  {
+   "inputs": [
+    {
+     "name": "entryOrder",
+     "type": "String[]",
+     "rawValue": "[\"A\", \"B\", \"D\", \"A\"]"
+    },
+    {
+     "name": "exitOrder",
+     "type": "String[]",
+     "rawValue": "[\"C\", \"D\", \"B\", \"A\"]"
+    }
+   ],
+   "expectedRaw": "3"
+  },
+  {
+   "inputs": [
+    {
+     "name": "entryOrder",
+     "type": "String[]",
+     "rawValue": "[\"A\", \"C\", \"C\"]"
+    },
+    {
+     "name": "exitOrder",
+     "type": "String[]",
+     "rawValue": "[\"B\", \"C\", \"A\"]"
+    }
+   ],
+   "expectedRaw": "3"
   }
  ]
 }

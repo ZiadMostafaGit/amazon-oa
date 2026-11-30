@@ -1,85 +1,15 @@
 {
  "problemId": "imc-rock-jumping",
- "generatedAt": "2026-09-18T23:33:46",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 5,
+ "generatedAt": "2026-11-30T22:35:45",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 12,
  "cases": [
   {
    "inputs": [
     {
      "name": "width",
      "type": "int",
-     "rawValue": "11"
-    },
-    {
-     "name": "numRocks",
-     "type": "int",
-     "rawValue": "2"
-    },
-    {
-     "name": "maxJump",
-     "type": "int",
-     "rawValue": "3"
-    },
-    {
-     "name": "maxEnergy",
-     "type": "long",
-     "rawValue": "2"
-    },
-    {
-     "name": "x",
-     "type": "int[]",
-     "rawValue": "[10]"
-    },
-    {
-     "name": "heights",
-     "type": "int[]",
-     "rawValue": "[5, 3, 5]"
-    }
-   ],
-   "expectedRaw": "-1"
-  },
-  {
-   "inputs": [
-    {
-     "name": "width",
-     "type": "int",
-     "rawValue": "0"
-    },
-    {
-     "name": "numRocks",
-     "type": "int",
-     "rawValue": "4"
-    },
-    {
-     "name": "maxJump",
-     "type": "int",
-     "rawValue": "7"
-    },
-    {
-     "name": "maxEnergy",
-     "type": "long",
-     "rawValue": "0"
-    },
-    {
-     "name": "x",
-     "type": "int[]",
-     "rawValue": "[10]"
-    },
-    {
-     "name": "heights",
-     "type": "int[]",
-     "rawValue": "[5]"
-    }
-   ],
-   "expectedRaw": "-1"
-  },
-  {
-   "inputs": [
-    {
-     "name": "width",
-     "type": "int",
-     "rawValue": "-10"
+     "rawValue": "10"
     },
     {
      "name": "numRocks",
@@ -89,7 +19,42 @@
     {
      "name": "maxJump",
      "type": "int",
-     "rawValue": "0"
+     "rawValue": "5"
+    },
+    {
+     "name": "maxEnergy",
+     "type": "long",
+     "rawValue": "40"
+    },
+    {
+     "name": "x",
+     "type": "int[]",
+     "rawValue": "[4, 4, 7]"
+    },
+    {
+     "name": "heights",
+     "type": "int[]",
+     "rawValue": "[3, 5, 5]"
+    }
+   ],
+   "expectedRaw": "5"
+  },
+  {
+   "inputs": [
+    {
+     "name": "width",
+     "type": "int",
+     "rawValue": "14"
+    },
+    {
+     "name": "numRocks",
+     "type": "int",
+     "rawValue": "2"
+    },
+    {
+     "name": "maxJump",
+     "type": "int",
+     "rawValue": "19"
     },
     {
      "name": "maxEnergy",
@@ -99,12 +64,12 @@
     {
      "name": "x",
      "type": "int[]",
-     "rawValue": "[4, 0]"
+     "rawValue": "[5, 6]"
     },
     {
      "name": "heights",
      "type": "int[]",
-     "rawValue": "[5, 3, 5, 5]"
+     "rawValue": "[3, 3]"
     }
    ],
    "expectedRaw": "-1"
@@ -114,12 +79,12 @@
     {
      "name": "width",
      "type": "int",
-     "rawValue": "5"
+     "rawValue": "9"
     },
     {
      "name": "numRocks",
      "type": "int",
-     "rawValue": "0"
+     "rawValue": "5"
     },
     {
      "name": "maxJump",
@@ -129,17 +94,17 @@
     {
      "name": "maxEnergy",
      "type": "long",
-     "rawValue": "0"
+     "rawValue": "7"
     },
     {
      "name": "x",
      "type": "int[]",
-     "rawValue": "[-4]"
+     "rawValue": "[3, 12, 6, 11, 14]"
     },
     {
      "name": "heights",
      "type": "int[]",
-     "rawValue": "[0, 5]"
+     "rawValue": "[2, 2, 3, 3, 3]"
     }
    ],
    "expectedRaw": "-1"
@@ -149,7 +114,42 @@
     {
      "name": "width",
      "type": "int",
-     "rawValue": "0"
+     "rawValue": "14"
+    },
+    {
+     "name": "numRocks",
+     "type": "int",
+     "rawValue": "4"
+    },
+    {
+     "name": "maxJump",
+     "type": "int",
+     "rawValue": "2"
+    },
+    {
+     "name": "maxEnergy",
+     "type": "long",
+     "rawValue": "1"
+    },
+    {
+     "name": "x",
+     "type": "int[]",
+     "rawValue": "[4, 4, 5, 7]"
+    },
+    {
+     "name": "heights",
+     "type": "int[]",
+     "rawValue": "[6, 5, 3, 3]"
+    }
+   ],
+   "expectedRaw": "-1"
+  },
+  {
+   "inputs": [
+    {
+     "name": "width",
+     "type": "int",
+     "rawValue": "10"
     },
     {
      "name": "numRocks",
@@ -159,57 +159,57 @@
     {
      "name": "maxJump",
      "type": "int",
-     "rawValue": "10"
+     "rawValue": "2"
     },
     {
      "name": "maxEnergy",
      "type": "long",
-     "rawValue": "41"
+     "rawValue": "37"
     },
     {
      "name": "x",
      "type": "int[]",
-     "rawValue": "[0, 0]"
+     "rawValue": "[4, 7]"
     },
     {
      "name": "heights",
      "type": "int[]",
-     "rawValue": "[3, 5]"
+     "rawValue": "[3, 3]"
     }
    ],
-   "expectedRaw": "1000000000"
+   "expectedRaw": "-1"
   },
   {
    "inputs": [
     {
      "name": "width",
      "type": "int",
-     "rawValue": "7"
+     "rawValue": "10"
     },
     {
      "name": "numRocks",
      "type": "int",
-     "rawValue": "-2"
+     "rawValue": "2"
     },
     {
      "name": "maxJump",
      "type": "int",
-     "rawValue": "40"
+     "rawValue": "5"
     },
     {
      "name": "maxEnergy",
      "type": "long",
-     "rawValue": "7"
+     "rawValue": "1"
     },
     {
      "name": "x",
      "type": "int[]",
-     "rawValue": "[6, 7]"
+     "rawValue": "[4, 4]"
     },
     {
      "name": "heights",
      "type": "int[]",
-     "rawValue": "[5, 3]"
+     "rawValue": "[2, 5]"
     }
    ],
    "expectedRaw": "-1"

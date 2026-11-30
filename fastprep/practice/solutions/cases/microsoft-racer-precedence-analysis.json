@@ -1,7 +1,7 @@
 {
  "problemId": "microsoft-racer-precedence-analysis",
- "generatedAt": "2026-09-18T23:33:50",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:52",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 2,
  "cases": [
   {
@@ -19,50 +19,50 @@
     {
      "name": "relations",
      "type": "String[][]",
-     "rawValue": "[[\"B\", \"A\"], [\"B\", \"A\"]]"
+     "rawValue": "[[\"C\", \"B\", \"C\"]]"
     }
    ],
-   "expectedRaw": "[\"true\", \"true\", \"B\", \"A\"]"
+   "expectedRaw": "[\"true\", \"true\", \"C\", \"B\"]"
   },
   {
    "inputs": [
     {
      "name": "relations",
      "type": "String[][]",
-     "rawValue": "[[\"B\", \"C\"]]"
+     "rawValue": "[[\"D\", \"B\"], [\"B\", \"A\"], [\"A\", \"A\"], [\"B\", \"D\"], [\"D\", \"A\"], [\"D\", \"A\"]]"
     }
    ],
-   "expectedRaw": "[\"true\", \"true\", \"B\", \"C\"]"
+   "expectedRaw": "[\"false\", \"false\", \"\", \"\"]"
   },
   {
    "inputs": [
     {
      "name": "relations",
      "type": "String[][]",
-     "rawValue": "[[\"A\", \"B\"]]"
+     "rawValue": "[[\"B\", \"C\"], [\"A\", \"C\"], [\"A\", \"C\"]]"
     }
    ],
-   "expectedRaw": "[\"true\", \"true\", \"A\", \"B\"]"
+   "expectedRaw": "[\"true\", \"false\", \"\", \"\"]"
   },
   {
    "inputs": [
     {
      "name": "relations",
      "type": "String[][]",
-     "rawValue": "[[\"B\", \"C\"], [\"A\", \"B\"]]"
+     "rawValue": "[[\"D\", \"A\"], [\"A\", \"A\"], [\"B\", \"C\"], [\"B\", \"B\"], [\"D\", \"B\"]]"
     }
    ],
-   "expectedRaw": "[\"true\", \"true\", \"A\", \"C\"]"
+   "expectedRaw": "[\"false\", \"false\", \"\", \"\"]"
   },
   {
    "inputs": [
     {
      "name": "relations",
      "type": "String[][]",
-     "rawValue": "[[\"A\", \"C\"], [\"A\", \"C\"]]"
+     "rawValue": "[[\"C\", \"A\", \"A\", \"C\", \"B\", \"D\"], [\"D\", \"C\", \"D\", \"D\", \"D\", \"C\"]]"
     }
    ],
-   "expectedRaw": "[\"true\", \"true\", \"A\", \"C\"]"
+   "expectedRaw": "[\"true\", \"true\", \"D\", \"A\"]"
   }
  ]
 }

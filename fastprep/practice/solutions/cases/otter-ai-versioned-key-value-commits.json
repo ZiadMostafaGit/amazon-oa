@@ -1,35 +1,35 @@
 {
  "problemId": "otter-ai-versioned-key-value-commits",
- "generatedAt": "2026-09-18T23:33:54",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 1,
+ "generatedAt": "2026-11-30T22:35:56",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 2,
  "cases": [
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"COMMIT\", \"SET a two\", \"GET a\", \"GET a\"]"
+     "rawValue": "[\"COMMIT\", \"311d\", \"GET a\", \"GET a\"]"
     }
    ],
-   "expectedRaw": "[\"0\", \"two\", \"two\"]"
+   "expectedRaw": "[\"0\", \"NULL\", \"NULL\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"SET x 1\", \"COMMIT\", \"SET y 2\", \"COMMIT\", \"ROLLBACK 0\", \"COMMIT\", \"ROLLBACK 1\", \"GET y\"]"
+     "rawValue": "[\"GET missing\", \"DELETE x\", \"ae0a\", \"DELETE x\", \"GET x\"]"
     }
    ],
-   "expectedRaw": "[\"0\", \"1\", \"OK\", \"2\", \"OK\", \"2\"]"
+   "expectedRaw": "[\"NULL\", \"NULL\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"cat\"]"
+     "rawValue": "[\"Bda2d\", \"DELETE x\"]"
     }
    ],
    "expectedRaw": "[]"
@@ -39,30 +39,30 @@
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"SET a one\", \"SET a two\", \"GET a\", \"COMMIT\", \"GET a\", \"ROLLBACK 0\", \"GET a\"]"
+     "rawValue": "[\"ACd\"]"
     }
    ],
-   "expectedRaw": "[\"two\", \"0\", \"two\", \"OK\", \"two\"]"
+   "expectedRaw": "[]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"GET missing\", \"DELETE x\"]"
+     "rawValue": "[\"bCBe\", \"0\", \"2AC\"]"
+    }
+   ],
+   "expectedRaw": "[]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[]",
+     "rawValue": "[\"GET missing\", \"2\", \"2B3\"]"
     }
    ],
    "expectedRaw": "[\"NULL\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "operations",
-     "type": "String[]",
-     "rawValue": "[]"
-    }
-   ],
-   "expectedRaw": "[]"
   }
  ]
 }

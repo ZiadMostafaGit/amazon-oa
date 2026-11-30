@@ -1,8 +1,8 @@
 {
  "problemId": "google-maximal-rectangle-in-binary-matrix",
- "generatedAt": "2026-11-06T16:49:23",
- "from": "reference solution, verified 2026-11-06T16:48:47",
- "rejected": 2,
+ "generatedAt": "2026-11-30T22:35:41",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 1,
  "cases": [
   {
    "inputs": [
@@ -19,50 +19,50 @@
     {
      "name": "matrix",
      "type": "int[][]",
-     "rawValue": "[[]]"
+     "rawValue": "[[1, 1], [0, 0]]"
     }
    ],
-   "expectedRaw": "0"
+   "expectedRaw": "2"
   },
   {
    "inputs": [
     {
      "name": "matrix",
      "type": "int[][]",
-     "rawValue": "[[1, 0, 1, 0, 0], [1, 1, 1, 1, 1], [1, 0, 0, 1, 0], [1, 0, 1, 1, 1]]"
+     "rawValue": "[[1, 1], [1, 1], [1, 1]]"
     }
    ],
-   "expectedRaw": "5"
+   "expectedRaw": "6"
   },
   {
    "inputs": [
     {
      "name": "matrix",
      "type": "int[][]",
-     "rawValue": "[[1, 0, 1, 1, 1], [1, 0, 1, 0, 0], [1, 0, 1, 1, 1], [1, 1, 1, 1, 1], [1, 1, 1, 1, 1], [1, 0, 0, 1, 0]]"
+     "rawValue": "[[1, 1, 1, 0, 0], [0, 0, 1, 0, 0]]"
     }
    ],
-   "expectedRaw": "10"
+   "expectedRaw": "3"
   },
   {
    "inputs": [
     {
      "name": "matrix",
      "type": "int[][]",
-     "rawValue": "[[1, 0, 1, 0, 0], [1, 0, 0, 1, 0], [1, 1, 1, 1, 1], [1, 0, 0, 1, 0]]"
+     "rawValue": "[[1, 1, 1], [1, 0, 0], [0, 1, 1], [1, 0, 1]]"
     }
    ],
-   "expectedRaw": "5"
+   "expectedRaw": "3"
   },
   {
    "inputs": [
     {
      "name": "matrix",
      "type": "int[][]",
-     "rawValue": "[[0], [0], [0]]"
+     "rawValue": "[[1, 0, 0, 1, 1]]"
     }
    ],
-   "expectedRaw": "0"
+   "expectedRaw": "2"
   }
  ]
 }

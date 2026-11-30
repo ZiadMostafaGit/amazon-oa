@@ -1,7 +1,7 @@
 {
  "problemId": "tiktok-distribution-center-package-allocation",
- "generatedAt": "2026-09-18T23:33:59",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:36:03",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 4,
  "cases": [
   {
@@ -9,42 +9,12 @@
     {
      "name": "centerCapacities",
      "type": "int[]",
-     "rawValue": "[2, 1, 3, 1, 1]"
+     "rawValue": "[2, 8, 1, 1]"
     },
     {
      "name": "dailyLog",
      "type": "String[]",
-     "rawValue": "[\"PACKAGE\", \"PACKAGE\", \"PACKAGE\", \"PACKAGE\", \"PACKAGE\", \"PACKAGE\", \"CLOSURE 2\", \"PACKAGE\"]"
-    }
-   ],
-   "expectedRaw": "2"
-  },
-  {
-   "inputs": [
-    {
-     "name": "centerCapacities",
-     "type": "int[]",
-     "rawValue": "[0, 1, 3, 2]"
-    },
-    {
-     "name": "dailyLog",
-     "type": "String[]",
-     "rawValue": "[\"CLOSURE 2\", \"PACKAGE\", \"PACKAGE\", \"PACKAGE\", \"PACKAGE\", \"PACKAGE\", \"PACKAGE\", \"PACKAGE\"]"
-    }
-   ],
-   "expectedRaw": "3"
-  },
-  {
-   "inputs": [
-    {
-     "name": "centerCapacities",
-     "type": "int[]",
-     "rawValue": "[1, 1, 1]"
-    },
-    {
-     "name": "dailyLog",
-     "type": "String[]",
-     "rawValue": "[\"PACKAGE\", \"PACKAGE\", \"PACKAGE\", \"PACKAGE\"]"
+     "rawValue": "[\"PACKAGE\", \"PACKAGE\"]"
     }
    ],
    "expectedRaw": "0"
@@ -54,12 +24,27 @@
     {
      "name": "centerCapacities",
      "type": "int[]",
-     "rawValue": "[1, 4, 1]"
+     "rawValue": "[2, 8, 7]"
     },
     {
      "name": "dailyLog",
      "type": "String[]",
-     "rawValue": "[\"PACKAGE\", \"PACKAGE\", \"PACKAGE\"]"
+     "rawValue": "[\"PACKAGE\", \"PACKAGE\"]"
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "centerCapacities",
+     "type": "int[]",
+     "rawValue": "[3, 7]"
+    },
+    {
+     "name": "dailyLog",
+     "type": "String[]",
+     "rawValue": "[\"CLOSURE 0\", \"PACKAGE\"]"
     }
    ],
    "expectedRaw": "1"
@@ -69,12 +54,12 @@
     {
      "name": "centerCapacities",
      "type": "int[]",
-     "rawValue": "[3, 2, 1, 2]"
+     "rawValue": "[9]"
     },
     {
      "name": "dailyLog",
      "type": "String[]",
-     "rawValue": "[\"PACKAGE\", \"PACKAGE\", \"PACKAGE\", \"PACKAGE\", \"PACKAGE\", \"CLOSURE 2\", \"PACKAGE\", \"PACKAGE\", \"PACKAGE\"]"
+     "rawValue": "[\"CLOSURE 0\", \"PACKAGE\", \"CLOSURE 0\"]"
     }
    ],
    "expectedRaw": "0"
@@ -84,12 +69,27 @@
     {
      "name": "centerCapacities",
      "type": "int[]",
-     "rawValue": "[3, 0]"
+     "rawValue": "[7, 6, 7, 7]"
     },
     {
      "name": "dailyLog",
      "type": "String[]",
-     "rawValue": "[\"PACKAGE\", \"PACKAGE\", \"PACKAGE\", \"PACKAGE\", \"PACKAGE\"]"
+     "rawValue": "[\"CLOSURE 2\", \"PACKAGE\", \"CLOSURE 0\", \"CLOSURE 0\"]"
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "centerCapacities",
+     "type": "int[]",
+     "rawValue": "[3, 1, 1]"
+    },
+    {
+     "name": "dailyLog",
+     "type": "String[]",
+     "rawValue": "[\"PACKAGE\", \"PACKAGE\", \"PACKAGE\", \"PACKAGE\", \"PACKAGE\", \"PACKAGE\", \"CLOSURE 0\"]"
     }
    ],
    "expectedRaw": "0"

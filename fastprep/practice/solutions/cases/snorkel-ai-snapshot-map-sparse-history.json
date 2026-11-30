@@ -1,68 +1,68 @@
 {
  "problemId": "snorkel-ai-snapshot-map-sparse-history",
- "generatedAt": "2026-09-18T23:33:57",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 2,
+ "generatedAt": "2026-11-30T22:35:59",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 14,
  "cases": [
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"PUT\", \"a\", \"blue\"], [\"GET\", \"a\"], [\"GET_AT\", \"a\", \"0\"], [\"GET_AT\", \"a\", \"1\"]]"
+     "rawValue": "[[\"PUT\", \"a\", \"blue\"], [\"SNAPSHOT\", \"a\"], [\"GET_AT\", \"a\", \"0\"], [\"GET_AT\", \"a\", \"1\"]]"
     }
    ],
-   "expectedRaw": "[\"blue\", \"blue\", \"blue\"]"
+   "expectedRaw": "[\"0\", \"blue\", \"blue\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"SNAPSHOT\"], [\"PUT\", \"a\", \"red\"], [\"GET_AT\", \"a\", \"0\"], [\"SNAPSHOT\"], [\"GET_AT\", \"a\", \"1\"], [\"GET\", \"a\"], [\"SNAPSHOT\"], [\"PUT\", \"a\", \"blue\"]]"
+     "rawValue": "[[\"PUT\", \"a\", \"red\"], [\"SNAPSHOT\"], [\"SNAPSHOT\", \"blue\", \"GET_AT\", \"blue\"], [\"GET\", \"a\"], [\"GET_AT\", \"a\", \"0\"], [\"SNAPSHOT\"], [\"SNAPSHOT\", \"a\", \"1\"]]"
     }
    ],
-   "expectedRaw": "[\"0\", \"<NULL>\", \"1\", \"red\", \"red\", \"2\"]"
+   "expectedRaw": "[\"0\", \"1\", \"red\", \"red\", \"2\", \"3\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"GET\", \"x\"], [\"GET\", \"x\"], [\"DELETE\", \"x\"], [\"SNAPSHOT\"], [\"GET_AT\", \"x\", \"0\"], [\"GET\", \"x\"]]"
+     "rawValue": "[[\"PUT\", \"a\", \"red\"], [\"SNAPSHOT\"], [\"PUT\", \"blue\", \"x\", \"SNAPSHOT\", \"x\"], [\"GET\", \"a\"], [\"GET\", \"a\"], [\"GET_AT\", \"a\", \"0\"], [\"SNAPSHOT\"], [\"GET_AT\", \"a\", \"1\"]]"
     }
    ],
-   "expectedRaw": "[\"<NULL>\", \"<NULL>\", \"0\", \"<NULL>\", \"<NULL>\"]"
+   "expectedRaw": "[\"0\", \"red\", \"red\", \"red\", \"1\", \"red\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"PUT\", \"a\", \"red\"], [\"SNAPSHOT\"], [\"PUT\", \"a\", \"blue\"], [\"GET_AT\", \"a\", \"0\"], [\"GET_AT\", \"a\", \"1\"]]"
+     "rawValue": "[[\"SNAPSHOT\", \"red\"], [\"PUT\", \"x\", \"1\"], [\"DELETE\", \"x\"], [\"GET_AT\", \"x\", \"0\"]]"
     }
    ],
-   "expectedRaw": "[\"0\", \"red\", \"blue\"]"
+   "expectedRaw": "[\"0\", \"<NULL>\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"SNAPSHOT\"], [\"GET_AT\", \"a\", \"1\"], [\"PUT\", \"a\", \"red\"], [\"GET_AT\", \"a\", \"0\"], [\"GET\", \"a\"], [\"PUT\", \"a\", \"blue\"]]"
+     "rawValue": "[[\"DELETE\", \"a\", \"0\"], [\"SNAPSHOT\", \"GET\", \"GET\", \"1\", \"a\", \"DELETE\"]]"
     }
    ],
-   "expectedRaw": "[\"0\", \"<NULL>\", \"<NULL>\", \"red\"]"
+   "expectedRaw": "[\"0\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[]"
+     "rawValue": "[[\"GET\", \"x\"], [\"PUT\", \"x\", \"1\"], [\"DELETE\", \"x\"], [\"SNAPSHOT\"], [\"GET_AT\", \"x\", \"0\"], [\"GET\", \"x\"]]"
     }
    ],
-   "expectedRaw": "[]"
+   "expectedRaw": "[\"<NULL>\", \"0\", \"<NULL>\", \"<NULL>\"]"
   }
  ]
 }

@@ -1,8 +1,8 @@
 {
  "problemId": "visa-minimum-cost-weighted-grid-path",
- "generatedAt": "2026-09-18T23:34:00",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:36:05",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 2,
  "cases": [
   {
    "inputs": [
@@ -19,17 +19,7 @@
     {
      "name": "grid",
      "type": "int[][]",
-     "rawValue": "[[1], [4, 4, -2, 0, 1], [-2, -3, 2, 5, -3]]"
-    }
-   ],
-   "expectedRaw": "3"
-  },
-  {
-   "inputs": [
-    {
-     "name": "grid",
-     "type": "int[][]",
-     "rawValue": "[[], [2, 4, 6, -5, 1]]"
+     "rawValue": "[[-1, 0], [3, 15], [13, 0]]"
     }
    ],
    "expectedRaw": "-1"
@@ -39,7 +29,27 @@
     {
      "name": "grid",
      "type": "int[][]",
-     "rawValue": "[[1, 3, 1], [4, 2, 1], [1, 3, 1], [1, 5, 1]]"
+     "rawValue": "[[13, 4], [15, 4], [0, 2], [-1, 4], [14, 12], [1, 12]]"
+    }
+   ],
+   "expectedRaw": "51"
+  },
+  {
+   "inputs": [
+    {
+     "name": "grid",
+     "type": "int[][]",
+     "rawValue": "[[1, 3, 1], [7, 5, 1]]"
+    }
+   ],
+   "expectedRaw": "6"
+  },
+  {
+   "inputs": [
+    {
+     "name": "grid",
+     "type": "int[][]",
+     "rawValue": "[[1, 5, 1], [4, 2, 1]]"
     }
    ],
    "expectedRaw": "8"
@@ -49,20 +59,10 @@
     {
      "name": "grid",
      "type": "int[][]",
-     "rawValue": "[[1, 5, 1], [5, 5, 1], [4, 2, 1]]"
+     "rawValue": "[[11, 7]]"
     }
    ],
-   "expectedRaw": "9"
-  },
-  {
-   "inputs": [
-    {
-     "name": "grid",
-     "type": "int[][]",
-     "rawValue": "[]"
-    }
-   ],
-   "expectedRaw": "-1"
+   "expectedRaw": "18"
   }
  ]
 }

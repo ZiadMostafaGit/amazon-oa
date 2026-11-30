@@ -1,7 +1,7 @@
 {
  "problemId": "trade-desk-versioned-recipe-system",
- "generatedAt": "2026-09-18T23:33:59",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:36:04",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,60 +9,60 @@
     {
      "name": "commands",
      "type": "String[]",
-     "rawValue": "[\"GET|r1\", \"UPDATE|r1|u1|Pasta|tomato basil\", \"GET|r1\", \"UPDATE|r1|u1|Pasta|tomato basil\", \"HISTORY|r1\"]"
+     "rawValue": "[\"GET|r1\", \"311d\", \"GET|r1\", \"UPDATE|r1|u1|Pasta|tomato basil\", \"HISTORY|r1\"]"
     }
    ],
-   "expectedRaw": "[\"NOT_FOUND\", \"NOT_FOUND\", \"NOT_FOUND\", \"NOT_FOUND\", \"NOT_FOUND\"]"
+   "expectedRaw": "[\"NOT_FOUND\", \"ERROR\", \"NOT_FOUND\", \"NOT_FOUND\", \"NOT_FOUND\"]"
   },
   {
    "inputs": [
     {
      "name": "commands",
      "type": "String[]",
-     "rawValue": "[\"ADD|r1|u1|Pasta|tomato\", \"GET|r1\", \"UPDATE|r1|u1|Pasta|tomato basil\", \"GET|r1\", \"GET|r1\", \"GET|r1|1\", \"GET|r1|1\", \"UPDATE|r1|u1|Pasta|tomato basil\", \"HISTORY|r1\"]"
+     "rawValue": "[\"ADD|r2|u2|Salad|greens\", \"UPDATE|r2|u|Salad|greens and oil\", \"DELETE|r2|u2\", \"SEARCH|GREEN\", \"DELETE|r2|u2\", \"GET|r2\", \"HISTORY|r2\"]"
     }
    ],
-   "expectedRaw": "[\"OK v1\", \"r1|u1|v1|Pasta|tomato\", \"OK v2\", \"r1|u1|v2|Pasta|tomato basil\", \"r1|u1|v2|Pasta|tomato basil\", \"r1|u1|v1|Pasta|tomato\", \"r1|u1|v1|Pasta|tomato\", \"OK v2\", \"v1:Pasta;v2:Pasta\"]"
+   "expectedRaw": "[\"OK v1\", \"FORBIDDEN\", \"OK\", \"EMPTY\", \"NOT_FOUND\", \"NOT_FOUND\", \"v1:Salad\"]"
   },
   {
    "inputs": [
     {
      "name": "commands",
      "type": "String[]",
-     "rawValue": "[\"GET|r1\", \"UPDATE|r1|u1|Pasta|tomato basil\", \"GET|r1|1\", \"GET|r1\", \"HISTORY|r1\", \"ADD|r1|u1|Pasta|tomato\", \"UPDATE|r1|u1|Pasta|tomato basil\", \"HISTORY|r1\", \"GET|r1\"]"
+     "rawValue": "[\"ADD|r1|u1|Pasta|tomato\", \"GET|r1\", \"HISTORY|r1\", \"UPDATE|r1|u1|Pasta|tomato basil\", \"GET|r1\", \"GET|r1|1\", \"GET|r1\", \"UPDATE|r1|u1|Pasta|tomato basil\", \"HISTORY|r1\"]"
     }
    ],
-   "expectedRaw": "[\"NOT_FOUND\", \"NOT_FOUND\", \"NOT_FOUND\", \"NOT_FOUND\", \"NOT_FOUND\", \"OK v1\", \"OK v2\", \"v1:Pasta;v2:Pasta\", \"r1|u1|v2|Pasta|tomato basil\"]"
+   "expectedRaw": "[\"OK v1\", \"r1|u1|v1|Pasta|tomato\", \"v1:Pasta\", \"OK v2\", \"r1|u1|v2|Pasta|tomato basil\", \"r1|u1|v1|Pasta|tomato\", \"r1|u1|v2|Pasta|tomato basil\", \"OK v2\", \"v1:Pasta;v2:Pasta\"]"
   },
   {
    "inputs": [
     {
      "name": "commands",
      "type": "String[]",
-     "rawValue": "[\"ADD|r2|u2|Salad|greens\", \"UPDATE|r2|u3|Salad|greens and oil\", \"GET|r2\", \"SEARCH|GREEN\", \"LIST|u2\", \"HISTORY|r2\"]"
+     "rawValue": "[\"abc\", \"b\", \"0\", \"abc\", \"0\"]"
     }
    ],
-   "expectedRaw": "[\"OK v1\", \"FORBIDDEN\", \"r2|u2|v1|Salad|greens\", \"r2:v1:Salad\", \"r2:v1:Salad\", \"v1:Salad\"]"
+   "expectedRaw": "[\"ERROR\", \"ERROR\", \"ERROR\", \"ERROR\", \"ERROR\"]"
   },
   {
    "inputs": [
     {
      "name": "commands",
      "type": "String[]",
-     "rawValue": "[\"HISTORY|r1\", \"GET|r1\", \"UPDATE|r1|u1|Pasta|tomato basil\", \"GET|r1|1\", \"GET|r1\", \"UPDATE|r1|u1|Pasta|tomato basil\", \"ADD|r1|u1|Pasta|tomato\"]"
+     "rawValue": "[\"GET|r1|1\", \"UPDATE|r1|u1|Pasta|tomato basil\", \"Cac331\", \"0B|\", \"bbbc\", \"UPDATE|r1|u1|Pasta|tomato basil\", \"2\"]"
     }
    ],
-   "expectedRaw": "[\"NOT_FOUND\", \"NOT_FOUND\", \"NOT_FOUND\", \"NOT_FOUND\", \"NOT_FOUND\", \"NOT_FOUND\", \"OK v1\"]"
+   "expectedRaw": "[\"NOT_FOUND\", \"NOT_FOUND\", \"ERROR\", \"ERROR\", \"ERROR\", \"NOT_FOUND\", \"ERROR\"]"
   },
   {
    "inputs": [
     {
      "name": "commands",
      "type": "String[]",
-     "rawValue": "[\"HISTORY|r1\", \"UPDATE|r1|u1|Pasta|tomato basil\", \"GET|r1\", \"HISTORY|r1\", \"GET|r1|1\", \"GET|r1\", \"ADD|r1|u1|Pasta|tomato\", \"UPDATE|r1|u1|Pasta|tomato basil\"]"
+     "rawValue": "[\"cd0A\", \"|deb\"]"
     }
    ],
-   "expectedRaw": "[\"NOT_FOUND\", \"NOT_FOUND\", \"NOT_FOUND\", \"NOT_FOUND\", \"NOT_FOUND\", \"NOT_FOUND\", \"OK v1\", \"OK v2\"]"
+   "expectedRaw": "[\"ERROR\", \"ERROR\"]"
   }
  ]
 }

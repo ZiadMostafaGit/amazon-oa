@@ -1,7 +1,7 @@
 {
  "problemId": "amazon-valid-palindrome",
- "generatedAt": "2026-09-18T23:33:32",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:26",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,37 +9,7 @@
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"A!!b?b,a\""
-    }
-   ],
-   "expectedRaw": "true"
-  },
-  {
-   "inputs": [
-    {
-     "name": "s",
-     "type": "String",
-     "rawValue": "\"A!bb,a\""
-    }
-   ],
-   "expectedRaw": "true"
-  },
-  {
-   "inputs": [
-    {
-     "name": "s",
-     "type": "String",
-     "rawValue": "\"1\""
-    }
-   ],
-   "expectedRaw": "true"
-  },
-  {
-   "inputs": [
-    {
-     "name": "s",
-     "type": "String",
-     "rawValue": "\"0PP\""
+     "rawValue": "\"230b1\""
     }
    ],
    "expectedRaw": "false"
@@ -49,17 +19,47 @@
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"A!b??b,a\""
+     "rawValue": "\"?d1Ca\""
     }
    ],
-   "expectedRaw": "true"
+   "expectedRaw": "false"
   },
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"A!bb?b,a\""
+     "rawValue": "\"00P\""
+    }
+   ],
+   "expectedRaw": "false"
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"C?ac3,\""
+    }
+   ],
+   "expectedRaw": "false"
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"cB\""
+    }
+   ],
+   "expectedRaw": "false"
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"?0\""
     }
    ],
    "expectedRaw": "true"

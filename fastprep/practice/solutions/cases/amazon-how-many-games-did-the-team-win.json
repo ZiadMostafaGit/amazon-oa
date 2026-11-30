@@ -1,9 +1,29 @@
 {
  "problemId": "amazon-how-many-games-did-the-team-win",
- "generatedAt": "2026-09-18T23:33:30",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 2,
+ "generatedAt": "2026-11-30T22:35:22",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 9,
  "cases": [
+  {
+   "inputs": [
+    {
+     "name": "n",
+     "type": "int",
+     "rawValue": "2"
+    },
+    {
+     "name": "firstTeam",
+     "type": "int[]",
+     "rawValue": "[2, 1]"
+    },
+    {
+     "name": "secondTeam",
+     "type": "int[]",
+     "rawValue": "[1, 2]"
+    }
+   ],
+   "expectedRaw": "0"
+  },
   {
    "inputs": [
     {
@@ -14,35 +34,15 @@
     {
      "name": "firstTeam",
      "type": "int[]",
-     "rawValue": "[1, 5, 3]"
+     "rawValue": "[3, 2, 1]"
     },
     {
      "name": "secondTeam",
      "type": "int[]",
-     "rawValue": "[3, 1, 2, 1]"
+     "rawValue": "[1, 2, 3]"
     }
    ],
-   "expectedRaw": "2"
-  },
-  {
-   "inputs": [
-    {
-     "name": "n",
-     "type": "int",
-     "rawValue": "0"
-    },
-    {
-     "name": "firstTeam",
-     "type": "int[]",
-     "rawValue": "[2, 3]"
-    },
-    {
-     "name": "secondTeam",
-     "type": "int[]",
-     "rawValue": "[2]"
-    }
-   ],
-   "expectedRaw": "0"
+   "expectedRaw": "1"
   },
   {
    "inputs": [
@@ -54,12 +54,12 @@
     {
      "name": "firstTeam",
      "type": "int[]",
-     "rawValue": "[3, 1]"
+     "rawValue": "[1, 2]"
     },
     {
      "name": "secondTeam",
      "type": "int[]",
-     "rawValue": "[3, 2, 1, 3]"
+     "rawValue": "[1, 2]"
     }
    ],
    "expectedRaw": "0"
@@ -69,40 +69,20 @@
     {
      "name": "n",
      "type": "int",
-     "rawValue": "1"
+     "rawValue": "4"
     },
     {
      "name": "firstTeam",
      "type": "int[]",
-     "rawValue": "[2, 3]"
+     "rawValue": "[1, 4, 2, 3]"
     },
     {
      "name": "secondTeam",
      "type": "int[]",
-     "rawValue": "[1, 1, 3]"
+     "rawValue": "[4, 3, 1, 2]"
     }
    ],
-   "expectedRaw": "0"
-  },
-  {
-   "inputs": [
-    {
-     "name": "n",
-     "type": "int",
-     "rawValue": "-3"
-    },
-    {
-     "name": "firstTeam",
-     "type": "int[]",
-     "rawValue": "[1, -4, -4, -4]"
-    },
-    {
-     "name": "secondTeam",
-     "type": "int[]",
-     "rawValue": "[-1]"
-    }
-   ],
-   "expectedRaw": "0"
+   "expectedRaw": "3"
   },
   {
    "inputs": [
@@ -114,15 +94,35 @@
     {
      "name": "firstTeam",
      "type": "int[]",
-     "rawValue": "[2, 3, 1]"
+     "rawValue": "[2, 1, 3]"
     },
     {
      "name": "secondTeam",
      "type": "int[]",
-     "rawValue": "[3, 0, 0]"
+     "rawValue": "[3, 2, 1]"
     }
    ],
    "expectedRaw": "2"
+  },
+  {
+   "inputs": [
+    {
+     "name": "n",
+     "type": "int",
+     "rawValue": "2"
+    },
+    {
+     "name": "firstTeam",
+     "type": "int[]",
+     "rawValue": "[1, 2]"
+    },
+    {
+     "name": "secondTeam",
+     "type": "int[]",
+     "rawValue": "[2, 1]"
+    }
+   ],
+   "expectedRaw": "0"
   }
  ]
 }

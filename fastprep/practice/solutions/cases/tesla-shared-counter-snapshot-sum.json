@@ -1,7 +1,7 @@
 {
  "problemId": "tesla-shared-counter-snapshot-sum",
- "generatedAt": "2026-09-18T23:33:59",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:36:02",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,27 +9,17 @@
     {
      "name": "events",
      "type": "String[]",
-     "rawValue": "[\"THRESHOLD\", \"THRESHOLD\", \"THRESHOLD\", \"TIMER\", \"THRESHOLD\", \"TIMER\", \"TIMER\", \"TIMEOUT\"]"
+     "rawValue": "[\"THRESHOLD\", \"THRESHOLD\", \"THRESHOLD\", \"TIMEOUT\", \"THRESHOLD\", \"TIMER\", \"TIMER\", \"TIMEOUT\"]"
     }
    ],
-   "expectedRaw": "7"
+   "expectedRaw": "3"
   },
   {
    "inputs": [
     {
      "name": "events",
      "type": "String[]",
-     "rawValue": "[\"TIMER\", \"TIMER\", \"THRESHOLD\", \"TIMER\", \"THRESHOLD\", \"THRESHOLD\", \"TIMER\", \"TIMER\", \"THRESHOLD\", \"TIMEOUT\", \"TIMEOUT\", \"TIMER\", \"THRESHOLD\"]"
-    }
-   ],
-   "expectedRaw": "19"
-  },
-  {
-   "inputs": [
-    {
-     "name": "events",
-     "type": "String[]",
-     "rawValue": "[\"TIMEOUT\", \"THRESHOLD\", \"THRESHOLD\", \"THRESHOLD\", \"THRESHOLD\", \"THRESHOLD\", \"THRESHOLD\", \"THRESHOLD\", \"THRESHOLD\", \"THRESHOLD\"]"
+     "rawValue": "[\"TIMEOUT\"]"
     }
    ],
    "expectedRaw": "0"
@@ -39,7 +29,7 @@
     {
      "name": "events",
      "type": "String[]",
-     "rawValue": "[\"TIMER\", \"TIMEOUT\", \"THRESHOLD\", \"THRESHOLD\", \"THRESHOLD\", \"THRESHOLD\", \"THRESHOLD\", \"THRESHOLD\", \"THRESHOLD\", \"TIMEOUT\"]"
+     "rawValue": "[\"TIMER\", \"TIMEOUT\", \"TIMER\", \"THRESHOLD\", \"TIMER\", \"THRESHOLD\", \"THRESHOLD\", \"THRESHOLD\", \"TIMER\", \"TIMER\", \"TIMER\", \"THRESHOLD\"]"
     }
    ],
    "expectedRaw": "1"
@@ -49,20 +39,30 @@
     {
      "name": "events",
      "type": "String[]",
-     "rawValue": "[\"dog\"]"
+     "rawValue": "[\"TIMER\", \"TIMEOUT\", \"THRESHOLD\", \"THRESHOLD\", \"THRESHOLD\", \"THRESHOLD\", \"THRESHOLD\", \"THRESHOLD\", \"TIMEOUT\", \"THRESHOLD\"]"
     }
    ],
-   "expectedRaw": "0"
+   "expectedRaw": "1"
   },
   {
    "inputs": [
     {
      "name": "events",
      "type": "String[]",
-     "rawValue": "[\"THRESHOLD\", \"TIMER\", \"THRESHOLD\", \"TIMER\", \"THRESHOLD\", \"TIMER\", \"THRESHOLD\", \"THRESHOLD\", \"TIMER\", \"TIMEOUT\"]"
+     "rawValue": "[\"THRESHOLD\", \"THRESHOLD\", \"TIMEOUT\", \"THRESHOLD\", \"THRESHOLD\", \"TIMER\", \"THRESHOLD\", \"TIMEOUT\", \"THRESHOLD\"]"
     }
    ],
-   "expectedRaw": "9"
+   "expectedRaw": "2"
+  },
+  {
+   "inputs": [
+    {
+     "name": "events",
+     "type": "String[]",
+     "rawValue": "[\"THRESHOLD\", \"THRESHOLD\", \"THRESHOLD\", \"THRESHOLD\", \"TIMER\", \"TIMER\", \"TIMER\", \"THRESHOLD\", \"TIMER\", \"TIMER\", \"TIMER\", \"TIMEOUT\"]"
+    }
+   ],
+   "expectedRaw": "21"
   }
  ]
 }

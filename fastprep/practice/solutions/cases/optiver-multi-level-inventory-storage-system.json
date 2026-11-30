@@ -1,69 +1,9 @@
 {
  "problemId": "optiver-multi-level-inventory-storage-system",
- "generatedAt": "2026-09-18T23:33:53",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 6,
+ "generatedAt": "2026-11-30T22:35:55",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 34,
  "cases": [
-  {
-   "inputs": [
-    {
-     "name": "locations",
-     "type": "String[]",
-     "rawValue": "[\"pine:1\"]"
-    },
-    {
-     "name": "operations",
-     "type": "String[]",
-     "rawValue": "[\"HideNut 1 oak shared 4 10\", \"HideNut 2 pine shared 9 10\", \"RetrieveNuts 3 oak 1\", \"HideNut 4 pine shared 9 10\"]"
-    }
-   ],
-   "expectedRaw": "[\"false\", \"true\", \"[]\", \"false\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "locations",
-     "type": "String[]",
-     "rawValue": "[\"pine:1\", \"pine:1\"]"
-    },
-    {
-     "name": "operations",
-     "type": "String[]",
-     "rawValue": "[\"HideNut 4 pine shared 9 10\", \"RetrieveNuts 5 missing 2\", \"RetrieveNuts 6 pine 1\", \"RetrieveNuts 3 oak 1\", \"HideNut 2 pine shared 9 10\"]"
-    }
-   ],
-   "expectedRaw": "[\"true\", \"[]\", \"[shared]\", \"[]\", \"true\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "locations",
-     "type": "String[]",
-     "rawValue": "[\"pine:1\", \"oak:1\"]"
-    },
-    {
-     "name": "operations",
-     "type": "String[]",
-     "rawValue": "[\"HideNut 1 oak shared 4 10\", \"HideNut 2 pine shared 9 10\", \"RetrieveNuts 3 oak 1\", \"RetrieveNuts 5 missing 2\", \"RetrieveNuts 5 missing 2\", \"RetrieveNuts 6 pine 1\"]"
-    }
-   ],
-   "expectedRaw": "[\"true\", \"false\", \"[shared]\", \"[]\", \"[]\", \"[]\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "locations",
-     "type": "String[]",
-     "rawValue": "[\"pine:1\", \"pine:1\"]"
-    },
-    {
-     "name": "operations",
-     "type": "String[]",
-     "rawValue": "[\"HideNut 1 oak shared 4 10\", \"HideNut 2 pine shared 9 10\", \"RetrieveNuts 3 oak 1\", \"HideNut 4 pine shared 9 10\", \"RetrieveNuts 5 missing 2\", \"RetrievNuts 6 pine 1\"]"
-    }
-   ],
-   "expectedRaw": "[\"false\", \"true\", \"[]\", \"false\", \"[]\", \"[shared]\"]"
-  },
   {
    "inputs": [
     {
@@ -74,10 +14,70 @@
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"HideNut 2 pine shared 9 10\", \"HideNut 1 oak shared 4 10\", \"RetrieveNuts 5 missing 2\", \"HideNut 4 pine shared 9 10\", \"RetrieveNuts 3 oak 1\", \"RetrieveNuts 6 pine 1\"]"
+     "rawValue": "[\"RetrieveNuts 6 pine 1\", \"RetrieveNuts 5 missing 2\", \"HideNut 2 pine shared 9 10\", \"RetrieveNuts 3 oak 1\", \"HideNut 4 pine shared 9 10\"]"
     }
    ],
-   "expectedRaw": "[\"true\", \"false\", \"[]\", \"false\", \"[]\", \"[shared]\"]"
+   "expectedRaw": "[\"[]\", \"[]\", \"true\", \"[]\", \"false\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "locations",
+     "type": "String[]",
+     "rawValue": "[\"pine:3\", \"pine:3\"]"
+    },
+    {
+     "name": "operations",
+     "type": "String[]",
+     "rawValue": "[\"HideNut 2 pine b 9 100\", \"HideNut 3 pine c 3 100\", \"HideNut 4 pine d 8 100\", \"RetrieveNuts 5 pine 2\"]"
+    }
+   ],
+   "expectedRaw": "[\"true\", \"true\", \"true\", \"[d,c]\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "locations",
+     "type": "String[]",
+     "rawValue": "[\"1331\"]"
+    },
+    {
+     "name": "operations",
+     "type": "String[]",
+     "rawValue": "[\"HideNut 1 den timed 4 2\", \"RetrieveNuts 6 den 1\", \"RetrieveNuts 3 den 1\", \"HideNut 4 den stale 7 1\", \"HideNut 7 den stale 8 1\", \"HideNut 7 den stale 8 1\"]"
+    }
+   ],
+   "expectedRaw": "[\"false\", \"[]\", \"[]\", \"false\", \"false\", \"false\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "locations",
+     "type": "String[]",
+     "rawValue": "[\"den:1\"]"
+    },
+    {
+     "name": "operations",
+     "type": "String[]",
+     "rawValue": "[\"RetrieveNuts 3 den 1\", \"RetrieveNuts 6 den 1\", \"HideNut 4 den stale 7 1\", \"HideNut 4 den stale 7 1\", \"HideNut 7 den stale 8 1\"]"
+    }
+   ],
+   "expectedRaw": "[\"[]\", \"[]\", \"true\", \"false\", \"false\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "locations",
+     "type": "String[]",
+     "rawValue": "[\"pine:3\"]"
+    },
+    {
+     "name": "operations",
+     "type": "String[]",
+     "rawValue": "[\"RetrieveNuts 5 pine 2\", \"HideNut 1 pine a 5 100\", \"HideNut 4 pine d 8 100\", \"HideNut 2 pine  b 9 100\", \"HideNut 3 pine c 3 100\", \"HideNut 2 pine b 9 100\"]"
+    }
+   ],
+   "expectedRaw": "[\"[]\", \"true\", \"true\", \"true\", \"true\", \"false\"]"
   },
   {
    "inputs": [
@@ -89,10 +89,10 @@
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"HideNut 1 oak shared 4 10\", \"HideNut 2 pine shared 9 10\", \"HideNut 2 pine shared 9 10\", \"HideNut 4 pine shared 9 10\", \"RetrieveNuts 5 missig 2\", \"RetrieveNuts 6 pine 1\"]"
+     "rawValue": "[\"RetrieveNuts 3 oak 1\", \"HideNut 2 pine shared 9 10\", \"HideNut 1 oak shared 4 10\", \"RetrieveNuts 5 missing 2\", \"RetrieveNuts 6 pine 1\"]"
     }
    ],
-   "expectedRaw": "[\"true\", \"false\", \"false\", \"false\", \"[]\", \"[]\"]"
+   "expectedRaw": "[\"[]\", \"false\", \"true\", \"[]\", \"[]\"]"
   }
  ]
 }

@@ -1,15 +1,15 @@
 {
  "problemId": "anthropic-banking-system-part-3",
- "generatedAt": "2026-09-18T23:33:32",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 4,
+ "generatedAt": "2026-11-30T22:35:26",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 61,
  "cases": [
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"CREATE_ACCOUNT\", \"1\", \"account1\"], [\"DEPOSIT\", \"3\", \"account1\", \"2000\"], [\"SCHEDULE_PAYMENT\", \"5\", \"account1\", \"50\", \"10\"], [\"SCHEDULE_PAYMENT\", \"6\", \"account2\", \"1000\", \"5\"], [\"SCHEDULE_PAYMENT\", \"7\", \"account1\", \"3000\", \"7\"], [\"DEPOSIT\", \"11\", \"account2\", \"5\"], [\"CANCEL_PAYMENT\", \"13\", \"account1\", \"payment1\"], [\"DEPOSIT\", \"14\", \"account1\", \"5\"], [\"DEPOSIT\", \"15\", \"account1\", \"5\"]]"
+     "rawValue": "[[\"CREATE_ACCOUNT\", \"1\", \"account1\"], [\"DEPOSIT\", \"3\", \"account1\", \"2000\"], [\"SCHEDULE_PAYMENT\", \"5\", \"account1\", \"50\", \"10\"], [\"311d\", \"6\", \"account2\", \"1000\", \"5\"], [\"SCHEDULE_PAYMENT\", \"7\", \"account1\", \"3000\", \"7\"], [\"DEPOSIT\", \"11\", \"account2\", \"5\"], [\"CANCEL_PAYMENT\", \"13\", \"account1\", \"payment1\"], [\"DEPOSIT\", \"14\", \"account1\", \"5\"], [\"DEPOSIT\", \"15\", \"account1\", \"5\"]]"
     }
    ],
    "expectedRaw": "[[\"true\"], [\"2000\"], [\"payment1\"], [\"null\"], [\"payment2\"], [\"null\"], [\"true\"], [\"2005\"], [\"2010\"]]"
@@ -19,50 +19,50 @@
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"DEPOSIT\", \"2\", \"a\", \"100\"], [\"SCHEDULE_PAYMENT\", \"3\", \"a\", \"80\", \"7\"], [\"CANCEL_PAYMENT\", \"10\", \"a\", \"payment2\"], [\"DEPOSIT\", \"11\", \"a\", \"1\"], [\"TOP_SPENDERS\", \"12\", \"1\"]]"
+     "rawValue": "[[\"SCHEDULE_PAYMENT\", \"4\", \"a\", \"30\", \"6\"], [\"bBa1a\", \"11\", \"a\", \"1\"], [\"SCHEDULE_PAYMENT\", \"3\", \"a\", \"80\", \"7\"], [\"CANCEL_PAYMENT\", \"10\", \"add2\", \"payment2\"], [\"DEPOSIT\", \"2\", \"a\", \"100\"], [\"TOP_SPENDERS\", \"12\", \"1\"], [\"CREATE_ACCOUNT\", \"1\", \"a\"]]"
     }
    ],
-   "expectedRaw": "[[\"null\"], [\"null\"], [\"false\"], [\"null\"], []]"
+   "expectedRaw": "[[\"null\"], [\"null\"], [\"null\"], [\"false\"], [\"null\"], [], [\"true\"]]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"DEPOSIT\", \"11\", \"a\", \"1\"], [\"CANCEL_PAYMENT\", \"10\", \"a\", \"payment2\"], [\"CREATE_ACCOUNT\", \"1\", \"a\"], [\"SCHEDULE_PAYMENT\", \"4\", \"a\", \"30\", \"6\"], [\"SCHEDULE_PAYMENT\", \"3\", \"a\", \"80\", \"7\"], [\"a\", \"100\"], [\"TOP_SPENDERS\", \"12\", \"1\"]]"
+     "rawValue": "[[\"CANCEL_PAYMENT\", \"10\", \"a\", \"payment2\"], [\"DEPOSIT\", \"2\", \"a\", \"100\"], [\"CREATE_ACCOUNT\", \"1\", \"a\"], [\"SCHEDULE_PAYMENT\", \"3\", \"a\", \"80\", \"7\"], [\"SCHEDULE_PAYMENT\", \"4\", \"a\", \"30\", \"6\"], [\"TOP_SPENDERS\", \"12\", \"1\"]]"
     }
    ],
-   "expectedRaw": "[[\"null\"], [\"false\"], [\"true\"], [\"payment1\"], [\"payment2\"], [\"null\"], [\"a(0)\"]]"
+   "expectedRaw": "[[\"false\"], [\"null\"], [\"true\"], [\"payment1\"], [\"payment2\"], [\"a(0)\"]]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"DEPOSIT\", \"11\", \"a\", \"1\"], [\"SCHEDULE_PAYMENT\", \"4\", \"a\", \"30\", \"6\"], [\"DEPOSIT\", \"2\", \"a\", \"100\"], [\"TOP_SPENDERS\", \"12\", \"1\"], [\"CREATE_ACCOUNT\", \"1\", \"a\"], [\"SCHEDULE_PAYMENT\", \"3\", \"a\", \"80\", \"7\"], [\"CANCEL_PAYMENT\", \"10\", \"a\", \"payment2\"]]"
+     "rawValue": "[[\"CREATE_ACCOUNT\", \"1\", \"a\"], [\"DEPOSIT\", \"2\", \"a\", \"100\"], [\"SCHEDULE_PAYMENT\", \"3\", \"a\", \"80\", \"7\"], [\"SCHEDULE_PAYMENT\", \"4\", \"a\", \"30\", \"6\"], [\"CANCEL_PAYMENT\", \"10\", \"a\", \"payment2\"], [\"DEPOSIT\", \"11\", \"1\", \"11\"], [\"TOP_SPENDERS\", \"12\", \"1\"]]"
     }
    ],
-   "expectedRaw": "[[\"null\"], [\"null\"], [\"null\"], [], [\"true\"], [\"payment1\"], [\"false\"]]"
+   "expectedRaw": "[[\"true\"], [\"100\"], [\"payment1\"], [\"payment2\"], [\"false\"], [\"null\"], [\"a(80)\"]]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"DEPOSIT\", \"2\", \"a\", \"100\"], [\"SCHEDULE_PAYMENT\", \"3\", \"a\", \"80\", \"7\"], [\"SCHEDULE_PAYMENT\", \"4\", \"a\", \"30\", \"6\"], [\"CANCEL_PAYMENT\", \"10\", \"a\", \"payment2\"], [\"CANCEL_PAYMENT\", \"10\", \"a\", \"payment2\"], [\"DEPOSIT\", \"11\", \"a\", \"1\"], [\"TOP_SPENDERS\", \"12\", \"1\"]]"
+     "rawValue": "[[\"CANCEL_PAYMENT\", \"10\", \"a\", \"payment2\"], [\"CREATE_ACCOUNT\", \"1\", \"a\"], [\"SCHEDULE_PAYMENT\", \"3\", \"a\", \"80\", \"7\"], [\"SCHEDULE_PAYMENT\", \"4\", \"a\", \"30\", \"6\"], [\"1\", \"12\"], [\"SCHEDULE_PAYMENT\", \"4\", \"a\", \"30\", \"6\"], [\"DEPOSIT\", \"2\", \"a\", \"100\"], [\"B\", \"11\", \"a\", \"1\"]]"
     }
    ],
-   "expectedRaw": "[[\"null\"], [\"null\"], [\"null\"], [\"false\"], [\"false\"], [\"null\"], []]"
+   "expectedRaw": "[[\"false\"], [\"true\"], [\"payment1\"], [\"payment2\"], [\"null\"], [\"payment3\"], [\"100\"], [\"null\"]]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"DEPOSIT\", \"2\", \"a\", \"100\"], [\"CREATE_ACCOUNT\", \"1\", \"a\"], [\"CANCEL_PAYMENT\", \"10\", \"a\", \"payment2\"], [\"DEPOSIT\", \"11\", \"a\", \"1\"], [\"TOP_SPENDERS\", \"12\", \"1\"], [\"SCHEDULE_PAYMENT\", \"3\", \"a\", \"80\", \"7\"]]"
+     "rawValue": "[[\"CREATE_ACCOUNT\", \"1\", \"a\"], [\"SCHEDULE_PAYMENT\", \"3\", \"a\", \"80\", \"7\"], [\"DEPOSIT\", \"2\", \"a\", \"100\"], [\"SCHEDULE_PAYMENT\", \"3\", \"a\", \"80\", \"7\"], [\"CANCEL_PAYMENT\", \"10\", \"a\", \"payment2\"], [\"DEPOSIT\", \"11\", \"a\", \"1\"], [\"TOP_SPENDERS\", \"12\", \"1\"]]"
     }
    ],
-   "expectedRaw": "[[\"null\"], [\"true\"], [\"false\"], [\"1\"], [\"a(0)\"], [\"payment1\"]]"
+   "expectedRaw": "[[\"true\"], [\"payment1\"], [\"100\"], [\"payment2\"], [\"false\"], [\"21\"], [\"a(80)\"]]"
   }
  ]
 }

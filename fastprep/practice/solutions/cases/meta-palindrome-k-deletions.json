@@ -1,7 +1,7 @@
 {
  "problemId": "meta-palindrome-k-deletions",
- "generatedAt": "2026-09-18T23:33:49",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:51",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,12 +9,12 @@
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"abbca\""
+     "rawValue": "\"dac\""
     },
     {
      "name": "k",
      "type": "int",
-     "rawValue": "1"
+     "rawValue": "9"
     }
    ],
    "expectedRaw": "true"
@@ -24,7 +24,7 @@
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"abcdecca\""
+     "rawValue": "\"abcdca\""
     },
     {
      "name": "k",
@@ -32,34 +32,19 @@
      "rawValue": "2"
     }
    ],
-   "expectedRaw": "false"
+   "expectedRaw": "true"
   },
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"abcdeca\""
+     "rawValue": "\"dadabc\""
     },
     {
      "name": "k",
      "type": "int",
-     "rawValue": "0"
-    }
-   ],
-   "expectedRaw": "false"
-  },
-  {
-   "inputs": [
-    {
-     "name": "s",
-     "type": "String",
-     "rawValue": "\"b\""
-    },
-    {
-     "name": "k",
-     "type": "int",
-     "rawValue": "-5"
+     "rawValue": "10"
     }
    ],
    "expectedRaw": "true"
@@ -69,30 +54,45 @@
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"abca\""
+     "rawValue": "\"bed\""
     },
     {
      "name": "k",
      "type": "int",
-     "rawValue": "0"
+     "rawValue": "4"
     }
    ],
-   "expectedRaw": "false"
+   "expectedRaw": "true"
   },
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"bca\""
+     "rawValue": "\"a\""
     },
     {
      "name": "k",
      "type": "int",
-     "rawValue": "-1"
+     "rawValue": "2"
     }
    ],
-   "expectedRaw": "false"
+   "expectedRaw": "true"
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"edb\""
+    },
+    {
+     "name": "k",
+     "type": "int",
+     "rawValue": "6"
+    }
+   ],
+   "expectedRaw": "true"
   }
  ]
 }

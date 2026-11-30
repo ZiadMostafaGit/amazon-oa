@@ -1,7 +1,7 @@
 {
  "problemId": "atlassian-underline-shortest-unique-substrings",
- "generatedAt": "2026-09-18T23:33:34",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:29",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,60 +9,60 @@
     {
      "name": "strings",
      "type": "String[]",
-     "rawValue": "[\"Cow\", \"Wallaby\"]"
+     "rawValue": "[\"dABd\", \"Wallaby\"]"
     }
    ],
-   "expectedRaw": "[\"<u>C</u>ow\", \"W<u>a</u>llaby\"]"
+   "expectedRaw": "[\"<u>d</u>ABd\", \"<u>W</u>allaby\"]"
   },
   {
    "inputs": [
     {
      "name": "strings",
      "type": "String[]",
-     "rawValue": "[\"Dog\", \"Cat\", \"Cow\", \"Wallaby\", \"Bird\", \"Wallaby\"]"
+     "rawValue": "[\"AbbCA\", \"aeaB\"]"
     }
    ],
-   "expectedRaw": "[\"Do<u>g</u>\", \"Ca<u>t</u>\", \"<u>Co</u>w\", \"Wallaby\", \"B<u>i</u>rd\", \"Wallaby\"]"
+   "expectedRaw": "[\"Abb<u>C</u>A\", \"a<u>e</u>aB\"]"
   },
   {
    "inputs": [
     {
      "name": "strings",
      "type": "String[]",
-     "rawValue": "[\"rose\"]"
+     "rawValue": "[\"C\", \"dCaAc\", \"cC\", \"ccaba\", \"CB\"]"
     }
    ],
-   "expectedRaw": "[\"<u>r</u>ose\"]"
+   "expectedRaw": "[\"C\", \"<u>d</u>CaAc\", \"cC\", \"cc<u>ab</u>a\", \"<u>CB</u>\"]"
   },
   {
    "inputs": [
     {
      "name": "strings",
      "type": "String[]",
-     "rawValue": "[\"Rose\"]"
+     "rawValue": "[\"bceaBA\", \"Bd\", \"adCeBcA\", \"CaccBb\"]"
     }
    ],
-   "expectedRaw": "[\"<u>R</u>ose\"]"
+   "expectedRaw": "[\"bc<u>ea</u>BA\", \"<u>Bd</u>\", \"<u>ad</u>CeBcA\", \"C<u>ac</u>cBb\"]"
   },
   {
    "inputs": [
     {
      "name": "strings",
      "type": "String[]",
-     "rawValue": "[\"Bird\", \"Cow\", \"Dog\", \"Cat\"]"
+     "rawValue": "[\"cc\"]"
     }
    ],
-   "expectedRaw": "[\"<u>B</u>ird\", \"Co<u>w</u>\", \"Do<u>g</u>\", \"C<u>a</u>t\"]"
+   "expectedRaw": "[\"<u>c</u>c\"]"
   },
   {
    "inputs": [
     {
      "name": "strings",
      "type": "String[]",
-     "rawValue": "[\"Cat\", \"Cow\", \"Dog\", \"Dog\", \"Wallaby\"]"
+     "rawValue": "[\"Cat\", \"Cow\", \"BB\", \"Dog\", \"Wallaby\"]"
     }
    ],
-   "expectedRaw": "[\"Ca<u>t</u>\", \"<u>Co</u>w\", \"Dog\", \"Dog\", \"Wa<u>l</u>laby\"]"
+   "expectedRaw": "[\"Ca<u>t</u>\", \"<u>Co</u>w\", \"<u>BB</u>\", \"<u>D</u>og\", \"Wa<u>l</u>laby\"]"
   }
  ]
 }

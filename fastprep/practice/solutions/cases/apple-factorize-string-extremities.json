@@ -1,7 +1,7 @@
 {
  "problemId": "apple-factorize-string-extremities",
- "generatedAt": "2026-09-18T23:33:33",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:27",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -14,55 +14,25 @@
     {
      "name": "str2",
      "type": "String",
-     "rawValue": "\"1234yyabc\""
+     "rawValue": "\"230b1\""
     }
    ],
-   "expectedRaw": "\"1234yyabc\""
+   "expectedRaw": "\"230b1234yyabc\""
   },
   {
    "inputs": [
     {
      "name": "str1",
      "type": "String",
-     "rawValue": "\"abcxxxx1234\""
+     "rawValue": "\"XYab\""
     },
     {
      "name": "str2",
      "type": "String",
-     "rawValue": "\"abcxxxx1234\""
+     "rawValue": "\"abXY\""
     }
    ],
-   "expectedRaw": "\"abcxxxx1234\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "str1",
-     "type": "String",
-     "rawValue": "\"UUUUUUUUUUUUUUU\""
-    },
-    {
-     "name": "str2",
-     "type": "String",
-     "rawValue": "\"UUUUUU\""
-    }
-   ],
-   "expectedRaw": "\"UUUUUUUUUUUUUUU\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "str1",
-     "type": "String",
-     "rawValue": "\"UUUUUUUUUUUUU\""
-    },
-    {
-     "name": "str2",
-     "type": "String",
-     "rawValue": "\"UUUU\""
-    }
-   ],
-   "expectedRaw": "\"UUUUUUUUUUUUU\""
+   "expectedRaw": "\"XYabXY\""
   },
   {
    "inputs": [
@@ -93,6 +63,36 @@
     }
    ],
    "expectedRaw": "\"abcxxxx1234yyabc\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "str1",
+     "type": "String",
+     "rawValue": "\"c3C1c0\""
+    },
+    {
+     "name": "str2",
+     "type": "String",
+     "rawValue": "\"abcxxxx1234\""
+    }
+   ],
+   "expectedRaw": "\"c3C1c0abcxxxx1234\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "str1",
+     "type": "String",
+     "rawValue": "\"313c1B\""
+    },
+    {
+     "name": "str2",
+     "type": "String",
+     "rawValue": "\"BcA3C\""
+    }
+   ],
+   "expectedRaw": "\"313c1BcA3C\""
   }
  ]
 }

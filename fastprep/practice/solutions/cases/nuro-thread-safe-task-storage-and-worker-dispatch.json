@@ -1,68 +1,68 @@
 {
  "problemId": "nuro-thread-safe-task-storage-and-worker-dispatch",
- "generatedAt": "2026-09-18T23:33:52",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 4,
+ "generatedAt": "2026-11-30T22:35:53",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 3,
  "cases": [
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"ADD\", \"t2\"], [\"DISPATCH\", \"w1\"], [\"DISPATCH\", \"w2\"], [\"DISPATCH\", \"w1\"], [\"RELEASE\", \"w1\"]]"
+     "rawValue": "[[\"ADD\", \"t2\"], [\"DISPATCH\", \"t1\"], [\"DISPATCH\", \"w2\"], [\"DISPATCH\", \"w1\"], [\"RELEASE\", \"w1\"]]"
     }
    ],
-   "expectedRaw": "[\"t2:QUEUED\", \"t2:RUNNING\", \"NONE\", \"NONE\", \"t2:QUEUED\"]"
+   "expectedRaw": "[\"t2:QUEUED\", \"t2:RUNNING\", \"NONE\", \"NONE\", \"NONE\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"ADD\", \"t1\"], [\"ADD\", \"t2\"], [\"DISPATCH\", \"w1\"], [\"FAIL\", \"w1\", \"t1\"], [\"DISPATCH\", \"w2\"], [\"DISPATCH\", \"t1\", \"w2\", \"t1\"], [\"FAIL\", \"w1\", \"t1\"], [\"DISPATCH\", \"w1\"], [\"ADD\", \"t2\"], [\"RELEASE\", \"w1\"]]"
+     "rawValue": "[[\"COMPLETE\", \"w0\", \"RELEASE\"], [\"w1\"]]"
     }
    ],
-   "expectedRaw": "[\"t1:QUEUED\", \"t2:QUEUED\", \"t1:RUNNING\", \"t1:QUEUED\", \"t1:RUNNING\", \"t2:RUNNING\", \"t1:QUEUED\", \"t1:RUNNING\", \"t2:QUEUED\", \"t1:QUEUED\"]"
+   "expectedRaw": "[\"RELEASE:COMPLETED\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"RELEASE\", \"w0\"], [\"ADD\", \"job\"], [\"DISPATCH\", \"w0\"], [\"COMPLETE\", \"w0\", \"job\"], [\"COMPLETE\", \"w0\", \"job\"], [\"DISPATCH\", \"w1\"]]"
+     "rawValue": "[[\"DISPATCH\", \"w0\"], [\"RELEASE\", \"w0\"], [\"ADD\", \"job\"], [\"DISPATCH\", \"w0\"], [\"COMPLETE\", \"w0\", \"job\"], [\"DISPATCH\", \"w1\"], [\"COMPLETE\", \"w0\", \"job\"], [\"DISPATCH\", \"w1\"]]"
     }
    ],
-   "expectedRaw": "[\"NONE\", \"job:QUEUED\", \"job:RUNNING\", \"job:COMPLETED\", \"job:COMPLETED\", \"NONE\"]"
+   "expectedRaw": "[\"NONE\", \"NONE\", \"job:QUEUED\", \"job:RUNNING\", \"job:COMPLETED\", \"NONE\", \"job:COMPLETED\", \"NONE\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[]"
+     "rawValue": "[[\"w0\"], [\"ADD\", \"job\"], [\"DISPATCH\", \"w0\"], [\"COMPLETE\", \"w0\", \"job\"], [\"COMPLETE\", \"w0\", \"job\"], [\"w0\", \"w1\"]]"
     }
    ],
-   "expectedRaw": "[]"
+   "expectedRaw": "[\"job:QUEUED\", \"job:RUNNING\", \"job:COMPLETED\", \"job:COMPLETED\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"ADD\", \"t1\"], [\"ADD\", \"t2\"], [\"FAIL\", \"w1\", \"t1\"], [\"COMPLETE\", \"w2\", \"t1\"], [\"DISPATCH\", \"w2\"], [\"COMPLETE\", \"w2\", \"t1\"], [\"DISPATCH\", \"w1\"], [\"RELEASE\", \"w1\"]]"
+     "rawValue": "[[\"DISPATCH\", \"w0\"], [\"DISPATCH\", \"w1\"], [\"COMPLETE\", \"w0\", \"job\"], [\"RELEASE\", \"w0\"], [\"DISPATCH\", \"w0\"], [\"ADD\", \"job\"], [\"COMPLETE\", \"w0\", \"job\"]]"
     }
    ],
-   "expectedRaw": "[\"t1:QUEUED\", \"t2:QUEUED\", \"t1:QUEUED\", \"t1:COMPLETED\", \"t1:RUNNING\", \"t1:COMPLETED\", \"t2:RUNNING\", \"t2:QUEUED\"]"
+   "expectedRaw": "[\"NONE\", \"NONE\", \"job:COMPLETED\", \"NONE\", \"NONE\", \"job:QUEUED\", \"job:COMPLETED\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"w0\"], [\"RELEASE\", \"w0\"], [\"ADD\", \"job\"], [\"DISPATCH\", \"w0\"], [\"COMPLETE\", \"w0\", \"job\"], [\"COMPLETE\", \"w0\", \"job\"], [\"DISPATCH\", \"w1\"]]"
+     "rawValue": "[[\"ADD\", \"t1\"], [\"ADD\", \"t2\"], [\"DISPATCH\", \"w1\"], [\"w2\", \"w2\", \"t1\"], [\"FAIL\", \"w1\", \"t1\"], [\"DISPATCH\", \"w2\"], [\"COMPLETE\", \"w2\", \"t1\"], [\"DISPATCH\", \"w1\"], [\"FAIL\", \"RELEASE\", \"t1\"], [\"RELEASE\", \"FAIL\"]]"
     }
    ],
-   "expectedRaw": "[\"NONE\", \"job:QUEUED\", \"job:RUNNING\", \"job:COMPLETED\", \"job:COMPLETED\", \"NONE\"]"
+   "expectedRaw": "[\"t1:QUEUED\", \"t2:QUEUED\", \"t1:RUNNING\", \"t1:QUEUED\", \"t1:RUNNING\", \"t1:COMPLETED\", \"t2:RUNNING\", \"t1:QUEUED\", \"NONE\"]"
   }
  ]
 }

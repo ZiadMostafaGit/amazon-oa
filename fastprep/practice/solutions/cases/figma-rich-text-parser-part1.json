@@ -1,7 +1,7 @@
 {
  "problemId": "figma-rich-text-parser-part1",
- "generatedAt": "2026-09-18T23:33:39",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:38",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -19,7 +19,7 @@
     {
      "name": "tokens",
      "type": "String[]",
-     "rawValue": "[\"(\", \"a\", \"(\", \")\", \")\", \"b\", \")\", \"b\", \"c\", \")\"]"
+     "rawValue": "[\"(\", \"a\", \"(\", \")\", \")\", \"b\", \"b\", \"c\", \")\", \")\"]"
     }
    ],
    "expectedRaw": "false"
@@ -29,7 +29,17 @@
     {
      "name": "tokens",
      "type": "String[]",
-     "rawValue": "[\"abc\"]"
+     "rawValue": "[\")\", \"c\", \"a\", \"(\"]"
+    }
+   ],
+   "expectedRaw": "false"
+  },
+  {
+   "inputs": [
+    {
+     "name": "tokens",
+     "type": "String[]",
+     "rawValue": "[\"a\"]"
     }
    ],
    "expectedRaw": "true"
@@ -39,27 +49,17 @@
     {
      "name": "tokens",
      "type": "String[]",
-     "rawValue": "[\"(\", \"b\", \")\", \"c\", \"b\", \"(\", \"b\", \"a\", \")\"]"
+     "rawValue": "[\"b\", \"c\", \"b\", \"(\"]"
     }
    ],
-   "expectedRaw": "true"
+   "expectedRaw": "false"
   },
   {
    "inputs": [
     {
      "name": "tokens",
      "type": "String[]",
-     "rawValue": "[\"(\", \"a\", \"(\", \")\", \")\"]"
-    }
-   ],
-   "expectedRaw": "true"
-  },
-  {
-   "inputs": [
-    {
-     "name": "tokens",
-     "type": "String[]",
-     "rawValue": "[\"c\", \")\", \"(\", \")\", \"b\", \"(\"]"
+     "rawValue": "[\"b\", \"a\", \"(\", \"a\", \"b\", \"c\", \"(\"]"
     }
    ],
    "expectedRaw": "false"

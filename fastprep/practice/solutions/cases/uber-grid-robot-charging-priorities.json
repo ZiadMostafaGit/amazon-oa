@@ -1,15 +1,15 @@
 {
  "problemId": "uber-grid-robot-charging-priorities",
- "generatedAt": "2026-09-18T23:34:00",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:36:04",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 5,
  "cases": [
   {
    "inputs": [
     {
      "name": "grid",
      "type": "String[]",
-     "rawValue": "[\"...\", \"...\", \"...\"]"
+     "rawValue": "[\"C.AC\", \"BB.B#C\"]"
     }
    ],
    "expectedRaw": "[-1, -1, -1]"
@@ -19,10 +19,20 @@
     {
      "name": "grid",
      "type": "String[]",
-     "rawValue": "[\"...\", \"...\", \"SCT\"]"
+     "rawValue": "[\"..\"]"
     }
    ],
-   "expectedRaw": "[0, 4, 4]"
+   "expectedRaw": "[-1, -1, -1]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "grid",
+     "type": "String[]",
+     "rawValue": "[\"SC...\", \".###T\", \".C...\"]"
+    }
+   ],
+   "expectedRaw": "[1, 4, 5]"
   },
   {
    "inputs": [
@@ -39,27 +49,17 @@
     {
      "name": "grid",
      "type": "String[]",
-     "rawValue": "[\"SCT\"]"
+     "rawValue": "[\"...\", \"..####\", \"B#.\"]"
     }
    ],
-   "expectedRaw": "[1, 1, 2]"
+   "expectedRaw": "[-1, -1, -1]"
   },
   {
    "inputs": [
     {
      "name": "grid",
      "type": "String[]",
-     "rawValue": "[\"SCT\", \"...\", \"...\"]"
-    }
-   ],
-   "expectedRaw": "[0, 4, 4]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "grid",
-     "type": "String[]",
-     "rawValue": "[\"a\", \"abc\", \"0\", \"10\", \"0\", \"red\", \"1\"]"
+     "rawValue": "[\"CBC\"]"
     }
    ],
    "expectedRaw": "[-1, -1, -1]"

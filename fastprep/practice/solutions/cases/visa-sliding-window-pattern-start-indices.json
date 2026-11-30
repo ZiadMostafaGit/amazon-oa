@@ -1,7 +1,7 @@
 {
  "problemId": "visa-sliding-window-pattern-start-indices",
- "generatedAt": "2026-09-18T23:34:00",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:36:06",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -14,37 +14,7 @@
     {
      "name": "pattern",
      "type": "String",
-     "rawValue": "\"abra\""
-    }
-   ],
-   "expectedRaw": "[0]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "sequence",
-     "type": "String",
-     "rawValue": "\"abracadabra\""
-    },
-    {
-     "name": "pattern",
-     "type": "String",
-     "rawValue": "\"abracadabra\""
-    }
-   ],
-   "expectedRaw": "[0]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "sequence",
-     "type": "String",
-     "rawValue": "\"10\""
-    },
-    {
-     "name": "pattern",
-     "type": "String",
-     "rawValue": "\"blue\""
+     "rawValue": "\"eaedb\""
     }
    ],
    "expectedRaw": "[]"
@@ -54,12 +24,12 @@
     {
      "name": "sequence",
      "type": "String",
-     "rawValue": "\"aa\""
+     "rawValue": "\"b\""
     },
     {
      "name": "pattern",
      "type": "String",
-     "rawValue": "\"aaaa\""
+     "rawValue": "\"abc\""
     }
    ],
    "expectedRaw": "[]"
@@ -69,7 +39,7 @@
     {
      "name": "sequence",
      "type": "String",
-     "rawValue": "\"abra\""
+     "rawValue": "\"bdebeb\""
     },
     {
      "name": "pattern",
@@ -84,15 +54,45 @@
     {
      "name": "sequence",
      "type": "String",
-     "rawValue": "\"aa\""
+     "rawValue": "\"b\""
     },
     {
      "name": "pattern",
      "type": "String",
-     "rawValue": "\"aa\""
+     "rawValue": "\"dada\""
     }
    ],
-   "expectedRaw": "[0]"
+   "expectedRaw": "[]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "sequence",
+     "type": "String",
+     "rawValue": "\"adcbe\""
+    },
+    {
+     "name": "pattern",
+     "type": "String",
+     "rawValue": "\"babd\""
+    }
+   ],
+   "expectedRaw": "[]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "sequence",
+     "type": "String",
+     "rawValue": "\"bcda\""
+    },
+    {
+     "name": "pattern",
+     "type": "String",
+     "rawValue": "\"eb\""
+    }
+   ],
+   "expectedRaw": "[]"
   }
  ]
 }

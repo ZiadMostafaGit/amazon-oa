@@ -1,15 +1,15 @@
 {
  "problemId": "salesforce-flight-departure-chains",
- "generatedAt": "2026-09-18T23:34:02",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 4,
+ "generatedAt": "2026-11-30T22:35:59",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 2,
  "cases": [
   {
    "inputs": [
     {
      "name": "legs",
      "type": "String[][]",
-     "rawValue": "[[\"c\", \"d\"], [\"y\", \"z\"]]"
+     "rawValue": "[[\"c\", \"dABd\"], [\"y\", \"z\"]]"
     }
    ],
    "expectedRaw": "[[\"c\"], [\"y\"]]"
@@ -19,50 +19,50 @@
     {
      "name": "legs",
      "type": "String[][]",
-     "rawValue": "[[\"B\", \"C\"], [\"X\", \"Y\"]]"
+     "rawValue": "[[\"bbC\", \"Bae\", \"aBdAb\", \"dCaA\", \"dc\"], [\"ccab\", \"c\", \"BbBb\", \"ea\", \"AcBd\"]]"
     }
    ],
-   "expectedRaw": "[[\"B\"], [\"X\"]]"
+   "expectedRaw": "[[\"bbC\"], [\"ccab\"]]"
   },
   {
    "inputs": [
     {
      "name": "legs",
      "type": "String[][]",
-     "rawValue": "[[\"X\", \"Y\"], [\"A\", \"B\"]]"
+     "rawValue": "[[\"a\", \"b\"], [\"c\", \"d\"], [\"x\", \"y\"], [\"y\", \"z\"]]"
     }
    ],
-   "expectedRaw": "[[\"A\"], [\"X\"]]"
+   "expectedRaw": "[[\"a\"], [\"c\"], [\"x\", \"y\"]]"
   },
   {
    "inputs": [
     {
      "name": "legs",
      "type": "String[][]",
-     "rawValue": "[[\"a\", \"b\"], [\"c\", \"d\"], [\"x\", \"b\"], [\"y\", \"z\"]]"
+     "rawValue": "[[\"BCd\", \"c\"], [\"c\", \"ebAddB\"], [\"b\", \"BBAb\"], [\"x\", \"C\"], [\"y\", \"z\"]]"
     }
    ],
-   "expectedRaw": "[[\"a\"], [\"c\"], [\"x\"], [\"y\"]]"
+   "expectedRaw": "[[\"BCd\", \"c\"], [\"b\"], [\"x\"], [\"y\"]]"
   },
   {
    "inputs": [
     {
      "name": "legs",
      "type": "String[][]",
-     "rawValue": "[[\"X\", \"Y\"], [\"A\", \"B\"], [\"A\", \"B\"]]"
+     "rawValue": "[[\"B\", \"C\"], [\"C\", \"Y\"], [\"A\", \"B\"]]"
     }
    ],
-   "expectedRaw": "[[\"A\"], [\"X\"]]"
+   "expectedRaw": "[[\"A\", \"B\", \"C\"]]"
   },
   {
    "inputs": [
     {
      "name": "legs",
      "type": "String[][]",
-     "rawValue": "[[\"B\", \"C\"], [\"X\", \"Y\"], [\"C\", \"A\", \"C\", \"C\"]]"
+     "rawValue": "[[\"eB\", \"dBABab\", \"daecC\", \"eB\", \"edab\", \"ebaaBeA\"], [\"edbBB\", \"ceCAccC\", \"BBcAede\", \"BcCC\", \"cbdCab\", \"CbA\"], [\"aeaABe\", \"ca\", \"aaAd\", \"ecCaB\", \"db\", \"ceeA\"], [\"d\", \"cAbbccc\", \"baBcA\", \"dcAaABd\", \"cbc\", \"adBb\"], [\"dCbccCA\", \"AaB\", \"e\", \"ca\", \"eeb\", \"BbaA\"], [\"AA\", \"AaBedc\", \"aeBBdc\", \"Badde\", \"bB\", \"a\"]]"
     }
    ],
-   "expectedRaw": "[[\"B\", \"C\"], [\"X\"]]"
+   "expectedRaw": "[[\"AA\"], [\"aeaABe\"], [\"d\"], [\"dCbccCA\"], [\"eB\"], [\"edbBB\"]]"
   }
  ]
 }

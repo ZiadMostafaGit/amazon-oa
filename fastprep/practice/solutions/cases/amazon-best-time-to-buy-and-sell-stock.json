@@ -1,7 +1,7 @@
 {
  "problemId": "amazon-best-time-to-buy-and-sell-stock",
- "generatedAt": "2026-11-30T01:14:48",
- "from": "reference solution, verified 2026-11-30T01:14:03",
+ "generatedAt": "2026-11-30T22:35:19",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,17 +9,7 @@
     {
      "name": "prices",
      "type": "int[]",
-     "rawValue": "[2, 6, 1]"
-    }
-   ],
-   "expectedRaw": "4"
-  },
-  {
-   "inputs": [
-    {
-     "name": "prices",
-     "type": "int[]",
-     "rawValue": "[5, 5]"
+     "rawValue": "[14, 6, 1]"
     }
    ],
    "expectedRaw": "0"
@@ -29,40 +19,50 @@
     {
      "name": "prices",
      "type": "int[]",
-     "rawValue": "[-1, 0, 4, -3, -4, 1]"
+     "rawValue": "[12, 1, 7, 2]"
     }
    ],
-   "expectedRaw": "5"
+   "expectedRaw": "6"
   },
   {
    "inputs": [
     {
      "name": "prices",
      "type": "int[]",
-     "rawValue": "[5, 2, 9, 5]"
+     "rawValue": "[6, 15, 2, 4]"
     }
    ],
-   "expectedRaw": "7"
+   "expectedRaw": "9"
   },
   {
    "inputs": [
     {
      "name": "prices",
      "type": "int[]",
-     "rawValue": "[3, 8, 2, 6]"
+     "rawValue": "[14, 3]"
     }
    ],
-   "expectedRaw": "5"
+   "expectedRaw": "0"
   },
   {
    "inputs": [
     {
      "name": "prices",
      "type": "int[]",
-     "rawValue": "[3, -4, 1, -2]"
+     "rawValue": "[1, 7, 6]"
     }
    ],
-   "expectedRaw": "5"
+   "expectedRaw": "6"
+  },
+  {
+   "inputs": [
+    {
+     "name": "prices",
+     "type": "int[]",
+     "rawValue": "[4, 13, 1, 11]"
+    }
+   ],
+   "expectedRaw": "10"
   }
  ]
 }

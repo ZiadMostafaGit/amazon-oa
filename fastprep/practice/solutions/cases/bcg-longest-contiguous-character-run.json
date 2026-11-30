@@ -1,7 +1,7 @@
 {
  "problemId": "bcg-longest-contiguous-character-run",
- "generatedAt": "2026-09-18T23:33:35",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:29",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,60 +9,60 @@
     {
      "name": "source",
      "type": "String",
-     "rawValue": "\"bbaccccdbbab\""
+     "rawValue": "\"eaedb\""
     }
    ],
-   "expectedRaw": "\"c4\""
+   "expectedRaw": "\"b1\""
   },
   {
    "inputs": [
     {
      "name": "source",
      "type": "String",
-     "rawValue": "\"bbacccbbab\""
+     "rawValue": "\"b\""
     }
    ],
-   "expectedRaw": "\"c3\""
+   "expectedRaw": "\"b1\""
   },
   {
    "inputs": [
     {
      "name": "source",
      "type": "String",
-     "rawValue": "\"1\""
+     "rawValue": "\"becaea\""
     }
    ],
-   "expectedRaw": "\"11\""
+   "expectedRaw": "\"a1\""
   },
   {
    "inputs": [
     {
      "name": "source",
      "type": "String",
-     "rawValue": "\"bbaacaaa\""
+     "rawValue": "\"bb\""
     }
    ],
-   "expectedRaw": "\"a3\""
+   "expectedRaw": "\"b2\""
   },
   {
    "inputs": [
     {
      "name": "source",
      "type": "String",
-     "rawValue": "\"bbacccddbbab\""
+     "rawValue": "\"bbbaacaa\""
     }
    ],
-   "expectedRaw": "\"c3\""
+   "expectedRaw": "\"b3\""
   },
   {
    "inputs": [
     {
      "name": "source",
      "type": "String",
-     "rawValue": "\"dog\""
+     "rawValue": "\"ebedaa\""
     }
    ],
-   "expectedRaw": "\"g1\""
+   "expectedRaw": "\"a2\""
   }
  ]
 }

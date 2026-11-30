@@ -1,98 +1,98 @@
 {
  "problemId": "atlassian-logger-rate-limiter",
- "generatedAt": "2026-09-18T23:33:34",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:28",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 22,
  "cases": [
   {
    "inputs": [
     {
      "name": "timestamps",
      "type": "int[]",
-     "rawValue": "[3, 8, 10]"
+     "rawValue": "[3, 6, 8, 10, 11]"
     },
     {
      "name": "messages",
      "type": "String[]",
-     "rawValue": "[\"foo\", \"bar\", \"foo\", \"bar\", \"bar\", \"foo\"]"
+     "rawValue": "[\"bar\", \"foo\", \"bar\", \"foo\", \"foo\"]"
     }
    ],
-   "expectedRaw": "[true, true, false]"
+   "expectedRaw": "[true, true, false, false, false]"
   },
   {
    "inputs": [
     {
      "name": "timestamps",
      "type": "int[]",
-     "rawValue": "[-3]"
+     "rawValue": "[11, 13, 14]"
     },
     {
      "name": "messages",
      "type": "String[]",
-     "rawValue": "[\"blue\", \"abc\", \"10\"]"
+     "rawValue": "[\"bar\", \"bar\", \"bar\"]"
     }
    ],
-   "expectedRaw": "[true]"
+   "expectedRaw": "[true, false, false]"
   },
   {
    "inputs": [
     {
      "name": "timestamps",
      "type": "int[]",
-     "rawValue": "[11, 2, 1, 3, 8, 1]"
+     "rawValue": "[1, 2, 3, 8, 10, 11]"
     },
     {
      "name": "messages",
      "type": "String[]",
-     "rawValue": "[\"foo\", \"foo\", \"bar\", \"foo\", \"bar\", \"foo\", \"foo\"]"
+     "rawValue": "[\"foo\", \"bar\", \"bar\", \"foo\", \"foo\", \"foo\"]"
     }
    ],
-   "expectedRaw": "[true, false, true, false, false, false]"
+   "expectedRaw": "[true, true, false, false, false, true]"
   },
   {
    "inputs": [
     {
      "name": "timestamps",
      "type": "int[]",
-     "rawValue": "[1, 2, 3, 10]"
+     "rawValue": "[2, 3, 4, 8, 10, 11]"
     },
     {
      "name": "messages",
      "type": "String[]",
-     "rawValue": "[\"bar\", \"foo\", \"bar\", \"foo\"]"
+     "rawValue": "[\"bar\", \"foo\", \"foo\", \"bar\", \"foo\", \"foo\"]"
     }
    ],
-   "expectedRaw": "[true, true, false, false]"
+   "expectedRaw": "[true, true, false, false, false, false]"
   },
   {
    "inputs": [
     {
      "name": "timestamps",
      "type": "int[]",
-     "rawValue": "[2, 1, 8, 10]"
+     "rawValue": "[7, 12]"
     },
     {
      "name": "messages",
      "type": "String[]",
-     "rawValue": "[\"foo\", \"bar\", \"foo\", \"bar\", \"bar\"]"
+     "rawValue": "[\"bar\", \"foo\"]"
     }
    ],
-   "expectedRaw": "[true, true, false, false]"
+   "expectedRaw": "[true, true]"
   },
   {
    "inputs": [
     {
      "name": "timestamps",
      "type": "int[]",
-     "rawValue": "[1, 3, 8, 10, 11]"
+     "rawValue": "[1, 3, 4, 8, 11]"
     },
     {
      "name": "messages",
      "type": "String[]",
-     "rawValue": "[\"foo\", \"foo\", \"foo\", \"bar\", \"foo\", \"foo\"]"
+     "rawValue": "[\"foo\", \"bar\", \"foo\", \"bar\", \"foo\"]"
     }
    ],
-   "expectedRaw": "[true, false, false, true, true]"
+   "expectedRaw": "[true, true, false, false, true]"
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
  "problemId": "rippling-employee-access-management",
- "generatedAt": "2026-09-18T23:33:55",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:58",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,60 +9,60 @@
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"GRANT\", \"e1\", \"repo\", \"READ\"], [\"GRANT\", \"e1\", \"db\", \"ADMIN\"], [\"GET_RESOURCES\", \"e1\"], [\"GET_ACCESS\", \"e1\", \"repo\"], [\"REVOKE\", \"e1\", \"repo\", \"ALL\"], [\"GET_RESOURCES\", \"e1\"]]"
+     "rawValue": "[[\"GRANT\", \"e1\", \"repo\", \"READ\"], [\"GRANT\", \"e1\", \"311d\", \"ADMIN\"], [\"GET_RESOURCES\", \"e1\"], [\"GET_ACCESS\", \"e1\", \"repo\"], [\"REVOKE\", \"e1\", \"repo\", \"ALL\"], [\"GET_RESOURCES\", \"e1\"]]"
     }
    ],
-   "expectedRaw": "[[\"true\"], [\"true\"], [\"db\", \"repo\"], [\"READ\"], [\"true\"], [\"db\"]]"
+   "expectedRaw": "[[\"true\"], [\"true\"], [\"311d\", \"repo\"], [\"READ\"], [\"true\"], [\"311d\"]]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"GRANT\", \"e1\", \"repo\", \"READ\"], [\"GRANT\", \"e1\", \"repo\", \"WRITE\"], [\"GRANT\", \"e1\", \"db\", \"ADMIN\"], [\"GET_ACCESS\", \"e1\", \"repo\"], [\"GET_RESOURCES\", \"e1\"], [\"REVOKE\", \"repo\", \"GET_ACCESS\", \"repo\", \"READ\"], [\"GET_ACCESS\", \"e1\", \"repo\"], [\"GET_ACCESS\", \"e1\", \"repo\"], [\"GET_RESOURCES\", \"e1\"]]"
+     "rawValue": "[[\"GRANT\", \"e1\", \"a\", \"READ\"], [\"GRANT\", \"e1\", \"repo\", \"WRITE\"], [\"GRANT\", \"e1\", \"db\", \"ADMIN\"], [\"GET_ACCESS\", \"c3_C1c\", \"e1\", \"repo\"], [\"GET_RESOURCES\", \"aBdA0\"], [\"REVOKE\", \"e1\", \"repo\", \"READ\"], [\"GET_ACCESS\", \"e1\", \"repo\"], [\"REVOKE\", \"e1\", \"repo\", \"ALL\"], [\"d1CaA\", \"e1\", \"repo\", \"WRITE\"], [\"GET_RESOURCES\", \"e1\"]]"
     }
    ],
-   "expectedRaw": "[[\"true\"], [\"true\"], [\"true\"], [\"READ\", \"WRITE\"], [\"db\", \"repo\"], [\"false\"], [\"READ\", \"WRITE\"], [\"READ\", \"WRITE\"], [\"db\", \"repo\"]]"
+   "expectedRaw": "[[\"true\"], [\"true\"], [\"true\"], [], [], [\"false\"], [\"WRITE\"], [\"true\"], [], [\"a\", \"db\"]]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"GET_ACCESS\", \"e1\", \"repo\"], [\"GET_RESOURCES\", \"e1\"], [\"GRANT\", \"e1\", \"repo\", \"WRITE\"], [\"GRANT\", \"e1\", \"repo\", \"READ\"], [\"REVOKE\", \"e1\", \"repo\", \"ALL\"], [\"GET_RESOURCES\", \"e1\"], [\"GET_ACCESS\", \"e1\", \"repo\"], [\"GET_RESOURCES\", \"e1\"], [\"GRANT\", \"e1\", \"db\", \"ADMIN\"], [\"REVOKE\", \"e1\", \"repo\", \"READ\"]]"
+     "rawValue": "[[\"2bce\"], [\"B\", \"c0B\", \"_a\", \"dCe0B_\", \"A3\"], [\"c\", \"31_3c1\", \"bbbc\", \"ccB\"], [\"0A\", \"_deb\"], [\"2b\", \"ea1aA\", \"BB\"], [\"BBA0\", \"c\", \"A\"]]"
     }
    ],
-   "expectedRaw": "[[], [], [\"true\"], [\"true\"], [\"true\"], [], [], [], [\"true\"], [\"false\"]]"
+   "expectedRaw": "[[], [], [], [], [], []]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"b\", \"0\"], [\"0\", \"1\"]]"
+     "rawValue": "[[\"GET_RESOURCES\", \"e1\"], [\"REVOKE\", \"e1\", \"repo\", \"ALL\"], [\"AdAa\", \"e1\"], [\"GRANT\", \"e1\", \"repo\", \"WRITE\"], [\"GRANT\", \"1ceB22\", \"eb0e\", \"ADMIN\"], [\"GET_ACCESS\", \"e1\", \"repo\"], [\"GRANT\", \"e1\", \"repo\", \"READ\"], [\"REVOKE\", \"e1\", \"0ceB\", \"READ\"]]"
     }
    ],
-   "expectedRaw": "[[], []]"
+   "expectedRaw": "[[], [\"false\"], [], [\"true\"], [\"true\"], [\"WRITE\"], [\"true\"], [\"false\"]]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"REVOKE\", \"e1\", \"repo\", \"READ\"], [\"REVOKE\", \"e1\", \"repo\", \"ALL\"], [\"GRANT\", \"e1\", \"repo\", \"READ\"], [\"GET_RESOURCES\", \"e1\"], [\"GRANT\", \"e1\", \"db\", \"ADMIN\"], [\"GRANT\", \"e1\", \"repo\", \"WRITE\"], [\"GET_ACCESS\", \"e1\", \"repo\"], [\"GET_ACCESS\", \"e1\", \"repo\"]]"
+     "rawValue": "[[\"e23c0\", \"e1\", \"repo\", \"READ\"], [\"GRANT\", \"e1\", \"repo\", \"WRITE\"], [\"GRANT\", \"e1\", \"GRANT\", \"GRANT\"], [\"GET_ACCESS\", \"e1\", \"repo\"], [\"GET_RESOURCES\", \"e1\"], [\"REVOKE\", \"e1\", \"repo\", \"READ\"], [\"GET_ACCESS\", \"e1\", \"repo\"], [\"REVOKE\", \"e1\", \"repo\", \"ALL\"], [\"GET_RESOURCES\", \"e1\"]]"
     }
    ],
-   "expectedRaw": "[[\"false\"], [\"false\"], [\"true\"], [\"repo\"], [\"true\"], [\"true\"], [\"READ\", \"WRITE\"], [\"READ\", \"WRITE\"]]"
+   "expectedRaw": "[[], [\"true\"], [\"true\"], [\"WRITE\"], [\"GRANT\", \"repo\"], [\"false\"], [\"WRITE\"], [\"true\"], [\"GRANT\"]]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"GRANT\", \"e1\", \"repo\", \"READ\"], [\"GRANT\", \"e1\", \"repo\", \"WRITE\"], [\"GET_ACCESS\", \"e1\", \"repo\"], [\"GET_RESOURCES\", \"e1\"], [\"REVOKE\", \"e1\", \"repo\", \"READ\"], [\"GRANT\", \"e1\", \"db\", \"ADMIN\"], [\"GET_ACCESS\", \"e1\", \"repo\"], [\"GET_RESOURCES\", \"e1\"], [\"REVOKE\", \"e1\", \"repo\", \"ALL\"]]"
+     "rawValue": "[[\"GRANT\", \"e1\", \"aaBeA\", \"READ\"], [\"GRANT\", \"e1\", \"_\", \"WRITE\"], [\"GRANT\", \"e1\", \"db\", \"ADMIN\"], [\"GET_ACCESS\", \"e1\", \"repo\"], [\"GET_RESOURCES\", \"e1\"], [\"REVOKE\", \"e1\", \"repo\", \"READ\"], [\"REVOKE\", \"e1\", \"b\", \"ALL\"], [\"GET_RESOURCES\", \"e1\"]]"
     }
    ],
-   "expectedRaw": "[[\"true\"], [\"true\"], [\"READ\", \"WRITE\"], [\"repo\"], [\"true\"], [\"true\"], [\"WRITE\"], [\"db\", \"repo\"], [\"true\"]]"
+   "expectedRaw": "[[\"true\"], [\"true\"], [\"true\"], [], [\"_\", \"aaBeA\", \"db\"], [\"false\"], [\"false\"], [\"_\", \"aaBeA\", \"db\"]]"
   }
  ]
 }

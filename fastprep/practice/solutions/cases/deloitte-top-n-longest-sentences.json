@@ -1,98 +1,98 @@
 {
  "problemId": "deloitte-top-n-longest-sentences",
- "generatedAt": "2026-09-18T23:33:38",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:37",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 1,
  "cases": [
   {
    "inputs": [
     {
      "name": "sentences",
      "type": "String[]",
-     "rawValue": "[\"medium text\"]"
+     "rawValue": "[\"ce\"]"
     },
     {
      "name": "n",
      "type": "int",
-     "rawValue": "2"
+     "rawValue": "1"
     }
    ],
-   "expectedRaw": "[\"medium text\"]"
+   "expectedRaw": "[\"ce\"]"
   },
   {
    "inputs": [
     {
      "name": "sentences",
      "type": "String[]",
-     "rawValue": "[\"bbb\", \"d\", \"bbb\", \"d\", \"aa\"]"
+     "rawValue": "[\"medium text\", \"the longest one\", \"medium text\", \"tiny\"]"
     },
     {
      "name": "n",
      "type": "int",
-     "rawValue": "0"
+     "rawValue": "3"
     }
    ],
-   "expectedRaw": "[]"
+   "expectedRaw": "[\"the longest one\", \"medium text\", \"medium text\"]"
   },
   {
    "inputs": [
     {
      "name": "sentences",
      "type": "String[]",
-     "rawValue": "[\"short\", \"the longest one\", \"short\", \"tiny\"]"
+     "rawValue": "[\"cbed\"]"
     },
     {
      "name": "n",
      "type": "int",
-     "rawValue": "2"
+     "rawValue": "1"
     }
    ],
-   "expectedRaw": "[\"the longest one\", \"short\"]"
+   "expectedRaw": "[\"cbed\"]"
   },
   {
    "inputs": [
     {
      "name": "sentences",
      "type": "String[]",
-     "rawValue": "[\"short\", \"tiny\", \"tiny\"]"
+     "rawValue": "[\"bbb\", \"bbb\", \"d\", \"aa\"]"
     },
     {
      "name": "n",
      "type": "int",
-     "rawValue": "2"
+     "rawValue": "4"
     }
    ],
-   "expectedRaw": "[\"short\", \"tiny\"]"
+   "expectedRaw": "[\"bbb\", \"bbb\", \"aa\", \"d\"]"
   },
   {
    "inputs": [
     {
      "name": "sentences",
      "type": "String[]",
-     "rawValue": "[\"short\", \"medium text\", \"tiny\", \"the longest one\"]"
+     "rawValue": "[\"c\", \"ae\", \"aea\"]"
     },
     {
      "name": "n",
      "type": "int",
-     "rawValue": "2"
+     "rawValue": "1"
     }
    ],
-   "expectedRaw": "[\"the longest one\", \"medium text\"]"
+   "expectedRaw": "[\"aea\"]"
   },
   {
    "inputs": [
     {
      "name": "sentences",
      "type": "String[]",
-     "rawValue": "[\"short\", \"medium text\", \"the longest one\", \"tiny\"]"
+     "rawValue": "[\"aa\", \"cdad\", \"ccc\", \"d\"]"
     },
     {
      "name": "n",
      "type": "int",
-     "rawValue": "-2"
+     "rawValue": "4"
     }
    ],
-   "expectedRaw": "[\"the longest one\", \"medium text\"]"
+   "expectedRaw": "[\"cdad\", \"ccc\", \"aa\", \"d\"]"
   }
  ]
 }

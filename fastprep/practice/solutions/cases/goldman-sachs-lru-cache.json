@@ -1,60 +1,15 @@
 {
  "problemId": "goldman-sachs-lru-cache",
- "generatedAt": "2026-09-18T23:33:41",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 1,
+ "generatedAt": "2026-11-30T22:35:39",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 10,
  "cases": [
   {
    "inputs": [
     {
      "name": "capacity",
      "type": "int",
-     "rawValue": "3"
-    },
-    {
-     "name": "operations",
-     "type": "String[]",
-     "rawValue": "[\"PUT 2 20\", \"GET 1\", \"PUT 3 30\", \"GET 2\", \"GET 3\"]"
-    }
-   ],
-   "expectedRaw": "[-1, 20, 30]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "capacity",
-     "type": "int",
-     "rawValue": "1"
-    },
-    {
-     "name": "operations",
-     "type": "String[]",
-     "rawValue": "[\"PUT 6 4\", \"PUT 5 7\", \"PUT 5 9\", \"GET 5\"]"
-    }
-   ],
-   "expectedRaw": "[9]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "capacity",
-     "type": "int",
-     "rawValue": "3"
-    },
-    {
-     "name": "operations",
-     "type": "String[]",
-     "rawValue": "[\"PUT 8 0\", \"GET 8\", \"PUT 8 0\", \"GET 8\"]"
-    }
-   ],
-   "expectedRaw": "[0, 0]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "capacity",
-     "type": "int",
-     "rawValue": "2"
+     "rawValue": "4"
     },
     {
      "name": "operations",
@@ -69,15 +24,45 @@
     {
      "name": "capacity",
      "type": "int",
-     "rawValue": "2"
+     "rawValue": "3"
     },
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"PUT 1 10\", \"PUT 2 20\", \"GET 1\", \"GET 2\", \"GET 3\"]"
+     "rawValue": "[\"GET 3\", \"GET 2\", \"PUT 1 10\", \"PUT 3 30\", \"GET 1\", \"PUT 2 20\"]"
     }
    ],
-   "expectedRaw": "[10, 20, -1]"
+   "expectedRaw": "[-1, -1, 10]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "capacity",
+     "type": "int",
+     "rawValue": "5"
+    },
+    {
+     "name": "operations",
+     "type": "String[]",
+     "rawValue": "[\"PUT 5 9\", \"PUT 5 7\", \"GET 5\", \"PUT 6 4\", \"GET 5\"]"
+    }
+   ],
+   "expectedRaw": "[7, 7]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "capacity",
+     "type": "int",
+     "rawValue": "7"
+    },
+    {
+     "name": "operations",
+     "type": "String[]",
+     "rawValue": "[\"PUT 1 10\", \"PUT 3 30\", \"PUT 2 20\", \"PUT 1 10\", \"PUT 3 30\", \"GET 2\", \"GET 3\"]"
+    }
+   ],
+   "expectedRaw": "[20, 30]"
   },
   {
    "inputs": [
@@ -89,10 +74,25 @@
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"PUT 6 4\", \"PUT 5 7\", \"PUT 5 9\", \"GET 5\", \"PUT 6 4\", \"GET 5\"]"
+     "rawValue": "[\"GET 8\", \"PUT 8 0\"]"
     }
    ],
-   "expectedRaw": "[9, -1]"
+   "expectedRaw": "[-1]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "capacity",
+     "type": "int",
+     "rawValue": "2"
+    },
+    {
+     "name": "operations",
+     "type": "String[]",
+     "rawValue": "[\"GET 5\", \"PUT 5 9\", \"GET 5\", \"PUT 5 7\", \"PUT 6 4\"]"
+    }
+   ],
+   "expectedRaw": "[-1, 9]"
   }
  ]
 }

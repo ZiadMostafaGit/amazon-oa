@@ -1,7 +1,7 @@
 {
  "problemId": "cisco-find-sub-string",
- "generatedAt": "2026-09-18T23:33:36",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:34",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,27 +9,47 @@
     {
      "name": "inputStr",
      "type": "String",
-     "rawValue": "\"YABCCCBAZ\""
+     "rawValue": "\"CCCAC\""
     }
    ],
-   "expectedRaw": "\"ABCCCBA\""
+   "expectedRaw": "\"CAC\""
   },
   {
    "inputs": [
     {
      "name": "inputStr",
      "type": "String",
-     "rawValue": "\"YABCCBZ\""
+     "rawValue": "\"ACBAB\""
     }
    ],
-   "expectedRaw": "\"BCCB\""
+   "expectedRaw": "\"BAB\""
   },
   {
    "inputs": [
     {
      "name": "inputStr",
      "type": "String",
-     "rawValue": "\"1\""
+     "rawValue": "\"ACBCAC\""
+    }
+   ],
+   "expectedRaw": "\"ACBCA\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "inputStr",
+     "type": "String",
+     "rawValue": "\"CCCACB\""
+    }
+   ],
+   "expectedRaw": "\"CAC\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "inputStr",
+     "type": "String",
+     "rawValue": "\"A\""
     }
    ],
    "expectedRaw": "\"None\""
@@ -39,30 +59,10 @@
     {
      "name": "inputStr",
      "type": "String",
-     "rawValue": "\"ABCC\""
+     "rawValue": "\"BA\""
     }
    ],
-   "expectedRaw": "\"CC\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "inputStr",
-     "type": "String",
-     "rawValue": "\"YABCCBAAZ\""
-    }
-   ],
-   "expectedRaw": "\"ABCCBA\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "inputStr",
-     "type": "String",
-     "rawValue": "\"YABCCBBAZ\""
-    }
-   ],
-   "expectedRaw": "\"BCCB\""
+   "expectedRaw": "\"None\""
   }
  ]
 }

@@ -1,15 +1,15 @@
 {
  "problemId": "tekion-coin-game-from-ends",
- "generatedAt": "2026-09-18T23:33:58",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 1,
+ "generatedAt": "2026-11-30T22:36:02",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 0,
  "cases": [
   {
    "inputs": [
     {
      "name": "coins",
      "type": "int[]",
-     "rawValue": "[2, 2, 2]"
+     "rawValue": "[14, 2, 2]"
     }
    ],
    "expectedRaw": "true"
@@ -19,7 +19,7 @@
     {
      "name": "coins",
      "type": "int[]",
-     "rawValue": "[2, 10, 2, 2, 20, 10, 30]"
+     "rawValue": "[30, 2, 18, 7, 7, 2]"
     }
    ],
    "expectedRaw": "true"
@@ -29,7 +29,7 @@
     {
      "name": "coins",
      "type": "int[]",
-     "rawValue": "[15, 3, 7]"
+     "rawValue": "[4, 16, 2, 2]"
     }
    ],
    "expectedRaw": "true"
@@ -39,7 +39,7 @@
     {
      "name": "coins",
      "type": "int[]",
-     "rawValue": "[7, 3]"
+     "rawValue": "[3, 15, 3, 5]"
     }
    ],
    "expectedRaw": "true"
@@ -49,7 +49,7 @@
     {
      "name": "coins",
      "type": "int[]",
-     "rawValue": "[8, 3, 7, 8]"
+     "rawValue": "[8, 3, 7]"
     }
    ],
    "expectedRaw": "true"
@@ -59,7 +59,7 @@
     {
      "name": "coins",
      "type": "int[]",
-     "rawValue": "[20, 30, 2, 2, 2, 2]"
+     "rawValue": "[20, 2, 2, 2, 10]"
     }
    ],
    "expectedRaw": "true"

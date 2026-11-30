@@ -1,20 +1,50 @@
 {
  "problemId": "amazon-minimum-robot-human-fulfillment-time",
- "generatedAt": "2026-11-10T15:26:06",
- "from": "reference solution, verified 2026-11-10T15:25:39",
- "rejected": 7,
+ "generatedAt": "2026-11-30T22:35:24",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 32,
  "cases": [
   {
    "inputs": [
     {
      "name": "humanTime",
      "type": "long[]",
-     "rawValue": "[9, 4, 6, 8, 6, 4, 4]"
+     "rawValue": "[9, 6, 8, 6, 7, 4, 9]"
     },
     {
      "name": "robotTime",
      "type": "long[]",
-     "rawValue": "[4, 3, 7, 7, 9, 8]"
+     "rawValue": "[4, 7, 3, 7, 7, 8, 7]"
+    }
+   ],
+   "expectedRaw": "7"
+  },
+  {
+   "inputs": [
+    {
+     "name": "humanTime",
+     "type": "long[]",
+     "rawValue": "[12, 3, 18, 7, 18, 6]"
+    },
+    {
+     "name": "robotTime",
+     "type": "long[]",
+     "rawValue": "[12, 18, 3, 4, 5, 5]"
+    }
+   ],
+   "expectedRaw": "12"
+  },
+  {
+   "inputs": [
+    {
+     "name": "humanTime",
+     "type": "long[]",
+     "rawValue": "[9, 15, 6, 4, 4]"
+    },
+    {
+     "name": "robotTime",
+     "type": "long[]",
+     "rawValue": "[6, 3, 9, 4, 8]"
     }
    ],
    "expectedRaw": "8"
@@ -24,52 +54,7 @@
     {
      "name": "humanTime",
      "type": "long[]",
-     "rawValue": "[9, 6, 0, 6, 4, 4, 4, 6]"
-    },
-    {
-     "name": "robotTime",
-     "type": "long[]",
-     "rawValue": "[3, 7, 7, 9, 8]"
-    }
-   ],
-   "expectedRaw": "8"
-  },
-  {
-   "inputs": [
-    {
-     "name": "humanTime",
-     "type": "long[]",
-     "rawValue": "[5, 0, -4, -3, 6, 3]"
-    },
-    {
-     "name": "robotTime",
-     "type": "long[]",
-     "rawValue": "[3, 4, -3]"
-    }
-   ],
-   "expectedRaw": "1"
-  },
-  {
-   "inputs": [
-    {
-     "name": "humanTime",
-     "type": "long[]",
-     "rawValue": "[0, 3]"
-    },
-    {
-     "name": "robotTime",
-     "type": "long[]",
-     "rawValue": "[10, 2]"
-    }
-   ],
-   "expectedRaw": "2"
-  },
-  {
-   "inputs": [
-    {
-     "name": "humanTime",
-     "type": "long[]",
-     "rawValue": "[2, 3, 3]"
+     "rawValue": "[3, 2]"
     },
     {
      "name": "robotTime",
@@ -84,15 +69,30 @@
     {
      "name": "humanTime",
      "type": "long[]",
-     "rawValue": "[9, 6, 8, 6, 4]"
+     "rawValue": "[12, 1]"
     },
     {
      "name": "robotTime",
      "type": "long[]",
-     "rawValue": "[4, 3, 7, 9, 8]"
+     "rawValue": "[15, 10]"
     }
    ],
-   "expectedRaw": "8"
+   "expectedRaw": "12"
+  },
+  {
+   "inputs": [
+    {
+     "name": "humanTime",
+     "type": "long[]",
+     "rawValue": "[17, 3]"
+    },
+    {
+     "name": "robotTime",
+     "type": "long[]",
+     "rawValue": "[12, 18]"
+    }
+   ],
+   "expectedRaw": "12"
   }
  ]
 }

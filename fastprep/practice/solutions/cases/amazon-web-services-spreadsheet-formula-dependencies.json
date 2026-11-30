@@ -1,68 +1,68 @@
 {
  "problemId": "amazon-web-services-spreadsheet-formula-dependencies",
- "generatedAt": "2026-09-18T23:33:32",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 2,
+ "generatedAt": "2026-11-30T22:35:26",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 46,
  "cases": [
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"FORMULA C1 A1+B1\", \"GET C1\", \"SET A1 10\"]"
+     "rawValue": "[\"GET A1\", \"FORMULA A1 Z26+5\", \"GET A1\", \"GET A1\", \"SET Z26 2\", \"SET A1 -3\"]"
     }
    ],
-   "expectedRaw": "[0]"
+   "expectedRaw": "[0, 5, 5]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"SET A1 -3\", \"SET Z26 2\", \"GET Z26\", \"GET A1\", \"GET A1\", \"GET A1\", \"FORMULA A1 Z26+5\"]"
+     "rawValue": "[\"SET A1 5\", \"SET B1 7\", \"FORMULA C1 A1+B1\", \"SET A1 10\", \"SET A1 10\", \"GET C1\"]"
     }
    ],
-   "expectedRaw": "[2, -3, -3, -3]"
+   "expectedRaw": "[17]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"GET A1\", \"GET A1\", \"FORMULA A1 Z26+5\", \"GET A1\", \"SET Z26 2\", \"GET Z26\"]"
+     "rawValue": "[\"GET Z26\", \"FORMULLA A1 Z26+5\", \"GET A1\", \"SET Z26 2\", \"GET A1\", \"SET Z26 2\", \"GET Z26\"]"
     }
    ],
-   "expectedRaw": "[0, 0, 5, 2]"
+   "expectedRaw": "[0, 0, 0, 0, 2]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"SET A1 5\", \"SET B1 7\", \"FORMULA C1 A1+B1\", \"GET C1\"]"
+     "rawValue": "[\"SET A1 5\", \"FORMULA C1 A1+B1\", \"GET C1\", \"SET A1 10\", \"GET C1\"]"
     }
    ],
-   "expectedRaw": "[12]"
+   "expectedRaw": "[5, 10]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"GET Z26\", \"FORMULA A1 Z26+5\", \"GET A1\", \"GET Z26\", \"GET A1\", \"SET A1 -3\", \"GET A1\"]"
+     "rawValue": "[\"GET Z26\", \"FORMULA A1 Z26+5\", \"SET A1 -3\", \"SET Z26 2\", \"GET A1\", \"SET A1 -3\", \"SET Z26 2\"]"
     }
    ],
-   "expectedRaw": "[0, 5, 0, 5, -3]"
+   "expectedRaw": "[0, -3]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"SET A1 3\", \"FORMULA B1 A1+A1+2\", \"GET B1\", \"FORMULA C1 B1+A1\", \"GET C1\", \"GET B1\", \"GET C1\"]"
+     "rawValue": "[\"GET A1\", \"GET Z26\", \"FORMULA A1 Z26+5\", \"SET Z26 2\", \"GET A1\", \"SET A1 -3\", \"GET A1\"]"
     }
    ],
-   "expectedRaw": "[8, 11, 8, 11]"
+   "expectedRaw": "[0, 0, 7, -3]"
   }
  ]
 }

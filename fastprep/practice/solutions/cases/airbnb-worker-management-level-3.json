@@ -1,7 +1,7 @@
 {
  "problemId": "airbnb-worker-management-level-3",
- "generatedAt": "2026-09-18T23:33:28",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:19",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 5,
  "cases": [
   {
@@ -9,7 +9,17 @@
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"dog\", \"0\", \"abc\"], [\"bc\", \"b\"], [\"cat\", \"red\"]]"
+     "rawValue": "[[\"d1CaA\", \"d3\", \"3_\", \"1c02\"], [\"b\", \"c\"], [\"BbB2bc\", \"1aB\", \"c0B\", \"_a\"], [\"Ce\", \"B_cA3\", \"ac33\", \"_3c1B\", \"b\", \"c\"], [\"cB\", \"d0\", \"_C_\"]]"
+    }
+   ],
+   "expectedRaw": "[\"\", \"\", \"\", \"\", \"\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[][]",
+     "rawValue": "[[\"Ac2b0ea\", \"aAdBB\", \"_BB\", \"A0bc\", \"A\", \"B_Cde2\", \"23\"], [\"3\", \"Ad__32\", \"dBeC_b\"], [\"eb0e\", \"A_C0ce\", \"eB21\", \"eB\"]]"
     }
    ],
    "expectedRaw": "[\"\", \"\", \"\"]"
@@ -19,7 +29,17 @@
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"10\"], [\"red\", \"blue\", \"cat\"], [\"ab\"]]"
+     "rawValue": "[[\"0_\", \"de33\", \"C002\"], [\"3a\", \"_\", \"b1a\"]]"
+    }
+   ],
+   "expectedRaw": "[\"\", \"\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[][]",
+     "rawValue": "[[\"1\", \"abc\", \"bc\"], [\"x\", \"abc\", \"abc\"], [\"10\", \"10\", \"0\"]]"
     }
    ],
    "expectedRaw": "[\"\", \"\", \"\"]"
@@ -29,17 +49,7 @@
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[]"
-    }
-   ],
-   "expectedRaw": "[]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "operations",
-     "type": "String[][]",
-     "rawValue": "[[\"blue\"], [\"blue\", \"1\", \"dog\", \"10\"]]"
+     "rawValue": "[[\"cA_aA\", \"dec3\", \"c\", \"203a\", \"B2\"], [\"1C\"]]"
     }
    ],
    "expectedRaw": "[\"\", \"\"]"
@@ -49,17 +59,7 @@
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"0\", \"x\", \"1\", \"ab\", \"bc\"], [\"ab\", \"a\", \"b\"]]"
-    }
-   ],
-   "expectedRaw": "[\"\", \"\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "operations",
-     "type": "String[][]",
-     "rawValue": "[[\"10\"], [\"10\"]]"
+     "rawValue": "[[\"ab\", \"cat\", \"yz\", \"1\"], [\"a\"]]"
     }
    ],
    "expectedRaw": "[\"\", \"\"]"

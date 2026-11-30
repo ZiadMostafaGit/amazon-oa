@@ -1,45 +1,15 @@
 {
  "problemId": "confluent-wildcard-star-matching",
- "generatedAt": "2026-09-18T23:33:37",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:35",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 2,
  "cases": [
   {
    "inputs": [
     {
      "name": "text",
      "type": "String",
-     "rawValue": "\"*a*b\""
-    },
-    {
-     "name": "pattern",
-     "type": "String",
-     "rawValue": "\"*a*b\""
-    }
-   ],
-   "expectedRaw": "true"
-  },
-  {
-   "inputs": [
-    {
-     "name": "text",
-     "type": "String",
-     "rawValue": "\"adceb\""
-    },
-    {
-     "name": "pattern",
-     "type": "String",
-     "rawValue": "\"adceb\""
-    }
-   ],
-   "expectedRaw": "true"
-  },
-  {
-   "inputs": [
-    {
-     "name": "text",
-     "type": "String",
-     "rawValue": "\"***\""
+     "rawValue": "\"b\""
     },
     {
      "name": "pattern",
@@ -54,42 +24,72 @@
     {
      "name": "text",
      "type": "String",
-     "rawValue": "\"10\""
-    },
-    {
-     "name": "pattern",
-     "type": "String",
-     "rawValue": "\"blue\""
-    }
-   ],
-   "expectedRaw": "false"
-  },
-  {
-   "inputs": [
-    {
-     "name": "text",
-     "type": "String",
-     "rawValue": "\"a*c*d\""
-    },
-    {
-     "name": "pattern",
-     "type": "String",
-     "rawValue": "\"acdcb\""
-    }
-   ],
-   "expectedRaw": "false"
-  },
-  {
-   "inputs": [
-    {
-     "name": "text",
-     "type": "String",
-     "rawValue": "\"*a*b\""
+     "rawValue": "\"bdebeb\""
     },
     {
      "name": "pattern",
      "type": "String",
      "rawValue": "\"adceb\""
+    }
+   ],
+   "expectedRaw": "false"
+  },
+  {
+   "inputs": [
+    {
+     "name": "text",
+     "type": "String",
+     "rawValue": "\"b\""
+    },
+    {
+     "name": "pattern",
+     "type": "String",
+     "rawValue": "\"*dad\""
+    }
+   ],
+   "expectedRaw": "false"
+  },
+  {
+   "inputs": [
+    {
+     "name": "text",
+     "type": "String",
+     "rawValue": "\"edb\""
+    },
+    {
+     "name": "pattern",
+     "type": "String",
+     "rawValue": "\"*\""
+    }
+   ],
+   "expectedRaw": "true"
+  },
+  {
+   "inputs": [
+    {
+     "name": "text",
+     "type": "String",
+     "rawValue": "\"bd\""
+    },
+    {
+     "name": "pattern",
+     "type": "String",
+     "rawValue": "\"a\""
+    }
+   ],
+   "expectedRaw": "false"
+  },
+  {
+   "inputs": [
+    {
+     "name": "text",
+     "type": "String",
+     "rawValue": "\"ec\""
+    },
+    {
+     "name": "pattern",
+     "type": "String",
+     "rawValue": "\"dbcacb*\""
     }
    ],
    "expectedRaw": "false"

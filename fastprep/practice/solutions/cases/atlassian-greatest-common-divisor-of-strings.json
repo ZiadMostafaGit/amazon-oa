@@ -1,8 +1,8 @@
 {
  "problemId": "atlassian-greatest-common-divisor-of-strings",
- "generatedAt": "2026-09-18T23:33:34",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:28",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 1,
  "cases": [
   {
    "inputs": [
@@ -14,67 +14,7 @@
     {
      "name": "str2",
      "type": "String",
-     "rawValue": "\"ABC\""
-    }
-   ],
-   "expectedRaw": "\"ABC\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "str1",
-     "type": "String",
-     "rawValue": "\"ABCABC\""
-    },
-    {
-     "name": "str2",
-     "type": "String",
-     "rawValue": "\"ABCABC\""
-    }
-   ],
-   "expectedRaw": "\"ABCABC\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "str1",
-     "type": "String",
-     "rawValue": "\"b\""
-    },
-    {
-     "name": "str2",
-     "type": "String",
-     "rawValue": "\"abc\""
-    }
-   ],
-   "expectedRaw": "\"\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "str1",
-     "type": "String",
-     "rawValue": "\"dog\""
-    },
-    {
-     "name": "str2",
-     "type": "String",
-     "rawValue": "\"blue\""
-    }
-   ],
-   "expectedRaw": "\"\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "str1",
-     "type": "String",
-     "rawValue": "\"cat\""
-    },
-    {
-     "name": "str2",
-     "type": "String",
-     "rawValue": "\"x\""
+     "rawValue": "\"CCCAC\""
     }
    ],
    "expectedRaw": "\"\""
@@ -93,6 +33,66 @@
     }
    ],
    "expectedRaw": "\"ABC\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "str1",
+     "type": "String",
+     "rawValue": "\"ACBCAC\""
+    },
+    {
+     "name": "str2",
+     "type": "String",
+     "rawValue": "\"ABCABC\""
+    }
+   ],
+   "expectedRaw": "\"\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "str1",
+     "type": "String",
+     "rawValue": "\"CCCACB\""
+    },
+    {
+     "name": "str2",
+     "type": "String",
+     "rawValue": "\"BABCB\""
+    }
+   ],
+   "expectedRaw": "\"\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "str1",
+     "type": "String",
+     "rawValue": "\"A\""
+    },
+    {
+     "name": "str2",
+     "type": "String",
+     "rawValue": "\"AAB\""
+    }
+   ],
+   "expectedRaw": "\"\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "str1",
+     "type": "String",
+     "rawValue": "\"CB\""
+    },
+    {
+     "name": "str2",
+     "type": "String",
+     "rawValue": "\"ABAB\""
+    }
+   ],
+   "expectedRaw": "\"\""
   }
  ]
 }

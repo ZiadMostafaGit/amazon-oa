@@ -1,35 +1,15 @@
 {
  "problemId": "amazon-get-min-subsegments",
- "generatedAt": "2026-09-18T23:33:30",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:22",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 2,
  "cases": [
   {
    "inputs": [
     {
      "name": "frames",
      "type": "String",
-     "rawValue": "\"11100011000\""
-    }
-   ],
-   "expectedRaw": "4"
-  },
-  {
-   "inputs": [
-    {
-     "name": "frames",
-     "type": "String",
-     "rawValue": "\"111001000\""
-    }
-   ],
-   "expectedRaw": "2"
-  },
-  {
-   "inputs": [
-    {
-     "name": "frames",
-     "type": "String",
-     "rawValue": "\"1001110\""
+     "rawValue": "\"03131\""
     }
    ],
    "expectedRaw": "1"
@@ -39,7 +19,7 @@
     {
      "name": "frames",
      "type": "String",
-     "rawValue": "\"1\""
+     "rawValue": "\"20\""
     }
    ],
    "expectedRaw": "1"
@@ -49,20 +29,40 @@
     {
      "name": "frames",
      "type": "String",
-     "rawValue": "\"1100111\""
+     "rawValue": "\"303012\""
     }
    ],
-   "expectedRaw": "3"
+   "expectedRaw": "1"
   },
   {
    "inputs": [
     {
      "name": "frames",
      "type": "String",
-     "rawValue": "\"1100110\""
+     "rawValue": "\"312\""
     }
    ],
-   "expectedRaw": "3"
+   "expectedRaw": "1"
+  },
+  {
+   "inputs": [
+    {
+     "name": "frames",
+     "type": "String",
+     "rawValue": "\"20021\""
+    }
+   ],
+   "expectedRaw": "1"
+  },
+  {
+   "inputs": [
+    {
+     "name": "frames",
+     "type": "String",
+     "rawValue": "\"211323\""
+    }
+   ],
+   "expectedRaw": "1"
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
  "problemId": "target-minimum-edit-distance-string",
- "generatedAt": "2026-09-18T23:33:58",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:36:02",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -14,7 +14,7 @@
     {
      "name": "queries",
      "type": "String[]",
-     "rawValue": "[\"cat\", \"hat\", \"cats\"]"
+     "rawValue": "[\"eadcda\", \"hat\", \"d\"]"
     }
    ],
    "expectedRaw": "[\"rat\", \"rat\", \"rat\"]"
@@ -24,75 +24,75 @@
     {
      "name": "strings",
      "type": "String[]",
-     "rawValue": "[\"cat\", \"bat\", \"rat\", \"bat\", \"bat\"]"
+     "rawValue": "[\"C\", \"dCaAc\", \"cC\", \"ccaba\", \"CB\"]"
     },
     {
      "name": "queries",
      "type": "String[]",
-     "rawValue": "[\"hat\", \"cats\"]"
+     "rawValue": "[\"abce\"]"
     }
    ],
-   "expectedRaw": "[\"bat\", \"cat\"]"
+   "expectedRaw": "[\"cC\"]"
   },
   {
    "inputs": [
     {
      "name": "strings",
      "type": "String[]",
-     "rawValue": "[\"bat\", \"cat\"]"
+     "rawValue": "[\"Bd\", \"d\", \"eBcA\"]"
     },
     {
      "name": "queries",
      "type": "String[]",
-     "rawValue": "[\"hat\"]"
+     "rawValue": "[\"abeb\", \"daaab\", \"bbd\", \"be\", \"dbc\", \"c\"]"
     }
    ],
-   "expectedRaw": "[\"bat\"]"
+   "expectedRaw": "[\"Bd\", \"d\", \"Bd\", \"Bd\", \"d\", \"d\"]"
   },
   {
    "inputs": [
     {
      "name": "strings",
      "type": "String[]",
-     "rawValue": "[\"Apple\", \"apple\"]"
+     "rawValue": "[\"eaaAd\"]"
     },
     {
      "name": "queries",
      "type": "String[]",
-     "rawValue": "[\"apple\", \"apple\"]"
+     "rawValue": "[\"cddd\", \"ceabacd\", \"dbcbcac\", \"bd\"]"
     }
    ],
-   "expectedRaw": "[\"apple\", \"apple\"]"
+   "expectedRaw": "[\"eaaAd\", \"eaaAd\", \"eaaAd\", \"eaaAd\"]"
   },
   {
    "inputs": [
     {
      "name": "strings",
      "type": "String[]",
-     "rawValue": "[\"rat\", \"cat\", \"cat\"]"
+     "rawValue": "[\"Be\"]"
     },
     {
      "name": "queries",
      "type": "String[]",
-     "rawValue": "[\"cats\"]"
+     "rawValue": "[\"ccd\"]"
     }
    ],
-   "expectedRaw": "[\"cat\"]"
+   "expectedRaw": "[\"Be\"]"
   },
   {
    "inputs": [
     {
      "name": "strings",
      "type": "String[]",
-     "rawValue": "[\"apple\"]"
+     "rawValue": "[\"ecCde\"]"
     },
     {
      "name": "queries",
      "type": "String[]",
-     "rawValue": "[\"apple\"]"
+     "rawValue": "[\"e\", \"apple\"]"
     }
    ],
-   "expectedRaw": "[\"apple\"]"
+   "expectedRaw": "[\"ecCde\", \"ecCde\"]"
   }
  ]
 }

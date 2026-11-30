@@ -1,7 +1,7 @@
 {
  "problemId": "microsoft-filter-target-anagrams",
- "generatedAt": "2026-09-18T23:33:50",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:51",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -24,42 +24,27 @@
     {
      "name": "words",
      "type": "String[]",
-     "rawValue": "[\"ate\", \"bat\", \"tan\", \"nat\", \"eat\", \"bat\", \"tea\"]"
+     "rawValue": "[\"abc\", \"abb\", \"bca\", \"abc\", \"abb\"]"
     },
     {
      "name": "target",
      "type": "String",
-     "rawValue": "\"eat\""
+     "rawValue": "\"bca\""
     }
    ],
-   "expectedRaw": "[\"ate\", \"eat\", \"tea\"]"
+   "expectedRaw": "[\"abc\", \"bca\", \"abc\"]"
   },
   {
    "inputs": [
     {
      "name": "words",
      "type": "String[]",
-     "rawValue": "[\"nat\", \"tea\", \"eat\", \"bat\", \"tan\", \"tea\", \"ate\"]"
+     "rawValue": "[\"abc\"]"
     },
     {
      "name": "target",
      "type": "String",
-     "rawValue": "\"eat\""
-    }
-   ],
-   "expectedRaw": "[\"tea\", \"eat\", \"tea\", \"ate\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "words",
-     "type": "String[]",
-     "rawValue": "[\"abc\", \"b\", \"0\", \"abc\", \"0\"]"
-    },
-    {
-     "name": "target",
-     "type": "String",
-     "rawValue": "\"1\""
+     "rawValue": "\"cat\""
     }
    ],
    "expectedRaw": "[]"
@@ -69,30 +54,45 @@
     {
      "name": "words",
      "type": "String[]",
-     "rawValue": "[\"tea\", \"bat\", \"ate\", \"eat\", \"nat\"]"
+     "rawValue": "[\"cab\", \"bdebeb\", \"bca\", \"bedac\"]"
     },
     {
      "name": "target",
      "type": "String",
-     "rawValue": "\"aet\""
+     "rawValue": "\"bca\""
     }
    ],
-   "expectedRaw": "[\"tea\", \"ate\", \"eat\"]"
+   "expectedRaw": "[\"cab\", \"bca\"]"
   },
   {
    "inputs": [
     {
      "name": "words",
      "type": "String[]",
-     "rawValue": "[\"bat\", \"tea\", \"eat\", \"aet\", \"nat\", \"tan\", \"ate\"]"
+     "rawValue": "[\"d\"]"
     },
     {
      "name": "target",
      "type": "String",
-     "rawValue": "\"ate\""
+     "rawValue": "\"dad\""
     }
    ],
-   "expectedRaw": "[\"tea\", \"eat\", \"aet\", \"ate\"]"
+   "expectedRaw": "[]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "words",
+     "type": "String[]",
+     "rawValue": "[\"bat\", \"nat\", \"tea\", \"tan\", \"aaab\"]"
+    },
+    {
+     "name": "target",
+     "type": "String",
+     "rawValue": "\"db\""
+    }
+   ],
+   "expectedRaw": "[]"
   }
  ]
 }

@@ -1,68 +1,68 @@
 {
  "problemId": "airbnb-worker-management-full-shift-grants",
- "generatedAt": "2026-09-18T23:33:28",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 1,
+ "generatedAt": "2026-11-30T22:35:19",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 5,
  "cases": [
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"ADD_WORKER\", \"Alice\", \"Engineer\", \"100\"], [\"REGISTER\", \"Alice\", \"30\"], [\"SET_DOUBLE_PAID\", \"20\", \"30\"], [\"CALC_SALARY\", \"Alice\", \"0\", \"40\"], [\"REGISTER\", \"Alice\", \"40\"], [\"REGISTER\", \"Alice\", \"60\"], [\"CALC_SALARY\", \"Alice\", \"0\", \"70\"]]"
+     "rawValue": "[[\"0aB\"], [\"0bC\", \"d1CaA\"], [\"3c\", \"_C1c02\"]]"
     }
    ],
-   "expectedRaw": "[\"true\", \"registered\", \"\", \"0\", \"registered\", \"registered\", \"1000\"]"
+   "expectedRaw": "[\"\", \"\", \"\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"ADD_WORKER\", \"Alice\", \"Engineer\", \"100\"], [\"REGISTER\", \"Alice\", \"10\"], [\"REGISTER\", \"Alice\", \"30\"], [\"SET_DOUBLE_PAID\", \"10\", \"20\"], [\"SET_DOUBLE_PAID\", \"20\", \"30\"], [\"CALC_SALARY\", \"Alice\", \"0\", \"40\"], [\"REGISTER\", \"Alice\", \"40\"], [\"REGISTER\", \"Alice\", \"60\"]]"
+     "rawValue": "[[\"2BbB\", \"bce1aB\"]]"
     }
    ],
-   "expectedRaw": "[\"true\", \"registered\", \"registered\", \"\", \"\", \"4000\", \"registered\", \"registered\"]"
+   "expectedRaw": "[\"\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"5\", \"REGISTER\", \"Bob\"], [\"REGISTER\", \"Bob\", \"15\"], [\"PROMOTE\", \"Bob\", \"Senior Developer\", \"200\", \"20\"], [\"REGISTER\", \"Bob\", \"18\"], [\"REGISTER\", \"Bob\", \"22\"], [\"REGISTER\", \"Bob\", \"35\"], [\"GET\", \"Bob\"], [\"TOP_N_WORKERS\", \"5\", \"Senior Developer\"], [\"SET_DOUBLE_PAID\", \"25\", \"35\"], [\"CALC_SALARY\", \"Bob\", \"0\", \"40\"], [\"CALC_SALARY\", \"Bob\", \"28\", \"32\"]]"
+     "rawValue": "[[\"2\"], [\"e0\"], [\"A\", \"Cac\"]]"
     }
    ],
-   "expectedRaw": "[\"\", \"invalid_request\", \"invalid_request\", \"invalid_request\", \"invalid_request\", \"invalid_request\", \"\", \"\", \"\", \"\", \"\"]"
+   "expectedRaw": "[\"\", \"\", \"\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"GET\", \"Bob\"], [\"TOP_N_WORKERS\", \"5\", \"Senior Developer\"], [\"REGISTER\", \"Bob\", \"5\"], [\"REGISTER\", \"Bob\", \"18\"], [\"REGISTER\", \"Bob\", \"25\"], [\"SET_DOUBLE_PAID\", \"25\", \"35\"], [\"CALC_SALARY\", \"Bob\", \"0\", \"40\"], [\"ADD_WORKER\", \"Bob\", \"Developer\", \"100\"], [\"REGISTER\", \"Bob\", \"35\"], [\"REGISTER\", \"Bob\", \"22\"], [\"REGISTER\", \"Bob\", \"15\"], [\"CALC_SALARY\", \"Bob\", \"28\", \"32\"]]"
+     "rawValue": "[[\"ADD_WORKER\", \"Alice\", \"Engineer\", \"100\"], [\"ea1aA\", \"10\"], [\"SET_DOUBLE_PAID\", \"10\", \"20\"], [\"CALC_SALARY\", \"Alice\", \"0\", \"70\"], [\"SET_DOUBLE_PAID\", \"20\", \"30\"], [\"A\", \"Alice\", \"0\", \"40\"], [\"REGISTER\", \"Alice\", \"40\"], [\"bcaA3\", \"A_BB\", \"60\"], [\"SET_DOUBLE_PAID\", \"45\", \"55\"], [\"CALC_SALARY\", \"Alice\", \"0\", \"70\"]]"
     }
    ],
-   "expectedRaw": "[\"\", \"\", \"invalid_request\", \"invalid_request\", \"invalid_request\", \"\", \"\", \"true\", \"registered\", \"registered\", \"registered\", \"0\"]"
+   "expectedRaw": "[\"true\", \"\", \"\", \"0\", \"\", \"\", \"registered\", \"\", \"\", \"0\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"ADD_WORKER\", \"Alice\", \"Engineer\", \"100\"], [\"REGISTER\", \"Alice\", \"10\"], [\"REGISTER\", \"Alice\", \"30\"], [\"SET_DOUBLE_PAID\", \"45\", \"55\"], [\"SET_DOUBLE_PAID\", \"10\", \"20\"], [\"SET_DOUBLE_PAID\", \"20\", \"30\"], [\"CALC_SALARY\", \"Alice\", \"0\", \"40\"], [\"REGISTER\", \"Alice\", \"40\"], [\"REGISTER\", \"Alice\", \"60\"], [\"SET_DOUBLE_PAID\", \"45\", \"55\"], [\"CALC_SALARY\", \"Alice\", \"0\", \"70\"]]"
+     "rawValue": "[[\"bc\"], [\"b\", \"blue\", \"0\", \"bc\", \"ab\"], [\"0\", \"x\", \"b\", \"1\", \"1\"]]"
     }
    ],
-   "expectedRaw": "[\"true\", \"registered\", \"registered\", \"\", \"\", \"\", \"4000\", \"registered\", \"registered\", \"\", \"6000\"]"
+   "expectedRaw": "[\"\", \"\", \"\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"ADD_WORKER\", \"Alice\", \"Engineer\", \"100\"], [\"REGISTER\", \"Alice\", \"10\"], [\"REGISTER\", \"Alice\", \"30\"], [\"SET_DOUBLE_PAID\", \"10\", \"20\"], [\"SET_DOUBLE_PAID\", \"20\", \"30\"], [\"CALC_SALARY\", \"Alice\", \"0\", \"40\"], [\"REGISTER\", \"Alice\", \"60\"], [\"REGISTER\", \"Alice\", \"60\"], [\"SET_DOUBLE_PAID\", \"45\", \"55\"], [\"CALC_SALARY\", \"Alice\", \"0\", \"70\"]]"
+     "rawValue": "[[\"2cb0\", \"C0\", \"b\", \"_Cb\"], [\"1\", \"2a1\", \"Bec\"], [\"B\", \"a\"], [\"0_\", \"cCa\", \"d_db\"]]"
     }
    ],
-   "expectedRaw": "[\"true\", \"registered\", \"registered\", \"\", \"\", \"4000\", \"registered\", \"registered\", \"\", \"4000\"]"
+   "expectedRaw": "[\"\", \"\", \"\", \"\"]"
   }
  ]
 }

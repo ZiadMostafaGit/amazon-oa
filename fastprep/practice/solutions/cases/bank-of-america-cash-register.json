@@ -1,7 +1,7 @@
 {
  "problemId": "bank-of-america-cash-register",
- "generatedAt": "2026-09-18T23:33:34",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:29",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 3,
  "cases": [
   {
@@ -9,57 +9,72 @@
     {
      "name": "purchasePrice",
      "type": "String",
-     "rawValue": "\"12.37\""
-    },
-    {
-     "name": "cashPaid",
-     "type": "String",
-     "rawValue": "\"12.37\""
-    }
-   ],
-   "expectedRaw": "\"ZERO\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "purchasePrice",
-     "type": "String",
      "rawValue": "\"20.00\""
     },
     {
      "name": "cashPaid",
      "type": "String",
-     "rawValue": "\"20.00\""
+     "rawValue": "\"12.37\""
     }
    ],
-   "expectedRaw": "\"ZERO\""
+   "expectedRaw": "\"ERROR\""
   },
   {
    "inputs": [
     {
      "name": "purchasePrice",
      "type": "String",
-     "rawValue": "\"35.000\""
+     "rawValue": "\"1\""
     },
     {
      "name": "cashPaid",
      "type": "String",
-     "rawValue": "\"35.0\""
+     "rawValue": "\"3030\""
     }
    ],
-   "expectedRaw": "\"ZERO\""
+   "expectedRaw": "\"FIVE,ONE HUNDRED,ONE HUNDRED,ONE HUNDRED,ONE HUNDRED,ONE HUNDRED,ONE HUNDRED,ONE HUNDRED,ONE HUNDRED,ONE HUNDRED,ONE HUNDRED,ONE HUNDRED,ONE HUNDRED,ONE HUNDRED,ONE HUNDRED,ONE HUNDRED,ONE HUNDRED,ONE HUNDRED,ONE HUNDRED,ONE HUNDRED,ONE HUNDRED,ONE HUNDRED,ONE HUNDRED,ONE HUNDRED,ONE HUNDRED,ONE HUNDRED,ONE HUNDRED,ONE HUNDRED,ONE HUNDRED,ONE HUNDRED,ONE HUNDRED,TWENTY,TWO,TWO\""
   },
   {
    "inputs": [
     {
      "name": "purchasePrice",
      "type": "String",
-     "rawValue": "\"355.00\""
+     "rawValue": "\"0321.\""
     },
     {
      "name": "cashPaid",
+     "type": "String",
+     "rawValue": "\"1013\""
+    }
+   ],
+   "expectedRaw": "\"FIFTY,ONE HUNDRED,ONE HUNDRED,ONE HUNDRED,ONE HUNDRED,ONE HUNDRED,ONE HUNDRED,TWENTY,TWENTY,TWO\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "purchasePrice",
+     "type": "String",
+     "rawValue": "\"1230\""
+    },
+    {
+     "name": "cashPaid",
+     "type": "String",
+     "rawValue": "\".1\""
+    }
+   ],
+   "expectedRaw": "\"ERROR\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "purchasePrice",
      "type": "String",
      "rawValue": "\"5.00\""
+    },
+    {
+     "name": "cashPaid",
+     "type": "String",
+     "rawValue": "\"3.00\""
     }
    ],
    "expectedRaw": "\"ERROR\""
@@ -74,25 +89,10 @@
     {
      "name": "cashPaid",
      "type": "String",
-     "rawValue": "\"12.37\""
+     "rawValue": "\"20.00\""
     }
    ],
-   "expectedRaw": "\"ERROR\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "purchasePrice",
-     "type": "String",
-     "rawValue": "\"355.00\""
-    },
-    {
-     "name": "cashPaid",
-     "type": "String",
-     "rawValue": "\"35.0\""
-    }
-   ],
-   "expectedRaw": "\"ERROR\""
+   "expectedRaw": "\"ZERO\""
   }
  ]
 }

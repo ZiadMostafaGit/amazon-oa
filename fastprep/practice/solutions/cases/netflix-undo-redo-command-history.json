@@ -1,7 +1,7 @@
 {
  "problemId": "netflix-undo-redo-command-history",
- "generatedAt": "2026-09-18T23:33:51",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:53",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,7 +9,7 @@
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"UNDO\"]]"
+     "rawValue": "[[\"c\"]]"
     }
    ],
    "expectedRaw": "[\"\"]"
@@ -19,50 +19,50 @@
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"REDO\"], [\"UNDO\"], [\"UNDO\"], [\"REDO\"], [\"REDO\"], [\"EXECUTE\", \"x\"], [\"REDO\"]]"
+     "rawValue": "[[\"UNDO\"], [\"REDO\"], [\"EXECUTE\", \"x\"], [\"UNDO\"], [\"c\"], [\"REDO\"], [\"REDO\", \"REDO\"]]"
     }
    ],
-   "expectedRaw": "[\"\", \"\", \"\", \"\", \"\", \"x\", \"x\"]"
+   "expectedRaw": "[\"\", \"\", \"x\", \"\", \"x\", \"x\", \"x\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"UNDO\"], [\"REDO\"], [\"REDO\"], [\"EXECUTE\", \"x\"], [\"UNDO\"], [\"UNDO\"]]"
+     "rawValue": "[[\"a\", \"build\", \"test\", \"REDO\"], [\"test\", \"a\", \"x\", \"d\"], [\"build\"], [\"a\", \"UNDO\"], [\"d\", \"x\", \"UNDO\", \"test\", \"UNDO\", \"EXECUTE\"]]"
     }
    ],
-   "expectedRaw": "[\"\", \"\", \"\", \"x\", \"\", \"\"]"
+   "expectedRaw": "[\"\", \"\", \"\", \"\", \"\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"EXECUTE\", \"test\"], [\"REDO\"], [\"UNDO\"], [\"REDO\"]]"
+     "rawValue": "[[\"c\", \"REDO\", \"c\", \"REDO\", \"UNDO\", \"b\"], [\"EXECUTE\", \"c\", \"build\", \"UNDO\", \"test\"]]"
     }
    ],
-   "expectedRaw": "[\"test\", \"test\", \"\", \"test\"]"
+   "expectedRaw": "[\"\", \"c\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"EXECUTE\", \"build\"], [\"test\", \"test\"], [\"REDO\"]]"
+     "rawValue": "[[\"REDO\"], [\"test\"], [\"EXECUTE\", \"build\"]]"
     }
    ],
-   "expectedRaw": "[\"build\", \"build\", \"build\"]"
+   "expectedRaw": "[\"\", \"\", \"build\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"EXECUTE\", \"a\"], [\"b\", \"EXECUTE\", \"b\"], [\"EXECUTE\", \"c\"], [\"UNDO\"], [\"UNDO\"], [\"EXECUTE\", \"d\"], [\"REDO\"], [\"UNDO\"]]"
+     "rawValue": "[[\"EXECUTE\", \"build\"], [\"UNDO\"], [\"REDO\"]]"
     }
    ],
-   "expectedRaw": "[\"a\", \"a\", \"a|c\", \"a\", \"\", \"d\", \"d\", \"\"]"
+   "expectedRaw": "[\"build\", \"\", \"build\"]"
   }
  ]
 }

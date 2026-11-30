@@ -1,40 +1,20 @@
 {
  "problemId": "stripe-evolving-merchant-clusters",
- "generatedAt": "2026-09-18T23:33:58",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 1,
+ "generatedAt": "2026-11-30T22:36:01",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 14,
  "cases": [
   {
    "inputs": [
     {
      "name": "day1",
      "type": "String[]",
-     "rawValue": "[\"acct_b,address:main,2\", \"acct_b,address:main,2\"]"
+     "rawValue": "[\"acct_a,address:main,2\", \"acct_b,address:main,2\"]"
     },
     {
      "name": "day2",
      "type": "String[]",
-     "rawValue": "[\"acct_b,address:main,2\"]"
-    },
-    {
-     "name": "day3",
-     "type": "String[]",
-     "rawValue": "[]"
-    }
-   ],
-   "expectedRaw": "[\"Day 1:\", \"Day 2:\", \"Day 3:\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "day1",
-     "type": "String[]",
-     "rawValue": "[\"acct_b,address:main,2\", \"acct_a,address:main,2\", \"acct_a,address:main,2\"]"
-    },
-    {
-     "name": "day2",
-     "type": "String[]",
-     "rawValue": "[\"acct_c,email:team,2\", \"acct_c,email:team,2\"]"
+     "rawValue": "[\"acct_b,emaail:team,2\"]"
     },
     {
      "name": "day3",
@@ -49,12 +29,72 @@
     {
      "name": "day1",
      "type": "String[]",
-     "rawValue": "[\"cct_a,address:main,2\"]"
+     "rawValue": "[]"
     },
     {
      "name": "day2",
      "type": "String[]",
-     "rawValue": "[\"acct_b,email:team,2\", \"acct_b,email:team,2\", \"acct_c,email:team,2\"]"
+     "rawValue": "[\"c,x,2\", \"a,x,2\", \"a,x,2\", \"b,x,2\", \"m1,z,1\"]"
+    },
+    {
+     "name": "day3",
+     "type": "String[]",
+     "rawValue": "[]"
+    }
+   ],
+   "expectedRaw": "[\"Day 1:\", \"Day 2:\", \"a:a,b,c\", \"Day 3:\", \"a:a,b,c\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "day1",
+     "type": "String[]",
+     "rawValue": "[\"acct_b,address:main,2\", \"acct_a,address:main,2\"]"
+    },
+    {
+     "name": "day2",
+     "type": "String[]",
+     "rawValue": "[\"acct_b,email:team,2\", \"acct_c,mail:team,2\"]"
+    },
+    {
+     "name": "day3",
+     "type": "String[]",
+     "rawValue": "[]"
+    }
+   ],
+   "expectedRaw": "[\"Day 1:\", \"acct_a:acct_a,acct_b\", \"Day 2:\", \"acct_a:acct_a,acct_b\", \"Day 3:\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "day1",
+     "type": "String[]",
+     "rawValue": "[\"a1,left,3\", \"b1,bridge,2\", \"b1,right,3\", \"b2,right,3\"]"
+    },
+    {
+     "name": "day2",
+     "type": "String[]",
+     "rawValue": "[\"b1,right,3\", \"b1,bridge,2\", \"a2,bridge,2\"]"
+    },
+    {
+     "name": "day3",
+     "type": "String[]",
+     "rawValue": "[]"
+    }
+   ],
+   "expectedRaw": "[\"Day 1:\", \"b1:b1,b2\", \"Day 2:\", \"b1:a2,b1,b2\", \"Day 3:\", \"b1:a2,b1,b2\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "day1",
+     "type": "String[]",
+     "rawValue": "[\"acct_b,email:team,2\", \"acct_b,address:main,2\"]"
+    },
+    {
+     "name": "day2",
+     "type": "String[]",
+     "rawValue": "[\"acct_b,email:team,2\", \"acct_c,email:team,2\"]"
     },
     {
      "name": "day3",
@@ -69,52 +109,12 @@
     {
      "name": "day1",
      "type": "String[]",
-     "rawValue": "[\"acct_a,address:main,2\", \"acct_b,address:main,2\", \"acct_b,address:main,2\"]"
+     "rawValue": "[\"a1,left,3\", \"b1,right,3\", \"a1,left,3\"]"
     },
     {
      "name": "day2",
      "type": "String[]",
-     "rawValue": "[\"acct_b,email:teeam,2\", \"acct_c,email:team,2\"]"
-    },
-    {
-     "name": "day3",
-     "type": "String[]",
-     "rawValue": "[]"
-    }
-   ],
-   "expectedRaw": "[\"Day 1:\", \"acct_a:acct_a,acct_b\", \"Day 2:\", \"acct_a:acct_a,acct_b\", \"Day 3:\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "day1",
-     "type": "String[]",
-     "rawValue": "[\"acct_b,address:main,2\"]"
-    },
-    {
-     "name": "day2",
-     "type": "String[]",
-     "rawValue": "[\"acct_c,email:team,2\", \"acct_c,email:team,2\"]"
-    },
-    {
-     "name": "day3",
-     "type": "String[]",
-     "rawValue": "[]"
-    }
-   ],
-   "expectedRaw": "[\"Day 1:\", \"Day 2:\", \"Day 3:\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "day1",
-     "type": "String[]",
-     "rawValue": "[\"acct_a,address:main,2\", \"acct_b,addres:main,2\", \"acct_b,addres:main,2\", \"acct_b,addres:main,2\"]"
-    },
-    {
-     "name": "day2",
-     "type": "String[]",
-     "rawValue": "[\"acct_c,email:team,2\"]"
+     "rawValue": "[\"a2,bridge,2\"]"
     },
     {
      "name": "day3",

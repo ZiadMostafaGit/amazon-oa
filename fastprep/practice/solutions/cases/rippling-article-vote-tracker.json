@@ -1,7 +1,7 @@
 {
  "problemId": "rippling-article-vote-tracker",
- "generatedAt": "2026-09-18T23:33:55",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:57",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 1,
  "cases": [
   {
@@ -9,60 +9,60 @@
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"ADD\", \"Alpha\"], [\"ADD\", \"Gamma\"], [\"UPVOTE\", \"2\", \"u1\"], [\"DOWNVOTE\", \"1\", \"u1\"], [\"DOWNVOTE\", \"2\", \"u1\"], [\"UPVOTE\", \"1\", \"u1\"], [\"LAST_THREE\", \"u1\"]]"
+     "rawValue": "[[\"ADD\", \"Alpha\"], [\"ADD\", \"Gamma\"], [\"UPVOTE\", \"2\", \"DOWNVOTE\"], [\"DOWNVOTE\", \"1\", \"u1\"], [\"DOWNVOTE\", \"2\", \"u1\"], [\"UPVOTE\", \"1\", \"u1\"], [\"LAST_THREE\", \"u1\"]]"
     }
    ],
-   "expectedRaw": "[[\"1\"], [\"2\"], [\"Alpha\", \"Gamma\"]]"
+   "expectedRaw": "[[\"1\"], [\"2\"], [\"Alpha\"]]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"UPVOTE\", \"2\", \"u1\"], [\"UPVOTE\", \"3\", \"u1\"], [\"ADD\", \"Alpha\"], [\"DOWNVOTE\", \"2\", \"u1\"], [\"ADD\", \"Beta\"], [\"LAST_THREE\", \"u1\"], [\"UPVOTE\", \"2\", \"u1\"], [\"UPVOTE\", \"1\", \"u1\"], [\"ADD\", \"Gamma\"], [\"UPVOTE\", \"1\", \"u1\"], [\"LAST_THREE\", \"u1\"], [\"DOWNVOTE\", \"1\", \"u1\"]]"
+     "rawValue": "[[\"ADD\", \"Alpha\"], [\"ADD\", \"Beta\"], [\"ADD\", \"Gamma\"], [\"UPVOTE\", \"u1\", \"LAST_THREE\", \"u1\"], [\"UPVOTE\", \"2\", \"u1\"], [\"ADD\", \"1\", \"u1\"], [\"ADD\", \"2\", \"u1\"], [\"UPVOTE\", \"1\", \"u1\"], [\"ADD\", \"Beta\"], [\"UPVOTE\", \"3\", \"u1\"], [\"LAST_THREE\", \"u1\"]]"
     }
    ],
-   "expectedRaw": "[[\"1\"], [\"2\"], [\"Beta\"], [\"3\"], [\"Beta\"]]"
+   "expectedRaw": "[[\"1\"], [\"2\"], [\"3\"], [\"4\"], [\"5\"], [\"6\"], []]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"ADD\", \"Alpha\"], [\"ADD\", \"Beta\"], [\"ADD\", \"Gamma\"], [\"UPVOTE\", \"1\", \"u1\"], [\"UPVOTE\", \"2\", \"u1\"], [\"DOWNVOTE\", \"1\", \"u1\"], [\"DOWNVOTE\", \"2\", \"u1\"], [\"UPVOTE\", \"1\", \"u1\"]]"
+     "rawValue": "[[\"ADD\", \"Alpha\"], [\"ADD\", \"Beta\"], [\"UPVOTE\", \"1\", \"u1\"], [\"UPVOTE\", \"2\", \"u1\"], [\"DOWNVOTE\", \"1\", \"u1\"], [\"DOWNVOTE\", \"2\", \"u1\"], [\"UPVOTE\", \"1\", \"u1\"], [\"3\", \"LAST_THREE\"], [\"LAST_THREE\", \"u1\"]]"
     }
    ],
-   "expectedRaw": "[[\"1\"], [\"2\"], [\"3\"]]"
+   "expectedRaw": "[[\"1\"], [\"2\"], [\"Alpha\", \"Beta\"]]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"ADD\", \"Beta\", \"ADD\"], [\"ADD\", \"Gamma\"], [\"UPVOTE\", \"1\", \"u1\"], [\"UPVOTE\", \"2\", \"u1\"], [\"DOWNVOTE\", \"1\", \"u1\"], [\"DOWNVOTE\", \"2\", \"u1\"], [\"UPVOTE\", \"1\", \"u1\"], [\"DOWNVOTE\", \"2\", \"u1\"], [\"UPVOTE\", \"3\", \"u1\"], [\"LAST_THREE\", \"u1\"]]"
+     "rawValue": "[[\"UPVOTE\", \"3\", \"u1\"], [\"ADD\", \"Gamma\"], [\"ADD\", \"Alpha\"], [\"LAST_THREE\", \"u1\"], [\"UPVOTE\", \"1\", \"u1\"], [\"DOWNVOTE\", \"1\", \"u1\"], [\"ADD\", \"Beta\"], [\"DOWNVOTE\", \"2\", \"u1\"], [\"ADD\", \"Beta\"], [\"UPVOTE\", \"1\", \"u1\"]]"
     }
    ],
-   "expectedRaw": "[[\"1\"], [\"2\"], [\"Beta\", \"Gamma\"]]"
+   "expectedRaw": "[[\"1\"], [\"2\"], [], [\"3\"], [\"4\"]]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"DOWNVOTE\", \"2\", \"u1\"], [\"LAST_THREE\", \"u1\"], [\"UPVOTE\", \"3\", \"u1\"], [\"UPVOTE\", \"2\", \"u1\"], [\"ADD\", \"Beta\"], [\"ADD\", \"Alpha\"], [\"UPVOTE\", \"1\", \"u1\"], [\"DOWNVOTE\", \"1\", \"u1\"], [\"ADD\", \"Gamma\"]]"
+     "rawValue": "[[\"3\"], [\"UPVOTE\", \"3\", \"UPVOTE\"], [\"2\", \"2\"]]"
     }
    ],
-   "expectedRaw": "[[], [\"1\"], [\"2\"], [\"3\"]]"
+   "expectedRaw": "[]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"ADD\", \"Alpha\"], [\"ADD\", \"Beta\"], [\"ADD\", \"Gamma\"], [\"UPVOTE\", \"3\", \"u1\"], [\"UPVOTE\", \"1\", \"u1\"], [\"UPVOTE\", \"2\", \"u1\"], [\"DOWNVOTE\", \"1\", \"u1\"], [\"DOWNVOTE\", \"2\", \"u1\"], [\"UPVOTE\", \"1\", \"u1\"], [\"UPVOTE\", \"3\", \"u1\"], [\"LAST_THREE\", \"u1\"]]"
+     "rawValue": "[[\"1\", \"UPVOTE\", \"1\"]]"
     }
    ],
-   "expectedRaw": "[[\"1\"], [\"2\"], [\"3\"], [\"Alpha\", \"Beta\"]]"
+   "expectedRaw": "[]"
   }
  ]
 }

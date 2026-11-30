@@ -1,7 +1,7 @@
 {
  "problemId": "pinterest-insert-addition-multiplication-operators",
- "generatedAt": "2026-09-18T23:33:54",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:56",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -24,7 +24,37 @@
     {
      "name": "numbers",
      "type": "int[]",
-     "rawValue": "[-2, 1, 4]"
+     "rawValue": "[2, 3, 0]"
+    },
+    {
+     "name": "target",
+     "type": "long",
+     "rawValue": "13"
+    }
+   ],
+   "expectedRaw": "[]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "numbers",
+     "type": "int[]",
+     "rawValue": "[1, 7, 8, 3, 9]"
+    },
+    {
+     "name": "target",
+     "type": "long",
+     "rawValue": "14"
+    }
+   ],
+   "expectedRaw": "[]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "numbers",
+     "type": "int[]",
+     "rawValue": "[7, 9, 7, 4, 2]"
     },
     {
      "name": "target",
@@ -39,12 +69,12 @@
     {
      "name": "numbers",
      "type": "int[]",
-     "rawValue": "[0, 0, 2]"
+     "rawValue": "[0]"
     },
     {
      "name": "target",
      "type": "long",
-     "rawValue": "8"
+     "rawValue": "2"
     }
    ],
    "expectedRaw": "[]"
@@ -54,42 +84,12 @@
     {
      "name": "numbers",
      "type": "int[]",
-     "rawValue": "[2, 4, 3, 4]"
+     "rawValue": "[10, 4, 9]"
     },
     {
      "name": "target",
      "type": "long",
-     "rawValue": "-10"
-    }
-   ],
-   "expectedRaw": "[]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "numbers",
-     "type": "int[]",
-     "rawValue": "[1, 3, 4, 2]"
-    },
-    {
-     "name": "target",
-     "type": "long",
-     "rawValue": "10"
-    }
-   ],
-   "expectedRaw": "[\"1+3+4+2\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "numbers",
-     "type": "int[]",
-     "rawValue": "[1, 3, 2, 4]"
-    },
-    {
-     "name": "target",
-     "type": "long",
-     "rawValue": "-10"
+     "rawValue": "4"
     }
    ],
    "expectedRaw": "[]"

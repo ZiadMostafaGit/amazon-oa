@@ -1,7 +1,7 @@
 {
  "problemId": "getmyparking-remove-duplicates-sorted-array",
- "generatedAt": "2026-09-18T23:33:40",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:39",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -19,50 +19,50 @@
     {
      "name": "nums",
      "type": "int[]",
-     "rawValue": "[-2, 1, 4]"
+     "rawValue": "[0, 0, 1, 1, 1, 2, 2, 3, 3, 4, 5]"
     }
    ],
-   "expectedRaw": "[-2, 1, 4]"
+   "expectedRaw": "[0, 1, 2, 3, 4, 5]"
   },
   {
    "inputs": [
     {
      "name": "nums",
      "type": "int[]",
-     "rawValue": "[0, 0, 1, -1, 1, 2, 2, 3, 3, 4]"
+     "rawValue": "[1, 2, 7, 9]"
     }
    ],
-   "expectedRaw": "[0, 1, -1, 1, 2, 3, 4]"
+   "expectedRaw": "[1, 2, 7, 9]"
   },
   {
    "inputs": [
     {
      "name": "nums",
      "type": "int[]",
-     "rawValue": "[0, 1, 1, 1, 2, 2, 3, 3, 4]"
+     "rawValue": "[2, 4, 7, 7, 9]"
     }
    ],
-   "expectedRaw": "[0, 1, 2, 3, 4]"
+   "expectedRaw": "[2, 4, 7, 9]"
   },
   {
    "inputs": [
     {
      "name": "nums",
      "type": "int[]",
-     "rawValue": "[0, 0, 1, 1, 2, 2, 0, 4]"
+     "rawValue": "[1]"
     }
    ],
-   "expectedRaw": "[0, 1, 2, 0, 4]"
+   "expectedRaw": "[1]"
   },
   {
    "inputs": [
     {
      "name": "nums",
      "type": "int[]",
-     "rawValue": "[0, 0, 1, 1, 2, 2, 0, 3, 3, 4]"
+     "rawValue": "[1, 6, 10]"
     }
    ],
-   "expectedRaw": "[0, 1, 2, 0, 3, 4]"
+   "expectedRaw": "[1, 6, 10]"
   }
  ]
 }

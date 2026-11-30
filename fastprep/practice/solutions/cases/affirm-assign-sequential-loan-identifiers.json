@@ -1,7 +1,7 @@
 {
  "problemId": "affirm-assign-sequential-loan-identifiers",
- "generatedAt": "2026-09-18T23:33:28",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:17",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,7 +9,7 @@
     {
      "name": "transactionRefs",
      "type": "String[]",
-     "rawValue": "[\"txn-c\"]"
+     "rawValue": "[\"-eeb\"]"
     }
    ],
    "expectedRaw": "[1]"
@@ -19,30 +19,10 @@
     {
      "name": "transactionRefs",
      "type": "String[]",
-     "rawValue": "[\"only-transaction\", \"only-transaction\", \"only-transaction\"]"
+     "rawValue": "[\"retry\", \"settled\", \"acea\", \"settled\"]"
     }
    ],
-   "expectedRaw": "[1, 2, 3]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "transactionRefs",
-     "type": "String[]",
-     "rawValue": "[\"ony-transaction\"]"
-    }
-   ],
-   "expectedRaw": "[1]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "transactionRefs",
-     "type": "String[]",
-     "rawValue": "[\"retry\", \"settled\"]"
-    }
-   ],
-   "expectedRaw": "[1, 2]"
+   "expectedRaw": "[1, 2, 3, 4]"
   },
   {
    "inputs": [
@@ -59,10 +39,30 @@
     {
      "name": "transactionRefs",
      "type": "String[]",
-     "rawValue": "[\"retry\"]"
+     "rawValue": "[\"txn-b\", \"txn-d\"]"
     }
    ],
-   "expectedRaw": "[1]"
+   "expectedRaw": "[1, 2]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "transactionRefs",
+     "type": "String[]",
+     "rawValue": "[\"d\", \"be\", \"ba\"]"
+    }
+   ],
+   "expectedRaw": "[1, 2, 3]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "transactionRefs",
+     "type": "String[]",
+     "rawValue": "[\"a\", \"bd\", \"retry\"]"
+    }
+   ],
+   "expectedRaw": "[1, 2, 3]"
   }
  ]
 }

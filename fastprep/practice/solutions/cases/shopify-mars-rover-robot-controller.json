@@ -1,8 +1,8 @@
 {
  "problemId": "shopify-mars-rover-robot-controller",
- "generatedAt": "2026-11-06T16:49:33",
- "from": "reference solution, verified 2026-11-06T16:48:47",
- "rejected": 17,
+ "generatedAt": "2026-11-30T22:35:59",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 33,
  "cases": [
   {
    "inputs": [
@@ -29,7 +29,27 @@
     {
      "name": "start",
      "type": "int[]",
-     "rawValue": "[0, 0, 0]"
+     "rawValue": "[2, 4]"
+    },
+    {
+     "name": "direction",
+     "type": "String",
+     "rawValue": "\"E\""
+    },
+    {
+     "name": "commands",
+     "type": "String",
+     "rawValue": "\"E\""
+    }
+   ],
+   "expectedRaw": "\"2 4 E\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "start",
+     "type": "int[]",
+     "rawValue": "[0, 10, 0]"
     },
     {
      "name": "direction",
@@ -42,14 +62,34 @@
      "rawValue": "\"MRMLM\""
     }
    ],
-   "expectedRaw": "\"1 2 N\""
+   "expectedRaw": "\"1 12 N\""
   },
   {
    "inputs": [
     {
      "name": "start",
      "type": "int[]",
-     "rawValue": "[2, 3, 3]"
+     "rawValue": "[2, 2, 3]"
+    },
+    {
+     "name": "direction",
+     "type": "String",
+     "rawValue": "\"E\""
+    },
+    {
+     "name": "commands",
+     "type": "String",
+     "rawValue": "\"MMRMM\""
+    }
+   ],
+   "expectedRaw": "\"4 0 S\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "start",
+     "type": "int[]",
+     "rawValue": "[3, 3, 2]"
     },
     {
      "name": "direction",
@@ -62,54 +102,14 @@
      "rawValue": "\"E\""
     }
    ],
-   "expectedRaw": "\"2 3 E\""
+   "expectedRaw": "\"3 3 E\""
   },
   {
    "inputs": [
     {
      "name": "start",
      "type": "int[]",
-     "rawValue": "[0, 0, 0]"
-    },
-    {
-     "name": "direction",
-     "type": "String",
-     "rawValue": "\"N\""
-    },
-    {
-     "name": "commands",
-     "type": "String",
-     "rawValue": "\"N\""
-    }
-   ],
-   "expectedRaw": "\"0 0 N\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "start",
-     "type": "int[]",
-     "rawValue": "[0, 3]"
-    },
-    {
-     "name": "direction",
-     "type": "String",
-     "rawValue": "\"N\""
-    },
-    {
-     "name": "commands",
-     "type": "String",
-     "rawValue": "\"MRMLM\""
-    }
-   ],
-   "expectedRaw": "\"1 5 N\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "start",
-     "type": "int[]",
-     "rawValue": "[2, 2]"
+     "rawValue": "[3, 2, 3]"
     },
     {
      "name": "direction",
@@ -122,7 +122,7 @@
      "rawValue": "\"E\""
     }
    ],
-   "expectedRaw": "\"2 2 E\""
+   "expectedRaw": "\"3 2 E\""
   }
  ]
 }

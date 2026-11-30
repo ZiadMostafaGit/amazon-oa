@@ -1,7 +1,7 @@
 {
  "problemId": "atlassian-count-anagram-sentences",
- "generatedAt": "2026-09-18T23:33:33",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:28",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -14,7 +14,7 @@
     {
      "name": "sentences",
      "type": "String[]",
-     "rawValue": "[\"listen it is silen\"]"
+     "rawValue": "[\"bcea\"]"
     }
    ],
    "expectedRaw": "[0]"
@@ -24,27 +24,57 @@
     {
      "name": "wordSet",
      "type": "String[]",
-     "rawValue": "[\"listen\", \"it\", \"it\", \"it\", \"is\"]"
+     "rawValue": "[\"it\", \"silent\", \"it\", \"it\"]"
     },
     {
      "name": "sentences",
      "type": "String[]",
-     "rawValue": "[\"listen it is  silent\"]"
+     "rawValue": "[\"listen it is silent\", \"listen it is silent\", \"listen it is silent\"]"
     }
    ],
-   "expectedRaw": "[3]"
+   "expectedRaw": "[0, 0, 0]"
   },
   {
    "inputs": [
     {
      "name": "wordSet",
      "type": "String[]",
-     "rawValue": "[\"silent\", \"is\", \"it\", \"is\"]"
+     "rawValue": "[\"is\", \"silent\", \"it\", \"listen\"]"
     },
     {
      "name": "sentences",
      "type": "String[]",
-     "rawValue": "[\"liste  it is silent\"]"
+     "rawValue": "[\"listen it is silent\", \"listen it is silent\", \"listen it is silent\"]"
+    }
+   ],
+   "expectedRaw": "[4, 4, 4]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "wordSet",
+     "type": "String[]",
+     "rawValue": "[\"ebedaa\", \"b\", \"bbd\", \"be\", \"dbc\", \"c\", \"ae\"]"
+    },
+    {
+     "name": "sentences",
+     "type": "String[]",
+     "rawValue": "[\"e\", \"acbddcd\", \"dcea\"]"
+    }
+   ],
+   "expectedRaw": "[0, 0, 0]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "wordSet",
+     "type": "String[]",
+     "rawValue": "[\"dd\"]"
+    },
+    {
+     "name": "sentences",
+     "type": "String[]",
+     "rawValue": "[\"bc\"]"
     }
    ],
    "expectedRaw": "[0]"
@@ -54,45 +84,15 @@
     {
      "name": "wordSet",
      "type": "String[]",
-     "rawValue": "[\"a\", \"ab\"]"
+     "rawValue": "[\"bd\", \"dad\", \"caec\"]"
     },
     {
      "name": "sentences",
      "type": "String[]",
-     "rawValue": "[]"
+     "rawValue": "[\"ebcd\", \"deb\", \"dee\"]"
     }
    ],
-   "expectedRaw": "[]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "wordSet",
-     "type": "String[]",
-     "rawValue": "[\"it\", \"silent\", \"it\", \"is\"]"
-    },
-    {
-     "name": "sentences",
-     "type": "String[]",
-     "rawValue": "[\"listen it is silent\", \"listen it is silent\"]"
-    }
-   ],
-   "expectedRaw": "[2, 2]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "wordSet",
-     "type": "String[]",
-     "rawValue": "[\"is\", \"is\", \"listen\"]"
-    },
-    {
-     "name": "sentences",
-     "type": "String[]",
-     "rawValue": "[\"listen it is ssilent\"]"
-    }
-   ],
-   "expectedRaw": "[0]"
+   "expectedRaw": "[0, 0, 0]"
   }
  ]
 }

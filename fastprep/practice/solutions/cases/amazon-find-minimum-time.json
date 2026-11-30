@@ -1,7 +1,7 @@
 {
  "problemId": "amazon-find-minimum-time",
- "generatedAt": "2026-09-18T23:33:30",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:21",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -14,12 +14,12 @@
     {
      "name": "k",
      "type": "int",
-     "rawValue": "3"
+     "rawValue": "4"
     },
     {
      "name": "position",
      "type": "int[]",
-     "rawValue": "[-20, 5, 10]"
+     "rawValue": "[-20, -19, 5, 10]"
     }
    ],
    "expectedRaw": "40"
@@ -29,27 +29,7 @@
     {
      "name": "n",
      "type": "int",
-     "rawValue": "6"
-    },
-    {
-     "name": "k",
-     "type": "int",
-     "rawValue": "1"
-    },
-    {
-     "name": "position",
-     "type": "int[]",
-     "rawValue": "[-20, 5, 10, 5, 5]"
-    }
-   ],
-   "expectedRaw": "5"
-  },
-  {
-   "inputs": [
-    {
-     "name": "n",
-     "type": "int",
-     "rawValue": "3"
+     "rawValue": "2"
     },
     {
      "name": "k",
@@ -59,7 +39,7 @@
     {
      "name": "position",
      "type": "int[]",
-     "rawValue": "[10, -20]"
+     "rawValue": "[-20, 10]"
     }
    ],
    "expectedRaw": "40"
@@ -69,17 +49,57 @@
     {
      "name": "n",
      "type": "int",
-     "rawValue": "3"
+     "rawValue": "4"
     },
     {
      "name": "k",
      "type": "int",
-     "rawValue": "-20"
+     "rawValue": "4"
     },
     {
      "name": "position",
      "type": "int[]",
-     "rawValue": "[-20, 10, 5, 10]"
+     "rawValue": "[-20, -7, 0, 10]"
+    }
+   ],
+   "expectedRaw": "40"
+  },
+  {
+   "inputs": [
+    {
+     "name": "n",
+     "type": "int",
+     "rawValue": "2"
+    },
+    {
+     "name": "k",
+     "type": "int",
+     "rawValue": "2"
+    },
+    {
+     "name": "position",
+     "type": "int[]",
+     "rawValue": "[-18, -17]"
+    }
+   ],
+   "expectedRaw": "18"
+  },
+  {
+   "inputs": [
+    {
+     "name": "n",
+     "type": "int",
+     "rawValue": "1"
+    },
+    {
+     "name": "k",
+     "type": "int",
+     "rawValue": "1"
+    },
+    {
+     "name": "position",
+     "type": "int[]",
+     "rawValue": "[0]"
     }
    ],
    "expectedRaw": "0"
@@ -89,40 +109,20 @@
     {
      "name": "n",
      "type": "int",
-     "rawValue": "0"
+     "rawValue": "1"
     },
     {
      "name": "k",
      "type": "int",
-     "rawValue": "0"
+     "rawValue": "1"
     },
     {
      "name": "position",
      "type": "int[]",
-     "rawValue": "[-20, 5, 10, -20]"
+     "rawValue": "[-11]"
     }
    ],
-   "expectedRaw": "0"
-  },
-  {
-   "inputs": [
-    {
-     "name": "n",
-     "type": "int",
-     "rawValue": "3"
-    },
-    {
-     "name": "k",
-     "type": "int",
-     "rawValue": "0"
-    },
-    {
-     "name": "position",
-     "type": "int[]",
-     "rawValue": "[10, 5, 10]"
-    }
-   ],
-   "expectedRaw": "0"
+   "expectedRaw": "11"
   }
  ]
 }

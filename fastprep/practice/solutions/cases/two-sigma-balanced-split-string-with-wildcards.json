@@ -1,15 +1,15 @@
 {
  "problemId": "two-sigma-balanced-split-string-with-wildcards",
- "generatedAt": "2026-09-18T23:34:00",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:36:04",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 2,
  "cases": [
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"?(()?[?\""
+     "rawValue": "\"?[)[)\""
     }
    ],
    "expectedRaw": "0"
@@ -19,7 +19,7 @@
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"?()[?\""
+     "rawValue": "\"(?\""
     }
    ],
    "expectedRaw": "0"
@@ -29,7 +29,17 @@
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"1\""
+     "rawValue": "\"[?[?)(\""
+    }
+   ],
+   "expectedRaw": "2"
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"[)(\""
     }
    ],
    "expectedRaw": "0"
@@ -39,7 +49,7 @@
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"?()?[[?\""
+     "rawValue": "\")[\""
     }
    ],
    "expectedRaw": "0"
@@ -49,17 +59,7 @@
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"?()??[?\""
-    }
-   ],
-   "expectedRaw": "0"
-  },
-  {
-   "inputs": [
-    {
-     "name": "s",
-     "type": "String",
-     "rawValue": "\"?())?[?\""
+     "rawValue": "\"([\""
     }
    ],
    "expectedRaw": "0"

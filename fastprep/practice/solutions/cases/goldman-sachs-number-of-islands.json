@@ -1,15 +1,25 @@
 {
  "problemId": "goldman-sachs-number-of-islands",
- "generatedAt": "2026-09-18T23:33:41",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:39",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 6,
  "cases": [
   {
    "inputs": [
     {
      "name": "grid",
      "type": "String[]",
-     "rawValue": "[\"11000\"]"
+     "rawValue": "[\"1231\"]"
+    }
+   ],
+   "expectedRaw": "2"
+  },
+  {
+   "inputs": [
+    {
+     "name": "grid",
+     "type": "String[]",
+     "rawValue": "[\"3\", \"13021\", \"13\", \"11000\", \"33\"]"
     }
    ],
    "expectedRaw": "1"
@@ -19,27 +29,7 @@
     {
      "name": "grid",
      "type": "String[]",
-     "rawValue": "[\"00\", \"000\"]"
-    }
-   ],
-   "expectedRaw": "0"
-  },
-  {
-   "inputs": [
-    {
-     "name": "grid",
-     "type": "String[]",
-     "rawValue": "[\"11010\", \"00000\", \"11000\", \"00000\"]"
-    }
-   ],
-   "expectedRaw": "3"
-  },
-  {
-   "inputs": [
-    {
-     "name": "grid",
-     "type": "String[]",
-     "rawValue": "[\"11110\", \"11000\", \"00000\"]"
+     "rawValue": "[\"11\"]"
     }
    ],
    "expectedRaw": "1"
@@ -49,7 +39,7 @@
     {
      "name": "grid",
      "type": "String[]",
-     "rawValue": "[\"a\"]"
+     "rawValue": "[\"000\"]"
     }
    ],
    "expectedRaw": "0"
@@ -59,7 +49,17 @@
     {
      "name": "grid",
      "type": "String[]",
-     "rawValue": "[\"11110\", \"11000\", \"00000\", \"11010\"]"
+     "rawValue": "[\"11110\", \"11010\", \"00000\", \"00000\"]"
+    }
+   ],
+   "expectedRaw": "1"
+  },
+  {
+   "inputs": [
+    {
+     "name": "grid",
+     "type": "String[]",
+     "rawValue": "[\"11110\", \"00000\", \"11000\", \"11010\"]"
     }
    ],
    "expectedRaw": "3"

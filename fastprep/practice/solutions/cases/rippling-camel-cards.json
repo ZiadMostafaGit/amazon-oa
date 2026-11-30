@@ -1,7 +1,7 @@
 {
  "problemId": "rippling-camel-cards",
- "generatedAt": "2026-09-18T23:33:55",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:57",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -14,37 +14,7 @@
     {
      "name": "hand2",
      "type": "String",
-     "rawValue": "\"2332\""
-    }
-   ],
-   "expectedRaw": "\"TIE\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "hand1",
-     "type": "String",
-     "rawValue": "\"2442\""
-    },
-    {
-     "name": "hand2",
-     "type": "String",
-     "rawValue": "\"2442\""
-    }
-   ],
-   "expectedRaw": "\"TIE\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "hand1",
-     "type": "String",
-     "rawValue": "\"2442\""
-    },
-    {
-     "name": "hand2",
-     "type": "String",
-     "rawValue": "\"2332\""
+     "rawValue": "\"03131\""
     }
    ],
    "expectedRaw": "\"HAND_1\""
@@ -54,12 +24,12 @@
     {
      "name": "hand1",
      "type": "String",
-     "rawValue": "\"b\""
+     "rawValue": "\"20\""
     },
     {
      "name": "hand2",
      "type": "String",
-     "rawValue": "\"abc\""
+     "rawValue": "\"032302\""
     }
    ],
    "expectedRaw": "\"HAND_2\""
@@ -69,12 +39,12 @@
     {
      "name": "hand1",
      "type": "String",
-     "rawValue": "\"dog\""
+     "rawValue": "\"303012\""
     },
     {
      "name": "hand2",
      "type": "String",
-     "rawValue": "\"blue\""
+     "rawValue": "\"2332\""
     }
    ],
    "expectedRaw": "\"HAND_2\""
@@ -84,15 +54,45 @@
     {
      "name": "hand1",
      "type": "String",
-     "rawValue": "\"cat\""
+     "rawValue": "\"2312\""
     },
     {
      "name": "hand2",
      "type": "String",
-     "rawValue": "\"x\""
+     "rawValue": "\"13\""
     }
    ],
-   "expectedRaw": "\"HAND_2\""
+   "expectedRaw": "\"HAND_1\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "hand1",
+     "type": "String",
+     "rawValue": "\"1\""
+    },
+    {
+     "name": "hand2",
+     "type": "String",
+     "rawValue": "\"11\""
+    }
+   ],
+   "expectedRaw": "\"TIE\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "hand1",
+     "type": "String",
+     "rawValue": "\"2442\""
+    },
+    {
+     "name": "hand2",
+     "type": "String",
+     "rawValue": "\"2442\""
+    }
+   ],
+   "expectedRaw": "\"TIE\""
   }
  ]
 }

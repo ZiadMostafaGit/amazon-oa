@@ -1,7 +1,7 @@
 {
  "problemId": "atlassian-merging-palindromes",
- "generatedAt": "2026-09-18T23:33:34",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:28",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -14,10 +14,10 @@
     {
      "name": "second",
      "type": "String",
-     "rawValue": "\"aabbc\""
+     "rawValue": "\"eaedb\""
     }
    ],
-   "expectedRaw": "\"aabbcbbaa\""
+   "expectedRaw": "\"abeaeba\""
   },
   {
    "inputs": [
@@ -39,42 +39,42 @@
     {
      "name": "first",
      "type": "String",
-     "rawValue": "\"ddefefq\""
+     "rawValue": "\"beca\""
     },
     {
      "name": "second",
      "type": "String",
-     "rawValue": "\"aabbc\""
+     "rawValue": "\"eadcda\""
     }
    ],
-   "expectedRaw": "\"abdefcfedba\""
+   "expectedRaw": "\"adada\""
   },
   {
    "inputs": [
     {
      "name": "first",
      "type": "String",
-     "rawValue": "\"b\""
+     "rawValue": "\"d\""
     },
     {
      "name": "second",
      "type": "String",
-     "rawValue": "\"abc\""
+     "rawValue": "\"ce\""
     }
    ],
-   "expectedRaw": "\"a\""
+   "expectedRaw": "\"c\""
   },
   {
    "inputs": [
     {
      "name": "first",
      "type": "String",
-     "rawValue": "\"dog\""
+     "rawValue": "\"bed\""
     },
     {
      "name": "second",
      "type": "String",
-     "rawValue": "\"blue\""
+     "rawValue": "\"c\""
     }
    ],
    "expectedRaw": "\"b\""
@@ -84,15 +84,15 @@
     {
      "name": "first",
      "type": "String",
-     "rawValue": "\"cat\""
+     "rawValue": "\"de\""
     },
     {
      "name": "second",
      "type": "String",
-     "rawValue": "\"x\""
+     "rawValue": "\"eb\""
     }
    ],
-   "expectedRaw": "\"a\""
+   "expectedRaw": "\"b\""
   }
  ]
 }

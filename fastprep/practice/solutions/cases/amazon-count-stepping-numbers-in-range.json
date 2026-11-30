@@ -1,7 +1,7 @@
 {
  "problemId": "amazon-count-stepping-numbers-in-range",
- "generatedAt": "2026-09-18T23:33:29",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:20",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,27 +9,57 @@
     {
      "name": "low",
      "type": "long",
-     "rawValue": "1"
+     "rawValue": "3"
     },
     {
      "name": "high",
      "type": "long",
-     "rawValue": "21"
+     "rawValue": "19"
     }
    ],
-   "expectedRaw": "12"
+   "expectedRaw": "9"
   },
   {
    "inputs": [
     {
      "name": "low",
      "type": "long",
-     "rawValue": "0"
+     "rawValue": "8"
     },
     {
      "name": "high",
      "type": "long",
-     "rawValue": "0"
+     "rawValue": "3"
+    }
+   ],
+   "expectedRaw": "-4"
+  },
+  {
+   "inputs": [
+    {
+     "name": "low",
+     "type": "long",
+     "rawValue": "10"
+    },
+    {
+     "name": "high",
+     "type": "long",
+     "rawValue": "15"
+    }
+   ],
+   "expectedRaw": "2"
+  },
+  {
+   "inputs": [
+    {
+     "name": "low",
+     "type": "long",
+     "rawValue": "3"
+    },
+    {
+     "name": "high",
+     "type": "long",
+     "rawValue": "3"
     }
    ],
    "expectedRaw": "1"
@@ -44,10 +74,10 @@
     {
      "name": "high",
      "type": "long",
-     "rawValue": "24"
+     "rawValue": "5"
     }
    ],
-   "expectedRaw": "14"
+   "expectedRaw": "6"
   },
   {
    "inputs": [
@@ -59,40 +89,10 @@
     {
      "name": "high",
      "type": "long",
-     "rawValue": "20"
+     "rawValue": "7"
     }
    ],
-   "expectedRaw": "12"
-  },
-  {
-   "inputs": [
-    {
-     "name": "low",
-     "type": "long",
-     "rawValue": "-3"
-    },
-    {
-     "name": "high",
-     "type": "long",
-     "rawValue": "2"
-    }
-   ],
-   "expectedRaw": "3"
-  },
-  {
-   "inputs": [
-    {
-     "name": "low",
-     "type": "long",
-     "rawValue": "0"
-    },
-    {
-     "name": "high",
-     "type": "long",
-     "rawValue": "18"
-    }
-   ],
-   "expectedRaw": "12"
+   "expectedRaw": "8"
   }
  ]
 }

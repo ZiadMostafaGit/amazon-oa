@@ -1,7 +1,7 @@
 {
  "problemId": "meta-compute-difference",
- "generatedAt": "2026-11-06T15:18:31",
- "from": "reference solution, verified 2026-11-06T15:17:56",
+ "generatedAt": "2026-11-30T22:35:50",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,27 +9,17 @@
     {
      "name": "text",
      "type": "String",
-     "rawValue": "\"CodeeSignal\""
+     "rawValue": "\"bCdBd\""
     }
    ],
-   "expectedRaw": "-7"
+   "expectedRaw": "-1"
   },
   {
    "inputs": [
     {
      "name": "text",
      "type": "String",
-     "rawValue": "\"CodeSinal\""
-    }
-   ],
-   "expectedRaw": "-5"
-  },
-  {
-   "inputs": [
-    {
-     "name": "text",
-     "type": "String",
-     "rawValue": "\"1\""
+     "rawValue": "\"Ab\""
     }
    ],
    "expectedRaw": "0"
@@ -39,27 +29,37 @@
     {
      "name": "text",
      "type": "String",
-     "rawValue": "\"CodeSiggnal\""
+     "rawValue": "\"BbBbce\""
     }
    ],
-   "expectedRaw": "-7"
+   "expectedRaw": "-2"
   },
   {
    "inputs": [
     {
      "name": "text",
      "type": "String",
-     "rawValue": "\"CodeSiignal\""
+     "rawValue": "\"BcA\""
     }
    ],
-   "expectedRaw": "-7"
+   "expectedRaw": "1"
   },
   {
    "inputs": [
     {
      "name": "text",
      "type": "String",
-     "rawValue": "\"dog\""
+     "rawValue": "\"cat\""
+    }
+   ],
+   "expectedRaw": "-3"
+  },
+  {
+   "inputs": [
+    {
+     "name": "text",
+     "type": "String",
+     "rawValue": "\"abc\""
     }
    ],
    "expectedRaw": "-3"

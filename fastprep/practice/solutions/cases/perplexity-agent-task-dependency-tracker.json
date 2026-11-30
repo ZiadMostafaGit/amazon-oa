@@ -1,35 +1,25 @@
 {
  "problemId": "perplexity-agent-task-dependency-tracker",
- "generatedAt": "2026-09-18T23:33:54",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 7,
+ "generatedAt": "2026-11-30T22:35:56",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 8,
  "cases": [
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"GET\", \"2\"], [\"SET\", \"1\", \"IN_PROGRESS\"], [\"SET\", \"1\", \"SUCCEEDED\"], [\"RENDER\"]]"
+     "rawValue": "[[\"2bce\"], [\"B\", \"c0B\", \"_a\", \"dCe0B_\", \"A3\"], [\"c\", \"31_3c1\", \"bbbc\", \"ccB\"], [\"0A\", \"_deb\"], [\"2b\", \"ea1aA\", \"BB\"], [\"BBA0\", \"c\", \"A\"]]"
     }
    ],
-   "expectedRaw": "[\"NULL\", \"false\", \"false\", \"\"]"
+   "expectedRaw": "[\"\", \"\", \"\", \"\", \"\", \"\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"red\", \"abc\", \"dog\", \"blue\", \"abc\", \"a\", \"ab\"]]"
-    }
-   ],
-   "expectedRaw": "[\"\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "operations",
-     "type": "String[][]",
-     "rawValue": "[[\"bc\", \"dog\", \"yz\"]]"
+     "rawValue": "[[\"A\"]]"
     }
    ],
    "expectedRaw": "[\"\"]"
@@ -39,27 +29,37 @@
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"0\", \"cat\"]]"
+     "rawValue": "[[\"A\", \"d11\"], [\"A\", \"A\", \"Bde\"], [\"bcC\"]]"
     }
    ],
-   "expectedRaw": "[\"\"]"
+   "expectedRaw": "[\"\", \"\", \"\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"10\", \"0\", \"red\", \"1\", \"0\"]]"
+     "rawValue": "[[\"ADD\", \"fetch weather\"], [\"RENDER\"], [\"ADD\", \"summarize forecast\", \"1\"], [\"GET\", \"2\"], [\"SET\", \"1\", \"IN_PROGRESS\"], [\"SET\", \"1\", \"SUCCEEDED\"], [\"GET\", \"2\"], [\"RENDER\"]]"
     }
    ],
-   "expectedRaw": "[\"\"]"
+   "expectedRaw": "[\"1:READY_TO_EXECUTE\", \"1|READY_TO_EXECUTE|-|fetch weather\", \"2:BLOCKED\", \"2|BLOCKED|summarize forecast\", \"true\", \"true\", \"2|READY_TO_EXECUTE|summarize forecast\", \"1|SUCCEEDED|-|fetch weather\\n2|READY_TO_EXECUTE|1|summarize forecast\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"ab\", \"dog\"], [\"blue\", \"10\"], [\"1\", \"cat\"]]"
+     "rawValue": "[[\"c_\"], [\"eA1\", \"1\", \"aecc\", \"e\"], [\"ebC\", \"_baA\", \"12\", \"A2A\", \"B\"], [\"d0c32\", \"_\", \"3BB\"]]"
+    }
+   ],
+   "expectedRaw": "[\"\", \"\", \"\", \"\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[][]",
+     "rawValue": "[[\"Bca2a0B\", \"bc1d\", \"BcC\", \"bA0cd\", \"1Cd3bB\"], [\"_c\", \"C3\", \"c2\", \"c20\", \"_00bdd\"], [\"23\", \"B00b\", \"eA\", \"1ACdb_2\", \"a\"]]"
     }
    ],
    "expectedRaw": "[\"\", \"\", \"\"]"

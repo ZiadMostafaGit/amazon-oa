@@ -1,38 +1,68 @@
 {
  "problemId": "harvey-in-memory-vault-file-system",
- "generatedAt": "2026-09-18T23:33:44",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:43",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 14,
  "cases": [
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"add_file\"]"
+     "rawValue": "[\"add_file\", \"add_file\", \"get_files\", \"get_files\", \"add_file\"]"
     },
     {
      "name": "paths",
      "type": "String[]",
-     "rawValue": "[\"/docs\", \"get_files\", \"/docs/report.txt\"]"
+     "rawValue": "[\"/docs/report.txt\", \"/docs/report.txt\", \"..\", \"/docs/image.png\", \"/docs\"]"
     }
    ],
-   "expectedRaw": "[]"
+   "expectedRaw": "[[], []]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"add_file\", \"add_file\", \"add_file\", \"get_files\", \"add_file\"]"
+     "rawValue": "[\"get_files\", \"add_file\", \"add_file\", \"add_file\"]"
     },
     {
      "name": "paths",
      "type": "String[]",
-     "rawValue": "[\"/docs/report.txt\", \"/docs\", \"/docs/image.png\", \"/docs\"]"
+     "rawValue": "[\"aac/d\", \"c\", \".ae.ec\", \"aecdcb\"]"
     }
    ],
-   "expectedRaw": "[[\"image.png\", \"report.txt\"]]"
+   "expectedRaw": "[[]]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[]",
+     "rawValue": "[\"get_files\"]"
+    },
+    {
+     "name": "paths",
+     "type": "String[]",
+     "rawValue": "[\"c\"]"
+    }
+   ],
+   "expectedRaw": "[[]]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[]",
+     "rawValue": "[\"add_file\", \"add_file\", \"get_files\", \"add_file\", \"add_file\"]"
+    },
+    {
+     "name": "paths",
+     "type": "String[]",
+     "rawValue": "[\"./e/\", \"/\", \"/b\", \"ccce\", \"e\"]"
+    }
+   ],
+   "expectedRaw": "[[]]"
   },
   {
    "inputs": [
@@ -44,7 +74,7 @@
     {
      "name": "paths",
      "type": "String[]",
-     "rawValue": "[\"/docs/report.txt\", \"docs/report.txt\", \"/docs/image.png\", \"/docs\"]"
+     "rawValue": "[\"/a/b/note\", \"/a/c/note\", \"/a/b/note\"]"
     }
    ],
    "expectedRaw": "[[], []]"
@@ -54,45 +84,15 @@
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"/a/b\", \"add_file\", \"get_files\", \"get_files\"]"
+     "rawValue": "[\"add_file\", \"get_files\", \"add_file\"]"
     },
     {
      "name": "paths",
      "type": "String[]",
-     "rawValue": "[\"/a\", \"/a/c/note\", \"/a/b\", \"/a/b/note\"]"
+     "rawValue": "[\"/\", \"b\", \".\"]"
     }
    ],
-   "expectedRaw": "[[], [], []]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "operations",
-     "type": "String[]",
-     "rawValue": "[\"add_file\", \"add_file\", \"get_files\", \"add_file\", \"get_files\"]"
-    },
-    {
-     "name": "paths",
-     "type": "String[]",
-     "rawValue": "[\"/a/b/note\", \"add_file\", \"/a/b\", \"/a\"]"
-    }
-   ],
-   "expectedRaw": "[[\"note\"]]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "operations",
-     "type": "String[]",
-     "rawValue": "[]"
-    },
-    {
-     "name": "paths",
-     "type": "String[]",
-     "rawValue": "[]"
-    }
-   ],
-   "expectedRaw": "[]"
+   "expectedRaw": "[[]]"
   }
  ]
 }

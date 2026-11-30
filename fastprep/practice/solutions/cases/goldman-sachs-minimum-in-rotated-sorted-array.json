@@ -1,7 +1,7 @@
 {
  "problemId": "goldman-sachs-minimum-in-rotated-sorted-array",
- "generatedAt": "2026-09-18T23:33:41",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:39",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,7 +9,7 @@
     {
      "name": "values",
      "type": "int[]",
-     "rawValue": "[5, 2]"
+     "rawValue": "[13, 2]"
     }
    ],
    "expectedRaw": "2"
@@ -19,37 +19,37 @@
     {
      "name": "values",
      "type": "int[]",
-     "rawValue": "[13, 11]"
+     "rawValue": "[16, 13, 18, 10]"
     }
    ],
-   "expectedRaw": "11"
+   "expectedRaw": "10"
   },
   {
    "inputs": [
     {
      "name": "values",
      "type": "int[]",
-     "rawValue": "[-1, 0, 4, -3, -4, 1]"
+     "rawValue": "[4, 6, 0, 1, 2]"
     }
    ],
-   "expectedRaw": "-4"
+   "expectedRaw": "0"
   },
   {
    "inputs": [
     {
      "name": "values",
      "type": "int[]",
-     "rawValue": "[13, 15, 17, 13]"
+     "rawValue": "[4, 5]"
     }
    ],
-   "expectedRaw": "13"
+   "expectedRaw": "4"
   },
   {
    "inputs": [
     {
      "name": "values",
      "type": "int[]",
-     "rawValue": "[3, 5, 1]"
+     "rawValue": "[4, 5, 1, 2, 6]"
     }
    ],
    "expectedRaw": "1"
@@ -59,10 +59,10 @@
     {
      "name": "values",
      "type": "int[]",
-     "rawValue": "[3, 5, 1, 4]"
+     "rawValue": "[3, 12, 0, 10]"
     }
    ],
-   "expectedRaw": "1"
+   "expectedRaw": "0"
   }
  ]
 }

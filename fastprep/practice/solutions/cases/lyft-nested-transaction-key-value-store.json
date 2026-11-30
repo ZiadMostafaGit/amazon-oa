@@ -1,7 +1,7 @@
 {
  "problemId": "lyft-nested-transaction-key-value-store",
- "generatedAt": "2026-09-18T23:33:49",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:49",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,60 +9,60 @@
     {
      "name": "commands",
      "type": "String[]",
-     "rawValue": "[\"SET a 20\", \"GET a\", \"ROLLBACK\", \"COUNTVALUES 10\"]"
+     "rawValue": "[\"SET a 20\", \"311d\", \"ROLLBACK\", \"COUNTVALUES 10\"]"
     }
    ],
-   "expectedRaw": "[\"OK\", \"20\", \"NO_TRANSACTION\", \"0\"]"
+   "expectedRaw": "[\"OK\", \"NULL\", \"NO_TRANSACTION\", \"0\"]"
   },
   {
    "inputs": [
     {
      "name": "commands",
      "type": "String[]",
-     "rawValue": "[\"BEGIN\", \"SET a 10\", \"ROLLBACK\", \"GET a\", \"COUNTVALUES 10\", \"GET a\", \"GET a\", \"SET a 20\"]"
+     "rawValue": "[\"SET x red\", \"BEGIN\", \"COMMIT\", \"SET y red\", \"COMMIT\", \"ae0a\", \"COUNTVALUES red\", \"COMMIT\", \"ROLLBACK\", \"COUNTVALUES red\", \"COMMIT\"]"
     }
    ],
-   "expectedRaw": "[\"OK\", \"OK\", \"OK\", \"NULL\", \"0\", \"NULL\", \"NULL\", \"OK\"]"
+   "expectedRaw": "[\"OK\", \"OK\", \"OK\", \"OK\", \"NO_TRANSACTION\", \"NULL\", \"2\", \"NO_TRANSACTION\", \"NO_TRANSACTION\", \"2\", \"NO_TRANSACTION\"]"
   },
   {
    "inputs": [
     {
      "name": "commands",
      "type": "String[]",
-     "rawValue": "[\"SET x red\", \"BEGIN\", \"SET y red\", \"COMMIT\", \"DELETE x\", \"COUNTVALUES red\", \"COMMIT\", \"ROLLBACK\", \"COUNTVALUES red\", \"BEGIN\", \"COMMIT\"]"
+     "rawValue": "[\"SET x red\", \"BEGIN\", \"SET y red\", \"SET y red\", \"BEGIN\", \"DELETE x\", \"COUNTVALUES red\", \"COMMIT\", \"BEGIN\", \"COMMIT\"]"
     }
    ],
-   "expectedRaw": "[\"OK\", \"OK\", \"OK\", \"OK\", \"OK\", \"1\", \"NO_TRANSACTION\", \"NO_TRANSACTION\", \"1\", \"OK\", \"OK\"]"
+   "expectedRaw": "[\"OK\", \"OK\", \"OK\", \"OK\", \"OK\", \"OK\", \"1\", \"OK\", \"OK\", \"OK\"]"
   },
   {
    "inputs": [
     {
      "name": "commands",
      "type": "String[]",
-     "rawValue": "[\"SET a 10\", \"BEGIN\", \"SET a 20\", \"ROLLBACK\", \"COUNTVALUES 10\"]"
+     "rawValue": "[\"dCe0Bc\", \"Bc\", \"SET a 10\", \"ROLLBACK\", \"bbbc\", \"ac33\"]"
     }
    ],
-   "expectedRaw": "[\"OK\", \"OK\", \"OK\", \"OK\", \"1\"]"
+   "expectedRaw": "[\"NULL\", \"NULL\", \"OK\", \"NO_TRANSACTION\", \"NULL\", \"NULL\"]"
   },
   {
    "inputs": [
     {
      "name": "commands",
      "type": "String[]",
-     "rawValue": "[\"GET a\", \"COUNTVALUES 10\", \"SET a 10\", \"ROLLBACK\", \"GET a\", \"SET a 20\"]"
+     "rawValue": "[\"1\", \"cat\"]"
     }
    ],
-   "expectedRaw": "[\"NULL\", \"0\", \"OK\", \"NO_TRANSACTION\", \"10\", \"OK\"]"
+   "expectedRaw": "[\"NULL\", \"NULL\"]"
   },
   {
    "inputs": [
     {
      "name": "commands",
      "type": "String[]",
-     "rawValue": "[\"SET y red\", \"BEGIN\", \"SET y red\", \"BEGIN\", \"DELETE x\", \"COUNTVALUES red\", \"COMMIT\", \"ROLLBACK\", \"COUNTVALUES red\", \"COMMIT\"]"
+     "rawValue": "[\"SET x red\", \"BEGIN\", \"SET y red\", \"BEGIN\", \"DELETE x\", \"BB\", \"COMMIT\", \"ROLLBACK\", \"COUNTVALUES red\", \"COMMIT\"]"
     }
    ],
-   "expectedRaw": "[\"OK\", \"OK\", \"OK\", \"OK\", \"OK\", \"1\", \"OK\", \"OK\", \"1\", \"NO_TRANSACTION\"]"
+   "expectedRaw": "[\"OK\", \"OK\", \"OK\", \"OK\", \"OK\", \"NULL\", \"OK\", \"OK\", \"1\", \"NO_TRANSACTION\"]"
   }
  ]
 }

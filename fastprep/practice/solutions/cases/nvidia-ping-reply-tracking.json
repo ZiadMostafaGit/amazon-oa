@@ -1,65 +1,65 @@
 {
  "problemId": "nvidia-ping-reply-tracking",
- "generatedAt": "2026-09-18T23:33:52",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 2,
+ "generatedAt": "2026-11-30T22:35:54",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 7,
  "cases": [
   {
    "inputs": [
     {
      "name": "sendTimes",
      "type": "int[]",
-     "rawValue": "[30, 30]"
+     "rawValue": "[14, 3, 14, 3, 5, 10]"
     },
     {
      "name": "replyIds",
      "type": "int[]",
-     "rawValue": "[1, 4, 0, 2]"
+     "rawValue": "[0, 6, 5, 2]"
     },
     {
      "name": "replyTimes",
      "type": "int[]",
-     "rawValue": "[17, 22, 25, 41, 25]"
+     "rawValue": "[13, 7, 2, 7]"
     },
     {
      "name": "timeout",
      "type": "int",
-     "rawValue": "-10"
+     "rawValue": "14"
     }
    ],
-   "expectedRaw": "[-1, -1]"
+   "expectedRaw": "[-1, -1, -1, -1, -1, -1]"
   },
   {
    "inputs": [
     {
      "name": "sendTimes",
      "type": "int[]",
-     "rawValue": "[20, 10]"
+     "rawValue": "[20, 10, 13, 30]"
     },
     {
      "name": "replyIds",
      "type": "int[]",
-     "rawValue": "[0, 0, 1, 2]"
+     "rawValue": "[1, 0, 1, 0]"
     },
     {
      "name": "replyTimes",
      "type": "int[]",
-     "rawValue": "[25, 41, 17, 22, 41]"
+     "rawValue": "[5, 17, 22, 44]"
     },
     {
      "name": "timeout",
      "type": "int",
-     "rawValue": "8"
+     "rawValue": "9"
     }
    ],
-   "expectedRaw": "[5, 7]"
+   "expectedRaw": "[-1, -1, -1, -1]"
   },
   {
    "inputs": [
     {
      "name": "sendTimes",
      "type": "int[]",
-     "rawValue": "[8, 50]"
+     "rawValue": "[100, 50, 50]"
     },
     {
      "name": "replyIds",
@@ -74,32 +74,7 @@
     {
      "name": "timeout",
      "type": "int",
-     "rawValue": "8"
-    }
-   ],
-   "expectedRaw": "[-1, -1]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "sendTimes",
-     "type": "int[]",
-     "rawValue": "[30, 20, 30]"
-    },
-    {
-     "name": "replyIds",
-     "type": "int[]",
-     "rawValue": "[0, 2, 1, -2]"
-    },
-    {
-     "name": "replyTimes",
-     "type": "int[]",
-     "rawValue": "[25, 17, 22, 17]"
-    },
-    {
-     "name": "timeout",
-     "type": "int",
-     "rawValue": "1"
+     "rawValue": "17"
     }
    ],
    "expectedRaw": "[-1, -1, -1]"
@@ -109,7 +84,32 @@
     {
      "name": "sendTimes",
      "type": "int[]",
-     "rawValue": "[100]"
+     "rawValue": "[100, 50]"
+    },
+    {
+     "name": "replyIds",
+     "type": "int[]",
+     "rawValue": "[]"
+    },
+    {
+     "name": "replyTimes",
+     "type": "int[]",
+     "rawValue": "[]"
+    },
+    {
+     "name": "timeout",
+     "type": "int",
+     "rawValue": "5"
+    }
+   ],
+   "expectedRaw": "[-1, -1]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "sendTimes",
+     "type": "int[]",
+     "rawValue": "[1]"
     },
     {
      "name": "replyIds",
@@ -134,25 +134,25 @@
     {
      "name": "sendTimes",
      "type": "int[]",
-     "rawValue": "[30, 10]"
+     "rawValue": "[30, 20, 4]"
     },
     {
      "name": "replyIds",
      "type": "int[]",
-     "rawValue": "[1, 2, 1]"
+     "rawValue": "[1, 1, 5]"
     },
     {
      "name": "replyTimes",
      "type": "int[]",
-     "rawValue": "[25, 41, 22, 17]"
+     "rawValue": "[17, 25, 41]"
     },
     {
      "name": "timeout",
      "type": "int",
-     "rawValue": "0"
+     "rawValue": "2"
     }
    ],
-   "expectedRaw": "[-1, -1]"
+   "expectedRaw": "[-1, -1, -1]"
   }
  ]
 }

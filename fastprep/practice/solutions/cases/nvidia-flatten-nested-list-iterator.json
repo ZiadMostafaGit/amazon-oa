@@ -1,9 +1,24 @@
 {
  "problemId": "nvidia-flatten-nested-list-iterator",
- "generatedAt": "2026-11-06T15:18:36",
- "from": "reference solution, verified 2026-11-06T15:17:56",
- "rejected": 35,
+ "generatedAt": "2026-11-30T22:35:54",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 94,
  "cases": [
+  {
+   "inputs": [
+    {
+     "name": "nestedList",
+     "type": "String",
+     "rawValue": "\"[[1,1],2,[1,1]]\""
+    },
+    {
+     "name": "operations",
+     "type": "String[]",
+     "rawValue": "[\"NEXT\", \"NEXT\", \"NEXT\", \"NEXT\", \"NEXT\", \"HAS_NEXT\", \"HAS_NEXT\"]"
+    }
+   ],
+   "expectedRaw": "[\"1\", \"1\", \"2\", \"1\", \"1\", \"false\", \"false\"]"
+  },
   {
    "inputs": [
     {
@@ -14,10 +29,10 @@
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"NEXT\", \"HAS_NEXT\", \"[1,[4,[6]]]\", \"HAS_NEXT\", \"HAS_NEXT\", \"NEXT\", \"HAS_NEXT\"]"
+     "rawValue": "[\"NEXT\", \"HAS_NEXT\", \"NEXT\", \"NEXT\", \"HAS_NEXT\"]"
     }
    ],
-   "expectedRaw": "[\"1\", \"true\", \"4\", \"true\", \"true\", \"6\", \"false\"]"
+   "expectedRaw": "[\"1\", \"true\", \"4\", \"6\", \"false\"]"
   },
   {
    "inputs": [
@@ -29,25 +44,25 @@
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"HAS_NEXT\", \"NEXT\", \"NEXT\", \"NEXT\", \"HAS_NEXT\", \"NEXT\", \"HAS_NEXT\", \"HAS_NEXT\", \"NEXT\"]"
+     "rawValue": "[\"HAS_NEXT\", \"HAS_NEXT\", \"NEXT\", \"NEXT\", \"HAS_NEXT\", \"NEXT\", \"NEXT\", \"HAS_NEXT\"]"
     }
    ],
-   "expectedRaw": "[\"true\", \"1\", \"1\", \"2\", \"true\", \"1\", \"true\", \"true\", \"1\"]"
+   "expectedRaw": "[\"true\", \"true\", \"1\", \"1\", \"true\", \"2\", \"1\", \"true\"]"
   },
   {
    "inputs": [
     {
      "name": "nestedList",
      "type": "String",
-     "rawValue": "\"[1,[4,[6]]]\""
+     "rawValue": "\"[[1,1],22,[1,1]]\""
     },
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"NEXT\", \"HAS_NEXT\", \"NEXT\", \"HAS_NEXT\", \"HAS_NEXT\", \"HAS_NEXT\"]"
+     "rawValue": "[\"HAS_NEXT\", \"HAS_NEXT\", \"NEXT\", \"HAS_NEXT\", \"NEXT\", \"NEXT\", \"NEXT\", \"HAS_NEXT\", \"NEXT\"]"
     }
    ],
-   "expectedRaw": "[\"1\", \"true\", \"4\", \"true\", \"true\", \"true\"]"
+   "expectedRaw": "[\"true\", \"true\", \"1\", \"true\", \"1\", \"22\", \"1\", \"true\", \"1\"]"
   },
   {
    "inputs": [
@@ -59,40 +74,25 @@
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"HAS_NEXT\", \"HAS_NEXT\", \"HAS_NEXT\", \"HAS_NEXT\"]"
+     "rawValue": "[\"HAS_NEXT\", \"HAS_NEXT\", \"HAS_NEXT\", \"NEXT\"]"
     }
    ],
-   "expectedRaw": "[\"true\", \"true\", \"true\", \"true\"]"
+   "expectedRaw": "[\"true\", \"true\", \"true\", \"7\"]"
   },
   {
    "inputs": [
     {
      "name": "nestedList",
      "type": "String",
-     "rawValue": "\"[[1,1],2,[1,1]]\""
+     "rawValue": "\"[1,[4,[6]]]\""
     },
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"HAS_NEXT\", \"NEXT\", \"NEXT\", \"HAS_NEXT\", \"NEXT\", \"HAS_NEXT\", \"NEXT\"]"
+     "rawValue": "[\"NEXT\", \"NEXT\", \"HAS_NEXT\", \"HAS_NEXT\"]"
     }
    ],
-   "expectedRaw": "[\"true\", \"1\", \"1\", \"true\", \"2\", \"true\", \"1\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "nestedList",
-     "type": "String",
-     "rawValue": "\"[[1,1],2,[1,1]]\""
-    },
-    {
-     "name": "operations",
-     "type": "String[]",
-     "rawValue": "[\"HAS_NEXT\", \"NEXT\", \"NEXT\", \"HAS_NEXT\", \"NEXT\", \"NEXT\", \"HAS_NEXT\"]"
-    }
-   ],
-   "expectedRaw": "[\"true\", \"1\", \"1\", \"true\", \"2\", \"1\", \"true\"]"
+   "expectedRaw": "[\"1\", \"4\", \"true\", \"true\"]"
   }
  ]
 }

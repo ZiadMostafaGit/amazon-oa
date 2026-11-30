@@ -1,8 +1,8 @@
 {
  "problemId": "meta-maximum-unique-character-word-subset",
- "generatedAt": "2026-09-18T23:33:49",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 1,
+ "generatedAt": "2026-11-30T22:35:50",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 0,
  "cases": [
   {
    "inputs": [
@@ -19,50 +19,50 @@
     {
      "name": "words",
      "type": "String[]",
-     "rawValue": "[\"un\", \"iq\"]"
+     "rawValue": "[\"cha\", \"ers\", \"acea\", \"ers\", \"r\"]"
     }
    ],
-   "expectedRaw": "4"
+   "expectedRaw": "6"
   },
   {
    "inputs": [
     {
      "name": "words",
      "type": "String[]",
-     "rawValue": "[\"bc\", \"bc\"]"
+     "rawValue": "[\"b\", \"adcbe\"]"
+    }
+   ],
+   "expectedRaw": "5"
+  },
+  {
+   "inputs": [
+    {
+     "name": "words",
+     "type": "String[]",
+     "rawValue": "[\"a\", \"bd\"]"
+    }
+   ],
+   "expectedRaw": "3"
+  },
+  {
+   "inputs": [
+    {
+     "name": "words",
+     "type": "String[]",
+     "rawValue": "[\"cdb\"]"
+    }
+   ],
+   "expectedRaw": "3"
+  },
+  {
+   "inputs": [
+    {
+     "name": "words",
+     "type": "String[]",
+     "rawValue": "[\"dcdd\", \"iq\"]"
     }
    ],
    "expectedRaw": "2"
-  },
-  {
-   "inputs": [
-    {
-     "name": "words",
-     "type": "String[]",
-     "rawValue": "[\"iq\"]"
-    }
-   ],
-   "expectedRaw": "2"
-  },
-  {
-   "inputs": [
-    {
-     "name": "words",
-     "type": "String[]",
-     "rawValue": "[\"un\"]"
-    }
-   ],
-   "expectedRaw": "2"
-  },
-  {
-   "inputs": [
-    {
-     "name": "words",
-     "type": "String[]",
-     "rawValue": "[\"iq\", \"un\"]"
-    }
-   ],
-   "expectedRaw": "4"
   }
  ]
 }

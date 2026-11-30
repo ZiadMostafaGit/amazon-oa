@@ -1,60 +1,75 @@
 {
  "problemId": "google-template-variable-expansion",
- "generatedAt": "2026-11-30T01:14:50",
- "from": "reference solution, verified 2026-11-30T01:14:03",
- "rejected": 1,
+ "generatedAt": "2026-11-30T22:35:42",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 11,
  "cases": [
   {
    "inputs": [
     {
      "name": "mappings",
      "type": "String[][]",
-     "rawValue": "[[\"/%x%/docs\", \"x\", \"user\"], [\"y\", \"user\"]]"
+     "rawValue": "[[\"x\", \"%y%/home\"], [\"y\", \"y\"]]"
     },
     {
      "name": "source",
      "type": "String",
-     "rawValue": "\"x\""
+     "rawValue": "\"%y%/home\""
     }
    ],
-   "expectedRaw": "\"x\""
+   "expectedRaw": "\"y/home\""
   },
   {
    "inputs": [
     {
      "name": "mappings",
      "type": "String[][]",
-     "rawValue": "[[\"%y%/home\", \"%y%/home\", \"x\"], [\"y\", \"user\"]]"
+     "rawValue": "[[\"x\", \"%y%/home\"], [\"y\", \"user\"], [\"y\", \"user\"]]"
     },
     {
      "name": "source",
      "type": "String",
-     "rawValue": "\"user\""
+     "rawValue": "\"/%x%/docs\""
     }
    ],
-   "expectedRaw": "\"user\""
+   "expectedRaw": "\"/user/home/docs\""
   },
   {
    "inputs": [
     {
      "name": "mappings",
      "type": "String[][]",
-     "rawValue": "[]"
+     "rawValue": "[[\"x\", \"%y%/home\"], [\"y\", \"caec\"], [\"x\", \"/bdcd%\"]]"
     },
     {
      "name": "source",
      "type": "String",
-     "rawValue": "\"cat\""
+     "rawValue": "\"bcdcd\""
     }
    ],
-   "expectedRaw": "\"cat\""
+   "expectedRaw": "\"bcdcd\""
   },
   {
    "inputs": [
     {
      "name": "mappings",
      "type": "String[][]",
-     "rawValue": "[[\"y\", \"user\"]]"
+     "rawValue": "[[\"de\", \"a\", \"%da\", \"//a\", \"/ec/a\"]]"
+    },
+    {
+     "name": "source",
+     "type": "String",
+     "rawValue": "\"cdcbb\""
+    }
+   ],
+   "expectedRaw": "\"cdcbb\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "mappings",
+     "type": "String[][]",
+     "rawValue": "[[\"x\", \"%y%/home\"]]"
     },
     {
      "name": "source",
@@ -69,22 +84,7 @@
     {
      "name": "mappings",
      "type": "String[][]",
-     "rawValue": "[[\"y\", \"user\"], [\"y\", \"user\"]]"
-    },
-    {
-     "name": "source",
-     "type": "String",
-     "rawValue": "\"/%x%/docs\""
-    }
-   ],
-   "expectedRaw": "\"ERROR\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "mappings",
-     "type": "String[][]",
-     "rawValue": "[[\"x\", \"%y%/home\"], [\"y\", \"user\"], [\"y\", \"user\"]]"
+     "rawValue": "[[\"y\", \"user\"]]"
     },
     {
      "name": "source",

@@ -1,7 +1,7 @@
 {
  "problemId": "goldman-sachs-first-non-repeating-character",
- "generatedAt": "2026-09-18T23:33:41",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:39",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,20 +9,10 @@
     {
      "name": "text",
      "type": "String",
-     "rawValue": "\"swwiss\""
+     "rawValue": "\"eaedb\""
     }
    ],
-   "expectedRaw": "\"i\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "text",
-     "type": "String",
-     "rawValue": "\"swis\""
-    }
-   ],
-   "expectedRaw": "\"w\""
+   "expectedRaw": "\"a\""
   },
   {
    "inputs": [
@@ -39,7 +29,27 @@
     {
      "name": "text",
      "type": "String",
-     "rawValue": "\"aaabb\""
+     "rawValue": "\"b\""
+    }
+   ],
+   "expectedRaw": "\"b\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "text",
+     "type": "String",
+     "rawValue": "\"becaea\""
+    }
+   ],
+   "expectedRaw": "\"b\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "text",
+     "type": "String",
+     "rawValue": "\"bb\""
     }
    ],
    "expectedRaw": "\"\""
@@ -49,20 +59,10 @@
     {
      "name": "text",
      "type": "String",
-     "rawValue": "\"1\""
+     "rawValue": "\"aaabbc\""
     }
    ],
-   "expectedRaw": "\"1\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "text",
-     "type": "String",
-     "rawValue": "\"aabbcc\""
-    }
-   ],
-   "expectedRaw": "\"\""
+   "expectedRaw": "\"c\""
   }
  ]
 }

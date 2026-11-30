@@ -1,8 +1,8 @@
 {
  "problemId": "pinterest-combination-sum-with-reuse",
- "generatedAt": "2026-09-18T23:33:54",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 3,
+ "generatedAt": "2026-11-30T22:35:56",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 0,
  "cases": [
   {
    "inputs": [
@@ -24,12 +24,42 @@
     {
      "name": "candidates",
      "type": "int[]",
-     "rawValue": "[3, 7, 6, 7]"
+     "rawValue": "[3, 4, 5]"
     },
     {
      "name": "target",
      "type": "int",
-     "rawValue": "-7"
+     "rawValue": "14"
+    }
+   ],
+   "expectedRaw": "[[3, 3, 3, 5], [3, 3, 4, 4], [4, 5, 5]]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "candidates",
+     "type": "int[]",
+     "rawValue": "[1, 3, 4]"
+    },
+    {
+     "name": "target",
+     "type": "int",
+     "rawValue": "6"
+    }
+   ],
+   "expectedRaw": "[[1, 1, 1, 1, 1, 1], [1, 1, 1, 3], [1, 1, 4], [3, 3]]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "candidates",
+     "type": "int[]",
+     "rawValue": "[2, 7, 11, 14]"
+    },
+    {
+     "name": "target",
+     "type": "int",
+     "rawValue": "5"
     }
    ],
    "expectedRaw": "[]"
@@ -39,12 +69,12 @@
     {
      "name": "candidates",
      "type": "int[]",
-     "rawValue": "[3, 3]"
+     "rawValue": "[7]"
     },
     {
      "name": "target",
      "type": "int",
-     "rawValue": "2"
+     "rawValue": "6"
     }
    ],
    "expectedRaw": "[]"
@@ -54,45 +84,15 @@
     {
      "name": "candidates",
      "type": "int[]",
-     "rawValue": "[2, 6, 7, 3]"
+     "rawValue": "[1, 4, 11, 13]"
     },
     {
      "name": "target",
      "type": "int",
-     "rawValue": "7"
+     "rawValue": "4"
     }
    ],
-   "expectedRaw": "[[2, 2, 3], [7]]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "candidates",
-     "type": "int[]",
-     "rawValue": "[2, 6, 3, 7]"
-    },
-    {
-     "name": "target",
-     "type": "int",
-     "rawValue": "-7"
-    }
-   ],
-   "expectedRaw": "[]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "candidates",
-     "type": "int[]",
-     "rawValue": "[2, 6, 3, 6, 7]"
-    },
-    {
-     "name": "target",
-     "type": "int",
-     "rawValue": "10"
-    }
-   ],
-   "expectedRaw": "[[2, 2, 2, 2, 2], [2, 2, 3, 3], [2, 2, 6], [2, 2, 6], [3, 7]]"
+   "expectedRaw": "[[1, 1, 1, 1], [4]]"
   }
  ]
 }

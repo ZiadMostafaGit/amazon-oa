@@ -1,7 +1,7 @@
 {
  "problemId": "amazon-calculate-warehouse-efficiency",
- "generatedAt": "2026-09-18T23:33:29",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:20",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,7 +9,47 @@
     {
      "name": "parcelWeights",
      "type": "int[]",
-     "rawValue": "[8, 5, 3]"
+     "rawValue": "[14, 5, 3]"
+    }
+   ],
+   "expectedRaw": "19"
+  },
+  {
+   "inputs": [
+    {
+     "name": "parcelWeights",
+     "type": "int[]",
+     "rawValue": "[12, 12, 1, 7, 8, 3]"
+    }
+   ],
+   "expectedRaw": "31"
+  },
+  {
+   "inputs": [
+    {
+     "name": "parcelWeights",
+     "type": "int[]",
+     "rawValue": "[6, 15, 6, 6, 2, 4]"
+    }
+   ],
+   "expectedRaw": "27"
+  },
+  {
+   "inputs": [
+    {
+     "name": "parcelWeights",
+     "type": "int[]",
+     "rawValue": "[14, 3, 14, 3]"
+    }
+   ],
+   "expectedRaw": "28"
+  },
+  {
+   "inputs": [
+    {
+     "name": "parcelWeights",
+     "type": "int[]",
+     "rawValue": "[1, 7, 6]"
     }
    ],
    "expectedRaw": "13"
@@ -19,50 +59,10 @@
     {
      "name": "parcelWeights",
      "type": "int[]",
-     "rawValue": "[5, 2, 8, 3, 4, 2, 4]"
+     "rawValue": "[4, 13, 1, 11]"
     }
    ],
-   "expectedRaw": "20"
-  },
-  {
-   "inputs": [
-    {
-     "name": "parcelWeights",
-     "type": "int[]",
-     "rawValue": "[1, 8, 5, 6, 2, 4]"
-    }
-   ],
-   "expectedRaw": "19"
-  },
-  {
-   "inputs": [
-    {
-     "name": "parcelWeights",
-     "type": "int[]",
-     "rawValue": "[2, 1, 8, 5, -2]"
-    }
-   ],
-   "expectedRaw": "15"
-  },
-  {
-   "inputs": [
-    {
-     "name": "parcelWeights",
-     "type": "int[]",
-     "rawValue": "[2, 8, 5, 6, 2]"
-    }
-   ],
-   "expectedRaw": "19"
-  },
-  {
-   "inputs": [
-    {
-     "name": "parcelWeights",
-     "type": "int[]",
-     "rawValue": "[]"
-    }
-   ],
-   "expectedRaw": "0"
+   "expectedRaw": "24"
   }
  ]
 }

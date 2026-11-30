@@ -1,30 +1,30 @@
 {
  "problemId": "goldman-sachs-role-permissions",
- "generatedAt": "2026-09-18T23:33:41",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:39",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 92,
  "cases": [
   {
    "inputs": [
     {
      "name": "roles",
      "type": "String[]",
-     "rawValue": "[\"intern\", \"intern\"]"
+     "rawValue": "[\"employee\", \"intern\", \"engineer\"]"
     },
     {
      "name": "parents",
      "type": "String[]",
-     "rawValue": "[\"\", \"deploy\", \"engineer\", \"employee\"]"
+     "rawValue": "[\"employee\", \"employee\", \"employee\"]"
     },
     {
      "name": "allowLists",
      "type": "String[][]",
-     "rawValue": "[[\"read\"], [\"deploy\"]]"
+     "rawValue": "[[\"deploy\"], [\"read\"], []]"
     },
     {
      "name": "denyLists",
      "type": "String[][]",
-     "rawValue": "[[], [\"deploy\"], [], []]"
+     "rawValue": "[[], [], [\"deploy\"]]"
     },
     {
      "name": "role",
@@ -34,22 +34,22 @@
     {
      "name": "permission",
      "type": "String",
-     "rawValue": "\"\""
+     "rawValue": "\"deploy\""
     }
    ],
-   "expectedRaw": "false"
+   "expectedRaw": "true"
   },
   {
    "inputs": [
     {
      "name": "roles",
      "type": "String[]",
-     "rawValue": "[\"engineer\", \"intern\", \"intern\"]"
+     "rawValue": "[\"engineer\", \"intern\"]"
     },
     {
      "name": "parents",
      "type": "String[]",
-     "rawValue": "[\"\", \"employee\", \"deploy\"]"
+     "rawValue": "[\"\", \"engineer\"]"
     },
     {
      "name": "allowLists",
@@ -59,12 +59,12 @@
     {
      "name": "denyLists",
      "type": "String[][]",
-     "rawValue": "[[\"deploy\"], [], []]"
+     "rawValue": "[[], [\"deploy\"]]"
     },
     {
      "name": "role",
      "type": "String",
-     "rawValue": "\"deploy\""
+     "rawValue": "\"intern\""
     },
     {
      "name": "permission",
@@ -79,32 +79,32 @@
     {
      "name": "roles",
      "type": "String[]",
-     "rawValue": "[\"intern\"]"
+     "rawValue": "[\"engineer\", \"employee\", \"employee\"]"
     },
     {
      "name": "parents",
      "type": "String[]",
-     "rawValue": "[\"engineer\", \"\", \"\"]"
+     "rawValue": "[\"\", \"employee\", \"employee\"]"
     },
     {
      "name": "allowLists",
      "type": "String[][]",
-     "rawValue": "[[\"read\"], [\"deploy\"]]"
+     "rawValue": "[[], [\"deploy\", \"deploy\", \"read\"], [\"deploy\", \"deploy\", \"read\"]]"
     },
     {
      "name": "denyLists",
      "type": "String[][]",
-     "rawValue": "[[], [\"deploy\"]]"
+     "rawValue": "[[\"deploy\"], [\"deploy\", \"deploy\"], [\"deploy\", \"deploy\", \"deploy\"]]"
     },
     {
      "name": "role",
      "type": "String",
-     "rawValue": "\"deploy\""
+     "rawValue": "\"intern\""
     },
     {
      "name": "permission",
      "type": "String",
-     "rawValue": "\"deploy\""
+     "rawValue": "\"baa\""
     }
    ],
    "expectedRaw": "false"
@@ -114,17 +114,52 @@
     {
      "name": "roles",
      "type": "String[]",
-     "rawValue": "[\"engineer\", \"intern\", \"employee\"]"
+     "rawValue": "[\"engineer\", \"employee\", \"employee\"]"
     },
     {
      "name": "parents",
      "type": "String[]",
-     "rawValue": "[\"\", \"deploy\", \"deploy\"]"
+     "rawValue": "[\"engineer\", \"employee\", \"engineer\"]"
     },
     {
      "name": "allowLists",
      "type": "String[][]",
-     "rawValue": "[[\"deploy\"], [], []]"
+     "rawValue": "[[\"deploy\"], [\"read\"], []]"
+    },
+    {
+     "name": "denyLists",
+     "type": "String[][]",
+     "rawValue": "[[], [\"deploy\"], [\"deploy\"]]"
+    },
+    {
+     "name": "role",
+     "type": "String",
+     "rawValue": "\"intern\""
+    },
+    {
+     "name": "permission",
+     "type": "String",
+     "rawValue": "\"e\""
+    }
+   ],
+   "expectedRaw": "false"
+  },
+  {
+   "inputs": [
+    {
+     "name": "roles",
+     "type": "String[]",
+     "rawValue": "[\"engineer\", \"employee\"]"
+    },
+    {
+     "name": "parents",
+     "type": "String[]",
+     "rawValue": "[\"engineer\", \"\"]"
+    },
+    {
+     "name": "allowLists",
+     "type": "String[][]",
+     "rawValue": "[[\"read\"], []]"
     },
     {
      "name": "denyLists",
@@ -134,12 +169,12 @@
     {
      "name": "role",
      "type": "String",
-     "rawValue": "\"deploy\""
+     "rawValue": "\"intern\""
     },
     {
      "name": "permission",
      "type": "String",
-     "rawValue": "\"read\""
+     "rawValue": "\"intern\""
     }
    ],
    "expectedRaw": "false"
@@ -149,67 +184,32 @@
     {
      "name": "roles",
      "type": "String[]",
-     "rawValue": "[\"engineer\", \"read\"]"
+     "rawValue": "[\"engineer\", \"engineer\"]"
     },
     {
      "name": "parents",
      "type": "String[]",
-     "rawValue": "[\"engineer\", \"\", \"employee\", \"\"]"
+     "rawValue": "[\"engineer\", \"employee\"]"
     },
     {
      "name": "allowLists",
      "type": "String[][]",
-     "rawValue": "[[\"read\"], [\"deploy\", \"deploy\", \"deploy\"], [\"deploy\"], []]"
+     "rawValue": "[[], [\"read\", \"read\", \"read\"]]"
     },
     {
      "name": "denyLists",
      "type": "String[][]",
-     "rawValue": "[[], [], [\"deploy\"]]"
+     "rawValue": "[[\"deploy\", \"deploy\", \"deploy\", \"deploy\", \"deploy\"], [\"deploy\", \"deploy\", \"deploy\"]]"
     },
     {
      "name": "role",
      "type": "String",
-     "rawValue": "\"deploy\""
+     "rawValue": "\"intern\""
     },
     {
      "name": "permission",
      "type": "String",
-     "rawValue": "\"read\""
-    }
-   ],
-   "expectedRaw": "false"
-  },
-  {
-   "inputs": [
-    {
-     "name": "roles",
-     "type": "String[]",
-     "rawValue": "[\"engineer\", \"employee\", \"engineer\", \"read\", \"intern\"]"
-    },
-    {
-     "name": "parents",
-     "type": "String[]",
-     "rawValue": "[\"employee\", \"\", \"engineer\"]"
-    },
-    {
-     "name": "allowLists",
-     "type": "String[][]",
-     "rawValue": "[[\"deploy\", \"deploy\"], []]"
-    },
-    {
-     "name": "denyLists",
-     "type": "String[][]",
-     "rawValue": "[[], [], [\"deploy\"]]"
-    },
-    {
-     "name": "role",
-     "type": "String",
-     "rawValue": "\"\""
-    },
-    {
-     "name": "permission",
-     "type": "String",
-     "rawValue": "\"\""
+     "rawValue": "\"dog\""
     }
    ],
    "expectedRaw": "false"

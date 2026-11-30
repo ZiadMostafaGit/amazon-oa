@@ -1,29 +1,9 @@
 {
  "problemId": "tiktok-format-text",
- "generatedAt": "2026-09-18T23:33:59",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:36:03",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
-  {
-   "inputs": [
-    {
-     "name": "paragraphs",
-     "type": "String[]",
-     "rawValue": "[\"abc\", \"abc\"]"
-    },
-    {
-     "name": "alignments",
-     "type": "String[]",
-     "rawValue": "[\"LEFT\", \"abc\"]"
-    },
-    {
-     "name": "width",
-     "type": "int",
-     "rawValue": "3"
-    }
-   ],
-   "expectedRaw": "[\"*****\", \"*abc*\", \"*abc*\", \"*****\"]"
-  },
   {
    "inputs": [
     {
@@ -49,7 +29,87 @@
     {
      "name": "paragraphs",
      "type": "String[]",
-     "rawValue": "[\"abc\", \"abc\"]"
+     "rawValue": "[\"d\", \"ce\", \"d\", \"bedac\", \"bb\"]"
+    },
+    {
+     "name": "alignments",
+     "type": "String[]",
+     "rawValue": "[\"LEFT\", \"LEFT\", \"LEFT\", \"LEFT\"]"
+    },
+    {
+     "name": "width",
+     "type": "int",
+     "rawValue": "1"
+    }
+   ],
+   "expectedRaw": "[\"***\", \"*d*\", \"*ce*\", \"*d*\", \"*bedac*\", \"*bb*\", \"***\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "paragraphs",
+     "type": "String[]",
+     "rawValue": "[\"adab\", \"ead\", \"bed\", \"ab\", \"cedb\", \"dab\"]"
+    },
+    {
+     "name": "alignments",
+     "type": "String[]",
+     "rawValue": "[\"LEFT\", \"LEFT\", \"LEFT\", \"LEFT\", \"LEFT\", \"LEFT\"]"
+    },
+    {
+     "name": "width",
+     "type": "int",
+     "rawValue": "5"
+    }
+   ],
+   "expectedRaw": "[\"*******\", \"*adab *\", \"*ead  *\", \"*bed  *\", \"*ab   *\", \"*cedb *\", \"*dab  *\", \"*******\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "paragraphs",
+     "type": "String[]",
+     "rawValue": "[\"bbec\", \"dbcacba\"]"
+    },
+    {
+     "name": "alignments",
+     "type": "String[]",
+     "rawValue": "[\"LEFT\", \"LEFT\", \"LEFT\", \"LEFT\", \"LEFT\"]"
+    },
+    {
+     "name": "width",
+     "type": "int",
+     "rawValue": "7"
+    }
+   ],
+   "expectedRaw": "[\"*********\", \"*bbec   *\", \"*dbcacba*\", \"*********\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "paragraphs",
+     "type": "String[]",
+     "rawValue": "[\"hello world\"]"
+    },
+    {
+     "name": "alignments",
+     "type": "String[]",
+     "rawValue": "[\"LEFT\", \"LEFT\"]"
+    },
+    {
+     "name": "width",
+     "type": "int",
+     "rawValue": "4"
+    }
+   ],
+   "expectedRaw": "[\"******\", \"*hello*\", \"*world*\", \"******\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "paragraphs",
+     "type": "String[]",
+     "rawValue": "[\"dcae\"]"
     },
     {
      "name": "alignments",
@@ -59,70 +119,10 @@
     {
      "name": "width",
      "type": "int",
-     "rawValue": "3"
+     "rawValue": "5"
     }
    ],
-   "expectedRaw": "[\"*****\", \"*abc*\", \"*abc*\", \"*****\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "paragraphs",
-     "type": "String[]",
-     "rawValue": "[\"LEFT\", \"abc\"]"
-    },
-    {
-     "name": "alignments",
-     "type": "String[]",
-     "rawValue": "[\"LEFT\", \"LEFT\", \"LEFT\"]"
-    },
-    {
-     "name": "width",
-     "type": "int",
-     "rawValue": "3"
-    }
-   ],
-   "expectedRaw": "[\"*****\", \"*LEFT*\", \"*abc*\", \"*****\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "paragraphs",
-     "type": "String[]",
-     "rawValue": "[\"red\"]"
-    },
-    {
-     "name": "alignments",
-     "type": "String[]",
-     "rawValue": "[\"ab\", \"ab\", \"ab\"]"
-    },
-    {
-     "name": "width",
-     "type": "int",
-     "rawValue": "-2"
-    }
-   ],
-   "expectedRaw": "[\"\", \"*red*\", \"\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "paragraphs",
-     "type": "String[]",
-     "rawValue": "[\"abc\", \"abc\"]"
-    },
-    {
-     "name": "alignments",
-     "type": "String[]",
-     "rawValue": "[\"LEFT\"]"
-    },
-    {
-     "name": "width",
-     "type": "int",
-     "rawValue": "3"
-    }
-   ],
-   "expectedRaw": "[\"*****\", \"*abc*\", \"*abc*\", \"*****\"]"
+   "expectedRaw": "[\"*******\", \"*dcae *\", \"*******\"]"
   }
  ]
 }

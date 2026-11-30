@@ -1,80 +1,35 @@
 {
  "problemId": "amazon-queue-using-two-stacks",
- "generatedAt": "2026-09-18T22:23:22",
- "from": "reference solution, verified 2026-09-18T22:14:53",
- "rejected": 1,
+ "generatedAt": "2026-11-30T22:35:24",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 33,
  "cases": [
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"peek\", \"empty\"]"
+     "rawValue": "[\"bdcedb\", \"bbd\", \"pop\", \"push\", \"empty\", \"empty\"]"
     },
     {
      "name": "values",
      "type": "int[]",
-     "rawValue": "[1, 0, 2, 0]"
+     "rawValue": "[0, 1, 2, 0, 0, 7]"
     }
    ],
-   "expectedRaw": "[\"-1\", \"true\"]"
+   "expectedRaw": "[\"-1\", \"false\", \"false\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"push\", \"peek\", \"pop\", \"peek\"]"
+     "rawValue": "[\"eea\", \"b\", \"bdd\"]"
     },
     {
      "name": "values",
      "type": "int[]",
-     "rawValue": "[2, 0, 0, 2, 0, -1]"
-    }
-   ],
-   "expectedRaw": "[\"2\", \"2\", \"-1\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "operations",
-     "type": "String[]",
-     "rawValue": "[\"push\", \"peek\", \"empty\"]"
-    },
-    {
-     "name": "values",
-     "type": "int[]",
-     "rawValue": "[1, 2, 0, 2]"
-    }
-   ],
-   "expectedRaw": "[\"1\", \"false\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "operations",
-     "type": "String[]",
-     "rawValue": "[\"push\", \"peek\", \"pop\", \"empty\"]"
-    },
-    {
-     "name": "values",
-     "type": "int[]",
-     "rawValue": "[1, 0, 0, 0, 0]"
-    }
-   ],
-   "expectedRaw": "[\"1\", \"1\", \"true\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "operations",
-     "type": "String[]",
-     "rawValue": "[\"10\"]"
-    },
-    {
-     "name": "values",
-     "type": "int[]",
-     "rawValue": "[-3, 1]"
+     "rawValue": "[8, 1, 3]"
     }
    ],
    "expectedRaw": "[]"
@@ -84,7 +39,22 @@
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"push\", \"push\", \"pop\", \"peek\", \"pop\"]"
+     "rawValue": "[\"a\", \"b\"]"
+    },
+    {
+     "name": "values",
+     "type": "int[]",
+     "rawValue": "[3, 5]"
+    }
+   ],
+   "expectedRaw": "[]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[]",
+     "rawValue": "[\"push\", \"peek\", \"push\", \"empty\", \"pop\"]"
     },
     {
      "name": "values",
@@ -92,7 +62,37 @@
      "rawValue": "[2, 0, 0, 0, 0]"
     }
    ],
-   "expectedRaw": "[\"2\", \"0\", \"0\"]"
+   "expectedRaw": "[\"2\", \"false\", \"2\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[]",
+     "rawValue": "[\"push\", \"peek\", \"peek\", \"pop\"]"
+    },
+    {
+     "name": "values",
+     "type": "int[]",
+     "rawValue": "[5, 0, 6, 0]"
+    }
+   ],
+   "expectedRaw": "[\"5\", \"5\", \"5\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[]",
+     "rawValue": "[\"pop\", \"pop\", \"ba\", \"push\", \"cc\"]"
+    },
+    {
+     "name": "values",
+     "type": "int[]",
+     "rawValue": "[0, 0, 0, 1, 2]"
+    }
+   ],
+   "expectedRaw": "[\"-1\", \"-1\"]"
   }
  ]
 }

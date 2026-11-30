@@ -1,15 +1,15 @@
 {
  "problemId": "akuna-maximum-remaining-drone-power",
- "generatedAt": "2026-09-18T23:33:28",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:19",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 2,
  "cases": [
   {
    "inputs": [
     {
      "name": "city",
      "type": "int[][]",
-     "rawValue": "[[10, 10, 10, 10]]"
+     "rawValue": "[[10, 13, 10, 10]]"
     }
    ],
    "expectedRaw": "90"
@@ -19,17 +19,37 @@
     {
      "name": "city",
      "type": "int[][]",
-     "rawValue": "[[10, 8, 0, 10], [10, 20, 30, 40], [60, 50, 20, 80], [10, 8, 0, 10], [60, 50, 20, 80], [60, 50, 60, 50]]"
+     "rawValue": "[[10, 20, 30, 40], [10, 10, 10, 10], [60, 50, 60, 50]]"
     }
    ],
-   "expectedRaw": "-10"
+   "expectedRaw": "30"
   },
   {
    "inputs": [
     {
      "name": "city",
      "type": "int[][]",
-     "rawValue": "[[4, 16, 14, 21], [17, 0, 5, 5], [4, 41, 22, 3], [2, 51, 6, 0], [4, 16, 14, 21]]"
+     "rawValue": "[[60, 50, 60, 3], [9, 50, 20, 80], [10, 10, 10, 15], [10, 20, 30, 40]]"
+    }
+   ],
+   "expectedRaw": "57"
+  },
+  {
+   "inputs": [
+    {
+     "name": "city",
+     "type": "int[][]",
+     "rawValue": "[[2, 3]]"
+    }
+   ],
+   "expectedRaw": "98"
+  },
+  {
+   "inputs": [
+    {
+     "name": "city",
+     "type": "int[][]",
+     "rawValue": "[[4, 16, 14, 21], [17, 1, 5, 5], [2, 7, 6, 0], [14, 41, 22, 3], [2, 51, 6, 0]]"
     }
    ],
    "expectedRaw": "86"
@@ -39,30 +59,10 @@
     {
      "name": "city",
      "type": "int[][]",
-     "rawValue": "[[10, 10, 10, 10], [60, 50, 20, 80], [10, 10, 10, 10], [60, 60, 50, 60]]"
+     "rawValue": "[[4, 16, 14, 21], [17, 0, 5, 5], [4, 0, 22, 3], [2, 51, 6, 0]]"
     }
    ],
-   "expectedRaw": "10"
-  },
-  {
-   "inputs": [
-    {
-     "name": "city",
-     "type": "int[][]",
-     "rawValue": "[]"
-    }
-   ],
-   "expectedRaw": "100"
-  },
-  {
-   "inputs": [
-    {
-     "name": "city",
-     "type": "int[][]",
-     "rawValue": "[[60, 50, 20, 80], [10, 10, 10, 10], [60, 50, 60, 50], [60, 50, 60, 50]]"
-    }
-   ],
-   "expectedRaw": "-30"
+   "expectedRaw": "94"
   }
  ]
 }

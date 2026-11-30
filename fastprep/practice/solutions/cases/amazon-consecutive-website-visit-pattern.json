@@ -1,25 +1,45 @@
 {
  "problemId": "amazon-consecutive-website-visit-pattern",
- "generatedAt": "2026-09-18T23:33:29",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 4,
+ "generatedAt": "2026-11-30T22:35:20",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 80,
  "cases": [
   {
    "inputs": [
     {
      "name": "usernames",
      "type": "String[]",
-     "rawValue": "[\"amy\", \"ben\", \"ben\"]"
+     "rawValue": "[\"b\", \"amy\", \"b\", \"b\", \"a\", \"a\"]"
     },
     {
      "name": "timestamps",
      "type": "int[]",
-     "rawValue": "[3, 0, 3, 1, 0, 2]"
+     "rawValue": "[3, 1, 2, 2, 1, 3]"
     },
     {
      "name": "websites",
      "type": "String[]",
-     "rawValue": "[\"pay\", \"home\", \"home\", \"cart\", \"pay\", \"cart\", \"cart\"]"
+     "rawValue": "[\"y\", \"a\", \"z\", \"a\", \"z\", \"z\"]"
+    }
+   ],
+   "expectedRaw": "[\"z\", \"a\", \"y\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "usernames",
+     "type": "String[]",
+     "rawValue": "[\"ben\", \"a\", \"a\", \"b\"]"
+    },
+    {
+     "name": "timestamps",
+     "type": "int[]",
+     "rawValue": "[9, 4, 5, 5]"
+    },
+    {
+     "name": "websites",
+     "type": "String[]",
+     "rawValue": "[\"z\", \"y\", \"cart\", \"z\"]"
     }
    ],
    "expectedRaw": "[]"
@@ -29,20 +49,60 @@
     {
      "name": "usernames",
      "type": "String[]",
-     "rawValue": "[\"amy\", \"amy\", \"amy\", \"ben\"]"
+     "rawValue": "[\"b\", \"a\", \"a\", \"b\", \"b\", \"b\"]"
     },
     {
      "name": "timestamps",
      "type": "int[]",
-     "rawValue": "[3, 3, 1, 3]"
+     "rawValue": "[3, 1, 6, 1, 3, 3]"
     },
     {
      "name": "websites",
      "type": "String[]",
-     "rawValue": "[\"home\", \"cart\", \"pay\", \"home\", \"cart\", \"amy\"]"
+     "rawValue": "[\"z\", \"a\", \"z\", \"a\", \"z\", \"z\"]"
     }
    ],
-   "expectedRaw": "[\"pay\", \"home\", \"cart\"]"
+   "expectedRaw": "[\"a\", \"z\", \"z\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "usernames",
+     "type": "String[]",
+     "rawValue": "[\"amy\", \"amy\", \"ben\", \"amy\", \"ben\"]"
+    },
+    {
+     "name": "timestamps",
+     "type": "int[]",
+     "rawValue": "[1, 3, 3, 10, 3]"
+    },
+    {
+     "name": "websites",
+     "type": "String[]",
+     "rawValue": "[\"cart\", \"pay\", \"home\", \"cart\", \"pay\"]"
+    }
+   ],
+   "expectedRaw": "[\"cart\", \"pay\", \"cart\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "usernames",
+     "type": "String[]",
+     "rawValue": "[\"a\", \"b\", \"b\"]"
+    },
+    {
+     "name": "timestamps",
+     "type": "int[]",
+     "rawValue": "[1, 1, 2]"
+    },
+    {
+     "name": "websites",
+     "type": "String[]",
+     "rawValue": "[\"x\", \"z\", \"y\"]"
+    }
+   ],
+   "expectedRaw": "[]"
   },
   {
    "inputs": [
@@ -54,72 +114,12 @@
     {
      "name": "timestamps",
      "type": "int[]",
-     "rawValue": "[1, 1, 1]"
+     "rawValue": "[3, 4]"
     },
     {
      "name": "websites",
      "type": "String[]",
-     "rawValue": "[\"x\", \"z\"]"
-    }
-   ],
-   "expectedRaw": "[]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "usernames",
-     "type": "String[]",
-     "rawValue": "[\"b\", \"a\"]"
-    },
-    {
-     "name": "timestamps",
-     "type": "int[]",
-     "rawValue": "[2, 1]"
-    },
-    {
-     "name": "websites",
-     "type": "String[]",
-     "rawValue": "[\"x\", \"z\", \"y\"]"
-    }
-   ],
-   "expectedRaw": "[]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "usernames",
-     "type": "String[]",
-     "rawValue": "[\"b\", \"y\", \"b\"]"
-    },
-    {
-     "name": "timestamps",
-     "type": "int[]",
-     "rawValue": "[-1, 1, 2]"
-    },
-    {
-     "name": "websites",
-     "type": "String[]",
-     "rawValue": "[\"x\", \"z\", \"y\"]"
-    }
-   ],
-   "expectedRaw": "[]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "usernames",
-     "type": "String[]",
-     "rawValue": "[\"a\", \"a\"]"
-    },
-    {
-     "name": "timestamps",
-     "type": "int[]",
-     "rawValue": "[1, 1]"
-    },
-    {
-     "name": "websites",
-     "type": "String[]",
-     "rawValue": "[\"x\", \"y\", \"y\", \"y\", \"z\"]"
+     "rawValue": "[\"home\", \"a\"]"
     }
    ],
    "expectedRaw": "[]"

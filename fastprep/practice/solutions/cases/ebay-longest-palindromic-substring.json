@@ -1,7 +1,7 @@
 {
  "problemId": "ebay-longest-palindromic-substring",
- "generatedAt": "2026-09-18T23:33:39",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:37",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,60 +9,60 @@
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"baabad\""
+     "rawValue": "\"eaedb\""
     }
    ],
-   "expectedRaw": "\"baab\""
+   "expectedRaw": "\"eae\""
   },
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"babd\""
+     "rawValue": "\"forgeeksskeeegfor\""
     }
    ],
-   "expectedRaw": "\"bab\""
+   "expectedRaw": "\"eeksskee\""
   },
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"forgeeksskeegforr\""
+     "rawValue": "\"b\""
     }
    ],
-   "expectedRaw": "\"geeksskeeg\""
+   "expectedRaw": "\"b\""
   },
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"forgeekksskeegfor\""
+     "rawValue": "\"becaea\""
     }
    ],
-   "expectedRaw": "\"kssk\""
+   "expectedRaw": "\"aea\""
   },
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"1\""
+     "rawValue": "\"cbb\""
     }
    ],
-   "expectedRaw": "\"1\""
+   "expectedRaw": "\"bb\""
   },
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"cbbbd\""
+     "rawValue": "\"adcbe\""
     }
    ],
-   "expectedRaw": "\"bbb\""
+   "expectedRaw": "\"a\""
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
  "problemId": "google-maximum-elements-with-a-common-digit",
- "generatedAt": "2026-09-18T23:33:43",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:41",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,7 +9,7 @@
     {
      "name": "numbers",
      "type": "int[]",
-     "rawValue": "[57]"
+     "rawValue": "[14]"
     }
    ],
    "expectedRaw": "1"
@@ -19,17 +19,17 @@
     {
      "name": "numbers",
      "type": "int[]",
-     "rawValue": "[52, 55, 11, 34, 52, 55, 25]"
+     "rawValue": "[14, 21, 4, 15]"
     }
    ],
-   "expectedRaw": "5"
+   "expectedRaw": "3"
   },
   {
    "inputs": [
     {
      "name": "numbers",
      "type": "int[]",
-     "rawValue": "[90, 90]"
+     "rawValue": "[1, 55, 52, 3, 6]"
     }
    ],
    "expectedRaw": "2"
@@ -39,20 +39,10 @@
     {
      "name": "numbers",
      "type": "int[]",
-     "rawValue": "[30]"
+     "rawValue": "[1, 13, 11, 5, 17]"
     }
    ],
-   "expectedRaw": "1"
-  },
-  {
-   "inputs": [
-    {
-     "name": "numbers",
-     "type": "int[]",
-     "rawValue": "[90]"
-    }
-   ],
-   "expectedRaw": "1"
+   "expectedRaw": "4"
   },
   {
    "inputs": [
@@ -63,6 +53,16 @@
     }
    ],
    "expectedRaw": "4"
+  },
+  {
+   "inputs": [
+    {
+     "name": "numbers",
+     "type": "int[]",
+     "rawValue": "[2, 2, 2, 3]"
+    }
+   ],
+   "expectedRaw": "3"
   }
  ]
 }

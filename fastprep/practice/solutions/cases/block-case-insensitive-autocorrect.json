@@ -1,8 +1,8 @@
 {
  "problemId": "block-case-insensitive-autocorrect",
- "generatedAt": "2026-09-18T23:33:35",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:29",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 1,
  "cases": [
   {
    "inputs": [
@@ -14,40 +14,10 @@
     {
      "name": "word",
      "type": "String",
-     "rawValue": "\"dogs\""
+     "rawValue": "\"dcCcAb\""
     }
    ],
-   "expectedRaw": "\"dogs\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "dictionary",
-     "type": "String[]",
-     "rawValue": "[\"dogs\", \"Cats\", \"dogs\"]"
-    },
-    {
-     "name": "word",
-     "type": "String",
-     "rawValue": "\"Cats\""
-    }
-   ],
-   "expectedRaw": "\"Cats\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "dictionary",
-     "type": "String[]",
-     "rawValue": "[\"blue\", \"1\", \"ab\", \"cat\"]"
-    },
-    {
-     "name": "word",
-     "type": "String",
-     "rawValue": "\"x\""
-    }
-   ],
-   "expectedRaw": "\"x\""
+   "expectedRaw": "\"dcCcAb\""
   },
   {
    "inputs": [
@@ -69,22 +39,37 @@
     {
      "name": "dictionary",
      "type": "String[]",
-     "rawValue": "[\"abc\", \"b\"]"
+     "rawValue": "[\"GhOSt\", \"Cats\"]"
     },
     {
      "name": "word",
      "type": "String",
-     "rawValue": "\"0\""
+     "rawValue": "\"AC\""
     }
    ],
-   "expectedRaw": "\"0\""
+   "expectedRaw": "\"AC\""
   },
   {
    "inputs": [
     {
      "name": "dictionary",
      "type": "String[]",
-     "rawValue": "[\"Cats\", \"dogs\"]"
+     "rawValue": "[\"Cats\", \"Cats\"]"
+    },
+    {
+     "name": "word",
+     "type": "String",
+     "rawValue": "\"c\""
+    }
+   ],
+   "expectedRaw": "\"c\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "dictionary",
+     "type": "String[]",
+     "rawValue": "[\"Cats\", \"Cats\"]"
     },
     {
      "name": "word",
@@ -93,6 +78,21 @@
     }
    ],
    "expectedRaw": "\"Cats\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "dictionary",
+     "type": "String[]",
+     "rawValue": "[\"Cats\", \"GhOSt\", \"dogs\"]"
+    },
+    {
+     "name": "word",
+     "type": "String",
+     "rawValue": "\"Bebe\""
+    }
+   ],
+   "expectedRaw": "\"Bebe\""
   }
  ]
 }

@@ -1,20 +1,20 @@
 {
  "problemId": "dropbox-find-duplicate-files-by-content",
- "generatedAt": "2026-09-18T23:33:39",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:37",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 28,
  "cases": [
   {
    "inputs": [
     {
      "name": "paths",
      "type": "String[]",
-     "rawValue": "[\"/images/c.png\"]"
+     "rawValue": "[\".\", \"e\"]"
     },
     {
      "name": "contents",
      "type": "String[]",
-     "rawValue": "[\"draft\", \"pixels\", \"draft\"]"
+     "rawValue": "[\"e\", \"c\"]"
     }
    ],
    "expectedRaw": "[]"
@@ -24,12 +24,12 @@
     {
      "name": "paths",
      "type": "String[]",
-     "rawValue": "[\"abc\"]"
+     "rawValue": "[\"//d\", \"d/ce\", \"b\", \"c\"]"
     },
     {
      "name": "contents",
      "type": "String[]",
-     "rawValue": "[\"blue\", \"abc\", \"10\"]"
+     "rawValue": "[\"bcbc\", \"c\", \"bd\", \"dad\"]"
     }
    ],
    "expectedRaw": "[]"
@@ -39,57 +39,57 @@
     {
      "name": "paths",
      "type": "String[]",
-     "rawValue": "[\"/tmp/d.txt\", \"/images/c.png\", \"/docs/a.txt\", \"/tmp/d.txt\", \"/docs/archive/b.txt\", \"/docs/a.txt\"]"
+     "rawValue": "[\"/docs/archive/b.txt\", \"/images/c.png\", \"be\", \"c\"]"
     },
     {
      "name": "contents",
      "type": "String[]",
-     "rawValue": "[\"draft\", \"draft\", \"draft\", \"pixels\", \"draft\"]"
+     "rawValue": "[\"draft\", \"cecbda\", \"draft\", \"pixels\"]"
     }
    ],
-   "expectedRaw": "[[\"/docs/a.txt\", \"/docs/archive/b.txt\", \"/images/c.png\", \"/tmp/d.txt\"]]"
+   "expectedRaw": "[[\"/docs/archive/b.txt\", \"be\"]]"
   },
   {
    "inputs": [
     {
      "name": "paths",
      "type": "String[]",
-     "rawValue": "[\"abc\", \"b\", \"0\", \"abc\", \"0\"]"
+     "rawValue": "[\"b\", \".aa\"]"
     },
     {
      "name": "contents",
      "type": "String[]",
-     "rawValue": "[\"red\", \"abc\", \"dog\", \"blue\", \"abc\", \"a\", \"ab\"]"
+     "rawValue": "[\"bb\", \"cbd\"]"
     }
    ],
-   "expectedRaw": "[[\"0\", \"b\"]]"
+   "expectedRaw": "[]"
   },
   {
    "inputs": [
     {
      "name": "paths",
      "type": "String[]",
-     "rawValue": "[\"/c/q\", \"/a/x\", \"red\", \"/a/z\", \"/d/r\", \"/a/x\"]"
+     "rawValue": "[\"d.aa\", \"ecc\"]"
     },
     {
      "name": "contents",
      "type": "String[]",
-     "rawValue": "[\"red\", \"blue\", \"solo\", \"red\"]"
+     "rawValue": "[\"aae\", \"c\"]"
     }
    ],
-   "expectedRaw": "[[\"/a/z\", \"/c/q\"]]"
+   "expectedRaw": "[]"
   },
   {
    "inputs": [
     {
      "name": "paths",
      "type": "String[]",
-     "rawValue": "[\"x\"]"
+     "rawValue": "[\"d\", \"b/e\", \"b\", \"//ac\", \"b.c/.\", \"aaa/b\"]"
     },
     {
      "name": "contents",
      "type": "String[]",
-     "rawValue": "[\"a\", \"abc\", \"0\"]"
+     "rawValue": "[\"adbedd\", \"abaebb\", \"dbbedc\", \"eaacaab\", \"dcdbc\", \"cbace\"]"
     }
    ],
    "expectedRaw": "[]"

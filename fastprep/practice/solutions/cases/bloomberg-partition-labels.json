@@ -1,7 +1,7 @@
 {
  "problemId": "bloomberg-partition-labels",
- "generatedAt": "2026-11-06T16:49:15",
- "from": "reference solution, verified 2026-11-06T16:48:47",
+ "generatedAt": "2026-11-30T22:35:31",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,27 +9,17 @@
     {
      "name": "text",
      "type": "String",
-     "rawValue": "\"abcabcabbdefffedgijhkij\""
+     "rawValue": "\"eaedb\""
     }
    ],
-   "expectedRaw": "[9, 7, 1, 6]"
+   "expectedRaw": "[3, 1, 1]"
   },
   {
    "inputs": [
     {
      "name": "text",
      "type": "String",
-     "rawValue": "\"abcabcabdeffedgijhkij\""
-    }
-   ],
-   "expectedRaw": "[8, 6, 1, 6]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "text",
-     "type": "String",
-     "rawValue": "\"1\""
+     "rawValue": "\"b\""
     }
    ],
    "expectedRaw": "[1]"
@@ -39,30 +29,40 @@
     {
      "name": "text",
      "type": "String",
-     "rawValue": "\"abcabcabdefffedgijhhkij\""
+     "rawValue": "\"becaea\""
     }
    ],
-   "expectedRaw": "[8, 7, 1, 7]"
+   "expectedRaw": "[1, 5]"
   },
   {
    "inputs": [
     {
      "name": "text",
      "type": "String",
-     "rawValue": "\"abcabcabdeffffedgijhkij\""
+     "rawValue": "\"bb\""
     }
    ],
-   "expectedRaw": "[8, 8, 1, 6]"
+   "expectedRaw": "[2]"
   },
   {
    "inputs": [
     {
      "name": "text",
      "type": "String",
-     "rawValue": "\"dog\""
+     "rawValue": "\"abcabccabdefffedgijhkij\""
     }
    ],
-   "expectedRaw": "[1, 1, 1]"
+   "expectedRaw": "[9, 7, 1, 6]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "text",
+     "type": "String",
+     "rawValue": "\"ebedaa\""
+    }
+   ],
+   "expectedRaw": "[3, 1, 2]"
   }
  ]
 }

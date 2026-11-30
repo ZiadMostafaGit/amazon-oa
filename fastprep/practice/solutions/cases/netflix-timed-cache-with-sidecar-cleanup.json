@@ -1,7 +1,7 @@
 {
  "problemId": "netflix-timed-cache-with-sidecar-cleanup",
- "generatedAt": "2026-09-18T23:33:51",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:53",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -19,37 +19,7 @@
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"b\", \"yz\", \"0\"]"
-    }
-   ],
-   "expectedRaw": "[]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "operations",
-     "type": "String[]",
-     "rawValue": "[\"SET a 1 5 0\", \"GET a 3\"]"
-    }
-   ],
-   "expectedRaw": "[\"1\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "operations",
-     "type": "String[]",
-     "rawValue": "[\"SET a 1 5 0\", \"SET b 2 2 0\", \"CLEANUP 3\", \"GET a 3\", \"CLEANUP 3\"]"
-    }
-   ],
-   "expectedRaw": "[\"1\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "operations",
-     "type": "String[]",
-     "rawValue": "[\"SET b 2 2 0\", \"CLEANUP 3\", \"GET a 3\", \"GET b 3\"]"
+     "rawValue": "[\"GET a 3\", \"GET b 3\", \"CLEANUP 3\", \"SET b 2 2 0\"]"
     }
    ],
    "expectedRaw": "[\"NULL\", \"NULL\"]"
@@ -59,7 +29,37 @@
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"SET a 1 5 0\", \"SET b 2 2 0\", \"SET b 2 2 0\", \"CLEANUP 3\", \"CLEANUP 3\"]"
+     "rawValue": "[\"GET a 3\", \"SET a 1 5 0\", \"GET a 3\", \"GET a 6\"]"
+    }
+   ],
+   "expectedRaw": "[\"NULL\", \"1\", \"NULL\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[]",
+     "rawValue": "[\"SET a 1 5 0\", \"GET a 3\", \"GET a 3\", \"SET a 1 5 0\"]"
+    }
+   ],
+   "expectedRaw": "[\"1\", \"1\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[]",
+     "rawValue": "[\"313c1B\", \"BcA3C\"]"
+    }
+   ],
+   "expectedRaw": "[]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[]",
+     "rawValue": "[\"ec\"]"
     }
    ],
    "expectedRaw": "[]"

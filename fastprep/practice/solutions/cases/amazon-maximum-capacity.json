@@ -1,7 +1,7 @@
 {
  "problemId": "amazon-maximum-capacity",
- "generatedAt": "2026-09-18T23:33:31",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:23",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,7 +9,7 @@
     {
      "name": "memory",
      "type": "int[]",
-     "rawValue": "[1]"
+     "rawValue": "[7]"
     }
    ],
    "expectedRaw": "0"
@@ -19,30 +19,30 @@
     {
      "name": "memory",
      "type": "int[]",
-     "rawValue": "[2, 4, 6, 4, 1]"
+     "rawValue": "[7, 4, 6, 2]"
     }
    ],
-   "expectedRaw": "6"
+   "expectedRaw": "8"
   },
   {
    "inputs": [
     {
      "name": "memory",
      "type": "int[]",
-     "rawValue": "[2, 1]"
+     "rawValue": "[10, 1, 2, 8]"
     }
    ],
-   "expectedRaw": "1"
+   "expectedRaw": "9"
   },
   {
    "inputs": [
     {
      "name": "memory",
      "type": "int[]",
-     "rawValue": "[-1]"
+     "rawValue": "[8, 10, 7, 4, 3]"
     }
    ],
-   "expectedRaw": "0"
+   "expectedRaw": "12"
   },
   {
    "inputs": [
@@ -59,10 +59,10 @@
     {
      "name": "memory",
      "type": "int[]",
-     "rawValue": "[1, 1, 1]"
+     "rawValue": "[7, 2, 7, 2]"
     }
    ],
-   "expectedRaw": "1"
+   "expectedRaw": "9"
   }
  ]
 }

@@ -1,80 +1,35 @@
 {
  "problemId": "pinterest-expression-add-operators",
- "generatedAt": "2026-09-18T23:33:54",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 2,
+ "generatedAt": "2026-11-30T22:35:56",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 1,
  "cases": [
   {
    "inputs": [
     {
      "name": "digits",
      "type": "String",
-     "rawValue": "\"1123\""
+     "rawValue": "\"120032\""
     },
     {
      "name": "target",
      "type": "int",
-     "rawValue": "6"
+     "rawValue": "9"
     }
    ],
-   "expectedRaw": "[\"1*1*2*3\", \"1*1+2+3\", \"1+1*2+3\", \"1-1+2*3\", \"11-2-3\"]"
+   "expectedRaw": "[\"1+2+0*0+3*2\", \"1+2+0+0+3*2\", \"1+2+0-0+3*2\", \"1+2-0*0+3*2\", \"1+2-0+0+3*2\", \"1+2-0-0+3*2\"]"
   },
   {
    "inputs": [
     {
      "name": "digits",
      "type": "String",
-     "rawValue": "\"1055\""
+     "rawValue": "\"10\""
     },
     {
      "name": "target",
      "type": "int",
      "rawValue": "5"
-    }
-   ],
-   "expectedRaw": "[\"1*0*5+5\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "digits",
-     "type": "String",
-     "rawValue": "\"105\""
-    },
-    {
-     "name": "target",
-     "type": "int",
-     "rawValue": "0"
-    }
-   ],
-   "expectedRaw": "[\"1*0*5\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "digits",
-     "type": "String",
-     "rawValue": "\"123\""
-    },
-    {
-     "name": "target",
-     "type": "int",
-     "rawValue": "0"
-    }
-   ],
-   "expectedRaw": "[\"1+2-3\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "digits",
-     "type": "String",
-     "rawValue": "\"23\""
-    },
-    {
-     "name": "target",
-     "type": "int",
-     "rawValue": "-6"
     }
    ],
    "expectedRaw": "[]"
@@ -84,15 +39,60 @@
     {
      "name": "digits",
      "type": "String",
-     "rawValue": "\"1123\""
+     "rawValue": "\"303012\""
     },
     {
      "name": "target",
      "type": "int",
-     "rawValue": "5"
+     "rawValue": "10"
     }
    ],
-   "expectedRaw": "[\"1*1*2+3\", \"1-1+2+3\", \"11-2*3\"]"
+   "expectedRaw": "[]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "digits",
+     "type": "String",
+     "rawValue": "\"131\""
+    },
+    {
+     "name": "target",
+     "type": "int",
+     "rawValue": "2"
+    }
+   ],
+   "expectedRaw": "[\"1*3-1\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "digits",
+     "type": "String",
+     "rawValue": "\"15\""
+    },
+    {
+     "name": "target",
+     "type": "int",
+     "rawValue": "8"
+    }
+   ],
+   "expectedRaw": "[]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "digits",
+     "type": "String",
+     "rawValue": "\"05\""
+    },
+    {
+     "name": "target",
+     "type": "int",
+     "rawValue": "3"
+    }
+   ],
+   "expectedRaw": "[]"
   }
  ]
 }

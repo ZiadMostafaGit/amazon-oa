@@ -1,7 +1,7 @@
 {
  "problemId": "applied-intuition-kv-store-nested-transactions",
- "generatedAt": "2026-09-18T23:33:33",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:27",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,37 +9,7 @@
     {
      "name": "commands",
      "type": "String[]",
-     "rawValue": "[\"GET a\", \"GET a\", \"GET a\"]"
-    }
-   ],
-   "expectedRaw": "[\"NULL\", \"NULL\", \"NULL\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "commands",
-     "type": "String[]",
-     "rawValue": "[\"GET a\", \"GET a\", \"SET a 10\"]"
-    }
-   ],
-   "expectedRaw": "[\"NULL\", \"NULL\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "commands",
-     "type": "String[]",
-     "rawValue": "[\"GET a\"]"
-    }
-   ],
-   "expectedRaw": "[\"NULL\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "commands",
-     "type": "String[]",
-     "rawValue": "[\"SET a 10\"]"
+     "rawValue": "[\"02bCAB\", \"dcC2c1\"]"
     }
    ],
    "expectedRaw": "[]"
@@ -49,17 +19,47 @@
     {
      "name": "commands",
      "type": "String[]",
-     "rawValue": "[\"SET a 10\", \"GET a\", \"GET a\"]"
+     "rawValue": "[\"B\", \"A0\", \"C\", \"d1CaA\", \"d3\"]"
     }
    ],
-   "expectedRaw": "[\"10\", \"10\"]"
+   "expectedRaw": "[]"
   },
   {
    "inputs": [
     {
      "name": "commands",
      "type": "String[]",
-     "rawValue": "[\"a\", \"abc\", \"0\", \"10\", \"0\", \"red\", \"1\"]"
+     "rawValue": "[\"c02ca\", \"a\", \"C2\", \"bB2b\"]"
+    }
+   ],
+   "expectedRaw": "[]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "commands",
+     "type": "String[]",
+     "rawValue": "[\"B\", \"c0B\", \"a2\", \"Ce\", \"BcA3C\"]"
+    }
+   ],
+   "expectedRaw": "[]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "commands",
+     "type": "String[]",
+     "rawValue": "[\"0\"]"
+    }
+   ],
+   "expectedRaw": "[]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "commands",
+     "type": "String[]",
+     "rawValue": "[\"1\", \"0\", \"abc\", \"red\"]"
     }
    ],
    "expectedRaw": "[]"

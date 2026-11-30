@@ -1,7 +1,7 @@
 {
  "problemId": "amazon-maximize-meory-points",
- "generatedAt": "2026-09-18T23:33:31",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:23",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -19,47 +19,47 @@
     {
      "name": "memory",
      "type": "int[]",
-     "rawValue": "[-2, 1, 4]"
+     "rawValue": "[1, 3, 7]"
     }
    ],
-   "expectedRaw": "12"
+   "expectedRaw": "28"
   },
   {
    "inputs": [
     {
      "name": "memory",
      "type": "int[]",
-     "rawValue": "[-1, 3, 3]"
+     "rawValue": "[7]"
     }
    ],
-   "expectedRaw": "14"
+   "expectedRaw": "7"
   },
   {
    "inputs": [
     {
      "name": "memory",
      "type": "int[]",
-     "rawValue": "[4, 3, 4, 5]"
+     "rawValue": "[2, 4, 8, 9, 10]"
     }
    ],
-   "expectedRaw": "43"
+   "expectedRaw": "120"
   },
   {
    "inputs": [
     {
      "name": "memory",
      "type": "int[]",
-     "rawValue": "[]"
+     "rawValue": "[8]"
     }
    ],
-   "expectedRaw": "0"
+   "expectedRaw": "8"
   },
   {
    "inputs": [
     {
      "name": "memory",
      "type": "int[]",
-     "rawValue": "[4, 3, 5]"
+     "rawValue": "[1, 2, 7]"
     }
    ],
    "expectedRaw": "26"

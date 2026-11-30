@@ -1,128 +1,128 @@
 {
  "problemId": "reducto-document-text-indentation-hierarchy",
- "generatedAt": "2026-09-18T23:33:55",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 3,
+ "generatedAt": "2026-11-30T22:35:57",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 18,
  "cases": [
   {
    "inputs": [
     {
      "name": "texts",
      "type": "String[]",
-     "rawValue": "[\"Paragraph\"]"
+     "rawValue": "[\"CB\"]"
     },
     {
      "name": "distances",
      "type": "double[][]",
-     "rawValue": "[[6.02, 3.0, 1.98, 1.0], [4.0, 0.0, 1.0], [0.0, 0.0, 8.0, 1.0]]"
+     "rawValue": "[[1.584, -4.285, 1.409, -1.427]]"
     },
     {
      "name": "baseUnit",
      "type": "double",
-     "rawValue": "0.0"
+     "rawValue": "-4.37"
     }
    ],
-   "expectedRaw": "[\"0|Paragraph\"]"
+   "expectedRaw": "[\"0|CB\"]"
   },
   {
    "inputs": [
     {
      "name": "texts",
      "type": "String[]",
-     "rawValue": "[\"Section\", \"Note\"]"
+     "rawValue": "[\"C\", \"Abd\", \"Paragraph\"]"
     },
     {
      "name": "distances",
      "type": "double[][]",
-     "rawValue": "[[0.0, 0.0, 8.0, 1.0], [2.01, 1.0, 5.99, 1.0]]"
+     "rawValue": "[[0.0, 0.0, 8.0, 1.0], [2.01, 1.0, 5.99, 1.0], [6.02, 3.0, 1.98, 1.0]]"
     },
     {
      "name": "baseUnit",
      "type": "double",
-     "rawValue": "2.0"
+     "rawValue": "2.921"
     }
    ],
-   "expectedRaw": "[\"0|Section\", \"1|Note\"]"
+   "expectedRaw": "[\"0|C\", \"1|Abd\", \"2|Paragraph\"]"
   },
   {
    "inputs": [
     {
      "name": "texts",
      "type": "String[]",
-     "rawValue": "[\"Back\", \"Back\", \"Heading\"]"
+     "rawValue": "[\"cb\", \"B\"]"
     },
     {
      "name": "distances",
      "type": "double[][]",
-     "rawValue": "[[0.0, 7.0, 9.0, 2.0], [2.49, 0.0, 1.0, 3.0], [4.0, 0.0]]"
+     "rawValue": "[[3.709, 2.169, 1.15], [2.606, 1.111, -1.599]]"
     },
     {
      "name": "baseUnit",
      "type": "double",
-     "rawValue": "3.214"
+     "rawValue": "-4.472"
     }
    ],
-   "expectedRaw": "[\"0|Back\", \"1|Back\", \"1|Heading\"]"
+   "expectedRaw": "[\"0|cb\", \"0|B\"]"
   },
   {
    "inputs": [
     {
      "name": "texts",
      "type": "String[]",
-     "rawValue": "[\"Section\", \"Paragraph\", \"Section\", \"Note\"]"
+     "rawValue": "[\"ee\", \"Ca\", \"A\", \"cb\"]"
     },
     {
      "name": "distances",
      "type": "double[][]",
-     "rawValue": "[[2.01, 1.0, 5.99, 1.0], [4.0, 2.0, 4.0, 1.0], [6.02, 3.0, 1.98, 1.0], [4.0, 2.0, 4.0, 1.0], [4.0, 2.0, 4.0, 1.0]]"
+     "rawValue": "[[-1.694], [-2.184], [-1.497], [0.46]]"
     },
     {
      "name": "baseUnit",
      "type": "double",
-     "rawValue": "1.656"
+     "rawValue": "3.358"
     }
    ],
-   "expectedRaw": "[\"1|Section\", \"2|Paragraph\", \"4|Section\", \"2|Note\"]"
+   "expectedRaw": "[\"-1|ee\", \"-1|Ca\", \"0|A\", \"0|cb\"]"
   },
   {
    "inputs": [
     {
      "name": "texts",
      "type": "String[]",
-     "rawValue": "[\"Title\", \"Section\", \"Paragraph\", \"Title\"]"
+     "rawValue": "[\"dBaa\", \"A\"]"
     },
     {
      "name": "distances",
      "type": "double[][]",
-     "rawValue": "[[0.0, 0.0, 8.0, 1.0], [4.0, 2.0, 4.0, 1.0], [2.01, 1.0, 5.99, 1.0], [4.0, 2.0, 4.0, 1.0], [6.02, 3.0, 1.98, 1.0]]"
+     "rawValue": "[[1.678, 4.933], [-4.873, -0.703]]"
     },
     {
      "name": "baseUnit",
      "type": "double",
-     "rawValue": "0.0"
+     "rawValue": "4.386"
     }
    ],
-   "expectedRaw": "[\"0|Title\", \"0|Section\", \"0|Paragraph\", \"0|Title\"]"
+   "expectedRaw": "[\"0|dBaa\", \"-1|A\"]"
   },
   {
    "inputs": [
     {
      "name": "texts",
      "type": "String[]",
-     "rawValue": "[\"1\", \"blue\"]"
+     "rawValue": "[\"Title\", \"dbc\", \"Paragraph\", \"bbad\"]"
     },
     {
      "name": "distances",
      "type": "double[][]",
-     "rawValue": "[[3.402, 5.128, -3.763, 5.047, -2.162, -1.401], [0.023]]"
+     "rawValue": "[[4.0, 2.0, 4.0, 1.0], [2.01, 1.0, 5.99, 1.0], [6.02, 3.0, 1.98, 1.0], [0.0, 0.0, 8.0, 1.0]]"
     },
     {
      "name": "baseUnit",
      "type": "double",
-     "rawValue": "-4.165"
+     "rawValue": "2.497"
     }
    ],
-   "expectedRaw": "[\"0|1\", \"0|blue\"]"
+   "expectedRaw": "[\"2|Title\", \"1|dbc\", \"2|Paragraph\", \"0|bbad\"]"
   }
  ]
 }

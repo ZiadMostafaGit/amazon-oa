@@ -1,7 +1,7 @@
 {
  "problemId": "vanguard-two-sum",
- "generatedAt": "2026-11-06T16:49:34",
- "from": "reference solution, verified 2026-11-06T16:48:47",
+ "generatedAt": "2026-11-30T22:36:05",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -24,7 +24,67 @@
     {
      "name": "nums",
      "type": "int[]",
-     "rawValue": "[-2, 1, 4]"
+     "rawValue": "[8]"
+    },
+    {
+     "name": "target",
+     "type": "int",
+     "rawValue": "13"
+    }
+   ],
+   "expectedRaw": "[]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "nums",
+     "type": "int[]",
+     "rawValue": "[-3, 10, 3, 8, 14]"
+    },
+    {
+     "name": "target",
+     "type": "int",
+     "rawValue": "3"
+    }
+   ],
+   "expectedRaw": "[]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "nums",
+     "type": "int[]",
+     "rawValue": "[7, 1, 7, 1]"
+    },
+    {
+     "name": "target",
+     "type": "int",
+     "rawValue": "5"
+    }
+   ],
+   "expectedRaw": "[]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "nums",
+     "type": "int[]",
+     "rawValue": "[3]"
+    },
+    {
+     "name": "target",
+     "type": "int",
+     "rawValue": "6"
+    }
+   ],
+   "expectedRaw": "[]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "nums",
+     "type": "int[]",
+     "rawValue": "[0, 9, -3, 7]"
     },
     {
      "name": "target",
@@ -32,67 +92,7 @@
      "rawValue": "4"
     }
    ],
-   "expectedRaw": "[]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "nums",
-     "type": "int[]",
-     "rawValue": "[3, 10]"
-    },
-    {
-     "name": "target",
-     "type": "int",
-     "rawValue": "0"
-    }
-   ],
-   "expectedRaw": "[]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "nums",
-     "type": "int[]",
-     "rawValue": "[7, 1, 4, 6]"
-    },
-    {
-     "name": "target",
-     "type": "int",
-     "rawValue": "10"
-    }
-   ],
    "expectedRaw": "[2, 3]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "nums",
-     "type": "int[]",
-     "rawValue": "[7, 4]"
-    },
-    {
-     "name": "target",
-     "type": "int",
-     "rawValue": "0"
-    }
-   ],
-   "expectedRaw": "[]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "nums",
-     "type": "int[]",
-     "rawValue": "[5, 5]"
-    },
-    {
-     "name": "target",
-     "type": "int",
-     "rawValue": "8"
-    }
-   ],
-   "expectedRaw": "[]"
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
  "problemId": "ibm-minimum-disjoint-segments",
- "generatedAt": "2026-09-18T23:33:45",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:44",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,7 +9,47 @@
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"abbcc\""
+     "rawValue": "\"eaedb\""
+    }
+   ],
+   "expectedRaw": "2"
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"b\""
+    }
+   ],
+   "expectedRaw": "1"
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"becaea\""
+    }
+   ],
+   "expectedRaw": "2"
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"bb\""
+    }
+   ],
+   "expectedRaw": "2"
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"abbdaa\""
     }
    ],
    "expectedRaw": "3"
@@ -19,50 +59,10 @@
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"abc\""
-    }
-   ],
-   "expectedRaw": "1"
-  },
-  {
-   "inputs": [
-    {
-     "name": "s",
-     "type": "String",
-     "rawValue": "\"1\""
-    }
-   ],
-   "expectedRaw": "1"
-  },
-  {
-   "inputs": [
-    {
-     "name": "s",
-     "type": "String",
-     "rawValue": "\"abdaaa\""
-    }
-   ],
-   "expectedRaw": "4"
-  },
-  {
-   "inputs": [
-    {
-     "name": "s",
-     "type": "String",
-     "rawValue": "\"abccc\""
+     "rawValue": "\"ebedaa\""
     }
    ],
    "expectedRaw": "3"
-  },
-  {
-   "inputs": [
-    {
-     "name": "s",
-     "type": "String",
-     "rawValue": "\"dog\""
-    }
-   ],
-   "expectedRaw": "1"
   }
  ]
 }

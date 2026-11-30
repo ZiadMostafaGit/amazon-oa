@@ -1,45 +1,35 @@
 {
  "problemId": "pinterest-unique-active-pins-by-time-segment",
- "generatedAt": "2026-09-18T23:33:54",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 9,
+ "generatedAt": "2026-11-30T22:35:56",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 6,
  "cases": [
   {
    "inputs": [
     {
      "name": "logs",
      "type": "int[][]",
-     "rawValue": "[[7, 2, 6], [7, 2, 6], [8, 3, 5], [7, 2, 6]]"
+     "rawValue": "[[11, 2, 6], [5, 0, 4], [7, 2, 6], [8, 3, 5]]"
     }
    ],
-   "expectedRaw": "[[2, 3, 1], [3, 5, 2], [5, 6, 1]]"
+   "expectedRaw": "[[0, 2, 1], [2, 3, 3], [3, 4, 4], [4, 5, 3], [5, 6, 2]]"
   },
   {
    "inputs": [
     {
      "name": "logs",
      "type": "int[][]",
-     "rawValue": "[[7, 0, 4], [8, 3, 5], [8, 3, 5]]"
+     "rawValue": "[[3, 9, 15], [2, 1, 2]]"
     }
    ],
-   "expectedRaw": "[[0, 3, 1], [3, 4, 2], [4, 5, 1]]"
+   "expectedRaw": "[[1, 2, 1], [2, 9, 0], [9, 15, 1]]"
   },
   {
    "inputs": [
     {
      "name": "logs",
      "type": "int[][]",
-     "rawValue": "[[1, 0, 3]]"
-    }
-   ],
-   "expectedRaw": "[[0, 3, 1]]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "logs",
-     "type": "int[][]",
-     "rawValue": "[[2, 1, 2], [2, 1, 2]]"
+     "rawValue": "[[12, 1, 2]]"
     }
    ],
    "expectedRaw": "[[1, 2, 1]]"
@@ -49,7 +39,7 @@
     {
      "name": "logs",
      "type": "int[][]",
-     "rawValue": "[[8, 3, 5], [7, 2, 6]]"
+     "rawValue": "[[7, 2, 6], [8, 3, 5], [8, 3, 5]]"
     }
    ],
    "expectedRaw": "[[2, 3, 1], [3, 5, 2], [5, 6, 1]]"
@@ -59,10 +49,20 @@
     {
      "name": "logs",
      "type": "int[][]",
-     "rawValue": "[[2, 3, 4], [1, 0, 1], [2, 3, 4]]"
+     "rawValue": "[[7, 13, 7]]"
     }
    ],
-   "expectedRaw": "[[0, 1, 1], [1, 3, 0], [3, 4, 1]]"
+   "expectedRaw": "[[7, 13, -1]]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "logs",
+     "type": "int[][]",
+     "rawValue": "[[1, 0, 1]]"
+    }
+   ],
+   "expectedRaw": "[[0, 1, 1]]"
   }
  ]
 }

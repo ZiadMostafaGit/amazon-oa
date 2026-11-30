@@ -1,35 +1,35 @@
 {
  "problemId": "bloomberg-implement-trie",
- "generatedAt": "2026-11-06T16:49:15",
- "from": "reference solution, verified 2026-11-06T16:48:47",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:30",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 23,
  "cases": [
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"search\", \"startsWith\", \"insert\"]"
+     "rawValue": "[\"insert\", \"insert\", \"startsWith\", \"insert\"]"
     },
     {
      "name": "values",
      "type": "String[]",
-     "rawValue": "[\"do\", \"dog\", \"search\", \"do\", \"dog\", \"do\"]"
+     "rawValue": "[\"ab\", \"abc\", \"ab\", \"a\"]"
     }
    ],
-   "expectedRaw": "[false, false]"
+   "expectedRaw": "[true]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"abc\"]"
+     "rawValue": "[\"search\"]"
     },
     {
      "name": "values",
      "type": "String[]",
-     "rawValue": "[\"blue\", \"abc\", \"10\"]"
+     "rawValue": "[\"ab\"]"
     }
    ],
    "expectedRaw": "[false]"
@@ -39,27 +39,42 @@
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"search\", \"search\", \"insert\", \"search\", \"startsWith\", \"insert\"]"
+     "rawValue": "[\"search\", \"insert\", \"insert\"]"
     },
     {
      "name": "values",
      "type": "String[]",
-     "rawValue": "[\"dog\", \"do\", \"dog\", \"do\", \"do\", \"do\", \"do\"]"
+     "rawValue": "[\"a\", \"abc\", \"ab\"]"
     }
    ],
-   "expectedRaw": "[false, false, false, true]"
+   "expectedRaw": "[false]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"insert\", \"search\", \"search\", \"insert\"]"
+     "rawValue": "[\"insert\", \"insert\", \"insert\", \"startsWith\"]"
     },
     {
      "name": "values",
      "type": "String[]",
-     "rawValue": "[\"startsWith\", \"do\", \"do\", \"dog\", \"do\", \"do\"]"
+     "rawValue": "[\"ca\", \"cat\", \"cat\", \"ab\"]"
+    }
+   ],
+   "expectedRaw": "[false]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[]",
+     "rawValue": "[\"startsWith\", \"search\", \"insert\", \"insert\"]"
+    },
+    {
+     "name": "values",
+     "type": "String[]",
+     "rawValue": "[\"cat\", \"cat\", \"cat\", \"cat\"]"
     }
    ],
    "expectedRaw": "[false, false]"
@@ -69,30 +84,15 @@
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"insert\", \"startsWith\", \"insert\", \"search\", \"startsWith\"]"
+     "rawValue": "[\"insert\", \"search\", \"insert\", \"insert\", \"search\"]"
     },
     {
      "name": "values",
      "type": "String[]",
-     "rawValue": "[\"cat\", \"cat\", \"cat\", \"ca\"]"
+     "rawValue": "[\"dog\", \"do\", \"do\", \"do\", \"abc\"]"
     }
    ],
-   "expectedRaw": "[true, false]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "operations",
-     "type": "String[]",
-     "rawValue": "[\"insert\", \"insert\", \"search\", \"ca\"]"
-    },
-    {
-     "name": "values",
-     "type": "String[]",
-     "rawValue": "[\"cat\", \"startsWith\", \"cat\", \"ca\"]"
-    }
-   ],
-   "expectedRaw": "[true, true]"
+   "expectedRaw": "[false, false]"
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
  "problemId": "jpmorgan-get-min-length",
- "generatedAt": "2026-09-18T23:33:48",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:48",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,27 +9,17 @@
     {
      "name": "seq",
      "type": "String",
-     "rawValue": "\"BAABBA\""
+     "rawValue": "\"CCCAC\""
     }
    ],
-   "expectedRaw": "2"
+   "expectedRaw": "5"
   },
   {
    "inputs": [
     {
      "name": "seq",
      "type": "String",
-     "rawValue": "\"BABA\""
-    }
-   ],
-   "expectedRaw": "2"
-  },
-  {
-   "inputs": [
-    {
-     "name": "seq",
-     "type": "String",
-     "rawValue": "\"1\""
+     "rawValue": "\"ACBAB\""
     }
    ],
    "expectedRaw": "1"
@@ -39,30 +29,40 @@
     {
      "name": "seq",
      "type": "String",
-     "rawValue": "\"BABBAA\""
+     "rawValue": "\"ACBCAC\""
     }
    ],
-   "expectedRaw": "2"
+   "expectedRaw": "4"
   },
   {
    "inputs": [
     {
      "name": "seq",
      "type": "String",
-     "rawValue": "\"BABBBA\""
+     "rawValue": "\"CCCACB\""
     }
    ],
-   "expectedRaw": "2"
+   "expectedRaw": "4"
   },
   {
    "inputs": [
     {
      "name": "seq",
      "type": "String",
-     "rawValue": "\"dog\""
+     "rawValue": "\"A\""
     }
    ],
-   "expectedRaw": "3"
+   "expectedRaw": "1"
+  },
+  {
+   "inputs": [
+    {
+     "name": "seq",
+     "type": "String",
+     "rawValue": "\"BA\""
+    }
+   ],
+   "expectedRaw": "2"
   }
  ]
 }

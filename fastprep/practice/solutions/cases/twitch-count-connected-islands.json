@@ -1,8 +1,8 @@
 {
  "problemId": "twitch-count-connected-islands",
- "generatedAt": "2026-09-18T23:34:00",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 1,
+ "generatedAt": "2026-11-30T22:36:04",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 4,
  "cases": [
   {
    "inputs": [
@@ -19,7 +19,7 @@
     {
      "name": "grid",
      "type": "String[]",
-     "rawValue": "[\"b\", \"yz\", \"0\"]"
+     "rawValue": "[\"0000\"]"
     }
    ],
    "expectedRaw": "0"
@@ -29,7 +29,7 @@
     {
      "name": "grid",
      "type": "String[]",
-     "rawValue": "[\"110\", \"010\"]"
+     "rawValue": "[\"1\", \"31230\"]"
     }
    ],
    "expectedRaw": "1"
@@ -39,7 +39,7 @@
     {
      "name": "grid",
      "type": "String[]",
-     "rawValue": "[\"010\"]"
+     "rawValue": "[\"0\", \"133\", \"333\"]"
     }
    ],
    "expectedRaw": "1"
@@ -49,20 +49,20 @@
     {
      "name": "grid",
      "type": "String[]",
-     "rawValue": "[\"110\"]"
+     "rawValue": "[\"110\", \"110\", \"101\"]"
     }
    ],
-   "expectedRaw": "1"
+   "expectedRaw": "2"
   },
   {
    "inputs": [
     {
      "name": "grid",
      "type": "String[]",
-     "rawValue": "[\"010\", \"110\"]"
+     "rawValue": "[\"2303\", \"2022\"]"
     }
    ],
-   "expectedRaw": "1"
+   "expectedRaw": "0"
   }
  ]
 }

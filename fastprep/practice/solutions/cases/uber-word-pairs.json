@@ -1,7 +1,7 @@
 {
  "problemId": "uber-word-pairs",
- "generatedAt": "2026-11-06T15:50:06",
- "from": "reference solution, verified 2026-11-06T15:49:26",
+ "generatedAt": "2026-11-30T22:36:05",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,7 +9,7 @@
     {
      "name": "magics",
      "type": "String[]",
-     "rawValue": "[\"gammon\", \"backgammon\", \"comeback\", \"door\"]"
+     "rawValue": "[\"gammon\", \"eebc\", \"comeback\", \"door\"]"
     }
    ],
    "expectedRaw": "0"
@@ -19,50 +19,50 @@
     {
      "name": "magics",
      "type": "String[]",
-     "rawValue": "[\"backdoor\", \"back\", \"comeback\", \"come\", \"door\", \"backgammon\", \"come\", \"gammon\"]"
+     "rawValue": "[\"back\", \"backdoor\", \"door\", \"gammon\", \"backgammon\", \"comeback\", \"come\", \"dac\"]"
     }
    ],
-   "expectedRaw": "5"
+   "expectedRaw": "3"
   },
   {
    "inputs": [
     {
      "name": "magics",
      "type": "String[]",
-     "rawValue": "[\"abc\", \"abc\", \"a\", \"b\", \"ab\", \"abc\", \"ac\"]"
+     "rawValue": "[\"bbb\", \"a\", \"a\", \"b\", \"eb\", \"ab\", \"ac\"]"
     }
    ],
-   "expectedRaw": "11"
+   "expectedRaw": "6"
   },
   {
    "inputs": [
     {
      "name": "magics",
      "type": "String[]",
-     "rawValue": "[\"back\", \"backdoor\", \"gammon\", \"comeback\", \"door\"]"
+     "rawValue": "[\"dd\"]"
     }
    ],
-   "expectedRaw": "1"
+   "expectedRaw": "0"
   },
   {
    "inputs": [
     {
      "name": "magics",
      "type": "String[]",
-     "rawValue": "[\"come\", \"door\", \"back\", \"comeback\", \"backgammon\", \"gammon\"]"
+     "rawValue": "[\"abc\", \"adc\"]"
     }
    ],
-   "expectedRaw": "2"
+   "expectedRaw": "0"
   },
   {
    "inputs": [
     {
      "name": "magics",
      "type": "String[]",
-     "rawValue": "[\"ab\", \"a\", \"a\", \"b\", \"ab\", \"ac\"]"
+     "rawValue": "[\"ab\", \"cedb\", \"dab\", \"ed\"]"
     }
    ],
-   "expectedRaw": "8"
+   "expectedRaw": "0"
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
  "problemId": "infosys-two-city-candidate-assignment-cost",
- "generatedAt": "2026-11-06T16:49:31",
- "from": "reference solution, verified 2026-11-06T16:48:47",
+ "generatedAt": "2026-11-30T22:35:46",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 1,
  "cases": [
   {
@@ -9,7 +9,7 @@
     {
      "name": "costs",
      "type": "int[][]",
-     "rawValue": "[[400, 50]]"
+     "rawValue": "[[14, 50]]"
     }
    ],
    "expectedRaw": "50"
@@ -19,50 +19,50 @@
     {
      "name": "costs",
      "type": "int[][]",
-     "rawValue": "[[100, 1, 100], [1, 100]]"
+     "rawValue": "[[14, 100], [4, 6]]"
     }
    ],
-   "expectedRaw": "2"
+   "expectedRaw": "20"
   },
   {
    "inputs": [
     {
      "name": "costs",
      "type": "int[][]",
-     "rawValue": "[[2, 200], [1, 100]]"
+     "rawValue": "[[400, 50], [30, 200], [400, 50], [20, 20]]"
     }
    ],
-   "expectedRaw": "102"
+   "expectedRaw": "150"
   },
   {
    "inputs": [
     {
      "name": "costs",
      "type": "int[][]",
-     "rawValue": "[[448, 54], [926, 667], [184, 139], [577, 448], [259, 770]]"
+     "rawValue": "[[30, 4], [10, 200], [400, 16], [10, 20]]"
     }
    ],
-   "expectedRaw": "1612"
+   "expectedRaw": "40"
   },
   {
    "inputs": [
     {
      "name": "costs",
      "type": "int[][]",
-     "rawValue": "[[30, 200], [10, 30], [30, 200], [400, 50], [400, 50], [30, 20]]"
+     "rawValue": "[[3, 4, 9, 6], [13, 8, 13, 4]]"
     }
    ],
-   "expectedRaw": "190"
+   "expectedRaw": "11"
   },
   {
    "inputs": [
     {
      "name": "costs",
      "type": "int[][]",
-     "rawValue": "[[10, 20], [30, 20], [400, 50], [30, 20]]"
+     "rawValue": "[[400, 2], [13, 12], [30, 13]]"
     }
    ],
-   "expectedRaw": "110"
+   "expectedRaw": "28"
   }
  ]
 }

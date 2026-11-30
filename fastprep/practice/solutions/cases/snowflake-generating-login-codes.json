@@ -1,7 +1,7 @@
 {
  "problemId": "snowflake-generating-login-codes",
- "generatedAt": "2026-09-18T23:33:57",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:36:00",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,12 +9,12 @@
     {
      "name": "initialLogin",
      "type": "int[]",
-     "rawValue": "[3, 10]"
+     "rawValue": "[3, 11]"
     },
     {
      "name": "standardLogin",
      "type": "int[]",
-     "rawValue": "[10, 8, 6]"
+     "rawValue": "[17, 8, 6]"
     }
    ],
    "expectedRaw": "-1"
@@ -24,12 +24,12 @@
     {
      "name": "initialLogin",
      "type": "int[]",
-     "rawValue": "[10, 4, 3, 7, 2]"
+     "rawValue": "[2, 3, 7, 10]"
     },
     {
      "name": "standardLogin",
      "type": "int[]",
-     "rawValue": "[5, 10, 5, 10]"
+     "rawValue": "[6, 5, 3, 3]"
     }
    ],
    "expectedRaw": "-1"
@@ -39,27 +39,12 @@
     {
      "name": "initialLogin",
      "type": "int[]",
-     "rawValue": "[2, 3, 7, 3]"
+     "rawValue": "[6]"
     },
     {
      "name": "standardLogin",
      "type": "int[]",
-     "rawValue": "[5, 10]"
-    }
-   ],
-   "expectedRaw": "2"
-  },
-  {
-   "inputs": [
-    {
-     "name": "initialLogin",
-     "type": "int[]",
-     "rawValue": "[10, 4, 7, 2]"
-    },
-    {
-     "name": "standardLogin",
-     "type": "int[]",
-     "rawValue": "[6, 5, 5]"
+     "rawValue": "[14, 3, 14, 3]"
     }
    ],
    "expectedRaw": "-1"
@@ -69,12 +54,12 @@
     {
      "name": "initialLogin",
      "type": "int[]",
-     "rawValue": "[-1, 7, 3, 7, 10]"
+     "rawValue": "[1, 13, 11, 5, 17]"
     },
     {
      "name": "standardLogin",
      "type": "int[]",
-     "rawValue": "[5, 10, 6, 2]"
+     "rawValue": "[7, 2, 7, 15]"
     }
    ],
    "expectedRaw": "-1"
@@ -84,12 +69,27 @@
     {
      "name": "initialLogin",
      "type": "int[]",
-     "rawValue": "[2, 4, 7, 3, 7, 7, 10]"
+     "rawValue": "[3, 6]"
     },
     {
      "name": "standardLogin",
      "type": "int[]",
-     "rawValue": "[5, 5, 10]"
+     "rawValue": "[8, 1, 3]"
+    }
+   ],
+   "expectedRaw": "-1"
+  },
+  {
+   "inputs": [
+    {
+     "name": "initialLogin",
+     "type": "int[]",
+     "rawValue": "[4, 2, 3, 7, 10]"
+    },
+    {
+     "name": "standardLogin",
+     "type": "int[]",
+     "rawValue": "[5, 10, 13, 15]"
     }
    ],
    "expectedRaw": "-1"

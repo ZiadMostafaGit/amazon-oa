@@ -1,8 +1,8 @@
 {
  "problemId": "amazon-minimum-preparation-time-for-two-handlers",
- "generatedAt": "2026-11-10T15:26:06",
- "from": "reference solution, verified 2026-11-10T15:25:39",
- "rejected": 6,
+ "generatedAt": "2026-11-30T22:35:24",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 30,
  "cases": [
   {
    "inputs": [
@@ -34,12 +34,12 @@
     {
      "name": "longPrepTime",
      "type": "int[]",
-     "rawValue": "[4, 4]"
+     "rawValue": "[4]"
     },
     {
      "name": "shortPrepTime",
      "type": "int[]",
-     "rawValue": "[5]"
+     "rawValue": "[4]"
     }
    ],
    "expectedRaw": "12"
@@ -49,80 +49,80 @@
     {
      "name": "workList",
      "type": "int[]",
-     "rawValue": "[]"
+     "rawValue": "[1]"
     },
     {
      "name": "longPrepTime",
      "type": "int[]",
-     "rawValue": "[-2, 2]"
+     "rawValue": "[7, 3, 6]"
     },
     {
      "name": "shortPrepTime",
      "type": "int[]",
-     "rawValue": "[]"
+     "rawValue": "[4, 10, 10]"
     }
    ],
-   "expectedRaw": "0"
+   "expectedRaw": "7"
   },
   {
    "inputs": [
     {
      "name": "workList",
      "type": "int[]",
-     "rawValue": "[1, 1, 0]"
+     "rawValue": "[2]"
     },
     {
      "name": "longPrepTime",
      "type": "int[]",
-     "rawValue": "[4, 4, 4]"
+     "rawValue": "[4, 7]"
     },
     {
      "name": "shortPrepTime",
      "type": "int[]",
-     "rawValue": "[2, 2, 2]"
+     "rawValue": "[5, 2]"
+    }
+   ],
+   "expectedRaw": "7"
+  },
+  {
+   "inputs": [
+    {
+     "name": "workList",
+     "type": "int[]",
+     "rawValue": "[1, 2, 2]"
+    },
+    {
+     "name": "longPrepTime",
+     "type": "int[]",
+     "rawValue": "[5, 5]"
+    },
+    {
+     "name": "shortPrepTime",
+     "type": "int[]",
+     "rawValue": "[7, 2]"
+    }
+   ],
+   "expectedRaw": "12"
+  },
+  {
+   "inputs": [
+    {
+     "name": "workList",
+     "type": "int[]",
+     "rawValue": "[2, 2]"
+    },
+    {
+     "name": "longPrepTime",
+     "type": "int[]",
+     "rawValue": "[7, 4]"
+    },
+    {
+     "name": "shortPrepTime",
+     "type": "int[]",
+     "rawValue": "[1, 8]"
     }
    ],
    "expectedRaw": "8"
-  },
-  {
-   "inputs": [
-    {
-     "name": "workList",
-     "type": "int[]",
-     "rawValue": "[1, 1, 2, 2]"
-    },
-    {
-     "name": "longPrepTime",
-     "type": "int[]",
-     "rawValue": "[4, 4]"
-    },
-    {
-     "name": "shortPrepTime",
-     "type": "int[]",
-     "rawValue": "[3, 2]"
-    }
-   ],
-   "expectedRaw": "13"
-  },
-  {
-   "inputs": [
-    {
-     "name": "workList",
-     "type": "int[]",
-     "rawValue": "[1, 1]"
-    },
-    {
-     "name": "longPrepTime",
-     "type": "int[]",
-     "rawValue": "[4]"
-    },
-    {
-     "name": "shortPrepTime",
-     "type": "int[]",
-     "rawValue": "[2, 2]"
-    }
-   ],
-   "expectedRaw": "6"
   }
  ]
 }

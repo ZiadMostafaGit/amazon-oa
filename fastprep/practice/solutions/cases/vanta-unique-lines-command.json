@@ -1,7 +1,7 @@
 {
  "problemId": "vanta-unique-lines-command",
- "generatedAt": "2026-09-18T23:34:00",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:36:05",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,60 +9,60 @@
     {
      "name": "lines",
      "type": "String[]",
-     "rawValue": "[\"apple\", \"banana\"]"
+     "rawValue": "[\"dAB\", \"banana\"]"
     }
    ],
-   "expectedRaw": "[\"apple\", \"banana\"]"
+   "expectedRaw": "[\"dAB\", \"banana\"]"
   },
   {
    "inputs": [
     {
      "name": "lines",
      "type": "String[]",
-     "rawValue": "[\"carrot\", \"banana\", \"apple\", \"banana\", \"apple\", \"banana\"]"
+     "rawValue": "[\"abc\"]"
     }
    ],
-   "expectedRaw": "[\"carrot\", \"banana\", \"apple\"]"
+   "expectedRaw": "[\"abc\"]"
   },
   {
    "inputs": [
     {
      "name": "lines",
      "type": "String[]",
-     "rawValue": "[\"x\", \"\", \"X\"]"
+     "rawValue": "[\"C\", \"cCcca\", \"apple\", \"dCaA\", \"apple\"]"
     }
    ],
-   "expectedRaw": "[\"x\", \"\", \"X\"]"
+   "expectedRaw": "[\"C\", \"cCcca\", \"apple\", \"dCaA\"]"
   },
   {
    "inputs": [
     {
      "name": "lines",
      "type": "String[]",
-     "rawValue": "[\"X\", \"\"]"
+     "rawValue": "[\"\", \"x\", \"B\", \"X\"]"
     }
    ],
-   "expectedRaw": "[\"X\", \"\"]"
+   "expectedRaw": "[\"\", \"x\", \"B\", \"X\"]"
   },
   {
    "inputs": [
     {
      "name": "lines",
      "type": "String[]",
-     "rawValue": "[\"\", \"x\"]"
+     "rawValue": "[\"C\"]"
     }
    ],
-   "expectedRaw": "[\"\", \"x\"]"
+   "expectedRaw": "[\"C\"]"
   },
   {
    "inputs": [
     {
      "name": "lines",
      "type": "String[]",
-     "rawValue": "[\"apple\", \"carrot\", \"banana\", \"banana\"]"
+     "rawValue": "[\"A\", \"acc\", \"Bbbb\", \"e\"]"
     }
    ],
-   "expectedRaw": "[\"apple\", \"carrot\", \"banana\"]"
+   "expectedRaw": "[\"A\", \"acc\", \"Bbbb\", \"e\"]"
   }
  ]
 }

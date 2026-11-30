@@ -1,7 +1,7 @@
 {
  "problemId": "peoplestrong-lowest-common-ancestor-bst",
- "generatedAt": "2026-11-06T16:49:33",
- "from": "reference solution, verified 2026-11-06T16:48:47",
+ "generatedAt": "2026-11-30T22:35:56",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -14,52 +14,12 @@
     {
      "name": "p",
      "type": "int",
-     "rawValue": "3"
+     "rawValue": "4"
     },
     {
      "name": "q",
      "type": "int",
-     "rawValue": "7"
-    }
-   ],
-   "expectedRaw": "5"
-  },
-  {
-   "inputs": [
-    {
-     "name": "root",
-     "type": "TreeNode",
-     "rawValue": "[10, 5, 15, 2, 7, 12, 20]"
-    },
-    {
-     "name": "p",
-     "type": "int",
-     "rawValue": "5"
-    },
-    {
-     "name": "q",
-     "type": "int",
-     "rawValue": "0"
-    }
-   ],
-   "expectedRaw": "5"
-  },
-  {
-   "inputs": [
-    {
-     "name": "root",
-     "type": "TreeNode",
-     "rawValue": "[10, 5, 15, 2, 7, 12, 20]"
-    },
-    {
-     "name": "p",
-     "type": "int",
-     "rawValue": "0"
-    },
-    {
-     "name": "q",
-     "type": "int",
-     "rawValue": "10"
+     "rawValue": "13"
     }
    ],
    "expectedRaw": "10"
@@ -69,7 +29,67 @@
     {
      "name": "root",
      "type": "TreeNode",
+     "rawValue": "[1, 5, null, 5, 2]"
+    },
+    {
+     "name": "p",
+     "type": "int",
+     "rawValue": "6"
+    },
+    {
+     "name": "q",
+     "type": "int",
+     "rawValue": "7"
+    }
+   ],
+   "expectedRaw": "-1"
+  },
+  {
+   "inputs": [
+    {
+     "name": "root",
+     "type": "TreeNode",
      "rawValue": "[10, 5, 15, 2, 7, 12, 20]"
+    },
+    {
+     "name": "p",
+     "type": "int",
+     "rawValue": "7"
+    },
+    {
+     "name": "q",
+     "type": "int",
+     "rawValue": "7"
+    }
+   ],
+   "expectedRaw": "7"
+  },
+  {
+   "inputs": [
+    {
+     "name": "root",
+     "type": "TreeNode",
+     "rawValue": "[10, 5, 15, 2, 7, 12, 20]"
+    },
+    {
+     "name": "p",
+     "type": "int",
+     "rawValue": "1"
+    },
+    {
+     "name": "q",
+     "type": "int",
+     "rawValue": "1"
+    }
+   ],
+   "expectedRaw": "-1"
+  },
+  {
+   "inputs": [
+    {
+     "name": "root",
+     "type": "TreeNode",
+     "rawValue": "[2, 5, 2]"
     },
     {
      "name": "p",
@@ -79,7 +99,7 @@
     {
      "name": "q",
      "type": "int",
-     "rawValue": "0"
+     "rawValue": "3"
     }
    ],
    "expectedRaw": "2"
@@ -94,35 +114,15 @@
     {
      "name": "p",
      "type": "int",
-     "rawValue": "0"
-    },
-    {
-     "name": "q",
-     "type": "int",
-     "rawValue": "7"
-    }
-   ],
-   "expectedRaw": "5"
-  },
-  {
-   "inputs": [
-    {
-     "name": "root",
-     "type": "TreeNode",
-     "rawValue": "[10, 5, 15, 2, 7, 12, 20]"
-    },
-    {
-     "name": "p",
-     "type": "int",
      "rawValue": "2"
     },
     {
      "name": "q",
      "type": "int",
-     "rawValue": "6"
+     "rawValue": "2"
     }
    ],
-   "expectedRaw": "5"
+   "expectedRaw": "2"
   }
  ]
 }

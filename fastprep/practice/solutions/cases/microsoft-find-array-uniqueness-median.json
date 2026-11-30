@@ -1,7 +1,7 @@
 {
  "problemId": "microsoft-find-array-uniqueness-median",
- "generatedAt": "2026-09-18T23:33:50",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:51",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -19,7 +19,7 @@
     {
      "name": "arr",
      "type": "int[]",
-     "rawValue": "[-2, 1, 4]"
+     "rawValue": "[3, 7, 1]"
     }
    ],
    "expectedRaw": "1"
@@ -29,7 +29,7 @@
     {
      "name": "arr",
      "type": "int[]",
-     "rawValue": "[-1, 3, 3]"
+     "rawValue": "[7]"
     }
    ],
    "expectedRaw": "1"
@@ -39,7 +39,7 @@
     {
      "name": "arr",
      "type": "int[]",
-     "rawValue": "[2, 1, 2, 1]"
+     "rawValue": "[2, 8, 9, 4, 10]"
     }
    ],
    "expectedRaw": "2"
@@ -49,7 +49,7 @@
     {
      "name": "arr",
      "type": "int[]",
-     "rawValue": "[]"
+     "rawValue": "[8]"
     }
    ],
    "expectedRaw": "1"
@@ -59,7 +59,7 @@
     {
      "name": "arr",
      "type": "int[]",
-     "rawValue": "[2, 1, 1]"
+     "rawValue": "[1, 2, 7]"
     }
    ],
    "expectedRaw": "1"

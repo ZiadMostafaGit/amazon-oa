@@ -1,35 +1,15 @@
 {
  "problemId": "applied-intuition-equation-dependency-resolution",
- "generatedAt": "2026-11-10T17:22:21",
- "from": "reference solution, verified 2026-11-10T17:21:53",
- "rejected": 1,
+ "generatedAt": "2026-11-30T22:35:27",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 8,
  "cases": [
   {
    "inputs": [
     {
      "name": "equations",
      "type": "String[]",
-     "rawValue": "[\"bar = 2\"]"
-    }
-   ],
-   "expectedRaw": "[\"bar=2\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "equations",
-     "type": "String[]",
-     "rawValue": "[\"foo = bar - 5\", \"bar =2\", \"abc = foo - -3\"]"
-    }
-   ],
-   "expectedRaw": "[\"foo=-3\", \"bar=2\", \"abc=0\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "equations",
-     "type": "String[]",
-     "rawValue": "[\"g = abc + foo\", \"foo = bar  5\", \"abc = 3\"]"
+     "rawValue": "[\"bar =abc + pqr + 2\"]"
     }
    ],
    "expectedRaw": "[\"Unresolvable equations\"]"
@@ -39,7 +19,7 @@
     {
      "name": "equations",
      "type": "String[]",
-     "rawValue": "[\"ar = 2\", \"ar = 2\", \"abc = foo - -3\"]"
+     "rawValue": "[\"foo = bar + 5\", \"abc = 3\"]"
     }
    ],
    "expectedRaw": "[\"Unresolvable equations\"]"
@@ -49,20 +29,40 @@
     {
      "name": "equations",
      "type": "String[]",
-     "rawValue": "[\"bar = 2\", \"foo = bar + 5\", \"bar = 2\", \"abc = 3\"]"
+     "rawValue": "[\"bar = foo + 2\", \"foo = bar + 3\", \"foo = bar + 3\"]"
     }
    ],
-   "expectedRaw": "[\"bar=2\", \"foo=7\", \"bar=2\", \"abc=3\"]"
+   "expectedRaw": "[\"Cyclic Dependency\"]"
   },
   {
    "inputs": [
     {
      "name": "equations",
      "type": "String[]",
-     "rawValue": "[\"g = abc + foo\", \"bar = 2\", \"abc = 3\", \"foo = bar + 5\"]"
+     "rawValue": "[\"foo = bar  3\", \"bar = abc + pqr + 2\"]"
     }
    ],
-   "expectedRaw": "[\"g=10\", \"bar=2\", \"abc=3\", \"foo=7\"]"
+   "expectedRaw": "[\"Unresolvable equations\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "equations",
+     "type": "String[]",
+     "rawValue": "[\"foo = bar + 5\", \"abc = 3\", \"g = abc + foo\"]"
+    }
+   ],
+   "expectedRaw": "[\"Unresolvable equations\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "equations",
+     "type": "String[]",
+     "rawValue": "[\"bar = foo + 2\"]"
+    }
+   ],
+   "expectedRaw": "[\"Unresolvable equations\"]"
   }
  ]
 }

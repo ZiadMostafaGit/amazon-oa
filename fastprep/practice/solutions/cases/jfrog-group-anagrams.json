@@ -1,7 +1,7 @@
 {
  "problemId": "jfrog-group-anagrams",
- "generatedAt": "2026-09-18T23:33:48",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:48",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,60 +9,60 @@
     {
      "name": "strs",
      "type": "String[]",
-     "rawValue": "[\"tan\", \"ate\", \"nat\"]"
+     "rawValue": "[\"eeb\", \"ate\", \"nat\"]"
     }
    ],
-   "expectedRaw": "[[\"ate\"], [\"nat\", \"tan\"]]"
+   "expectedRaw": "[[\"ate\"], [\"eeb\"], [\"nat\"]]"
   },
   {
    "inputs": [
     {
      "name": "strs",
      "type": "String[]",
-     "rawValue": "[\"x\", \"cab\", \"ab\", \"ba\", \"x\", \"abc\"]"
+     "rawValue": "[\"baaa\"]"
     }
    ],
-   "expectedRaw": "[[\"ab\", \"ba\"], [\"abc\", \"cab\"], [\"x\", \"x\"]]"
+   "expectedRaw": "[[\"baaa\"]]"
   },
   {
    "inputs": [
     {
      "name": "strs",
      "type": "String[]",
-     "rawValue": "[\"bca\", \"abc\", \"ba\", \"cab\", \"ab\"]"
+     "rawValue": "[\"dadabc\", \"adcb\", \"dbab\", \"ced\", \"bcdabe\", \"bedaaa\"]"
     }
    ],
-   "expectedRaw": "[[\"ab\", \"ba\"], [\"abc\", \"bca\", \"cab\"]]"
+   "expectedRaw": "[[\"adcb\"], [\"bcdabe\"], [\"bedaaa\"], [\"ced\"], [\"dadabc\"], [\"dbab\"]]"
   },
   {
    "inputs": [
     {
      "name": "strs",
      "type": "String[]",
-     "rawValue": "[\"ab\", \"ba\", \"bca\", \"abc\", \"cab\", \"bca\", \"x\"]"
+     "rawValue": "[\"db\", \"ecd\"]"
     }
    ],
-   "expectedRaw": "[[\"ab\", \"ba\"], [\"abc\", \"bca\", \"bca\", \"cab\"], [\"x\"]]"
+   "expectedRaw": "[[\"db\"], [\"ecd\"]]"
   },
   {
    "inputs": [
     {
      "name": "strs",
      "type": "String[]",
-     "rawValue": "[\"cab\", \"bca\", \"x\", \"ba\", \"abc\", \"ab\"]"
+     "rawValue": "[\"d\"]"
     }
    ],
-   "expectedRaw": "[[\"ab\", \"ba\"], [\"abc\", \"bca\", \"cab\"], [\"x\"]]"
+   "expectedRaw": "[[\"d\"]]"
   },
   {
    "inputs": [
     {
      "name": "strs",
      "type": "String[]",
-     "rawValue": "[\"\", \"\"]"
+     "rawValue": "[\"ccde\"]"
     }
    ],
-   "expectedRaw": "[[\"\", \"\"]]"
+   "expectedRaw": "[[\"ccde\"]]"
   }
  ]
 }

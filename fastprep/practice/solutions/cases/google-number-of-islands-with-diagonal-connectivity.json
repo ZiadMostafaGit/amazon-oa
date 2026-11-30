@@ -1,8 +1,8 @@
 {
  "problemId": "google-number-of-islands-with-diagonal-connectivity",
- "generatedAt": "2026-09-18T23:33:43",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:41",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 1,
  "cases": [
   {
    "inputs": [
@@ -19,7 +19,7 @@
     {
      "name": "grid",
      "type": "int[][]",
-     "rawValue": "[[1], [4, 4, -2, 0, 1], [-2, -3, 2, 5, -3]]"
+     "rawValue": "[[0, 0, 1], [0, 1, 0]]"
     }
    ],
    "expectedRaw": "1"
@@ -29,17 +29,7 @@
     {
      "name": "grid",
      "type": "int[][]",
-     "rawValue": "[[], [2, 4, 6, -5, 1]]"
-    }
-   ],
-   "expectedRaw": "0"
-  },
-  {
-   "inputs": [
-    {
-     "name": "grid",
-     "type": "int[][]",
-     "rawValue": "[[1, 0, 0], [0, 0, 1], [1, 0, 0], [0, 1, 0]]"
+     "rawValue": "[[1], [0], [1], [0], [1]]"
     }
    ],
    "expectedRaw": "3"
@@ -59,10 +49,20 @@
     {
      "name": "grid",
      "type": "int[][]",
-     "rawValue": "[]"
+     "rawValue": "[[1, 0, 0], [1, 1, 0]]"
     }
    ],
-   "expectedRaw": "0"
+   "expectedRaw": "1"
+  },
+  {
+   "inputs": [
+    {
+     "name": "grid",
+     "type": "int[][]",
+     "rawValue": "[[0, 1, 0], [0, 0, 1]]"
+    }
+   ],
+   "expectedRaw": "1"
   }
  ]
 }

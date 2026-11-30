@@ -1,20 +1,20 @@
 {
  "problemId": "stripe-email-subscription-scheduler",
- "generatedAt": "2026-09-18T23:33:58",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 22,
+ "generatedAt": "2026-11-30T22:36:01",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 23,
  "cases": [
   {
    "inputs": [
     {
      "name": "users",
      "type": "String[]",
-     "rawValue": "[\"B,Y,1,15\", \"A,X,0,30\", \"A,X,0,30\"]"
+     "rawValue": "[\"A,X,0,30\", \"B,Y,1,15\"]"
     },
     {
      "name": "schedule",
      "type": "String[]",
-     "rawValue": "[\"start,Welcome\", \"-15,Upcoming expiration\"]"
+     "rawValue": "[\"-15,Upcoming expiration\", \"start,Welcome\"]"
     },
     {
      "name": "changes",
@@ -22,14 +22,14 @@
      "rawValue": "[]"
     }
    ],
-   "expectedRaw": "[\"0: [Welcome] Subscription for A (X)\", \"0: [Welcome] Subscription for A (X)\", \"1: [Welcome] Subscription for B (Y)\", \"1: [Upcoming expiration] Subscription for B (Y)\", \"15: [Upcoming expiration] Subscription for A (X)\", \"15: [Upcoming expiration] Subscription for A (X)\"]"
+   "expectedRaw": "[\"0: [Welcome] Subscription for A (X)\", \"1: [Upcoming expiration] Subscription for B (Y)\", \"1: [Welcome] Subscription for B (Y)\", \"15: [Upcoming expiration] Subscription for A (X)\"]"
   },
   {
    "inputs": [
     {
      "name": "users",
      "type": "String[]",
-     "rawValue": "[\"A,X,0,30\"]"
+     "rawValue": "[\"A,X,0,30\", \"B,Y,1,15\"]"
     },
     {
      "name": "schedule",
@@ -39,10 +39,10 @@
     {
      "name": "changes",
      "type": "String[]",
-     "rawValue": "[\"B,3,extension,15\", \"A,5,plan,Y\", \"B,3,extension,15\"]"
+     "rawValue": "[]"
     }
    ],
-   "expectedRaw": "[\"-125: [Upcoming expiration] Subscription for A (X)\", \"5: [Changed] Subscription for A (Y)\", \"30: [Expired] Subscription for A (Y)\"]"
+   "expectedRaw": "[\"-139: [Upcoming expiration] Subscription for B (Y)\", \"-125: [Upcoming expiration] Subscription for A (X)\", \"16: [Expired] Subscription for B (Y)\", \"30: [Expired] Subscription for A (X)\"]"
   },
   {
    "inputs": [
@@ -54,55 +54,55 @@
     {
      "name": "schedule",
      "type": "String[]",
+     "rawValue": "[\"start,Welcome\"]"
+    },
+    {
+     "name": "changes",
+     "type": "String[]",
+     "rawValue": "[]"
+    }
+   ],
+   "expectedRaw": "[\"0: [Welcome] Subscription for A (X)\", \"0: [Welcome] Subscription for A (X)\", \"1: [Welcome] Subscription for B (Y)\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "users",
+     "type": "String[]",
+     "rawValue": "[\"B,Y,1,15\", \"B,Y,1,15\"]"
+    },
+    {
+     "name": "schedule",
+     "type": "String[]",
+     "rawValue": "[\"start,Welcomee\", \"end,Expired\"]"
+    },
+    {
+     "name": "changes",
+     "type": "String[]",
+     "rawValue": "[]"
+    }
+   ],
+   "expectedRaw": "[\"1: [Welcomee] Subscription for B (Y)\", \"1: [Welcomee] Subscription for B (Y)\", \"16: [Expired] Subscription for B (Y)\", \"16: [Expired] Subscription for B (Y)\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "users",
+     "type": "String[]",
+     "rawValue": "[\"A,X,0,30\", \"B,Y,1,15\", \"A,X,0,30\"]"
+    },
+    {
+     "name": "schedule",
+     "type": "String[]",
      "rawValue": "[\"start,Welcome\", \"end,Expired\"]"
     },
     {
      "name": "changes",
      "type": "String[]",
-     "rawValue": "[\"B,3,extension,15\", \"A,5,plan,Y\"]"
+     "rawValue": "[\"A,5,plan,Y\", \"A,5,plan,Y\"]"
     }
    ],
-   "expectedRaw": "[\"0: [Welcome] Subscription for A (X)\", \"0: [Welcome] Subscription for A (X)\", \"1: [Welcome] Subscription for B (Y)\", \"3: [Renewed] Subscription for B (Y)\", \"5: [Changed] Subscription for A (Y)\", \"5: [Changed] Subscription for A (Y)\", \"30: [Expired] Subscription for A (Y)\", \"30: [Expired] Subscription for A (Y)\", \"31: [Expired] Subscription for B (Y)\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "users",
-     "type": "String[]",
-     "rawValue": "[\"A,X,0,30\", \"B,Y,1,15\", \"B,Y,1,15\"]"
-    },
-    {
-     "name": "schedule",
-     "type": "String[]",
-     "rawValue": "[\"end,Expired\", \"start,Welcome\", \"end,Expired\"]"
-    },
-    {
-     "name": "changes",
-     "type": "String[]",
-     "rawValue": "[]"
-    }
-   ],
-   "expectedRaw": "[\"0: [Welcome] Subscription for A (X)\", \"1: [Welcome] Subscription for B (Y)\", \"1: [Welcome] Subscription for B (Y)\", \"16: [Expired] Subscription for B (Y)\", \"16: [Expired] Subscription for B (Y)\", \"16: [Expired] Subscription for B (Y)\", \"16: [Expired] Subscription for B (Y)\", \"30: [Expired] Subscription for A (X)\", \"30: [Expired] Subscription for A (X)\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "users",
-     "type": "String[]",
-     "rawValue": "[\"A,X,0,30\"]"
-    },
-    {
-     "name": "schedule",
-     "type": "String[]",
-     "rawValue": "[\"start,Welcome\", \"-15,Upcoming expration\", \"end,Expired\"]"
-    },
-    {
-     "name": "changes",
-     "type": "String[]",
-     "rawValue": "[]"
-    }
-   ],
-   "expectedRaw": "[\"0: [Welcome] Subscription for A (X)\", \"15: [Upcoming expration] Subscription for A (X)\", \"30: [Expired] Subscription for A (X)\"]"
+   "expectedRaw": "[\"0: [Welcome] Subscription for A (X)\", \"0: [Welcome] Subscription for A (X)\", \"1: [Welcome] Subscription for B (Y)\", \"5: [Changed] Subscription for A (Y)\", \"5: [Changed] Subscription for A (Y)\", \"16: [Expired] Subscription for B (Y)\", \"30: [Expired] Subscription for A (Y)\", \"30: [Expired] Subscription for A (Y)\"]"
   },
   {
    "inputs": [
@@ -114,15 +114,15 @@
     {
      "name": "schedule",
      "type": "String[]",
-     "rawValue": "[\"start,Welcome\", \"end,Expired\", \"-15,Upcoming expiration\"]"
+     "rawValue": "[\"start,Welcome\", \"-15,Upcoming expiration\", \"end,Expired\"]"
     },
     {
      "name": "changes",
      "type": "String[]",
-     "rawValue": "[\"B,3,extension,15\", \"A,5,plan,Y\", \"B,3,extension,15\"]"
+     "rawValue": "[\"B,3,extension,15\"]"
     }
    ],
-   "expectedRaw": "[\"0: [Welcome] Subscription for A (X)\", \"0: [Welcome] Subscription for A (X)\", \"5: [Changed] Subscription for A (Y)\", \"5: [Changed] Subscription for A (Y)\", \"15: [Upcoming expiration] Subscription for A (Y)\", \"15: [Upcoming expiration] Subscription for A (Y)\", \"30: [Expired] Subscription for A (Y)\", \"30: [Expired] Subscription for A (Y)\"]"
+   "expectedRaw": "[\"0: [Welcome] Subscription for A (X)\", \"0: [Welcome] Subscription for A (X)\", \"15: [Upcoming expiration] Subscription for A (X)\", \"15: [Upcoming expiration] Subscription for A (X)\", \"30: [Expired] Subscription for A (X)\", \"30: [Expired] Subscription for A (X)\"]"
   }
  ]
 }

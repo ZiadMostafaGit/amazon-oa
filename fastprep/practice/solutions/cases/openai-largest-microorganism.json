@@ -1,98 +1,98 @@
 {
  "problemId": "openai-largest-microorganism",
- "generatedAt": "2026-11-06T15:18:36",
- "from": "reference solution, verified 2026-11-06T15:17:56",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:54",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 33,
  "cases": [
   {
    "inputs": [
     {
      "name": "families",
      "type": "String[]",
-     "rawValue": "[\"C\"]"
+     "rawValue": "[\"D\", \"C\", \"Z\", \"Z\"]"
     },
     {
      "name": "sizes",
      "type": "int[]",
-     "rawValue": "[4, 4, 2]"
+     "rawValue": "[13, 14, 12, 18]"
     }
    ],
-   "expectedRaw": "\"C 4\""
+   "expectedRaw": "\"C 57\""
   },
   {
    "inputs": [
     {
      "name": "families",
      "type": "String[]",
-     "rawValue": "[\"B\", \"C\", \"A\", \"D\", \"A\"]"
+     "rawValue": "[\"Y\"]"
     },
     {
      "name": "sizes",
      "type": "int[]",
-     "rawValue": "[5, 4, 1, 4]"
+     "rawValue": "[3]"
     }
    ],
-   "expectedRaw": "\"B 14\""
+   "expectedRaw": "\"Y 3\""
   },
   {
    "inputs": [
     {
      "name": "families",
      "type": "String[]",
-     "rawValue": "[\"A\"]"
+     "rawValue": "[\"A\", \"A\"]"
     },
     {
      "name": "sizes",
      "type": "int[]",
-     "rawValue": "[1]"
+     "rawValue": "[2, 7]"
     }
    ],
-   "expectedRaw": "\"A 1\""
+   "expectedRaw": "\"A 7\""
   },
   {
    "inputs": [
     {
      "name": "families",
      "type": "String[]",
-     "rawValue": "[\"C\", \"A\", \"B\", \"B\", \"B\"]"
+     "rawValue": "[\"A\", \"X\"]"
     },
     {
      "name": "sizes",
      "type": "int[]",
-     "rawValue": "[7, 6, 5, 4, 10, 6]"
+     "rawValue": "[7, 4]"
     }
    ],
-   "expectedRaw": "\"C 32\""
+   "expectedRaw": "\"A 11\""
   },
   {
    "inputs": [
     {
      "name": "families",
      "type": "String[]",
-     "rawValue": "[\"A\", \"C\", \"B\", \"B\", \"A\", \"C\"]"
+     "rawValue": "[\"B\", \"Z\", \"C\", \"Y\", \"A\", \"A\"]"
     },
     {
      "name": "sizes",
      "type": "int[]",
-     "rawValue": "[5, 6, 2, 10, 4, 6, 7]"
+     "rawValue": "[3, 9, 16, 13, 5, 10]"
     }
    ],
-   "expectedRaw": "\"B 33\""
+   "expectedRaw": "\"C 56\""
   },
   {
    "inputs": [
     {
      "name": "families",
      "type": "String[]",
-     "rawValue": "[\"B\", \"B\", \"C\", \"B\", \"B\", \"A\", \"C\"]"
+     "rawValue": "[\"C\", \"A\", \"Y\", \"C\"]"
     },
     {
      "name": "sizes",
      "type": "int[]",
-     "rawValue": "[6, 10, 5, 7, 5, 2, 4]"
+     "rawValue": "[2, 19, 1, 4]"
     }
    ],
-   "expectedRaw": "\"B 15\""
+   "expectedRaw": "\"A 26\""
   }
  ]
 }

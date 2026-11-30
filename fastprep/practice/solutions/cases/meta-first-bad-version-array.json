@@ -1,7 +1,7 @@
 {
  "problemId": "meta-first-bad-version-array",
- "generatedAt": "2026-09-18T23:33:49",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:50",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -19,7 +19,7 @@
     {
      "name": "bad",
      "type": "boolean[]",
-     "rawValue": "[true, false]"
+     "rawValue": "[true, true, false, false]"
     }
    ],
    "expectedRaw": "0"
@@ -29,7 +29,7 @@
     {
      "name": "bad",
      "type": "boolean[]",
-     "rawValue": "[false, true, true, true]"
+     "rawValue": "[false, true]"
     }
    ],
    "expectedRaw": "1"
@@ -39,17 +39,7 @@
     {
      "name": "bad",
      "type": "boolean[]",
-     "rawValue": "[false, true, true]"
-    }
-   ],
-   "expectedRaw": "1"
-  },
-  {
-   "inputs": [
-    {
-     "name": "bad",
-     "type": "boolean[]",
-     "rawValue": "[]"
+     "rawValue": "[true, false, false]"
     }
    ],
    "expectedRaw": "-1"
@@ -59,10 +49,20 @@
     {
      "name": "bad",
      "type": "boolean[]",
-     "rawValue": "[true, true, true, true, false]"
+     "rawValue": "[true, true, false]"
     }
    ],
    "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "bad",
+     "type": "boolean[]",
+     "rawValue": "[false, false, true, false]"
+    }
+   ],
+   "expectedRaw": "2"
   }
  ]
 }

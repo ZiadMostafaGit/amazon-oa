@@ -1,7 +1,7 @@
 {
  "problemId": "tiktok-reverse-letters-in-pairs",
- "generatedAt": "2026-09-18T23:33:59",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:36:04",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,60 +9,60 @@
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"abbcdef\""
+     "rawValue": "\"eaedb\""
     }
    ],
-   "expectedRaw": "\"bacbedf\""
+   "expectedRaw": "\"aedeb\""
   },
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"abcef\""
+     "rawValue": "\"b\""
     }
    ],
-   "expectedRaw": "\"baecf\""
+   "expectedRaw": "\"b\""
   },
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"1\""
+     "rawValue": "\"becaea\""
     }
    ],
-   "expectedRaw": "\"1\""
+   "expectedRaw": "\"ebacae\""
   },
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"abcdee\""
+     "rawValue": "\"bb\""
     }
    ],
-   "expectedRaw": "\"badcee\""
+   "expectedRaw": "\"bb\""
   },
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"abcd\""
+     "rawValue": "\"abbcde\""
     }
    ],
-   "expectedRaw": "\"badc\""
+   "expectedRaw": "\"bacbed\""
   },
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"abcdf\""
+     "rawValue": "\"ebedaa\""
     }
    ],
-   "expectedRaw": "\"badcf\""
+   "expectedRaw": "\"bedeaa\""
   }
  ]
 }

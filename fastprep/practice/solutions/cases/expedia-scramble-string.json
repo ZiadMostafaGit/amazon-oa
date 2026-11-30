@@ -1,7 +1,7 @@
 {
  "problemId": "expedia-scramble-string",
- "generatedAt": "2026-11-06T16:49:23",
- "from": "reference solution, verified 2026-11-06T16:48:47",
+ "generatedAt": "2026-11-30T22:35:38",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -14,37 +14,7 @@
     {
      "name": "second",
      "type": "String",
-     "rawValue": "\"great\""
-    }
-   ],
-   "expectedRaw": "true"
-  },
-  {
-   "inputs": [
-    {
-     "name": "first",
-     "type": "String",
-     "rawValue": "\"rgeat\""
-    },
-    {
-     "name": "second",
-     "type": "String",
-     "rawValue": "\"rgeat\""
-    }
-   ],
-   "expectedRaw": "true"
-  },
-  {
-   "inputs": [
-    {
-     "name": "first",
-     "type": "String",
-     "rawValue": "\"1\""
-    },
-    {
-     "name": "second",
-     "type": "String",
-     "rawValue": "\"x\""
+     "rawValue": "\"eaedb\""
     }
    ],
    "expectedRaw": "false"
@@ -54,12 +24,12 @@
     {
      "name": "first",
      "type": "String",
-     "rawValue": "\"10\""
+     "rawValue": "\"a\""
     },
     {
      "name": "second",
      "type": "String",
-     "rawValue": "\"blue\""
+     "rawValue": "\"bcea\""
     }
    ],
    "expectedRaw": "false"
@@ -69,7 +39,7 @@
     {
      "name": "first",
      "type": "String",
-     "rawValue": "\"rgeat\""
+     "rawValue": "\"dada\""
     },
     {
      "name": "second",
@@ -77,22 +47,52 @@
      "rawValue": "\"great\""
     }
    ],
-   "expectedRaw": "true"
+   "expectedRaw": "false"
   },
   {
    "inputs": [
     {
      "name": "first",
      "type": "String",
-     "rawValue": "\"abcde\""
+     "rawValue": "\"adcbe\""
     },
     {
      "name": "second",
      "type": "String",
-     "rawValue": "\"abcde\""
+     "rawValue": "\"babd\""
     }
    ],
-   "expectedRaw": "true"
+   "expectedRaw": "false"
+  },
+  {
+   "inputs": [
+    {
+     "name": "first",
+     "type": "String",
+     "rawValue": "\"bc\""
+    },
+    {
+     "name": "second",
+     "type": "String",
+     "rawValue": "\"dab\""
+    }
+   ],
+   "expectedRaw": "false"
+  },
+  {
+   "inputs": [
+    {
+     "name": "first",
+     "type": "String",
+     "rawValue": "\"bd\""
+    },
+    {
+     "name": "second",
+     "type": "String",
+     "rawValue": "\"a\""
+    }
+   ],
+   "expectedRaw": "false"
   }
  ]
 }

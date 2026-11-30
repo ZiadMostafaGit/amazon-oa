@@ -1,7 +1,7 @@
 {
  "problemId": "amazon-minimum-adjacent-swaps-binary-groups",
- "generatedAt": "2026-09-18T23:33:31",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:23",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,7 +9,7 @@
     {
      "name": "bits",
      "type": "int[]",
-     "rawValue": "[0]"
+     "rawValue": "[1]"
     }
    ],
    "expectedRaw": "0"
@@ -19,7 +19,17 @@
     {
      "name": "bits",
      "type": "int[]",
-     "rawValue": "[0, 3, 1, 1]"
+     "rawValue": "[1, 0, 0, 1]"
+    }
+   ],
+   "expectedRaw": "2"
+  },
+  {
+   "inputs": [
+    {
+     "name": "bits",
+     "type": "int[]",
+     "rawValue": "[0, 1, 1, 1]"
     }
    ],
    "expectedRaw": "0"
@@ -29,7 +39,7 @@
     {
      "name": "bits",
      "type": "int[]",
-     "rawValue": "[-5, 5]"
+     "rawValue": "[1, 1]"
     }
    ],
    "expectedRaw": "0"
@@ -39,30 +49,20 @@
     {
      "name": "bits",
      "type": "int[]",
-     "rawValue": "[1, 0, 1, 0, 0]"
+     "rawValue": "[0, 1, 1]"
     }
    ],
-   "expectedRaw": "1"
+   "expectedRaw": "0"
   },
   {
    "inputs": [
     {
      "name": "bits",
      "type": "int[]",
-     "rawValue": "[0, 1, 0]"
+     "rawValue": "[0, 0, 0, 1]"
     }
    ],
-   "expectedRaw": "1"
-  },
-  {
-   "inputs": [
-    {
-     "name": "bits",
-     "type": "int[]",
-     "rawValue": "[0, 1, 0, 0]"
-    }
-   ],
-   "expectedRaw": "1"
+   "expectedRaw": "0"
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
  "problemId": "microsoft-longest-palindrome-from-two-words",
- "generatedAt": "2026-11-06T16:49:32",
- "from": "reference solution, verified 2026-11-06T16:48:47",
+ "generatedAt": "2026-11-30T22:35:51",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -14,40 +14,10 @@
     {
      "name": "word2",
      "type": "String",
-     "rawValue": "\"abc\""
+     "rawValue": "\"eaedb\""
     }
    ],
-   "expectedRaw": "3"
-  },
-  {
-   "inputs": [
-    {
-     "name": "word1",
-     "type": "String",
-     "rawValue": "\"ba\""
-    },
-    {
-     "name": "word2",
-     "type": "String",
-     "rawValue": "\"ba\""
-    }
-   ],
-   "expectedRaw": "3"
-  },
-  {
-   "inputs": [
-    {
-     "name": "word1",
-     "type": "String",
-     "rawValue": "\"ba\""
-    },
-    {
-     "name": "word2",
-     "type": "String",
-     "rawValue": "\"ab\""
-    }
-   ],
-   "expectedRaw": "4"
+   "expectedRaw": "5"
   },
   {
    "inputs": [
@@ -69,30 +39,60 @@
     {
      "name": "word1",
      "type": "String",
-     "rawValue": "\"b\""
+     "rawValue": "\"beca\""
     },
     {
      "name": "word2",
      "type": "String",
-     "rawValue": "\"abc\""
+     "rawValue": "\"eadcda\""
     }
    ],
-   "expectedRaw": "3"
+   "expectedRaw": "5"
   },
   {
    "inputs": [
     {
      "name": "word1",
      "type": "String",
-     "rawValue": "\"def\""
+     "rawValue": "\"d\""
     },
     {
      "name": "word2",
      "type": "String",
-     "rawValue": "\"abc\""
+     "rawValue": "\"ce\""
     }
    ],
    "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "word1",
+     "type": "String",
+     "rawValue": "\"bed\""
+    },
+    {
+     "name": "word2",
+     "type": "String",
+     "rawValue": "\"c\""
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "word1",
+     "type": "String",
+     "rawValue": "\"de\""
+    },
+    {
+     "name": "word2",
+     "type": "String",
+     "rawValue": "\"eb\""
+    }
+   ],
+   "expectedRaw": "2"
   }
  ]
 }

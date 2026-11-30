@@ -1,50 +1,20 @@
 {
  "problemId": "atlassian-string-formation",
- "generatedAt": "2026-09-18T23:33:34",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:29",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 3,
  "cases": [
   {
    "inputs": [
     {
      "name": "words",
      "type": "String[]",
-     "rawValue": "[\"efg\", \"efg\"]"
+     "rawValue": "[\"cdac\", \"efg\"]"
     },
     {
      "name": "target",
      "type": "String",
-     "rawValue": "\"efg\""
-    }
-   ],
-   "expectedRaw": "8"
-  },
-  {
-   "inputs": [
-    {
-     "name": "words",
-     "type": "String[]",
-     "rawValue": "[\"adc\", \"aec\"]"
-    },
-    {
-     "name": "target",
-     "type": "String",
-     "rawValue": "\"adc\""
-    }
-   ],
-   "expectedRaw": "4"
-  },
-  {
-   "inputs": [
-    {
-     "name": "words",
-     "type": "String[]",
-     "rawValue": "[\"ab\", \"0\"]"
-    },
-    {
-     "name": "target",
-     "type": "String",
-     "rawValue": "\"dog\""
+     "rawValue": "\"bbdbec\""
     }
    ],
    "expectedRaw": "0"
@@ -59,25 +29,10 @@
     {
      "name": "target",
      "type": "String",
-     "rawValue": "\"ac\""
-    }
-   ],
-   "expectedRaw": "9"
-  },
-  {
-   "inputs": [
-    {
-     "name": "words",
-     "type": "String[]",
-     "rawValue": "[\"aec\", \"adc\", \"efg\"]"
-    },
-    {
-     "name": "target",
-     "type": "String",
      "rawValue": "\"adc\""
     }
    ],
-   "expectedRaw": "4"
+   "expectedRaw": "9"
   },
   {
    "inputs": [
@@ -89,10 +44,55 @@
     {
      "name": "target",
      "type": "String",
-     "rawValue": "\"efg\""
+     "rawValue": "\"adc\""
     }
    ],
-   "expectedRaw": "1"
+   "expectedRaw": "18"
+  },
+  {
+   "inputs": [
+    {
+     "name": "words",
+     "type": "String[]",
+     "rawValue": "[\"efg\"]"
+    },
+    {
+     "name": "target",
+     "type": "String",
+     "rawValue": "\"aecaea\""
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "words",
+     "type": "String[]",
+     "rawValue": "[\"aec\", \"eedb\"]"
+    },
+    {
+     "name": "target",
+     "type": "String",
+     "rawValue": "\"ca\""
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "words",
+     "type": "String[]",
+     "rawValue": "[\"adc\", \"aec\", \"adc\"]"
+    },
+    {
+     "name": "target",
+     "type": "String",
+     "rawValue": "\"aec\""
+    }
+   ],
+   "expectedRaw": "9"
   }
  ]
 }

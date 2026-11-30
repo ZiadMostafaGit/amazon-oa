@@ -1,7 +1,7 @@
 {
  "problemId": "inmobi-word-break-ii",
- "generatedAt": "2026-09-18T23:33:47",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:47",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -24,12 +24,12 @@
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"bc\""
+     "rawValue": "\"eeae\""
     },
     {
      "name": "wordDict",
      "type": "String[]",
-     "rawValue": "[\"yz\", \"dog\", \"blue\", \"0\", \"dog\"]"
+     "rawValue": "[\"de\", \"bcdbb\", \"beca\", \"adcda\"]"
     }
    ],
    "expectedRaw": "[]"
@@ -39,12 +39,12 @@
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"catsandog\""
+     "rawValue": "\"d\""
     },
     {
      "name": "wordDict",
      "type": "String[]",
-     "rawValue": "[\"cats\", \"dog\", \"sand\", \"and\", \"cat\", \"cat\"]"
+     "rawValue": "[\"ead\", \"bedac\"]"
     }
    ],
    "expectedRaw": "[]"
@@ -54,27 +54,12 @@
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"pineapple\""
+     "rawValue": "\"bdebeb\""
     },
     {
      "name": "wordDict",
      "type": "String[]",
-     "rawValue": "[\"apple\", \"applepen\", \"pine\", \"pineapple\"]"
-    }
-   ],
-   "expectedRaw": "[\"pine apple\", \"pineapple\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "s",
-     "type": "String",
-     "rawValue": "\"x\""
-    },
-    {
-     "name": "wordDict",
-     "type": "String[]",
-     "rawValue": "[]"
+     "rawValue": "[\"a\"]"
     }
    ],
    "expectedRaw": "[]"
@@ -84,12 +69,27 @@
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"dog\""
+     "rawValue": "\"dad\""
     },
     {
      "name": "wordDict",
      "type": "String[]",
-     "rawValue": "[]"
+     "rawValue": "[\"b\", \"ea\", \"cb\"]"
+    }
+   ],
+   "expectedRaw": "[]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"and\""
+    },
+    {
+     "name": "wordDict",
+     "type": "String[]",
+     "rawValue": "[\"cat\", \"sand\", \"dog\", \"cats\"]"
     }
    ],
    "expectedRaw": "[]"

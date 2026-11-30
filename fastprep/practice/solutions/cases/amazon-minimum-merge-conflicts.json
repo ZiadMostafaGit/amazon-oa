@@ -1,8 +1,8 @@
 {
  "problemId": "amazon-minimum-merge-conflicts",
- "generatedAt": "2026-09-18T23:33:31",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 1,
+ "generatedAt": "2026-11-30T22:35:24",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 2,
  "cases": [
   {
    "inputs": [
@@ -14,7 +14,7 @@
     {
      "name": "secondary",
      "type": "String",
-     "rawValue": "\"d\""
+     "rawValue": "\"e\""
     }
    ],
    "expectedRaw": "0"
@@ -24,27 +24,42 @@
     {
      "name": "primary",
      "type": "String",
-     "rawValue": "\"zc\""
+     "rawValue": "\"becaea\""
     },
     {
      "name": "secondary",
      "type": "String",
-     "rawValue": "\"zc\""
+     "rawValue": "\"b\""
     }
    ],
-   "expectedRaw": "3"
+   "expectedRaw": "10"
   },
   {
    "inputs": [
     {
      "name": "primary",
      "type": "String",
-     "rawValue": "\"add\""
+     "rawValue": "\"b\""
     },
     {
      "name": "secondary",
      "type": "String",
-     "rawValue": "\"dae\""
+     "rawValue": "\"c\""
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "primary",
+     "type": "String",
+     "rawValue": "\"adc\""
+    },
+    {
+     "name": "secondary",
+     "type": "String",
+     "rawValue": "\"b\""
     }
    ],
    "expectedRaw": "1"
@@ -54,45 +69,30 @@
     {
      "name": "primary",
      "type": "String",
-     "rawValue": "\"d\""
+     "rawValue": "\"cdbca\""
     },
     {
      "name": "secondary",
      "type": "String",
-     "rawValue": "\"zc\""
+     "rawValue": "\"a\""
     }
    ],
-   "expectedRaw": "2"
+   "expectedRaw": "7"
   },
   {
    "inputs": [
     {
      "name": "primary",
      "type": "String",
-     "rawValue": "\"add\""
+     "rawValue": "\"c\""
     },
     {
      "name": "secondary",
      "type": "String",
-     "rawValue": "\"add\""
+     "rawValue": "\"b\""
     }
    ],
    "expectedRaw": "0"
-  },
-  {
-   "inputs": [
-    {
-     "name": "primary",
-     "type": "String",
-     "rawValue": "\"dae\""
-    },
-    {
-     "name": "secondary",
-     "type": "String",
-     "rawValue": "\"dae\""
-    }
-   ],
-   "expectedRaw": "3"
   }
  ]
 }

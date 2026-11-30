@@ -1,39 +1,9 @@
 {
  "problemId": "amazon-course-schedule-ii",
- "generatedAt": "2026-11-30T01:14:48",
- "from": "reference solution, verified 2026-11-30T01:14:03",
- "rejected": 18,
+ "generatedAt": "2026-11-30T22:35:20",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 0,
  "cases": [
-  {
-   "inputs": [
-    {
-     "name": "numCourses",
-     "type": "int",
-     "rawValue": "3"
-    },
-    {
-     "name": "prerequisites",
-     "type": "int[][]",
-     "rawValue": "[[1, 0], [1, 0]]"
-    }
-   ],
-   "expectedRaw": "[0, 1, 2]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "numCourses",
-     "type": "int",
-     "rawValue": "3"
-    },
-    {
-     "name": "prerequisites",
-     "type": "int[][]",
-     "rawValue": "[[-1, 0]]"
-    }
-   ],
-   "expectedRaw": "[0, -1, 1]"
-  },
   {
    "inputs": [
     {
@@ -48,6 +18,21 @@
     }
    ],
    "expectedRaw": "[0, 1]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "numCourses",
+     "type": "int",
+     "rawValue": "2"
+    },
+    {
+     "name": "prerequisites",
+     "type": "int[][]",
+     "rawValue": "[[1, 0], [0, 0]]"
+    }
+   ],
+   "expectedRaw": "[]"
   },
   {
    "inputs": [
@@ -74,7 +59,7 @@
     {
      "name": "prerequisites",
      "type": "int[][]",
-     "rawValue": "[[1, 0], [0, 0, 0]]"
+     "rawValue": "[[1, 1]]"
     }
    ],
    "expectedRaw": "[]"
@@ -89,10 +74,25 @@
     {
      "name": "prerequisites",
      "type": "int[][]",
-     "rawValue": "[]"
+     "rawValue": "[[0, 0, 1], [1, 0, 1], [1, 0, 1, 1]]"
     }
    ],
-   "expectedRaw": "[0, 1, 2]"
+   "expectedRaw": "[]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "numCourses",
+     "type": "int",
+     "rawValue": "4"
+    },
+    {
+     "name": "prerequisites",
+     "type": "int[][]",
+     "rawValue": "[[0, 1, 1, 1]]"
+    }
+   ],
+   "expectedRaw": "[1, 0, 2, 3]"
   }
  ]
 }

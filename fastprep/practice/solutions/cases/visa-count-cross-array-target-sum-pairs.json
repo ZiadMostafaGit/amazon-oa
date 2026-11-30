@@ -1,7 +1,7 @@
 {
  "problemId": "visa-count-cross-array-target-sum-pairs",
- "generatedAt": "2026-09-18T23:34:00",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:36:05",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -14,52 +14,12 @@
     {
      "name": "second",
      "type": "int[]",
-     "rawValue": "[2, 1, 3, 2]"
-    },
-    {
-     "name": "target",
-     "type": "long",
-     "rawValue": "-4"
-    }
-   ],
-   "expectedRaw": "0"
-  },
-  {
-   "inputs": [
-    {
-     "name": "first",
-     "type": "int[]",
-     "rawValue": "[0, 2, 0, -2]"
-    },
-    {
-     "name": "second",
-     "type": "int[]",
-     "rawValue": "[2, -2]"
+     "rawValue": "[2, 1, 4, 2]"
     },
     {
      "name": "target",
      "type": "long",
      "rawValue": "0"
-    }
-   ],
-   "expectedRaw": "2"
-  },
-  {
-   "inputs": [
-    {
-     "name": "first",
-     "type": "int[]",
-     "rawValue": "[2]"
-    },
-    {
-     "name": "second",
-     "type": "int[]",
-     "rawValue": "[-4, -6, -5, -6, -4]"
-    },
-    {
-     "name": "target",
-     "type": "long",
-     "rawValue": "1"
     }
    ],
    "expectedRaw": "0"
@@ -74,12 +34,52 @@
     {
      "name": "second",
      "type": "int[]",
-     "rawValue": "[3, 1, 2]"
+     "rawValue": "[1, 3, 6, -1]"
     },
     {
      "name": "target",
      "type": "long",
-     "rawValue": "2"
+     "rawValue": "7"
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "first",
+     "type": "int[]",
+     "rawValue": "[1, 1, 2]"
+    },
+    {
+     "name": "second",
+     "type": "int[]",
+     "rawValue": "[2]"
+    },
+    {
+     "name": "target",
+     "type": "long",
+     "rawValue": "0"
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "first",
+     "type": "int[]",
+     "rawValue": "[]"
+    },
+    {
+     "name": "second",
+     "type": "int[]",
+     "rawValue": "[3, 0, 6, 4]"
+    },
+    {
+     "name": "target",
+     "type": "long",
+     "rawValue": "3"
     }
    ],
    "expectedRaw": "0"
@@ -99,7 +99,7 @@
     {
      "name": "target",
      "type": "long",
-     "rawValue": "-1"
+     "rawValue": "8"
     }
    ],
    "expectedRaw": "0"
@@ -109,7 +109,7 @@
     {
      "name": "first",
      "type": "int[]",
-     "rawValue": "[1, 1, 2]"
+     "rawValue": "[-1, 1, 2]"
     },
     {
      "name": "second",
@@ -119,7 +119,7 @@
     {
      "name": "target",
      "type": "long",
-     "rawValue": "0"
+     "rawValue": "7"
     }
    ],
    "expectedRaw": "0"

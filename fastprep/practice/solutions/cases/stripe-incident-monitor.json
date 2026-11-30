@@ -1,25 +1,35 @@
 {
  "problemId": "stripe-incident-monitor",
- "generatedAt": "2026-11-30T01:14:49",
- "from": "reference solution, verified 2026-11-30T01:14:03",
- "rejected": 2,
+ "generatedAt": "2026-11-30T22:36:01",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 40,
  "cases": [
   {
    "inputs": [
     {
      "name": "logs",
      "type": "String[]",
-     "rawValue": "[\"15,merchant1,500,2\", \"20,merchant2,500,4\"]"
+     "rawValue": "[\"10,merchant1,500,6\", \"45,merchant1,200,1\", \"45,merchant2,200,1\"]"
     }
    ],
-   "expectedRaw": "[]"
+   "expectedRaw": "[\"10,TRIGGER,merchant1,500\", \"45,RESOLVE,merchant1,500\"]"
   },
   {
    "inputs": [
     {
      "name": "logs",
      "type": "String[]",
-     "rawValue": "[\"16,merchant2,500,6\", \"10,merchant1,500,6\"]"
+     "rawValue": "[\"0,merchant1,200,600\", \"12,merchant1,500,6\", \"16,merchant2,500,6\"]"
+    }
+   ],
+   "expectedRaw": "[\"16,TRIGGER,merchant2,500\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "logs",
+     "type": "String[]",
+     "rawValue": "[\"45,merchant1,200,1\", \"10,merchant1,500,6\", \"16,merchant2,500,6\", \"45,merchant1,200,1\", \"45,merchant2,200,1\"]"
     }
    ],
    "expectedRaw": "[\"10,TRIGGER,merchant1,500\", \"16,TRIGGER,merchant2,500\"]"
@@ -29,40 +39,30 @@
     {
      "name": "logs",
      "type": "String[]",
-     "rawValue": "[\"20,merchant1,500,1\", \"15,merchant1,500,2\", \"20,merchant2,500,4\", \"10,merchant2,500,1\", \"10,merchant1,500,2\", \"15,merchant1,500,2\"]"
+     "rawValue": "[\"45,merchant1,200,1\", \"16,merchant2,500,6\", \"45,merchant2,200,1\", \"10,merchant1,500,6\"]"
     }
    ],
-   "expectedRaw": "[\"10,TRIGGER,merchant1,500\", \"10,TRIGGER,merchant2,500\"]"
+   "expectedRaw": "[\"10,TRIGGER,merchant1,500\", \"16,TRIGGER,merchant2,500\"]"
   },
   {
    "inputs": [
     {
      "name": "logs",
      "type": "String[]",
-     "rawValue": "[\"15,merchant1,500,2\", \"10,merchant1,500,2\", \"10,merchant2,500,1\", \"20,merchant1,500,1\"]"
+     "rawValue": "[\"10,merchant1,500,6\", \"45,merchant1,200,1\", \"45,merchnt2,200,1\", \"45,merchant2,200,1\"]"
     }
    ],
-   "expectedRaw": "[\"20,TRIGGER,merchant1,500\"]"
+   "expectedRaw": "[\"10,TRIGGER,merchant1,500\", \"45,RESOLVE,merchant1,500\"]"
   },
   {
    "inputs": [
     {
      "name": "logs",
      "type": "String[]",
-     "rawValue": "[\"10,merchant2,500,1\", \"15,merchant1,500,2\", \"20,merchant1,500,1\", \"10,merchant2,500,1\", \"20,merchant2,500,4\", \"10,merchat1,500,2\"]"
+     "rawValue": "[\"10,merchant1,500,6\", \"45,merchant2,200,1\", \"16,merchant2,500,6\", \"45,merchant1,200,1\"]"
     }
    ],
-   "expectedRaw": "[\"20,TRIGGER,merchant2,500\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "logs",
-     "type": "String[]",
-     "rawValue": "[\"12,merchant1,500,6\", \"15,merchant2,200,599\"]"
-    }
-   ],
-   "expectedRaw": "[\"12,TRIGGER,merchant1,500\"]"
+   "expectedRaw": "[\"10,TRIGGER,merchant1,500\", \"16,TRIGGER,merchant2,500\", \"45,RESOLVE,merchant1,500\"]"
   }
  ]
 }

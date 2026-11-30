@@ -1,8 +1,8 @@
 {
  "problemId": "amazon-reconstruct-itinerary",
- "generatedAt": "2026-11-06T15:18:19",
- "from": "reference solution, verified 2026-11-06T15:17:56",
- "rejected": 3,
+ "generatedAt": "2026-11-30T22:35:24",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 14,
  "cases": [
   {
    "inputs": [
@@ -19,17 +19,17 @@
     {
      "name": "tickets",
      "type": "String[][]",
-     "rawValue": "[[\"JFK\", \"NRT\"], [\"NRT\", \"JFK\"], [\"JFK\", \"NRT\"], [\"JFK\", \"KUL\"]]"
+     "rawValue": "[[\"SFO\", \"ATL\"], [\"SFO\", \"NRT\"], [\"JFK\", \"SFO\"]]"
     }
    ],
-   "expectedRaw": "[\"JFK\", \"NRT\", \"JFK\", \"NRT\", \"KUL\"]"
+   "expectedRaw": "[\"JFK\", \"SFO\", \"NRT\", \"ATL\"]"
   },
   {
    "inputs": [
     {
      "name": "tickets",
      "type": "String[][]",
-     "rawValue": "[]"
+     "rawValue": "[[\"ATL\", \"SJC\"]]"
     }
    ],
    "expectedRaw": "[\"JFK\"]"
@@ -39,30 +39,30 @@
     {
      "name": "tickets",
      "type": "String[][]",
-     "rawValue": "[[\"JFK\", \"NRT\"], [\"NRT\", \"JFK\"]]"
+     "rawValue": "[[\"JFK\", \"KUL\"], [\"NRT\", \"JFK\"]]"
     }
    ],
-   "expectedRaw": "[\"JFK\", \"NRT\", \"JFK\"]"
+   "expectedRaw": "[\"JFK\", \"KUL\"]"
   },
   {
    "inputs": [
     {
      "name": "tickets",
      "type": "String[][]",
-     "rawValue": "[[\"JFK\", \"SFO\"], [\"JFK\", \"ATL\"], [\"SFO\", \"ATL\"], [\"ATL\", \"JFK\"], [\"ATL\", \"SFO\"], [\"ATL\", \"JFK\"]]"
-    }
-   ],
-   "expectedRaw": "[\"JFK\", \"ATL\", \"JFK\", \"SFO\", \"ATL\", \"SFO\", \"JFK\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "tickets",
-     "type": "String[][]",
-     "rawValue": "[[\"red\", \"yz\"]]"
+     "rawValue": "[[\"KUL\", \"JFK\"], [\"ATL\", \"NRT\"], [\"NRT\", \"SFO\"]]"
     }
    ],
    "expectedRaw": "[\"JFK\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "tickets",
+     "type": "String[][]",
+     "rawValue": "[[\"ATL\", \"SFO\"], [\"JFK\", \"SFO\"], [\"JFK\", \"SFO\"], [\"JFK\", \"ATL\"], [\"SFO\", \"ATL\"], [\"ATL\", \"JFK\"], [\"MUC\", \"SFO\"]]"
+    }
+   ],
+   "expectedRaw": "[\"JFK\", \"ATL\", \"JFK\", \"SFO\", \"SFO\", \"ATL\", \"SFO\"]"
   }
  ]
 }

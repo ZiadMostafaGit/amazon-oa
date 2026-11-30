@@ -1,8 +1,8 @@
 {
  "problemId": "doordash-dasher-pay",
- "generatedAt": "2026-09-18T23:33:39",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 1,
+ "generatedAt": "2026-11-30T22:35:37",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 18,
  "cases": [
   {
    "inputs": [
@@ -24,12 +24,12 @@
     {
      "name": "events",
      "type": "String[]",
-     "rawValue": "[\"06:33 PICKUP B\", \"06:30 ARRIVE B\", \"06:45 FULFILL B\", \"06:22 PICKUP A\", \"06:15 ACCEPT A\", \"06:36 FULFILL A\", \"06:30 ARRIVE B\", \"06:19 ARRIVE A\", \"06:22 PICKUP A\", \"06:18 ACCEPT B\"]"
+     "rawValue": "[\"06:30 ARRIVE B\", \"06:36 FULFILL A\", \"06:33 PICKUP B\", \"06:18 ACCEPT B\", \"06:45 FULFILL B\", \"06:15 ACCEPT A\", \"06:19 ARRIVE A\"]"
     },
     {
      "name": "peakHours",
      "type": "String[]",
-     "rawValue": "[\"06:20 06:30\", \"06:20 06:30\"]"
+     "rawValue": "[]"
     }
    ],
    "expectedRaw": "9.3"
@@ -39,7 +39,7 @@
     {
      "name": "events",
      "type": "String[]",
-     "rawValue": "[\"06:33 PICKUP B\", \"06:30 ARRIVE B\", \"06:19 ARRIVE A\", \"06:22 PICKUP A\", \"06:18 ACCEPT B\", \"06:36 FULFILL A\", \"06:15 ACCEPT A\"]"
+     "rawValue": "[\"06:15 ACCEPT A\", \"06:19 ARRIVE A\", \"06:45 FULFILL B\", \"06:18 ACCEPT B\", \"06:30 ARRIVE B\", \"06:22 PICKUP A\", \"06:36 FULFILL A\", \"06:33 PICKUP B\"]"
     },
     {
      "name": "peakHours",
@@ -47,14 +47,14 @@
      "rawValue": "[]"
     }
    ],
-   "expectedRaw": "5.4"
+   "expectedRaw": "21.0"
   },
   {
    "inputs": [
     {
      "name": "events",
      "type": "String[]",
-     "rawValue": "[\"06:18 ACCEPT B\", \"06:19 ARRIVE A\", \"06:30 ARRIVE B\", \"06:36 FULFILL A\", \"06:45 FULFILL B\"]"
+     "rawValue": "[\"06:18 ACCEPT B\", \"06:15 ACCEPT A\", \"06:45 FULFILL B\"]"
     },
     {
      "name": "peakHours",
@@ -62,14 +62,14 @@
      "rawValue": "[]"
     }
    ],
-   "expectedRaw": "8.1"
+   "expectedRaw": "18.0"
   },
   {
    "inputs": [
     {
      "name": "events",
      "type": "String[]",
-     "rawValue": "[]"
+     "rawValue": "[\"06:15 ACCEPT A\", \"06:18 ACCEPT B\", \"06:36 FULFILL A\", \"06:45 FULFILL B\", \"06:36 FULFILL A\"]"
     },
     {
      "name": "peakHours",
@@ -77,14 +77,14 @@
      "rawValue": "[]"
     }
    ],
-   "expectedRaw": "0.0"
+   "expectedRaw": "14.4"
   },
   {
    "inputs": [
     {
      "name": "events",
      "type": "String[]",
-     "rawValue": "[\"06:15 ACCEPT A\", \"06:18 ACCEPT B\", \"06:19 ARRIVE A\", \"06:22 PICKUP A\", \"06:30 ARRIVE B\", \"06:33 PICKUP B\", \"06:6 FULFILL A\", \"06:45 FULFILL B\"]"
+     "rawValue": "[\"06:15 ACCEPT A\", \"06:36 FULFILL A\", \"06:45 FULFILL B\", \"06:18 ACCEPT B\", \"06:36 FULFILL A\"]"
     },
     {
      "name": "peakHours",
@@ -92,7 +92,7 @@
      "rawValue": "[]"
     }
    ],
-   "expectedRaw": "19.8"
+   "expectedRaw": "11.7"
   }
  ]
 }

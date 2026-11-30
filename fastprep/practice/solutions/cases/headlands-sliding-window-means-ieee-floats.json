@@ -1,7 +1,7 @@
 {
  "problemId": "headlands-sliding-window-means-ieee-floats",
- "generatedAt": "2026-09-18T23:33:44",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:43",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -14,47 +14,62 @@
     {
      "name": "k",
      "type": "int",
+     "rawValue": "1"
+    }
+   ],
+   "expectedRaw": "[1077936128]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "valueBits",
+     "type": "int[]",
+     "rawValue": "[-8388602, -8388597, -8388596, -8388604]"
+    },
+    {
+     "name": "k",
+     "type": "int",
      "rawValue": "2"
     }
    ],
-   "expectedRaw": "[]"
+   "expectedRaw": "[2143289344, 2143289344, 2143289344]"
   },
   {
    "inputs": [
     {
      "name": "valueBits",
      "type": "int[]",
-     "rawValue": "[-2, 1, 4]"
+     "rawValue": "[0, 2139095040, 1077936128, -8388607]"
     },
     {
      "name": "k",
      "type": "int",
-     "rawValue": "4"
+     "rawValue": "3"
     }
    ],
-   "expectedRaw": "[]"
+   "expectedRaw": "[2139095040, 2143289344]"
   },
   {
    "inputs": [
     {
      "name": "valueBits",
      "type": "int[]",
-     "rawValue": "[1065353216, 2139095038, 1077936128, -8388608]"
+     "rawValue": "[-8388603, -8388594, -8388589, -8388592, -8388587]"
     },
     {
      "name": "k",
      "type": "int",
-     "rawValue": "0"
+     "rawValue": "3"
     }
    ],
-   "expectedRaw": "[]"
+   "expectedRaw": "[2143289344, 2143289344, 2143289344]"
   },
   {
    "inputs": [
     {
      "name": "valueBits",
      "type": "int[]",
-     "rawValue": "[2143289344, 1084227584, -8388608, -8388608]"
+     "rawValue": "[-8388606]"
     },
     {
      "name": "k",
@@ -62,37 +77,22 @@
      "rawValue": "1"
     }
    ],
-   "expectedRaw": "[2143289344, 1084227584, -8388608, -8388608]"
+   "expectedRaw": "[2143289344]"
   },
   {
    "inputs": [
     {
      "name": "valueBits",
      "type": "int[]",
-     "rawValue": "[-3, -1, -2]"
+     "rawValue": "[-8388598, -8388607, -8388606, -8388604]"
     },
     {
      "name": "k",
      "type": "int",
-     "rawValue": "-2"
+     "rawValue": "1"
     }
    ],
-   "expectedRaw": "[]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "valueBits",
-     "type": "int[]",
-     "rawValue": "[3]"
-    },
-    {
-     "name": "k",
-     "type": "int",
-     "rawValue": "-2"
-    }
-   ],
-   "expectedRaw": "[]"
+   "expectedRaw": "[2143289344, 2143289344, 2143289344, 2143289344]"
   }
  ]
 }

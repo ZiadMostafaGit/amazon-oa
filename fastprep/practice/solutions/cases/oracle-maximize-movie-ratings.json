@@ -1,7 +1,7 @@
 {
  "problemId": "oracle-maximize-movie-ratings",
- "generatedAt": "2026-09-18T23:33:53",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:55",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,27 +9,7 @@
     {
      "name": "ratings",
      "type": "int[]",
-     "rawValue": "[-3, -3]"
-    }
-   ],
-   "expectedRaw": "-3"
-  },
-  {
-   "inputs": [
-    {
-     "name": "ratings",
-     "type": "int[]",
-     "rawValue": "[-2, 1, 4]"
-    }
-   ],
-   "expectedRaw": "5"
-  },
-  {
-   "inputs": [
-    {
-     "name": "ratings",
-     "type": "int[]",
-     "rawValue": "[0]"
+     "rawValue": "[-3]"
     }
    ],
    "expectedRaw": "0"
@@ -39,30 +19,50 @@
     {
      "name": "ratings",
      "type": "int[]",
-     "rawValue": "[5, 4, 5, -1]"
+     "rawValue": "[6, -7, 0, -4]"
     }
    ],
-   "expectedRaw": "14"
+   "expectedRaw": "6"
   },
   {
    "inputs": [
     {
      "name": "ratings",
      "type": "int[]",
-     "rawValue": "[-2, -5, -3]"
+     "rawValue": "[-5, 7, 9, -1]"
     }
    ],
-   "expectedRaw": "-5"
+   "expectedRaw": "16"
   },
   {
    "inputs": [
     {
      "name": "ratings",
      "type": "int[]",
-     "rawValue": "[5, 4]"
+     "rawValue": "[-5, -4, 7, 4]"
     }
    ],
-   "expectedRaw": "9"
+   "expectedRaw": "7"
+  },
+  {
+   "inputs": [
+    {
+     "name": "ratings",
+     "type": "int[]",
+     "rawValue": "[6, -5, 7]"
+    }
+   ],
+   "expectedRaw": "13"
+  },
+  {
+   "inputs": [
+    {
+     "name": "ratings",
+     "type": "int[]",
+     "rawValue": "[-5, 1]"
+    }
+   ],
+   "expectedRaw": "1"
   }
  ]
 }

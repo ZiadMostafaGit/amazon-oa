@@ -1,7 +1,7 @@
 {
  "problemId": "expedia-assign-cookies",
- "generatedAt": "2026-11-06T15:49:57",
- "from": "reference solution, verified 2026-11-06T15:49:26",
+ "generatedAt": "2026-11-30T22:35:38",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -14,22 +14,7 @@
     {
      "name": "cookies",
      "type": "int[]",
-     "rawValue": "[-2, 1]"
-    }
-   ],
-   "expectedRaw": "0"
-  },
-  {
-   "inputs": [
-    {
-     "name": "greed",
-     "type": "int[]",
-     "rawValue": "[-4, 3]"
-    },
-    {
-     "name": "cookies",
-     "type": "int[]",
-     "rawValue": "[-4, 2, 0, 1, -5]"
+     "rawValue": "[6, 1]"
     }
    ],
    "expectedRaw": "1"
@@ -39,27 +24,12 @@
     {
      "name": "greed",
      "type": "int[]",
-     "rawValue": "[1]"
+     "rawValue": "[2, 8, 6, 7, 1]"
     },
     {
      "name": "cookies",
      "type": "int[]",
-     "rawValue": "[3]"
-    }
-   ],
-   "expectedRaw": "1"
-  },
-  {
-   "inputs": [
-    {
-     "name": "greed",
-     "type": "int[]",
-     "rawValue": "[1, 1]"
-    },
-    {
-     "name": "cookies",
-     "type": "int[]",
-     "rawValue": "[2, 1, 2]"
+     "rawValue": "[9, 1]"
     }
    ],
    "expectedRaw": "2"
@@ -69,7 +39,37 @@
     {
      "name": "greed",
      "type": "int[]",
-     "rawValue": "[0, 5]"
+     "rawValue": "[8]"
+    },
+    {
+     "name": "cookies",
+     "type": "int[]",
+     "rawValue": "[2]"
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "greed",
+     "type": "int[]",
+     "rawValue": "[3, 6, 8, 1]"
+    },
+    {
+     "name": "cookies",
+     "type": "int[]",
+     "rawValue": "[10, 3]"
+    }
+   ],
+   "expectedRaw": "2"
+  },
+  {
+   "inputs": [
+    {
+     "name": "greed",
+     "type": "int[]",
+     "rawValue": "[9]"
     },
     {
      "name": "cookies",
@@ -84,7 +84,7 @@
     {
      "name": "greed",
      "type": "int[]",
-     "rawValue": "[1, 2]"
+     "rawValue": "[4, 5, 2, 6]"
     },
     {
      "name": "cookies",

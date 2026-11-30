@@ -1,8 +1,8 @@
 {
  "problemId": "snap-smallest-range-covering-k-lists",
- "generatedAt": "2026-09-18T23:33:57",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 2,
+ "generatedAt": "2026-11-30T22:35:59",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 0,
  "cases": [
   {
    "inputs": [
@@ -19,50 +19,50 @@
     {
      "name": "nums",
      "type": "List<List<Integer>>",
-     "rawValue": "[[1], [4, 4, -2, 0, 1], [-2, -3, 2, 5, -3]]"
+     "rawValue": "[[1, 2, 12], [1, 2, 3]]"
     }
    ],
-   "expectedRaw": "[1, 4]"
+   "expectedRaw": "[1, 1]"
   },
   {
    "inputs": [
     {
      "name": "nums",
      "type": "List<List<Integer>>",
-     "rawValue": "[[4, 10, 15, 24, 26], [5, 18, 22, 30], [4, 10, 15, 24, 26], [0, 9, 12, 20]]"
+     "rawValue": "[[6, 11, 17, 2], [16, 6, 14, 1], [4, 6, 5], [14, 5, 16, 5, 1, 3], [5]]"
     }
    ],
-   "expectedRaw": "[20, 24]"
+   "expectedRaw": "[5, 16]"
   },
   {
    "inputs": [
     {
      "name": "nums",
      "type": "List<List<Integer>>",
-     "rawValue": "[[0, 9, 12, 20], [10, 12], [5, 18, 22, 30]]"
+     "rawValue": "[[1, 2, 3], [14, 2, 3], [4, 2]]"
     }
    ],
-   "expectedRaw": "[5, 10]"
+   "expectedRaw": "[3, 14]"
   },
   {
    "inputs": [
     {
      "name": "nums",
      "type": "List<List<Integer>>",
-     "rawValue": "[[4, 22, 26, 10], [0, 9, 12, 20], [5, 18, 22, 30], [4, 10, 15, 24, 26]]"
+     "rawValue": "[[3, 9, 3], [1, 2, 3]]"
     }
    ],
-   "expectedRaw": "[20, 24]"
+   "expectedRaw": "[3, 3]"
   },
   {
    "inputs": [
     {
      "name": "nums",
      "type": "List<List<Integer>>",
-     "rawValue": "[[-6, -6, -6, -5, -3, -5]]"
+     "rawValue": "[[3, 8], [12, 7, 12]]"
     }
    ],
-   "expectedRaw": "[-6, -6]"
+   "expectedRaw": "[8, 12]"
   }
  ]
 }

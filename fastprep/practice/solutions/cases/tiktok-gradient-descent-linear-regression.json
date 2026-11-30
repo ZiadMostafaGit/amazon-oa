@@ -1,130 +1,25 @@
 {
  "problemId": "tiktok-gradient-descent-linear-regression",
- "generatedAt": "2026-09-18T23:33:59",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 3,
+ "generatedAt": "2026-11-30T22:36:03",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 46,
  "cases": [
   {
    "inputs": [
     {
      "name": "xTrain",
      "type": "double[][]",
-     "rawValue": "[]"
+     "rawValue": "[[-0.336, 1.337]]"
     },
     {
      "name": "yTrain",
      "type": "double[]",
-     "rawValue": "[]"
-    },
-    {
-     "name": "initialBias",
-     "type": "double",
-     "rawValue": "-4.575"
-    },
-    {
-     "name": "initialThetas",
-     "type": "double[]",
-     "rawValue": "[-3.91, -3.868]"
-    },
-    {
-     "name": "learningRate",
-     "type": "double",
-     "rawValue": "-4.254"
-    },
-    {
-     "name": "iterations",
-     "type": "int",
-     "rawValue": "-3"
-    }
-   ],
-   "expectedRaw": "[-4.575, -3.91, -3.868]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "xTrain",
-     "type": "double[][]",
-     "rawValue": "[[4.172, 4.846, -5.359, 4.513, -4.397, -5.987, -2.972], []]"
-    },
-    {
-     "name": "yTrain",
-     "type": "double[]",
-     "rawValue": "[-3.971, -1.413, 4.513, -1.408, -1.203]"
-    },
-    {
-     "name": "initialBias",
-     "type": "double",
-     "rawValue": "-1.806"
-    },
-    {
-     "name": "initialThetas",
-     "type": "double[]",
-     "rawValue": "[-4.463]"
-    },
-    {
-     "name": "learningRate",
-     "type": "double",
-     "rawValue": "-6.474"
-    },
-    {
-     "name": "iterations",
-     "type": "int",
-     "rawValue": "-2"
-    }
-   ],
-   "expectedRaw": "[-1.806, -4.463]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "xTrain",
-     "type": "double[][]",
-     "rawValue": "[[2.0]]"
-    },
-    {
-     "name": "yTrain",
-     "type": "double[]",
-     "rawValue": "[3.0, 3.0]"
+     "rawValue": "[-3.499]"
     },
     {
      "name": "initialBias",
      "type": "double",
      "rawValue": "0.0"
-    },
-    {
-     "name": "initialThetas",
-     "type": "double[]",
-     "rawValue": "[0.0, 0.0]"
-    },
-    {
-     "name": "learningRate",
-     "type": "double",
-     "rawValue": "0.0"
-    },
-    {
-     "name": "iterations",
-     "type": "int",
-     "rawValue": "0"
-    }
-   ],
-   "expectedRaw": "[0.0, 0.0, 0.0]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "xTrain",
-     "type": "double[][]",
-     "rawValue": "[[1.0], [0.0]]"
-    },
-    {
-     "name": "yTrain",
-     "type": "double[]",
-     "rawValue": "[3.0, 5.0]"
-    },
-    {
-     "name": "initialBias",
-     "type": "double",
-     "rawValue": "-0.333"
     },
     {
      "name": "initialThetas",
@@ -134,42 +29,42 @@
     {
      "name": "learningRate",
      "type": "double",
-     "rawValue": "-0.841"
+     "rawValue": "0.112"
     },
     {
      "name": "iterations",
      "type": "int",
-     "rawValue": "0"
+     "rawValue": "2"
     }
    ],
-   "expectedRaw": "[-0.333, 0.0]"
+   "expectedRaw": "[-1.3721654967336963, 0.4610476069025219]"
   },
   {
    "inputs": [
     {
      "name": "xTrain",
      "type": "double[][]",
-     "rawValue": "[[0.743, 2.581, -1.682], [-2.717], [4.132, 2.397, -3.796, 4.952]]"
+     "rawValue": "[[-0.295]]"
     },
     {
      "name": "yTrain",
      "type": "double[]",
-     "rawValue": "[0.874, 1.51, 4.992]"
+     "rawValue": "[-3.931]"
     },
     {
      "name": "initialBias",
      "type": "double",
-     "rawValue": "1.98"
+     "rawValue": "2.238"
     },
     {
      "name": "initialThetas",
      "type": "double[]",
-     "rawValue": "[]"
+     "rawValue": "[1.818]"
     },
     {
      "name": "learningRate",
      "type": "double",
-     "rawValue": "0.38"
+     "rawValue": "2.067"
     },
     {
      "name": "iterations",
@@ -177,29 +72,134 @@
      "rawValue": "1"
     }
    ],
-   "expectedRaw": "[2.3437866666666665]"
+   "expectedRaw": "[-21.047540460000004, 8.6872344357]"
   },
   {
    "inputs": [
     {
      "name": "xTrain",
      "type": "double[][]",
-     "rawValue": "[[1.0, 1.0], [2.0]]"
+     "rawValue": "[[2.791, 1.818, 2.023], [1.821, -3.719, 0.839], [-3.441, -0.212, -2.973]]"
     },
     {
      "name": "yTrain",
      "type": "double[]",
-     "rawValue": "[5.0, 5.0]"
+     "rawValue": "[0.782, -2.26, 3.974]"
     },
     {
      "name": "initialBias",
      "type": "double",
-     "rawValue": "0.0"
+     "rawValue": "2.157"
     },
     {
      "name": "initialThetas",
      "type": "double[]",
-     "rawValue": "[0.0, 0.0]"
+     "rawValue": "[2.628, -1.982, -1.976]"
+    },
+    {
+     "name": "learningRate",
+     "type": "double",
+     "rawValue": "-2.525"
+    },
+    {
+     "name": "iterations",
+     "type": "int",
+     "rawValue": "3"
+    }
+   ],
+   "expectedRaw": "[22382.721784666795, 289002.8111636725, -88074.56257995217, 211115.06758802416]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "xTrain",
+     "type": "double[][]",
+     "rawValue": "[[-0.422, 0.246, 1.528]]"
+    },
+    {
+     "name": "yTrain",
+     "type": "double[]",
+     "rawValue": "[-2.322]"
+    },
+    {
+     "name": "initialBias",
+     "type": "double",
+     "rawValue": "0.532"
+    },
+    {
+     "name": "initialThetas",
+     "type": "double[]",
+     "rawValue": "[-2.197]"
+    },
+    {
+     "name": "learningRate",
+     "type": "double",
+     "rawValue": "-1.676"
+    },
+    {
+     "name": "iterations",
+     "type": "int",
+     "rawValue": "3"
+    }
+   ],
+   "expectedRaw": "[386.35122222381375, -165.0127117784494]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "xTrain",
+     "type": "double[][]",
+     "rawValue": "[[-0.184, -2.642], [-1.274, -0.876]]"
+    },
+    {
+     "name": "yTrain",
+     "type": "double[]",
+     "rawValue": "[-1.517, 2.555]"
+    },
+    {
+     "name": "initialBias",
+     "type": "double",
+     "rawValue": "-2.626"
+    },
+    {
+     "name": "initialThetas",
+     "type": "double[]",
+     "rawValue": "[-0.41, -2.322]"
+    },
+    {
+     "name": "learningRate",
+     "type": "double",
+     "rawValue": "0.59"
+    },
+    {
+     "name": "iterations",
+     "type": "int",
+     "rawValue": "2"
+    }
+   ],
+   "expectedRaw": "[8.644089263946068, -9.351900285745899, -20.969825359342238]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "xTrain",
+     "type": "double[][]",
+     "rawValue": "[[2.0, 2.0]]"
+    },
+    {
+     "name": "yTrain",
+     "type": "double[]",
+     "rawValue": "[3.0]"
+    },
+    {
+     "name": "initialBias",
+     "type": "double",
+     "rawValue": "3.926"
+    },
+    {
+     "name": "initialThetas",
+     "type": "double[]",
+     "rawValue": "[0.0]"
     },
     {
      "name": "learningRate",
@@ -209,10 +209,10 @@
     {
      "name": "iterations",
      "type": "int",
-     "rawValue": "-2"
+     "rawValue": "2"
     }
    ],
-   "expectedRaw": "[0.0, 0.0, 0.0]"
+   "expectedRaw": "[3.7408, -0.37040000000000006]"
   }
  ]
 }

@@ -1,20 +1,35 @@
 {
  "problemId": "hadrian-process-graph-rule-validation",
- "generatedAt": "2026-09-18T23:33:44",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 5,
+ "generatedAt": "2026-11-30T22:35:42",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 11,
  "cases": [
   {
    "inputs": [
     {
      "name": "processTypes",
      "type": "String",
-     "rawValue": "\"BCCAD\""
+     "rawValue": "\"BC\""
     },
     {
      "name": "edges",
      "type": "int[][]",
-     "rawValue": "[[1, 2], [2, 3]]"
+     "rawValue": "[[0, 1], [0, 1]]"
+    }
+   ],
+   "expectedRaw": "true"
+  },
+  {
+   "inputs": [
+    {
+     "name": "processTypes",
+     "type": "String",
+     "rawValue": "\"BBCBD\""
+    },
+    {
+     "name": "edges",
+     "type": "int[][]",
+     "rawValue": "[[0, 1], [2, 2], [1, 3], [2, 3]]"
     }
    ],
    "expectedRaw": "false"
@@ -24,30 +39,15 @@
     {
      "name": "processTypes",
      "type": "String",
-     "rawValue": "\"AAB\""
+     "rawValue": "\"BB\""
     },
     {
      "name": "edges",
      "type": "int[][]",
-     "rawValue": "[[-2, 0], [0, 1], [-2, 0]]"
+     "rawValue": "[[0, 1]]"
     }
    ],
-   "expectedRaw": "false"
-  },
-  {
-   "inputs": [
-    {
-     "name": "processTypes",
-     "type": "String",
-     "rawValue": "\"BCAD\""
-    },
-    {
-     "name": "edges",
-     "type": "int[][]",
-     "rawValue": "[[2, 3], [0, 1], [2, 1]]"
-    }
-   ],
-   "expectedRaw": "false"
+   "expectedRaw": "true"
   },
   {
    "inputs": [
@@ -69,12 +69,12 @@
     {
      "name": "processTypes",
      "type": "String",
-     "rawValue": "\"dog\""
+     "rawValue": "\"ABB\""
     },
     {
      "name": "edges",
      "type": "int[][]",
-     "rawValue": "[[1, -1]]"
+     "rawValue": "[[0, 1]]"
     }
    ],
    "expectedRaw": "false"
@@ -84,12 +84,12 @@
     {
      "name": "processTypes",
      "type": "String",
-     "rawValue": "\"BCBD\""
+     "rawValue": "\"ACBBAA\""
     },
     {
      "name": "edges",
      "type": "int[][]",
-     "rawValue": "[[0, 1], [0, 2], [2, 3], [2, 3]]"
+     "rawValue": "[[1, 0]]"
     }
    ],
    "expectedRaw": "false"

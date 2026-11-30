@@ -1,69 +1,9 @@
 {
  "problemId": "pinterest-attribute-cartesian-product",
- "generatedAt": "2026-09-18T23:33:54",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 4,
+ "generatedAt": "2026-11-30T22:35:56",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 41,
  "cases": [
-  {
-   "inputs": [
-    {
-     "name": "keys",
-     "type": "String[]",
-     "rawValue": "[\"red\"]"
-    },
-    {
-     "name": "values",
-     "type": "String[][]",
-     "rawValue": "[[\"blue\"], [\"S\", \"M\"]]"
-    }
-   ],
-   "expectedRaw": "[[\"blue\"]]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "keys",
-     "type": "String[]",
-     "rawValue": "[\"region\", \"tier\", \"free\"]"
-    },
-    {
-     "name": "values",
-     "type": "String[][]",
-     "rawValue": "[[\"free\", \"pro\"], [\"us\"], [\"free\", \"pro\"], [\"light\", \"dark\"]]"
-    }
-   ],
-   "expectedRaw": "[[\"free\", \"us\", \"free\"], [\"free\", \"us\", \"pro\"], [\"pro\", \"us\", \"free\"], [\"pro\", \"us\", \"pro\"]]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "keys",
-     "type": "String[]",
-     "rawValue": "[]"
-    },
-    {
-     "name": "values",
-     "type": "String[][]",
-     "rawValue": "[[\"bc\", \"dog\", \"yz\"]]"
-    }
-   ],
-   "expectedRaw": "[[]]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "keys",
-     "type": "String[]",
-     "rawValue": "[\"x\"]"
-    },
-    {
-     "name": "values",
-     "type": "String[][]",
-     "rawValue": "[[], [\"0\"], [\"0\", \"red\", \"1\", \"0\", \"abc\", \"red\"]]"
-    }
-   ],
-   "expectedRaw": "[]"
-  },
   {
    "inputs": [
     {
@@ -84,15 +24,75 @@
     {
      "name": "keys",
      "type": "String[]",
-     "rawValue": "[\"region\", \"tier\", \"region\"]"
+     "rawValue": "[\"size\", \"color\"]"
     },
     {
      "name": "values",
      "type": "String[][]",
-     "rawValue": "[[\"us\"], [\"free\", \"pro\"], [\"pro\", \"light\", \"pro\", \"pro\"]]"
+     "rawValue": "[[\"S\"], [\"S\"]]"
     }
    ],
-   "expectedRaw": "[[\"us\", \"free\", \"pro\"], [\"us\", \"free\", \"light\"], [\"us\", \"free\", \"pro\"], [\"us\", \"free\", \"pro\"], [\"us\", \"pro\", \"pro\"], [\"us\", \"pro\", \"light\"], [\"us\", \"pro\", \"pro\"], [\"us\", \"pro\", \"pro\"]]"
+   "expectedRaw": "[[\"S\", \"S\"]]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "keys",
+     "type": "String[]",
+     "rawValue": "[\"color\", \"dccd\"]"
+    },
+    {
+     "name": "values",
+     "type": "String[][]",
+     "rawValue": "[[\"adCaC\", \"blue\", \"blue\"], [\"S\", \"AcCcd\"]]"
+    }
+   ],
+   "expectedRaw": "[[\"adCaC\", \"S\"], [\"adCaC\", \"AcCcd\"], [\"blue\", \"S\"], [\"blue\", \"AcCcd\"], [\"blue\", \"S\"], [\"blue\", \"AcCcd\"]]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "keys",
+     "type": "String[]",
+     "rawValue": "[\"c\"]"
+    },
+    {
+     "name": "values",
+     "type": "String[][]",
+     "rawValue": "[[\"edeAB\", \"M\"]]"
+    }
+   ],
+   "expectedRaw": "[[\"edeAB\"], [\"M\"]]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "keys",
+     "type": "String[]",
+     "rawValue": "[\"color\", \"bde\"]"
+    },
+    {
+     "name": "values",
+     "type": "String[][]",
+     "rawValue": "[[\"red\", \"blue\"], [\"S\", \"M\"]]"
+    }
+   ],
+   "expectedRaw": "[[\"red\", \"S\"], [\"red\", \"M\"], [\"blue\", \"S\"], [\"blue\", \"M\"]]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "keys",
+     "type": "String[]",
+     "rawValue": "[\"cc\", \"free\", \"mode\"]"
+    },
+    {
+     "name": "values",
+     "type": "String[][]",
+     "rawValue": "[[\"dAAC\", \"dark\"], [\"free\", \"pro\"], [\"light\", \"dark\"]]"
+    }
+   ],
+   "expectedRaw": "[[\"dAAC\", \"free\", \"light\"], [\"dAAC\", \"free\", \"dark\"], [\"dAAC\", \"pro\", \"light\"], [\"dAAC\", \"pro\", \"dark\"], [\"dark\", \"free\", \"light\"], [\"dark\", \"free\", \"dark\"], [\"dark\", \"pro\", \"light\"], [\"dark\", \"pro\", \"dark\"]]"
   }
  ]
 }

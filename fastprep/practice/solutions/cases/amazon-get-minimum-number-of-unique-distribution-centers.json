@@ -1,7 +1,7 @@
 {
  "problemId": "amazon-get-minimum-number-of-unique-distribution-centers",
- "generatedAt": "2026-11-10T15:26:05",
- "from": "reference solution, verified 2026-11-10T15:25:39",
+ "generatedAt": "2026-11-30T22:35:22",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,67 +9,67 @@
     {
      "name": "n",
      "type": "int",
-     "rawValue": "6"
+     "rawValue": "4"
     },
     {
      "name": "dailyTrend",
      "type": "int[]",
-     "rawValue": "[20, 30, 15, 10]"
+     "rawValue": "[20, 19, 15, 10]"
     }
    ],
-   "expectedRaw": "3"
+   "expectedRaw": "4"
   },
   {
    "inputs": [
     {
      "name": "n",
      "type": "int",
-     "rawValue": "10"
+     "rawValue": "1"
     },
     {
      "name": "dailyTrend",
      "type": "int[]",
-     "rawValue": "[10, 20, 30, 30, 10]"
+     "rawValue": "[16]"
     }
    ],
-   "expectedRaw": "3"
+   "expectedRaw": "1"
   },
   {
    "inputs": [
     {
      "name": "n",
      "type": "int",
-     "rawValue": "8"
+     "rawValue": "3"
     },
     {
      "name": "dailyTrend",
      "type": "int[]",
-     "rawValue": "[10, 10, 20, 30, 15, 10]"
+     "rawValue": "[18, 1, 14]"
     }
    ],
-   "expectedRaw": "3"
+   "expectedRaw": "2"
   },
   {
    "inputs": [
     {
      "name": "n",
      "type": "int",
-     "rawValue": "0"
+     "rawValue": "1"
     },
     {
      "name": "dailyTrend",
      "type": "int[]",
-     "rawValue": "[20, 30, 15, 10]"
+     "rawValue": "[15]"
     }
    ],
-   "expectedRaw": "3"
+   "expectedRaw": "1"
   },
   {
    "inputs": [
     {
      "name": "n",
      "type": "int",
-     "rawValue": "0"
+     "rawValue": "4"
     },
     {
      "name": "dailyTrend",
@@ -89,7 +89,7 @@
     {
      "name": "dailyTrend",
      "type": "int[]",
-     "rawValue": "[30, 10, 20, 10]"
+     "rawValue": "[8, 11]"
     }
    ],
    "expectedRaw": "2"

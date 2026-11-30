@@ -1,20 +1,20 @@
 {
  "problemId": "get-discount-pairs",
- "generatedAt": "2026-09-18T23:33:40",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 3,
+ "generatedAt": "2026-11-30T22:35:39",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 0,
  "cases": [
   {
    "inputs": [
     {
      "name": "x",
      "type": "int",
-     "rawValue": "61"
+     "rawValue": "7"
     },
     {
      "name": "prices",
      "type": "int[]",
-     "rawValue": "[25, 85, 29, 35]"
+     "rawValue": "[25, 19, 29, 35]"
     }
    ],
    "expectedRaw": "0"
@@ -24,12 +24,27 @@
     {
      "name": "x",
      "type": "int",
-     "rawValue": "35"
+     "rawValue": "3"
     },
     {
      "name": "prices",
      "type": "int[]",
-     "rawValue": "[31, 25, 85, 85, 35]"
+     "rawValue": "[11, 13, 2, 9]"
+    }
+   ],
+   "expectedRaw": "2"
+  },
+  {
+   "inputs": [
+    {
+     "name": "x",
+     "type": "int",
+     "rawValue": "25"
+    },
+    {
+     "name": "prices",
+     "type": "int[]",
+     "rawValue": "[31, 7, 25, 85, 29, 35]"
     }
    ],
    "expectedRaw": "0"
@@ -39,12 +54,12 @@
     {
      "name": "x",
      "type": "int",
-     "rawValue": "63"
+     "rawValue": "4"
     },
     {
      "name": "prices",
      "type": "int[]",
-     "rawValue": "[31, 35, 25, 85, 29, 35]"
+     "rawValue": "[4, 5]"
     }
    ],
    "expectedRaw": "0"
@@ -54,45 +69,30 @@
     {
      "name": "x",
      "type": "int",
-     "rawValue": "57"
+     "rawValue": "1"
     },
     {
      "name": "prices",
      "type": "int[]",
-     "rawValue": "[85, 35, 25, 31]"
+     "rawValue": "[31, 2, 5, 35]"
     }
    ],
-   "expectedRaw": "0"
+   "expectedRaw": "6"
   },
   {
    "inputs": [
     {
      "name": "x",
      "type": "int",
-     "rawValue": "-60"
+     "rawValue": "3"
     },
     {
      "name": "prices",
      "type": "int[]",
-     "rawValue": "[31, 25, 36, 29, 25, 85]"
+     "rawValue": "[31, 25, 85, 29, 35]"
     }
    ],
-   "expectedRaw": "1"
-  },
-  {
-   "inputs": [
-    {
-     "name": "x",
-     "type": "int",
-     "rawValue": "60"
-    },
-    {
-     "name": "prices",
-     "type": "int[]",
-     "rawValue": "[25, 25, 35, 34, 85, 29]"
-    }
-   ],
-   "expectedRaw": "3"
+   "expectedRaw": "6"
   }
  ]
 }

@@ -1,8 +1,8 @@
 {
  "problemId": "openai-count-friend-circles",
- "generatedAt": "2026-09-18T23:33:52",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 5,
+ "generatedAt": "2026-11-30T22:35:54",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 4,
  "cases": [
   {
    "inputs": [
@@ -19,17 +19,7 @@
     {
      "name": "isConnected",
      "type": "int[][]",
-     "rawValue": "[]"
-    }
-   ],
-   "expectedRaw": "0"
-  },
-  {
-   "inputs": [
-    {
-     "name": "isConnected",
-     "type": "int[][]",
-     "rawValue": "[[0, 0, 1], [1, 1, 0], [1, 1, 0]]"
+     "rawValue": "[[0, 0, 1], [0, 1, 0]]"
     }
    ],
    "expectedRaw": "2"
@@ -39,7 +29,7 @@
     {
      "name": "isConnected",
      "type": "int[][]",
-     "rawValue": "[[2, -1]]"
+     "rawValue": "[[1, 1, 0], [1, 1, 0]]"
     }
    ],
    "expectedRaw": "1"
@@ -59,10 +49,20 @@
     {
      "name": "isConnected",
      "type": "int[][]",
-     "rawValue": "[[0, 1, 0], [0, 0, 1], [0, 0, 1]]"
+     "rawValue": "[[1, 1, 0]]"
     }
    ],
    "expectedRaw": "1"
+  },
+  {
+   "inputs": [
+    {
+     "name": "isConnected",
+     "type": "int[][]",
+     "rawValue": "[[1, 0, 0], [0, 0, 1]]"
+    }
+   ],
+   "expectedRaw": "2"
   }
  ]
 }

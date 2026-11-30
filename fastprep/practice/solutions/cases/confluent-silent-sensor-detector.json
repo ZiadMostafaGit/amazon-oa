@@ -1,7 +1,7 @@
 {
  "problemId": "confluent-silent-sensor-detector",
- "generatedAt": "2026-11-10T17:22:21",
- "from": "reference solution, verified 2026-11-10T17:21:53",
+ "generatedAt": "2026-11-30T22:35:35",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,12 +9,12 @@
     {
      "name": "pingTimestamps",
      "type": "int[]",
-     "rawValue": "[300, 300]"
+     "rawValue": "[14, 300]"
     },
     {
      "name": "queryTime",
      "type": "int",
-     "rawValue": "1"
+     "rawValue": "2"
     }
    ],
    "expectedRaw": "true"
@@ -24,7 +24,7 @@
     {
      "name": "pingTimestamps",
      "type": "int[]",
-     "rawValue": "[99, 100, 0]"
+     "rawValue": "[2, 10, 15]"
     },
     {
      "name": "queryTime",
@@ -39,12 +39,12 @@
     {
      "name": "pingTimestamps",
      "type": "int[]",
-     "rawValue": "[20, 400]"
+     "rawValue": "[13]"
     },
     {
      "name": "queryTime",
      "type": "int",
-     "rawValue": "0"
+     "rawValue": "1"
     }
    ],
    "expectedRaw": "false"
@@ -69,12 +69,12 @@
     {
      "name": "pingTimestamps",
      "type": "int[]",
-     "rawValue": "[-3, -1, -2]"
+     "rawValue": "[2, 7, 9]"
     },
     {
      "name": "queryTime",
      "type": "int",
-     "rawValue": "-2"
+     "rawValue": "2"
     }
    ],
    "expectedRaw": "false"
@@ -84,12 +84,12 @@
     {
      "name": "pingTimestamps",
      "type": "int[]",
-     "rawValue": "[3]"
+     "rawValue": "[6, 9, 20]"
     },
     {
      "name": "queryTime",
      "type": "int",
-     "rawValue": "-2"
+     "rawValue": "2"
     }
    ],
    "expectedRaw": "false"

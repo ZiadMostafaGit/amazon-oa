@@ -1,15 +1,35 @@
 {
  "problemId": "pinterest-optimal-account-balancing",
- "generatedAt": "2026-09-18T23:33:54",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 9,
+ "generatedAt": "2026-11-30T22:35:56",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 5,
  "cases": [
   {
    "inputs": [
     {
      "name": "transactions",
      "type": "int[][]",
-     "rawValue": "[[1, 2, 5], [2, 0, 5], [1, 2, 5], [0, 1, 10]]"
+     "rawValue": "[[11, 1, 10], [5, 0, 1], [1, 2, 5], [2, 0, 5], [0, 1, 10]]"
+    }
+   ],
+   "expectedRaw": "3"
+  },
+  {
+   "inputs": [
+    {
+     "name": "transactions",
+     "type": "int[][]",
+     "rawValue": "[[0, 3, 9], [0, 1, 10], [2, 0, 5], [0, 1, 10], [0, 1, 10]]"
+    }
+   ],
+   "expectedRaw": "3"
+  },
+  {
+   "inputs": [
+    {
+     "name": "transactions",
+     "type": "int[][]",
+     "rawValue": "[[12, 0, 5]]"
     }
    ],
    "expectedRaw": "1"
@@ -19,7 +39,7 @@
     {
      "name": "transactions",
      "type": "int[][]",
-     "rawValue": "[[0, 1, 10], [0, 1, 10]]"
+     "rawValue": "[[1, 0, 1], [0, 1, 10], [1, 2, 5], [2, 0, 5]]"
     }
    ],
    "expectedRaw": "1"
@@ -29,17 +49,7 @@
     {
      "name": "transactions",
      "type": "int[][]",
-     "rawValue": "[]"
-    }
-   ],
-   "expectedRaw": "0"
-  },
-  {
-   "inputs": [
-    {
-     "name": "transactions",
-     "type": "int[][]",
-     "rawValue": "[[2, 0, 5], [2, 0, 5]]"
+     "rawValue": "[[2, 0, 5], [0, 1, 10], [1, 2, 5]]"
     }
    ],
    "expectedRaw": "1"
@@ -49,20 +59,10 @@
     {
      "name": "transactions",
      "type": "int[][]",
-     "rawValue": "[[2, -3, 5]]"
+     "rawValue": "[[0, 10, 5], [11, 4, 3]]"
     }
    ],
-   "expectedRaw": "1"
-  },
-  {
-   "inputs": [
-    {
-     "name": "transactions",
-     "type": "int[][]",
-     "rawValue": "[[1, 0, 1], [2, 0, 5], [10, 1, 0], [1, 2, 5]]"
-    }
-   ],
-   "expectedRaw": "1"
+   "expectedRaw": "2"
   }
  ]
 }

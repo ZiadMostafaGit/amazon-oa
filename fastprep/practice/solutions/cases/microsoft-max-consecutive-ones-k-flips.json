@@ -1,7 +1,7 @@
 {
  "problemId": "microsoft-max-consecutive-ones-k-flips",
- "generatedAt": "2026-11-30T01:14:49",
- "from": "reference solution, verified 2026-11-30T01:14:03",
+ "generatedAt": "2026-11-30T22:35:51",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,7 +9,22 @@
     {
      "name": "nums",
      "type": "int[]",
-     "rawValue": "[1, 1, 0, 0, 1, 1, 1, 0]"
+     "rawValue": "[1, 1, 1, 0, 1, 0, 0, 0]"
+    },
+    {
+     "name": "k",
+     "type": "int",
+     "rawValue": "8"
+    }
+   ],
+   "expectedRaw": "8"
+  },
+  {
+   "inputs": [
+    {
+     "name": "nums",
+     "type": "int[]",
+     "rawValue": "[1, 1, 0, 0, 1, 0, 1, 1, 1, 0, 1, 0]"
     },
     {
      "name": "k",
@@ -24,7 +39,22 @@
     {
      "name": "nums",
      "type": "int[]",
-     "rawValue": "[0, 0, 1, 0, 1, 0, 0, 0, 0]"
+     "rawValue": "[1, 0, 1, 1, 1, 0, 1, 1, 1]"
+    },
+    {
+     "name": "k",
+     "type": "int",
+     "rawValue": "0"
+    }
+   ],
+   "expectedRaw": "3"
+  },
+  {
+   "inputs": [
+    {
+     "name": "nums",
+     "type": "int[]",
+     "rawValue": "[1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 0]"
     },
     {
      "name": "k",
@@ -32,14 +62,29 @@
      "rawValue": "3"
     }
    ],
-   "expectedRaw": "5"
+   "expectedRaw": "10"
   },
   {
    "inputs": [
     {
      "name": "nums",
      "type": "int[]",
-     "rawValue": "[1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 1, 1]"
+     "rawValue": "[1, 0, 1, 0, 1, 0, 1, 1, 0, 1]"
+    },
+    {
+     "name": "k",
+     "type": "int",
+     "rawValue": "7"
+    }
+   ],
+   "expectedRaw": "10"
+  },
+  {
+   "inputs": [
+    {
+     "name": "nums",
+     "type": "int[]",
+     "rawValue": "[1, 0]"
     },
     {
      "name": "k",
@@ -47,52 +92,7 @@
      "rawValue": "0"
     }
    ],
-   "expectedRaw": "3"
-  },
-  {
-   "inputs": [
-    {
-     "name": "nums",
-     "type": "int[]",
-     "rawValue": "[-5, -4, 7, 4, -5]"
-    },
-    {
-     "name": "k",
-     "type": "int",
-     "rawValue": "4"
-    }
-   ],
-   "expectedRaw": "5"
-  },
-  {
-   "inputs": [
-    {
-     "name": "nums",
-     "type": "int[]",
-     "rawValue": "[1]"
-    },
-    {
-     "name": "k",
-     "type": "int",
-     "rawValue": "2"
-    }
-   ],
    "expectedRaw": "1"
-  },
-  {
-   "inputs": [
-    {
-     "name": "nums",
-     "type": "int[]",
-     "rawValue": "[1, 1, 1, 0, 0, 0, 1, 1, 1, 1]"
-    },
-    {
-     "name": "k",
-     "type": "int",
-     "rawValue": "2"
-    }
-   ],
-   "expectedRaw": "6"
   }
  ]
 }

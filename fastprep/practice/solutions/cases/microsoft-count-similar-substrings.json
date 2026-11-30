@@ -1,7 +1,7 @@
 {
  "problemId": "microsoft-count-similar-substrings",
- "generatedAt": "2026-09-18T23:33:50",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:51",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -14,37 +14,7 @@
     {
      "name": "text",
      "type": "String",
-     "rawValue": "\"monomon\""
-    }
-   ],
-   "expectedRaw": "1"
-  },
-  {
-   "inputs": [
-    {
-     "name": "key",
-     "type": "String",
-     "rawValue": "\"moon\""
-    },
-    {
-     "name": "text",
-     "type": "String",
-     "rawValue": "\"moon\""
-    }
-   ],
-   "expectedRaw": "1"
-  },
-  {
-   "inputs": [
-    {
-     "name": "key",
-     "type": "String",
-     "rawValue": "\"10\""
-    },
-    {
-     "name": "text",
-     "type": "String",
-     "rawValue": "\"blue\""
+     "rawValue": "\"eaedb\""
     }
    ],
    "expectedRaw": "0"
@@ -54,7 +24,22 @@
     {
      "name": "key",
      "type": "String",
-     "rawValue": "\"monomon\""
+     "rawValue": "\"b\""
+    },
+    {
+     "name": "text",
+     "type": "String",
+     "rawValue": "\"abc\""
+    }
+   ],
+   "expectedRaw": "1"
+  },
+  {
+   "inputs": [
+    {
+     "name": "key",
+     "type": "String",
+     "rawValue": "\"bdebeb\""
     },
     {
      "name": "text",
@@ -69,30 +54,45 @@
     {
      "name": "key",
      "type": "String",
-     "rawValue": "\"aaa\""
+     "rawValue": "\"b\""
     },
     {
      "name": "text",
      "type": "String",
-     "rawValue": "\"aaa\""
+     "rawValue": "\"dada\""
     }
    ],
-   "expectedRaw": "1"
+   "expectedRaw": "0"
   },
   {
    "inputs": [
     {
      "name": "key",
      "type": "String",
-     "rawValue": "\"aaaa\""
+     "rawValue": "\"adcbe\""
     },
     {
      "name": "text",
      "type": "String",
-     "rawValue": "\"aaaa\""
+     "rawValue": "\"babd\""
     }
    ],
-   "expectedRaw": "1"
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "key",
+     "type": "String",
+     "rawValue": "\"bcda\""
+    },
+    {
+     "name": "text",
+     "type": "String",
+     "rawValue": "\"eb\""
+    }
+   ],
+   "expectedRaw": "0"
   }
  ]
 }

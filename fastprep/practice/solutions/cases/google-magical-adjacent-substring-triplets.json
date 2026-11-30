@@ -1,7 +1,7 @@
 {
  "problemId": "google-magical-adjacent-substring-triplets",
- "generatedAt": "2026-09-18T23:33:42",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:41",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,17 +9,7 @@
     {
      "name": "text",
      "type": "String",
-     "rawValue": "\"aaa\""
-    }
-   ],
-   "expectedRaw": "4"
-  },
-  {
-   "inputs": [
-    {
-     "name": "text",
-     "type": "String",
-     "rawValue": "\"a\""
+     "rawValue": "\"eaedb\""
     }
    ],
    "expectedRaw": "0"
@@ -29,7 +19,17 @@
     {
      "name": "text",
      "type": "String",
-     "rawValue": "\"1\""
+     "rawValue": "\"abbc\""
+    }
+   ],
+   "expectedRaw": "1"
+  },
+  {
+   "inputs": [
+    {
+     "name": "text",
+     "type": "String",
+     "rawValue": "\"b\""
     }
    ],
    "expectedRaw": "0"
@@ -39,7 +39,7 @@
     {
      "name": "text",
      "type": "String",
-     "rawValue": "\"dog\""
+     "rawValue": "\"becaea\""
     }
    ],
    "expectedRaw": "0"
@@ -49,20 +49,20 @@
     {
      "name": "text",
      "type": "String",
-     "rawValue": "\"blue\""
+     "rawValue": "\"bb\""
     }
    ],
-   "expectedRaw": "0"
+   "expectedRaw": "1"
   },
   {
    "inputs": [
     {
      "name": "text",
      "type": "String",
-     "rawValue": "\"abc\""
+     "rawValue": "\"abbaba\""
     }
    ],
-   "expectedRaw": "0"
+   "expectedRaw": "9"
   }
  ]
 }

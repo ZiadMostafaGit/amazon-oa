@@ -1,25 +1,25 @@
 {
  "problemId": "uber-find-file-paths-in-directory-tree",
- "generatedAt": "2026-09-18T23:34:00",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:36:04",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 5,
  "cases": [
   {
    "inputs": [
     {
      "name": "directoryPaths",
      "type": "String[]",
-     "rawValue": "[\"/tmp\", \"/tmp\"]"
+     "rawValue": "[\"d\", \"dac\", \"adbce\", \"d\", \"bedac\"]"
     },
     {
      "name": "filePaths",
      "type": "String[]",
-     "rawValue": "[\"/home/docs/report.txt\", \"/home/phot.jpg\", \"/home/photo.jpg\", \"/tmp/report.txt\"]"
+     "rawValue": "[\"/b\", \"ebe/\"]"
     },
     {
      "name": "targetName",
      "type": "String",
-     "rawValue": "\"/home/docs\""
+     "rawValue": "\"aa\""
     }
    ],
    "expectedRaw": "[]"
@@ -29,17 +29,17 @@
     {
      "name": "directoryPaths",
      "type": "String[]",
-     "rawValue": "[\"ab\", \"0\"]"
+     "rawValue": "[\"dad/ab\", \"ead\", \"bed\", \"a/\"]"
     },
     {
      "name": "filePaths",
      "type": "String[]",
-     "rawValue": "[\"blue\", \"1\", \"ab\", \"cat\"]"
+     "rawValue": "[\"ced.\", \"c/\"]"
     },
     {
      "name": "targetName",
      "type": "String",
-     "rawValue": "\"x\""
+     "rawValue": "\"ab..\""
     }
    ],
    "expectedRaw": "[]"
@@ -49,60 +49,20 @@
     {
      "name": "directoryPaths",
      "type": "String[]",
-     "rawValue": "[\"/a/b\", \"/a/b\"]"
+     "rawValue": "[\"/\", \"e\"]"
     },
     {
      "name": "filePaths",
      "type": "String[]",
-     "rawValue": "[\"/a//b/readme.md\"]"
+     "rawValue": "[\"e\", \"c\"]"
     },
     {
      "name": "targetName",
      "type": "String",
-     "rawValue": "\"missing.md\""
+     "rawValue": "\"d\""
     }
    ],
    "expectedRaw": "[]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "directoryPaths",
-     "type": "String[]",
-     "rawValue": "[\"/home\", \"/tmp\"]"
-    },
-    {
-     "name": "filePaths",
-     "type": "String[]",
-     "rawValue": "[\"/home/photo.jpg\", \"/home/docs/report.txt\", \"/tmp/report.txt\"]"
-    },
-    {
-     "name": "targetName",
-     "type": "String",
-     "rawValue": "\"/home/docs\""
-    }
-   ],
-   "expectedRaw": "[]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "directoryPaths",
-     "type": "String[]",
-     "rawValue": "[\"/home\", \"/tmp\", \"/home/docs\"]"
-    },
-    {
-     "name": "filePaths",
-     "type": "String[]",
-     "rawValue": "[\"/home/docs/report.txt\", \"/tmp/report.txt\", \"/home/photo.jpg\"]"
-    },
-    {
-     "name": "targetName",
-     "type": "String",
-     "rawValue": "\"report.txt\""
-    }
-   ],
-   "expectedRaw": "[\"/home/docs/report.txt\", \"/tmp/report.txt\"]"
   },
   {
    "inputs": [
@@ -114,12 +74,52 @@
     {
      "name": "filePaths",
      "type": "String[]",
-     "rawValue": "[\"/tmp/report.txt\", \"report.txt\"]"
+     "rawValue": "[\"cbca\", \"/e.e//\", \"/home/photo.jpg\"]"
     },
     {
      "name": "targetName",
      "type": "String",
-     "rawValue": "\"/home/docs\""
+     "rawValue": "\"report.txt\""
+    }
+   ],
+   "expectedRaw": "[]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "directoryPaths",
+     "type": "String[]",
+     "rawValue": "[\"baec/\", \"bedbc/\", \"/ddee/e\", \"/ecb/aa\", \"caeaadc\"]"
+    },
+    {
+     "name": "filePaths",
+     "type": "String[]",
+     "rawValue": "[\"//eec\", \".a\", \".dd.bcd\"]"
+    },
+    {
+     "name": "targetName",
+     "type": "String",
+     "rawValue": "\"bbd\""
+    }
+   ],
+   "expectedRaw": "[]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "directoryPaths",
+     "type": "String[]",
+     "rawValue": "[\"bde/\", \"/bae\", \"de\", \"a\"]"
+    },
+    {
+     "name": "filePaths",
+     "type": "String[]",
+     "rawValue": "[\"ac//\", \"e\", \"/ae\"]"
+    },
+    {
+     "name": "targetName",
+     "type": "String",
+     "rawValue": "\"dcb\""
     }
    ],
    "expectedRaw": "[]"

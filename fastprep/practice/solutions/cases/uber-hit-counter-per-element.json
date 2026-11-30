@@ -1,55 +1,15 @@
 {
  "problemId": "uber-hit-counter-per-element",
- "generatedAt": "2026-09-18T23:34:00",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:36:05",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 16,
  "cases": [
   {
    "inputs": [
     {
      "name": "commands",
      "type": "String[]",
-     "rawValue": "[\"HIT a 2\", \"GET a 2\", \"GET b 2\"]"
-    }
-   ],
-   "expectedRaw": "[1, 0]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "commands",
-     "type": "String[]",
-     "rawValue": "[\"GET a 2\", \"TOTAL 2\", \"HIT a 2\", \"GET b 2\", \"HIT a 1\", \"TOTAL 2\", \"HIT b 2\"]"
-    }
-   ],
-   "expectedRaw": "[0, 0, 0, 2]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "commands",
-     "type": "String[]",
-     "rawValue": "[\"HIT a 2\", \"HIT b 300\", \"GET a 301\", \"GET b 301\", \"TOTAL 301\"]"
-    }
-   ],
-   "expectedRaw": "[1, 1, 2]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "commands",
-     "type": "String[]",
-     "rawValue": "[\"HIT a 1\", \"HIT a 2\", \"GET b 301\", \"GET a 301\", \"HIT a 2\"]"
-    }
-   ],
-   "expectedRaw": "[0, 1]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "commands",
-     "type": "String[]",
-     "rawValue": "[\"HIT b 2\", \"HIT a 2\", \"GET a 2\", \"GET b 2\", \"GET b 2\"]"
+     "rawValue": "[\"HIT a 1\", \"TOTAL 2\", \"GET a 2\", \"HIT b 2\", \"HIT a 2\", \"HIT a 1\", \"GET b 2\"]"
     }
    ],
    "expectedRaw": "[1, 1, 1]"
@@ -59,10 +19,50 @@
     {
      "name": "commands",
      "type": "String[]",
-     "rawValue": "[\"HIT a 1\", \"HIT a 2\", \"HIT b 300\", \"GET a 301\", \"GET b 301\", \"GET a 301\"]"
+     "rawValue": "[\"HIT a 1\", \"HIT b 2\", \"HIT a 2\", \"GET a 2\", \"TOTAL 2\", \"GET b 2\", \"TOTAL 2\"]"
+    }
+   ],
+   "expectedRaw": "[2, 3, 1, 3]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "commands",
+     "type": "String[]",
+     "rawValue": "[\"HIT a 1\", \"HIT a 2\", \"HIT b 300\", \"GET a 301\", \"GET b 301\", \"GET b 301\"]"
     }
    ],
    "expectedRaw": "[1, 1, 1]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "commands",
+     "type": "String[]",
+     "rawValue": "[\"HIT a 1\", \"HIT a 2\", \"HIT b 300\", \"HIT a 2\", \"GET b 301\", \"TOTAL 301\"]"
+    }
+   ],
+   "expectedRaw": "[1, 3]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "commands",
+     "type": "String[]",
+     "rawValue": "[\"GET b 2\", \"HIT b 2\", \"HIT a 2\", \"GET a 2\", \"GET b 2\", \"TOTAL 2\", \"GET b 2\"]"
+    }
+   ],
+   "expectedRaw": "[0, 1, 1, 2, 1]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "commands",
+     "type": "String[]",
+     "rawValue": "[\"HIT b 300\", \"GET b 301\", \"TOTAL 301\"]"
+    }
+   ],
+   "expectedRaw": "[1, 1]"
   }
  ]
 }

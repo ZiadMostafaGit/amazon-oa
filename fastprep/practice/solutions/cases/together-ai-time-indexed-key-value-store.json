@@ -1,15 +1,15 @@
 {
  "problemId": "together-ai-time-indexed-key-value-store",
- "generatedAt": "2026-09-18T23:33:59",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 3,
+ "generatedAt": "2026-11-30T22:36:04",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 22,
  "cases": [
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"GET\", \"model\", \"7\"]]"
+     "rawValue": "[[\"311d\", \"model\", \"7\"]]"
     }
    ],
    "expectedRaw": "[\"\"]"
@@ -19,37 +19,7 @@
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"SET\", \"a\", \"3\", \"new\"], [\"GET\", \"a\", \"3\"], [\"SET\", \"a\", \"3\", \"new\"], [\"SET\", \"a\", \"3\", \"old\"]]"
-    }
-   ],
-   "expectedRaw": "[\"new\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "operations",
-     "type": "String[][]",
-     "rawValue": "[]"
-    }
-   ],
-   "expectedRaw": "[]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "operations",
-     "type": "String[][]",
-     "rawValue": "[[\"SET\", \"k\", \"10\", \"late\"], [\"SET\", \"k\", \"2\", \"early\"]]"
-    }
-   ],
-   "expectedRaw": "[]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "operations",
-     "type": "String[][]",
-     "rawValue": "[[\"SET\", \"k\", \"10\", \"late\"], [\"GET\", \"k\", \"5\"], [\"GET\", \"missing\", \"99\"]]"
+     "rawValue": "[[\"GET\", \"missing\", \"99\"], [\"SET\", \"k\", \"10\", \"late\"], [\"GET\", \"k\", \"5\"]]"
     }
    ],
    "expectedRaw": "[\"\", \"\"]"
@@ -59,10 +29,40 @@
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"SET\", \"model\", \"4\", \"v1\"], [\"GET\", \"9\", \"7\"], [\"GET\", \"model\", \"9\"]]"
+     "rawValue": "[[\"SET\", \"a\", \"3\", \"old\"], [\"GET\", \"a\", \"3\"]]"
     }
    ],
-   "expectedRaw": "[\"\", \"v1\"]"
+   "expectedRaw": "[\"old\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[][]",
+     "rawValue": "[[\"SET\", \"a\", \"3\", \"ec\"]]"
+    }
+   ],
+   "expectedRaw": "[]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[][]",
+     "rawValue": "[[\"model\", \"GET\", \"7\"], [\"SET\", \"model\", \"9\", \"v2\"], [\"GET\", \"model\", \"9\"], [\"SET\", \"model\", \"4\", \"v1\"]]"
+    }
+   ],
+   "expectedRaw": "[\"\", \"v2\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[][]",
+     "rawValue": "[[\"bd\", \"model\", \"9\"], [\"c\", \"model\", \"4\", \"v1\"], [\"GET\", \"model\", \"7\"], [\"SET\", \"c02\", \"9\", \"v2\"]]"
+    }
+   ],
+   "expectedRaw": "[\"\", \"\", \"\"]"
   }
  ]
 }

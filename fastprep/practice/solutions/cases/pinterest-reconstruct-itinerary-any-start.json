@@ -1,8 +1,8 @@
 {
  "problemId": "pinterest-reconstruct-itinerary-any-start",
- "generatedAt": "2026-09-18T23:33:54",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 2,
+ "generatedAt": "2026-11-30T22:35:56",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 8,
  "cases": [
   {
    "inputs": [
@@ -19,50 +19,50 @@
     {
      "name": "tickets",
      "type": "String[][]",
-     "rawValue": "[[\"A\", \"B\"], [\"A\", \"B\"]]"
+     "rawValue": "[[\"A\", \"B\"], [\"A\", \"C\"]]"
     }
    ],
-   "expectedRaw": "[\"A\", \"B\", \"B\"]"
+   "expectedRaw": "[\"A\", \"C\", \"B\"]"
   },
   {
    "inputs": [
     {
      "name": "tickets",
      "type": "String[][]",
-     "rawValue": "[[\"ATL\", \"LAX\"]]"
+     "rawValue": "[[\"A\", \"B\"], [\"B\", \"B\"], [\"B\", \"A\"]]"
     }
    ],
-   "expectedRaw": "[\"ATL\", \"LAX\"]"
+   "expectedRaw": "[\"A\", \"B\", \"B\", \"A\"]"
   },
   {
    "inputs": [
     {
      "name": "tickets",
      "type": "String[][]",
-     "rawValue": "[[\"SFO\", \"ATL\"]]"
+     "rawValue": "[[\"A\", \"C\"], [\"B\", \"A\"], [\"B\", \"A\"]]"
     }
    ],
-   "expectedRaw": "[\"SFO\", \"ATL\"]"
+   "expectedRaw": "[\"A\", \"C\"]"
   },
   {
    "inputs": [
     {
      "name": "tickets",
      "type": "String[][]",
-     "rawValue": "[[\"ATL\", \"LAX\"], [\"SFO\", \"ATL\"]]"
+     "rawValue": "[[\"C\", \"B\"]]"
     }
    ],
-   "expectedRaw": "[\"SFO\", \"ATL\", \"LAX\"]"
+   "expectedRaw": "[\"C\", \"B\"]"
   },
   {
    "inputs": [
     {
      "name": "tickets",
      "type": "String[][]",
-     "rawValue": "[[\"A\", \"B\"], [\"B\", \"A\"], [\"B\", \"A\"]]"
+     "rawValue": "[[\"B\", \"C\"], [\"LAX\", \"SFO\"], [\"C\", \"ATL\"]]"
     }
    ],
-   "expectedRaw": "[\"B\", \"A\", \"B\", \"A\"]"
+   "expectedRaw": "[\"B\", \"C\", \"ATL\"]"
   }
  ]
 }

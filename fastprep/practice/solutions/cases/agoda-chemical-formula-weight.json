@@ -1,8 +1,8 @@
 {
  "problemId": "agoda-chemical-formula-weight",
- "generatedAt": "2026-09-18T23:33:28",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:18",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 18,
  "cases": [
   {
    "inputs": [
@@ -19,47 +19,27 @@
     {
      "name": "weights",
      "type": "int[]",
-     "rawValue": "[12]"
+     "rawValue": "[7]"
     }
    ],
-   "expectedRaw": "12"
+   "expectedRaw": "7"
   },
   {
    "inputs": [
     {
      "name": "formula",
      "type": "String",
-     "rawValue": "\"Na2Cl\""
+     "rawValue": "\"ac33\""
     },
     {
      "name": "elements",
      "type": "String[]",
-     "rawValue": "[\"Na\", \"Cl\"]"
+     "rawValue": "[\"bbbc\", \"ccB\"]"
     },
     {
      "name": "weights",
      "type": "int[]",
-     "rawValue": "[-2, 35]"
-    }
-   ],
-   "expectedRaw": "31"
-  },
-  {
-   "inputs": [
-    {
-     "name": "formula",
-     "type": "String",
-     "rawValue": "\"x\""
-    },
-    {
-     "name": "elements",
-     "type": "String[]",
-     "rawValue": "[]"
-    },
-    {
-     "name": "weights",
-     "type": "int[]",
-     "rawValue": "[2, 4, 6, -5, 1]"
+     "rawValue": "[4, 9]"
     }
    ],
    "expectedRaw": "0"
@@ -69,12 +49,52 @@
     {
      "name": "formula",
      "type": "String",
-     "rawValue": "\"CH4\""
+     "rawValue": "\"33BB\""
     },
     {
      "name": "elements",
      "type": "String[]",
-     "rawValue": "[\"H\", \"H\"]"
+     "rawValue": "[\"Na\", \"Cl\"]"
+    },
+    {
+     "name": "weights",
+     "type": "int[]",
+     "rawValue": "[35, 7]"
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "formula",
+     "type": "String",
+     "rawValue": "\"Cl\""
+    },
+    {
+     "name": "elements",
+     "type": "String[]",
+     "rawValue": "[\"Na\", \"A\"]"
+    },
+    {
+     "name": "weights",
+     "type": "int[]",
+     "rawValue": "[19, 1]"
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "formula",
+     "type": "String",
+     "rawValue": "\"2Ab\""
+    },
+    {
+     "name": "elements",
+     "type": "String[]",
+     "rawValue": "[\"bC\"]"
     },
     {
      "name": "weights",
@@ -82,7 +102,7 @@
      "rawValue": "[1]"
     }
    ],
-   "expectedRaw": "4"
+   "expectedRaw": "0"
   },
   {
    "inputs": [
@@ -94,32 +114,12 @@
     {
      "name": "elements",
      "type": "String[]",
-     "rawValue": "[\"H\"]"
+     "rawValue": "[\"C\", \"C\", \"H\"]"
     },
     {
      "name": "weights",
      "type": "int[]",
-     "rawValue": "[12, 12]"
-    }
-   ],
-   "expectedRaw": "12"
-  },
-  {
-   "inputs": [
-    {
-     "name": "formula",
-     "type": "String",
-     "rawValue": "\"H\""
-    },
-    {
-     "name": "elements",
-     "type": "String[]",
-     "rawValue": "[\"C\", \"H\", \"H\"]"
-    },
-    {
-     "name": "weights",
-     "type": "int[]",
-     "rawValue": "[12, 1, 1]"
+     "rawValue": "[12, 12, 1]"
     }
    ],
    "expectedRaw": "1"

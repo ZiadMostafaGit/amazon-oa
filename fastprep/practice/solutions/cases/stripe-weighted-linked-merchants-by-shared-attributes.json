@@ -1,8 +1,8 @@
 {
  "problemId": "stripe-weighted-linked-merchants-by-shared-attributes",
- "generatedAt": "2026-09-18T23:33:58",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:36:02",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 1,
  "cases": [
   {
    "inputs": [
@@ -29,17 +29,17 @@
     {
      "name": "merchants",
      "type": "String[][]",
-     "rawValue": "[[\"cat\"]]"
+     "rawValue": "[[\"b30\", \"C\", \"Bae\", \"aBdA0\", \"C\"], [\"1C\", \"A\", \"d3\", \"3@\", \"1c02\"], [\"b\", \"c\"], [\"bB2b\", \"e1\", \"B\", \"c0B\"]]"
     },
     {
      "name": "attributeWeights",
      "type": "String[]",
-     "rawValue": "[\"abc\", \"10\", \"red\", \"x\", \"ab\"]"
+     "rawValue": "[\"d\", \"e31c\"]"
     },
     {
      "name": "targetMerchantId",
      "type": "String",
-     "rawValue": "\"0\""
+     "rawValue": "\"2ac\""
     }
    ],
    "expectedRaw": "[]"
@@ -49,17 +49,17 @@
     {
      "name": "merchants",
      "type": "String[][]",
-     "rawValue": "[[\"m4\", \"email\", \"a@x\", \"country\", \"CA\", \"phone\", \"111\"], [\"m3\", \"email\", \"z@x\", \"country\", \"US\", \"phone\", \"111\"], [\"m5\", \"email\", \"z@x\", \"country\", \"CA\"], [\"m2\", \"email\", \"a@x\", \"country\", \"US\", \"phone\", \"999\"], [\"m1\", \"email\", \"a@x\", \"country\", \"US\", \"phone\", \"111\"], [\"m3\", \"email\", \"z@x\", \"country\", \"US\", \"phone\", \"111\"]]"
+     "rawValue": "[[\"A\", \"west\"], [\"Ad@@32\"]]"
     },
     {
      "name": "attributeWeights",
      "type": "String[]",
-     "rawValue": "[\"country|2\", \"a@x\", \"email|5\"]"
+     "rawValue": "[\"1103\"]"
     },
     {
      "name": "targetMerchantId",
      "type": "String",
-     "rawValue": "\"country|2\""
+     "rawValue": "\"dede\""
     }
    ],
    "expectedRaw": "[]"
@@ -69,17 +69,17 @@
     {
      "name": "merchants",
      "type": "String[][]",
-     "rawValue": "[[\"red\", \"abc\", \"dog\", \"blue\", \"abc\", \"a\", \"ab\"]]"
+     "rawValue": "[[\"c\", \"note\", \"same\"], [\"target\", \"email\", \"root@x\", \"note\", \"same\"], [\"c\", \"note\", \"same\"], [\"2\", \"email\", \"root@x\"], [\"a\", \"email\", \"root@x\"], [\"c\", \"note\", \"same\"]]"
     },
     {
      "name": "attributeWeights",
      "type": "String[]",
-     "rawValue": "[]"
+     "rawValue": "[\"email|4\", \"ce\"]"
     },
     {
      "name": "targetMerchantId",
      "type": "String",
-     "rawValue": "\"abc\""
+     "rawValue": "\"d101ab\""
     }
    ],
    "expectedRaw": "[]"
@@ -89,17 +89,17 @@
     {
      "name": "merchants",
      "type": "String[][]",
-     "rawValue": "[[\"note\", \"target\", \"email\", \"root@x\", \"note\", \"same\"], [\"b\", \"email\", \"root@x\"], [\"a\", \"email\", \"root@x\"], [\"c\", \"note\", \"same\"]]"
+     "rawValue": "[[\"A02\", \"d@b\", \"B@ce\", \"AccC\"]]"
     },
     {
      "name": "attributeWeights",
      "type": "String[]",
-     "rawValue": "[\"email|4\", \"email|4\"]"
+     "rawValue": "[\"3c0e\", \"e2\", \"c2|2\", \"b3\"]"
     },
     {
      "name": "targetMerchantId",
      "type": "String",
-     "rawValue": "\"root@x\""
+     "rawValue": "\"23\""
     }
    ],
    "expectedRaw": "[]"
@@ -109,17 +109,17 @@
     {
      "name": "merchants",
      "type": "String[][]",
-     "rawValue": "[[\"target\", \"email\", \"root@x\", \"note\", \"same\"], [\"b\", \"email\", \"root@x\"], [\"a\", \"email\", \"root@x\"], [\"target\", \"email\", \"root@x\", \"note\", \"same\"], [\"c\", \"note\", \"same\"]]"
+     "rawValue": "[[\"23a\"], [\"e2a1A\", \"ecc1\", \"B\", \"a\", \"0d0\"], [\"Ca\", \"d@db\", \"cee2\"]]"
     },
     {
      "name": "attributeWeights",
      "type": "String[]",
-     "rawValue": "[\"target\", \"note|0\"]"
+     "rawValue": "[\"3\", \"3c\", \"3bb\"]"
     },
     {
      "name": "targetMerchantId",
      "type": "String",
-     "rawValue": "\"note|0\""
+     "rawValue": "\"cc\""
     }
    ],
    "expectedRaw": "[]"

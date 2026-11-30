@@ -492,7 +492,9 @@ class Handler(BaseHTTPRequestHandler):
                                  cases[0]["inputs"], out_type,
                                  trials=int(body.get("trials") or 300),
                                  budget=float(body.get("budget") or 6),
-                                 seed=int(body.get("seed") or 1234))
+                                 seed=int(body.get("seed") or 1234),
+                                 examples=[c["inputs"] for c in cases],
+                                 constraints=runner.constraints_text(detail))
         result["inputNames"] = [i.get("name") for i in cases[0]["inputs"]]
         result["inputTypes"] = [i.get("type") for i in cases[0]["inputs"]]
         result["sandbox"] = runner.sandbox_kind()

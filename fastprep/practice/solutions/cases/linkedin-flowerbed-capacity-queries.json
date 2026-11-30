@@ -1,7 +1,7 @@
 {
  "problemId": "linkedin-flowerbed-capacity-queries",
- "generatedAt": "2026-09-18T23:33:48",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:49",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -14,7 +14,7 @@
     {
      "name": "queries",
      "type": "int[]",
-     "rawValue": "[1, 2, 1]"
+     "rawValue": "[1, 1, 2]"
     }
    ],
    "expectedRaw": "[false, false, false]"
@@ -24,57 +24,42 @@
     {
      "name": "flowerbed",
      "type": "int[]",
-     "rawValue": "[-3]"
+     "rawValue": "[0, 1, 0, 0]"
     },
     {
      "name": "queries",
      "type": "int[]",
-     "rawValue": "[5, -3, 4]"
+     "rawValue": "[0, 4, 5, 6]"
     }
    ],
-   "expectedRaw": "[false, true, false]"
+   "expectedRaw": "[true, false, false, false]"
   },
   {
    "inputs": [
     {
      "name": "flowerbed",
      "type": "int[]",
-     "rawValue": "[0]"
+     "rawValue": "[0, 0, 0, 0, 0, 0]"
     },
     {
      "name": "queries",
      "type": "int[]",
-     "rawValue": "[1]"
+     "rawValue": "[1, 1, 4]"
     }
    ],
-   "expectedRaw": "[true]"
+   "expectedRaw": "[true, true, false]"
   },
   {
    "inputs": [
     {
      "name": "flowerbed",
      "type": "int[]",
-     "rawValue": "[1, 0, 0, 0]"
+     "rawValue": "[0, 1, 1, 0, 1, 0]"
     },
     {
      "name": "queries",
      "type": "int[]",
-     "rawValue": "[1]"
-    }
-   ],
-   "expectedRaw": "[true]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "flowerbed",
-     "type": "int[]",
-     "rawValue": "[0, 0, 0, 0]"
-    },
-    {
-     "name": "queries",
-     "type": "int[]",
-     "rawValue": "[1, 4]"
+     "rawValue": "[0, 1]"
     }
    ],
    "expectedRaw": "[true, false]"
@@ -84,15 +69,30 @@
     {
      "name": "flowerbed",
      "type": "int[]",
-     "rawValue": "[0]"
+     "rawValue": "[0, 1, 1]"
     },
     {
      "name": "queries",
      "type": "int[]",
-     "rawValue": "[1, 5]"
+     "rawValue": "[0, 3]"
     }
    ],
    "expectedRaw": "[true, false]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "flowerbed",
+     "type": "int[]",
+     "rawValue": "[0, 0, 1]"
+    },
+    {
+     "name": "queries",
+     "type": "int[]",
+     "rawValue": "[9]"
+    }
+   ],
+   "expectedRaw": "[false]"
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
  "problemId": "citadel-square-root",
- "generatedAt": "2026-11-06T16:49:16",
- "from": "reference solution, verified 2026-11-06T16:48:47",
+ "generatedAt": "2026-11-30T22:35:35",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,47 +9,17 @@
     {
      "name": "x",
      "type": "double",
-     "rawValue": "1.005"
+     "rawValue": "0.37"
     }
    ],
-   "expectedRaw": "1.0024968827881708"
+   "expectedRaw": "0.608276253029822"
   },
   {
    "inputs": [
     {
      "name": "x",
      "type": "double",
-     "rawValue": "0.0"
-    }
-   ],
-   "expectedRaw": "0.0"
-  },
-  {
-   "inputs": [
-    {
-     "name": "x",
-     "type": "double",
-     "rawValue": "2.151"
-    }
-   ],
-   "expectedRaw": "1.466628787389638"
-  },
-  {
-   "inputs": [
-    {
-     "name": "x",
-     "type": "double",
-     "rawValue": "2.244"
-    }
-   ],
-   "expectedRaw": "1.4979986648859205"
-  },
-  {
-   "inputs": [
-    {
-     "name": "x",
-     "type": "double",
-     "rawValue": "-3.351"
+     "rawValue": "-0.462"
     }
    ],
    "expectedRaw": "3.944304526105059e-31"
@@ -59,7 +29,37 @@
     {
      "name": "x",
      "type": "double",
-     "rawValue": "-1.207"
+     "rawValue": "0.803"
+    }
+   ],
+   "expectedRaw": "0.8961026726887942"
+  },
+  {
+   "inputs": [
+    {
+     "name": "x",
+     "type": "double",
+     "rawValue": "3.034"
+    }
+   ],
+   "expectedRaw": "1.7418381095842403"
+  },
+  {
+   "inputs": [
+    {
+     "name": "x",
+     "type": "double",
+     "rawValue": "-1.65"
+    }
+   ],
+   "expectedRaw": "3.944304526105059e-31"
+  },
+  {
+   "inputs": [
+    {
+     "name": "x",
+     "type": "double",
+     "rawValue": "-3.353"
     }
    ],
    "expectedRaw": "3.944304526105059e-31"

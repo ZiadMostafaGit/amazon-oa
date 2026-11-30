@@ -1,7 +1,7 @@
 {
  "problemId": "airbnb-donut-challenge",
- "generatedAt": "2026-09-18T23:33:28",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:18",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -24,52 +24,52 @@
     {
      "name": "donutBoxes",
      "type": "int[]",
-     "rawValue": "[-2, 1, 4]"
+     "rawValue": "[4, 9, 17]"
     },
     {
      "name": "numMinutes",
      "type": "int",
-     "rawValue": "4"
+     "rawValue": "12"
     }
    ],
-   "expectedRaw": "1"
+   "expectedRaw": "3"
   },
   {
    "inputs": [
     {
      "name": "donutBoxes",
      "type": "int[]",
-     "rawValue": "[4, 7, 11, 17]"
+     "rawValue": "[1, 2, 8]"
     },
     {
      "name": "numMinutes",
      "type": "int",
-     "rawValue": "0"
+     "rawValue": "3"
     }
    ],
-   "expectedRaw": "17"
+   "expectedRaw": "8"
   },
   {
    "inputs": [
     {
      "name": "donutBoxes",
      "type": "int[]",
-     "rawValue": "[9, 17, 11, 17]"
+     "rawValue": "[7, 15]"
     },
     {
      "name": "numMinutes",
      "type": "int",
-     "rawValue": "-8"
+     "rawValue": "5"
     }
    ],
-   "expectedRaw": "17"
+   "expectedRaw": "5"
   },
   {
    "inputs": [
     {
      "name": "donutBoxes",
      "type": "int[]",
-     "rawValue": "[4, 11, 17, 4]"
+     "rawValue": "[4, 9, 11]"
     },
     {
      "name": "numMinutes",
@@ -77,22 +77,22 @@
      "rawValue": "8"
     }
    ],
-   "expectedRaw": "6"
+   "expectedRaw": "4"
   },
   {
    "inputs": [
     {
      "name": "donutBoxes",
      "type": "int[]",
-     "rawValue": "[9, 11, 17, 17]"
+     "rawValue": "[2, 8, 9]"
     },
     {
      "name": "numMinutes",
      "type": "int",
-     "rawValue": "0"
+     "rawValue": "15"
     }
    ],
-   "expectedRaw": "17"
+   "expectedRaw": "2"
   }
  ]
 }

@@ -1,90 +1,15 @@
 {
  "problemId": "openai-largest-square-subgrid-under-sum-limit",
- "generatedAt": "2026-09-18T23:33:52",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:54",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 3,
  "cases": [
   {
    "inputs": [
     {
      "name": "grid",
      "type": "int[][]",
-     "rawValue": "[[1, 1, 1], [1, 1, 1]]"
-    },
-    {
-     "name": "maxSum",
-     "type": "int",
-     "rawValue": "5"
-    }
-   ],
-   "expectedRaw": "2"
-  },
-  {
-   "inputs": [
-    {
-     "name": "grid",
-     "type": "int[][]",
-     "rawValue": "[[1, 1, 1], [1, 1, 1]]"
-    },
-    {
-     "name": "maxSum",
-     "type": "int",
-     "rawValue": "1"
-    }
-   ],
-   "expectedRaw": "1"
-  },
-  {
-   "inputs": [
-    {
-     "name": "grid",
-     "type": "int[][]",
-     "rawValue": "[[1, 1, 1], [1, 1, 1], [1, 1, 1], [1, 1, 1]]"
-    },
-    {
-     "name": "maxSum",
-     "type": "int",
-     "rawValue": "0"
-    }
-   ],
-   "expectedRaw": "0"
-  },
-  {
-   "inputs": [
-    {
-     "name": "grid",
-     "type": "int[][]",
-     "rawValue": "[[1, 1, 1], [1, 1, 1], [1, 1, 1], [1, 1, 1]]"
-    },
-    {
-     "name": "maxSum",
-     "type": "int",
-     "rawValue": "1"
-    }
-   ],
-   "expectedRaw": "1"
-  },
-  {
-   "inputs": [
-    {
-     "name": "grid",
-     "type": "int[][]",
-     "rawValue": "[[2, -3, -3, -3]]"
-    },
-    {
-     "name": "maxSum",
-     "type": "int",
-     "rawValue": "-2"
-    }
-   ],
-   "expectedRaw": "0"
-  },
-  {
-   "inputs": [
-    {
-     "name": "grid",
-     "type": "int[][]",
-     "rawValue": "[[1, 1, 1], [1, -2, 1]]"
+     "rawValue": "[[1, 1, 1], [0, 1, 1]]"
     },
     {
      "name": "maxSum",
@@ -93,6 +18,81 @@
     }
    ],
    "expectedRaw": "2"
+  },
+  {
+   "inputs": [
+    {
+     "name": "grid",
+     "type": "int[][]",
+     "rawValue": "[[1, 1, 1], [1, 1, 1], [1, 1, 1]]"
+    },
+    {
+     "name": "maxSum",
+     "type": "int",
+     "rawValue": "7"
+    }
+   ],
+   "expectedRaw": "2"
+  },
+  {
+   "inputs": [
+    {
+     "name": "grid",
+     "type": "int[][]",
+     "rawValue": "[[0, 1], [0, 0], [1, 0]]"
+    },
+    {
+     "name": "maxSum",
+     "type": "int",
+     "rawValue": "7"
+    }
+   ],
+   "expectedRaw": "2"
+  },
+  {
+   "inputs": [
+    {
+     "name": "grid",
+     "type": "int[][]",
+     "rawValue": "[[1, 1, 1], [1, 1, 1], [1, 1, 1]]"
+    },
+    {
+     "name": "maxSum",
+     "type": "int",
+     "rawValue": "6"
+    }
+   ],
+   "expectedRaw": "2"
+  },
+  {
+   "inputs": [
+    {
+     "name": "grid",
+     "type": "int[][]",
+     "rawValue": "[[1, 1, 0, 1]]"
+    },
+    {
+     "name": "maxSum",
+     "type": "int",
+     "rawValue": "6"
+    }
+   ],
+   "expectedRaw": "1"
+  },
+  {
+   "inputs": [
+    {
+     "name": "grid",
+     "type": "int[][]",
+     "rawValue": "[[0, 1, 1], [0, 1, 1], [1, 0, 0]]"
+    },
+    {
+     "name": "maxSum",
+     "type": "int",
+     "rawValue": "9"
+    }
+   ],
+   "expectedRaw": "3"
   }
  ]
 }

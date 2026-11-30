@@ -1,48 +1,48 @@
 {
  "problemId": "inmobi-employee-subordinates",
- "generatedAt": "2026-09-18T23:33:47",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:46",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 12,
  "cases": [
   {
    "inputs": [
     {
      "name": "bosses",
      "type": "int[]",
-     "rawValue": "[2]"
+     "rawValue": "[2, 3]"
     }
    ],
-   "expectedRaw": "[0, 0]"
+   "expectedRaw": "[0, 0, 0]"
   },
   {
    "inputs": [
     {
      "name": "bosses",
      "type": "int[]",
-     "rawValue": "[1, 0, 0, 4]"
+     "rawValue": "[1, 2, 2, 2, 3, 5]"
     }
    ],
-   "expectedRaw": "[1, 0, 0, 0, 0]"
+   "expectedRaw": "[6, 5, 1, 0, 1, 0, 0]"
   },
   {
    "inputs": [
     {
      "name": "bosses",
      "type": "int[]",
-     "rawValue": "[1, 1, 1, 3]"
+     "rawValue": "[1, 3, 4]"
     }
    ],
-   "expectedRaw": "[4, 0, 1, 0, 0]"
+   "expectedRaw": "[1, 0, 0, 0]"
   },
   {
    "inputs": [
     {
      "name": "bosses",
      "type": "int[]",
-     "rawValue": "[1, 1, 3]"
+     "rawValue": "[2, 3, 5, 5, 6]"
     }
    ],
-   "expectedRaw": "[3, 0, 1, 0]"
+   "expectedRaw": "[0, 0, 0, 0, 0, 0]"
   },
   {
    "inputs": [
@@ -59,7 +59,7 @@
     {
      "name": "bosses",
      "type": "int[]",
-     "rawValue": "[3, 2, 3, 4]"
+     "rawValue": "[3, 3, 3, 4]"
     }
    ],
    "expectedRaw": "[0, 0, 0, 0, 0]"

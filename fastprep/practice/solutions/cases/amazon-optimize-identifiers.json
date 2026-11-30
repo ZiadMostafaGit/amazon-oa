@@ -1,7 +1,7 @@
 {
  "problemId": "amazon-optimize-identifiers",
- "generatedAt": "2026-09-18T23:33:31",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:24",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,30 +9,10 @@
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"babddcaac\""
+     "rawValue": "\"eaedb\""
     }
    ],
-   "expectedRaw": "5"
-  },
-  {
-   "inputs": [
-    {
-     "name": "s",
-     "type": "String",
-     "rawValue": "\"babdcac\""
-    }
-   ],
-   "expectedRaw": "4"
-  },
-  {
-   "inputs": [
-    {
-     "name": "s",
-     "type": "String",
-     "rawValue": "\"abbcc\""
-    }
-   ],
-   "expectedRaw": "1"
+   "expectedRaw": "2"
   },
   {
    "inputs": [
@@ -49,7 +29,7 @@
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"1\""
+     "rawValue": "\"b\""
     }
    ],
    "expectedRaw": "0"
@@ -59,10 +39,30 @@
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"hchhc\""
+     "rawValue": "\"becaea\""
     }
    ],
-   "expectedRaw": "3"
+   "expectedRaw": "2"
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"hch\""
+    }
+   ],
+   "expectedRaw": "2"
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"adcbe\""
+    }
+   ],
+   "expectedRaw": "0"
   }
  ]
 }

@@ -1,25 +1,25 @@
 {
  "problemId": "adobe-maze-reachability",
- "generatedAt": "2026-11-06T15:18:19",
- "from": "reference solution, verified 2026-11-06T15:17:56",
- "rejected": 25,
+ "generatedAt": "2026-11-30T22:35:16",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 83,
  "cases": [
   {
    "inputs": [
     {
      "name": "grid",
      "type": "int[][]",
-     "rawValue": "[[1, 0]]"
+     "rawValue": "[[1, 1], [1, 0]]"
     },
     {
      "name": "start",
      "type": "int[]",
-     "rawValue": "[0, 0]"
+     "rawValue": "[1, 0]"
     },
     {
      "name": "finish",
      "type": "int[]",
-     "rawValue": "[1, -2]"
+     "rawValue": "[9, 3]"
     }
    ],
    "expectedRaw": "false"
@@ -29,77 +29,17 @@
     {
      "name": "grid",
      "type": "int[][]",
-     "rawValue": "[[0, 0, 0], [0, 1, 0]]"
+     "rawValue": "[[0, 0], [1, 0]]"
     },
     {
      "name": "start",
      "type": "int[]",
-     "rawValue": "[0, 0]"
+     "rawValue": "[0, 1]"
     },
     {
      "name": "finish",
      "type": "int[]",
-     "rawValue": "[0, 2]"
-    }
-   ],
-   "expectedRaw": "true"
-  },
-  {
-   "inputs": [
-    {
-     "name": "grid",
-     "type": "int[][]",
-     "rawValue": "[[0, 1, 0], [0, 0, 0], [0, 0, 0]]"
-    },
-    {
-     "name": "start",
-     "type": "int[]",
-     "rawValue": "[0, 0]"
-    },
-    {
-     "name": "finish",
-     "type": "int[]",
-     "rawValue": "[0, 2]"
-    }
-   ],
-   "expectedRaw": "true"
-  },
-  {
-   "inputs": [
-    {
-     "name": "grid",
-     "type": "int[][]",
-     "rawValue": "[[0, 0, 0]]"
-    },
-    {
-     "name": "start",
-     "type": "int[]",
-     "rawValue": "[0, 0]"
-    },
-    {
-     "name": "finish",
-     "type": "int[]",
-     "rawValue": "[0, 2]"
-    }
-   ],
-   "expectedRaw": "true"
-  },
-  {
-   "inputs": [
-    {
-     "name": "grid",
-     "type": "int[][]",
-     "rawValue": "[[1], [0, 0]]"
-    },
-    {
-     "name": "start",
-     "type": "int[]",
-     "rawValue": "[0, 0]"
-    },
-    {
-     "name": "finish",
-     "type": "int[]",
-     "rawValue": "[1, -4]"
+     "rawValue": "[1, 0]"
     }
    ],
    "expectedRaw": "false"
@@ -109,7 +49,7 @@
     {
      "name": "grid",
      "type": "int[][]",
-     "rawValue": "[[0, 1, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]]"
+     "rawValue": "[[0, 1], [1, 1]]"
     },
     {
      "name": "start",
@@ -119,10 +59,70 @@
     {
      "name": "finish",
      "type": "int[]",
-     "rawValue": "[2, 2]"
+     "rawValue": "[1, 1]"
     }
    ],
-   "expectedRaw": "true"
+   "expectedRaw": "false"
+  },
+  {
+   "inputs": [
+    {
+     "name": "grid",
+     "type": "int[][]",
+     "rawValue": "[[0, 1, 0], [0, 1, 0]]"
+    },
+    {
+     "name": "start",
+     "type": "int[]",
+     "rawValue": "[0, 0]"
+    },
+    {
+     "name": "finish",
+     "type": "int[]",
+     "rawValue": "[0, 2]"
+    }
+   ],
+   "expectedRaw": "false"
+  },
+  {
+   "inputs": [
+    {
+     "name": "grid",
+     "type": "int[][]",
+     "rawValue": "[[1, 1, 0], [0, 0, 0]]"
+    },
+    {
+     "name": "start",
+     "type": "int[]",
+     "rawValue": "[0, 0]"
+    },
+    {
+     "name": "finish",
+     "type": "int[]",
+     "rawValue": "[2, 8]"
+    }
+   ],
+   "expectedRaw": "false"
+  },
+  {
+   "inputs": [
+    {
+     "name": "grid",
+     "type": "int[][]",
+     "rawValue": "[[1, 0, 1], [0, 0, 0]]"
+    },
+    {
+     "name": "start",
+     "type": "int[]",
+     "rawValue": "[0, 0]"
+    },
+    {
+     "name": "finish",
+     "type": "int[]",
+     "rawValue": "[0, 2]"
+    }
+   ],
+   "expectedRaw": "false"
   }
  ]
 }

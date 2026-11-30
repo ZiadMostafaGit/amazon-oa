@@ -1,7 +1,7 @@
 {
  "problemId": "millennium-calculate-half-spread",
- "generatedAt": "2026-09-18T23:33:51",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:52",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 1,
  "cases": [
   {
@@ -14,7 +14,7 @@
     {
      "name": "volatility",
      "type": "double",
-     "rawValue": "0.5"
+     "rawValue": "-5.004"
     },
     {
      "name": "liquidityScore",
@@ -27,132 +27,132 @@
      "rawValue": "0.0"
     }
    ],
-   "expectedRaw": "0.0"
+   "expectedRaw": "0.326857"
   },
   {
    "inputs": [
     {
      "name": "baseHalfSpread",
-     "type": "double",
-     "rawValue": "0.0"
-    },
-    {
-     "name": "volatility",
-     "type": "double",
-     "rawValue": "0.1"
-    },
-    {
-     "name": "liquidityScore",
-     "type": "double",
-     "rawValue": "2.17"
-    },
-    {
-     "name": "minimumHalfSpread",
-     "type": "double",
-     "rawValue": "0.0"
-    }
-   ],
-   "expectedRaw": "0.0"
-  },
-  {
-   "inputs": [
-    {
-     "name": "baseHalfSpread",
-     "type": "double",
-     "rawValue": "0.0"
-    },
-    {
-     "name": "volatility",
-     "type": "double",
-     "rawValue": "0.0"
-    },
-    {
-     "name": "liquidityScore",
-     "type": "double",
-     "rawValue": "1.0"
-    },
-    {
-     "name": "minimumHalfSpread",
      "type": "double",
      "rawValue": "-0.104"
+    },
+    {
+     "name": "volatility",
+     "type": "double",
+     "rawValue": "2.97"
+    },
+    {
+     "name": "liquidityScore",
+     "type": "double",
+     "rawValue": "0.75"
+    },
+    {
+     "name": "minimumHalfSpread",
+     "type": "double",
+     "rawValue": "-1.71"
     }
    ],
-   "expectedRaw": "0.0"
+   "expectedRaw": "-0.550507"
   },
   {
    "inputs": [
     {
      "name": "baseHalfSpread",
      "type": "double",
-     "rawValue": "0.02"
+     "rawValue": "-0.684"
     },
     {
      "name": "volatility",
      "type": "double",
-     "rawValue": "0.0"
+     "rawValue": "0.5"
     },
     {
      "name": "liquidityScore",
      "type": "double",
-     "rawValue": "-0.607"
+     "rawValue": "-1.157"
     },
     {
      "name": "minimumHalfSpread",
      "type": "double",
-     "rawValue": "0.03"
+     "rawValue": "4.8"
     }
    ],
-   "expectedRaw": "0.03"
+   "expectedRaw": "4.8"
   },
   {
    "inputs": [
     {
      "name": "baseHalfSpread",
      "type": "double",
-     "rawValue": "1.282"
+     "rawValue": "-4.575"
     },
     {
      "name": "volatility",
      "type": "double",
-     "rawValue": "-3.704"
+     "rawValue": "0.5"
     },
     {
      "name": "liquidityScore",
      "type": "double",
-     "rawValue": "-3.814"
+     "rawValue": "3.576"
     },
     {
      "name": "minimumHalfSpread",
      "type": "double",
-     "rawValue": "-0.21"
+     "rawValue": "5.09"
     }
    ],
-   "expectedRaw": "0.908896"
+   "expectedRaw": "5.09"
   },
   {
    "inputs": [
     {
      "name": "baseHalfSpread",
      "type": "double",
-     "rawValue": "-4.188"
+     "rawValue": "2.66"
     },
     {
      "name": "volatility",
      "type": "double",
-     "rawValue": "-0.746"
+     "rawValue": "0.5"
     },
     {
      "name": "liquidityScore",
      "type": "double",
-     "rawValue": "-4.14"
+     "rawValue": "-3.825"
     },
     {
      "name": "minimumHalfSpread",
      "type": "double",
-     "rawValue": "-1.902"
+     "rawValue": "-1.031"
     }
    ],
-   "expectedRaw": "0.256945"
+   "expectedRaw": "-1.031"
+  },
+  {
+   "inputs": [
+    {
+     "name": "baseHalfSpread",
+     "type": "double",
+     "rawValue": "-0.446"
+    },
+    {
+     "name": "volatility",
+     "type": "double",
+     "rawValue": "0.5"
+    },
+    {
+     "name": "liquidityScore",
+     "type": "double",
+     "rawValue": "4.579"
+    },
+    {
+     "name": "minimumHalfSpread",
+     "type": "double",
+     "rawValue": "-2.613"
+    }
+   ],
+   "expectedRaw": "-0.146102"
   }
  ]
 }

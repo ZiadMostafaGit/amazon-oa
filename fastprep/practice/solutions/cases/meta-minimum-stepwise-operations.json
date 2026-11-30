@@ -1,7 +1,7 @@
 {
  "problemId": "meta-minimum-stepwise-operations",
- "generatedAt": "2026-11-06T15:18:33",
- "from": "reference solution, verified 2026-11-06T15:17:56",
+ "generatedAt": "2026-11-30T22:35:50",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,7 +9,7 @@
     {
      "name": "structures",
      "type": "int[]",
-     "rawValue": "[3]"
+     "rawValue": "[14]"
     }
    ],
    "expectedRaw": "0"
@@ -19,50 +19,50 @@
     {
      "name": "structures",
      "type": "int[]",
-     "rawValue": "[1, 6, 4, 2]"
+     "rawValue": "[14, 2, 4]"
     }
    ],
-   "expectedRaw": "9"
+   "expectedRaw": "19"
   },
   {
    "inputs": [
     {
      "name": "structures",
      "type": "int[]",
-     "rawValue": "[-5, 5]"
+     "rawValue": "[1, 2, 4]"
     }
    ],
-   "expectedRaw": "9"
+   "expectedRaw": "2"
   },
   {
    "inputs": [
     {
      "name": "structures",
      "type": "int[]",
-     "rawValue": "[4, 3, 2, 1, 3]"
+     "rawValue": "[4, 2]"
     }
    ],
-   "expectedRaw": "12"
+   "expectedRaw": "1"
   },
   {
    "inputs": [
     {
      "name": "structures",
      "type": "int[]",
-     "rawValue": "[3, 4, 3, 4]"
+     "rawValue": "[1, 7, 6]"
     }
    ],
-   "expectedRaw": "4"
+   "expectedRaw": "7"
   },
   {
    "inputs": [
     {
      "name": "structures",
      "type": "int[]",
-     "rawValue": "[1, 4, 3]"
+     "rawValue": "[4, 13, 1, 11]"
     }
    ],
-   "expectedRaw": "4"
+   "expectedRaw": "21"
   }
  ]
 }

@@ -1,15 +1,25 @@
 {
  "problemId": "anthropic-worker-management-level-2",
- "generatedAt": "2026-09-18T23:33:33",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 11,
+ "generatedAt": "2026-11-30T22:35:27",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 2,
  "cases": [
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"1\", \"abc\", \"bc\", \"cat\", \"x\", \"abc\"], [\"cat\", \"10\"], [\"yz\", \"dog\", \"0\", \"abc\", \"x\", \"bc\"]]"
+     "rawValue": "[[\"d1CaA\", \"d3\", \"3_\", \"1c02\"], [\"b\", \"c\"], [\"BbB2bc\", \"1aB\", \"c0B\", \"_a\"], [\"Ce\", \"B_cA3\", \"ac33\", \"_3c1B\", \"b\", \"c\"], [\"cB\", \"d0\", \"_C_\"]]"
+    }
+   ],
+   "expectedRaw": "[\"\", \"\", \"\", \"\", \"\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[][]",
+     "rawValue": "[[\"Ac2b0ea\", \"aAdBB\", \"_BB\", \"A0bc\", \"A\", \"B_Cde2\", \"23\"], [\"3\", \"Ad__32\", \"dBeC_b\"], [\"eb0e\", \"A_C0ce\", \"eB21\", \"eB\"]]"
     }
    ],
    "expectedRaw": "[\"\", \"\", \"\"]"
@@ -19,7 +29,7 @@
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"red\", \"1\", \"red\", \"abc\"]]"
+     "rawValue": "[[\"1\", \"1\", \"cat\", \"b\"]]"
     }
    ],
    "expectedRaw": "[\"\"]"
@@ -29,40 +39,30 @@
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[]"
+     "rawValue": "[[\"21_2_\", \"_ed3a\", \"_\", \"b1a\", \"B\"], [\"023\", \"1ed_b\", \"B_ce\"], [\"ccC\", \"B03c\", \"ede\", \"13Bc\"], [\"2C2cb\", \"dC0ab\", \"_Cb\", \"23a\"]]"
     }
    ],
-   "expectedRaw": "[]"
+   "expectedRaw": "[\"\", \"\", \"\", \"\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"abc\", \"abc\", \"blue\"], [\"abc\", \"bc\", \"0\", \"blue\", \"1\", \"1\"]]"
-    }
-   ],
-   "expectedRaw": "[\"\", \"\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "operations",
-     "type": "String[][]",
-     "rawValue": "[[\"a\", \"dog\", \"abc\"], [\"a\", \"0\", \"bc\", \"b\", \"abc\", \"blue\"]]"
-    }
-   ],
-   "expectedRaw": "[\"\", \"\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "operations",
-     "type": "String[][]",
-     "rawValue": "[[\"1\", \"10\", \"a\", \"ab\"], [\"red\"], [\"abc\"]]"
+     "rawValue": "[[\"_1c\", \"_a\", \"_2\"], [\"e\", \"3\"], [\"C\"]]"
     }
    ],
    "expectedRaw": "[\"\", \"\", \"\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[][]",
+     "rawValue": "[[\"c_\"], [\"eA1\", \"1\", \"aecc\", \"e\"], [\"ebC\", \"_baA\", \"12\", \"A2A\", \"B\"], [\"d0c32\", \"_\", \"3BB\"]]"
+    }
+   ],
+   "expectedRaw": "[\"\", \"\", \"\", \"\"]"
   }
  ]
 }

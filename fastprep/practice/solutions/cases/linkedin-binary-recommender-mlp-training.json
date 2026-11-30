@@ -1,15 +1,15 @@
 {
  "problemId": "linkedin-binary-recommender-mlp-training",
- "generatedAt": "2026-09-18T23:33:48",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 30,
+ "generatedAt": "2026-11-30T22:35:48",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 38,
  "cases": [
   {
    "inputs": [
     {
      "name": "members",
      "type": "double[][]",
-     "rawValue": "[[1.0]]"
+     "rawValue": "[[1.0], [1.0, 1.0], [1.0]]"
     },
     {
      "name": "items",
@@ -19,7 +19,7 @@
     {
      "name": "pairs",
      "type": "int[][]",
-     "rawValue": "[[0, 0, 0], [0, 0, 0], [0, 0, 0]]"
+     "rawValue": "[[0, 0, 0], [1, 0, 0]]"
     },
     {
      "name": "hiddenWeights",
@@ -29,7 +29,7 @@
     {
      "name": "hiddenBias",
      "type": "double[]",
-     "rawValue": "[0.0, 0.0]"
+     "rawValue": "[0.522]"
     },
     {
      "name": "outputWeights",
@@ -39,127 +39,27 @@
     {
      "name": "outputBias",
      "type": "double",
-     "rawValue": "-0.952"
-    },
-    {
-     "name": "steps",
-     "type": "int",
-     "rawValue": "-1"
-    },
-    {
-     "name": "learningRate",
-     "type": "double",
-     "rawValue": "0.0"
-    }
-   ],
-   "expectedRaw": "[0.2784827837485628, 0.2784827837485628, 0.2784827837485628, 0.3263990393045448]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "members",
-     "type": "double[][]",
-     "rawValue": "[[0.0], [1.0, 1.0]]"
-    },
-    {
-     "name": "items",
-     "type": "double[][]",
-     "rawValue": "[[1.0]]"
-    },
-    {
-     "name": "pairs",
-     "type": "int[][]",
-     "rawValue": "[[0, 0, 0]]"
-    },
-    {
-     "name": "hiddenWeights",
-     "type": "double[][]",
-     "rawValue": "[[-0.5, -0.5], [-0.5, -0.5]]"
-    },
-    {
-     "name": "hiddenBias",
-     "type": "double[]",
-     "rawValue": "[0.0, 0.0]"
-    },
-    {
-     "name": "outputWeights",
-     "type": "double[]",
-     "rawValue": "[0.0, 0.0]"
-    },
-    {
-     "name": "outputBias",
-     "type": "double",
      "rawValue": "0.0"
     },
     {
      "name": "steps",
      "type": "int",
-     "rawValue": "0"
+     "rawValue": "3"
     },
     {
      "name": "learningRate",
      "type": "double",
-     "rawValue": "-0.673"
+     "rawValue": "1.589"
     }
    ],
-   "expectedRaw": "[0.5, 0.6931471805599453]"
+   "expectedRaw": "[0.1635209193092382, 0.1635209193092382, 0.17855376700812042]"
   },
   {
    "inputs": [
     {
      "name": "members",
      "type": "double[][]",
-     "rawValue": "[]"
-    },
-    {
-     "name": "items",
-     "type": "double[][]",
-     "rawValue": "[[2.665]]"
-    },
-    {
-     "name": "pairs",
-     "type": "int[][]",
-     "rawValue": "[]"
-    },
-    {
-     "name": "hiddenWeights",
-     "type": "double[][]",
-     "rawValue": "[[-0.37, -1.833, 0.619, -1.97], [-2.961, 2.164, 3.793], [-1.246, 3.828, -0.174, -2.039]]"
-    },
-    {
-     "name": "hiddenBias",
-     "type": "double[]",
-     "rawValue": "[0.863, -3.13, -2.919, 2.947]"
-    },
-    {
-     "name": "outputWeights",
-     "type": "double[]",
-     "rawValue": "[]"
-    },
-    {
-     "name": "outputBias",
-     "type": "double",
-     "rawValue": "-2.629"
-    },
-    {
-     "name": "steps",
-     "type": "int",
-     "rawValue": "-1"
-    },
-    {
-     "name": "learningRate",
-     "type": "double",
-     "rawValue": "3.069"
-    }
-   ],
-   "expectedRaw": "[0.0]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "members",
-     "type": "double[][]",
-     "rawValue": "[[1.0], [1.0, 1.0]]"
+     "rawValue": "[[1.204], [1.0]]"
     },
     {
      "name": "items",
@@ -174,7 +74,7 @@
     {
      "name": "hiddenWeights",
      "type": "double[][]",
-     "rawValue": "[[0.5, 0.5]]"
+     "rawValue": "[[0.5, 0.5], [0.5, 0.5]]"
     },
     {
      "name": "hiddenBias",
@@ -184,7 +84,7 @@
     {
      "name": "outputWeights",
      "type": "double[]",
-     "rawValue": "[0.0, 0.0]"
+     "rawValue": "[0.149]"
     },
     {
      "name": "outputBias",
@@ -194,22 +94,22 @@
     {
      "name": "steps",
      "type": "int",
-     "rawValue": "0"
+     "rawValue": "2"
     },
     {
      "name": "learningRate",
      "type": "double",
-     "rawValue": "0.0"
+     "rawValue": "-1.665"
     }
    ],
-   "expectedRaw": "[0.5, 0.5, 0.6931471805599453]"
+   "expectedRaw": "[0.00027451158351242015, 0.00027451158351242015, 8.200517099316972]"
   },
   {
    "inputs": [
     {
      "name": "members",
      "type": "double[][]",
-     "rawValue": "[[1.0], [1.0, 1.0]]"
+     "rawValue": "[[1.0]]"
     },
     {
      "name": "items",
@@ -219,22 +119,72 @@
     {
      "name": "pairs",
      "type": "int[][]",
-     "rawValue": "[[0, 0, 1]]"
+     "rawValue": "[[0, 0, 1], [0, 0, 1]]"
     },
     {
      "name": "hiddenWeights",
      "type": "double[][]",
-     "rawValue": "[[0.5, 0.5], [0.5, 0.5]]"
+     "rawValue": "[[0.5, 0.5], [0.5, -1.843]]"
     },
     {
      "name": "hiddenBias",
      "type": "double[]",
-     "rawValue": "[-0.396, -0.396]"
+     "rawValue": "[0.0, 0.0]"
     },
     {
      "name": "outputWeights",
      "type": "double[]",
      "rawValue": "[0.0, 0.0]"
+    },
+    {
+     "name": "outputBias",
+     "type": "double",
+     "rawValue": "5.367"
+    },
+    {
+     "name": "steps",
+     "type": "int",
+     "rawValue": "1"
+    },
+    {
+     "name": "learningRate",
+     "type": "double",
+     "rawValue": "-0.268"
+    }
+   ],
+   "expectedRaw": "[0.9953420430764761, 0.9953420430764761, 0.004668839010218163]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "members",
+     "type": "double[][]",
+     "rawValue": "[[1.0]]"
+    },
+    {
+     "name": "items",
+     "type": "double[][]",
+     "rawValue": "[[1.0]]"
+    },
+    {
+     "name": "pairs",
+     "type": "int[][]",
+     "rawValue": "[[0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]]"
+    },
+    {
+     "name": "hiddenWeights",
+     "type": "double[][]",
+     "rawValue": "[[-0.5, -0.5], [-0.5, -0.5]]"
+    },
+    {
+     "name": "hiddenBias",
+     "type": "double[]",
+     "rawValue": "[0.0, 0.0]"
+    },
+    {
+     "name": "outputWeights",
+     "type": "double[]",
+     "rawValue": "[-1.876, 0.0, 5.595]"
     },
     {
      "name": "outputBias",
@@ -249,32 +199,32 @@
     {
      "name": "learningRate",
      "type": "double",
-     "rawValue": "-0.974"
+     "rawValue": "0.0"
     }
    ],
-   "expectedRaw": "[0.3010441211405063, 1.2004984431131855]"
+   "expectedRaw": "[0.5, 0.5, 0.5, 0.5, 0.6931471805599453]"
   },
   {
    "inputs": [
     {
      "name": "members",
      "type": "double[][]",
-     "rawValue": "[[1.0], [1.0, 1.0, 1.0]]"
+     "rawValue": "[[1.0], [1.0]]"
     },
     {
      "name": "items",
      "type": "double[][]",
-     "rawValue": "[[1.0]]"
+     "rawValue": "[[1.0], [1.0]]"
     },
     {
      "name": "pairs",
      "type": "int[][]",
-     "rawValue": "[[0, 0, 1]]"
+     "rawValue": "[[0, 0, 0]]"
     },
     {
      "name": "hiddenWeights",
      "type": "double[][]",
-     "rawValue": "[[0.5, 0.5], [0.5, 0.5]]"
+     "rawValue": "[[-0.5, -0.5], [-0.5, -0.5]]"
     },
     {
      "name": "hiddenBias",
@@ -294,7 +244,57 @@
     {
      "name": "steps",
      "type": "int",
-     "rawValue": "0"
+     "rawValue": "2"
+    },
+    {
+     "name": "learningRate",
+     "type": "double",
+     "rawValue": "1.066"
+    }
+   ],
+   "expectedRaw": "[0.13908542799442625, 0.14975999898270856]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "members",
+     "type": "double[][]",
+     "rawValue": "[[-1.388], [1.0]]"
+    },
+    {
+     "name": "items",
+     "type": "double[][]",
+     "rawValue": "[[1.0], [1.0]]"
+    },
+    {
+     "name": "pairs",
+     "type": "int[][]",
+     "rawValue": "[[0, 1, 1]]"
+    },
+    {
+     "name": "hiddenWeights",
+     "type": "double[][]",
+     "rawValue": "[[0.5, 0.5]]"
+    },
+    {
+     "name": "hiddenBias",
+     "type": "double[]",
+     "rawValue": "[-1.457]"
+    },
+    {
+     "name": "outputWeights",
+     "type": "double[]",
+     "rawValue": "[0.0]"
+    },
+    {
+     "name": "outputBias",
+     "type": "double",
+     "rawValue": "-0.209"
+    },
+    {
+     "name": "steps",
+     "type": "int",
+     "rawValue": "2"
     },
     {
      "name": "learningRate",
@@ -302,7 +302,7 @@
      "rawValue": "0.1"
     }
    ],
-   "expectedRaw": "[0.5, 0.6931471805599453]"
+   "expectedRaw": "[0.475031623282711, 0.744373901831512]"
   }
  ]
 }

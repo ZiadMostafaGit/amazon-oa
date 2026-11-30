@@ -1,7 +1,7 @@
 {
  "problemId": "amazon-minimum-redistribution-cost",
- "generatedAt": "2026-09-18T23:33:31",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:24",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,7 +9,37 @@
     {
      "name": "products",
      "type": "int[]",
-     "rawValue": "[1, 1]"
+     "rawValue": "[13, 1]"
+    }
+   ],
+   "expectedRaw": "6"
+  },
+  {
+   "inputs": [
+    {
+     "name": "products",
+     "type": "int[]",
+     "rawValue": "[1, 9, 17, 6, 6]"
+    }
+   ],
+   "expectedRaw": "29"
+  },
+  {
+   "inputs": [
+    {
+     "name": "products",
+     "type": "int[]",
+     "rawValue": "[1, 1, 1, 11]"
+    }
+   ],
+   "expectedRaw": "14"
+  },
+  {
+   "inputs": [
+    {
+     "name": "products",
+     "type": "int[]",
+     "rawValue": "[5]"
     }
    ],
    "expectedRaw": "0"
@@ -19,50 +49,20 @@
     {
      "name": "products",
      "type": "int[]",
-     "rawValue": "[1, 11, 1, 1, 1, 1]"
+     "rawValue": "[3, 9, 11, 1, 1, 1, 1]"
     }
    ],
-   "expectedRaw": "23"
+   "expectedRaw": "48"
   },
   {
    "inputs": [
     {
      "name": "products",
      "type": "int[]",
-     "rawValue": "[6, 0]"
+     "rawValue": "[13, 4]"
     }
    ],
-   "expectedRaw": "3"
-  },
-  {
-   "inputs": [
-    {
-     "name": "products",
-     "type": "int[]",
-     "rawValue": "[3]"
-    }
-   ],
-   "expectedRaw": "0"
-  },
-  {
-   "inputs": [
-    {
-     "name": "products",
-     "type": "int[]",
-     "rawValue": "[6]"
-    }
-   ],
-   "expectedRaw": "0"
-  },
-  {
-   "inputs": [
-    {
-     "name": "products",
-     "type": "int[]",
-     "rawValue": "[0, 0, 0]"
-    }
-   ],
-   "expectedRaw": "0"
+   "expectedRaw": "5"
   }
  ]
 }

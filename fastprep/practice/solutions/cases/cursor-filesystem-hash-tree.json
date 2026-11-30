@@ -1,128 +1,68 @@
 {
  "problemId": "cursor-filesystem-hash-tree",
- "generatedAt": "2026-09-18T23:33:38",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 22,
+ "generatedAt": "2026-11-30T22:35:36",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 147,
  "cases": [
   {
    "inputs": [
     {
      "name": "paths",
      "type": "String[]",
-     "rawValue": "[\"/docs/a.txt\"]"
+     "rawValue": "[\"/a\", \"/a/x.txt\", \"bb/e\", \"/aa\"]"
     },
     {
      "name": "types",
      "type": "String[]",
-     "rawValue": "[\"FILE\", \"FILE\", \"DIRECTORY\"]"
+     "rawValue": "[\"DIRECTORY\", \"FILE\", \"DIRECTORY\", \"DIRECTORY\"]"
     },
     {
      "name": "contents",
      "type": "String[]",
-     "rawValue": "[\"\", \"\"]"
+     "rawValue": "[\"\", \"same\", \"same\", \"\"]"
     }
    ],
-   "expectedRaw": "[\"/docs/a.txt=cbf29ce484222325\"]"
+   "expectedRaw": "[\"/a=a303de6ee1bde850\", \"/a/x.txt=097b5e18bf93ef5b\", \"/aa=cbf29ce484222325\", \"bb/e=cbf29ce484222325\"]"
   },
   {
    "inputs": [
     {
      "name": "paths",
      "type": "String[]",
-     "rawValue": "[\"/docs\", \"/docs/b.txt\"]"
+     "rawValue": "[\"/\", \"/docs\", \"/docs/b.txt\", \"/docs/a.txt\"]"
     },
     {
      "name": "types",
      "type": "String[]",
-     "rawValue": "[\"DIRECTORY\", \"DIRECTORY\"]"
+     "rawValue": "[\"DIRECTORY\", \"DIRECTORY\", \"DIRECTORY\", \"DIRECTORY\"]"
     },
     {
      "name": "contents",
      "type": "String[]",
-     "rawValue": "[\"/docs/a.txt\", \"\", \"hi\", \"bye\"]"
+     "rawValue": "[\"\", \"\", \"\", \"bye\"]"
     }
    ],
-   "expectedRaw": "[\"/docs=f6186a006cdd5a7f\", \"/docs/b.txt=cbf29ce484222325\"]"
+   "expectedRaw": "[\"/=64db2f2a5dfe2171\", \"/docs=495ccbf3a4b4d4e9\", \"/docs/a.txt=cbf29ce484222325\", \"/docs/b.txt=cbf29ce484222325\"]"
   },
   {
    "inputs": [
     {
      "name": "paths",
      "type": "String[]",
-     "rawValue": "[\"/a\", \"/a/x.txt\"]"
+     "rawValue": "[\"/docs\", \"/\", \"/docs\", \"/docs/a.txt\"]"
     },
     {
      "name": "types",
      "type": "String[]",
-     "rawValue": "[\"DIRECTORY\", \"FILE\", \"/z.txt\"]"
+     "rawValue": "[\"DIRECTORY\", \"DIRECTORY\", \"DIRECTORY\", \"FILE\"]"
     },
     {
      "name": "contents",
      "type": "String[]",
-     "rawValue": "[\"\", \"\", \"same\"]"
+     "rawValue": "[\"\", \"bye\", \"\", \"hi\"]"
     }
    ],
-   "expectedRaw": "[\"/a=f6186a006cdd5a7f\", \"/a/x.txt=cbf29ce484222325\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "paths",
-     "type": "String[]",
-     "rawValue": "[\"/a/x.txt\", \"/a/x.txt\", \"/a\"]"
-    },
-    {
-     "name": "types",
-     "type": "String[]",
-     "rawValue": "[\"DIRECTORY\", \"same\", \"FILE\"]"
-    },
-    {
-     "name": "contents",
-     "type": "String[]",
-     "rawValue": "[\"\", \"same\", \"same\", \"\", \"same\"]"
-    }
-   ],
-   "expectedRaw": "[\"/a=097b5e18bf93ef5b\", \"/a/x.txt=cbf29ce484222325\", \"/a/x.txt=cbf29ce484222325\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "paths",
-     "type": "String[]",
-     "rawValue": "[\"/\", \"/docs/a.txt\", \"/docs/b.txt\"]"
-    },
-    {
-     "name": "types",
-     "type": "String[]",
-     "rawValue": "[\"DIRECTORY\", \"DIRECTORY\", \"DIRECTORY\", \"FILE\", \"FILE\"]"
-    },
-    {
-     "name": "contents",
-     "type": "String[]",
-     "rawValue": "[\"bye\", \"hi\", \"\", \"\"]"
-    }
-   ],
-   "expectedRaw": "[\"/=cbf29ce484222325\", \"/docs/a.txt=cbf29ce484222325\", \"/docs/b.txt=cbf29ce484222325\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "paths",
-     "type": "String[]",
-     "rawValue": "[\"/\", \"/z.txt\", \"/a\"]"
-    },
-    {
-     "name": "types",
-     "type": "String[]",
-     "rawValue": "[\"DIRECTORY\", \"DIRECTORY\", \"/z.txt\"]"
-    },
-    {
-     "name": "contents",
-     "type": "String[]",
-     "rawValue": "[\"/z.txt\", \"same\", \"\", \"same\"]"
-    }
-   ],
-   "expectedRaw": "[\"/=495ccbf3a4b4d4e9\", \"/a=cbf29ce484222325\", \"/z.txt=cbf29ce484222325\"]"
+   "expectedRaw": "[\"/=444bb9fcb15e3a4d\", \"/docs=29edd676d7d37904\", \"/docs=29edd676d7d37904\", \"/docs/a.txt=08ba5f07b55ec3da\"]"
   }
  ]
 }

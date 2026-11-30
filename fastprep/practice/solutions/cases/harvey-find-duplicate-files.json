@@ -1,8 +1,8 @@
 {
  "problemId": "harvey-find-duplicate-files",
- "generatedAt": "2026-09-18T23:33:44",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 12,
+ "generatedAt": "2026-11-30T22:35:43",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 11,
  "cases": [
   {
    "inputs": [
@@ -24,12 +24,12 @@
     {
      "name": "root",
      "type": "String",
-     "rawValue": "\"L\""
+     "rawValue": "\"e//e\""
     },
     {
      "name": "entries",
      "type": "String[][]",
-     "rawValue": "[[\"/r\", \"D\", \"\", \"\", \"1\"], [\"/r/a\", \"D\", \"\", \"\", \"1\"], [\"/r/a/one\", \"F\", \"\", \"x\", \"1\"], [\"/r/two\", \"F\", \"\", \"x\", \"1\"], [\"/r/a/back\", \"L\", \"/r\", \"\", \"1\"]]"
+     "rawValue": "[[\"dB3\", \"1d..\", \"/B\", \"dcC2c\", \"Ab30\"]]"
     }
    ],
    "expectedRaw": "[]"
@@ -39,12 +39,12 @@
     {
      "name": "root",
      "type": "String",
-     "rawValue": "\"1\""
+     "rawValue": "\"be/ba\""
     },
     {
      "name": "entries",
      "type": "String[][]",
-     "rawValue": "[[\"/r\", \"D\", \"\", \"\", \"1\"], [\"/r/a\", \"F\", \"\", \"same\", \"1\"], [\"/r/b\", \"0\", \"\", \"1\", \"0\"]]"
+     "rawValue": "[[\"/\", \"cd\", \"\", \"\", \"1\"], [\"/a.txt\", \"F\", \"\", \"same\", \"1\"], [\"/c.txt\", \"F\", \"\", \"other\", \"1\"], [\"/\", \"D\", \"\", \"\", \"1\"], [\"/b.txt\", \"F\", \"\", \"same\", \"1\"], [\"/c.txt\", \"F\", \"\", \"other\", \"1\"]]"
     }
    ],
    "expectedRaw": "[]"
@@ -54,12 +54,12 @@
     {
      "name": "root",
      "type": "String",
-     "rawValue": "\"abc\""
+     "rawValue": "\"ac//\""
     },
     {
      "name": "entries",
      "type": "String[][]",
-     "rawValue": "[]"
+     "rawValue": "[[\"0e2a1\", \"Be\", \"c\", \"aBaa\", \"0d\"]]"
     }
    ],
    "expectedRaw": "[]"
@@ -69,12 +69,12 @@
     {
      "name": "root",
      "type": "String",
-     "rawValue": "\"same\""
+     "rawValue": "\"ea//a/\""
     },
     {
      "name": "entries",
      "type": "String[][]",
-     "rawValue": "[[\"/\", \"D\", \"\", \"\", \"1\"], [\"/a.txt\", \"F\", \"\", \"same\", \"1\"], [\"/b.txt\", \"F\", \"\", \"same\", \"1\"], [\"/c.txt\", \"F\", \"\", \"other\", \"1\"], [\"/c.txt\", \"F\", \"\", \"other\", \"1\"]]"
+     "rawValue": "[[\"/r\", \"D\", \"\", \"\", \"1\"], [\"/r/a/one\", \"F\", \"\", \"Ab0d.\", \"1\"], [\"/r/a/back\", \"L\", \"/r\", \"\", \"1\"], [\"/r/alias\", \"L\", \"/r/a/one\", \"\", \"1\"]]"
     }
    ],
    "expectedRaw": "[]"
@@ -84,12 +84,12 @@
     {
      "name": "root",
      "type": "String",
-     "rawValue": "\"D\""
+     "rawValue": "\"ea\""
     },
     {
      "name": "entries",
      "type": "String[][]",
-     "rawValue": "[[\"/r/a\", \"F\", \"\", \"same\", \"1\"], [\"/r/b\", \"F\", \"\", \"same\", \"0\"]]"
+     "rawValue": "[[\"/r/b\", \"F\", \"\", \"same\", \"0\"], [\"/r/a\", \"F\", \"\", \"same\", \"1\"], [\"1\", \"D\", \"\", \"\", \"/r\"]]"
     }
    ],
    "expectedRaw": "[]"

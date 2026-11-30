@@ -1,7 +1,7 @@
 {
  "problemId": "amazon-minimize-effort",
- "generatedAt": "2026-09-18T23:33:31",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:23",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,60 +9,60 @@
     {
      "name": "expense",
      "type": "int[]",
-     "rawValue": "[2, 25]"
+     "rawValue": "[14, 25]"
     }
    ],
-   "expectedRaw": "27"
+   "expectedRaw": "39"
   },
   {
    "inputs": [
     {
      "name": "expense",
      "type": "int[]",
-     "rawValue": "[5, 6, 2, 25, 3, 25]"
+     "rawValue": "[3, 4, 18, 7]"
     }
    ],
-   "expectedRaw": "22"
+   "expectedRaw": "17"
   },
   {
    "inputs": [
     {
      "name": "expense",
      "type": "int[]",
-     "rawValue": "[6, 2, 5, 25]"
+     "rawValue": "[3, 2, 5, 6]"
     }
    ],
-   "expectedRaw": "14"
+   "expectedRaw": "12"
   },
   {
    "inputs": [
     {
      "name": "expense",
      "type": "int[]",
-     "rawValue": "[3, 2, 2]"
+     "rawValue": "[6]"
     }
    ],
-   "expectedRaw": "7"
+   "expectedRaw": "6"
   },
   {
    "inputs": [
     {
      "name": "expense",
      "type": "int[]",
-     "rawValue": "[3, 2, 5, 3, 25]"
+     "rawValue": "[7, 6, 18, 5, 13]"
     }
    ],
-   "expectedRaw": "18"
+   "expectedRaw": "37"
   },
   {
    "inputs": [
     {
      "name": "expense",
      "type": "int[]",
-     "rawValue": "[]"
+     "rawValue": "[3, 7, 2, 6, 25]"
     }
    ],
-   "expectedRaw": "0"
+   "expectedRaw": "39"
   }
  ]
 }

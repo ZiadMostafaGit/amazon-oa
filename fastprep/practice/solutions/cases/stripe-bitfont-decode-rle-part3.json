@@ -1,7 +1,7 @@
 {
  "problemId": "stripe-bitfont-decode-rle-part3",
- "generatedAt": "2026-11-10T17:22:22",
- "from": "reference solution, verified 2026-11-10T17:21:53",
+ "generatedAt": "2026-11-30T22:36:00",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -19,50 +19,50 @@
     {
      "name": "encodedRows",
      "type": "String[]",
-     "rawValue": "[\"b\", \"yz\", \"0\"]"
+     "rawValue": "[\"encode:00111\", \"roundtrip:00111\", \"ae3\", \"roundtrip:00111\", \"decode:23\"]"
     }
    ],
-   "expectedRaw": "[\"00000000000\", \"000000000000000000000000000000000011111111111111111111111111111111111\", \"\"]"
+   "expectedRaw": "[\"23\", \"..###\", \"000000000011111111111111000\", \"..###\", \"00111\"]"
   },
   {
    "inputs": [
     {
      "name": "encodedRows",
      "type": "String[]",
-     "rawValue": "[\"05\", \"02\"]"
+     "rawValue": "[\"3b\", \"3d:\"]"
     }
    ],
-   "expectedRaw": "[\"11111\", \"11\"]"
+   "expectedRaw": "[\"00011111111111\", \"\"]"
   },
   {
    "inputs": [
     {
      "name": "encodedRows",
      "type": "String[]",
-     "rawValue": "[\"render:05\", \"decode:00\", \"encode:\", \"\"]"
+     "rawValue": "[\"1b1\"]"
     }
    ],
-   "expectedRaw": "[\"#####\", \"\", \"\", \"\"]"
+   "expectedRaw": "[\"0111111111110\"]"
   },
   {
    "inputs": [
     {
      "name": "encodedRows",
      "type": "String[]",
-     "rawValue": "[\"3c2\", \"3c2\"]"
+     "rawValue": "[\"05\", \"31\"]"
     }
    ],
-   "expectedRaw": "[\"00011111111111100\", \"00011111111111100\"]"
+   "expectedRaw": "[\"11111\", \"0001\"]"
   },
   {
    "inputs": [
     {
      "name": "encodedRows",
      "type": "String[]",
-     "rawValue": "[\"23\"]"
+     "rawValue": "[\"cc\", \"00\"]"
     }
    ],
-   "expectedRaw": "[\"00111\"]"
+   "expectedRaw": "[\"000000000000111111111111\", \"\"]"
   }
  ]
 }

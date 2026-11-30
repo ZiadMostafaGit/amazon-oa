@@ -1,7 +1,7 @@
 {
  "problemId": "amazon-compute-encoded-product-name",
- "generatedAt": "2026-09-18T23:33:29",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:20",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,37 +9,47 @@
     {
      "name": "nameString",
      "type": "String",
-     "rawValue": "\"yxxxy\""
+     "rawValue": "\"eaedb\""
     }
    ],
-   "expectedRaw": "\"xyxyx\""
+   "expectedRaw": "\"ede\""
   },
   {
    "inputs": [
     {
      "name": "nameString",
      "type": "String",
-     "rawValue": "\"yxx\""
+     "rawValue": "\"b\""
     }
    ],
-   "expectedRaw": "\"xyx\""
+   "expectedRaw": "\"b\""
   },
   {
    "inputs": [
     {
      "name": "nameString",
      "type": "String",
-     "rawValue": "\"1\""
+     "rawValue": "\"becaea\""
     }
    ],
-   "expectedRaw": "\"1\""
+   "expectedRaw": "\"aecea\""
   },
   {
    "inputs": [
     {
      "name": "nameString",
      "type": "String",
-     "rawValue": "\"dedd\""
+     "rawValue": "\"bb\""
+    }
+   ],
+   "expectedRaw": "\"bb\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "nameString",
+     "type": "String",
+     "rawValue": "\"dded\""
     }
    ],
    "expectedRaw": "\"ded\""
@@ -49,20 +59,10 @@
     {
      "name": "nameString",
      "type": "String",
-     "rawValue": "\"yxxyy\""
+     "rawValue": "\"ebedaa\""
     }
    ],
-   "expectedRaw": "\"xyyyx\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "nameString",
-     "type": "String",
-     "rawValue": "\"dog\""
-    }
-   ],
-   "expectedRaw": "\"o\""
+   "expectedRaw": "\"aedea\""
   }
  ]
 }

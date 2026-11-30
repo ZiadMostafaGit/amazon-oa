@@ -1,7 +1,7 @@
 {
  "problemId": "deloitte-install-carbon-filters",
- "generatedAt": "2026-09-18T23:33:38",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:36",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,37 +9,17 @@
     {
      "name": "S",
      "type": "String",
-     "rawValue": "\"???abb\""
+     "rawValue": "\"??eae\""
     }
    ],
-   "expectedRaw": "\"aababb\""
+   "expectedRaw": "\"aaeae\""
   },
   {
    "inputs": [
     {
      "name": "S",
      "type": "String",
-     "rawValue": "\"a?b\""
-    }
-   ],
-   "expectedRaw": "\"aab\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "S",
-     "type": "String",
-     "rawValue": "\"1\""
-    }
-   ],
-   "expectedRaw": "\"1\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "S",
-     "type": "String",
-     "rawValue": "\"aa??aaa\""
+     "rawValue": "\"bedac\""
     }
    ],
    "expectedRaw": "\"\""
@@ -49,7 +29,7 @@
     {
      "name": "S",
      "type": "String",
-     "rawValue": "\"a?bbb\""
+     "rawValue": "\"b?debe\""
     }
    ],
    "expectedRaw": "\"\""
@@ -59,10 +39,30 @@
     {
      "name": "S",
      "type": "String",
-     "rawValue": "\"dog\""
+     "rawValue": "\"?e?bed\""
     }
    ],
    "expectedRaw": "\"\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "S",
+     "type": "String",
+     "rawValue": "\"b\""
+    }
+   ],
+   "expectedRaw": "\"b\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "S",
+     "type": "String",
+     "rawValue": "\"db\""
+    }
+   ],
+   "expectedRaw": "\"db\""
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
  "problemId": "pinterest-shortest-source-subsequences",
- "generatedAt": "2026-09-18T23:33:54",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:56",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -14,37 +14,7 @@
     {
      "name": "target",
      "type": "String",
-     "rawValue": "\"abc\""
-    }
-   ],
-   "expectedRaw": "1"
-  },
-  {
-   "inputs": [
-    {
-     "name": "source",
-     "type": "String",
-     "rawValue": "\"abcbc\""
-    },
-    {
-     "name": "target",
-     "type": "String",
-     "rawValue": "\"abcbc\""
-    }
-   ],
-   "expectedRaw": "1"
-  },
-  {
-   "inputs": [
-    {
-     "name": "source",
-     "type": "String",
-     "rawValue": "\"\""
-    },
-    {
-     "name": "target",
-     "type": "String",
-     "rawValue": "\"xyz\""
+     "rawValue": "\"eaed\""
     }
    ],
    "expectedRaw": "-1"
@@ -54,27 +24,12 @@
     {
      "name": "source",
      "type": "String",
-     "rawValue": "\"10\""
+     "rawValue": "\"ebcdb\""
     },
     {
      "name": "target",
      "type": "String",
-     "rawValue": "\"blue\""
-    }
-   ],
-   "expectedRaw": "-1"
-  },
-  {
-   "inputs": [
-    {
-     "name": "source",
-     "type": "String",
-     "rawValue": "\"abcbc\""
-    },
-    {
-     "name": "target",
-     "type": "String",
-     "rawValue": "\"abc\""
+     "rawValue": "\"d\""
     }
    ],
    "expectedRaw": "1"
@@ -84,12 +39,57 @@
     {
      "name": "source",
      "type": "String",
-     "rawValue": "\"acdbc\""
+     "rawValue": "\"bdebeb\""
     },
     {
      "name": "target",
      "type": "String",
-     "rawValue": "\"acdbc\""
+     "rawValue": "\"abcbc\""
+    }
+   ],
+   "expectedRaw": "-1"
+  },
+  {
+   "inputs": [
+    {
+     "name": "source",
+     "type": "String",
+     "rawValue": "\"b\""
+    },
+    {
+     "name": "target",
+     "type": "String",
+     "rawValue": "\"dad\""
+    }
+   ],
+   "expectedRaw": "-1"
+  },
+  {
+   "inputs": [
+    {
+     "name": "source",
+     "type": "String",
+     "rawValue": "\"dabebe\""
+    },
+    {
+     "name": "target",
+     "type": "String",
+     "rawValue": "\"abdced\""
+    }
+   ],
+   "expectedRaw": "-1"
+  },
+  {
+   "inputs": [
+    {
+     "name": "source",
+     "type": "String",
+     "rawValue": "\"ab\""
+    },
+    {
+     "name": "target",
+     "type": "String",
+     "rawValue": "\"ab\""
     }
    ],
    "expectedRaw": "1"

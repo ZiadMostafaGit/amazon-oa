@@ -1,35 +1,25 @@
 {
  "problemId": "amazon-convert-to-good-string",
- "generatedAt": "2026-11-10T15:26:05",
- "from": "reference solution, verified 2026-11-10T15:25:39",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:20",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 2,
  "cases": [
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"1111101110100\""
+     "rawValue": "\"03131\""
     }
    ],
-   "expectedRaw": "2"
+   "expectedRaw": "1"
   },
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"11110110100\""
-    }
-   ],
-   "expectedRaw": "2"
-  },
-  {
-   "inputs": [
-    {
-     "name": "s",
-     "type": "String",
-     "rawValue": "\"1\""
+     "rawValue": "\"20\""
     }
    ],
    "expectedRaw": "0"
@@ -39,27 +29,37 @@
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"1111011101100\""
+     "rawValue": "\"303012\""
     }
    ],
-   "expectedRaw": "2"
+   "expectedRaw": "1"
   },
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"1111011110100\""
+     "rawValue": "\"312\""
     }
    ],
-   "expectedRaw": "2"
+   "expectedRaw": "1"
   },
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"dog\""
+     "rawValue": "\"13\""
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"23\""
     }
    ],
    "expectedRaw": "0"

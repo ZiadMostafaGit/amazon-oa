@@ -1,7 +1,7 @@
 {
  "problemId": "persistent-systems-reverse-string",
- "generatedAt": "2026-09-18T23:33:54",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:56",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,60 +9,60 @@
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"FasttPrep\""
+     "rawValue": "\"!bCd\""
     }
    ],
-   "expectedRaw": "\"perPttsaF\""
+   "expectedRaw": "\"dCb!\""
   },
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"FastPrp\""
+     "rawValue": "\"b\""
     }
    ],
-   "expectedRaw": "\"prPtsaF\""
+   "expectedRaw": "\"b\""
   },
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"1\""
+     "rawValue": "\"Ab\""
     }
    ],
-   "expectedRaw": "\"1\""
+   "expectedRaw": "\"bA\""
   },
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"a bb!\""
+     "rawValue": "\"dog\""
     }
    ],
-   "expectedRaw": "\"!bb a\""
+   "expectedRaw": "\"god\""
   },
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\" b!\""
+     "rawValue": "\"!b\""
     }
    ],
-   "expectedRaw": "\"!b \""
+   "expectedRaw": "\"b!\""
   },
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"a  b!\""
+     "rawValue": "\"C\""
     }
    ],
-   "expectedRaw": "\"!b  a\""
+   "expectedRaw": "\"C\""
   }
  ]
 }

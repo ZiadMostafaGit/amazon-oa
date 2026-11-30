@@ -1,50 +1,20 @@
 {
  "problemId": "stripe-http-accept-language-part1",
- "generatedAt": "2026-09-18T23:33:58",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:36:01",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 1,
  "cases": [
   {
    "inputs": [
     {
      "name": "acceptHeader",
      "type": "String",
-     "rawValue": "\"fr-CA\""
+     "rawValue": "\"Bae\""
     },
     {
      "name": "supportedLanguages",
      "type": "String[]",
      "rawValue": "[\"fr-CA\", \"fr-FR\"]"
-    }
-   ],
-   "expectedRaw": "[\"fr-CA\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "acceptHeader",
-     "type": "String",
-     "rawValue": "\"en-US\""
-    },
-    {
-     "name": "supportedLanguages",
-     "type": "String[]",
-     "rawValue": "[\"en-US\", \"fr-CA\", \"fr-FR\", \"fr-CA\"]"
-    }
-   ],
-   "expectedRaw": "[\"en-US\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "acceptHeader",
-     "type": "String",
-     "rawValue": "\"fr-FR\""
-    },
-    {
-     "name": "supportedLanguages",
-     "type": "String[]",
-     "rawValue": "[\"en-US\", \"fr-CA\", \"en-US\"]"
     }
    ],
    "expectedRaw": "[]"
@@ -54,12 +24,27 @@
     {
      "name": "acceptHeader",
      "type": "String",
-     "rawValue": "\"en-US\""
+     "rawValue": "\"fr-CA\""
     },
     {
      "name": "supportedLanguages",
      "type": "String[]",
-     "rawValue": "[\"en-US\", \"fr-FR\", \"en-US\", \"fr-CA\"]"
+     "rawValue": "[\"en-US\", \"en-US\", \"fr-CA\", \"en-US\"]"
+    }
+   ],
+   "expectedRaw": "[\"fr-CA\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "acceptHeader",
+     "type": "String",
+     "rawValue": "\"en-US, fr-CA, fr-FR\""
+    },
+    {
+     "name": "supportedLanguages",
+     "type": "String[]",
+     "rawValue": "[\"en-US\", \"en-US\"]"
     }
    ],
    "expectedRaw": "[\"en-US\", \"en-US\"]"
@@ -69,15 +54,15 @@
     {
      "name": "acceptHeader",
      "type": "String",
-     "rawValue": "\"fr-FR, fr\""
+     "rawValue": "\"B\""
     },
     {
      "name": "supportedLanguages",
      "type": "String[]",
-     "rawValue": "[\"en-US\", \"fr-FR\", \"fr-CA\", \"fr-FR\"]"
+     "rawValue": "[\"en-US\", \"fr-FR\"]"
     }
    ],
-   "expectedRaw": "[\"fr-FR\", \"fr-FR\", \"fr-CA\"]"
+   "expectedRaw": "[]"
   },
   {
    "inputs": [
@@ -89,10 +74,25 @@
     {
      "name": "supportedLanguages",
      "type": "String[]",
-     "rawValue": "[\"fr-CA\", \"en-US\"]"
+     "rawValue": "[\"fr-FR\", \"fr-FR\"]"
     }
    ],
-   "expectedRaw": "[\"fr-CA\"]"
+   "expectedRaw": "[]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "acceptHeader",
+     "type": "String",
+     "rawValue": "\"fr-CA\""
+    },
+    {
+     "name": "supportedLanguages",
+     "type": "String[]",
+     "rawValue": "[\"en-US\", \"en-US\"]"
+    }
+   ],
+   "expectedRaw": "[]"
   }
  ]
 }

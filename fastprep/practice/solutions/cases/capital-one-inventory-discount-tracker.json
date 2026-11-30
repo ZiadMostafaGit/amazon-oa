@@ -1,24 +1,9 @@
 {
  "problemId": "capital-one-inventory-discount-tracker",
- "generatedAt": "2026-09-18T23:33:36",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 32,
+ "generatedAt": "2026-11-30T22:35:33",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 40,
  "cases": [
-  {
-   "inputs": [
-    {
-     "name": "pricelist",
-     "type": "String[]",
-     "rawValue": "[\"item2: 200\", \"item2: 200\", \"item1: 100\"]"
-    },
-    {
-     "name": "logs",
-     "type": "String[]",
-     "rawValue": "[\"sell item2, 1\", \"discount_start item2, 40, 1\", \"discount_end item2\", \"sell item2, 2\", \"sell item1, 1\", \"selll item1, 2\", \"sell item2, 2\", \"sell item1, 1\"]"
-    }
-   ],
-   "expectedRaw": "1200"
-  },
   {
    "inputs": [
     {
@@ -29,7 +14,7 @@
     {
      "name": "logs",
      "type": "String[]",
-     "rawValue": "[\"sell item1, 2\", \"diiscount_start item2, 40, 1\", \"sell item2, 2\", \"discount_end item2\", \"sell item1, 1\", \"sell item2, 2\", \"sell item2, 1\"]"
+     "rawValue": "[\"sell item1, 1\", \"sell item2, 2\", \"c2\", \"sell item1, 1\", \"sell item2, 2\", \"sell item1, 1\", \"discount_end item2\", \"sell item2, 1\"]"
     }
    ],
    "expectedRaw": "1300"
@@ -44,25 +29,25 @@
     {
      "name": "logs",
      "type": "String[]",
-     "rawValue": "[\"sell item1, 2\", \"sell item2, 2\", \"discount_start item2, 40, 1\", \"sell item2, 2\", \"sell item1, 1\", \"discount_end item2\", \"sell item2, 1\"]"
+     "rawValue": "[\"discount_end item2\", \"sell item1, 1\", \"sell item2, 2\", \"discount_start item2, 40, 1\", \"sell item2, 1\", \"sell item1, 2\", \"sell item1, 1\", \"sell item2, 2\"]"
     }
    ],
-   "expectedRaw": "1260"
+   "expectedRaw": "1360"
   },
   {
    "inputs": [
     {
      "name": "pricelist",
      "type": "String[]",
-     "rawValue": "[]"
+     "rawValue": "[\"item1: 100\", \"item2: 200\", \"item2: 200\"]"
     },
     {
      "name": "logs",
      "type": "String[]",
-     "rawValue": "[]"
+     "rawValue": "[\"sell item1, 1\", \"sell item1, 1\", \"sell item1, 2\", \"sell item2, 2\", \"discount_start item2, 40, 1\", \"sell item2, 2\", \"sell item1, 1\", \"discount_end item2\", \"sell item2, 1\"]"
     }
    ],
-   "expectedRaw": "0"
+   "expectedRaw": "1460"
   },
   {
    "inputs": [
@@ -74,25 +59,40 @@
     {
      "name": "logs",
      "type": "String[]",
-     "rawValue": "[\"discount_start item2, 40, 1\", \"sell item2, 2\", \"sell item1, 1\", \"sell item1, 1\", \"discount_end item2\", \"discount_start item2, 40, 1\", \"sell item2, 2\", \"discount_start item2, 40, 1\", \"sell item1, 2\", \"sell item2, 1\"]"
+     "rawValue": "[\"sell item1, 2\", \"discount_start item2, 40, 1\", \"sell item1, 1\", \"sell item2, 1\", \"discount_end item2\", \"sell item2, 2\", \"sell item1, 1\", \"sell item2, 2\"]"
     }
    ],
-   "expectedRaw": "1280"
+   "expectedRaw": "1360"
   },
   {
    "inputs": [
     {
      "name": "pricelist",
      "type": "String[]",
-     "rawValue": "[]"
+     "rawValue": "[\"item1: 100\", \"item2: 200\"]"
     },
     {
      "name": "logs",
      "type": "String[]",
-     "rawValue": "[\"a\", \"a\", \"red\", \"ab\", \"blue\"]"
+     "rawValue": "[\"sell item1, 1\", \"sell item1, 2\", \"sell item2, 2\", \"discount_start item2, 40, 1\", \"sell item2, 2\", \"sell item1, 1\", \"sell item2, 2\", \"discount_end item2\", \"sell item2, 1\"]"
     }
    ],
-   "expectedRaw": "0"
+   "expectedRaw": "1760"
+  },
+  {
+   "inputs": [
+    {
+     "name": "pricelist",
+     "type": "String[]",
+     "rawValue": "[\"item2: 200\", \"item2: 200\", \"item1: 100\", \"item2: 200\"]"
+    },
+    {
+     "name": "logs",
+     "type": "String[]",
+     "rawValue": "[\"sell item2, 1\", \"sell item1, 1\", \"discount_end item2\", \"discount_start item2, 40, 1\", \"sell item1, 1\", \"sell item2, 2\", \"sell item1, 2\"]"
+    }
+   ],
+   "expectedRaw": "960"
   }
  ]
 }

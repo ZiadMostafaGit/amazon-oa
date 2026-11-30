@@ -1,7 +1,7 @@
 {
  "problemId": "deloitte-maximum-sum-rectangle",
- "generatedAt": "2026-09-18T23:33:38",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:36",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 2,
  "cases": [
   {
@@ -9,60 +9,60 @@
     {
      "name": "matrix",
      "type": "int[][]",
-     "rawValue": "[[3, 8, 10, 1, 3]]"
+     "rawValue": "[[3, -7, 10, 1, 3]]"
     }
    ],
-   "expectedRaw": "25"
+   "expectedRaw": "14"
   },
   {
    "inputs": [
     {
      "name": "matrix",
      "type": "int[][]",
-     "rawValue": "[[2, -1, 2, 3, -9], [2, -3, 2, 3, -9], [2, -1, 2, 3, -9]]"
+     "rawValue": "[[2, -3, -3, -14, -14]]"
     }
    ],
-   "expectedRaw": "16"
+   "expectedRaw": "2"
   },
   {
    "inputs": [
     {
      "name": "matrix",
      "type": "int[][]",
-     "rawValue": "[[-1, -2]]"
+     "rawValue": "[[1, 2, -1, -4, -20], [3, 10, 1, 3, 3], [-4, -1, 1, 7, -6]]"
     }
    ],
-   "expectedRaw": "-1"
+   "expectedRaw": "21"
   },
   {
    "inputs": [
     {
      "name": "matrix",
      "type": "int[][]",
-     "rawValue": "[[-2]]"
+     "rawValue": "[[-4, -1, 1, -17, -11], [-8, -3, 4, 2, 1], [3, -5, 10, 1, 3], [1, 2, -1, -4, -20]]"
     }
    ],
-   "expectedRaw": "-2"
+   "expectedRaw": "21"
   },
   {
    "inputs": [
     {
      "name": "matrix",
      "type": "int[][]",
-     "rawValue": "[[1, -4, -4, -4]]"
+     "rawValue": "[[-18, -17]]"
     }
    ],
-   "expectedRaw": "1"
+   "expectedRaw": "-17"
   },
   {
    "inputs": [
     {
      "name": "matrix",
      "type": "int[][]",
-     "rawValue": "[[1, 2, -1, -4, -20], [3, 8, 10, 1, 3], [-8, -3, 4, 2, 1], [3, 8, 10, 1, 3], [-4, -1, 1, 7, -6]]"
+     "rawValue": "[[-8, -12]]"
     }
    ],
-   "expectedRaw": "49"
+   "expectedRaw": "-8"
   }
  ]
 }

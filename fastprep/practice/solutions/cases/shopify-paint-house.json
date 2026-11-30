@@ -1,8 +1,8 @@
 {
  "problemId": "shopify-paint-house",
- "generatedAt": "2026-11-06T16:49:33",
- "from": "reference solution, verified 2026-11-06T16:48:47",
- "rejected": 3,
+ "generatedAt": "2026-11-30T22:35:59",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 6,
  "cases": [
   {
    "inputs": [
@@ -19,16 +19,6 @@
     {
      "name": "costs",
      "type": "int[][]",
-     "rawValue": "[[17, 2, 17], [14, 3, 19], [17, 2, 17], [16, 16, 5]]"
-    }
-   ],
-   "expectedRaw": "23"
-  },
-  {
-   "inputs": [
-    {
-     "name": "costs",
-     "type": "int[][]",
      "rawValue": "[[16, 16, 5], [16, 16, 5], [14, 3, 19]]"
     }
    ],
@@ -39,27 +29,37 @@
     {
      "name": "costs",
      "type": "int[][]",
-     "rawValue": "[]"
+     "rawValue": "[[17, 2, 17], [9, 16, 5]]"
     }
    ],
-   "expectedRaw": "0"
+   "expectedRaw": "7"
   },
   {
    "inputs": [
     {
      "name": "costs",
      "type": "int[][]",
-     "rawValue": "[[17, 17, 17], [16, 16, 5], [14, 3, 19], [17, 2, 17]]"
+     "rawValue": "[[16, 16, 5], [14, 3, 19]]"
     }
    ],
-   "expectedRaw": "38"
+   "expectedRaw": "8"
   },
   {
    "inputs": [
     {
      "name": "costs",
      "type": "int[][]",
-     "rawValue": "[[7, 6, 2], [7, 6, 2]]"
+     "rawValue": "[[7, 14, 2]]"
+    }
+   ],
+   "expectedRaw": "2"
+  },
+  {
+   "inputs": [
+    {
+     "name": "costs",
+     "type": "int[][]",
+     "rawValue": "[[7, 6, 2], [12, 6, 14]]"
     }
    ],
    "expectedRaw": "8"

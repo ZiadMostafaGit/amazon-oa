@@ -1,7 +1,7 @@
 {
  "problemId": "bloomberg-find-longest-chain",
- "generatedAt": "2026-09-18T23:33:35",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:30",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,7 +9,7 @@
     {
      "name": "words",
      "type": "String[]",
-     "rawValue": "[\"a\", \"bads\"]"
+     "rawValue": "[\"eebc\", \"bads\"]"
     }
    ],
    "expectedRaw": "1"
@@ -19,20 +19,10 @@
     {
      "name": "words",
      "type": "String[]",
-     "rawValue": "[\"c\", \"ac\", \"a\", \"bads\", \"bac\", \"bads\"]"
+     "rawValue": "[\"bac\", \"bads\", \"acea\", \"a\", \"c\", \"bads\"]"
     }
    ],
-   "expectedRaw": "3"
-  },
-  {
-   "inputs": [
-    {
-     "name": "words",
-     "type": "String[]",
-     "rawValue": "[\"ac\", \"a\", \"c\", \"bads\"]"
-    }
-   ],
-   "expectedRaw": "2"
+   "expectedRaw": "1"
   },
   {
    "inputs": [
@@ -49,7 +39,17 @@
     {
      "name": "words",
      "type": "String[]",
-     "rawValue": "[\"c\", \"a\", \"c\", \"c\", \"bads\", \"bac\"]"
+     "rawValue": "[\"ac\", \"a\", \"ed\", \"ac\", \"bads\", \"a\"]"
+    }
+   ],
+   "expectedRaw": "2"
+  },
+  {
+   "inputs": [
+    {
+     "name": "words",
+     "type": "String[]",
+     "rawValue": "[\"bdc\"]"
     }
    ],
    "expectedRaw": "1"
@@ -59,10 +59,10 @@
     {
      "name": "words",
      "type": "String[]",
-     "rawValue": "[]"
+     "rawValue": "[\"bac\", \"ac\", \"a\", \"a\"]"
     }
    ],
-   "expectedRaw": "0"
+   "expectedRaw": "3"
   }
  ]
 }

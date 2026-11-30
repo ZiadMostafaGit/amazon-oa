@@ -1,20 +1,35 @@
 {
  "problemId": "stripe-deployment-window-scheduler",
- "generatedAt": "2026-11-30T01:14:48",
- "from": "reference solution, verified 2026-11-30T01:14:03",
- "rejected": 12,
+ "generatedAt": "2026-11-30T22:36:01",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 119,
  "cases": [
   {
    "inputs": [
     {
      "name": "part",
      "type": "String",
-     "rawValue": "\"1020,0,10,5\""
+     "rawValue": "\"part1\""
     },
     {
      "name": "inputCsv",
      "type": "String[]",
-     "rawValue": "[\"1020,0,10,5\", \"550,55,freeze,-480\", \"550,565,freeze,-480\", \"540,600,allowed,-480\"]"
+     "rawValue": "[\"570,585,freeze\", \"540,600,allowed\"]"
+    }
+   ],
+   "expectedRaw": "[[540, 570], [585, 600]]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "part",
+     "type": "String",
+     "rawValue": "\"0ac000\""
+    },
+    {
+     "name": "inputCsv",
+     "type": "String[]",
+     "rawValue": "[\"1020,0,10,5\", \"540,600,allowed,-480\", \"550,565,freeze,-480\", \"1020,0,10,5\"]"
     }
    ],
    "expectedRaw": "[[1020, 1030], [1045, 1080]]"
@@ -24,7 +39,22 @@
     {
      "name": "part",
      "type": "String",
-     "rawValue": "\"1020,0,10,5\""
+     "rawValue": "\"10d\""
+    },
+    {
+     "name": "inputCsv",
+     "type": "String[]",
+     "rawValue": "[\"1020,0,10,5\", \"540,600,allowed,-48\"]"
+    }
+   ],
+   "expectedRaw": "[]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "part",
+     "type": "String",
+     "rawValue": "\"part2\""
     },
     {
      "name": "inputCsv",
@@ -39,37 +69,7 @@
     {
      "name": "part",
      "type": "String",
-     "rawValue": "\"part1\""
-    },
-    {
-     "name": "inputCsv",
-     "type": "String[]",
-     "rawValue": "[\"540,600,allowed\"]"
-    }
-   ],
-   "expectedRaw": "[[540, 600]]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "part",
-     "type": "String",
-     "rawValue": "\"part2\""
-    },
-    {
-     "name": "inputCsv",
-     "type": "String[]",
-     "rawValue": "[\"1020,0,10,5\", \"550,565,freeze,-480\", \"540,600,allowed,-480\"]"
-    }
-   ],
-   "expectedRaw": "[[1020, 1030], [1045, 1080]]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "part",
-     "type": "String",
-     "rawValue": "\"1020,0,10,5\""
+     "rawValue": "\"a\""
     },
     {
      "name": "inputCsv",
@@ -84,12 +84,12 @@
     {
      "name": "part",
      "type": "String",
-     "rawValue": "\"part1\""
+     "rawValue": "\"0\""
     },
     {
      "name": "inputCsv",
      "type": "String[]",
-     "rawValue": "[\"540,600,alloweed\"]"
+     "rawValue": "[\"1020,0,10,5\", \"550,565,freeze,-480\"]"
     }
    ],
    "expectedRaw": "[]"

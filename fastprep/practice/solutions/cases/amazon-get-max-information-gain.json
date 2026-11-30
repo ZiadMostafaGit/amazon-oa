@@ -1,7 +1,7 @@
 {
  "problemId": "amazon-get-max-information-gain",
- "generatedAt": "2026-09-18T23:33:30",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:21",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 1,
  "cases": [
   {
@@ -9,72 +9,12 @@
     {
      "name": "dataSet",
      "type": "String[]",
-     "rawValue": "[\"mo\", \"mo\"]"
+     "rawValue": "[\"mo\", \"becaea\"]"
     },
     {
      "name": "max_common_features",
      "type": "int",
      "rawValue": "2"
-    }
-   ],
-   "expectedRaw": "0"
-  },
-  {
-   "inputs": [
-    {
-     "name": "dataSet",
-     "type": "String[]",
-     "rawValue": "[\"abofh\", \"ab\"]"
-    },
-    {
-     "name": "max_common_features",
-     "type": "int",
-     "rawValue": "1"
-    }
-   ],
-   "expectedRaw": "0"
-  },
-  {
-   "inputs": [
-    {
-     "name": "dataSet",
-     "type": "String[]",
-     "rawValue": "[\"bcdef\", \"bcdef\"]"
-    },
-    {
-     "name": "max_common_features",
-     "type": "int",
-     "rawValue": "1"
-    }
-   ],
-   "expectedRaw": "0"
-  },
-  {
-   "inputs": [
-    {
-     "name": "dataSet",
-     "type": "String[]",
-     "rawValue": "[\"ab\", \"abofh\"]"
-    },
-    {
-     "name": "max_common_features",
-     "type": "int",
-     "rawValue": "-2"
-    }
-   ],
-   "expectedRaw": "0"
-  },
-  {
-   "inputs": [
-    {
-     "name": "dataSet",
-     "type": "String[]",
-     "rawValue": "[\"a\", \"bcdef\"]"
-    },
-    {
-     "name": "max_common_features",
-     "type": "int",
-     "rawValue": "0"
     }
    ],
    "expectedRaw": "4"
@@ -84,12 +24,72 @@
     {
      "name": "dataSet",
      "type": "String[]",
-     "rawValue": "[\"ab\"]"
+     "rawValue": "[\"ead\"]"
     },
     {
      "name": "max_common_features",
      "type": "int",
-     "rawValue": "-6"
+     "rawValue": "1"
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "dataSet",
+     "type": "String[]",
+     "rawValue": "[\"ab\", \"cat\", \"dog\", \"b\"]"
+    },
+    {
+     "name": "max_common_features",
+     "type": "int",
+     "rawValue": "3"
+    }
+   ],
+   "expectedRaw": "2"
+  },
+  {
+   "inputs": [
+    {
+     "name": "dataSet",
+     "type": "String[]",
+     "rawValue": "[\"abofh\"]"
+    },
+    {
+     "name": "max_common_features",
+     "type": "int",
+     "rawValue": "1"
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "dataSet",
+     "type": "String[]",
+     "rawValue": "[\"d\"]"
+    },
+    {
+     "name": "max_common_features",
+     "type": "int",
+     "rawValue": "1"
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "dataSet",
+     "type": "String[]",
+     "rawValue": "[\"cbed\"]"
+    },
+    {
+     "name": "max_common_features",
+     "type": "int",
+     "rawValue": "1"
     }
    ],
    "expectedRaw": "0"

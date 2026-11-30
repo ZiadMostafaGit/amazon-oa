@@ -1,20 +1,20 @@
 {
  "problemId": "stripe-fraud-ring-size",
- "generatedAt": "2026-11-06T15:18:36",
- "from": "reference solution, verified 2026-11-06T15:17:56",
- "rejected": 3,
+ "generatedAt": "2026-11-30T22:36:01",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 89,
  "cases": [
   {
    "inputs": [
     {
      "name": "transactions",
      "type": "String[]",
-     "rawValue": "[\"Charlie,D2,CC2\", \"Eve,D3,CC4\"]"
+     "rawValue": "[\"Alice,D1,CC1\", \"Alice,D1,CC1\", \"Charlie,D,CC2\", \"David,D3,CC3\", \"Alice,D1,CC1\", \"Eve,D3,CC4\"]"
     },
     {
      "name": "targetUser",
      "type": "String",
-     "rawValue": "\"Eve,D3,CC4\""
+     "rawValue": "\"ae\""
     }
    ],
    "expectedRaw": "0"
@@ -24,12 +24,27 @@
     {
      "name": "transactions",
      "type": "String[]",
-     "rawValue": "[\"David,D3,CC3\", \"Bob,D1,CC2\", \"Charlie,D2,CC2\", \"Eve,D3,CC4\", \"Alice,D1,CC1\", \"Eve,D3,CC4\"]"
+     "rawValue": "[\"Alice,D1,CC1\", \"Bob,D1,CC2\", \"Bob,D1,CC2\", \"Charlie,D2,CC2\", \"David,D3,CC3\", \"Eve,D3,CC4\"]"
     },
     {
      "name": "targetUser",
      "type": "String",
-     "rawValue": "\"David,D3,CC3\""
+     "rawValue": "\"Alice\""
+    }
+   ],
+   "expectedRaw": "3"
+  },
+  {
+   "inputs": [
+    {
+     "name": "transactions",
+     "type": "String[]",
+     "rawValue": "[\"B,D2,C2\", \"B,D2,C2\", \"C,D3,C3\"]"
+    },
+    {
+     "name": "targetUser",
+     "type": "String",
+     "rawValue": "\"AdAc\""
     }
    ],
    "expectedRaw": "0"
@@ -39,12 +54,12 @@
     {
      "name": "transactions",
      "type": "String[]",
-     "rawValue": "[\"Charlie,D2,CC2\", \"David,D3,CC3\", \"Alice,D1,CC1\", \"Eve,D3,CC4\", \"Bob,D1,CC2\", \"David,D3,CC3\"]"
+     "rawValue": "[\"Bob,D1,CC2\", \"Charle,D2,CC2\", \"David,D3,CC3\"]"
     },
     {
      "name": "targetUser",
      "type": "String",
-     "rawValue": "\"David,D3,CC3\""
+     "rawValue": "\"Alice\""
     }
    ],
    "expectedRaw": "0"
@@ -54,12 +69,12 @@
     {
      "name": "transactions",
      "type": "String[]",
-     "rawValue": "[\"Bob,D1,CC2\", \"Charlie,D2,CC2\", \"David,D3,CC3\", \"David,D3,CC3\", \"Eve,D3,CC4\"]"
+     "rawValue": "[\"C,D3,C3\"]"
     },
     {
      "name": "targetUser",
      "type": "String",
-     "rawValue": "\"Alice,D1,CC1\""
+     "rawValue": "\"bCd\""
     }
    ],
    "expectedRaw": "0"
@@ -69,27 +84,12 @@
     {
      "name": "transactions",
      "type": "String[]",
-     "rawValue": "[\"A,D1,C1\", \"B,D2,C2\", \"C,D3,C3\", \"A,D1,C1\"]"
+     "rawValue": "[\"Bob,D1,CC2\", \"Bob,D1,CC2\", \"Charlie,D2,CC2\", \"David,D3,CC3\", \"Eve,D3,CC4\"]"
     },
     {
      "name": "targetUser",
      "type": "String",
-     "rawValue": "\"A,D1,C1\""
-    }
-   ],
-   "expectedRaw": "0"
-  },
-  {
-   "inputs": [
-    {
-     "name": "transactions",
-     "type": "String[]",
-     "rawValue": "[\"Bob,D1,CC2\", \"Charlie,D2,CC2\", \"Bob,D1,CC2\", \"David,D3,CC3\", \"Eve,D3,CC4\"]"
-    },
-    {
-     "name": "targetUser",
-     "type": "String",
-     "rawValue": "\"Eve,D3,CC4\""
+     "rawValue": "\"bd\""
     }
    ],
    "expectedRaw": "0"

@@ -1,35 +1,15 @@
 {
  "problemId": "anthropic-repair-bootloader-program",
- "generatedAt": "2026-09-18T23:33:33",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:26",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 27,
  "cases": [
   {
    "inputs": [
     {
      "name": "instructions",
      "type": "String[]",
-     "rawValue": "[\"jump -1\"]"
-    }
-   ],
-   "expectedRaw": "0"
-  },
-  {
-   "inputs": [
-    {
-     "name": "instructions",
-     "type": "String[]",
-     "rawValue": "[\"plus +1\", \"next +0\", \"plus +3\", \"next +0\", \"plus +3\"]"
-    }
-   ],
-   "expectedRaw": "7"
-  },
-  {
-   "inputs": [
-    {
-     "name": "instructions",
-     "type": "String[]",
-     "rawValue": "[\"next +0\", \"jump -1\", \"plus +1\", \"plus +3\", \"plus +1\"]"
+     "rawValue": "[\"plus +1\", \"plus +1\", \"jump -1\", \"plus +3\"]"
     }
    ],
    "expectedRaw": "5"
@@ -39,10 +19,30 @@
     {
      "name": "instructions",
      "type": "String[]",
-     "rawValue": "[\"plus +3\", \"jump -1\"]"
+     "rawValue": "[\"next +0\", \"plus +1\", \"jump -1\", \"plus +1\"]"
     }
    ],
-   "expectedRaw": "3"
+   "expectedRaw": "2"
+  },
+  {
+   "inputs": [
+    {
+     "name": "instructions",
+     "type": "String[]",
+     "rawValue": "[\"next +0\", \"plus +1\", \"plus +3\"]"
+    }
+   ],
+   "expectedRaw": "4"
+  },
+  {
+   "inputs": [
+    {
+     "name": "instructions",
+     "type": "String[]",
+     "rawValue": "[\"plus +1\", \"plus +3\", \"plus +3\"]"
+    }
+   ],
+   "expectedRaw": "7"
   },
   {
    "inputs": [
@@ -59,10 +59,10 @@
     {
      "name": "instructions",
      "type": "String[]",
-     "rawValue": "[]"
+     "rawValue": "[\"next +0\", \"plus +3\", \"jump -1\", \"plus +1\"]"
     }
    ],
-   "expectedRaw": "0"
+   "expectedRaw": "4"
   }
  ]
 }

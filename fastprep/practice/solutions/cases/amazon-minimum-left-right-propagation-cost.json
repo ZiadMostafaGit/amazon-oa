@@ -1,7 +1,7 @@
 {
  "problemId": "amazon-minimum-left-right-propagation-cost",
- "generatedAt": "2026-11-10T15:26:06",
- "from": "reference solution, verified 2026-11-10T15:25:39",
+ "generatedAt": "2026-11-30T22:35:23",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -19,37 +19,17 @@
     {
      "name": "values",
      "type": "int[]",
-     "rawValue": "[-2, 1, 4]"
+     "rawValue": "[4, 7, 1]"
     }
    ],
-   "expectedRaw": "-4"
+   "expectedRaw": "2"
   },
   {
    "inputs": [
     {
      "name": "values",
      "type": "int[]",
-     "rawValue": "[3, 4, 4]"
-    }
-   ],
-   "expectedRaw": "4"
-  },
-  {
-   "inputs": [
-    {
-     "name": "values",
-     "type": "int[]",
-     "rawValue": "[2, 5, 2, 4]"
-    }
-   ],
-   "expectedRaw": "6"
-  },
-  {
-   "inputs": [
-    {
-     "name": "values",
-     "type": "int[]",
-     "rawValue": "[]"
+     "rawValue": "[7]"
     }
    ],
    "expectedRaw": "0"
@@ -59,7 +39,27 @@
     {
      "name": "values",
      "type": "int[]",
-     "rawValue": "[2, 5, 4]"
+     "rawValue": "[2, 8, 9, 4, 10]"
+    }
+   ],
+   "expectedRaw": "8"
+  },
+  {
+   "inputs": [
+    {
+     "name": "values",
+     "type": "int[]",
+     "rawValue": "[8]"
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "values",
+     "type": "int[]",
+     "rawValue": "[5, 2, 7]"
     }
    ],
    "expectedRaw": "4"

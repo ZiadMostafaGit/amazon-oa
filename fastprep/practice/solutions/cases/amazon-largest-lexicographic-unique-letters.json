@@ -1,9 +1,49 @@
 {
  "problemId": "amazon-largest-lexicographic-unique-letters",
- "generatedAt": "2026-09-18T23:33:30",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:22",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"eaedb\""
+    }
+   ],
+   "expectedRaw": "\"eadb\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"b\""
+    }
+   ],
+   "expectedRaw": "\"b\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"becaea\""
+    }
+   ],
+   "expectedRaw": "\"beca\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"bb\""
+    }
+   ],
+   "expectedRaw": "\"b\""
+  },
   {
    "inputs": [
     {
@@ -19,50 +59,10 @@
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"bcac\""
+     "rawValue": "\"ebedaa\""
     }
    ],
-   "expectedRaw": "\"bca\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "s",
-     "type": "String",
-     "rawValue": "\"1\""
-    }
-   ],
-   "expectedRaw": "\"1\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "s",
-     "type": "String",
-     "rawValue": "\"bcabcc\""
-    }
-   ],
-   "expectedRaw": "\"cab\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "s",
-     "type": "String",
-     "rawValue": "\"bcabbc\""
-    }
-   ],
-   "expectedRaw": "\"cab\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "s",
-     "type": "String",
-     "rawValue": "\"bcaabc\""
-    }
-   ],
-   "expectedRaw": "\"cab\""
+   "expectedRaw": "\"ebda\""
   }
  ]
 }

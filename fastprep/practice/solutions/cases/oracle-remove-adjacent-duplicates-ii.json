@@ -1,7 +1,7 @@
 {
  "problemId": "oracle-remove-adjacent-duplicates-ii",
- "generatedAt": "2026-11-30T01:14:48",
- "from": "reference solution, verified 2026-11-30T01:14:03",
+ "generatedAt": "2026-11-30T22:35:55",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,90 +9,90 @@
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"deeeedbbcccbdaa\""
+     "rawValue": "\"dac\""
     },
     {
      "name": "k",
      "type": "int",
-     "rawValue": "3"
+     "rawValue": "9"
     }
    ],
-   "expectedRaw": "\"deddaa\""
+   "expectedRaw": "\"dac\""
   },
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"pbbcggttciiippooaaais\""
+     "rawValue": "\"pbbcggttciiippooais\""
     },
     {
      "name": "k",
      "type": "int",
-     "rawValue": "-1"
+     "rawValue": "2"
     }
    ],
-   "expectedRaw": "\"pbbcggttciiippooaaais\""
+   "expectedRaw": "\"piais\""
   },
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"abccd\""
+     "rawValue": "\"dadabc\""
     },
     {
      "name": "k",
      "type": "int",
-     "rawValue": "5"
+     "rawValue": "10"
     }
    ],
-   "expectedRaw": "\"abccd\""
+   "expectedRaw": "\"dadabc\""
   },
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"abd\""
+     "rawValue": "\"bed\""
     },
     {
      "name": "k",
      "type": "int",
-     "rawValue": "0"
+     "rawValue": "4"
     }
    ],
-   "expectedRaw": "\"abd\""
+   "expectedRaw": "\"bed\""
   },
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"eeedbbcccbdaa\""
+     "rawValue": "\"a\""
     },
     {
      "name": "k",
      "type": "int",
-     "rawValue": "-3"
+     "rawValue": "2"
     }
    ],
-   "expectedRaw": "\"eeedbbcccbdaa\""
+   "expectedRaw": "\"a\""
   },
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"dog\""
+     "rawValue": "\"edb\""
     },
     {
      "name": "k",
      "type": "int",
-     "rawValue": "-3"
+     "rawValue": "6"
     }
    ],
-   "expectedRaw": "\"dog\""
+   "expectedRaw": "\"edb\""
   }
  ]
 }

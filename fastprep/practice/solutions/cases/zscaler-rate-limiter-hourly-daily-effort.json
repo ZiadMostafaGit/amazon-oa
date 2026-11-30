@@ -1,38 +1,128 @@
 {
  "problemId": "zscaler-rate-limiter-hourly-daily-effort",
- "generatedAt": "2026-09-18T23:34:01",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:36:07",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 59,
  "cases": [
   {
    "inputs": [
     {
      "name": "userIds",
      "type": "String[]",
-     "rawValue": "[\"alice\", \"alice\"]"
+     "rawValue": "[\"u\", \"u\", \"u\"]"
     },
     {
      "name": "efforts",
      "type": "long[]",
-     "rawValue": "[4, 5, 6, 1]"
+     "rawValue": "[7, 3, 3]"
     },
     {
      "name": "timestamps",
      "type": "long[]",
-     "rawValue": "[0, 7200, 60, 120, 3600, 7200]"
+     "rawValue": "[0, 100, 100]"
     },
     {
      "name": "hourlyLimit",
      "type": "long",
-     "rawValue": "6"
+     "rawValue": "8"
     },
     {
      "name": "dailyLimit",
      "type": "long",
-     "rawValue": "0"
+     "rawValue": "10"
     }
    ],
-   "expectedRaw": "[false, false]"
+   "expectedRaw": "[true, false, false]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "userIds",
+     "type": "String[]",
+     "rawValue": "[\"bob\", \"alice\", \"u\", \"u\", \"bob\", \"alice\"]"
+    },
+    {
+     "name": "efforts",
+     "type": "long[]",
+     "rawValue": "[12, 4, 6, 12, 13, 5]"
+    },
+    {
+     "name": "timestamps",
+     "type": "long[]",
+     "rawValue": "[1, 6, 8, 9, 14, 16]"
+    },
+    {
+     "name": "hourlyLimit",
+     "type": "long",
+     "rawValue": "1"
+    },
+    {
+     "name": "dailyLimit",
+     "type": "long",
+     "rawValue": "12"
+    }
+   ],
+   "expectedRaw": "[false, false, false, false, false, false]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "userIds",
+     "type": "String[]",
+     "rawValue": "[\"alice\", \"alice\", \"alice\", \"bob\", \"alice\", \"alice\"]"
+    },
+    {
+     "name": "efforts",
+     "type": "long[]",
+     "rawValue": "[5, 5, 3, 5, 14, 8]"
+    },
+    {
+     "name": "timestamps",
+     "type": "long[]",
+     "rawValue": "[10, 20, 20, 3601, 3601, 86400]"
+    },
+    {
+     "name": "hourlyLimit",
+     "type": "long",
+     "rawValue": "8"
+    },
+    {
+     "name": "dailyLimit",
+     "type": "long",
+     "rawValue": "10"
+    }
+   ],
+   "expectedRaw": "[true, false, true, true, false, true]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "userIds",
+     "type": "String[]",
+     "rawValue": "[\"alice\", \"alice\", \"bob\", \"alice\"]"
+    },
+    {
+     "name": "efforts",
+     "type": "long[]",
+     "rawValue": "[5, 5, 3, 8]"
+    },
+    {
+     "name": "timestamps",
+     "type": "long[]",
+     "rawValue": "[10, 20, 20, 86400]"
+    },
+    {
+     "name": "hourlyLimit",
+     "type": "long",
+     "rawValue": "15"
+    },
+    {
+     "name": "dailyLimit",
+     "type": "long",
+     "rawValue": "7"
+    }
+   ],
+   "expectedRaw": "[true, false, true, false]"
   },
   {
    "inputs": [
@@ -44,42 +134,12 @@
     {
      "name": "efforts",
      "type": "long[]",
-     "rawValue": "[4, 6, -1, 1, 1]"
+     "rawValue": "[4, 1, 6, 1, 5, 1]"
     },
     {
      "name": "timestamps",
      "type": "long[]",
-     "rawValue": "[3600, 60, 120]"
-    },
-    {
-     "name": "hourlyLimit",
-     "type": "long",
-     "rawValue": "10"
-    },
-    {
-     "name": "dailyLimit",
-     "type": "long",
-     "rawValue": "1"
-    }
-   ],
-   "expectedRaw": "[false, false, true]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "userIds",
-     "type": "String[]",
-     "rawValue": "[\"alice\", \"alice\", \"bob\", \"alice\", \"alice\"]"
-    },
-    {
-     "name": "efforts",
-     "type": "long[]",
-     "rawValue": "[5, 0, 5, 8]"
-    },
-    {
-     "name": "timestamps",
-     "type": "long[]",
-     "rawValue": "[10, 20, 20, 3601]"
+     "rawValue": "[0, 60, 120, 120, 3600, 7200]"
     },
     {
      "name": "hourlyLimit",
@@ -89,92 +149,32 @@
     {
      "name": "dailyLimit",
      "type": "long",
-     "rawValue": "8"
+     "rawValue": "1"
     }
    ],
-   "expectedRaw": "[true, true, true, false]"
+   "expectedRaw": "[false, true, false, false, false, false]"
   },
   {
    "inputs": [
     {
      "name": "userIds",
      "type": "String[]",
-     "rawValue": "[\"alice\", \"alice\", \"alice\", \"alice\", \"alice\"]"
+     "rawValue": "[\"alice\", \"bob\"]"
     },
     {
      "name": "efforts",
      "type": "long[]",
-     "rawValue": "[6, 5, 4, -2, 1]"
+     "rawValue": "[7, 8]"
     },
     {
      "name": "timestamps",
      "type": "long[]",
-     "rawValue": "[0, 60, 120, 7200, 7200]"
+     "rawValue": "[5, 7]"
     },
     {
      "name": "hourlyLimit",
      "type": "long",
-     "rawValue": "0"
-    },
-    {
-     "name": "dailyLimit",
-     "type": "long",
-     "rawValue": "15"
-    }
-   ],
-   "expectedRaw": "[false, false, false, true, true]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "userIds",
-     "type": "String[]",
-     "rawValue": "[\"1\", \"cat\", \"b\"]"
-    },
-    {
-     "name": "efforts",
-     "type": "long[]",
-     "rawValue": "[3, 2]"
-    },
-    {
-     "name": "timestamps",
-     "type": "long[]",
-     "rawValue": "[2]"
-    },
-    {
-     "name": "hourlyLimit",
-     "type": "long",
-     "rawValue": "2"
-    },
-    {
-     "name": "dailyLimit",
-     "type": "long",
-     "rawValue": "-1"
-    }
-   ],
-   "expectedRaw": "[false]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "userIds",
-     "type": "String[]",
-     "rawValue": "[\"u\", \"u\", \"u\"]"
-    },
-    {
-     "name": "efforts",
-     "type": "long[]",
-     "rawValue": "[7, 10]"
-    },
-    {
-     "name": "timestamps",
-     "type": "long[]",
-     "rawValue": "[100, 0, 100]"
-    },
-    {
-     "name": "hourlyLimit",
-     "type": "long",
-     "rawValue": "-10"
+     "rawValue": "10"
     },
     {
      "name": "dailyLimit",
@@ -182,7 +182,7 @@
      "rawValue": "10"
     }
    ],
-   "expectedRaw": "[false, false]"
+   "expectedRaw": "[true, true]"
   }
  ]
 }

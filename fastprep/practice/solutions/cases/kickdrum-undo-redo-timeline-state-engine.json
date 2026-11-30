@@ -1,98 +1,98 @@
 {
  "problemId": "kickdrum-undo-redo-timeline-state-engine",
- "generatedAt": "2026-09-18T23:33:48",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:48",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 1,
  "cases": [
   {
    "inputs": [
     {
      "name": "initialState",
      "type": "String",
-     "rawValue": "\"REDO 1\""
+     "rawValue": "\"bCdB\""
     },
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"DO A\", \"UNDO 1\", \"CURRENT\", \"REDO 1\"]"
+     "rawValue": "[\"dAB2d\", \"C2\", \"1A\", \"3\", \"2bCAB\"]"
     }
    ],
-   "expectedRaw": "[\"A\", \"REDO 1\", \"REDO 1\", \"A\"]"
+   "expectedRaw": "[\"bCdB\", \"bCdB\", \"bCdB\", \"bCdB\", \"bCdB\"]"
   },
   {
    "inputs": [
     {
      "name": "initialState",
      "type": "String",
-     "rawValue": "\"bc\""
+     "rawValue": "\"aBdAb\""
     },
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"yz\", \"dog\", \"blue\", \"0\", \"dog\"]"
+     "rawValue": "[\"d1CaA\", \"d3\", \"3C\", \"c02ca\"]"
     }
    ],
-   "expectedRaw": "[\"bc\", \"bc\", \"bc\", \"bc\", \"bc\"]"
+   "expectedRaw": "[\"aBdAb\", \"aBdAb\", \"aBdAb\", \"aBdAb\"]"
   },
   {
    "inputs": [
     {
      "name": "initialState",
      "type": "String",
-     "rawValue": "\"DO Curry\""
+     "rawValue": "\"CB\""
     },
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"DO Soup\", \"DO Curry\", \"DO Soup\", \"DO Salad\", \"DO Curry\"]"
+     "rawValue": "[\"2bce\"]"
     }
    ],
-   "expectedRaw": "[\"Soup\", \"Curry\", \"Soup\", \"Salad\", \"Curry\"]"
+   "expectedRaw": "[\"CB\"]"
   },
   {
    "inputs": [
     {
      "name": "initialState",
      "type": "String",
-     "rawValue": "\"b\""
+     "rawValue": "\"dA\""
     },
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"cat\", \"blue\"]"
+     "rawValue": "[\"REDO 5\", \"bAc\", \"UNDO 1\", \"DO Soup\", \"DO Curry\"]"
     }
    ],
-   "expectedRaw": "[\"b\", \"b\"]"
+   "expectedRaw": "[\"dA\", \"dA\", \"dA\", \"Soup\", \"Curry\"]"
   },
   {
    "inputs": [
     {
      "name": "initialState",
      "type": "String",
-     "rawValue": "\"Basic\""
+     "rawValue": "\"dB\""
     },
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"REDO 5\", \"DO Curry\", \"DO Salad\"]"
+     "rawValue": "[\"DO Soup\", \"DO Curry\", \"DO Salad\", \"DO Curry\", \"DO Salad\", \"REDO 5\", \"DO Salad\"]"
     }
    ],
-   "expectedRaw": "[\"Basic\", \"Curry\", \"Salad\"]"
+   "expectedRaw": "[\"Soup\", \"Curry\", \"Salad\", \"Curry\", \"Salad\", \"Salad\", \"Salad\"]"
   },
   {
    "inputs": [
     {
      "name": "initialState",
      "type": "String",
-     "rawValue": "\"Origin\""
+     "rawValue": "\"C\""
     },
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"DO A\", \"DO A\", \"CURRENT\", \"Origin\"]"
+     "rawValue": "[\"b0e\", \"C0c\", \"BeB\", \"ceB22\"]"
     }
    ],
-   "expectedRaw": "[\"A\", \"A\", \"A\", \"A\"]"
+   "expectedRaw": "[\"C\", \"C\", \"C\", \"C\"]"
   }
  ]
 }

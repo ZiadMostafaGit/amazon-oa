@@ -1,7 +1,7 @@
 {
  "problemId": "visa-count-reverse-digit-pairs",
- "generatedAt": "2026-09-18T23:34:00",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:36:05",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,7 +9,7 @@
     {
      "name": "nums",
      "type": "int[]",
-     "rawValue": "[1]"
+     "rawValue": "[14]"
     }
    ],
    "expectedRaw": "1"
@@ -19,50 +19,50 @@
     {
      "name": "nums",
      "type": "int[]",
-     "rawValue": "[2050, 2053, 2160]"
+     "rawValue": "[17, 11, 800]"
     }
    ],
-   "expectedRaw": "4"
+   "expectedRaw": "3"
   },
   {
    "inputs": [
     {
      "name": "nums",
      "type": "int[]",
-     "rawValue": "[2050, 800, 800]"
+     "rawValue": "[21]"
     }
    ],
-   "expectedRaw": "4"
+   "expectedRaw": "1"
   },
   {
    "inputs": [
     {
      "name": "nums",
      "type": "int[]",
-     "rawValue": "[11, 1, 97, 42, 1]"
+     "rawValue": "[8, 10, 7, 4, 3]"
     }
    ],
-   "expectedRaw": "9"
+   "expectedRaw": "11"
   },
   {
    "inputs": [
     {
      "name": "nums",
      "type": "int[]",
-     "rawValue": "[1, 11, 1, 11]"
+     "rawValue": "[2]"
     }
    ],
-   "expectedRaw": "10"
+   "expectedRaw": "1"
   },
   {
    "inputs": [
     {
      "name": "nums",
      "type": "int[]",
-     "rawValue": "[42, 11, 1]"
+     "rawValue": "[11, 7, 2]"
     }
    ],
-   "expectedRaw": "4"
+   "expectedRaw": "6"
   }
  ]
 }

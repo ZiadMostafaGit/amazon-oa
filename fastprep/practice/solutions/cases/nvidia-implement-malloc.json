@@ -1,50 +1,35 @@
 {
  "problemId": "nvidia-implement-malloc",
- "generatedAt": "2026-09-18T23:33:52",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 2,
+ "generatedAt": "2026-11-30T22:35:54",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 0,
  "cases": [
   {
    "inputs": [
     {
      "name": "heapSize",
      "type": "int",
-     "rawValue": "33"
+     "rawValue": "6"
     },
     {
      "name": "commands",
      "type": "String[]",
-     "rawValue": "[\"ALLOC 16\", \"FREE 0\", \"ALLOC 8\"]"
+     "rawValue": "[\"ALLOC 16\", \"ALLOC 24\", \"ALLOC 24\"]"
     }
    ],
-   "expectedRaw": "[0, 0]"
+   "expectedRaw": "[-1, -1, -1]"
   },
   {
    "inputs": [
     {
      "name": "heapSize",
      "type": "int",
-     "rawValue": "48"
+     "rawValue": "6"
     },
     {
      "name": "commands",
      "type": "String[]",
-     "rawValue": "[\"ALLOC 24\", \"ALLOC 8\", \"ALLOC 8\"]"
-    }
-   ],
-   "expectedRaw": "[0, 24, 32]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "heapSize",
-     "type": "int",
-     "rawValue": "0"
-    },
-    {
-     "name": "commands",
-     "type": "String[]",
-     "rawValue": "[\"ALLOC 24\", \"ALLOC 8\", \"ALLOC 8\", \"ALLOC 24\", \"FREE 0\", \"ALLOC 8\"]"
+     "rawValue": "[\"ALLOC 8\", \"ALLOC 8\", \"ALLOC 8\", \"ALLOC 24\", \"FREE 0\", \"ALLOC 8\"]"
     }
    ],
    "expectedRaw": "[-1, -1, -1, -1, -1]"
@@ -54,42 +39,57 @@
     {
      "name": "heapSize",
      "type": "int",
-     "rawValue": "32"
+     "rawValue": "15"
     },
     {
      "name": "commands",
      "type": "String[]",
-     "rawValue": "[\"ALLOC 8\", \"FREE 0\", \"ALLOC 8\"]"
+     "rawValue": "[\"ALLOC 8\", \"ALLOC 8\"]"
     }
    ],
-   "expectedRaw": "[0, 0]"
+   "expectedRaw": "[0, -1]"
   },
   {
    "inputs": [
     {
      "name": "heapSize",
      "type": "int",
-     "rawValue": "48"
+     "rawValue": "13"
     },
     {
      "name": "commands",
      "type": "String[]",
-     "rawValue": "[\"FREE 0\", \"ALLOC 8\", \"ALLOC 24\", \"ALLOC 8\", \"ALLOC 8\"]"
+     "rawValue": "[\"ALLOC 24\", \"ALLOC 8\", \"FREE 0\", \"ALLOC 16\", \"ALLOC 24\", \"ALLOC 24\", \"FREE 0\"]"
     }
    ],
-   "expectedRaw": "[0, 8, 32, 40]"
+   "expectedRaw": "[-1, 0, -1, -1, -1]"
   },
   {
    "inputs": [
     {
      "name": "heapSize",
      "type": "int",
-     "rawValue": "0"
+     "rawValue": "2"
     },
     {
      "name": "commands",
      "type": "String[]",
-     "rawValue": "[\"ALLOC 8\", \"FREE 0\", \"ALLOC 8\", \"ALLOC 16\"]"
+     "rawValue": "[\"ALLOC 8\"]"
+    }
+   ],
+   "expectedRaw": "[-1]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "heapSize",
+     "type": "int",
+     "rawValue": "3"
+    },
+    {
+     "name": "commands",
+     "type": "String[]",
+     "rawValue": "[\"ALLOC 24\", \"ALLOC 24\", \"ALLOC 8\", \"FREE 0\"]"
     }
    ],
    "expectedRaw": "[-1, -1, -1]"

@@ -1,20 +1,20 @@
 {
  "problemId": "millennium-quote-one-request",
- "generatedAt": "2026-09-18T23:33:51",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 3,
+ "generatedAt": "2026-11-30T22:35:52",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 1,
  "cases": [
   {
    "inputs": [
     {
      "name": "reference",
      "type": "double",
-     "rawValue": "0.0"
+     "rawValue": "99.876"
     },
     {
      "name": "halfSpread",
      "type": "double",
-     "rawValue": "-1.1"
+     "rawValue": "0.0"
     },
     {
      "name": "penaltyPerUnit",
@@ -24,82 +24,47 @@
     {
      "name": "quantity",
      "type": "int",
-     "rawValue": "125"
+     "rawValue": "17"
     },
     {
      "name": "side",
      "type": "String",
-     "rawValue": "\"SSELL\""
+     "rawValue": "\"BBUY\""
     },
     {
      "name": "tickSize",
      "type": "double",
-     "rawValue": "-0.114"
+     "rawValue": "2.97"
     }
    ],
-   "expectedRaw": "1.14"
+   "expectedRaw": "98.01"
   },
   {
    "inputs": [
     {
      "name": "reference",
      "type": "double",
-     "rawValue": "100.0"
+     "rawValue": "-0.684"
     },
     {
      "name": "halfSpread",
      "type": "double",
-     "rawValue": "0.0"
+     "rawValue": "-0.055"
     },
     {
      "name": "penaltyPerUnit",
      "type": "double",
-     "rawValue": "0.0"
+     "rawValue": "-1.675"
     },
     {
      "name": "quantity",
      "type": "int",
-     "rawValue": "0"
+     "rawValue": "102"
     },
     {
      "name": "side",
      "type": "String",
-     "rawValue": "\"SELLL\""
-    },
-    {
-     "name": "tickSize",
-     "type": "double",
-     "rawValue": "-1.665"
-    }
-   ],
-   "expectedRaw": "101.565"
-  },
-  {
-   "inputs": [
-    {
-     "name": "reference",
-     "type": "double",
-     "rawValue": "100.0"
-    },
-    {
-     "name": "halfSpread",
-     "type": "double",
-     "rawValue": "0.05"
-    },
-    {
-     "name": "penaltyPerUnit",
-     "type": "double",
-     "rawValue": "0.0"
-    },
-    {
-     "name": "quantity",
-     "type": "int",
-     "rawValue": "103"
-    },
-    {
-     "name": "side",
-     "type": "String",
-     "rawValue": "\"BUYY\""
+     "rawValue": "\"BC\""
     },
     {
      "name": "tickSize",
@@ -107,59 +72,59 @@
      "rawValue": "0.01"
     }
    ],
-   "expectedRaw": "99.95"
+   "expectedRaw": "170.22"
   },
   {
    "inputs": [
     {
      "name": "reference",
      "type": "double",
-     "rawValue": "100.0"
+     "rawValue": "0.0"
     },
     {
      "name": "halfSpread",
      "type": "double",
-     "rawValue": "0.0"
+     "rawValue": "0.015"
     },
     {
      "name": "penaltyPerUnit",
      "type": "double",
-     "rawValue": "0.0"
+     "rawValue": "-1.398"
     },
     {
      "name": "quantity",
      "type": "int",
-     "rawValue": "125"
+     "rawValue": "100"
     },
     {
      "name": "side",
      "type": "String",
-     "rawValue": "\"SLL\""
+     "rawValue": "\"ABAB\""
     },
     {
      "name": "tickSize",
      "type": "double",
-     "rawValue": "0.01"
+     "rawValue": "1.974"
     }
    ],
-   "expectedRaw": "100.0"
+   "expectedRaw": "138.18"
   },
   {
    "inputs": [
     {
      "name": "reference",
      "type": "double",
-     "rawValue": "-1.951"
+     "rawValue": "1.995"
     },
     {
      "name": "halfSpread",
      "type": "double",
-     "rawValue": "-1.476"
+     "rawValue": "-0.975"
     },
     {
      "name": "penaltyPerUnit",
      "type": "double",
-     "rawValue": "-1.959"
+     "rawValue": "-0.738"
     },
     {
      "name": "quantity",
@@ -169,50 +134,85 @@
     {
      "name": "side",
      "type": "String",
-     "rawValue": "\"yz\""
+     "rawValue": "\"BB\""
     },
     {
      "name": "tickSize",
      "type": "double",
-     "rawValue": "-1.369"
+     "rawValue": "1.882"
     }
    ],
-   "expectedRaw": "12.321"
+   "expectedRaw": "5.646"
   },
   {
    "inputs": [
     {
      "name": "reference",
      "type": "double",
-     "rawValue": "0.481"
+     "rawValue": "101.518"
     },
     {
      "name": "halfSpread",
      "type": "double",
-     "rawValue": "-4.463"
+     "rawValue": "0.937"
     },
     {
      "name": "penaltyPerUnit",
      "type": "double",
-     "rawValue": "-6.474"
+     "rawValue": "0.0"
     },
     {
      "name": "quantity",
      "type": "int",
-     "rawValue": "-2"
+     "rawValue": "4"
     },
     {
      "name": "side",
      "type": "String",
-     "rawValue": "\"0\""
+     "rawValue": "\"BU\""
     },
     {
      "name": "tickSize",
      "type": "double",
-     "rawValue": "5.0"
+     "rawValue": "0.01"
     }
    ],
-   "expectedRaw": "-10.0"
+   "expectedRaw": "100.58"
+  },
+  {
+   "inputs": [
+    {
+     "name": "reference",
+     "type": "double",
+     "rawValue": "100.0"
+    },
+    {
+     "name": "halfSpread",
+     "type": "double",
+     "rawValue": "1.58"
+    },
+    {
+     "name": "penaltyPerUnit",
+     "type": "double",
+     "rawValue": "1.855"
+    },
+    {
+     "name": "quantity",
+     "type": "int",
+     "rawValue": "7"
+    },
+    {
+     "name": "side",
+     "type": "String",
+     "rawValue": "\"SELL\""
+    },
+    {
+     "name": "tickSize",
+     "type": "double",
+     "rawValue": "1.729"
+    }
+   ],
+   "expectedRaw": "84.721"
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
  "problemId": "amazon-http-request-redirection",
- "generatedAt": "2026-11-10T15:26:05",
- "from": "reference solution, verified 2026-11-10T15:25:39",
+ "generatedAt": "2026-11-30T22:35:22",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 2,
  "cases": [
   {
@@ -24,22 +24,7 @@
     {
      "name": "locations",
      "type": "int[][]",
-     "rawValue": "[[1, 2], [7, 8], [5, 6], [3, 4], [7, 8]]"
-    },
-    {
-     "name": "redirectRecords",
-     "type": "int[]",
-     "rawValue": "[1, 4]"
-    }
-   ],
-   "expectedRaw": "[3, 4]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "locations",
-     "type": "int[][]",
-     "rawValue": "[[7, 8], [3, 4]]"
+     "rawValue": "[[7, 8], [5, 6], [7, 8], [3, 4]]"
     },
     {
      "name": "redirectRecords",
@@ -47,6 +32,51 @@
      "rawValue": "[1, 1, 4]"
     }
    ],
+   "expectedRaw": "[5, 6]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "locations",
+     "type": "int[][]",
+     "rawValue": "[[1, 2], [5, 9]]"
+    },
+    {
+     "name": "redirectRecords",
+     "type": "int[]",
+     "rawValue": "[1, 1]"
+    }
+   ],
+   "expectedRaw": "[1, 2]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "locations",
+     "type": "int[][]",
+     "rawValue": "[[1, 2], [2, 8], [8, 2], [5, 6]]"
+    },
+    {
+     "name": "redirectRecords",
+     "type": "int[]",
+     "rawValue": "[1, 8]"
+    }
+   ],
+   "expectedRaw": "[5, 6]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "locations",
+     "type": "int[][]",
+     "rawValue": "[[3, 4], [1, 2], [13, 8], [5, 6]]"
+    },
+    {
+     "name": "redirectRecords",
+     "type": "int[]",
+     "rawValue": "[5, 7]"
+    }
+   ],
    "expectedRaw": "[3, 4]"
   },
   {
@@ -54,45 +84,15 @@
     {
      "name": "locations",
      "type": "int[][]",
-     "rawValue": "[]"
+     "rawValue": "[[3, 4], [7, 8], [1, 2], [7, 8], [5, 6]]"
     },
     {
      "name": "redirectRecords",
      "type": "int[]",
-     "rawValue": "[-1]"
+     "rawValue": "[1, 4]"
     }
    ],
-   "expectedRaw": "[]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "locations",
-     "type": "int[][]",
-     "rawValue": "[[1, 2], [7, 8]]"
-    },
-    {
-     "name": "redirectRecords",
-     "type": "int[]",
-     "rawValue": "[1]"
-    }
-   ],
-   "expectedRaw": "[7, 8]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "locations",
-     "type": "int[][]",
-     "rawValue": "[[3, 4], [1, 2], [7, 8], [1, 2]]"
-    },
-    {
-     "name": "redirectRecords",
-     "type": "int[]",
-     "rawValue": "[-1, 7]"
-    }
-   ],
-   "expectedRaw": "[3, 4]"
+   "expectedRaw": "[1, 2]"
   }
  ]
 }

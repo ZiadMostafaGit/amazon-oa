@@ -1,25 +1,25 @@
 {
  "problemId": "tesla-resilient-fake-api-client",
- "generatedAt": "2026-09-18T23:33:58",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:36:02",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 34,
  "cases": [
   {
    "inputs": [
     {
      "name": "statuses",
      "type": "int[]",
-     "rawValue": "[200, 200]"
+     "rawValue": "[200]"
     },
     {
      "name": "bodies",
      "type": "String[]",
-     "rawValue": "[\"ignored\", \"{\\\"b\\\":two\\\",\\\"a\\\":\\\"1\\\"}\", \"{\\\"b\\\":\\\"two\\\",\\\"a\\\":\\\"1\\\"}\", \"ignored\"]"
+     "rawValue": "[\"e\"]"
     },
     {
      "name": "maxAttempts",
      "type": "int",
-     "rawValue": "3"
+     "rawValue": "1"
     }
    ],
    "expectedRaw": "\"JSON_ERROR\""
@@ -29,37 +29,37 @@
     {
      "name": "statuses",
      "type": "int[]",
-     "rawValue": "[5, -4, 2, 0]"
+     "rawValue": "[197]"
     },
     {
      "name": "bodies",
      "type": "String[]",
-     "rawValue": "[\"a\", \"bc\", \"dog\"]"
+     "rawValue": "[\"}\"]"
     },
     {
      "name": "maxAttempts",
      "type": "int",
-     "rawValue": "-5"
+     "rawValue": "1"
     }
    ],
-   "expectedRaw": "\"EXHAUSTED\""
+   "expectedRaw": "\"HTTP_197\""
   },
   {
    "inputs": [
     {
      "name": "statuses",
      "type": "int[]",
-     "rawValue": "[200, 503]"
+     "rawValue": "[200]"
     },
     {
      "name": "bodies",
      "type": "String[]",
-     "rawValue": "[\"\", \"\", \"\", \"\"]"
+     "rawValue": "[\"{\\\"a\\\":  \\\"b\\\"\\\"}\"]"
     },
     {
      "name": "maxAttempts",
      "type": "int",
-     "rawValue": "3"
+     "rawValue": "1"
     }
    ],
    "expectedRaw": "\"JSON_ERROR\""
@@ -69,7 +69,27 @@
     {
      "name": "statuses",
      "type": "int[]",
-     "rawValue": "[200, 429, -503]"
+     "rawValue": "[3]"
+    },
+    {
+     "name": "bodies",
+     "type": "String[]",
+     "rawValue": "[\"01d{c\"]"
+    },
+    {
+     "name": "maxAttempts",
+     "type": "int",
+     "rawValue": "1"
+    }
+   ],
+   "expectedRaw": "\"HTTP_3\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "statuses",
+     "type": "int[]",
+     "rawValue": "[429, 505]"
     },
     {
      "name": "bodies",
@@ -79,27 +99,7 @@
     {
      "name": "maxAttempts",
      "type": "int",
-     "rawValue": "200"
-    }
-   ],
-   "expectedRaw": "\"JSON_ERROR\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "statuses",
-     "type": "int[]",
-     "rawValue": "[429, 503, 200]"
-    },
-    {
-     "name": "bodies",
-     "type": "String[]",
-     "rawValue": "[\"ignored\", \"{\\\"b\\\":\\\"two\\\",\\\"a\\\":\\\"1\\\"}\"]"
-    },
-    {
-     "name": "maxAttempts",
-     "type": "int",
-     "rawValue": "0"
+     "rawValue": "2"
     }
    ],
    "expectedRaw": "\"EXHAUSTED\""
@@ -109,20 +109,20 @@
     {
      "name": "statuses",
      "type": "int[]",
-     "rawValue": "[503, 429, 432, 200]"
+     "rawValue": "[9]"
     },
     {
      "name": "bodies",
      "type": "String[]",
-     "rawValue": "[\"ignored\", \"{\\\"b\\\":\\\"two\\\",\\\"a\\\":\\\"1\\\"}\", \"{\\\"b\\\":\\\"two\\\",\\\"a\\\":\\\"1\\\"}\"]"
+     "rawValue": "[\"\"]"
     },
     {
      "name": "maxAttempts",
      "type": "int",
-     "rawValue": "200"
+     "rawValue": "1"
     }
    ],
-   "expectedRaw": "\"HTTP_432\""
+   "expectedRaw": "\"HTTP_9\""
   }
  ]
 }

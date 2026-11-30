@@ -1,8 +1,8 @@
 {
  "problemId": "preprocess-date",
- "generatedAt": "2026-09-18T23:33:54",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 1,
+ "generatedAt": "2026-11-30T22:35:57",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 52,
  "cases": [
   {
    "inputs": [
@@ -19,26 +19,6 @@
     {
      "name": "dates",
      "type": "String[]",
-     "rawValue": "[\"1st Mar 1974\", \"22nd Jan 2013\"]"
-    }
-   ],
-   "expectedRaw": "[\"1974-03-01\", \"2013-01-22\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "dates",
-     "type": "String[]",
-     "rawValue": "[\"1st Mar 1974\", \"22nd Jan 2013\", \"1st Mar 1974\"]"
-    }
-   ],
-   "expectedRaw": "[\"1974-03-01\", \"2013-01-22\", \"1974-03-01\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "dates",
-     "type": "String[]",
      "rawValue": "[\"22nd Jan 2013\", \"7th Apr 1904\"]"
     }
    ],
@@ -49,20 +29,40 @@
     {
      "name": "dates",
      "type": "String[]",
-     "rawValue": "[\"1st Mar 1974\", \"1st Mar 1974\", \"22nd Jan 2013\"]"
+     "rawValue": "[\"1st Mar 1974\", \"22nd Jan 2013\"]"
     }
    ],
-   "expectedRaw": "[\"1974-03-01\", \"1974-03-01\", \"2013-01-22\"]"
+   "expectedRaw": "[\"1974-03-01\", \"2013-01-22\"]"
   },
   {
    "inputs": [
     {
      "name": "dates",
      "type": "String[]",
-     "rawValue": "[\"22nd Jan 2013\"]"
+     "rawValue": "[\"1st Mar 1974\"]"
     }
    ],
-   "expectedRaw": "[\"2013-01-22\"]"
+   "expectedRaw": "[\"1974-03-01\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "dates",
+     "type": "String[]",
+     "rawValue": "[\"7th Apr 1904\", \"22nd Jan 2013\", \"1st Mar 1974\"]"
+    }
+   ],
+   "expectedRaw": "[\"1904-04-07\", \"2013-01-22\", \"1974-03-01\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "dates",
+     "type": "String[]",
+     "rawValue": "[\"7th Apr 1904\", \"1st Mar 1974\", \"22nd Jan 2013\", \"1st Mar 1974\", \"7th Apr 1904\", \"1st Mar 1974\"]"
+    }
+   ],
+   "expectedRaw": "[\"1904-04-07\", \"1974-03-01\", \"2013-01-22\", \"1974-03-01\", \"1904-04-07\", \"1974-03-01\"]"
   }
  ]
 }

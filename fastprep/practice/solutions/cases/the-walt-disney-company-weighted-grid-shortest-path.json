@@ -1,8 +1,8 @@
 {
  "problemId": "the-walt-disney-company-weighted-grid-shortest-path",
- "generatedAt": "2026-09-18T23:33:59",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 1,
+ "generatedAt": "2026-11-30T22:36:03",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 3,
  "cases": [
   {
    "inputs": [
@@ -24,12 +24,12 @@
     {
      "name": "grid",
      "type": "String[]",
-     "rawValue": "[\"#T\", \"#T\"]"
+     "rawValue": "[\"#\", \"#AC\", \"A#BC.\", \"#\", \"B.#AC\"]"
     },
     {
      "name": "directionCosts",
      "type": "int[]",
-     "rawValue": "[1, 1, 1, 1]"
+     "rawValue": "[4, 3]"
     }
    ],
    "expectedRaw": "-1"
@@ -39,12 +39,12 @@
     {
      "name": "grid",
      "type": "String[]",
-     "rawValue": "[\"S..\", \"...\"]"
+     "rawValue": "[\"#T\", \".#B\"]"
     },
     {
      "name": "directionCosts",
      "type": "int[]",
-     "rawValue": "[2, 3, 1, 4, 4, 2]"
+     "rawValue": "[1, 1, 1, 1, 1]"
     }
    ],
    "expectedRaw": "-1"
@@ -54,12 +54,12 @@
     {
      "name": "grid",
      "type": "String[]",
-     "rawValue": "[\"...\", \"S..\", \"S..\"]"
+     "rawValue": "[\"C###\"]"
     },
     {
      "name": "directionCosts",
      "type": "int[]",
-     "rawValue": "[3, 4, 2]"
+     "rawValue": "[3, 1, 1, 1]"
     }
    ],
    "expectedRaw": "-1"
@@ -69,12 +69,12 @@
     {
      "name": "grid",
      "type": "String[]",
-     "rawValue": "[\"#T\"]"
+     "rawValue": "[\"#.B\", \"#C#\", \"BC#..\"]"
     },
     {
      "name": "directionCosts",
      "type": "int[]",
-     "rawValue": "[1, 1, 1, 1]"
+     "rawValue": "[4, 7, 6, 4]"
     }
    ],
    "expectedRaw": "-1"
@@ -84,12 +84,12 @@
     {
      "name": "grid",
      "type": "String[]",
-     "rawValue": "[\"S#\", \"#T\", \"#T\", \"#T\"]"
+     "rawValue": "[\"...\", \"...\"]"
     },
     {
      "name": "directionCosts",
      "type": "int[]",
-     "rawValue": "[1, 1, 1]"
+     "rawValue": "[3, 4, 4, 1, 4, 2]"
     }
    ],
    "expectedRaw": "-1"

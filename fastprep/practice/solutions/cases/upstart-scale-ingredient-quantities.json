@@ -1,7 +1,7 @@
 {
  "problemId": "upstart-scale-ingredient-quantities",
- "generatedAt": "2026-09-18T23:34:00",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:36:05",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,22 +9,82 @@
     {
      "name": "ingredients",
      "type": "String[]",
-     "rawValue": "[\"10 g sugar\", \"10 g sugar\"]"
+     "rawValue": "[\"10 g sugar\", \"c0b3b2\"]"
     },
     {
      "name": "people",
      "type": "int",
-     "rawValue": "9"
+     "rawValue": "7"
     }
    ],
-   "expectedRaw": "[\"90 g sugar\", \"90 g sugar\"]"
+   "expectedRaw": "[\"70 g sugar\", \"c0b3b2\"]"
   },
   {
    "inputs": [
     {
      "name": "ingredients",
      "type": "String[]",
-     "rawValue": "[\"100 g flour\", \"50 g water\"]"
+     "rawValue": "[\"3a1\"]"
+    },
+    {
+     "name": "people",
+     "type": "int",
+     "rawValue": "7"
+    }
+   ],
+   "expectedRaw": "[\"21a1\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "ingredients",
+     "type": "String[]",
+     "rawValue": "[\"a\", \"1b1bce\", \"100 g flour\"]"
+    },
+    {
+     "name": "people",
+     "type": "int",
+     "rawValue": "10"
+    }
+   ],
+   "expectedRaw": "[\"a\", \"10b1bce\", \"1000 g flour\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "ingredients",
+     "type": "String[]",
+     "rawValue": "[\"31\", \"ad\", \"e31c\"]"
+    },
+    {
+     "name": "people",
+     "type": "int",
+     "rawValue": "12"
+    }
+   ],
+   "expectedRaw": "[\"372\", \"ad\", \"e31c\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "ingredients",
+     "type": "String[]",
+     "rawValue": "[\"a\", \"abc\", \"0\"]"
+    },
+    {
+     "name": "people",
+     "type": "int",
+     "rawValue": "3"
+    }
+   ],
+   "expectedRaw": "[\"a\", \"abc\", \"0\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "ingredients",
+     "type": "String[]",
+     "rawValue": "[\"10 g sugar\"]"
     },
     {
      "name": "people",
@@ -32,67 +92,7 @@
      "rawValue": "8"
     }
    ],
-   "expectedRaw": "[\"800 g flour\", \"400 g water\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "ingredients",
-     "type": "String[]",
-     "rawValue": "[\"blue\", \"1\", \"ab\", \"cat\"]"
-    },
-    {
-     "name": "people",
-     "type": "int",
-     "rawValue": "-1"
-    }
-   ],
-   "expectedRaw": "[\"blue\", \"-1\", \"ab\", \"cat\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "ingredients",
-     "type": "String[]",
-     "rawValue": "[\"50 g water\", \"50 g water\", \"10 g sugar\", \"50 g water\"]"
-    },
-    {
-     "name": "people",
-     "type": "int",
-     "rawValue": "-8"
-    }
-   ],
-   "expectedRaw": "[\"-400 g water\", \"-400 g water\", \"-80 g sugar\", \"-400 g water\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "ingredients",
-     "type": "String[]",
-     "rawValue": "[\"50 g water\", \"10 g sugar\"]"
-    },
-    {
-     "name": "people",
-     "type": "int",
-     "rawValue": "0"
-    }
-   ],
-   "expectedRaw": "[\"0 g water\", \"0 g sugar\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "ingredients",
-     "type": "String[]",
-     "rawValue": "[\"100 g flour\", \"10 g sugar\", \"10 g sugar\"]"
-    },
-    {
-     "name": "people",
-     "type": "int",
-     "rawValue": "6"
-    }
-   ],
-   "expectedRaw": "[\"600 g flour\", \"60 g sugar\", \"60 g sugar\"]"
+   "expectedRaw": "[\"80 g sugar\"]"
   }
  ]
 }

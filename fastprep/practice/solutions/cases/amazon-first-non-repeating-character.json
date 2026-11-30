@@ -1,9 +1,49 @@
 {
  "problemId": "amazon-first-non-repeating-character",
- "generatedAt": "2026-09-18T23:33:30",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:21",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"eaedb\""
+    }
+   ],
+   "expectedRaw": "\"a\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"b\""
+    }
+   ],
+   "expectedRaw": "\"b\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"becaea\""
+    }
+   ],
+   "expectedRaw": "\"b\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"bb\""
+    }
+   ],
+   "expectedRaw": "\"\""
+  },
   {
    "inputs": [
     {
@@ -19,50 +59,10 @@
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"swis\""
+     "rawValue": "\"ebedaa\""
     }
    ],
-   "expectedRaw": "\"w\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "s",
-     "type": "String",
-     "rawValue": "\"1\""
-    }
-   ],
-   "expectedRaw": "\"1\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "s",
-     "type": "String",
-     "rawValue": "\"swisss\""
-    }
-   ],
-   "expectedRaw": "\"w\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "s",
-     "type": "String",
-     "rawValue": "\"swiiss\""
-    }
-   ],
-   "expectedRaw": "\"w\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "s",
-     "type": "String",
-     "rawValue": "\"dog\""
-    }
-   ],
-   "expectedRaw": "\"d\""
+   "expectedRaw": "\"b\""
   }
  ]
 }

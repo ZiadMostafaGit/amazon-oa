@@ -1,68 +1,68 @@
 {
  "problemId": "snowflake-throne-inheritance-without-initial-king",
- "generatedAt": "2026-09-18T23:33:57",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:36:00",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 1,
  "cases": [
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"BIRTH\", \"rhea\", \"amy\"], [\"BIRTH\", \"zoe\", \"leo\"], [\"ORDER\"], [\"ORDER\"]]"
+     "rawValue": "[[\"BIRTH\", \"rhea\", \"amy\"], [\"leo\", \"zoe\", \"leo\"], [\"ORDER\"], [\"ORDER\"]]"
     }
    ],
-   "expectedRaw": "[[\"rhea\", \"amy\"], [\"rhea\", \"amy\"]]"
+   "expectedRaw": "[[\"rhea\", \"amy\"], [\"rhea\", \"amy\"], [\"rhea\", \"amy\"]]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"BIRTH\", \"rhea\", \"zoe\"], [\"ORDER\"], [\"ORDER\"], [\"DEATH\", \"zoe\"], [\"ORDER\"], [\"BIRTH\", \"zoe\", \"leo\"], [\"DEATH\", \"zoe\"], [\"BIRTH\", \"rhea\", \"amy\"]]"
+     "rawValue": "[[\"ORDER\", \"BIRTH\", \"DEATH\", \"BIRTH\", \"ORDER\"]]"
     }
    ],
-   "expectedRaw": "[[\"rhea\", \"zoe\"], [\"rhea\", \"zoe\"], [\"rhea\"]]"
+   "expectedRaw": "[[]]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"BIRTH\", \"bea\", \"cal\"], [\"ORDER\"], [\"BIRTH\", \"bea\", \"cal\"], [\"BIRTH\", \"orin\", \"bea\"]]"
+     "rawValue": "[[\"ORDER\", \"BIRTH\", \"cal\", \"bea\"], [\"rhea\", \"orin\"], [\"BIRTH\", \"bea\", \"cal\"], [\"ORDER\"]]"
     }
    ],
-   "expectedRaw": "[[\"bea\", \"cal\"]]"
+   "expectedRaw": "[[], [], [\"bea\", \"cal\"]]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"b\", \"0\"], [\"0\", \"1\"]]"
+     "rawValue": "[[\"ORDER\", \"ORDER\"], [\"BIRTH\", \"rhea\", \"zoe\"], [\"BIRTH\", \"rhea\", \"amy\"], [\"BIRTH\", \"zoe\", \"ORDER\"], [\"ORDER\"], [\"DEATH\", \"zoe\"], [\"zoe\"]]"
     }
    ],
-   "expectedRaw": "[[], []]"
+   "expectedRaw": "[[], [\"rhea\", \"zoe\", \"ORDER\", \"amy\"], [\"rhea\", \"ORDER\", \"amy\"]]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"DEATH\", \"zoe\"], [\"ORDER\"], [\"ORDER\"], [\"ORDER\"], [\"BIRTH\", \"zoe\", \"leo\"], [\"BIRTH\", \"rhea\", \"amy\"]]"
+     "rawValue": "[[\"zoe\"]]"
     }
    ],
-   "expectedRaw": "[[], [], []]"
+   "expectedRaw": "[[]]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"bea\", \"BIRTH\", \"BIRTH\"], [\"DEATH\", \"orin\"], [\"BIRTH\", \"bea\", \"cal\"], [\"ORDER\"]]"
+     "rawValue": "[[\"BIRTH\", \"orin\", \"BIRTH\"], [\"DEATH\", \"amy\"], [\"ORDER\"], [\"orin\", \"bea\", \"cal\"], [\"ORDER\"]]"
     }
    ],
-   "expectedRaw": "[[], [\"bea\", \"cal\"]]"
+   "expectedRaw": "[[\"orin\", \"BIRTH\"], [\"orin\", \"BIRTH\"], [\"orin\", \"BIRTH\"]]"
   }
  ]
 }

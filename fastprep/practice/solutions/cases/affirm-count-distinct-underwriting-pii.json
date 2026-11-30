@@ -1,8 +1,8 @@
 {
  "problemId": "affirm-count-distinct-underwriting-pii",
- "generatedAt": "2026-09-18T23:33:28",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:17",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 1,
  "cases": [
   {
    "inputs": [
@@ -19,7 +19,17 @@
     {
      "name": "events",
      "type": "String[][]",
-     "rawValue": "[[\"yz\"], [\"red\", \"red\", \"b\", \"1\", \"1\"], [\"10\", \"yz\"]]"
+     "rawValue": "[[\"underwriting\", \"A\", \"\", \"E\", \"\"], [\"d\", \"A\", \".c02\", \"\", \"\"]]"
+    }
+   ],
+   "expectedRaw": "2"
+  },
+  {
+   "inputs": [
+    {
+     "name": "events",
+     "type": "String[][]",
+     "rawValue": "[[\"C2\"]]"
     }
    ],
    "expectedRaw": "0"
@@ -29,7 +39,17 @@
     {
      "name": "events",
      "type": "String[][]",
-     "rawValue": "[[\"cat\"]]"
+     "rawValue": "[[\"fraud_flag\", \"\", \"999\", \"fraud@example.com\", \"F9\"], [\"underwriting\", \"1 Main St\", \"111\", \"a@example.com\", \"S1\"], [\"underwriting\", \"31_3c1\", \"222\", \"cA3C.a\", \"a2dCe0\"]]"
+    }
+   ],
+   "expectedRaw": "8"
+  },
+  {
+   "inputs": [
+    {
+     "name": "events",
+     "type": "String[][]",
+     "rawValue": "[[\"B\", \".\"], [\".\", \"A_C_\"], [\"@\", \"b@\"]]"
     }
    ],
    "expectedRaw": "0"
@@ -39,30 +59,10 @@
     {
      "name": "events",
      "type": "String[][]",
-     "rawValue": "[[\"underwriting\", \"same\", \"\", \"\", \"\"], [\"underwriting\", \"same\", \"\", \"\", \"\"]]"
+     "rawValue": "[[\"fraud_flag\", \"33Ad__\", \"999\", \"fraud@example.com\", \"F9\"], [\"fraud_flag\", \"C_\", \"999\", \"fraud@example.com\", \"F9\"]]"
     }
    ],
-   "expectedRaw": "1"
-  },
-  {
-   "inputs": [
-    {
-     "name": "events",
-     "type": "String[][]",
-     "rawValue": "[[\"underwriting\", \"1 Main St\", \"222\", \"a@example.com\", \"S2\"]]"
-    }
-   ],
-   "expectedRaw": "4"
-  },
-  {
-   "inputs": [
-    {
-     "name": "events",
-     "type": "String[][]",
-     "rawValue": "[[\"underwriting\", \"1 Main St\", \"111\", \"a@example.com\", \"S1\"]]"
-    }
-   ],
-   "expectedRaw": "4"
+   "expectedRaw": "0"
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
  "problemId": "amazon-first-missing-positive",
- "generatedAt": "2026-09-18T23:33:30",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:21",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,17 +9,7 @@
     {
      "name": "nums",
      "type": "int[]",
-     "rawValue": "[0, 0]"
-    }
-   ],
-   "expectedRaw": "1"
-  },
-  {
-   "inputs": [
-    {
-     "name": "nums",
-     "type": "int[]",
-     "rawValue": "[-2, 1, 4]"
+     "rawValue": "[0, 1]"
     }
    ],
    "expectedRaw": "2"
@@ -29,17 +19,17 @@
     {
      "name": "nums",
      "type": "int[]",
-     "rawValue": "[-1, 0, 0]"
+     "rawValue": "[2, 0, 3, 4, 1]"
     }
    ],
-   "expectedRaw": "1"
+   "expectedRaw": "5"
   },
   {
    "inputs": [
     {
      "name": "nums",
      "type": "int[]",
-     "rawValue": "[2, 1, 2, 0]"
+     "rawValue": "[2, 0, 1]"
     }
    ],
    "expectedRaw": "3"
@@ -49,7 +39,7 @@
     {
      "name": "nums",
      "type": "int[]",
-     "rawValue": "[]"
+     "rawValue": "[0]"
     }
    ],
    "expectedRaw": "1"
@@ -59,10 +49,20 @@
     {
      "name": "nums",
      "type": "int[]",
-     "rawValue": "[2, 1, 0]"
+     "rawValue": "[2, 1, 3, 0]"
     }
    ],
-   "expectedRaw": "3"
+   "expectedRaw": "4"
+  },
+  {
+   "inputs": [
+    {
+     "name": "nums",
+     "type": "int[]",
+     "rawValue": "[2, 3, 0, 1]"
+    }
+   ],
+   "expectedRaw": "4"
   }
  ]
 }

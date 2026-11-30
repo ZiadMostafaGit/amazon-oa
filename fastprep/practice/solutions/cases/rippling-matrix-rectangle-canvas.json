@@ -1,8 +1,8 @@
 {
  "problemId": "rippling-matrix-rectangle-canvas",
- "generatedAt": "2026-09-18T23:33:55",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:58",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 1,
  "cases": [
   {
    "inputs": [
@@ -29,87 +29,67 @@
     {
      "name": "rows",
      "type": "int",
-     "rawValue": "0"
+     "rawValue": "4"
     },
     {
      "name": "cols",
+     "type": "int",
+     "rawValue": "8"
+    },
+    {
+     "name": "commands",
+     "type": "String[]",
+     "rawValue": "[\"CaAcd\", \"DRAW low 0 0 2 3 L\"]"
+    }
+   ],
+   "expectedRaw": "[\"LLL.....\", \"LLL.....\", \"........\", \"........\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "rows",
+     "type": "int",
+     "rawValue": "5"
+    },
+    {
+     "name": "cols",
+     "type": "int",
+     "rawValue": "3"
+    },
+    {
+     "name": "commands",
+     "type": "String[]",
+     "rawValue": "[\"1\", \"cat\", \"red\", \"abc\", \"dog\"]"
+    }
+   ],
+   "expectedRaw": "[\"...\", \"...\", \"...\", \"...\", \"...\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "rows",
      "type": "int",
      "rawValue": "1"
     },
     {
-     "name": "commands",
-     "type": "String[]",
-     "rawValue": "[\"b\", \"abc\", \"cat\", \"blue\", \"abc\"]"
-    }
-   ],
-   "expectedRaw": "[]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "rows",
-     "type": "int",
-     "rawValue": "-1"
-    },
-    {
      "name": "cols",
      "type": "int",
-     "rawValue": "-5"
+     "rawValue": "3"
     },
     {
      "name": "commands",
      "type": "String[]",
-     "rawValue": "[\"dog\", \"blue\", \"1\", \"ab\", \"cat\"]"
+     "rawValue": "[\"BbB2bc\", \"1aB\", \"c0B\", \"-a\"]"
     }
    ],
-   "expectedRaw": "[]"
+   "expectedRaw": "[\"...\"]"
   },
   {
    "inputs": [
     {
      "name": "rows",
      "type": "int",
-     "rawValue": "0"
-    },
-    {
-     "name": "cols",
-     "type": "int",
-     "rawValue": "7"
-    },
-    {
-     "name": "commands",
-     "type": "String[]",
-     "rawValue": "[\"DRAW front 1 2 2 4 B\", \"DRAW back 0 0 3 4 A\", \"DRAW front 1 2 2 4 B\"]"
-    }
-   ],
-   "expectedRaw": "[]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "rows",
-     "type": "int",
-     "rawValue": "-1"
-    },
-    {
-     "name": "cols",
-     "type": "int",
-     "rawValue": "-2"
-    },
-    {
-     "name": "commands",
-     "type": "String[]",
-     "rawValue": "[\"0\"]"
-    }
-   ],
-   "expectedRaw": "[]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "rows",
-     "type": "int",
-     "rawValue": "4"
+     "rawValue": "8"
     },
     {
      "name": "cols",
@@ -119,10 +99,30 @@
     {
      "name": "commands",
      "type": "String[]",
-     "rawValue": "[\"DRAW low 0 0 2 3 L\", \"MOVE low 1 2\"]"
+     "rawValue": "[\"DRAW low 0 0 2 3 L\", \"DRAW high 1 1 2 3 H\", \"MOVE low 1 22\"]"
     }
    ],
-   "expectedRaw": "[\"......\", \"..LLL.\", \"..LLL.\", \"......\"]"
+   "expectedRaw": "[\"......\", \".HHH..\", \".HHH..\", \"......\", \"......\", \"......\", \"......\", \"......\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "rows",
+     "type": "int",
+     "rawValue": "6"
+    },
+    {
+     "name": "cols",
+     "type": "int",
+     "rawValue": "5"
+    },
+    {
+     "name": "commands",
+     "type": "String[]",
+     "rawValue": "[\"bc\", \"ab\", \"10\", \"0\", \"0\"]"
+    }
+   ],
+   "expectedRaw": "[\".....\", \".....\", \".....\", \".....\", \".....\", \".....\"]"
   }
  ]
 }

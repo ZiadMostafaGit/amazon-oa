@@ -1,7 +1,7 @@
 {
  "problemId": "count-palindromes",
- "generatedAt": "2026-09-18T23:33:37",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:36",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,27 +9,17 @@
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"aaaa\""
+     "rawValue": "\"eaedb\""
     }
    ],
-   "expectedRaw": "10"
+   "expectedRaw": "6"
   },
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"taccat\""
-    }
-   ],
-   "expectedRaw": "9"
-  },
-  {
-   "inputs": [
-    {
-     "name": "s",
-     "type": "String",
-     "rawValue": "\"1\""
+     "rawValue": "\"b\""
     }
    ],
    "expectedRaw": "1"
@@ -39,7 +29,27 @@
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"daataa\""
+     "rawValue": "\"becaea\""
+    }
+   ],
+   "expectedRaw": "7"
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"bb\""
+    }
+   ],
+   "expectedRaw": "3"
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"daaata\""
     }
    ],
    "expectedRaw": "10"
@@ -49,20 +59,10 @@
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"tacoocat\""
+     "rawValue": "\"ebedaa\""
     }
    ],
-   "expectedRaw": "12"
-  },
-  {
-   "inputs": [
-    {
-     "name": "s",
-     "type": "String",
-     "rawValue": "\"taccocat\""
-    }
-   ],
-   "expectedRaw": "10"
+   "expectedRaw": "8"
   }
  ]
 }

@@ -1,50 +1,20 @@
 {
  "problemId": "akuna-minimum-chunks-required",
- "generatedAt": "2026-09-18T23:33:29",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 4,
+ "generatedAt": "2026-11-30T22:35:19",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 7,
  "cases": [
   {
    "inputs": [
     {
      "name": "totalPackets",
      "type": "long",
-     "rawValue": "11"
+     "rawValue": "7"
     },
     {
      "name": "uploadedChunks",
      "type": "long[][]",
-     "rawValue": "[[9, 10]]"
-    }
-   ],
-   "expectedRaw": "2"
-  },
-  {
-   "inputs": [
-    {
-     "name": "totalPackets",
-     "type": "long",
-     "rawValue": "0"
-    },
-    {
-     "name": "uploadedChunks",
-     "type": "long[][]",
-     "rawValue": "[[9, 10]]"
-    }
-   ],
-   "expectedRaw": "1"
-  },
-  {
-   "inputs": [
-    {
-     "name": "totalPackets",
-     "type": "long",
-     "rawValue": "10"
-    },
-    {
-     "name": "uploadedChunks",
-     "type": "long[][]",
-     "rawValue": "[[1, 2], [1, 2], [9, 10], [1, 2], [1, 2]]"
+     "rawValue": "[[19, 10]]"
     }
    ],
    "expectedRaw": "2"
@@ -59,7 +29,22 @@
     {
      "name": "uploadedChunks",
      "type": "long[][]",
-     "rawValue": "[[1, 2]]"
+     "rawValue": "[[2, 2], [9, 10]]"
+    }
+   ],
+   "expectedRaw": "3"
+  },
+  {
+   "inputs": [
+    {
+     "name": "totalPackets",
+     "type": "long",
+     "rawValue": "2"
+    },
+    {
+     "name": "uploadedChunks",
+     "type": "long[][]",
+     "rawValue": "[[9, 10], [9, 12], [9, 13]]"
     }
    ],
    "expectedRaw": "1"
@@ -69,30 +54,45 @@
     {
      "name": "totalPackets",
      "type": "long",
-     "rawValue": "0"
+     "rawValue": "9"
     },
     {
      "name": "uploadedChunks",
      "type": "long[][]",
-     "rawValue": "[[9, 17]]"
+     "rawValue": "[[1, 2], [9, 10]]"
     }
    ],
-   "expectedRaw": "1"
+   "expectedRaw": "2"
   },
   {
    "inputs": [
     {
      "name": "totalPackets",
      "type": "long",
-     "rawValue": "16"
+     "rawValue": "7"
     },
     {
      "name": "uploadedChunks",
      "type": "long[][]",
-     "rawValue": "[[9, 17], [9, 17], [9, 17]]"
+     "rawValue": "[[9, 10], [1, 1], [9, 10], [15, 2], [1, 2]]"
     }
    ],
-   "expectedRaw": "1"
+   "expectedRaw": "3"
+  },
+  {
+   "inputs": [
+    {
+     "name": "totalPackets",
+     "type": "long",
+     "rawValue": "10"
+    },
+    {
+     "name": "uploadedChunks",
+     "type": "long[][]",
+     "rawValue": "[[2, 2]]"
+    }
+   ],
+   "expectedRaw": "2"
   }
  ]
 }

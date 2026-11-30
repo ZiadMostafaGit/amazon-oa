@@ -1,115 +1,15 @@
 {
  "problemId": "minimum-time-spent",
- "generatedAt": "2026-09-18T23:33:51",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 1,
+ "generatedAt": "2026-11-30T22:35:52",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 146,
  "cases": [
   {
    "inputs": [
     {
      "name": "comedyReleaseTime",
      "type": "int[]",
-     "rawValue": "[5, 4]"
-    },
-    {
-     "name": "comedyDuration",
-     "type": "int[]",
-     "rawValue": "[-2, 2]"
-    },
-    {
-     "name": "dramaReleaseTime",
-     "type": "int[]",
-     "rawValue": "[2, 5, 5]"
-    },
-    {
-     "name": "dramaDuration",
-     "type": "int[]",
-     "rawValue": "[2, 2]"
-    }
-   ],
-   "expectedRaw": "3"
-  },
-  {
-   "inputs": [
-    {
-     "name": "comedyReleaseTime",
-     "type": "int[]",
-     "rawValue": "[-3, -2]"
-    },
-    {
-     "name": "comedyDuration",
-     "type": "int[]",
-     "rawValue": "[-3, 2, 4, -3, 3]"
-    },
-    {
-     "name": "dramaReleaseTime",
-     "type": "int[]",
-     "rawValue": "[-3, -5, -4, -5, -3]"
-    },
-    {
-     "name": "dramaDuration",
-     "type": "int[]",
-     "rawValue": "[5, 1, -4]"
-    }
-   ],
-   "expectedRaw": "-8"
-  },
-  {
-   "inputs": [
-    {
-     "name": "comedyReleaseTime",
-     "type": "int[]",
-     "rawValue": "[-5, -4, -2, 3, -6]"
-    },
-    {
-     "name": "comedyDuration",
-     "type": "int[]",
-     "rawValue": "[-1, -4, 2]"
-    },
-    {
-     "name": "dramaReleaseTime",
-     "type": "int[]",
-     "rawValue": "[-3, 6, -6]"
-    },
-    {
-     "name": "dramaDuration",
-     "type": "int[]",
-     "rawValue": "[-3, 1, -2, 2, 0]"
-    }
-   ],
-   "expectedRaw": "-8"
-  },
-  {
-   "inputs": [
-    {
-     "name": "comedyReleaseTime",
-     "type": "int[]",
-     "rawValue": "[-2, 4]"
-    },
-    {
-     "name": "comedyDuration",
-     "type": "int[]",
-     "rawValue": "[7, -7, -5, 4, 6, 4, 2]"
-    },
-    {
-     "name": "dramaReleaseTime",
-     "type": "int[]",
-     "rawValue": "[2, -1]"
-    },
-    {
-     "name": "dramaDuration",
-     "type": "int[]",
-     "rawValue": "[-6]"
-    }
-   ],
-   "expectedRaw": "-4"
-  },
-  {
-   "inputs": [
-    {
-     "name": "comedyReleaseTime",
-     "type": "int[]",
-     "rawValue": "[1, 2]"
+     "rawValue": "[1, 4]"
     },
     {
      "name": "comedyDuration",
@@ -119,40 +19,90 @@
     {
      "name": "dramaReleaseTime",
      "type": "int[]",
-     "rawValue": "[2, 2]"
+     "rawValue": "[2, 8]"
     },
     {
      "name": "dramaDuration",
      "type": "int[]",
-     "rawValue": "[-2, 2]"
+     "rawValue": "[2, 2]"
     }
    ],
-   "expectedRaw": "2"
+   "expectedRaw": "6"
   },
   {
    "inputs": [
     {
      "name": "comedyReleaseTime",
      "type": "int[]",
-     "rawValue": "[0, -2, 5, -2, 1]"
+     "rawValue": "[7, 3, 5, 9, 10, 5, 8]"
     },
     {
      "name": "comedyDuration",
      "type": "int[]",
-     "rawValue": "[2, -4]"
+     "rawValue": "[1, 3, 1, 5, 10, 7, 3]"
     },
     {
      "name": "dramaReleaseTime",
      "type": "int[]",
-     "rawValue": "[1, -1, -4]"
+     "rawValue": "[7, 4, 8, 3, 7, 7, 1]"
     },
     {
      "name": "dramaDuration",
      "type": "int[]",
-     "rawValue": "[-1, 5, 0, 2]"
+     "rawValue": "[7, 5, 4, 1, 4, 4, 1]"
     }
    ],
-   "expectedRaw": "-6"
+   "expectedRaw": "6"
+  },
+  {
+   "inputs": [
+    {
+     "name": "comedyReleaseTime",
+     "type": "int[]",
+     "rawValue": "[1]"
+    },
+    {
+     "name": "comedyDuration",
+     "type": "int[]",
+     "rawValue": "[8]"
+    },
+    {
+     "name": "dramaReleaseTime",
+     "type": "int[]",
+     "rawValue": "[2]"
+    },
+    {
+     "name": "dramaDuration",
+     "type": "int[]",
+     "rawValue": "[1]"
+    }
+   ],
+   "expectedRaw": "10"
+  },
+  {
+   "inputs": [
+    {
+     "name": "comedyReleaseTime",
+     "type": "int[]",
+     "rawValue": "[3, 1, 4]"
+    },
+    {
+     "name": "comedyDuration",
+     "type": "int[]",
+     "rawValue": "[2, 3, 3]"
+    },
+    {
+     "name": "dramaReleaseTime",
+     "type": "int[]",
+     "rawValue": "[2, 5, 2]"
+    },
+    {
+     "name": "dramaDuration",
+     "type": "int[]",
+     "rawValue": "[2, 10, 3]"
+    }
+   ],
+   "expectedRaw": "6"
   }
  ]
 }

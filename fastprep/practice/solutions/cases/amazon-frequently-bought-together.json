@@ -1,7 +1,7 @@
 {
  "problemId": "amazon-frequently-bought-together",
- "generatedAt": "2026-11-10T15:26:05",
- "from": "reference solution, verified 2026-11-10T15:25:39",
+ "generatedAt": "2026-11-30T22:35:21",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -19,7 +19,7 @@
     {
      "name": "orders",
      "type": "String[]",
-     "rawValue": "[\"b\", \"yz\", \"0\"]"
+     "rawValue": "[\"C0AC\", \"B10AC\"]"
     }
    ],
    "expectedRaw": "[]"
@@ -29,17 +29,7 @@
     {
      "name": "orders",
      "type": "String[]",
-     "rawValue": "[\"B07 B08 B09\", \"B07 B08\"]"
-    }
-   ],
-   "expectedRaw": "[\"B07\", \"B08\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "orders",
-     "type": "String[]",
-     "rawValue": "[\"x\", \"yz\", \"a\"]"
+     "rawValue": "[\"23\", \"1B12\", \"AA\", \"B\", \"230A\", \"2ABC\"]"
     }
    ],
    "expectedRaw": "[]"
@@ -49,7 +39,17 @@
     {
      "name": "orders",
      "type": "String[]",
-     "rawValue": "[\"B07 B08\"]"
+     "rawValue": "[\"B08 B09\"]"
+    }
+   ],
+   "expectedRaw": "[\"B08\", \"B09\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "orders",
+     "type": "String[]",
+     "rawValue": "[\"A\", \"B07 B08\", \"B0\", \"B07 B08 B09\"]"
     }
    ],
    "expectedRaw": "[\"B07\", \"B08\"]"
@@ -59,10 +59,10 @@
     {
      "name": "orders",
      "type": "String[]",
-     "rawValue": "[\"B07 B08 B09\"]"
+     "rawValue": "[\"303\", \"3C\"]"
     }
    ],
-   "expectedRaw": "[\"B07\", \"B08\"]"
+   "expectedRaw": "[]"
   }
  ]
 }

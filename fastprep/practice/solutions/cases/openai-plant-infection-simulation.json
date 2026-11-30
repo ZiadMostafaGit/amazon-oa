@@ -1,8 +1,8 @@
 {
  "problemId": "openai-plant-infection-simulation",
- "generatedAt": "2026-09-18T23:33:53",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 1,
+ "generatedAt": "2026-11-30T22:35:54",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 3,
  "cases": [
   {
    "inputs": [
@@ -14,7 +14,7 @@
     {
      "name": "threshold",
      "type": "int",
-     "rawValue": "2"
+     "rawValue": "1"
     },
     {
      "name": "recoveryDays",
@@ -29,12 +29,32 @@
     {
      "name": "plants",
      "type": "int[][]",
-     "rawValue": "[[0, 1, 0], [0, 1, 0, 1], [0, 1, 0], [0, 2, 0]]"
+     "rawValue": "[[0, 1, 0], [0, 2, 0]]"
     },
     {
      "name": "threshold",
      "type": "int",
      "rawValue": "1"
+    },
+    {
+     "name": "recoveryDays",
+     "type": "int",
+     "rawValue": "1"
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "plants",
+     "type": "int[][]",
+     "rawValue": "[[0, 8, 1], [0, 1, 0]]"
+    },
+    {
+     "name": "threshold",
+     "type": "int",
+     "rawValue": "2"
     },
     {
      "name": "recoveryDays",
@@ -49,12 +69,12 @@
     {
      "name": "plants",
      "type": "int[][]",
-     "rawValue": "[[0, 0, 1]]"
+     "rawValue": "[[5, 6, 6, 6], [5, 8, 1, 2], [0, 5, 6, 7], [3, 4, 10, 3]]"
     },
     {
      "name": "threshold",
      "type": "int",
-     "rawValue": "1"
+     "rawValue": "3"
     },
     {
      "name": "recoveryDays",
@@ -69,12 +89,12 @@
     {
      "name": "plants",
      "type": "int[][]",
-     "rawValue": "[[0, 2, 0], [0, 0, 1], [0, 0, 1]]"
+     "rawValue": "[[4, 7, 1, 7], [6, 4, 1, 8]]"
     },
     {
      "name": "threshold",
      "type": "int",
-     "rawValue": "1"
+     "rawValue": "2"
     },
     {
      "name": "recoveryDays",
@@ -89,40 +109,20 @@
     {
      "name": "plants",
      "type": "int[][]",
-     "rawValue": "[]"
+     "rawValue": "[[0, 10, 5], [4, 3, 10]]"
     },
     {
      "name": "threshold",
      "type": "int",
-     "rawValue": "-3"
+     "rawValue": "2"
     },
     {
      "name": "recoveryDays",
      "type": "int",
-     "rawValue": "-3"
+     "rawValue": "1"
     }
    ],
    "expectedRaw": "0"
-  },
-  {
-   "inputs": [
-    {
-     "name": "plants",
-     "type": "int[][]",
-     "rawValue": "[[0, 0, 1], [0, 2, 0], [0, 1, 0], [0, 2, 0]]"
-    },
-    {
-     "name": "threshold",
-     "type": "int",
-     "rawValue": "0"
-    },
-    {
-     "name": "recoveryDays",
-     "type": "int",
-     "rawValue": "2"
-    }
-   ],
-   "expectedRaw": "4"
   }
  ]
 }

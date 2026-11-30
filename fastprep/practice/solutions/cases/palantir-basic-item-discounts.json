@@ -1,34 +1,9 @@
 {
  "problemId": "palantir-basic-item-discounts",
- "generatedAt": "2026-09-18T23:33:54",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 3,
+ "generatedAt": "2026-11-30T22:35:56",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 75,
  "cases": [
-  {
-   "inputs": [
-    {
-     "name": "itemNames",
-     "type": "String[]",
-     "rawValue": "[\"Milk\", \"Bread\"]"
-    },
-    {
-     "name": "prices",
-     "type": "int[]",
-     "rawValue": "[500, 300, 500]"
-    },
-    {
-     "name": "discountNames",
-     "type": "String[]",
-     "rawValue": "[\"Bread\", \"Bread\"]"
-    },
-    {
-     "name": "percentOff",
-     "type": "int[]",
-     "rawValue": "[0]"
-    }
-   ],
-   "expectedRaw": "[800, 0, 800]"
-  },
   {
    "inputs": [
     {
@@ -49,7 +24,7 @@
     {
      "name": "percentOff",
      "type": "int[]",
-     "rawValue": "[25, 25, 25]"
+     "rawValue": "[25, 25]"
     }
    ],
    "expectedRaw": "[798, 0, 798]"
@@ -59,100 +34,125 @@
     {
      "name": "itemNames",
      "type": "String[]",
-     "rawValue": "[\"x\", \"0\"]"
+     "rawValue": "[\"Bread\"]"
     },
     {
      "name": "prices",
      "type": "int[]",
-     "rawValue": "[7, -7, -5, 4, 6, 4, 2]"
+     "rawValue": "[300]"
     },
     {
      "name": "discountNames",
-     "type": "String[]",
-     "rawValue": "[\"red\", \"yz\"]"
-    },
-    {
-     "name": "percentOff",
-     "type": "int[]",
-     "rawValue": "[-6]"
-    }
-   ],
-   "expectedRaw": "[0, 0, 0]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "itemNames",
-     "type": "String[]",
-     "rawValue": "[\"A\", \"A\"]"
-    },
-    {
-     "name": "prices",
-     "type": "int[]",
-     "rawValue": "[105, 118]"
-    },
-    {
-     "name": "discountNames",
-     "type": "String[]",
-     "rawValue": "[\"A\", \"A\"]"
-    },
-    {
-     "name": "percentOff",
-     "type": "int[]",
-     "rawValue": "[10, 10]"
-    }
-   ],
-   "expectedRaw": "[223, 22, 201]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "itemNames",
-     "type": "String[]",
-     "rawValue": "[\"A\", \"A\"]"
-    },
-    {
-     "name": "prices",
-     "type": "int[]",
-     "rawValue": "[105, 115]"
-    },
-    {
-     "name": "discountNames",
-     "type": "String[]",
-     "rawValue": "[\"A\", \"B\", \"B\"]"
-    },
-    {
-     "name": "percentOff",
-     "type": "int[]",
-     "rawValue": "[0]"
-    }
-   ],
-   "expectedRaw": "[220, 0, 220]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "itemNames",
      "type": "String[]",
      "rawValue": "[\"Milk\", \"Milk\"]"
     },
     {
+     "name": "percentOff",
+     "type": "int[]",
+     "rawValue": "[50, 10]"
+    }
+   ],
+   "expectedRaw": "[300, 0, 300]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "itemNames",
+     "type": "String[]",
+     "rawValue": "[\"Milk\"]"
+    },
+    {
      "name": "prices",
      "type": "int[]",
-     "rawValue": "[499, 499]"
+     "rawValue": "[15]"
     },
     {
      "name": "discountNames",
      "type": "String[]",
-     "rawValue": "[\"Bread\", \"Bread\", \"Milk\"]"
+     "rawValue": "[\"Bread\"]"
     },
     {
      "name": "percentOff",
      "type": "int[]",
-     "rawValue": "[10, 10]"
+     "rawValue": "[8]"
     }
    ],
-   "expectedRaw": "[998, 0, 998]"
+   "expectedRaw": "[15, 0, 15]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "itemNames",
+     "type": "String[]",
+     "rawValue": "[\"A\"]"
+    },
+    {
+     "name": "prices",
+     "type": "int[]",
+     "rawValue": "[14]"
+    },
+    {
+     "name": "discountNames",
+     "type": "String[]",
+     "rawValue": "[\"Add\", \"dedb\", \"aab\", \"a\"]"
+    },
+    {
+     "name": "percentOff",
+     "type": "int[]",
+     "rawValue": "[6, 8, 3, 8]"
+    }
+   ],
+   "expectedRaw": "[14, 0, 14]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "itemNames",
+     "type": "String[]",
+     "rawValue": "[\"eba\"]"
+    },
+    {
+     "name": "prices",
+     "type": "int[]",
+     "rawValue": "[6]"
+    },
+    {
+     "name": "discountNames",
+     "type": "String[]",
+     "rawValue": "[\"cde\", \"cbe\"]"
+    },
+    {
+     "name": "percentOff",
+     "type": "int[]",
+     "rawValue": "[10, 1]"
+    }
+   ],
+   "expectedRaw": "[6, 0, 6]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "itemNames",
+     "type": "String[]",
+     "rawValue": "[\"A\", \"cAbb\"]"
+    },
+    {
+     "name": "prices",
+     "type": "int[]",
+     "rawValue": "[9, 13]"
+    },
+    {
+     "name": "discountNames",
+     "type": "String[]",
+     "rawValue": "[\"cce\", \"CbB\", \"acC\"]"
+    },
+    {
+     "name": "percentOff",
+     "type": "int[]",
+     "rawValue": "[1, 5, 1]"
+    }
+   ],
+   "expectedRaw": "[22, 0, 22]"
   }
  ]
 }

@@ -1,8 +1,8 @@
 {
  "problemId": "cisco-find-last-cell",
- "generatedAt": "2026-09-18T23:33:36",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:34",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 1,
  "cases": [
   {
    "inputs": [
@@ -19,30 +19,20 @@
     {
      "name": "matrix",
      "type": "int[][]",
-     "rawValue": "[[1], [4, 4, -2, 0, 1], [-2, -3, 2, 5, -3]]"
+     "rawValue": "[[1, 10, 13], [15, 41, 3]]"
     }
    ],
-   "expectedRaw": "-2"
+   "expectedRaw": "13"
   },
   {
    "inputs": [
     {
      "name": "matrix",
      "type": "int[][]",
-     "rawValue": "[[], [2, 4, 6, -5, 1]]"
+     "rawValue": "[[14], [7], [12], [18], [3]]"
     }
    ],
-   "expectedRaw": "-1"
-  },
-  {
-   "inputs": [
-    {
-     "name": "matrix",
-     "type": "int[][]",
-     "rawValue": "[[29, 8, 37], [1, 10, 14], [29, 8, 37], [15, 41, 3]]"
-    }
-   ],
-   "expectedRaw": "10"
+   "expectedRaw": "3"
   },
   {
    "inputs": [
@@ -59,10 +49,20 @@
     {
      "name": "matrix",
      "type": "int[][]",
-     "rawValue": "[]"
+     "rawValue": "[[29, 8, 37], [9, 41, 3]]"
     }
    ],
-   "expectedRaw": "-1"
+   "expectedRaw": "37"
+  },
+  {
+   "inputs": [
+    {
+     "name": "matrix",
+     "type": "int[][]",
+     "rawValue": "[[15, 41, 3], [1, 10, 14]]"
+    }
+   ],
+   "expectedRaw": "3"
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
  "problemId": "robinhood-top-ten-book-word-frequencies",
- "generatedAt": "2026-11-10T17:22:21",
- "from": "reference solution, verified 2026-11-10T17:21:53",
+ "generatedAt": "2026-11-30T22:35:58",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,60 +9,60 @@
     {
      "name": "text",
      "type": "String",
-     "rawValue": "\"Red bluee red GREEN blue red\""
+     "rawValue": "\"230b1\""
     }
    ],
-   "expectedRaw": "[\"red 3\", \"blue 1\", \"bluee 1\", \"green 1\"]"
+   "expectedRaw": "[\"b 1\"]"
   },
   {
    "inputs": [
     {
      "name": "text",
      "type": "String",
-     "rawValue": "\"Red blue redGREEN blue red\""
+     "rawValue": "\"d1CaA\""
     }
    ],
-   "expectedRaw": "[\"blue 2\", \"red 2\", \"redgreen 1\"]"
+   "expectedRaw": "[\"caa 1\", \"d 1\"]"
   },
   {
    "inputs": [
     {
      "name": "text",
      "type": "String",
-     "rawValue": "\"Go2GO go42lang LANG99\""
+     "rawValue": "\"c3C1c0\""
     }
    ],
-   "expectedRaw": "[\"go 3\", \"lang 2\"]"
+   "expectedRaw": "[\"c 3\"]"
   },
   {
    "inputs": [
     {
      "name": "text",
      "type": "String",
-     "rawValue": "\"1\""
+     "rawValue": "\"313c1B\""
     }
    ],
-   "expectedRaw": "[]"
+   "expectedRaw": "[\"b 1\", \"c 1\"]"
   },
   {
    "inputs": [
     {
      "name": "text",
      "type": "String",
-     "rawValue": "\"k j i h g f e d c bb a\""
+     "rawValue": "\"c\""
     }
    ],
-   "expectedRaw": "[\"a 1\", \"bb 1\", \"c 1\", \"d 1\", \"e 1\", \"f 1\", \"g 1\", \"h 1\", \"i 1\", \"j 1\"]"
+   "expectedRaw": "[\"c 1\"]"
   },
   {
    "inputs": [
     {
      "name": "text",
      "type": "String",
-     "rawValue": "\"Go22GO go42lang LANG9\""
+     "rawValue": "\"Bc\""
     }
    ],
-   "expectedRaw": "[\"go 3\", \"lang 2\"]"
+   "expectedRaw": "[\"bc 1\"]"
   }
  ]
 }

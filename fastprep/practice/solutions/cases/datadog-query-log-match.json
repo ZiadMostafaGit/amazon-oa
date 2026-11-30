@@ -1,7 +1,7 @@
 {
  "problemId": "datadog-query-log-match",
- "generatedAt": "2026-11-10T17:22:21",
- "from": "reference solution, verified 2026-11-10T17:21:53",
+ "generatedAt": "2026-11-30T22:35:36",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,60 +9,60 @@
     {
      "name": "stream",
      "type": "String[]",
-     "rawValue": "[\"Q: error error\", \"L: timeout... ERROR?\", \"Q: timeout error\", \"L: Timeout/error\"]"
+     "rawValue": "[\"Q: error error\", \"B3!B\", \"Q: timeout error\", \"L: Timeout/error\"]"
     }
    ],
-   "expectedRaw": "[\"ACK: error error; ID=1\", \"M: timeout... ERROR?; Q=1\", \"ACK: timeout error; ID=2\", \"M: Timeout/error; Q=1,2\"]"
+   "expectedRaw": "[\"ACK: error error; ID=1\", \"ACK: timeout error; ID=2\", \"M: Timeout/error; Q=1,2\"]"
   },
   {
    "inputs": [
     {
      "name": "stream",
      "type": "String[]",
-     "rawValue": "[\"Q: database\", \"Q: Stacktrace\", \"Q: loading failed\", \"L: Database service sarted\", \"Q: snapshot loading\", \"Q: fail\", \"L: Database service started\", \"L: Started processing events\", \"L: Loading main DB snapshot\", \"L: Loading snapshot failed no stacktrace available\"]"
+     "rawValue": "[\"2c,c.\", \"!b0\"]"
     }
    ],
-   "expectedRaw": "[\"ACK: database; ID=1\", \"ACK: Stacktrace; ID=2\", \"ACK: loading failed; ID=3\", \"M: Database service sarted; Q=1\", \"ACK: snapshot loading; ID=4\", \"ACK: fail; ID=5\", \"M: Database service started; Q=1\", \"M: Loading main DB snapshot; Q=4\", \"M: Loading snapshot failed no stacktrace available; Q=2,3,4\"]"
+   "expectedRaw": "[]"
   },
   {
    "inputs": [
     {
      "name": "stream",
      "type": "String[]",
-     "rawValue": "[\"L: alpha beta\", \"Q: alpha\", \"L: beta alpha\", \"Q: beta\", \"L:: alpha beta\"]"
+     "rawValue": "[\"eBA\", \"Q: error timeout\", \"L: Error timeout\", \"D: 1\", \"L: error timeout\", \"D: 2\", \"L: error timeout\", \"Q: error\", \"Q: error timeout\", \",A\"]"
     }
    ],
-   "expectedRaw": "[\"ACK: alpha; ID=1\", \"M: beta alpha; Q=1\", \"ACK: beta; ID=2\", \"M:  alpha beta; Q=1,2\"]"
+   "expectedRaw": "[\"ACK: error timeout; ID=1\", \"M: Error timeout; Q=1\", \"ACK: error; ID=2\", \"ACK: error timeout; ID=3\"]"
   },
   {
    "inputs": [
     {
      "name": "stream",
      "type": "String[]",
-     "rawValue": "[\"Q: error timeout\", \"L: Error timeout\", \"D: 1\", \"L: error timeout\", \"D: 2\", \"L: error timeout\", \"Q: error\", \"L: error\"]"
+     "rawValue": "[\".?\"]"
     }
    ],
-   "expectedRaw": "[\"ACK: error timeout; ID=1\", \"M: Error timeout; Q=1\", \"ACK: error; ID=2\"]"
+   "expectedRaw": "[]"
   },
   {
    "inputs": [
     {
      "name": "stream",
      "type": "String[]",
-     "rawValue": "[\"L: alpha beta\", \"Q: alpha\", \"Q: alpha\", \"L: beta alpha\", \"Q: alpha\"]"
+     "rawValue": "[\"ce1\", \"a!2\"]"
     }
    ],
-   "expectedRaw": "[\"ACK: alpha; ID=1\", \"ACK: alpha; ID=2\", \"M: beta alpha; Q=1,2\", \"ACK: alpha; ID=3\"]"
+   "expectedRaw": "[]"
   },
   {
    "inputs": [
     {
      "name": "stream",
      "type": "String[]",
-     "rawValue": "[\"L: error\", \"D: 2\", \"Q: error\", \"Q: error\", \"L: error timeout\", \"L: Error timeout\", \"Q: error timeout\", \"D: 1\", \"L: error timeout\"]"
+     "rawValue": "[\"bB\", \"0:!e\", \".be\", \"?d\"]"
     }
    ],
-   "expectedRaw": "[\"ACK: error; ID=1\", \"ACK: error; ID=2\", \"M: error timeout; Q=1\", \"M: Error timeout; Q=1\", \"ACK: error timeout; ID=3\", \"M: error timeout; Q=3\"]"
+   "expectedRaw": "[]"
   }
  ]
 }

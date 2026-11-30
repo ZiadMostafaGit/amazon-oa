@@ -1,54 +1,9 @@
 {
  "problemId": "microsoft-most-visited-string-sectors",
- "generatedAt": "2026-09-18T23:33:50",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 12,
+ "generatedAt": "2026-11-30T22:35:52",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 26,
  "cases": [
-  {
-   "inputs": [
-    {
-     "name": "sectors",
-     "type": "String[]",
-     "rawValue": "[\"west\", \"south\", \"north\", \"west\", \"east\", \"north\"]"
-    },
-    {
-     "name": "rounds",
-     "type": "String[]",
-     "rawValue": "[\"north\", \"east\", \"south\", \"north\", \"east\"]"
-    }
-   ],
-   "expectedRaw": "[\"west\", \"south\", \"north\", \"west\", \"east\", \"north\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "sectors",
-     "type": "String[]",
-     "rawValue": "[\"green\", \"green\", \"blue\"]"
-    },
-    {
-     "name": "rounds",
-     "type": "String[]",
-     "rawValue": "[\"blue\", \"green\"]"
-    }
-   ],
-   "expectedRaw": "[\"green\", \"green\", \"blue\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "sectors",
-     "type": "String[]",
-     "rawValue": "[\"red\", \"blue\", \"green\", \"red\"]"
-    },
-    {
-     "name": "rounds",
-     "type": "String[]",
-     "rawValue": "[\"red\", \"blue\"]"
-    }
-   ],
-   "expectedRaw": "[\"red\", \"blue\", \"red\"]"
-  },
   {
    "inputs": [
     {
@@ -59,25 +14,40 @@
     {
      "name": "rounds",
      "type": "String[]",
-     "rawValue": "[\"green\", \"green\"]"
+     "rawValue": "[\"green\", \"blue\", \"blue\"]"
     }
    ],
-   "expectedRaw": "[\"green\"]"
+   "expectedRaw": "[\"red\", \"blue\", \"green\"]"
   },
   {
    "inputs": [
     {
      "name": "sectors",
      "type": "String[]",
-     "rawValue": "[\"green\", \"blue\", \"red\"]"
+     "rawValue": "[\"north\", \"east\", \"west\", \"west\"]"
     },
     {
      "name": "rounds",
      "type": "String[]",
-     "rawValue": "[\"green\", \"blue\", \"blue\"]"
+     "rawValue": "[\"north\", \"south\", \"north\", \"north\", \"east\"]"
     }
    ],
-   "expectedRaw": "[\"green\", \"blue\"]"
+   "expectedRaw": "[\"north\", \"east\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "sectors",
+     "type": "String[]",
+     "rawValue": "[\"west\", \"south\", \"north\", \"north\"]"
+    },
+    {
+     "name": "rounds",
+     "type": "String[]",
+     "rawValue": "[\"north\", \"north\", \"north\", \"south\"]"
+    }
+   ],
+   "expectedRaw": "[\"west\", \"south\", \"north\"]"
   },
   {
    "inputs": [
@@ -89,10 +59,40 @@
     {
      "name": "rounds",
      "type": "String[]",
-     "rawValue": "[\"blue\", \"green\"]"
+     "rawValue": "[\"blue\", \"blue\"]"
     }
    ],
-   "expectedRaw": "[\"blue\", \"green\"]"
+   "expectedRaw": "[\"blue\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "sectors",
+     "type": "String[]",
+     "rawValue": "[\"green\", \"blue\"]"
+    },
+    {
+     "name": "rounds",
+     "type": "String[]",
+     "rawValue": "[\"green\"]"
+    }
+   ],
+   "expectedRaw": "[\"green\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "sectors",
+     "type": "String[]",
+     "rawValue": "[\"red\", \"blue\", \"blue\", \"red\"]"
+    },
+    {
+     "name": "rounds",
+     "type": "String[]",
+     "rawValue": "[\"blue\", \"blue\"]"
+    }
+   ],
+   "expectedRaw": "[\"blue\"]"
   }
  ]
 }

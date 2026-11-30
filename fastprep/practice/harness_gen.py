@@ -34,6 +34,11 @@ def _main():
             pass
 
     seed_keys = {json.dumps(to_jsonable(s), sort_keys=True) for s in seeds}
+    # what every example agrees on is a rule of the problem (gen.learn)
+    try:
+        prof = learn(seeds, inputs, payload.get("constraints") or "") if seeds else None
+    except Exception:
+        prof = None
 
     rng = random.Random(payload.get("seed") or 99)
     stop = time.time() + budget
@@ -44,26 +49,47 @@ def _main():
         size = 3 + (tries % 5)                       # a spread of shapes, all small
         # mostly mutate a real example (keeps the problem's vocabulary and
         # structure); occasionally generate from the types alone, for variety
-        if seeds and rng.random() < 0.75:
+        roll = rng.random()
+        if seeds and prof and roll < 0.35:
+            raw = fresh(prof, inputs, rng, size)
+        elif seeds and roll < 0.85:
             raw = variant_of(rng.choice(seeds), rng)
+            if prof and rng.random() < 0.6:
+                raw = perturb(raw, prof, rng)
         else:
             raw = args_for(inputs, rng, size)
+        if prof:
+            try:
+                raw = conform(raw, prof, rng)
+            except Exception:
+                raw = None
+            if raw is None:
+                rejected += 1
+                continue
         key = json.dumps(to_jsonable(raw), sort_keys=True)
         if key in seen:
             continue
         seen.add(key)
         if key in seed_keys:            # identical to a published example: no news
             continue
+        # The reference runs on inputs rebuilt from exactly the text the case
+        # will show, so nothing it sees can differ from what you are shown
+        # (no shared objects from mutation, no float rounding in between).
+        try:
+            values = [format_value(to_jsonable(v), inputs[i].get("type"))
+                      for i, v in enumerate(raw)]
+            args = [parse_value(values[i], inputs[i].get("type")) for i in range(len(inputs))]
+        except BaseException:
+            rejected += 1
+            continue
         try:
             with redirect_stdout(io.StringIO()):
-                value = ref(*copy.deepcopy(raw))
+                value = ref(*args)
         except BaseException:
             rejected += 1                            # not a valid input for this problem
             continue
         try:
             expected = format_value(to_jsonable(value, out_type), out_type)
-            values = [format_value(to_jsonable(v), inputs[i].get("type"))
-                      for i, v in enumerate(raw)]
         except BaseException:
             rejected += 1
             continue

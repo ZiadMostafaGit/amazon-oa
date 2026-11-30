@@ -1,7 +1,7 @@
 {
  "problemId": "reddit-validate-single-letter-word-sequence",
- "generatedAt": "2026-09-18T23:33:55",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:57",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -19,7 +19,7 @@
     {
      "name": "words",
      "type": "String[]",
-     "rawValue": "[\"b\", \"yz\", \"0\"]"
+     "rawValue": "[\"hot\", \"cog\"]"
     }
    ],
    "expectedRaw": "false"
@@ -29,27 +29,7 @@
     {
      "name": "words",
      "type": "String[]",
-     "rawValue": "[\"hot\", \"dot\"]"
-    }
-   ],
-   "expectedRaw": "true"
-  },
-  {
-   "inputs": [
-    {
-     "name": "words",
-     "type": "String[]",
-     "rawValue": "[\"dot\", \"hot\"]"
-    }
-   ],
-   "expectedRaw": "true"
-  },
-  {
-   "inputs": [
-    {
-     "name": "words",
-     "type": "String[]",
-     "rawValue": "[\"dot\", \"dot\"]"
+     "rawValue": "[\"cog\", \"hot\", \"dog\", \"hot\", \"cog\"]"
     }
    ],
    "expectedRaw": "false"
@@ -59,7 +39,27 @@
     {
      "name": "words",
      "type": "String[]",
-     "rawValue": "[\"hot\", \"hot\", \"dot\"]"
+     "rawValue": "[\"dog\", \"cog\"]"
+    }
+   ],
+   "expectedRaw": "true"
+  },
+  {
+   "inputs": [
+    {
+     "name": "words",
+     "type": "String[]",
+     "rawValue": "[\"hot\"]"
+    }
+   ],
+   "expectedRaw": "true"
+  },
+  {
+   "inputs": [
+    {
+     "name": "words",
+     "type": "String[]",
+     "rawValue": "[\"dog\", \"cog\", \"dog\", \"hot\"]"
     }
    ],
    "expectedRaw": "false"

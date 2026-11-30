@@ -6,10 +6,10 @@
  * followed (`grid[i].` is the row type, `mp[k].` the mapped type), and so
  * are `->` on TreeNode / ListNode / iterators / smart pointers.
  *
- * After `std::` it offers the whole practical std namespace of C++17 (what
- * g++ -std=gnu++17 accepts, nothing from C++20), each with a short signature
- * or kind. Nested scopes work too: `chrono::`, `numeric_limits<int>::`,
- * `string::`, `vector<int>::`, `ios::`. A plain word gets the same names
+ * After `std::` it offers the whole practical std namespace up to C++23 (what
+ * g++ 15 accepts with -std=gnu++23), each with a short signature or kind.
+ * Nested scopes work too: `ranges::`, `views::`, `chrono::`, `numbers::`,
+ * `numeric_limits<int>::`, `string::`, `vector<int>::`, `ios::`. A plain word gets the same names
  * (`using namespace std;`), plus keywords and every name in the buffer.
  */
 'use strict';
@@ -44,25 +44,26 @@ window.CppComplete = (function () {
   const SEQ = merge(SIZE, ITER);
   const VEC = table('', 'push_back(x); emplace_back(args...) → T&; pop_back(); back() → T&; front() → T&; ' +
     'insert(pos, x) → iterator; emplace(pos, args...) → iterator; erase(pos[, last]) → iterator; ' +
-    'resize(n[, x]); assign(n, x); at(i) → T&');
+    'resize(n[, x]); assign(n, x); at(i) → T&; append_range(r); insert_range(pos, r) → iterator; assign_range(r)');
   const ORDERED = table('', 'insert(x) → pair<iterator,bool>; emplace(args...) → pair<iterator,bool>; ' +
     'emplace_hint(hint, args...) → iterator; erase(key | it) → size_t; find(key) → iterator; ' +
     'count(key) → size_t; lower_bound(key) → iterator; upper_bound(key) → iterator; ' +
     'equal_range(key) → pair<iterator,iterator>; extract(key | it) → node_type; merge(other); ' +
-    'key_comp() → compare; value_comp() → compare');
+    'key_comp() → compare; value_comp() → compare; contains(key) → bool; insert_range(r)');
   const MAPX = table('', 'at(key) → T&; try_emplace(key, args...) → pair<iterator,bool>; ' +
     'insert_or_assign(key, v) → pair<iterator,bool>');
   const HASHED = table('', 'insert(x) → pair<iterator,bool>; emplace(args...) → pair<iterator,bool>; ' +
     'emplace_hint(hint, args...) → iterator; erase(key | it) → size_t; find(key) → iterator; ' +
     'count(key) → size_t; equal_range(key) → pair<iterator,iterator>; extract(key | it) → node_type; ' +
-    'merge(other); reserve(n); rehash(n); bucket_count() → size_t; bucket(key) → size_t; ' +
+    'merge(other); contains(key) → bool; insert_range(r); reserve(n); rehash(n); bucket_count() → size_t; bucket(key) → size_t; ' +
     'load_factor() → float; max_load_factor([f]) → float; hash_function() → hasher; ' +
     'begin() → iterator; end() → iterator; cbegin() → const_iterator; cend() → const_iterator');
   const STRFIND = table('', 'find(s[, pos]) → size_t (npos if none); rfind(s[, pos]) → size_t; ' +
     'find_first_of(chars[, pos]) → size_t; find_last_of(chars[, pos]) → size_t; ' +
     'find_first_not_of(chars[, pos]) → size_t; find_last_not_of(chars[, pos]) → size_t; ' +
     'compare(s) → int (<0, 0, >0); length() → size_t; at(i) → char&; front() → char&; back() → char&; ' +
-    'data() → const char*; copy(dst, n[, pos]) → size_t; npos|static size_t = -1');
+    'data() → const char*; copy(dst, n[, pos]) → size_t; npos|static size_t = -1; ' +
+    'starts_with(s) → bool; ends_with(s) → bool; contains(s) → bool');
   const IOS = table('', 'good() → bool; eof() → bool; fail() → bool; bad() → bool; ' +
     'clear([state]); rdstate() → iostate; setstate(state); precision([n]) → streamsize; width([n]) → streamsize; ' +
     'fill([c]) → char; setf(flags[, mask]); unsetf(flags); flags([f]); tie([os]) → ostream*; ' +
@@ -76,22 +77,23 @@ window.CppComplete = (function () {
 
   const MEMBERS = {
     vector: merge(VEC, table('', 'reserve(n); capacity() → size_t; data() → T*; shrink_to_fit()'), SEQ),
-    deque: merge(VEC, table('', 'push_front(x); emplace_front(args...) → T&; pop_front(); shrink_to_fit()'), SEQ),
+    deque: merge(VEC, table('', 'push_front(x); emplace_front(args...) → T&; pop_front(); shrink_to_fit(); prepend_range(r)'), SEQ),
     list: merge(table('', 'push_back(x); push_front(x); emplace_back(args...) → T&; ' +
       'emplace_front(args...) → T&; pop_back(); pop_front(); back() → T&; front() → T&; ' +
       'insert(pos, x) → iterator; emplace(pos, args...) → iterator; erase(pos[, last]) → iterator; ' +
       'resize(n[, x]); assign(n, x); remove(x); remove_if(pred); reverse(); sort([comp]); ' +
-      'splice(pos, other[, it]); unique([pred]); merge(other[, comp])'), SEQ),
+      'splice(pos, other[, it]); unique([pred]); merge(other[, comp]); append_range(r); prepend_range(r); ' +
+      'insert_range(pos, r) → iterator; assign_range(r)'), SEQ),
     forward_list: merge(table('', 'push_front(x); emplace_front(args...) → T&; pop_front(); front() → T&; ' +
       'before_begin() → iterator; insert_after(pos, x) → iterator; emplace_after(pos, args...) → iterator; ' +
       'erase_after(pos[, last]) → iterator; resize(n[, x]); assign(n, x); remove(x); remove_if(pred); ' +
       'reverse(); sort([comp]); splice_after(pos, other); unique([pred]); merge(other[, comp]); ' +
       'empty() → bool; clear(); swap(other); max_size() → size_t; begin() → iterator; end() → iterator; ' +
       'cbegin() → const_iterator; cend() → const_iterator'), []),
-    stack: table('', 'push(x); emplace(args...); pop(); top() → T&; empty() → bool; size() → size_t; swap(other)'),
-    queue: table('', 'push(x); emplace(args...); pop(); front() → T&; back() → T&; empty() → bool; ' +
+    stack: table('', 'push(x); push_range(r); emplace(args...); pop(); top() → T&; empty() → bool; size() → size_t; swap(other)'),
+    queue: table('', 'push(x); push_range(r); emplace(args...); pop(); front() → T&; back() → T&; empty() → bool; ' +
       'size() → size_t; swap(other)'),
-    priority_queue: table('', 'push(x); emplace(args...); pop(); top() → const T& (largest by default); ' +
+    priority_queue: table('', 'push(x); push_range(r); emplace(args...); pop(); top() → const T& (largest by default); ' +
       'empty() → bool; size() → size_t; swap(other)'),
     set: merge(ORDERED, SEQ),
     map: merge(ORDERED, MAPX, SEQ),
@@ -99,7 +101,7 @@ window.CppComplete = (function () {
     unordered_map: merge(HASHED, MAPX, SIZE),
     string: merge(table('', 'push_back(c); pop_back(); substr(pos[, len]) → string; ' +
       'insert(pos, s) → string&; erase(pos[, len]) → string&; replace(pos, len, s) → string&; ' +
-      'append(s) → string&; assign(s) → string&; c_str() → const char*; resize(n[, c]); reserve(n); ' +
+      'append(s) → string&; append_range(r) → string&; assign(s) → string&; c_str() → const char*; resize(n[, c]); reserve(n); ' +
       'capacity() → size_t; shrink_to_fit()'), STRFIND, SEQ),
     string_view: merge(table('', 'substr(pos[, len]) → string_view; remove_prefix(n); remove_suffix(n)'),
       STRFIND, SIZE.filter(x => x.n !== 'clear'), ITER),
@@ -109,7 +111,14 @@ window.CppComplete = (function () {
       'count() → size_t; any() → bool; none() → bool; all() → bool; size() → size_t; ' +
       'to_string() → string; to_ulong() → unsigned long; to_ullong() → unsigned long long'),
     array: merge(table('', 'fill(x); back() → T&; front() → T&; at(i) → T&; data() → T*'), SEQ),
-    optional: table('', 'has_value() → bool; value() → T&; value_or(x) → T; reset(); emplace(args...) → T&; swap(other)'),
+    optional: table('', 'has_value() → bool; value() → T&; value_or(x) → T; reset(); emplace(args...) → T&; swap(other); ' +
+      'and_then(f) → optional; transform(f) → optional; or_else(f) → optional'),
+    expected: table('', 'has_value() → bool; value() → T&; error() → E&; value_or(x) → T; error_or(e) → E; ' +
+      'and_then(f) → expected; transform(f) → expected; or_else(f) → expected; transform_error(f) → expected; ' +
+      'emplace(args...) → T&; swap(other)'),
+    span: table('', 'size() → size_t; size_bytes() → size_t; empty() → bool; data() → T*; front() → T&; ' +
+      'back() → T&; first(n) → span; last(n) → span; subspan(off[, n]) → span; begin() → iterator; ' +
+      'end() → iterator; rbegin() → reverse_iterator; rend() → reverse_iterator'),
     unique_ptr: table('', 'get() → T*; reset([p]); release() → T*; swap(other); get_deleter()'),
     shared_ptr: table('', 'get() → T*; reset([p]); use_count() → long; swap(other); owner_before(p) → bool'),
     weak_ptr: table('', 'lock() → shared_ptr<T>; expired() → bool; use_count() → long; reset(); swap(other)'),
@@ -132,6 +141,13 @@ window.CppComplete = (function () {
   MEMBERS.ofstream = MEMBERS.ostream.concat(table('', 'open(path); close(); is_open() → bool'));
   MEMBERS.fstream = MEMBERS.stringstream.filter(x => x.n !== 'str').concat(table('', 'open(path); close(); is_open() → bool'));
   MEMBERS.basic_string = MEMBERS.string;
+  MEMBERS.flat_set = MEMBERS.flat_multiset = MEMBERS.set;
+  MEMBERS.flat_map = MEMBERS.map.filter(x => !['extract', 'merge'].includes(x.n))
+    .concat(table('', 'keys() → const key container&; values() → const mapped container&; ' +
+      'extract() → containers; replace(keys, values)'));
+  MEMBERS.flat_multimap = MEMBERS.flat_map.filter(x => !['at', 'try_emplace', 'insert_or_assign'].includes(x.n));
+  MEMBERS.flat_set = MEMBERS.flat_set.filter(x => x.n !== 'merge');
+  MEMBERS.jthread = table('', 'join(); detach(); joinable() → bool; request_stop() → bool; get_id() → id; get_stop_token() → stop_token');
 
   /* ---- the std namespace (C++17) ----------------------------------------- */
   const STD = merge(
@@ -293,20 +309,95 @@ window.CppComplete = (function () {
       'exception|exception; runtime_error|exception; logic_error|exception; out_of_range|exception; ' +
       'invalid_argument|exception; overflow_error|exception; underflow_error|exception; ' +
       'length_error|exception; domain_error|exception; range_error|exception; bad_alloc|exception; ' +
-      'terminate()|terminate()')
+      'terminate()|terminate()'),
+    // C++20 / C++23
+    table('', 'ranges|namespace (ranges::sort(v), ranges::to, ...); views|namespace (views::iota, filter, ...); ' +
+      'numbers|namespace (pi, e, sqrt2, ...); ' +
+      'flat_map|container (sorted vectors, C++23); flat_multimap|container (C++23); ' +
+      'flat_set|container (sorted vector, C++23); flat_multiset|container (C++23); ' +
+      'span|span<T> — view of contiguous data; mdspan|mdspan<T, extents<...>>; extents|type; dextents|type; ' +
+      'format(fmt, args...) → string; format_to(out, fmt, args...) → out; vformat(fmt, args) → string; ' +
+      'formatted_size(fmt, args...) → size_t; print(fmt, args...)|print("{} {}", a, b); ' +
+      'println(fmt, args...)|println("{}", x) — adds newline; formatter|type; ' +
+      'popcount(x) → int (set bits, unsigned); countl_zero(x) → int; countl_one(x) → int; ' +
+      'countr_zero(x) → int; countr_one(x) → int; bit_width(x) → floor(log2 x)+1; bit_ceil(x) → power of 2 ≥ x; ' +
+      'bit_floor(x) → power of 2 ≤ x; has_single_bit(x) → bool (power of 2); rotl(x, s); rotr(x, s); ' +
+      'bit_cast<To>(x)|bit_cast<To>(x); byteswap(x); endian|enum; ' +
+      'midpoint(a, b) → no-overflow mid; lerp(a, b, t); erase(c, x) → count; erase_if(c, pred) → count; ' +
+      'ssize(c) → signed size; to_underlying(e) → int; unreachable(); ' +
+      'expected|expected<T, E>; unexpected(e)|unexpected(e) → error value; bad_expected_access|exception; ' +
+      'cmp_less(a, b) → bool (sign-safe); cmp_greater(a, b) → bool; cmp_equal(a, b) → bool; ' +
+      'cmp_not_equal(a, b) → bool; cmp_less_equal(a, b) → bool; cmp_greater_equal(a, b) → bool; ' +
+      'in_range<T>(x)|in_range<T>(x) → bool; shift_left(first, last, n) → iterator; ' +
+      'shift_right(first, last, n) → iterator; identity|functor (returns arg); ' +
+      'bind_front(f, args...) → callable; bind_back(f, args...) → callable; move_only_function|type; ' +
+      'strong_ordering|type (<=> result); weak_ordering|type; partial_ordering|type; compare_three_way|functor; ' +
+      'jthread|type (auto-joins); stop_token|type; stop_source|type; counting_semaphore|type; latch|type; ' +
+      'barrier|type; source_location|type; generator|generator<T> (co_yield); ' +
+      'same_as|concept; convertible_to|concept; integral|concept; floating_point|concept; ' +
+      'signed_integral|concept; unsigned_integral|concept; totally_ordered|concept; invocable|concept; ' +
+      'is_constant_evaluated() → bool; remove_cvref_t|type; type_identity_t|type')
   );
   const STD_NAMES = new Set(STD.map(x => x.n));
 
   /* ---- nested scopes:  chrono::  numeric_limits<int>::  vector<int>:: ---- */
   const CONT_TYPES = table('type', 'iterator; const_iterator; reverse_iterator; const_reverse_iterator; ' +
     'size_type; value_type; reference; const_reference; difference_type; pointer; allocator_type');
+  const RANGE_ALGOS = table('', 'sort(r[, comp[, proj]]); stable_sort(r[, comp[, proj]]); ' +
+    'partial_sort(r, mid[, comp]); nth_element(r, nth[, comp]); is_sorted(r) → bool; ' +
+    'find(r, x[, proj]) → iterator; find_if(r, pred) → iterator; find_if_not(r, pred) → iterator; ' +
+    'find_last(r, x) → subrange (C++23); find_last_if(r, pred) → subrange; count(r, x) → count; ' +
+    'count_if(r, pred) → count; contains(r, x) → bool (C++23); contains_subrange(r, sub) → bool; ' +
+    'starts_with(r, prefix) → bool; ends_with(r, suffix) → bool; ' +
+    'fold_left(r, init, op) → T (C++23); fold_left_first(r, op) → optional; fold_right(r, init, op) → T; ' +
+    'fold_right_last(r, op) → optional; iota(r, start) (C++23); reverse(r); rotate(r, mid); ' +
+    'max(r) / max(a, b[, comp]) → T; min(r) / min(a, b[, comp]) → T; minmax(r) → {min, max}; clamp(x, lo, hi); ' +
+    'max_element(r[, comp]) → iterator; min_element(r[, comp]) → iterator; minmax_element(r) → {min, max}; ' +
+    'binary_search(r, x) → bool; lower_bound(r, x[, comp, proj]) → iterator; upper_bound(r, x) → iterator; ' +
+    'equal_range(r, x) → subrange; unique(r) → subrange (erase it); remove(r, x) → subrange; ' +
+    'remove_if(r, pred) → subrange; replace(r, old, new); replace_if(r, pred, new); fill(r, x); ' +
+    'fill_n(out, n, x); generate(r, gen); copy(r, out) → result; copy_if(r, out, pred) → result; ' +
+    'copy_n(first, n, out); copy_backward(r, dlast); move(r, out); transform(r, out, f) → result; ' +
+    'all_of(r, pred) → bool; any_of(r, pred) → bool; none_of(r, pred) → bool; for_each(r, f); ' +
+    'for_each_n(first, n, f); equal(r1, r2) → bool; mismatch(r1, r2) → {it1, it2}; search(r, sub) → subrange; ' +
+    'adjacent_find(r) → iterator; lexicographical_compare(r1, r2) → bool; merge(r1, r2, out); ' +
+    'includes(r1, r2) → bool; set_union(r1, r2, out); set_intersection(r1, r2, out); ' +
+    'set_difference(r1, r2, out); set_symmetric_difference(r1, r2, out); ' +
+    'next_permutation(r) → {it, found}; prev_permutation(r) → {it, found}; is_permutation(r1, r2) → bool; ' +
+    'partition(r, pred) → subrange; stable_partition(r, pred) → subrange; partition_point(r, pred) → iterator; ' +
+    'shuffle(r, rng); sample(r, out, n, rng); swap(a, b); swap_ranges(r1, r2); ' +
+    'make_heap(r); push_heap(r); pop_heap(r); sort_heap(r); is_heap(r) → bool; ' +
+    'to<C>()|to<vector>() — collect a view (C++23); ' +
+    'begin(r) → iterator; end(r) → iterator; size(r) → size_t; ssize(r) → signed; empty(r) → bool; ' +
+    'data(r) → T*; distance(r) → count; next(it[, n]); prev(it[, n]); advance(it, n); ' +
+    'subrange|type; iota_view|type; less|comparator; greater|comparator; equal_to|comparator; ' +
+    'range_value_t|type; iterator_t|type; range|concept; sized_range|concept; random_access_range|concept; ' +
+    'views|namespace');
+  const VIEWS = table('view', 'iota(a[, b])|iota(a[, b]) — a, a+1, ... b-1; filter(pred)|filter(pred); ' +
+    'transform(f)|transform(f); reverse|view; take(n)|take(n); take_while(pred)|take_while(pred); ' +
+    'drop(n)|drop(n); drop_while(pred)|drop_while(pred); keys|view (map keys); values|view (map values); ' +
+    'elements<i>|elements<i>; enumerate|view → (index, x) (C++23); zip(r1, r2, ...)|zip(r1, r2) (C++23); ' +
+    'zip_transform(f, r1, r2)|zip_transform(f, r1, r2); adjacent<N>|adjacent<N> (C++23); ' +
+    'adjacent_transform<N>(f)|adjacent_transform<N>(f); pairwise|view (adjacent<2>); ' +
+    'pairwise_transform(f)|pairwise_transform(f); chunk(n)|chunk(n) (C++23); chunk_by(pred)|chunk_by(pred); ' +
+    'slide(n)|slide(n) (C++23); stride(n)|stride(n); split(delim)|split(delim); lazy_split(delim)|lazy_split(delim); ' +
+    'join|view (flatten); join_with(sep)|join_with(sep); common|view; all|view; counted(it, n)|counted(it, n); ' +
+    'single(x)|single(x); empty<T>|empty<T>; repeat(x[, n])|repeat(x[, n]); ' +
+    'cartesian_product(r1, r2)|cartesian_product(r1, r2); as_const|view; as_rvalue|view; istream<T>(in)|istream<T>(cin)');
+  const NUMBERS = table('constant', 'pi|π (double); e|e (double); sqrt2|√2; sqrt3|√3; inv_sqrt3|1/√3; ln2|ln 2; ' +
+    'ln10|ln 10; log2e|log2 e; log10e|log10 e; inv_pi|1/π; inv_sqrtpi|1/√π; egamma|Euler γ; phi|golden ratio; ' +
+    'pi_v<T>|pi_v<T>; e_v<T>|e_v<T>; sqrt2_v<T>|sqrt2_v<T>; ln2_v<T>|ln2_v<T>; phi_v<T>|phi_v<T>');
   const NESTED = {
+    ranges: RANGE_ALGOS,
+    views: VIEWS,
+    numbers: NUMBERS,
     chrono: table('', 'steady_clock|clock (monotonic) — steady_clock::now(); system_clock|clock (wall); ' +
       'high_resolution_clock|clock; duration|duration<Rep, Period>; time_point|time_point<Clock>; ' +
       'duration_cast<D>(d)|duration_cast<D>(d) → D; time_point_cast<D>(t)|time_point_cast<D>(t); ' +
       'nanoseconds|duration; microseconds|duration; milliseconds|duration; seconds|duration; ' +
       'minutes|duration; hours|duration; floor<D>(d)|floor<D>(d); ceil<D>(d)|ceil<D>(d); ' +
-      'round<D>(d)|round<D>(d); abs(d) → duration; treat_as_floating_point|type; duration_values|type'),
+      'round<D>(d)|round<D>(d); abs(d) → duration; days|duration (C++20); weeks|duration; ' +
+      'months|duration; years|duration; year_month_day|type; sys_days|type; treat_as_floating_point|type; duration_values|type'),
     steady_clock: table('', 'now() → time_point; time_point|type; duration|type; rep|type; period|type; is_steady|static bool'),
     numeric_limits: table('', 'max() → T; min() → T (smallest > 0 for floats); lowest() → T; ' +
       'infinity() → T; quiet_NaN() → T; signaling_NaN() → T; epsilon() → T; denorm_min() → T; ' +
@@ -335,16 +426,18 @@ window.CppComplete = (function () {
   NESTED.ios_base = NESTED.ios;
   NESTED.queue = NESTED.stack;
   NESTED.priority_queue = merge(NESTED.stack, table('type', 'value_compare'));
-  NESTED.multimap = NESTED.map; NESTED.multiset = NESTED.set;
+  NESTED.multimap = NESTED.flat_map = NESTED.flat_multimap = NESTED.map;
+  NESTED.multiset = NESTED.flat_set = NESTED.flat_multiset = NESTED.set;
   NESTED.unordered_multimap = NESTED.unordered_map; NESTED.unordered_multiset = NESTED.unordered_set;
-  for (const c of ['vector', 'deque', 'list', 'forward_list', 'array', 'basic_string']) NESTED[c] = CONT_TYPES;
+  for (const c of ['vector', 'deque', 'list', 'forward_list', 'array', 'basic_string', 'span']) NESTED[c] = CONT_TYPES;
 
   const KEYWORDS = ('alignas alignof asm auto bool break case catch char char16_t char32_t class const ' +
     'const_cast constexpr continue decltype default delete do double dynamic_cast else enum explicit ' +
     'export extern false final float for friend goto if inline int long mutable namespace new noexcept ' +
     'nullptr operator override private protected public register reinterpret_cast return short signed ' +
     'sizeof static static_assert static_cast struct switch template this thread_local throw true try ' +
-    'typedef typeid typename union unsigned using virtual void volatile wchar_t while').split(' ')
+    'typedef typeid typename union unsigned using virtual void volatile wchar_t while ' +
+    'char8_t concept consteval constinit co_await co_return co_yield requires').split(' ')
     .map(n => ({ n: n, l: 'keyword' }));
   // Not in std:: but always there with bits/stdc++.h.
   const GLOBALS = table('', 'INT_MAX|macro 2147483647; INT_MIN|macro; LLONG_MAX|macro; LLONG_MIN|macro; ' +

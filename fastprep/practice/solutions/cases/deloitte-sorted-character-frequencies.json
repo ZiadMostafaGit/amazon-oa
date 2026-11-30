@@ -1,7 +1,7 @@
 {
  "problemId": "deloitte-sorted-character-frequencies",
- "generatedAt": "2026-09-18T23:33:38",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:37",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,20 +9,10 @@
     {
      "name": "word",
      "type": "String",
-     "rawValue": "\"heello\""
+     "rawValue": "\"eaedb\""
     }
    ],
-   "expectedRaw": "\"e2h1l2o1\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "word",
-     "type": "String",
-     "rawValue": "\"helo\""
-    }
-   ],
-   "expectedRaw": "\"e1h1l1o1\""
+   "expectedRaw": "\"a1b1d1e2\""
   },
   {
    "inputs": [
@@ -39,30 +29,40 @@
     {
      "name": "word",
      "type": "String",
-     "rawValue": "\"1\""
+     "rawValue": "\"b\""
     }
    ],
-   "expectedRaw": "\"11\""
+   "expectedRaw": "\"b1\""
   },
   {
    "inputs": [
     {
      "name": "word",
      "type": "String",
-     "rawValue": "\"zzzaabbb\""
+     "rawValue": "\"becaea\""
     }
    ],
-   "expectedRaw": "\"a2b3z3\""
+   "expectedRaw": "\"a2b1c1e2\""
   },
   {
    "inputs": [
     {
      "name": "word",
      "type": "String",
-     "rawValue": "\"helllo\""
+     "rawValue": "\"bb\""
     }
    ],
-   "expectedRaw": "\"e1h1l3o1\""
+   "expectedRaw": "\"b2\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "word",
+     "type": "String",
+     "rawValue": "\"zzzzaabb\""
+    }
+   ],
+   "expectedRaw": "\"a2b2z4\""
   }
  ]
 }

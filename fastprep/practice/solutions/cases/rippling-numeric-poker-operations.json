@@ -1,8 +1,8 @@
 {
  "problemId": "rippling-numeric-poker-operations",
- "generatedAt": "2026-09-18T23:33:55",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 3,
+ "generatedAt": "2026-11-30T22:35:58",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 2,
  "cases": [
   {
    "inputs": [
@@ -19,50 +19,50 @@
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"BEST\", \"1234\"], [\"WORST\", \"1\"], [\"BEST\", \"1\"], [\"COMPARE\", \"12349\", \"92341\"]]"
+     "rawValue": "[[\"A\", \"B2301B\", \"A0BC1\"], [\"B10AC\", \"12345\"], [\"WORST\", \"99\"]]"
     }
    ],
-   "expectedRaw": "[\"12344\", \"15432\", \"11111\", \"FIRST\"]"
+   "expectedRaw": "[\"B2301B\", \"12345\", \"99321\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"BEST\", \"12345\"], [\"WORST\", \"12345\"], [\"BEST\", \"12345\"], [\"BEST\", \"99\"]]"
+     "rawValue": "[[\"030BC32\", \"22\", \"A32\", \"CB3322\", \"B0C03A\", \"0CA1\"]]"
     }
    ],
-   "expectedRaw": "[\"12345\", \"12345\", \"12345\", \"99999\"]"
+   "expectedRaw": "[\"22431\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"blue\", \"abc\", \"a\", \"ab\"]]"
+     "rawValue": "[[\"BC0\", \"02\"], [\"C\", \"22\", \"312\"], [\"B0\", \"BC\", \"2\"]]"
     }
    ],
-   "expectedRaw": "[\"abc21\"]"
+   "expectedRaw": "[\"02431\", \"22431\", \"BC321\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"WORST\", \"99\"], [\"BEST\", \"12345\"], [\"WORST\", \"12345\"], [\"WORST\", \"12345\"]]"
+     "rawValue": "[[\"BEST\", \"1\"], [\"BEST\", \"1234\"], [\"92341\", \"12349\", \"COMPARE\"], [\"WORST\", \"1\"]]"
     }
    ],
-   "expectedRaw": "[\"99321\", \"12345\", \"12345\", \"12345\"]"
+   "expectedRaw": "[\"11111\", \"12344\", \"12349\", \"15432\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"BEST\", \"99\"], [\"12345\", \"12345\"], [\"WORST\", \"12345\"], [\"WORST\", \"99\"]]"
+     "rawValue": "[[\"BEST\", \"1\"], [\"WORST\", \"1\"], [\"BEST\", \"1234\"], [\"92341\", \"WORST\", \"92341\"]]"
     }
    ],
-   "expectedRaw": "[\"99999\", \"12345\", \"12345\", \"99321\"]"
+   "expectedRaw": "[\"11111\", \"15432\", \"12344\", \"WORST\"]"
   }
  ]
 }

@@ -1,8 +1,8 @@
 {
  "problemId": "reddit-billing-log-undo-redo",
- "generatedAt": "2026-09-18T23:33:55",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:57",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 34,
  "cases": [
   {
    "inputs": [
@@ -14,7 +14,7 @@
     {
      "name": "amounts",
      "type": "long[]",
-     "rawValue": "[0, 3, 5]"
+     "rawValue": "[3]"
     }
    ],
    "expectedRaw": "[0]"
@@ -24,22 +24,52 @@
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"ADD\", \"UNDO\", \"ADD\", \"REDO\", \"ADD\"]"
+     "rawValue": "[\"SET\"]"
     },
     {
      "name": "amounts",
      "type": "long[]",
-     "rawValue": "[3, 0, 0, 0]"
+     "rawValue": "[1]"
     }
    ],
-   "expectedRaw": "[3, 0, 0, 0]"
+   "expectedRaw": "[1]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"ADD\", \"UNDO\", \"REDO\"]"
+     "rawValue": "[\"UNDO\", \"SET\", \"UNDO\", \"UNDO\"]"
+    },
+    {
+     "name": "amounts",
+     "type": "long[]",
+     "rawValue": "[11, 17, 2, 5]"
+    }
+   ],
+   "expectedRaw": "[0, 17, 0, 0]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[]",
+     "rawValue": "[\"SET\", \"ADD\", \"UNDO\", \"SET\", \"REDO\"]"
+    },
+    {
+     "name": "amounts",
+     "type": "long[]",
+     "rawValue": "[5, 10, 0, 7, 0]"
+    }
+   ],
+   "expectedRaw": "[5, 15, 5, 7, 7]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[]",
+     "rawValue": "[\"ADD\", \"REDO\", \"UNDO\", \"REDO\"]"
     },
     {
      "name": "amounts",
@@ -47,52 +77,22 @@
      "rawValue": "[5, 3, 0, 0]"
     }
    ],
-   "expectedRaw": "[5, 0, 5]"
+   "expectedRaw": "[5, 5, 0, 5]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"REDO\", \"ADD\", \"UNDO\", \"SET\", \"REDO\"]"
+     "rawValue": "[\"ADD\", \"UNDO\", \"SET\"]"
     },
     {
      "name": "amounts",
      "type": "long[]",
-     "rawValue": "[5, 10, 0, 7]"
+     "rawValue": "[3, 16, 5]"
     }
    ],
-   "expectedRaw": "[0, 10, 0, 7]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "operations",
-     "type": "String[]",
-     "rawValue": "[\"SET\", \"REDO\", \"SET\", \"UNDO\", \"ADD\"]"
-    },
-    {
-     "name": "amounts",
-     "type": "long[]",
-     "rawValue": "[7, 7, 0, 7, 0]"
-    }
-   ],
-   "expectedRaw": "[7, 7, 0, 7, 7]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "operations",
-     "type": "String[]",
-     "rawValue": "[\"10\"]"
-    },
-    {
-     "name": "amounts",
-     "type": "long[]",
-     "rawValue": "[-3, 1]"
-    }
-   ],
-   "expectedRaw": "[0]"
+   "expectedRaw": "[3, 0, 5]"
   }
  ]
 }

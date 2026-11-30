@@ -1,58 +1,48 @@
 {
  "problemId": "ibm-alphabetically-smallest-palindrome",
- "generatedAt": "2026-09-18T23:33:45",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 1,
+ "generatedAt": "2026-11-30T22:35:43",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 0,
  "cases": [
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"azzzzbbb\""
+     "rawValue": "\"eaedb\""
     }
    ],
-   "expectedRaw": "\"abzzzzba\""
+   "expectedRaw": "\"aebea\""
   },
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"azzbbb\""
+     "rawValue": "\"b\""
     }
    ],
-   "expectedRaw": "\"abzzba\""
+   "expectedRaw": "\"b\""
   },
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"fhaiggh\""
+     "rawValue": "\"becaea\""
     }
    ],
-   "expectedRaw": "\"aghfhga\""
+   "expectedRaw": "\"abeeba\""
   },
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"dog\""
+     "rawValue": "\"bb\""
     }
    ],
-   "expectedRaw": "\"dgd\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "s",
-     "type": "String",
-     "rawValue": "\"aazzzbbb\""
-    }
-   ],
-   "expectedRaw": "\"abbzzbba\""
+   "expectedRaw": "\"bb\""
   },
   {
    "inputs": [
@@ -63,6 +53,16 @@
     }
    ],
    "expectedRaw": "\"afhghfa\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"ebedaa\""
+    }
+   ],
+   "expectedRaw": "\"abeeba\""
   }
  ]
 }

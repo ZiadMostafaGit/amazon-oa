@@ -1,15 +1,15 @@
 {
  "problemId": "google-longest-consecutive-same-color-line",
- "generatedAt": "2026-09-18T23:33:42",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:40",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 4,
  "cases": [
   {
    "inputs": [
     {
      "name": "grid",
      "type": "String[]",
-     "rawValue": "[\"GRRR\"]"
+     "rawValue": "[\"CCCA\"]"
     }
    ],
    "expectedRaw": "3"
@@ -19,17 +19,17 @@
     {
      "name": "grid",
      "type": "String[]",
-     "rawValue": "[\"G\", \"R\"]"
+     "rawValue": "[\"RRGGG\", \"RRGGG\"]"
     }
    ],
-   "expectedRaw": "1"
+   "expectedRaw": "3"
   },
   {
    "inputs": [
     {
      "name": "grid",
      "type": "String[]",
-     "rawValue": "[\"x\", \"10\", \"yz\", \"10\", \"blue\", \"b\"]"
+     "rawValue": "[\"AAC\", \"GRRR\", \"BGBR\", \"ACCAA\", \"GRRR\"]"
     }
    ],
    "expectedRaw": "2"
@@ -39,30 +39,30 @@
     {
      "name": "grid",
      "type": "String[]",
-     "rawValue": "[]"
+     "rawValue": "[\"CBAB\", \"AABCAB\"]"
     }
    ],
-   "expectedRaw": "0"
+   "expectedRaw": "2"
   },
   {
    "inputs": [
     {
      "name": "grid",
      "type": "String[]",
-     "rawValue": "[\"RRGGGG\", \"RRGGGG\"]"
+     "rawValue": "[\"AA\", \"ABB\", \"BAB\"]"
     }
    ],
-   "expectedRaw": "4"
+   "expectedRaw": "2"
   },
   {
    "inputs": [
     {
      "name": "grid",
      "type": "String[]",
-     "rawValue": "[\"R\", \"G\", \"G\", \"G\", \"G\"]"
+     "rawValue": "[\"B\", \"B\"]"
     }
    ],
-   "expectedRaw": "4"
+   "expectedRaw": "2"
   }
  ]
 }

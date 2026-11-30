@@ -1,15 +1,35 @@
 {
  "problemId": "google-count-distinct-pairs",
- "generatedAt": "2026-09-18T23:33:42",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 2,
+ "generatedAt": "2026-11-30T22:35:40",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 0,
  "cases": [
   {
    "inputs": [
     {
      "name": "nums",
      "type": "int[]",
-     "rawValue": "[1, 156, 321, 231, 651, 32]"
+     "rawValue": "[1, 14, 321, 231, 651, 32]"
+    }
+   ],
+   "expectedRaw": "1"
+  },
+  {
+   "inputs": [
+    {
+     "name": "nums",
+     "type": "int[]",
+     "rawValue": "[1, 23, 156, 4736, 18, 72992, 7, 651]"
+    }
+   ],
+   "expectedRaw": "1"
+  },
+  {
+   "inputs": [
+    {
+     "name": "nums",
+     "type": "int[]",
+     "rawValue": "[1, 23, 4738, 321, 72992, 231, 651, 156]"
     }
    ],
    "expectedRaw": "2"
@@ -19,27 +39,7 @@
     {
      "name": "nums",
      "type": "int[]",
-     "rawValue": "[1, 23, 4738, 321, 72995, 4738, 231, 651, 32]"
-    }
-   ],
-   "expectedRaw": "3"
-  },
-  {
-   "inputs": [
-    {
-     "name": "nums",
-     "type": "int[]",
-     "rawValue": "[231, 32, 23, 1, 651, 321, 4738, 321, 156, 72992]"
-    }
-   ],
-   "expectedRaw": "5"
-  },
-  {
-   "inputs": [
-    {
-     "name": "nums",
-     "type": "int[]",
-     "rawValue": "[3]"
+     "rawValue": "[6]"
     }
    ],
    "expectedRaw": "0"
@@ -49,7 +49,7 @@
     {
      "name": "nums",
      "type": "int[]",
-     "rawValue": "[72992, 651, 1, 321, 156, 23, 4738, 231]"
+     "rawValue": "[7, 321, 156, 4738, 18, 72992, 231, 651, 13]"
     }
    ],
    "expectedRaw": "2"
@@ -59,10 +59,10 @@
     {
      "name": "nums",
      "type": "int[]",
-     "rawValue": "[1, 23, 4738, 32, 72992, 156, 231, 321, 651]"
+     "rawValue": "[1, 23, 7, 4738, 321, 72992, 231, 156, 32]"
     }
    ],
-   "expectedRaw": "3"
+   "expectedRaw": "2"
   }
  ]
 }

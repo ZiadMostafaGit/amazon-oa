@@ -1,15 +1,15 @@
 {
  "problemId": "decagon-rolling-csat-tracker",
- "generatedAt": "2026-11-10T17:22:21",
- "from": "reference solution, verified 2026-11-10T17:21:53",
- "rejected": 4,
+ "generatedAt": "2026-11-30T22:35:36",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 17,
  "cases": [
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"AVERAGE\", \"2\"], [\"AVERAGE\", \"2\"]]"
+     "rawValue": "[[\"RECORD\", \"b\", \"3\", \"3\"], [\"AVERAGE\", \"3\"], [\"AVERAGE\", \"6\"], [\"RECORD\", \"a\", \"5\", \"1\"], [\"AVERAGE\", \"3\"]]"
     },
     {
      "name": "windowSize",
@@ -17,14 +17,59 @@
      "rawValue": "4"
     }
    ],
-   "expectedRaw": "[\"EMPTY\", \"EMPTY\"]"
+   "expectedRaw": "[\"3/1\", \"3/1\", \"4/1\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"RECORD\", \"a\", \"4\", \"2\"], [\"a\", \"4\", \"2\"], [\"AVERAGE\", \"2\"]]"
+     "rawValue": "[[\"RECORD\", \"id with spaces\", \"1\", \"2\"], [\"UPDATE\", \"id with spaces\", \"5\"], [\"AVERAGE\", \"4\"], [\"AVERAGE\", \"5\"], [\"UPDATE\", \"id with spaces\", \"1\"], [\"AVERAGE\", \"5\"]]"
+    },
+    {
+     "name": "windowSize",
+     "type": "int",
+     "rawValue": "6"
+    }
+   ],
+   "expectedRaw": "[\"5/1\", \"5/1\", \"1/1\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[][]",
+     "rawValue": "[[\"RECORD\", \"other\", \"5\", \"2\"], [\"UPDATE\", \"id with spaces\", \"5\"], [\"eCbC\", \"4\"], [\"AVERAGE\", \"5\"], [\"AVERAGE\", \"5\"], [\"UPDATE\", \"id with spaces\", \"1\"], [\"AVERAGE\", \"5\"]]"
+    },
+    {
+     "name": "windowSize",
+     "type": "int",
+     "rawValue": "6"
+    }
+   ],
+   "expectedRaw": "[\"5\", \"5/1\", \"5/1\", \"5/1\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[][]",
+     "rawValue": "[[\"AVERAGE\", \"2\"], [\"RECORD\", \"a\", \"1\", \"0\"], [\"RECORD\", \"b\", \"2\", \"1\"], [\"RECORD\", \"c\", \"5\", \"2\"]]"
+    },
+    {
+     "name": "windowSize",
+     "type": "int",
+     "rawValue": "7"
+    }
+   ],
+   "expectedRaw": "[\"EMPTY\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[][]",
+     "rawValue": "[[\"RECORD\", \"a\", \"1\", \"0\"], [\"RECORD\", \"b\", \"2\", \"1\"], [\"RECORD\", \"b\", \"2\", \"1\"], [\"RECORD\", \"c\", \"5\", \"2\"], [\"AVERAGE\", \"2\"]]"
     },
     {
      "name": "windowSize",
@@ -32,67 +77,22 @@
      "rawValue": "3"
     }
    ],
-   "expectedRaw": "[\"4\", \"4/1\"]"
+   "expectedRaw": "[\"10/3\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"RECORD\", \"a\", \"1\", \"0\"], [\"RECORD\", \"b\", \"4\", \"1\"], [\"AVERAGE\", \"3\"], [\"RECORD\", \"c\", \"5\", \"2\"], [\"PERCENTILE\", \"50\"], [\"UPDATE\", \"a\", \"5\"], [\"PERCENTILE\", \"50\"], [\"AVERAGE\", \"3\"], [\"PERCENTILE\", \"100\"]]"
+     "rawValue": "[[\"AVERAGE\", \"6\"], [\"AVERAGE\", \"3\"], [\"RECORD\", \"b\", \"3\", \"3\"], [\"RECORD\", \"b\", \"3\", \"3\"]]"
     },
     {
      "name": "windowSize",
      "type": "int",
-     "rawValue": "0"
-    }
-   ],
-   "expectedRaw": "[\"EMPTY\", \"5\", \"5\", \"EMPTY\", \"EMPTY\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "operations",
-     "type": "String[][]",
-     "rawValue": "[[\"RECORD\", \"b\", \"3\", \"3\"], [\"AVERAGE\", \"3\"], [\"AVERAGE\", \"6\"], [\"AVERAGE\", \"3\"], [\"AVERAGE\", \"3\"]]"
-    },
-    {
-     "name": "windowSize",
-     "type": "int",
-     "rawValue": "5"
-    }
-   ],
-   "expectedRaw": "[\"3/1\", \"3/1\", \"3/1\", \"3/1\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "operations",
-     "type": "String[][]",
-     "rawValue": "[[\"RECORD\", \"b\", \"3\", \"3\"], [\"RECORD\", \"a\", \"5\", \"1\"], [\"AVERAGE\", \"6\"], [\"AVERAGE\", \"3\"], [\"RECORD\", \"a\", \"5\", \"1\"]]"
-    },
-    {
-     "name": "windowSize",
-     "type": "int",
-     "rawValue": "-5"
+     "rawValue": "2"
     }
    ],
    "expectedRaw": "[\"EMPTY\", \"EMPTY\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "operations",
-     "type": "String[][]",
-     "rawValue": "[[\"RECORD\", \"a\", \"1\", \"0\"], [\"RECORD\", \"b\", \"4\", \"1\"], [\"RECORD\", \"c\", \"5\", \"2\"], [\"PERCENTILE\", \"50\"], [\"UPDATE\", \"a\", \"5\"], [\"PERCENTILE\", \"50\"], [\"AVERAGE\", \"3\"]]"
-    },
-    {
-     "name": "windowSize",
-     "type": "int",
-     "rawValue": "-2"
-    }
-   ],
-   "expectedRaw": "[\"EMPTY\", \"EMPTY\", \"EMPTY\"]"
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
  "problemId": "intuit-boolean-parenthesization",
- "generatedAt": "2026-11-06T16:49:31",
- "from": "reference solution, verified 2026-11-06T16:48:47",
+ "generatedAt": "2026-11-30T22:35:47",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,27 +9,7 @@
     {
      "name": "expression",
      "type": "String",
-     "rawValue": "\"T^^F|F\""
-    }
-   ],
-   "expectedRaw": "2"
-  },
-  {
-   "inputs": [
-    {
-     "name": "expression",
-     "type": "String",
-     "rawValue": "\"T^FF\""
-    }
-   ],
-   "expectedRaw": "1"
-  },
-  {
-   "inputs": [
-    {
-     "name": "expression",
-     "type": "String",
-     "rawValue": "\"1\""
+     "rawValue": "\"||&A&\""
     }
    ],
    "expectedRaw": "0"
@@ -39,30 +19,50 @@
     {
      "name": "expression",
      "type": "String",
-     "rawValue": "\"T&F|TT\""
+     "rawValue": "\"B&^AC\""
     }
    ],
-   "expectedRaw": "2"
+   "expectedRaw": "0"
   },
   {
    "inputs": [
     {
      "name": "expression",
      "type": "String",
-     "rawValue": "\"T^F||F\""
+     "rawValue": "\"B|^&B&\""
     }
    ],
-   "expectedRaw": "2"
+   "expectedRaw": "0"
   },
   {
    "inputs": [
     {
      "name": "expression",
      "type": "String",
-     "rawValue": "\"T^FF|F\""
+     "rawValue": "\"|&|B&^\""
     }
    ],
-   "expectedRaw": "2"
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "expression",
+     "type": "String",
+     "rawValue": "\"B\""
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "expression",
+     "type": "String",
+     "rawValue": "\"^B\""
+    }
+   ],
+   "expectedRaw": "0"
   }
  ]
 }

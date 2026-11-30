@@ -1,23 +1,38 @@
 {
  "problemId": "openai-poker-deal-and-hand-winner",
- "generatedAt": "2026-09-18T23:33:53",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 3,
+ "generatedAt": "2026-11-30T22:35:54",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 26,
  "cases": [
   {
    "inputs": [
     {
      "name": "userIds",
      "type": "String[]",
-     "rawValue": "[\"TS\", \"bob\"]"
+     "rawValue": "[\"alice\", \"bob\"]"
     },
     {
      "name": "dealtCards",
      "type": "String[]",
-     "rawValue": "[\"KS\", \"AS\", \"9D\", \"QS\", \"9C\", \"TS\", \"2C\", \"JS\", \"2H\"]"
+     "rawValue": "[\"AS\", \"9C\", \"KS\", \"QS\", \"2H\", \"KS\", \"2C\", \"TS\", \"7S\"]"
     }
    ],
-   "expectedRaw": "[\"DEAL TS KS\", \"DEAL bob AS\", \"DEAL TS 9D\", \"DEAL bob QS\", \"DEAL TS 9C\", \"DEAL bob TS\", \"DEAL TS 2C\", \"DEAL bob JS\", \"DEAL TS 2H\", \"WINNERS bob\"]"
+   "expectedRaw": "[\"DEAL alice AS\", \"DEAL bob 9C\", \"DEAL alice KS\", \"DEAL bob QS\", \"DEAL alice 2H\", \"DEAL bob KS\", \"DEAL alice 2C\", \"DEAL bob TS\", \"DEAL alice 7S\", \"WINNERS alice\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "userIds",
+     "type": "String[]",
+     "rawValue": "[\"alice\", \"alice\"]"
+    },
+    {
+     "name": "dealtCards",
+     "type": "String[]",
+     "rawValue": "[\"TS\", \"AS\", \"JS\", \"AS\", \"9D\", \"7S\", \"QS\", \"9C\", \"KS\", \"2C\"]"
+    }
+   ],
+   "expectedRaw": "[\"DEAL alice TS\", \"DEAL alice AS\", \"DEAL alice JS\", \"DEAL alice AS\", \"DEAL alice 9D\", \"DEAL alice 7S\", \"DEAL alice QS\", \"DEAL alice 9C\", \"DEAL alice KS\", \"DEAL alice 2C\", \"WINNERS alice,alice\"]"
   },
   {
    "inputs": [
@@ -29,70 +44,55 @@
     {
      "name": "dealtCards",
      "type": "String[]",
-     "rawValue": "[\"2H\", \"AS\", \"QS\", \"7S\", \"9C\", \"KS\", \"TS\", \"9D\", \"2C\", \"JS\"]"
+     "rawValue": "[\"AS\", \"9C\", \"KS\", \"QS\", \"JS\", \"2C\", \"TS\", \"7S\"]"
     }
    ],
-   "expectedRaw": "[\"DEAL bob 2H\", \"DEAL bob AS\", \"DEAL bob QS\", \"DEAL bob 7S\", \"DEAL bob 9C\", \"DEAL bob KS\", \"DEAL bob TS\", \"DEAL bob 9D\", \"DEAL bob 2C\", \"DEAL bob JS\", \"WINNERS bob\"]"
+   "expectedRaw": "[\"DEAL bob AS\", \"DEAL bob 9C\", \"DEAL bob KS\", \"DEAL bob QS\", \"DEAL bob JS\", \"DEAL bob 2C\", \"DEAL bob TS\", \"DEAL bob 7S\", \"WINNERS bob\"]"
   },
   {
    "inputs": [
     {
      "name": "userIds",
      "type": "String[]",
-     "rawValue": "[\"b\", \"9C\"]"
+     "rawValue": "[\"ad\"]"
     },
     {
      "name": "dealtCards",
      "type": "String[]",
-     "rawValue": "[\"AS\", \"9S\", \"QS\", \"KC\", \"QS\", \"JC\", \"JD\", \"9S\", \"9C\"]"
+     "rawValue": "[\"32C\"]"
     }
    ],
-   "expectedRaw": "[\"DEAL b AS\", \"DEAL 9C 9S\", \"DEAL b QS\", \"DEAL 9C KC\", \"DEAL b QS\", \"DEAL 9C JC\", \"DEAL b JD\", \"DEAL 9C 9S\", \"DEAL b 9C\", \"WINNERS b\"]"
+   "expectedRaw": "[\"DEAL ad 32C\", \"WINNERS ad\"]"
   },
   {
    "inputs": [
     {
      "name": "userIds",
      "type": "String[]",
-     "rawValue": "[\"KS\"]"
+     "rawValue": "[\"alice\", \"bbc\", \"alice\"]"
     },
     {
      "name": "dealtCards",
      "type": "String[]",
-     "rawValue": "[\"AS\", \"AS\", \"KS\", \"9D\", \"QS\", \"2H\", \"JS\", \"2C\", \"TS\", \"7S\"]"
+     "rawValue": "[\"QS\", \"7S\", \"2C\", \"2H\", \"TS\", \"JS\", \"KS\", \"9C\", \"9C\", \"AS\"]"
     }
    ],
-   "expectedRaw": "[\"DEAL KS AS\", \"DEAL KS AS\", \"DEAL KS KS\", \"DEAL KS 9D\", \"DEAL KS QS\", \"DEAL KS 2H\", \"DEAL KS JS\", \"DEAL KS 2C\", \"DEAL KS TS\", \"DEAL KS 7S\", \"WINNERS KS\"]"
+   "expectedRaw": "[\"DEAL alice QS\", \"DEAL bbc 7S\", \"DEAL alice 2C\", \"DEAL alice 2H\", \"DEAL bbc TS\", \"DEAL alice JS\", \"DEAL alice KS\", \"DEAL bbc 9C\", \"DEAL alice 9C\", \"DEAL alice AS\", \"WINNERS alice,alice\"]"
   },
   {
    "inputs": [
     {
      "name": "userIds",
      "type": "String[]",
-     "rawValue": "[\"bob\", \"bob\", \"bob\"]"
+     "rawValue": "[\"bob\"]"
     },
     {
      "name": "dealtCards",
      "type": "String[]",
-     "rawValue": "[\"9C\", \"KS\", \"9D\", \"QS\", \"2H\", \"JS\", \"2C\", \"2H\", \"7S\"]"
+     "rawValue": "[\"2C\", \"7S\", \"TS\", \"9C\", \"2H\", \"KS\", \"9D\", \"JS\", \"AS\"]"
     }
    ],
-   "expectedRaw": "[\"DEAL bob 9C\", \"DEAL bob KS\", \"DEAL bob 9D\", \"DEAL bob QS\", \"DEAL bob 2H\", \"DEAL bob JS\", \"DEAL bob 2C\", \"DEAL bob 2H\", \"DEAL bob 7S\", \"WINNERS bob,bob,bob\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "userIds",
-     "type": "String[]",
-     "rawValue": "[\"a\", \"AS\"]"
-    },
-    {
-     "name": "dealtCards",
-     "type": "String[]",
-     "rawValue": "[\"QS\", \"KD\", \"9S\", \"KC\", \"9C\", \"JD\", \"JC\", \"AH\", \"QH\"]"
-    }
-   ],
-   "expectedRaw": "[\"DEAL a QS\", \"DEAL AS KD\", \"DEAL a 9S\", \"DEAL AS KC\", \"DEAL a 9C\", \"DEAL AS JD\", \"DEAL a JC\", \"DEAL AS AH\", \"DEAL a QH\", \"WINNERS a\"]"
+   "expectedRaw": "[\"DEAL bob 2C\", \"DEAL bob 7S\", \"DEAL bob TS\", \"DEAL bob 9C\", \"DEAL bob 2H\", \"DEAL bob KS\", \"DEAL bob 9D\", \"DEAL bob JS\", \"DEAL bob AS\", \"WINNERS bob\"]"
   }
  ]
 }

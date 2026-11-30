@@ -1,8 +1,8 @@
 {
  "problemId": "robinhood-transitive-employee-referral-counts",
- "generatedAt": "2026-09-18T23:33:55",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:58",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 1,
  "cases": [
   {
    "inputs": [
@@ -19,7 +19,7 @@
     {
      "name": "referrals",
      "type": "String[]",
-     "rawValue": "[\"b\", \"yz\", \"0\"]"
+     "rawValue": "[\"CaAcd\", \"Ab\"]"
     }
    ],
    "expectedRaw": "[]"
@@ -29,40 +29,40 @@
     {
      "name": "referrals",
      "type": "String[]",
-     "rawValue": "[\"A B\", \"A C\"]"
+     "rawValue": "[\"dog\", \"blue\"]"
     }
    ],
-   "expectedRaw": "[\"A=2\", \"B=0\", \"C=0\"]"
+   "expectedRaw": "[]"
   },
   {
    "inputs": [
     {
      "name": "referrals",
      "type": "String[]",
-     "rawValue": "[\"p q\", \"p q\"]"
+     "rawValue": "[\"c\"]"
     }
    ],
-   "expectedRaw": "[\"p=2\", \"q=0\"]"
+   "expectedRaw": "[]"
   },
   {
    "inputs": [
     {
      "name": "referrals",
      "type": "String[]",
-     "rawValue": "[\"A C\"]"
+     "rawValue": "[\"Bbbbc\"]"
     }
    ],
-   "expectedRaw": "[\"A=1\", \"C=0\"]"
+   "expectedRaw": "[]"
   },
   {
    "inputs": [
     {
      "name": "referrals",
      "type": "String[]",
-     "rawValue": "[\"A B\"]"
+     "rawValue": "[\"cdAC\", \"eb\"]"
     }
    ],
-   "expectedRaw": "[\"A=1\", \"B=0\"]"
+   "expectedRaw": "[]"
   }
  ]
 }

@@ -1,55 +1,55 @@
 {
  "problemId": "anthropic-banking-system-part-2",
- "generatedAt": "2026-09-19T00:11:44",
- "from": "reference solution, verified 2026-09-19T00:11:25",
- "rejected": 1,
+ "generatedAt": "2026-11-30T22:35:26",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 0,
  "cases": [
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"CREATE_ACCOUNT\", \"1\", \"alice\"], [\"CREATE_ACCOUNT\", \"3\", \"cara\"], [\"DEPOSIT\", \"5\", \"bob\", \"500\"], [\"DEPOSIT\", \"6\", \"cara\", \"500\"], [\"TRANSFER\", \"7\", \"alice\", \"bob\", \"100\"], [\"TRANSFER\", \"8\", \"bob\", \"cara\", \"100\"], [\"TRANSFER\", \"10\", \"bob\", \"alice\", \"50\"], [\"TOP_SPENDERS\", \"11\", \"3\"]]"
+     "rawValue": "[[\"CREATE_ACCOUNT\", \"1\", \"alice\"], [\"CREATE_ACCOUNT\", \"3\", \"cara\"], [\"DEPOSIT\", \"5\", \"bob\", \"500\"], [\"DEPOSIT\", \"6\", \"311d\", \"500\"], [\"TRANSFER\", \"7\", \"alice\", \"bob\", \"100\"], [\"TRANSFER\", \"8\", \"bob\", \"cara\", \"100\"], [\"TRANSFER\", \"10\", \"bob\", \"alice\", \"50\"], [\"TOP_SPENDERS\", \"11\", \"3\"]]"
     }
    ],
-   "expectedRaw": "[[\"true\"], [\"true\"], [\"null\"], [\"500\"], [\"null\"], [\"null\"], [\"null\"], [\"alice(0)\", \"cara(0)\"]]"
+   "expectedRaw": "[[\"true\"], [\"true\"], [\"null\"], [\"null\"], [\"null\"], [\"null\"], [\"null\"], [\"alice(0)\", \"cara(0)\"]]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"CREATE_ACCOUNT\", \"1\", \"alice\"], [\"CREATE_ACCOUNT\", \"2\", \"bob\"], [\"CREATE_ACCOUNT\", \"3\", \"cara\"], [\"DEPOSIT\", \"4\", \"alice\", \"500\"], [\"DEPOSIT\", \"5\", \"bob\", \"500\"], [\"DEPOSIT\", \"6\", \"cara\", \"500\"], [\"TRANSFER\", \"7\", \"alice\", \"bob\", \"100\"], [\"TRANSFER\", \"8\", \"bob\", \"cara\", \"100\"], [\"TOP_SPENDERS\", \"11\", \"3\"]]"
+     "rawValue": "[[\"dA0b\", \"1\", \"zed\"], [\"TRANSFER\", \"4\", \"zed\", \"amy\", \"30\"], [\"CREATE_ACCOUNT\", \"amy\", \"2\", \"amy\"], [\"DEPOSIT\", \"3\", \"zed\", \"20\"], [\"TRANSFER\", \"4\", \"zed\", \"amy\", \"30\"], [\"TOP_SPENDERS\", \"5\", \"5\"], [\"TRANSFER\", \"6\", \"zed\", \"amy\", \"10\"], [\"TOP_SPENDERS\", \"7\", \"5\"]]"
     }
    ],
-   "expectedRaw": "[[\"true\"], [\"true\"], [\"true\"], [\"500\"], [\"500\"], [\"500\"], [\"400\"], [\"500\"], [\"alice(100)\", \"bob(100)\", \"cara(0)\"]]"
+   "expectedRaw": "[[\"null\"], [\"null\"], [\"true\"], [\"null\"], [\"null\"], [\"2(0)\"], [\"null\"], [\"2(0)\"]]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"CREATE_ACCOUNT\", \"2\", \"amy\"], [\"DEPOSIT\", \"3\", \"zed\", \"20\"], [\"TOP_SPENDERS\", \"5\", \"5\"], [\"TRANSFER\", \"6\", \"zed\", \"amy\", \"10\"], [\"TOP_SPENDERS\", \"7\", \"5\"]]"
+     "rawValue": "[[\"DEPOSIT\", \"6\", \"a\", \"500\"], [\"CREATE_ACCOUNT\", \"1\", \"alice\"], [\"CREATE_ACCOUNT\", \"2\", \"bob\"], [\"CREATE_ACCOUNT\", \"3\", \"cara\"], [\"DEPOSIT\", \"4\", \"alice\", \"500\"], [\"DEPOSIT\", \"5\", \"bob\", \"500\"], [\"DEPOSIT\", \"6\", \"cara\", \"500\"], [\"TRANSFER\", \"8\", \"bob\", \"cara\", \"100\"], [\"BbB2bc\", \"9\", \"2\"], [\"TRANSFER\", \"10\", \"bob\", \"alice\", \"50\"]]"
     }
    ],
-   "expectedRaw": "[[\"true\"], [\"null\"], [\"amy(0)\"], [\"null\"], [\"amy(0)\"]]"
+   "expectedRaw": "[[\"null\"], [\"true\"], [\"true\"], [\"true\"], [\"500\"], [\"500\"], [\"500\"], [\"400\"], [\"null\"], [\"350\"]]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"TRANSFER\", \"6\", \"zed\", \"amy\", \"10\"], [\"TOP_SPENDERS\", \"5\", \"5\"], [\"CREATE_ACCOUNT\", \"1\", \"zed\"], [\"TRANSFER\", \"4\", \"zed\", \"amy\", \"30\"], [\"DEPOSIT\", \"3\", \"zed\", \"20\"], [\"amy\"], [\"TOP_SPENDERS\", \"7\", \"5\"]]"
+     "rawValue": "[[\"0B\", \"_a\", \"dCe0B_\"]]"
     }
    ],
-   "expectedRaw": "[[\"null\"], [], [\"true\"], [\"null\"], [\"20\"], [\"null\"], [\"zed(0)\"]]"
+   "expectedRaw": "[[\"null\"]]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"b\"], [\"x\", \"1\", \"cat\", \"1\"], [\"10\"]]"
+     "rawValue": "[[\"3\"], [\"_3c\", \"Bbb\", \"c\"], [\"c\", \"cd\"]]"
     }
    ],
    "expectedRaw": "[[\"null\"], [\"null\"], [\"null\"]]"
@@ -59,10 +59,10 @@
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"TRANSFER\", \"6\", \"zed\", \"amy\", \"10\"], [\"TRANSFER\", \"4\", \"zed\", \"amy\", \"30\"], [\"CREATE_ACCOUNT\", \"2\", \"amy\"], [\"TOP_SPENDERS\", \"7\", \"5\"], [\"CREATE_ACCOUNT\", \"1\", \"zed\"], [\"DEPOSIT\", \"3\", \"zed\", \"20\"], [\"TOP_SPENDERS\", \"5\", \"5\"]]"
+     "rawValue": "[[\"1\", \"b\", \"10\"], [\"ab\", \"10\"]]"
     }
    ],
-   "expectedRaw": "[[\"null\"], [\"null\"], [\"true\"], [\"amy(0)\"], [\"true\"], [\"20\"], [\"amy(0)\", \"zed(0)\"]]"
+   "expectedRaw": "[[\"null\"], [\"null\"]]"
   }
  ]
 }

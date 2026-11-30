@@ -1,8 +1,8 @@
 {
  "problemId": "bloomberg-remove-linked-list-elements",
- "generatedAt": "2026-11-06T16:49:15",
- "from": "reference solution, verified 2026-11-06T16:48:47",
- "rejected": 5,
+ "generatedAt": "2026-11-30T22:35:31",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 0,
  "cases": [
   {
    "inputs": [
@@ -14,7 +14,7 @@
     {
      "name": "val",
      "type": "int",
-     "rawValue": "7"
+     "rawValue": "9"
     }
    ],
    "expectedRaw": "[1, 2, 6, 3, 4, 5, 6]"
@@ -29,7 +29,7 @@
     {
      "name": "val",
      "type": "int",
-     "rawValue": "4"
+     "rawValue": "14"
     }
    ],
    "expectedRaw": "[7, 7, 7, 7]"
@@ -39,42 +39,27 @@
     {
      "name": "head",
      "type": "ListNode",
-     "rawValue": "[7, 7, 7, 7]"
+     "rawValue": "[2, 3, 8, 6, 5]"
     },
     {
      "name": "val",
      "type": "int",
-     "rawValue": "-7"
+     "rawValue": "9"
     }
    ],
-   "expectedRaw": "[7, 7, 7, 7]"
+   "expectedRaw": "[2, 3, 8, 6, 5]"
   },
   {
    "inputs": [
     {
      "name": "head",
      "type": "ListNode",
-     "rawValue": "[1, 2, 6, 3, 4, 5, 6]"
+     "rawValue": "[]"
     },
     {
      "name": "val",
      "type": "int",
-     "rawValue": "0"
-    }
-   ],
-   "expectedRaw": "[1, 2, 6, 3, 4, 5, 6]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "head",
-     "type": "ListNode",
-     "rawValue": "null"
-    },
-    {
-     "name": "val",
-     "type": "int",
-     "rawValue": "-1"
+     "rawValue": "10"
     }
    ],
    "expectedRaw": "null"
@@ -89,10 +74,25 @@
     {
      "name": "val",
      "type": "int",
-     "rawValue": "4"
+     "rawValue": "5"
     }
    ],
-   "expectedRaw": "[1, 2, 6, 3, 5, 6]"
+   "expectedRaw": "[1, 2, 6, 3, 4, 6]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "head",
+     "type": "ListNode",
+     "rawValue": "[5, 3, 8, 7]"
+    },
+    {
+     "name": "val",
+     "type": "int",
+     "rawValue": "1"
+    }
+   ],
+   "expectedRaw": "[5, 3, 8, 7]"
   }
  ]
 }

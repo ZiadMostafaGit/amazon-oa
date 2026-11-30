@@ -1,115 +1,15 @@
 {
  "problemId": "imc-choose-containers",
- "generatedAt": "2026-09-18T23:33:46",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 2,
+ "generatedAt": "2026-11-30T22:35:45",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 3,
  "cases": [
   {
    "inputs": [
     {
      "name": "requirements",
      "type": "int[]",
-     "rawValue": "[6]"
-    },
-    {
-     "name": "numContainerSets",
-     "type": "int",
-     "rawValue": "2"
-    },
-    {
-     "name": "containers",
-     "type": "int[][]",
-     "rawValue": "[[0, 3], [0, 5], [0, 7], [1, 6], [1, 8], [1, 9], [2, 3], [2, 5, 2], [2, 6]]"
-    }
-   ],
-   "expectedRaw": "1"
-  },
-  {
-   "inputs": [
-    {
-     "name": "requirements",
-     "type": "int[]",
-     "rawValue": "[1, 5]"
-    },
-    {
-     "name": "numContainerSets",
-     "type": "int",
-     "rawValue": "-2"
-    },
-    {
-     "name": "containers",
-     "type": "int[][]",
-     "rawValue": "[[5, -3, 4]]"
-    }
-   ],
-   "expectedRaw": "-1"
-  },
-  {
-   "inputs": [
-    {
-     "name": "requirements",
-     "type": "int[]",
-     "rawValue": "[6, 6, 7, 4, 6]"
-    },
-    {
-     "name": "numContainerSets",
-     "type": "int",
-     "rawValue": "3"
-    },
-    {
-     "name": "containers",
-     "type": "int[][]",
-     "rawValue": "[[1, 9], [0, 3], [0, 7], [1, 6], [1, 8], [1, 9], [2, 3], [5, 5], [2, 6]]"
-    }
-   ],
-   "expectedRaw": "1"
-  },
-  {
-   "inputs": [
-    {
-     "name": "requirements",
-     "type": "int[]",
-     "rawValue": "[-5]"
-    },
-    {
-     "name": "numContainerSets",
-     "type": "int",
-     "rawValue": "-3"
-    },
-    {
-     "name": "containers",
-     "type": "int[][]",
-     "rawValue": "[]"
-    }
-   ],
-   "expectedRaw": "-1"
-  },
-  {
-   "inputs": [
-    {
-     "name": "requirements",
-     "type": "int[]",
-     "rawValue": "[6, 0, 6, 6, 6, 7]"
-    },
-    {
-     "name": "numContainerSets",
-     "type": "int",
-     "rawValue": "3"
-    },
-    {
-     "name": "containers",
-     "type": "int[][]",
-     "rawValue": "[[0, 3], [1, 6], [1, 8], [1, 9], [2, 5], [2, 6]]"
-    }
-   ],
-   "expectedRaw": "1"
-  },
-  {
-   "inputs": [
-    {
-     "name": "requirements",
-     "type": "int[]",
-     "rawValue": "[4, 5, -3, 0, -2]"
+     "rawValue": "[1]"
     },
     {
      "name": "numContainerSets",
@@ -119,7 +19,107 @@
     {
      "name": "containers",
      "type": "int[][]",
-     "rawValue": "[]"
+     "rawValue": "[[1, 4], [0, 10], [1, 10], [0, 1], [0, 5], [0, 10]]"
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "requirements",
+     "type": "int[]",
+     "rawValue": "[5, 11]"
+    },
+    {
+     "name": "numContainerSets",
+     "type": "int",
+     "rawValue": "1"
+    },
+    {
+     "name": "containers",
+     "type": "int[][]",
+     "rawValue": "[[1, 4], [0, 5], [0, 7], [4, 10], [1, 4], [1, 10]]"
+    }
+   ],
+   "expectedRaw": "-1"
+  },
+  {
+   "inputs": [
+    {
+     "name": "requirements",
+     "type": "int[]",
+     "rawValue": "[7]"
+    },
+    {
+     "name": "numContainerSets",
+     "type": "int",
+     "rawValue": "1"
+    },
+    {
+     "name": "containers",
+     "type": "int[][]",
+     "rawValue": "[[5, 7, 3]]"
+    }
+   ],
+   "expectedRaw": "5"
+  },
+  {
+   "inputs": [
+    {
+     "name": "requirements",
+     "type": "int[]",
+     "rawValue": "[4, 7]"
+    },
+    {
+     "name": "numContainerSets",
+     "type": "int",
+     "rawValue": "2"
+    },
+    {
+     "name": "containers",
+     "type": "int[][]",
+     "rawValue": "[[1, 10], [0, 10], [0, 5], [1, 4]]"
+    }
+   ],
+   "expectedRaw": "1"
+  },
+  {
+   "inputs": [
+    {
+     "name": "requirements",
+     "type": "int[]",
+     "rawValue": "[6, 11, 14]"
+    },
+    {
+     "name": "numContainerSets",
+     "type": "int",
+     "rawValue": "2"
+    },
+    {
+     "name": "containers",
+     "type": "int[][]",
+     "rawValue": "[[8, 13], [9, 13], [5, 9], [12, 14], [6, 12]]"
+    }
+   ],
+   "expectedRaw": "12"
+  },
+  {
+   "inputs": [
+    {
+     "name": "requirements",
+     "type": "int[]",
+     "rawValue": "[3, 4, 4, 5, 7]"
+    },
+    {
+     "name": "numContainerSets",
+     "type": "int",
+     "rawValue": "4"
+    },
+    {
+     "name": "containers",
+     "type": "int[][]",
+     "rawValue": "[[5, 3]]"
     }
    ],
    "expectedRaw": "-1"

@@ -1,0 +1,128 @@
+{
+ "problemId": "blackrock-count-levels",
+ "generatedAt": "2026-11-30T22:35:29",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 6,
+ "cases": [
+  {
+   "inputs": [
+    {
+     "name": "employeePairs",
+     "type": "String[][]",
+     "rawValue": "[[\"BbBb\", \"ea\"]]"
+    },
+    {
+     "name": "employee1",
+     "type": "String",
+     "rawValue": "\"AcBd\""
+    },
+    {
+     "name": "employee2",
+     "type": "String",
+     "rawValue": "\"d\""
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "employeePairs",
+     "type": "String[][]",
+     "rawValue": "[[\"Terry\", \"David\"], [\"Kyle\", \"David\"], [\"Ben\", \"Kyle\"], [\"Scott\", \"Jon\"], [\"Chris\", \"Scott\"], [\"Jon\", \"Kenny\"], [\"Kenny\", \"David\"], [\"Terry\", \"David\"], [\"David\", \"Mike\"]]"
+    },
+    {
+     "name": "employee1",
+     "type": "String",
+     "rawValue": "\"David\""
+    },
+    {
+     "name": "employee2",
+     "type": "String",
+     "rawValue": "\"David\""
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "employeePairs",
+     "type": "String[][]",
+     "rawValue": "[[\"eaaAd\", \"Amy\"]]"
+    },
+    {
+     "name": "employee1",
+     "type": "String",
+     "rawValue": "\"Amy\""
+    },
+    {
+     "name": "employee2",
+     "type": "String",
+     "rawValue": "\"debA\""
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "employeePairs",
+     "type": "String[][]",
+     "rawValue": "[[\"Kyle\", \"David\"], [\"Ben\", \"Kyle\"], [\"Scott\", \"Jon\"], [\"Chris\", \"Scott\"], [\"Kyle\", \"David\"], [\"Jon\", \"Kenny\"], [\"Kenny\", \"David\"], [\"David\", \"Mike\"]]"
+    },
+    {
+     "name": "employee1",
+     "type": "String",
+     "rawValue": "\"Kyle\""
+    },
+    {
+     "name": "employee2",
+     "type": "String",
+     "rawValue": "\"Mike\""
+    }
+   ],
+   "expectedRaw": "2"
+  },
+  {
+   "inputs": [
+    {
+     "name": "employeePairs",
+     "type": "String[][]",
+     "rawValue": "[[\"John\", \"Amy\"]]"
+    },
+    {
+     "name": "employee1",
+     "type": "String",
+     "rawValue": "\"John\""
+    },
+    {
+     "name": "employee2",
+     "type": "String",
+     "rawValue": "\"John\""
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "employeePairs",
+     "type": "String[][]",
+     "rawValue": "[[\"Susan\", \"AeAa\"], [\"John\", \"Amy\"], [\"Susan\", \"John\"]]"
+    },
+    {
+     "name": "employee1",
+     "type": "String",
+     "rawValue": "\"Amy\""
+    },
+    {
+     "name": "employee2",
+     "type": "String",
+     "rawValue": "\"Susan\""
+    }
+   ],
+   "expectedRaw": "2"
+  }
+ ]
+}

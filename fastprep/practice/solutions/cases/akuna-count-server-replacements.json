@@ -1,7 +1,7 @@
 {
  "problemId": "akuna-count-server-replacements",
- "generatedAt": "2026-09-18T23:33:28",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:19",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,7 +9,7 @@
     {
      "name": "n",
      "type": "int",
-     "rawValue": "3"
+     "rawValue": "2"
     },
     {
      "name": "logs",
@@ -24,12 +24,12 @@
     {
      "name": "n",
      "type": "int",
-     "rawValue": "2"
+     "rawValue": "4"
     },
     {
      "name": "logs",
      "type": "String[]",
-     "rawValue": "[\"s1 error\", \"s1 error\", \"s1 error\", \"s2 error\", \"s1 error\"]"
+     "rawValue": "[\"s1 error\", \"s1 error\", \"s2 error\", \"s1 error\", \"s1 error\", \"s2 success\"]"
     }
    ],
    "expectedRaw": "1"
@@ -39,30 +39,15 @@
     {
      "name": "n",
      "type": "int",
-     "rawValue": "2"
+     "rawValue": "1"
     },
     {
      "name": "logs",
      "type": "String[]",
-     "rawValue": "[\"s2 success\", \"s1 error\", \"s1 error\", \"s2 error\", \"s1 error\", \"s1 error\"]"
+     "rawValue": "[\"s2 success\"]"
     }
    ],
-   "expectedRaw": "1"
-  },
-  {
-   "inputs": [
-    {
-     "name": "n",
-     "type": "int",
-     "rawValue": "2"
-    },
-    {
-     "name": "logs",
-     "type": "String[]",
-     "rawValue": "[\"s1 error\", \"s1 error\", \"s2 error\", \"s1 error\"]"
-    }
-   ],
-   "expectedRaw": "1"
+   "expectedRaw": "0"
   },
   {
    "inputs": [
@@ -84,12 +69,27 @@
     {
      "name": "n",
      "type": "int",
+     "rawValue": "4"
+    },
+    {
+     "name": "logs",
+     "type": "String[]",
+     "rawValue": "[\"s2 success\", \"s1 error\", \"s1 error\", \"s2 error\", \"s1 error\"]"
+    }
+   ],
+   "expectedRaw": "1"
+  },
+  {
+   "inputs": [
+    {
+     "name": "n",
+     "type": "int",
      "rawValue": "2"
     },
     {
      "name": "logs",
      "type": "String[]",
-     "rawValue": "[\"s1 error\", \"s1 error\", \"s1 error\", \"s2 error\", \"s1 error\", \"s1 error\", \"s2 success\"]"
+     "rawValue": "[\"s1 error\", \"s2 success\", \"s1 error\", \"s2 error\", \"s1 error\", \"s2 success\", \"s2 success\"]"
     }
    ],
    "expectedRaw": "1"

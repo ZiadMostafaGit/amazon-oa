@@ -39,7 +39,8 @@ def generate(bank, pid: str, count: int = 6, budget: float = 8.0):
     out_type = (d.get("examples") or [{}])[0].get("outputType") or "int"
     r = runner.run_generate(sol["code"], d.get("functionName") or "solve",
                             cases[0]["inputs"], out_type, count=count, budget=budget,
-                            examples=[c["inputs"] for c in cases])
+                            examples=[c["inputs"] for c in cases],
+                            constraints=runner.constraints_text(d))
     if r.get("error"):
         return None, r["error"].strip().splitlines()[-1][:120]
     if not r.get("cases"):

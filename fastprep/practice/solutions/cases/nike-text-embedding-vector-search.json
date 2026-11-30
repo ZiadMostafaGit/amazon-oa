@@ -1,125 +1,25 @@
 {
  "problemId": "nike-text-embedding-vector-search",
- "generatedAt": "2026-09-18T23:33:51",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:53",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 148,
  "cases": [
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"SEARCH\", \"SEARCH\"]"
+     "rawValue": "[\"SEARCH\", \"UPSERT\", \"SEARCH\"]"
     },
     {
      "name": "ids",
      "type": "String[]",
-     "rawValue": "[\"shoe-a\", \"SEARCH\", \"\", \"shoe-b\"]"
+     "rawValue": "[\"shoe-b\", \"shoe-a\", \"\"]"
     },
     {
      "name": "texts",
      "type": "String[]",
-     "rawValue": "[\"red running shoe\", \"blue hiking boot\"]"
-    },
-    {
-     "name": "ks",
-     "type": "int[]",
-     "rawValue": "[0, 2, 0, 0]"
-    }
-   ],
-   "expectedRaw": "[[], []]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "operations",
-     "type": "String[]",
-     "rawValue": "[\"ab\", \"cat\", \"dog\", \"b\"]"
-    },
-    {
-     "name": "ids",
-     "type": "String[]",
-     "rawValue": "[\"cat\", \"a\", \"x\", \"abc\"]"
-    },
-    {
-     "name": "texts",
-     "type": "String[]",
-     "rawValue": "[\"0\"]"
-    },
-    {
-     "name": "ks",
-     "type": "int[]",
-     "rawValue": "[2]"
-    }
-   ],
-   "expectedRaw": "[[]]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "operations",
-     "type": "String[]",
-     "rawValue": "[\"UPSERT\", \"UPSERT\"]"
-    },
-    {
-     "name": "ids",
-     "type": "String[]",
-     "rawValue": "[\"shoe-a\", \"shoe-b\", \"\"]"
-    },
-    {
-     "name": "texts",
-     "type": "String[]",
-     "rawValue": "[\"blue hiking boot\", \"red running shoe\", \"blue hiking boot\", \"red shoe\"]"
-    },
-    {
-     "name": "ks",
-     "type": "int[]",
-     "rawValue": "[2]"
-    }
-   ],
-   "expectedRaw": "[[]]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "operations",
-     "type": "String[]",
-     "rawValue": "[\"UPSERT\", \"b\", \"UPSERT\", \"SEARCH\", \"UPSERT\"]"
-    },
-    {
-     "name": "ids",
-     "type": "String[]",
-     "rawValue": "[\"\", \"a\", \"b\"]"
-    },
-    {
-     "name": "texts",
-     "type": "String[]",
-     "rawValue": "[\"air zoom shoe\", \"air shoe\", \"air shoe\", \"air shoe\"]"
-    },
-    {
-     "name": "ks",
-     "type": "int[]",
-     "rawValue": "[3, 0, 2, 0, 2]"
-    }
-   ],
-   "expectedRaw": "[[], [], []]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "operations",
-     "type": "String[]",
-     "rawValue": "[\"UPSERT\", \"UPSERT\", \"SEARCH\", \"UPSERT\"]"
-    },
-    {
-     "name": "ids",
-     "type": "String[]",
-     "rawValue": "[\"a\", \"b\", \"a\", \"c\", \"jacket\"]"
-    },
-    {
-     "name": "texts",
-     "type": "String[]",
-     "rawValue": "[\"run run shoe\", \"run shoe shoe\", \"jacket\", \"run run\"]"
+     "rawValue": "[\"red running shoe\", \"red shoe\", \"red shoe\"]"
     },
     {
      "name": "ks",
@@ -134,25 +34,25 @@
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"b\", \"1\"]"
+     "rawValue": "[\"UPSERT\", \"UPSERT\", \"SEARCH\"]"
     },
     {
      "name": "ids",
      "type": "String[]",
-     "rawValue": "[\"yz\"]"
+     "rawValue": "[\"shoe-b\", \"shoe-a\", \"shoe-b\"]"
     },
     {
      "name": "texts",
      "type": "String[]",
-     "rawValue": "[\"cat\", \"1\"]"
+     "rawValue": "[\"blue hiking boot\", \"ca\", \"eaabc\"]"
     },
     {
      "name": "ks",
      "type": "int[]",
-     "rawValue": "[]"
+     "rawValue": "[0, 0, 2]"
     }
    ],
-   "expectedRaw": "[]"
+   "expectedRaw": "[[], [], [\"shoe-a\", \"shoe-b\"]]"
   }
  ]
 }

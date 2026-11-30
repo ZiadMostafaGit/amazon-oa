@@ -1,7 +1,7 @@
 {
  "problemId": "waymo-repeated-letter-dictionary-matches",
- "generatedAt": "2026-09-19T00:11:53",
- "from": "reference solution, verified 2026-09-19T00:11:25",
+ "generatedAt": "2026-11-30T22:36:06",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,42 +9,12 @@
     {
      "name": "typed",
      "type": "String",
-     "rawValue": "\"heelp\""
+     "rawValue": "\"bbdb\""
     },
     {
      "name": "dictionary",
      "type": "String[]",
-     "rawValue": "[\"heelp\", \"hello\"]"
-    }
-   ],
-   "expectedRaw": "[\"heelp\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "typed",
-     "type": "String",
-     "rawValue": "\"aaabb\""
-    },
-    {
-     "name": "dictionary",
-     "type": "String[]",
-     "rawValue": "[\"ab\", \"aab\", \"abbc\", \"aab\", \"abbc\"]"
-    }
-   ],
-   "expectedRaw": "[\"ab\", \"aab\", \"aab\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "typed",
-     "type": "String",
-     "rawValue": "\"hello\""
-    },
-    {
-     "name": "dictionary",
-     "type": "String[]",
-     "rawValue": "[\"help\", \"heelp\", \"heellp\"]"
+     "rawValue": "[\"bcea\", \"hello\"]"
     }
    ],
    "expectedRaw": "[]"
@@ -54,45 +24,75 @@
     {
      "name": "typed",
      "type": "String",
-     "rawValue": "\"aaabb\""
+     "rawValue": "\"adcbe\""
     },
     {
      "name": "dictionary",
      "type": "String[]",
-     "rawValue": "[\"abbc\", \"aab\", \"ab\", \"abbc\"]"
+     "rawValue": "[\"help\", \"b\", \"heelp\", \"hello\"]"
     }
    ],
-   "expectedRaw": "[\"aab\", \"ab\"]"
+   "expectedRaw": "[]"
   },
   {
    "inputs": [
     {
      "name": "typed",
      "type": "String",
-     "rawValue": "\"help\""
+     "rawValue": "\"bd\""
     },
     {
      "name": "dictionary",
      "type": "String[]",
-     "rawValue": "[\"help\", \"hello\", \"heelp\", \"hello\"]"
+     "rawValue": "[\"a\", \"abbc\", \"ac\", \"abc\"]"
     }
    ],
-   "expectedRaw": "[\"help\"]"
+   "expectedRaw": "[]"
   },
   {
    "inputs": [
     {
      "name": "typed",
      "type": "String",
-     "rawValue": "\"aab\""
+     "rawValue": "\"ec\""
     },
     {
      "name": "dictionary",
      "type": "String[]",
-     "rawValue": "[\"aab\", \"abbc\"]"
+     "rawValue": "[\"bcac\", \"ae\", \"aea\", \"bdd\", \"ddd\", \"ceabacd\", \"dbcbcac\"]"
     }
    ],
-   "expectedRaw": "[\"aab\"]"
+   "expectedRaw": "[]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "typed",
+     "type": "String",
+     "rawValue": "\"bdc\""
+    },
+    {
+     "name": "dictionary",
+     "type": "String[]",
+     "rawValue": "[\"d\", \"ca\"]"
+    }
+   ],
+   "expectedRaw": "[]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "typed",
+     "type": "String",
+     "rawValue": "\"abc\""
+    },
+    {
+     "name": "dictionary",
+     "type": "String[]",
+     "rawValue": "[\"abc\", \"ac\", \"abbc\"]"
+    }
+   ],
+   "expectedRaw": "[\"abc\"]"
   }
  ]
 }

@@ -1,20 +1,35 @@
 {
  "problemId": "epic-minimum-adjacent-transpositions",
- "generatedAt": "2026-09-18T23:33:39",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 4,
+ "generatedAt": "2026-11-30T22:35:38",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 13,
  "cases": [
   {
    "inputs": [
     {
      "name": "source",
      "type": "String",
-     "rawValue": "\"GUM\""
+     "rawValue": "\"Ab\""
     },
     {
      "name": "target",
      "type": "String",
-     "rawValue": "\"GUM\""
+     "rawValue": "\"bCABae\""
+    }
+   ],
+   "expectedRaw": "1"
+  },
+  {
+   "inputs": [
+    {
+     "name": "source",
+     "type": "String",
+     "rawValue": "\"c\""
+    },
+    {
+     "name": "target",
+     "type": "String",
+     "rawValue": "\"cc\""
     }
    ],
    "expectedRaw": "0"
@@ -54,21 +69,6 @@
     {
      "name": "source",
      "type": "String",
-     "rawValue": "\"b\""
-    },
-    {
-     "name": "target",
-     "type": "String",
-     "rawValue": "\"abc\""
-    }
-   ],
-   "expectedRaw": "0"
-  },
-  {
-   "inputs": [
-    {
-     "name": "source",
-     "type": "String",
      "rawValue": "\"bbaa\""
     },
     {
@@ -84,12 +84,12 @@
     {
      "name": "source",
      "type": "String",
-     "rawValue": "\"aabb\""
+     "rawValue": "\"GUM\""
     },
     {
      "name": "target",
      "type": "String",
-     "rawValue": "\"aabb\""
+     "rawValue": "\"GUM\""
     }
    ],
    "expectedRaw": "0"

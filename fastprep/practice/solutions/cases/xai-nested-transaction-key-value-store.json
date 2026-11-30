@@ -1,35 +1,25 @@
 {
  "problemId": "xai-nested-transaction-key-value-store",
- "generatedAt": "2026-09-18T23:34:01",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 5,
+ "generatedAt": "2026-11-30T22:36:07",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 2,
  "cases": [
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"SET\", \"x\", \"1\"], [\"BEGIN\"], [\"SET\", \"x\", \"2\"], [\"BEGIN\"], [\"SET\", \"x\", \"3\"], [\"3\", \"3\"], [\"BEGIN\"], [\"GET\", \"x\"], [\"GET\", \"x\"]]"
+     "rawValue": "[[\"BEGIN\"], [\"a\", \"a\", \"outer\"], [\"BEGIN\"], [\"SET\", \"c3C1c0\", \"b\", \"aBdA0\"], [\"GET\", \"a\"], [\"GET\", \"b\"], [\"COMMIT\"], [\"d1CaA\"], [\"SET\", \"a\", \"outer\"], [\"GET\", \"b\"], [\"GET\", \"missing\"]]"
     }
    ],
-   "expectedRaw": "[\"3\", \"3\"]"
+   "expectedRaw": "[\"NULL\", \"NULL\", \"NULL\", \"NULL\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"GET\", \"x\"], [\"GET\", \"x\"], [\"BEGIN\"], [\"SET\", \"x\", \"1\"], [\"ROLLBACK\"], [\"SET\", \"x\", \"3\"], [\"BEGIN\"], [\"SET\", \"x\", \"3\"], [\"SET\", \"x\", \"2\"], [\"COMMIT\"]]"
-    }
-   ],
-   "expectedRaw": "[\"NULL\", \"NULL\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "operations",
-     "type": "String[][]",
-     "rawValue": "[[\"b\", \"0\"], [\"0\", \"1\"]]"
+     "rawValue": "[[\"2bce\"], [\"B\", \"c0B\", \"a2\", \"Ce\", \"BcA3C\"], [\"33\"], [\"c1Bbbb\", \"ec\", \"Bc\", \"0A\", \"debA\"], [\"b0ea1a\", \"dBB\"], [\"BBA0\", \"c\", \"A\"]]"
     }
    ],
    "expectedRaw": "[]"
@@ -39,30 +29,40 @@
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"SET\", \"x\", \"1\"], [\"BEGIN\"], [\"SET\", \"x\", \"2\"], [\"GET\", \"x\"], [\"BEGIN\"], [\"SET\", \"x\", \"3\"], [\"COMMIT\"], [\"GET\", \"x\"], [\"ROLLBACK\"], [\"GET\", \"x\"]]"
+     "rawValue": "[[\"GET\", \"a\"], [\"BEGIN\"], [\"AdAa\", \"missing\"], [\"GET\", \"1ceB22\"], [\"BEGIN\"], [\"COMMIT\"], [\"COMMIT\"], [\"SET\", \"a\", \"outer\"], [\"GET\", \"AC0ceB\"]]"
     }
    ],
-   "expectedRaw": "[\"2\", \"3\", \"1\"]"
+   "expectedRaw": "[\"NULL\", \"NULL\", \"NULL\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"BEGIN\"], [\"outer\", \"a\"], [\"BEGIN\"], [\"SET\", \"b\", \"inner\"], [\"GET\", \"a\"], [\"GET\", \"b\"], [\"COMMIT\"], [\"COMMIT\"], [\"GET\", \"b\"], [\"GET\", \"missing\"]]"
-    }
-   ],
-   "expectedRaw": "[\"NULL\", \"inner\", \"inner\", \"NULL\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "operations",
-     "type": "String[][]",
-     "rawValue": "[[\"BEGIN\"], [\"SET\", \"a\", \"outer\"], [\"BEGIN\"], [\"SET\", \"b\", \"inner\"], [\"GET\", \"a\"], [\"GET\", \"b\"], [\"a\", \"COMMIT\"], [\"COMMIT\"], [\"GET\", \"b\"], [\"GET\", \"missing\"]]"
+     "rawValue": "[[\"BEGIN\"], [\"SET\", \"a\", \"outer\"], [\"BEGIN\", \"Cde33\"], [\"SET\", \"b\", \"inner\"], [\"GET\", \"a\"], [\"GET\", \"b\"], [\"COMMIT\"], [\"COMMIT\"], [\"GET\", \"b\"], [\"GET\", \"missing\"]]"
     }
    ],
    "expectedRaw": "[\"outer\", \"inner\", \"inner\", \"NULL\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[][]",
+     "rawValue": "[[\"12C2\", \"b0\"], [\"0abA\", \"bA23\"], [\"20e2a\"], [\"Bec\", \"1a\", \"aaA0\", \"0e\", \"Ca\"], [\"db\", \"cee2\", \"b0d\", \"c3A20\"]]"
+    }
+   ],
+   "expectedRaw": "[]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[][]",
+     "rawValue": "[[\"cc\", \"ba02B\", \"A3\", \"11\", \"cAaA2\", \"dec3\"], [\"C2\"], [\"adB2bd\", \"C31bc\", \"CA\", \"A1a\", \"Baecc\"], [\"0ee\"], [\"BbaA\"], [\"2AA2A\", \"B\"]]"
+    }
+   ],
+   "expectedRaw": "[]"
   }
  ]
 }

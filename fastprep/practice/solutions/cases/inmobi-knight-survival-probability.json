@@ -1,15 +1,15 @@
 {
  "problemId": "inmobi-knight-survival-probability",
- "generatedAt": "2026-09-18T23:33:47",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 12,
+ "generatedAt": "2026-11-30T22:35:46",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 2,
  "cases": [
   {
    "inputs": [
     {
      "name": "n",
      "type": "int",
-     "rawValue": "4"
+     "rawValue": "6"
     },
     {
      "name": "k",
@@ -27,19 +27,19 @@
      "rawValue": "3"
     }
    ],
-   "expectedRaw": "0.875"
+   "expectedRaw": "0.671875"
   },
   {
    "inputs": [
     {
      "name": "n",
      "type": "int",
-     "rawValue": "3"
+     "rawValue": "2"
     },
     {
      "name": "k",
      "type": "int",
-     "rawValue": "2"
+     "rawValue": "1"
     },
     {
      "name": "row",
@@ -49,72 +49,72 @@
     {
      "name": "column",
      "type": "int",
-     "rawValue": "2"
+     "rawValue": "0"
     }
    ],
-   "expectedRaw": "0.9375"
+   "expectedRaw": "1.0"
   },
   {
    "inputs": [
     {
      "name": "n",
      "type": "int",
-     "rawValue": "3"
+     "rawValue": "8"
     },
     {
      "name": "k",
      "type": "int",
-     "rawValue": "0"
+     "rawValue": "7"
     },
     {
      "name": "row",
      "type": "int",
-     "rawValue": "0"
+     "rawValue": "1"
     },
     {
      "name": "column",
      "type": "int",
-     "rawValue": "-3"
+     "rawValue": "6"
     }
    ],
-   "expectedRaw": "0.0"
+   "expectedRaw": "0.9080142974853516"
   },
   {
    "inputs": [
     {
      "name": "n",
+     "type": "int",
+     "rawValue": "9"
+    },
+    {
+     "name": "k",
      "type": "int",
      "rawValue": "5"
     },
     {
-     "name": "k",
-     "type": "int",
-     "rawValue": "-2"
-    },
-    {
      "name": "row",
      "type": "int",
-     "rawValue": "1"
+     "rawValue": "5"
     },
     {
      "name": "column",
      "type": "int",
-     "rawValue": "-1"
+     "rawValue": "0"
     }
    ],
-   "expectedRaw": "0.0"
+   "expectedRaw": "0.807891845703125"
   },
   {
    "inputs": [
     {
      "name": "n",
      "type": "int",
-     "rawValue": "3"
+     "rawValue": "6"
     },
     {
      "name": "k",
      "type": "int",
-     "rawValue": "1"
+     "rawValue": "7"
     },
     {
      "name": "row",
@@ -124,22 +124,22 @@
     {
      "name": "column",
      "type": "int",
-     "rawValue": "2"
+     "rawValue": "1"
     }
    ],
-   "expectedRaw": "0.75"
+   "expectedRaw": "0.9747457504272461"
   },
   {
    "inputs": [
     {
      "name": "n",
      "type": "int",
-     "rawValue": "2"
+     "rawValue": "7"
     },
     {
      "name": "k",
      "type": "int",
-     "rawValue": "0"
+     "rawValue": "5"
     },
     {
      "name": "row",
@@ -152,7 +152,7 @@
      "rawValue": "0"
     }
    ],
-   "expectedRaw": "0.0"
+   "expectedRaw": "0.939208984375"
   }
  ]
 }

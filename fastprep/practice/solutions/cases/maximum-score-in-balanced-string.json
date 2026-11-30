@@ -1,35 +1,55 @@
 {
  "problemId": "maximum-score-in-balanced-string",
- "generatedAt": "2026-09-18T23:33:49",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:50",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 2,
  "cases": [
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"((())\""
+     "rawValue": "\")()()\""
     }
    ],
-   "expectedRaw": "6"
+   "expectedRaw": "3"
   },
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"(()\""
+     "rawValue": "\"()\""
     }
    ],
-   "expectedRaw": "2"
+   "expectedRaw": "1"
   },
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"1\""
+     "rawValue": "\"()())(\""
+    }
+   ],
+   "expectedRaw": "5"
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"()(\""
+    }
+   ],
+   "expectedRaw": "1"
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\")(\""
     }
    ],
    "expectedRaw": "0"
@@ -39,27 +59,7 @@
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"()(()\""
-    }
-   ],
-   "expectedRaw": "4"
-  },
-  {
-   "inputs": [
-    {
-     "name": "s",
-     "type": "String",
-     "rawValue": "\"(()))\""
-    }
-   ],
-   "expectedRaw": "6"
-  },
-  {
-   "inputs": [
-    {
-     "name": "s",
-     "type": "String",
-     "rawValue": "\"dog\""
+     "rawValue": "\"((\""
     }
    ],
    "expectedRaw": "0"

@@ -1,108 +1,88 @@
 {
  "problemId": "zoom-caesar-cipher-batch",
- "generatedAt": "2026-09-18T23:34:01",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:36:07",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 53,
  "cases": [
   {
    "inputs": [
     {
      "name": "actions",
      "type": "String[]",
-     "rawValue": "[\"encrypt\", \"encrypt\"]"
+     "rawValue": "[\"encrypt\"]"
     },
     {
      "name": "texts",
      "type": "String[]",
-     "rawValue": "[\"Abc-XYZ!\", \"Hello, Word!\", \"Hello, World!\", \"Bcd-YZA!\"]"
+     "rawValue": "[\"No change 123\"]"
     },
     {
      "name": "shifts",
      "type": "int[]",
-     "rawValue": "[1, 13, 13]"
+     "rawValue": "[8]"
     }
    ],
-   "expectedRaw": "[\"Bcd-YZA!\", \"Uryyb, Jbeq!\"]"
+   "expectedRaw": "[\"Vw kpivom 123\"]"
   },
   {
    "inputs": [
     {
      "name": "actions",
      "type": "String[]",
-     "rawValue": "[\"decrypt\", \"encrypt\", \"decrypt\", \"encrypt\"]"
+     "rawValue": "[\"encrypt\", \"decrypt\", \"encrypt\"]"
     },
     {
      "name": "texts",
      "type": "String[]",
-     "rawValue": "[\"Abc-XYZ!\", \"Abc-XYZ!\", \"Abc-XYZ!\"]"
+     "rawValue": "[\"a2d1B-\", \"Bcd-YZA!\", \"Hello, World!\"]"
     },
     {
      "name": "shifts",
      "type": "int[]",
-     "rawValue": "[1]"
+     "rawValue": "[1, 1, 1]"
     }
    ],
-   "expectedRaw": "[\"Zab-WXY!\"]"
+   "expectedRaw": "[\"b2e1C-\", \"Abc-XYZ!\", \"Ifmmp, Xpsme!\"]"
   },
   {
    "inputs": [
     {
      "name": "actions",
      "type": "String[]",
-     "rawValue": "[\"encrypt\", \"encrypt\"]"
+     "rawValue": "[\"decrypt\", \"decrypt\", \"encrypt\"]"
     },
     {
      "name": "texts",
      "type": "String[]",
-     "rawValue": "[\"No changge 123\", \"Zz\"]"
+     "rawValue": "[\"a2C\", \"A,,\", \"Hello, World!\"]"
     },
     {
      "name": "shifts",
      "type": "int[]",
-     "rawValue": "[52, 0, 0]"
+     "rawValue": "[1, 1, 13]"
     }
    ],
-   "expectedRaw": "[\"No changge 123\", \"Zz\"]"
+   "expectedRaw": "[\"z2B\", \"Z,,\", \"Uryyb, Jbeyq!\"]"
   },
   {
    "inputs": [
     {
      "name": "actions",
      "type": "String[]",
-     "rawValue": "[\"0\", \"10\"]"
+     "rawValue": "[\"decrypt\"]"
     },
     {
      "name": "texts",
      "type": "String[]",
-     "rawValue": "[\"red\", \"yz\"]"
+     "rawValue": "[\"Be\"]"
     },
     {
      "name": "shifts",
      "type": "int[]",
-     "rawValue": "[-6]"
+     "rawValue": "[0]"
     }
    ],
-   "expectedRaw": "[\"lyx\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "actions",
-     "type": "String[]",
-     "rawValue": "[\"encrypt\", \"Zz\"]"
-    },
-    {
-     "name": "texts",
-     "type": "String[]",
-     "rawValue": "[\"No change 123\", \"decrypt\"]"
-    },
-    {
-     "name": "shifts",
-     "type": "int[]",
-     "rawValue": "[3, 52]"
-    }
-   ],
-   "expectedRaw": "[\"Qr fkdqjh 123\", \"decrypt\"]"
+   "expectedRaw": "[\"Be\"]"
   },
   {
    "inputs": [
@@ -114,15 +94,35 @@
     {
      "name": "texts",
      "type": "String[]",
-     "rawValue": "[\"No change 123\", \"No change 123\"]"
+     "rawValue": "[\"Cbe-0\", \"3dba\"]"
     },
     {
      "name": "shifts",
      "type": "int[]",
-     "rawValue": "[0, 55]"
+     "rawValue": "[3, 15]"
     }
    ],
-   "expectedRaw": "[\"No change 123\", \"Qr fkdqjh 123\"]"
+   "expectedRaw": "[\"Zyb-0\", \"3sqp\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "actions",
+     "type": "String[]",
+     "rawValue": "[\"decrypt\", \"decrypt\", \"encrypt\", \"encrypt\"]"
+    },
+    {
+     "name": "texts",
+     "type": "String[]",
+     "rawValue": "[\"Bcd-YZA!\", \"Abc-XYZ!\", \"Bcd-YZA!\", \"-,32A3\"]"
+    },
+    {
+     "name": "shifts",
+     "type": "int[]",
+     "rawValue": "[0, 1, 1, 10]"
+    }
+   ],
+   "expectedRaw": "[\"Bcd-YZA!\", \"Zab-WXY!\", \"Cde-ZAB!\", \"-,32K3\"]"
   }
  ]
 }

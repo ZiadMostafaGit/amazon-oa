@@ -1,115 +1,15 @@
 {
  "problemId": "snowflake-web-crawler-shortest-path",
- "generatedAt": "2026-09-18T23:33:57",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 3,
+ "generatedAt": "2026-11-30T22:36:00",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 7,
  "cases": [
   {
    "inputs": [
     {
      "name": "pages",
      "type": "String[]",
-     "rawValue": "[\"alpha\"]"
-    },
-    {
-     "name": "links",
-     "type": "String[][]",
-     "rawValue": "[[\"alpha\", \"goal\"], [\"alpha\", \"beta\", \"alpha\"], [\"home\", \"beta\"]]"
-    },
-    {
-     "name": "start",
-     "type": "String",
-     "rawValue": "\"alpha\""
-    },
-    {
-     "name": "target",
-     "type": "String",
-     "rawValue": "\"alpha\""
-    }
-   ],
-   "expectedRaw": "[\"alpha\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "pages",
-     "type": "String[]",
-     "rawValue": "[\"mid\", \"end\", \"island\"]"
-    },
-    {
-     "name": "links",
-     "type": "String[][]",
-     "rawValue": "[[\"mid\", \"start\"]]"
-    },
-    {
-     "name": "start",
-     "type": "String",
-     "rawValue": "\"start\""
-    },
-    {
-     "name": "target",
-     "type": "String",
-     "rawValue": "\"end\""
-    }
-   ],
-   "expectedRaw": "[]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "pages",
-     "type": "String[]",
-     "rawValue": "[\"alpha\", \"home\"]"
-    },
-    {
-     "name": "links",
-     "type": "String[][]",
-     "rawValue": "[[\"home\", \"beta\"], [\"beta\", \"goal\"], [\"home\", \"alpha\"], [\"home\", \"beta\"], [\"alpha\", \"goal\"]]"
-    },
-    {
-     "name": "start",
-     "type": "String",
-     "rawValue": "\"home\""
-    },
-    {
-     "name": "target",
-     "type": "String",
-     "rawValue": "\"alpha\""
-    }
-   ],
-   "expectedRaw": "[\"home\", \"alpha\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "pages",
-     "type": "String[]",
-     "rawValue": "[\"home\", \"goal\", \"alpha\", \"goal\"]"
-    },
-    {
-     "name": "links",
-     "type": "String[][]",
-     "rawValue": "[[\"beta\", \"beta\"], [\"home\", \"alpha\"], [\"alpha\", \"goal\"]]"
-    },
-    {
-     "name": "start",
-     "type": "String",
-     "rawValue": "\"goal\""
-    },
-    {
-     "name": "target",
-     "type": "String",
-     "rawValue": "\"beta\""
-    }
-   ],
-   "expectedRaw": "[]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "pages",
-     "type": "String[]",
-     "rawValue": "[\"beta\", \"goal\", \"home\"]"
+     "rawValue": "[\"beta\", \"goal\"]"
     },
     {
      "name": "links",
@@ -134,25 +34,125 @@
     {
      "name": "pages",
      "type": "String[]",
-     "rawValue": "[\"home\", \"beta\", \"home\", \"alpha\"]"
+     "rawValue": "[\"start\", \"mid\", \"end\", \"start\", \"island\"]"
     },
     {
      "name": "links",
      "type": "String[][]",
-     "rawValue": "[[\"goal\"], [\"home\", \"home\", \"home\"], [\"alpha\", \"goal\"]]"
+     "rawValue": "[[\"start\", \"mid\"], [\"mid\", \"start\"], [\"end\", \"end\"]]"
     },
     {
      "name": "start",
      "type": "String",
-     "rawValue": "\"home\""
+     "rawValue": "\"start\""
     },
     {
      "name": "target",
      "type": "String",
-     "rawValue": "\"home\""
+     "rawValue": "\"island\""
     }
    ],
-   "expectedRaw": "[\"home\"]"
+   "expectedRaw": "[]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "pages",
+     "type": "String[]",
+     "rawValue": "[\"start\", \"mid\", \"island\", \"end\", \"island\"]"
+    },
+    {
+     "name": "links",
+     "type": "String[][]",
+     "rawValue": "[[\"mid\", \"start\"], [\"mid\", \"end\"], [\"mid\", \"end\"]]"
+    },
+    {
+     "name": "start",
+     "type": "String",
+     "rawValue": "\"mid\""
+    },
+    {
+     "name": "target",
+     "type": "String",
+     "rawValue": "\"start\""
+    }
+   ],
+   "expectedRaw": "[\"mid\", \"start\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "pages",
+     "type": "String[]",
+     "rawValue": "[\"island\", \"cc\", \"mid\"]"
+    },
+    {
+     "name": "links",
+     "type": "String[][]",
+     "rawValue": "[[\"mid\", \"end\"], [\"start\", \"mid\"], [\"start\", \"mid\"]]"
+    },
+    {
+     "name": "start",
+     "type": "String",
+     "rawValue": "\"adbb\""
+    },
+    {
+     "name": "target",
+     "type": "String",
+     "rawValue": "\"end\""
+    }
+   ],
+   "expectedRaw": "[]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "pages",
+     "type": "String[]",
+     "rawValue": "[\"goal\", \"beta\", \"alpha\", \"home\"]"
+    },
+    {
+     "name": "links",
+     "type": "String[][]",
+     "rawValue": "[[\"beta\", \"goal\"]]"
+    },
+    {
+     "name": "start",
+     "type": "String",
+     "rawValue": "\"goal\""
+    },
+    {
+     "name": "target",
+     "type": "String",
+     "rawValue": "\"alpha\""
+    }
+   ],
+   "expectedRaw": "[]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "pages",
+     "type": "String[]",
+     "rawValue": "[\"mid\", \"start\", \"mid\", \"end\", \"island\"]"
+    },
+    {
+     "name": "links",
+     "type": "String[][]",
+     "rawValue": "[[\"mid\", \"start\"], [\"start\", \"mid\"]]"
+    },
+    {
+     "name": "start",
+     "type": "String",
+     "rawValue": "\"end\""
+    },
+    {
+     "name": "target",
+     "type": "String",
+     "rawValue": "\"island\""
+    }
+   ],
+   "expectedRaw": "[]"
   }
  ]
 }

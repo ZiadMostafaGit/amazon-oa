@@ -1,7 +1,7 @@
 {
  "problemId": "amazon-maximum-quality-sum",
- "generatedAt": "2026-09-18T23:33:31",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:23",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,7 +9,7 @@
     {
      "name": "packets",
      "type": "int[]",
-     "rawValue": "[3, 5]"
+     "rawValue": "[15, 3]"
     },
     {
      "name": "channels",
@@ -17,29 +17,14 @@
      "rawValue": "2"
     }
    ],
-   "expectedRaw": "8"
+   "expectedRaw": "18"
   },
   {
    "inputs": [
     {
      "name": "packets",
      "type": "int[]",
-     "rawValue": "[48, 89]"
-    },
-    {
-     "name": "channels",
-     "type": "int",
-     "rawValue": "0"
-    }
-   ],
-   "expectedRaw": "137"
-  },
-  {
-   "inputs": [
-    {
-     "name": "packets",
-     "type": "int[]",
-     "rawValue": "[-4]"
+     "rawValue": "[5, 1, 2, 5]"
     },
     {
      "name": "channels",
@@ -47,34 +32,49 @@
      "rawValue": "1"
     }
    ],
-   "expectedRaw": "-4"
+   "expectedRaw": "4"
   },
   {
    "inputs": [
     {
      "name": "packets",
      "type": "int[]",
-     "rawValue": "[89, 48, 14, 14]"
+     "rawValue": "[2, 2, 1, 5, 2, 3]"
     },
     {
      "name": "channels",
      "type": "int",
-     "rawValue": "3"
+     "rawValue": "2"
     }
    ],
-   "expectedRaw": "151"
+   "expectedRaw": "7"
   },
   {
    "inputs": [
     {
      "name": "packets",
      "type": "int[]",
-     "rawValue": "[3, -4, 1, -2]"
+     "rawValue": "[8, 10, 7, 4, 3]"
     },
     {
      "name": "channels",
      "type": "int",
-     "rawValue": "-1"
+     "rawValue": "4"
+    }
+   ],
+   "expectedRaw": "29"
+  },
+  {
+   "inputs": [
+    {
+     "name": "packets",
+     "type": "int[]",
+     "rawValue": "[1]"
+    },
+    {
+     "name": "channels",
+     "type": "int",
+     "rawValue": "1"
     }
    ],
    "expectedRaw": "1"
@@ -84,15 +84,15 @@
     {
      "name": "packets",
      "type": "int[]",
-     "rawValue": "[-3, 2, 4, -3, 3]"
+     "rawValue": "[7, 2, 1, 5, 3]"
     },
     {
      "name": "channels",
      "type": "int",
-     "rawValue": "5"
+     "rawValue": "3"
     }
    ],
-   "expectedRaw": "3"
+   "expectedRaw": "14"
   }
  ]
 }

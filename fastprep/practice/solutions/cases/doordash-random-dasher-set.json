@@ -1,38 +1,18 @@
 {
  "problemId": "doordash-random-dasher-set",
- "generatedAt": "2026-09-18T23:33:39",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:37",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 6,
  "cases": [
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"PICK 0\", \"REMOVE d1\", \"PICK 0\"]"
+     "rawValue": "[\"311d\", \"REMOVE d1\", \"PICK 0\"]"
     }
    ],
    "expectedRaw": "[\"null\", \"false\", \"null\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "operations",
-     "type": "String[]",
-     "rawValue": "[\"REMOVE d1\", \"REMOVE d1\", \"PICK 0\", \"PICK 0\", \"ADD d1\", \"REMOVE d1\", \"ADD d2\"]"
-    }
-   ],
-   "expectedRaw": "[\"false\", \"false\", \"null\", \"null\", \"true\", \"true\", \"true\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "operations",
-     "type": "String[]",
-     "rawValue": "[\"ADD b\", \"ADD c\", \"REMOVE b\", \"PICK 1\", \"REMOVE c\", \"PICK -1\", \"REMOVE a\", \"PICK 7\"]"
-    }
-   ],
-   "expectedRaw": "[\"true\", \"true\", \"true\", \"c\", \"true\", \"null\", \"false\", \"null\"]"
   },
   {
    "inputs": [
@@ -49,20 +29,40 @@
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"PICK 7\", \"REMOVE c\", \"REMOVE a\", \"ADD a\", \"PICK 1\", \"REMOVE c\", \"ADD b\", \"REMOVE b\", \"PICK -1\"]"
+     "rawValue": "[\"A-BB\", \"A0bc\", \"A\", \"-Cde\"]"
     }
    ],
-   "expectedRaw": "[\"null\", \"false\", \"false\", \"true\", \"a\", \"false\", \"true\", \"true\", \"a\"]"
+   "expectedRaw": "[\"null\", \"null\", \"null\", \"null\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"ADD d1\", \"ADD d2\", \"PICK 0\", \"REMOVE d1\", \"ADD d2\"]"
+     "rawValue": "[\"blue\"]"
     }
    ],
-   "expectedRaw": "[\"true\", \"true\", \"d1\", \"true\", \"false\"]"
+   "expectedRaw": "[\"null\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[]",
+     "rawValue": "[\"ADD a\", \"ADD b\", \"PICK 1\", \"REMOVE b\", \"PICK 1\", \"REMOVE c\", \"PICK -1\", \"REMOVE a\", \"PICK 7\"]"
+    }
+   ],
+   "expectedRaw": "[\"true\", \"true\", \"b\", \"true\", \"a\", \"false\", \"a\", \"true\", \"null\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[]",
+     "rawValue": "[\"cC12\", \"2cb0\", \"C0\", \"b\", \"-Cb\"]"
+    }
+   ],
+   "expectedRaw": "[\"null\", \"null\", \"null\", \"null\", \"null\"]"
   }
  ]
 }

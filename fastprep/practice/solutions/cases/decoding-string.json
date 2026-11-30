@@ -1,68 +1,68 @@
 {
  "problemId": "decoding-string",
- "generatedAt": "2026-09-18T23:33:38",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 1,
+ "generatedAt": "2026-11-30T22:35:36",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 2,
  "cases": [
   {
    "inputs": [
     {
      "name": "encode",
      "type": "String",
-     "rawValue": "\"70101179928411101701997927\""
+     "rawValue": "\"03131\""
     }
    ],
-   "expectedRaw": "\"HackerRcGe\\u0007\""
+   "expectedRaw": "\"\\u0083\\u001e\""
   },
   {
    "inputs": [
     {
      "name": "encode",
      "type": "String",
-     "rawValue": "\"701011792841101701997927\""
+     "rawValue": "\"20\""
     }
    ],
-   "expectedRaw": "\"Hacke\\u0094\\u001dGe\\u0007\""
+   "expectedRaw": "\"\\u0002\""
   },
   {
    "inputs": [
     {
      "name": "encode",
      "type": "String",
-     "rawValue": "\"1\""
+     "rawValue": "\"303012\""
     }
    ],
-   "expectedRaw": "\"\\u0001\""
+   "expectedRaw": "\"\\u0015\\u0003\\u0003\""
   },
   {
    "inputs": [
     {
      "name": "encode",
      "type": "String",
-     "rawValue": "\"70101179284111017011997927\""
+     "rawValue": "\"312\""
     }
    ],
-   "expectedRaw": "\"HacnG\\u0001rRank\""
+   "expectedRaw": "\"\\u0015\\u0003\""
   },
   {
    "inputs": [
     {
      "name": "encode",
      "type": "String",
-     "rawValue": "\"70101179284111101701997927\""
+     "rawValue": "\"13\""
     }
    ],
-   "expectedRaw": "\"Hackeo0\\u001dGe\\u0007\""
+   "expectedRaw": "\"\\u001f\""
   },
   {
    "inputs": [
     {
      "name": "encode",
      "type": "String",
-     "rawValue": "\"70010117928411101701997927\""
+     "rawValue": "\"23\""
     }
    ],
-   "expectedRaw": "\"HackerRand\\u0007\""
+   "expectedRaw": "\" \""
   }
  ]
 }

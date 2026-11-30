@@ -1,84 +1,9 @@
 {
  "problemId": "ibm-string-pair-frequency-similarity",
- "generatedAt": "2026-09-18T23:33:45",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:44",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 21,
  "cases": [
-  {
-   "inputs": [
-    {
-     "name": "s",
-     "type": "String[]",
-     "rawValue": "[\"bbabbc\", \"aaaaabb\"]"
-    },
-    {
-     "name": "t",
-     "type": "String[]",
-     "rawValue": "[\"bbabbc\", \"abbbbbb\", \"bbabbc\"]"
-    }
-   ],
-   "expectedRaw": "[\"YES\", \"NO\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "s",
-     "type": "String[]",
-     "rawValue": "[\"10\", \"yz\"]"
-    },
-    {
-     "name": "t",
-     "type": "String[]",
-     "rawValue": "[\"b\", \"abc\", \"cat\", \"blue\", \"abc\"]"
-    }
-   ],
-   "expectedRaw": "[\"YES\", \"YES\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "s",
-     "type": "String[]",
-     "rawValue": "[\"ab\", \"0\"]"
-    },
-    {
-     "name": "t",
-     "type": "String[]",
-     "rawValue": "[\"blue\", \"1\", \"ab\", \"cat\"]"
-    }
-   ],
-   "expectedRaw": "[\"YES\", \"YES\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "s",
-     "type": "String[]",
-     "rawValue": "[\"aaaaabb\"]"
-    },
-    {
-     "name": "t",
-     "type": "String[]",
-     "rawValue": "[\"bbabbc\", \"abbbbbb\"]"
-    }
-   ],
-   "expectedRaw": "[\"NO\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "s",
-     "type": "String[]",
-     "rawValue": "[\"aaaaabb\"]"
-    },
-    {
-     "name": "t",
-     "type": "String[]",
-     "rawValue": "[\"bbabbc\"]"
-    }
-   ],
-   "expectedRaw": "[\"NO\"]"
-  },
   {
    "inputs": [
     {
@@ -89,10 +14,85 @@
     {
      "name": "t",
      "type": "String[]",
-     "rawValue": "[\"bbabbc\", \"abbbbbb\", \"abbbbbb\"]"
+     "rawValue": "[\"abbbbbb\", \"abbbbbb\"]"
     }
    ],
-   "expectedRaw": "[\"YES\", \"NO\"]"
+   "expectedRaw": "[\"NO\", \"NO\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String[]",
+     "rawValue": "[\"aabaab\", \"dbaeb\", \"ecaecd\"]"
+    },
+    {
+     "name": "t",
+     "type": "String[]",
+     "rawValue": "[\"bbabbc\", \"c\", \"a\"]"
+    }
+   ],
+   "expectedRaw": "[\"YES\", \"YES\", \"YES\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String[]",
+     "rawValue": "[\"dc\", \"cea\", \"dacbb\", \"c\", \"eccadda\", \"c\", \"ec\"]"
+    },
+    {
+     "name": "t",
+     "type": "String[]",
+     "rawValue": "[\"cad\", \"cebebac\", \"ddebbe\", \"abbc\", \"ea\", \"aeab\", \"bc\"]"
+    }
+   ],
+   "expectedRaw": "[\"YES\", \"YES\", \"YES\", \"YES\", \"YES\", \"YES\", \"YES\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String[]",
+     "rawValue": "[\"aaaaabb\", \"aaaaabb\"]"
+    },
+    {
+     "name": "t",
+     "type": "String[]",
+     "rawValue": "[\"bbabbc\", \"abbbbbb\"]"
+    }
+   ],
+   "expectedRaw": "[\"NO\", \"NO\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String[]",
+     "rawValue": "[\"aabaab\", \"ba\"]"
+    },
+    {
+     "name": "t",
+     "type": "String[]",
+     "rawValue": "[\"eeaa\", \"bbabbc\"]"
+    }
+   ],
+   "expectedRaw": "[\"YES\", \"YES\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String[]",
+     "rawValue": "[\"c\"]"
+    },
+    {
+     "name": "t",
+     "type": "String[]",
+     "rawValue": "[\"babadd\"]"
+    }
+   ],
+   "expectedRaw": "[\"YES\"]"
   }
  ]
 }

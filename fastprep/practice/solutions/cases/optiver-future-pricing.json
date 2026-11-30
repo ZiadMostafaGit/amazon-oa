@@ -1,8 +1,8 @@
 {
  "problemId": "optiver-future-pricing",
- "generatedAt": "2026-11-06T16:49:33",
- "from": "reference solution, verified 2026-11-06T16:48:47",
- "rejected": 13,
+ "generatedAt": "2026-11-30T22:35:55",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 39,
  "cases": [
   {
    "inputs": [
@@ -29,52 +29,52 @@
     {
      "name": "stockPrice",
      "type": "long",
-     "rawValue": "1000"
+     "rawValue": "3"
     },
     {
      "name": "dividends",
      "type": "long[][]",
-     "rawValue": "[[100, 10], [50, 100]]"
+     "rawValue": "[[30, 10], [20, 14], [20, 5]]"
     },
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"PRICE 1\", \"PRICE 10\", \"PRICE 99\", \"PRICE 10\"]"
+     "rawValue": "[\"UPDATE 2 5 3\", \"UPDATE 1 40 12\", \"PRICE 2\", \"PRICE 12\", \"PRICE 10\", \"PRICE 3\"]"
     }
    ],
-   "expectedRaw": "[1000, 900, 900, 900]"
+   "expectedRaw": "[3, -62, -22, -2]"
   },
   {
    "inputs": [
     {
      "name": "stockPrice",
      "type": "long",
-     "rawValue": "500"
+     "rawValue": "18"
     },
     {
      "name": "dividends",
      "type": "long[][]",
-     "rawValue": "[[5, 20], [30, 10]]"
+     "rawValue": "[[5, 20], [8, 9]]"
     },
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"PRICE 12\", \"PRICE 10\", \"PRICE 2\", \"PRICE 3\", \"UPDATE 2 5 3\", \"PRICE 10\"]"
+     "rawValue": "[\"PRICE 10\", \"PRICE 10\", \"UPDATE 1 40 12\", \"PRICE 10\", \"UPDATE 2 5 3\", \"PRICE 2\", \"PRICE 3\"]"
     }
    ],
-   "expectedRaw": "[470, 470, 500, 500, 495]"
+   "expectedRaw": "[10, 10, 10, 18, 13]"
   },
   {
    "inputs": [
     {
      "name": "stockPrice",
      "type": "long",
-     "rawValue": "0"
+     "rawValue": "6"
     },
     {
      "name": "dividends",
      "type": "long[][]",
-     "rawValue": "[[100, 10]]"
+     "rawValue": "[[50, 50], [100, 10]]"
     },
     {
      "name": "operations",
@@ -82,47 +82,47 @@
      "rawValue": "[\"PRICE 99\", \"PRICE 10\", \"PRICE 99\", \"PRICE 100\"]"
     }
    ],
-   "expectedRaw": "[-100, -100, -100, -100]"
+   "expectedRaw": "[-144, -94, -144, -144]"
   },
   {
    "inputs": [
     {
      "name": "stockPrice",
      "type": "long",
-     "rawValue": "1003"
+     "rawValue": "6"
     },
     {
      "name": "dividends",
      "type": "long[][]",
-     "rawValue": "[[50, 100], [100, 10]]"
+     "rawValue": "[[6, 5], [20, 5]]"
     },
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"PRICE 1\", \"PRICE 10\"]"
+     "rawValue": "[\"PRICE 10\", \"UPPDATE 1 40 12\", \"PRICE 10\", \"PRICE 12\", \"PRICE 2\", \"PRICE 3\"]"
     }
    ],
-   "expectedRaw": "[1003, 903]"
+   "expectedRaw": "[-20, -14, -54, 6, 6]"
   },
   {
    "inputs": [
     {
      "name": "stockPrice",
      "type": "long",
-     "rawValue": "500"
+     "rawValue": "10"
     },
     {
      "name": "dividends",
      "type": "long[][]",
-     "rawValue": "[[20, 5], [20, 5]]"
+     "rawValue": "[[100, 10], [51, 51], [51, 51]]"
     },
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"PRICE 3\", \"PRICE 12\", \"PRICE 10\", \"PRICE 12\", \"PRICE 12\", \"PRICE 10\", \"PRICE 2\", \"UPDATE 1 40 12\"]"
+     "rawValue": "[\"PRICE 99\", \"PRICE 10\", \"PRICE 99\", \"PRICE 100\"]"
     }
    ],
-   "expectedRaw": "[500, 460, 460, 460, 460, 460, 500]"
+   "expectedRaw": "[-192, -90, -192, -192]"
   }
  ]
 }

@@ -1,44 +1,9 @@
 {
  "problemId": "palantir-optimize-discount-selection",
- "generatedAt": "2026-09-18T23:33:54",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 19,
+ "generatedAt": "2026-11-30T22:35:56",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 114,
  "cases": [
-  {
-   "inputs": [
-    {
-     "name": "itemNames",
-     "type": "String[]",
-     "rawValue": "[\"Milk\", \"item\", \"Milk\"]"
-    },
-    {
-     "name": "prices",
-     "type": "int[]",
-     "rawValue": "[503]"
-    },
-    {
-     "name": "categories",
-     "type": "String[]",
-     "rawValue": "[\"Dairy\", \"Dairy\", \"Dairy\"]"
-    },
-    {
-     "name": "discountTypes",
-     "type": "String[]",
-     "rawValue": "[\"Milk\"]"
-    },
-    {
-     "name": "discountNames",
-     "type": "String[]",
-     "rawValue": "[\"Milk\"]"
-    },
-    {
-     "name": "percentOff",
-     "type": "int[]",
-     "rawValue": "[20, 20]"
-    }
-   ],
-   "expectedRaw": "[0]"
-  },
   {
    "inputs": [
     {
@@ -49,12 +14,12 @@
     {
      "name": "prices",
      "type": "int[]",
-     "rawValue": "[100, 100]"
+     "rawValue": "[9, 3]"
     },
     {
      "name": "categories",
      "type": "String[]",
-     "rawValue": "[\"X\", \"item\", \"item\"]"
+     "rawValue": "[\"X\", \"ccC\"]"
     },
     {
      "name": "discountTypes",
@@ -69,7 +34,7 @@
     {
      "name": "percentOff",
      "type": "int[]",
-     "rawValue": "[80, 80]"
+     "rawValue": "[80, 14]"
     }
    ],
    "expectedRaw": "[5, 0]"
@@ -79,32 +44,32 @@
     {
      "name": "itemNames",
      "type": "String[]",
-     "rawValue": "[\"x\", \"bc\", \"x\"]"
+     "rawValue": "[\"d\"]"
     },
     {
      "name": "prices",
      "type": "int[]",
-     "rawValue": "[]"
+     "rawValue": "[500, 500]"
     },
     {
      "name": "categories",
      "type": "String[]",
-     "rawValue": "[\"a\", \"bc\", \"abc\"]"
+     "rawValue": "[\"Dairy\", \"Dairy\"]"
     },
     {
      "name": "discountTypes",
      "type": "String[]",
-     "rawValue": "[\"a\"]"
+     "rawValue": "[\"item\", \"category\"]"
     },
     {
      "name": "discountNames",
      "type": "String[]",
-     "rawValue": "[\"1\", \"dog\"]"
+     "rawValue": "[\"item\", \"Milk\"]"
     },
     {
      "name": "percentOff",
      "type": "int[]",
-     "rawValue": "[-1, -3]"
+     "rawValue": "[20, 18]"
     }
    ],
    "expectedRaw": "[0]"
@@ -119,7 +84,7 @@
     {
      "name": "prices",
      "type": "int[]",
-     "rawValue": "[1000, 1000]"
+     "rawValue": "[1000]"
     },
     {
      "name": "categories",
@@ -129,17 +94,17 @@
     {
      "name": "discountTypes",
      "type": "String[]",
-     "rawValue": "[\"category\"]"
+     "rawValue": "[\"item\", \"category\"]"
     },
     {
      "name": "discountNames",
      "type": "String[]",
-     "rawValue": "[\"Laptop\"]"
+     "rawValue": "[\"Electronics\", \"Laptop\"]"
     },
     {
      "name": "percentOff",
      "type": "int[]",
-     "rawValue": "[70, 50]"
+     "rawValue": "[70, 70]"
     }
    ],
    "expectedRaw": "[0]"
@@ -149,32 +114,67 @@
     {
      "name": "itemNames",
      "type": "String[]",
-     "rawValue": "[\"A\", \"A\"]"
+     "rawValue": "[\"Dairy\"]"
     },
     {
      "name": "prices",
      "type": "int[]",
-     "rawValue": "[100, 100]"
+     "rawValue": "[501]"
     },
     {
      "name": "categories",
      "type": "String[]",
-     "rawValue": "[\"X\", \"X\"]"
+     "rawValue": "[\"Dairy\", \"Dairy\"]"
     },
     {
      "name": "discountTypes",
      "type": "String[]",
-     "rawValue": "[\"category\"]"
+     "rawValue": "[\"item\", \"category\"]"
     },
     {
      "name": "discountNames",
      "type": "String[]",
-     "rawValue": "[\"A\", \"X\"]"
+     "rawValue": "[\"Dairy\", \"Milk\"]"
     },
     {
      "name": "percentOff",
      "type": "int[]",
-     "rawValue": "[80, 80]"
+     "rawValue": "[20, 20]"
+    }
+   ],
+   "expectedRaw": "[2, 0]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "itemNames",
+     "type": "String[]",
+     "rawValue": "[\"Dairy\", \"Dairy\"]"
+    },
+    {
+     "name": "prices",
+     "type": "int[]",
+     "rawValue": "[500, 500]"
+    },
+    {
+     "name": "categories",
+     "type": "String[]",
+     "rawValue": "[\"Dairy\", \"Dairy\"]"
+    },
+    {
+     "name": "discountTypes",
+     "type": "String[]",
+     "rawValue": "[\"item\", \"item\"]"
+    },
+    {
+     "name": "discountNames",
+     "type": "String[]",
+     "rawValue": "[\"Milk\", \"Milk\"]"
+    },
+    {
+     "name": "percentOff",
+     "type": "int[]",
+     "rawValue": "[20, 20]"
     }
    ],
    "expectedRaw": "[0]"
@@ -184,32 +184,32 @@
     {
      "name": "itemNames",
      "type": "String[]",
-     "rawValue": "[\"x\"]"
+     "rawValue": "[\"Dairy\"]"
     },
     {
      "name": "prices",
      "type": "int[]",
-     "rawValue": "[]"
+     "rawValue": "[500, 500]"
     },
     {
      "name": "categories",
      "type": "String[]",
-     "rawValue": "[\"a\"]"
+     "rawValue": "[\"Dairy\", \"Dairy\"]"
     },
     {
      "name": "discountTypes",
      "type": "String[]",
-     "rawValue": "[]"
+     "rawValue": "[\"item\", \"item\"]"
     },
     {
      "name": "discountNames",
      "type": "String[]",
-     "rawValue": "[]"
+     "rawValue": "[\"aa\", \"d\"]"
     },
     {
      "name": "percentOff",
      "type": "int[]",
-     "rawValue": "[0, -2, 2]"
+     "rawValue": "[160, 160]"
     }
    ],
    "expectedRaw": "[0]"

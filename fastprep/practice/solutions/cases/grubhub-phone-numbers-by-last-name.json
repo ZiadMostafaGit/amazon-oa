@@ -1,7 +1,7 @@
 {
  "problemId": "grubhub-phone-numbers-by-last-name",
- "generatedAt": "2026-09-18T23:33:44",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:42",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,27 +9,12 @@
     {
      "name": "records",
      "type": "String[]",
-     "rawValue": "[\"Byron Lovelace, 333-444-5555\", \"Byron Lovelace, 333-444-5555\"]"
+     "rawValue": "[\"Byron Lovelace, 333-444-5555\", \"-2dc\"]"
     },
     {
      "name": "lastName",
      "type": "String",
-     "rawValue": "\"Lovelace\""
-    }
-   ],
-   "expectedRaw": "[\"333-444-5555\", \"333-444-5555\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "records",
-     "type": "String[]",
-     "rawValue": "[\"Alex kim, 222-222-2222\"]"
-    },
-    {
-     "name": "lastName",
-     "type": "String",
-     "rawValue": "\"Kimm\""
+     "rawValue": "\"dCaA\""
     }
    ],
    "expectedRaw": "[]"
@@ -39,12 +24,12 @@
     {
      "name": "records",
      "type": "String[]",
-     "rawValue": "[\"cat\"]"
+     "rawValue": "[\"1c02\", \"ab\"]"
     },
     {
      "name": "lastName",
      "type": "String",
-     "rawValue": "\"dog\""
+     "rawValue": "\"c\""
     }
    ],
    "expectedRaw": "[]"
@@ -54,12 +39,12 @@
     {
      "name": "records",
      "type": "String[]",
-     "rawValue": "[\"a\", \"x\", \"abc\"]"
+     "rawValue": "[\"ccB\", \"b\"]"
     },
     {
      "name": "lastName",
      "type": "String",
-     "rawValue": "\"b\""
+     "rawValue": "\"Km\""
     }
    ],
    "expectedRaw": "[]"
@@ -69,12 +54,12 @@
     {
      "name": "records",
      "type": "String[]",
-     "rawValue": "[\"0\"]"
+     "rawValue": "[\"A,C,d\", \"eb--Ac2\"]"
     },
     {
      "name": "lastName",
      "type": "String",
-     "rawValue": "\"1\""
+     "rawValue": "\"e\""
     }
    ],
    "expectedRaw": "[]"
@@ -84,12 +69,27 @@
     {
      "name": "records",
      "type": "String[]",
-     "rawValue": "[\"Grace Brewster Hopper, 222-333-4444\", \"Ada Lovelace, 111-222-3333\"]"
+     "rawValue": "[\"dB\"]"
     },
     {
      "name": "lastName",
      "type": "String",
-     "rawValue": "\"Lovelae\""
+     "rawValue": "\"AB\""
+    }
+   ],
+   "expectedRaw": "[]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "records",
+     "type": "String[]",
+     "rawValue": "[\"Alex Kim, 111-111-1111\", \"Alex Kim, 111-111-1111\"]"
+    },
+    {
+     "name": "lastName",
+     "type": "String",
+     "rawValue": "\"Ki\""
     }
    ],
    "expectedRaw": "[]"

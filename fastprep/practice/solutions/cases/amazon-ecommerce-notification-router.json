@@ -1,98 +1,98 @@
 {
  "problemId": "amazon-ecommerce-notification-router",
- "generatedAt": "2026-09-18T23:33:29",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:20",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 24,
  "cases": [
   {
    "inputs": [
     {
      "name": "preferredChannels",
      "type": "String[]",
-     "rawValue": "[\"PUSH\", \"PUSH\"]"
+     "rawValue": "[\"BAC\"]"
     },
     {
      "name": "priorities",
      "type": "String[]",
-     "rawValue": "[\"NORMAL\", \"NORMAL\", \"NORMAL\", \"URGENT\"]"
+     "rawValue": "[\"AB\"]"
     }
    ],
-   "expectedRaw": "[[\"PUSH\"], [\"PUSH\"]]"
+   "expectedRaw": "[[\"BAC\"]]"
   },
   {
    "inputs": [
     {
      "name": "preferredChannels",
      "type": "String[]",
-     "rawValue": "[\"EMAIL\", \"SMS\", \"PUSH\", \"SMS\", \"SMS\"]"
+     "rawValue": "[\"EMAIL\", \"PUSH\"]"
     },
     {
      "name": "priorities",
      "type": "String[]",
-     "rawValue": "[\"NORMAL\", \"NORMAL\", \"NORMAL\"]"
+     "rawValue": "[\"NORMAL\", \"EMAIL\"]"
     }
    ],
-   "expectedRaw": "[[\"EMAIL\"], [\"SMS\"], [\"PUSH\"], [\"SMS\"], [\"SMS\"]]"
+   "expectedRaw": "[[\"EMAIL\"], [\"PUSH\"]]"
   },
   {
    "inputs": [
     {
      "name": "preferredChannels",
      "type": "String[]",
-     "rawValue": "[\"SMS\", \"NORMAL\"]"
+     "rawValue": "[\"CBA\", \"AABA\"]"
     },
     {
      "name": "priorities",
      "type": "String[]",
-     "rawValue": "[\"NORMAL\", \"URGENT\", \"NORMAL\", \"NORMAL\"]"
+     "rawValue": "[\"ABABB\", \"ACAA\"]"
     }
    ],
-   "expectedRaw": "[[\"SMS\"], [\"EMAIL\", \"SMS\", \"PUSH\"]]"
+   "expectedRaw": "[[\"CBA\"], [\"AABA\"]]"
   },
   {
    "inputs": [
     {
      "name": "preferredChannels",
      "type": "String[]",
-     "rawValue": "[\"abc\"]"
+     "rawValue": "[\"SMS\", \"PUSH\", \"EMAIL\"]"
     },
     {
      "name": "priorities",
      "type": "String[]",
-     "rawValue": "[\"red\", \"a\", \"yz\", \"x\"]"
+     "rawValue": "[\"NORMAL\", \"NORMAL\", \"PUSH\"]"
     }
    ],
-   "expectedRaw": "[[\"abc\"]]"
+   "expectedRaw": "[[\"SMS\"], [\"PUSH\"], [\"EMAIL\"]]"
   },
   {
    "inputs": [
     {
      "name": "preferredChannels",
      "type": "String[]",
-     "rawValue": "[\"NORMAL\", \"SMS\", \"PUSH\"]"
+     "rawValue": "[\"ABAAB\", \"PUSH\", \"EMAIL\"]"
     },
     {
      "name": "priorities",
      "type": "String[]",
-     "rawValue": "[\"PUSH\", \"NORMAL\"]"
+     "rawValue": "[\"A\", \"SMS\", \"NORMAL\"]"
     }
    ],
-   "expectedRaw": "[[\"NORMAL\"], [\"SMS\"], [\"PUSH\"]]"
+   "expectedRaw": "[[\"ABAAB\"], [\"PUSH\"], [\"EMAIL\"]]"
   },
   {
    "inputs": [
     {
      "name": "preferredChannels",
      "type": "String[]",
-     "rawValue": "[\"a\", \"abc\", \"0\"]"
+     "rawValue": "[\"SMS\", \"EMAIL\", \"PUSH\"]"
     },
     {
      "name": "priorities",
      "type": "String[]",
-     "rawValue": "[\"1\", \"0\", \"abc\", \"red\"]"
+     "rawValue": "[\"NORMAL\", \"URGENT\", \"NORMAL\"]"
     }
    ],
-   "expectedRaw": "[[\"a\"], [\"abc\"], [\"0\"]]"
+   "expectedRaw": "[[\"SMS\"], [\"EMAIL\", \"SMS\", \"PUSH\"], [\"PUSH\"]]"
   }
  ]
 }

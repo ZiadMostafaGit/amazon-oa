@@ -1,7 +1,7 @@
 {
  "problemId": "amazon-find-recurring-names",
- "generatedAt": "2026-09-18T23:33:30",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:21",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -14,7 +14,7 @@
     {
      "name": "allNames",
      "type": "String[]",
-     "rawValue": "[\"ryhen\", \"daisy\", \"henry\", \"aisyd\"]"
+     "rawValue": "[\"bcea\", \"daisy\", \"henry\", \"aisyd\"]"
     }
    ],
    "expectedRaw": "[\"daisy\"]"
@@ -24,42 +24,42 @@
     {
      "name": "realNames",
      "type": "String[]",
-     "rawValue": "[\"rohn\", \"henry\", \"daisy\", \"henry\", \"henry\"]"
+     "rawValue": "[\"henry\", \"dadabc\", \"daisy\"]"
     },
     {
      "name": "allNames",
      "type": "String[]",
-     "rawValue": "[\"henry\", \"daisy\", \"ryhen\"]"
+     "rawValue": "[\"ryhen\", \"aisyd\", \"daisy\"]"
     }
    ],
-   "expectedRaw": "[\"henry\"]"
+   "expectedRaw": "[\"daisy\"]"
   },
   {
    "inputs": [
     {
      "name": "realNames",
      "type": "String[]",
-     "rawValue": "[\"henry\", \"daisy\"]"
+     "rawValue": "[\"tom\", \"tom\"]"
     },
     {
      "name": "allNames",
      "type": "String[]",
-     "rawValue": "[\"ryhen\", \"aisyd\", \"henry\", \"ryhen\"]"
+     "rawValue": "[\"reyjr\", \"mto\", \"tom\", \"mto\"]"
     }
    ],
-   "expectedRaw": "[\"henry\"]"
+   "expectedRaw": "[\"tom\"]"
   },
   {
    "inputs": [
     {
      "name": "realNames",
      "type": "String[]",
-     "rawValue": "[\"abc\"]"
+     "rawValue": "[\"rohn\", \"henry\", \"ryhen\"]"
     },
     {
      "name": "allNames",
      "type": "String[]",
-     "rawValue": "[\"red\", \"a\", \"yz\", \"x\"]"
+     "rawValue": "[\"aecaea\", \"ca\"]"
     }
    ],
    "expectedRaw": "[\"None\"]"
@@ -69,27 +69,27 @@
     {
      "name": "realNames",
      "type": "String[]",
-     "rawValue": "[\"mot\", \"jerry\"]"
+     "rawValue": "[\"cd\", \"dc\"]"
     },
     {
      "name": "allNames",
      "type": "String[]",
-     "rawValue": "[\"reyjr\", \"mto\", \"tom\", \"mto\"]"
+     "rawValue": "[\"b\", \"c\", \"ddb\"]"
     }
    ],
-   "expectedRaw": "[\"mot\"]"
+   "expectedRaw": "[\"None\"]"
   },
   {
    "inputs": [
     {
      "name": "realNames",
      "type": "String[]",
-     "rawValue": "[\"a\", \"abc\", \"0\"]"
+     "rawValue": "[\"acb\", \"dc\"]"
     },
     {
      "name": "allNames",
      "type": "String[]",
-     "rawValue": "[\"1\", \"0\", \"abc\", \"red\"]"
+     "rawValue": "[\"d\", \"caec\", \"deb\", \"dcd\"]"
     }
    ],
    "expectedRaw": "[\"None\"]"

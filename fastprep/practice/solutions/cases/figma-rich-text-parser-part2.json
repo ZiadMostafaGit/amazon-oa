@@ -1,7 +1,7 @@
 {
  "problemId": "figma-rich-text-parser-part2",
- "generatedAt": "2026-09-18T23:33:39",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:38",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -19,50 +19,50 @@
     {
      "name": "tokens",
      "type": "String[]",
-     "rawValue": "[\"c\", \"a\", \"b\", \")\", \"(\", \")\"]"
+     "rawValue": "[\"a\", \"a\", \"(\", \"a\", \")\", \"c\"]"
     }
    ],
-   "expectedRaw": "\"['c', 'a', 'b', []]\""
+   "expectedRaw": "\"['a', 'a', ['a'], 'c']\""
   },
   {
    "inputs": [
     {
      "name": "tokens",
      "type": "String[]",
-     "rawValue": "[\"(\", \"(\", \"a\", \")\", \"b\", \")\", \"c\", \")\"]"
+     "rawValue": "[\"a\", \"(\", \"(\", \")\", \")\", \"b\", \")\", \"c\", \"(\", \")\"]"
     }
    ],
-   "expectedRaw": "\"[[['a'], 'b'], 'c']\""
+   "expectedRaw": "\"['a', [[]], 'b', 'c', []]\""
   },
   {
    "inputs": [
     {
      "name": "tokens",
      "type": "String[]",
-     "rawValue": "[\"(\", \"a\", \")\", \"c\", \"b\", \")\"]"
+     "rawValue": "[\")\", \"b\", \"c\", \"(\", \")\", \"c\", \"(\", \"a\", \")\"]"
     }
    ],
-   "expectedRaw": "\"[['a'], 'c', 'b']\""
+   "expectedRaw": "\"['b', 'c', [], 'c', ['a']]\""
   },
   {
    "inputs": [
     {
      "name": "tokens",
      "type": "String[]",
-     "rawValue": "[\"a\", \"(\", \"b\", \")\", \")\", \")\"]"
+     "rawValue": "[\"(\", \"a\", \"(\", \"(\", \")\", \"c\"]"
     }
    ],
-   "expectedRaw": "\"['a', ['b']]\""
+   "expectedRaw": "\"[['a', [[], 'c']]]\""
   },
   {
    "inputs": [
     {
      "name": "tokens",
      "type": "String[]",
-     "rawValue": "[\"(\", \")\", \"(\", \"a\", \")\", \"b\", \")\", \"c\", \")\"]"
+     "rawValue": "[\"a\", \"b\", \")\", \")\", \")\"]"
     }
    ],
-   "expectedRaw": "\"[[], ['a'], 'b', 'c']\""
+   "expectedRaw": "\"['a', 'b']\""
   }
  ]
 }

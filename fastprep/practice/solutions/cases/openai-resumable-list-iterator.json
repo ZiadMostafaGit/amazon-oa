@@ -1,7 +1,7 @@
 {
  "problemId": "openai-resumable-list-iterator",
- "generatedAt": "2026-09-18T23:33:53",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:55",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -19,50 +19,50 @@
     {
      "name": "values",
      "type": "int[]",
-     "rawValue": "[-2, 1, 4]"
+     "rawValue": "[1, 9, 13]"
     }
    ],
-   "expectedRaw": "[[-2, 1, 4], [1, 4], [4], []]"
+   "expectedRaw": "[[1, 9, 13], [9, 13], [13], []]"
   },
   {
    "inputs": [
     {
      "name": "values",
      "type": "int[]",
-     "rawValue": "[2, 9, 9]"
+     "rawValue": "[14]"
     }
    ],
-   "expectedRaw": "[[2, 9, 9], [9, 9], [9], []]"
+   "expectedRaw": "[[14], []]"
   },
   {
    "inputs": [
     {
      "name": "values",
      "type": "int[]",
-     "rawValue": "[7, 4, 7, 9]"
+     "rawValue": "[3, 7, 15, 15, 17]"
     }
    ],
-   "expectedRaw": "[[7, 4, 7, 9], [4, 7, 9], [7, 9], [9], []]"
+   "expectedRaw": "[[3, 7, 15, 15, 17], [7, 15, 15, 17], [15, 15, 17], [15, 17], [17], []]"
   },
   {
    "inputs": [
     {
      "name": "values",
      "type": "int[]",
-     "rawValue": "[]"
+     "rawValue": "[3, 8]"
     }
    ],
-   "expectedRaw": "[[]]"
+   "expectedRaw": "[[3, 8], [8], []]"
   },
   {
    "inputs": [
     {
      "name": "values",
      "type": "int[]",
-     "rawValue": "[7, 4, 9]"
+     "rawValue": "[7, 15]"
     }
    ],
-   "expectedRaw": "[[7, 4, 9], [4, 9], [9], []]"
+   "expectedRaw": "[[7, 15], [15], []]"
   }
  ]
 }

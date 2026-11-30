@@ -1,7 +1,7 @@
 {
  "problemId": "ibm-count-paginated-medical-records-in-range",
- "generatedAt": "2026-09-18T23:33:45",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:44",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -14,7 +14,7 @@
     {
      "name": "lowerBound",
      "type": "int",
-     "rawValue": "111"
+     "rawValue": "17"
     },
     {
      "name": "upperBound",
@@ -29,57 +29,37 @@
     {
      "name": "pages",
      "type": "int[][]",
-     "rawValue": "[[100, 115], [110, 120, 125, 120], [100, 115], []]"
+     "rawValue": "[[100, 115], [110, 125, 120], [100, 115], []]"
     },
     {
      "name": "lowerBound",
      "type": "int",
-     "rawValue": "110"
+     "rawValue": "7"
     },
     {
      "name": "upperBound",
      "type": "int",
-     "rawValue": "120"
+     "rawValue": "125"
     }
    ],
-   "expectedRaw": "5"
+   "expectedRaw": "7"
   },
   {
    "inputs": [
     {
      "name": "pages",
      "type": "int[][]",
-     "rawValue": "[[110, 125, 120], [100]]"
+     "rawValue": "[[6, 1, 3, 1, 2]]"
     },
     {
      "name": "lowerBound",
      "type": "int",
-     "rawValue": "110"
+     "rawValue": "4"
     },
     {
      "name": "upperBound",
      "type": "int",
-     "rawValue": "120"
-    }
-   ],
-   "expectedRaw": "2"
-  },
-  {
-   "inputs": [
-    {
-     "name": "pages",
-     "type": "int[][]",
-     "rawValue": "[[100, 115], [], [110, 125, 120]]"
-    },
-    {
-     "name": "lowerBound",
-     "type": "int",
-     "rawValue": "0"
-    },
-    {
-     "name": "upperBound",
-     "type": "int",
-     "rawValue": "0"
+     "rawValue": "2"
     }
    ],
    "expectedRaw": "0"
@@ -89,17 +69,17 @@
     {
      "name": "pages",
      "type": "int[][]",
-     "rawValue": "[[2, 0]]"
+     "rawValue": "[[14], [5], [20, 1, 13, 11], [17, 13]]"
     },
     {
      "name": "lowerBound",
      "type": "int",
-     "rawValue": "-3"
+     "rawValue": "7"
     },
     {
      "name": "upperBound",
      "type": "int",
-     "rawValue": "-2"
+     "rawValue": "2"
     }
    ],
    "expectedRaw": "0"
@@ -109,20 +89,40 @@
     {
      "name": "pages",
      "type": "int[][]",
-     "rawValue": "[[], [100, 115], []]"
+     "rawValue": "[[], [115], [110, 125, 120]]"
     },
     {
      "name": "lowerBound",
      "type": "int",
-     "rawValue": "113"
+     "rawValue": "7"
     },
     {
      "name": "upperBound",
      "type": "int",
-     "rawValue": "120"
+     "rawValue": "16"
     }
    ],
-   "expectedRaw": "1"
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "pages",
+     "type": "int[][]",
+     "rawValue": "[[110, 125, 13], [100, 115], []]"
+    },
+    {
+     "name": "lowerBound",
+     "type": "int",
+     "rawValue": "10"
+    },
+    {
+     "name": "upperBound",
+     "type": "int",
+     "rawValue": "6"
+    }
+   ],
+   "expectedRaw": "0"
   }
  ]
 }

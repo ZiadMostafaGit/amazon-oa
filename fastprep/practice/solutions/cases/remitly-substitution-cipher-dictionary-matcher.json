@@ -1,8 +1,8 @@
 {
  "problemId": "remitly-substitution-cipher-dictionary-matcher",
- "generatedAt": "2026-09-18T23:33:55",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:57",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 1,
  "cases": [
   {
    "inputs": [
@@ -24,42 +24,57 @@
     {
      "name": "dictionary",
      "type": "String[]",
-     "rawValue": "[\"b\", \"abc\", \"cat\", \"blue\", \"abc\"]"
+     "rawValue": "[\"add\", \"bar\", \"foo\", \"paper\", \"title\", \"foo\", \"noon\"]"
     },
     {
      "name": "queries",
      "type": "String[]",
-     "rawValue": "[\"x\", \"ab\", \"0\", \"dog\"]"
+     "rawValue": "[\"abb\", \"bd\", \"kick\", \"xyyx\"]"
     }
    ],
-   "expectedRaw": "[[\"b\"], [], [\"b\"], [\"abc\", \"cat\", \"abc\"]]"
+   "expectedRaw": "[[\"add\", \"foo\", \"foo\"], [], [], [\"noon\"]]"
   },
   {
    "inputs": [
     {
      "name": "dictionary",
      "type": "String[]",
-     "rawValue": "[\"egg\", \"paper\", \"noon\", \"paper\", \"title\", \"bar\", \"foo\", \"add\"]"
+     "rawValue": "[\"add\", \"noon\", \"foo\", \"egg\", \"title\", \"paper\"]"
     },
     {
      "name": "queries",
      "type": "String[]",
-     "rawValue": "[\"kick\", \"xyyx\", \"xyyx\"]"
+     "rawValue": "[\"kick\", \"xyyx\", \"abb\"]"
     }
    ],
-   "expectedRaw": "[[], [\"noon\"], [\"noon\"]]"
+   "expectedRaw": "[[], [\"noon\"], [\"add\", \"foo\", \"egg\"]]"
   },
   {
    "inputs": [
     {
      "name": "dictionary",
      "type": "String[]",
-     "rawValue": "[\"dog\", \"blue\"]"
+     "rawValue": "[\"ab\", \"cd\", \"ab\", \"aa\"]"
     },
     {
      "name": "queries",
      "type": "String[]",
-     "rawValue": "[\"a\", \"ab\"]"
+     "rawValue": "[\"zz\", \"zz\"]"
+    }
+   ],
+   "expectedRaw": "[[\"aa\"], [\"aa\"]]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "dictionary",
+     "type": "String[]",
+     "rawValue": "[\"cb\"]"
+    },
+    {
+     "name": "queries",
+     "type": "String[]",
+     "rawValue": "[\"bbec\", \"bcac\"]"
     }
    ],
    "expectedRaw": "[[], []]"
@@ -69,30 +84,15 @@
     {
      "name": "dictionary",
      "type": "String[]",
-     "rawValue": "[\"apple\", \"radar\", \"title\"]"
+     "rawValue": "[\"caeac\"]"
     },
     {
      "name": "queries",
      "type": "String[]",
-     "rawValue": "[\"level\", \"radar\"]"
+     "rawValue": "[\"dcdd\", \"ceab\"]"
     }
    ],
-   "expectedRaw": "[[\"radar\"], [\"radar\"]]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "dictionary",
-     "type": "String[]",
-     "rawValue": "[]"
-    },
-    {
-     "name": "queries",
-     "type": "String[]",
-     "rawValue": "[\"cat\"]"
-    }
-   ],
-   "expectedRaw": "[[]]"
+   "expectedRaw": "[[], []]"
   }
  ]
 }

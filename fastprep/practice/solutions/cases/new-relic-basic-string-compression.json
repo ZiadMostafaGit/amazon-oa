@@ -1,7 +1,7 @@
 {
  "problemId": "new-relic-basic-string-compression",
- "generatedAt": "2026-09-18T22:23:22",
- "from": "reference solution, verified 2026-09-18T22:14:53",
+ "generatedAt": "2026-11-30T22:35:53",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,20 +9,10 @@
     {
      "name": "text",
      "type": "String",
-     "rawValue": "\"aabccccccaaa\""
+     "rawValue": "\"eaedb\""
     }
    ],
-   "expectedRaw": "\"a2b1c6a3\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "text",
-     "type": "String",
-     "rawValue": "\"aabccccaaa\""
-    }
-   ],
-   "expectedRaw": "\"a2b1c4a3\""
+   "expectedRaw": "\"eaedb\""
   },
   {
    "inputs": [
@@ -39,30 +29,40 @@
     {
      "name": "text",
      "type": "String",
-     "rawValue": "\"1\""
+     "rawValue": "\"b\""
     }
    ],
-   "expectedRaw": "\"1\""
+   "expectedRaw": "\"b\""
   },
   {
    "inputs": [
     {
      "name": "text",
      "type": "String",
-     "rawValue": "\"abcdeef\""
+     "rawValue": "\"becaea\""
     }
    ],
-   "expectedRaw": "\"abcdeef\""
+   "expectedRaw": "\"becaea\""
   },
   {
    "inputs": [
     {
      "name": "text",
      "type": "String",
-     "rawValue": "\"abcdf\""
+     "rawValue": "\"bb\""
     }
    ],
-   "expectedRaw": "\"abcdf\""
+   "expectedRaw": "\"bb\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "text",
+     "type": "String",
+     "rawValue": "\"abbcdef\""
+    }
+   ],
+   "expectedRaw": "\"abbcdef\""
   }
  ]
 }

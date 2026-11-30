@@ -1,68 +1,68 @@
 {
  "problemId": "stripe-unordered-task-subtask-hierarchy",
- "generatedAt": "2026-11-10T17:22:22",
- "from": "reference solution, verified 2026-11-10T17:21:53",
- "rejected": 2,
+ "generatedAt": "2026-11-30T22:36:01",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 21,
  "cases": [
   {
    "inputs": [
     {
      "name": "lines",
      "type": "String[]",
-     "rawValue": "[\"2026-01-01,task,t1,build\"]"
+     "rawValue": "[\"2026-02-01,task,b,Beta\", \"2026-02-01,subtask,x2,a,write tests\", \"2026-02-01,subtask,x2,a,write tests\", \"2026-02-01,task,a,Alpha\", \"2026-02-01,subtask,x1,a,draft spec\"]"
     }
    ],
-   "expectedRaw": "[\"build\"]"
+   "expectedRaw": "[\"Alpha\", \"|- draft spec\", \"|- write tests\", \"\\\\- write tests\", \"Beta\"]"
   },
   {
    "inputs": [
     {
      "name": "lines",
      "type": "String[]",
-     "rawValue": "[\"2026-01-03,subtask,s2,t1,review\", \"2026-01-02,task,t2,ship\", \"2026-01-02,task,t2,ship\", \"2026-01-02,subtask,s1,t1,code\"]"
+     "rawValue": "[\"2026-01-02,task,t2,ship\", \"2026-01-02,subtask,s1,t1,code\"]"
     }
    ],
-   "expectedRaw": "[\"ship\", \"ship\"]"
+   "expectedRaw": "[\"ship\"]"
   },
   {
    "inputs": [
     {
      "name": "lines",
      "type": "String[]",
-     "rawValue": "[\"2026-01-02,task,t2,ship\", \"2026-01-01,task,t1,build\", \"2026-01-02,subtask,s1,t1,code\", \"2026-01-03,subtask,s2,t1,review\", \"2026-01-01,task,t1,build\"]"
+     "rawValue": "[\"2026-02-01,subtask,x2,a,write tests\", \"2026-02-03,subtask,y1,b,deploy\", \"2026-02-01,task,a,Alpha\", \"2026-02-01,subtask,x1,a,draft spec\", \"2026-02-03,subtask,y1,b,deploy\"]"
     }
    ],
-   "expectedRaw": "[\"build\", \"|- code\", \"\\\\- review\", \"build\", \"|- code\", \"\\\\- review\", \"ship\"]"
+   "expectedRaw": "[\"Alpha\", \"|- draft spec\", \"\\\\- write tests\"]"
   },
   {
    "inputs": [
     {
      "name": "lines",
      "type": "String[]",
-     "rawValue": "[\"2026-01-01,task,t1,build\", \"2026-01-02,task,t2,ship\", \"2026-01-01,task,t1,build\", \"2026-001-02,subtask,s1,t1,code\"]"
+     "rawValue": "[\"2026-01-03,subtask,s2,t1,review\", \"2026-01-02,task,t2,ship\", \"2026-01-02,subtask,s1,t1,code\", \"2026-01-01,task,t1,build\", \"2026-01-02,sbtask,s1,t1,code\"]"
     }
    ],
-   "expectedRaw": "[\"build\", \"\\\\- code\", \"build\", \"\\\\- code\", \"ship\"]"
+   "expectedRaw": "[\"build\", \"|- code\", \"|- code\", \"\\\\- review\", \"ship\"]"
   },
   {
    "inputs": [
     {
      "name": "lines",
      "type": "String[]",
-     "rawValue": "[\"2026-01-03,subtask,s2,t1,review\", \"2026-01-01,task,t1,build\", \"2026-01-02,subtask,s1,t1,code\", \"2026-01-02,task,t2,ship\"]"
+     "rawValue": "[\"2026-01-03,subtask,s2,t1,review\", \"2026-01-02,subtask,s1,t1,code\", \"2026-01-02,subtask,s1,t1,code\", \"2026-01-01,task,t1,build\", \"2026-01-02,subtask,s1,t1,code\", \"2026-01-02,subtask,s1,t1,code\"]"
     }
    ],
-   "expectedRaw": "[\"build\", \"|- code\", \"\\\\- review\", \"ship\"]"
+   "expectedRaw": "[\"build\", \"|- code\", \"|- code\", \"|- code\", \"|- code\", \"\\\\- review\"]"
   },
   {
    "inputs": [
     {
      "name": "lines",
      "type": "String[]",
-     "rawValue": "[\"2026-01-02,task,t2,ship\", \"2026-01-03,subtask,s2,1,review\", \"2026-01-02,task,t2,ship\", \"2026-01-01,task,t1,build\", \"2026-01-01,task,t1,build\", \"2026-01-02,subtask,s1,t1,code\"]"
+     "rawValue": "[\"2026-01-03,subtask,s2,t1,review\", \"2026-01-01,task,t1,build\", \"2026-01-02,subtask,s1,t1,code\"]"
     }
    ],
-   "expectedRaw": "[\"build\", \"\\\\- code\", \"build\", \"\\\\- code\", \"ship\", \"ship\"]"
+   "expectedRaw": "[\"build\", \"|- code\", \"\\\\- review\"]"
   }
  ]
 }

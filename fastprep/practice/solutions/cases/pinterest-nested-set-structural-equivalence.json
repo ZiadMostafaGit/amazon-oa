@@ -1,8 +1,8 @@
 {
  "problemId": "pinterest-nested-set-structural-equivalence",
- "generatedAt": "2026-09-18T23:33:54",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 4,
+ "generatedAt": "2026-11-30T22:35:56",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 42,
  "cases": [
   {
    "inputs": [
@@ -14,25 +14,10 @@
     {
      "name": "right",
      "type": "String",
-     "rawValue": "\"{1,{2,3},4}\""
+     "rawValue": "\"{{}0}\""
     }
    ],
-   "expectedRaw": "true"
-  },
-  {
-   "inputs": [
-    {
-     "name": "left",
-     "type": "String",
-     "rawValue": "\"{{3,2},4,1}\""
-    },
-    {
-     "name": "right",
-     "type": "String",
-     "rawValue": "\"{{3,2},4,1}\""
-    }
-   ],
-   "expectedRaw": "true"
+   "expectedRaw": "false"
   },
   {
    "inputs": [
@@ -59,7 +44,37 @@
     {
      "name": "right",
      "type": "String",
-     "rawValue": "\"{{{},1,{2,{2}}}\""
+     "rawValue": "\"{{},1,{2,{2}}}\""
+    }
+   ],
+   "expectedRaw": "false"
+  },
+  {
+   "inputs": [
+    {
+     "name": "left",
+     "type": "String",
+     "rawValue": "\"{1,1,{}{{2},2}}\""
+    },
+    {
+     "name": "right",
+     "type": "String",
+     "rawValue": "\"{{},1,{2,{22}}}\""
+    }
+   ],
+   "expectedRaw": "false"
+  },
+  {
+   "inputs": [
+    {
+     "name": "left",
+     "type": "String",
+     "rawValue": "\"{\""
+    },
+    {
+     "name": "right",
+     "type": "String",
+     "rawValue": "\"{\""
     }
    ],
    "expectedRaw": "true"
@@ -69,27 +84,12 @@
     {
      "name": "left",
      "type": "String",
-     "rawValue": "\"{1,{2,3}}\""
+     "rawValue": "\"{{},1,{2,{2}}}\""
     },
     {
      "name": "right",
      "type": "String",
-     "rawValue": "\"{1,{2,3}}\""
-    }
-   ],
-   "expectedRaw": "true"
-  },
-  {
-   "inputs": [
-    {
-     "name": "left",
-     "type": "String",
-     "rawValue": "\"{{1,2},3}\""
-    },
-    {
-     "name": "right",
-     "type": "String",
-     "rawValue": "\"{{1,2},3}\""
+     "rawValue": "\"{{},1,{2,,{2}}}\""
     }
    ],
    "expectedRaw": "true"

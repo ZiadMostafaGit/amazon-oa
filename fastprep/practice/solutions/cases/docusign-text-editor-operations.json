@@ -1,15 +1,25 @@
 {
  "problemId": "docusign-text-editor-operations",
- "generatedAt": "2026-09-18T23:33:39",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 1,
+ "generatedAt": "2026-11-30T22:35:37",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 4,
  "cases": [
   {
    "inputs": [
     {
      "name": "commands",
      "type": "String[][]",
-     "rawValue": "[[\"Left\", \"4\"], [\"Right\", \"2\"], [\"Backspace\", \"1\"], [\"Print\", \"10\"]]"
+     "rawValue": "[[\"B\", \"bce1aB\", \"c0B\", \"a2\"], [\"Ce\", \"BcA3C\", \"c\", \"313c1B\"], [\"b\", \"c\", \"ccB\", \"d0\"], [\"Cde\", \"A\", \"2b\", \"ea1aA\"], [\"BB\", \"BBB\", \"0bc\", \"A\"], [\"BCde2d\", \"3eb33A\", \"32\", \"dBeCbC\"]]"
+    }
+   ],
+   "expectedRaw": "[]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "commands",
+     "type": "String[][]",
+     "rawValue": "[[\"Print\", \"3\"], [\"Insert\", \"abc\"], [\"Left\", \"2\"], [\"Insert\", \"XY\"]]"
     }
    ],
    "expectedRaw": "[\"\"]"
@@ -19,50 +29,40 @@
     {
      "name": "commands",
      "type": "String[][]",
-     "rawValue": "[[\"Print\", \"2\"], [\"2\", \"2\", \"2\"], [\"Print\", \"2\"]]"
+     "rawValue": "[[\"1ce\", \"22\"], [\"123\", \"dB\"]]"
     }
    ],
-   "expectedRaw": "[\"\", \"\"]"
+   "expectedRaw": "[]"
   },
   {
    "inputs": [
     {
      "name": "commands",
      "type": "String[][]",
-     "rawValue": "[[\"Print\", \"3\"], [\"Insert\", \"XY\"]]"
+     "rawValue": "[[\"2\", \"3ed\", \"2e\"], [\"33dB\", \"2Ba\", \"0\"]]"
+    }
+   ],
+   "expectedRaw": "[]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "commands",
+     "type": "String[][]",
+     "rawValue": "[[\"A02\", \"11edbB\", \"ceCA\", \"cC\"]]"
+    }
+   ],
+   "expectedRaw": "[]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "commands",
+     "type": "String[][]",
+     "rawValue": "[[\"A\", \"5\"], [\"1a\", \"bC\"], [\"Backspace\", \"1\"], [\"Print\", \"10\"], [\"cCa\", \"4\"], [\"Delete\", \"1\"]]"
     }
    ],
    "expectedRaw": "[\"\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "commands",
-     "type": "String[][]",
-     "rawValue": "[[\"Print\", \"10\"], [\"Delete\", \"1\"], [\"Insert\", \"addthis\"], [\"Backspace\", \"1\"], [\"Right\", \"2\"], [\"10\"]]"
-    }
-   ],
-   "expectedRaw": "[\"\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "commands",
-     "type": "String[][]",
-     "rawValue": "[[\"Insert\", \"addthis\"], [\"Left\", \"4\"], [\"Right\", \"2\"], [\"Backspace\", \"1\"], [\"Delete\", \"1\"], [\"Print\", \"10\"]]"
-    }
-   ],
-   "expectedRaw": "[\"addts\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "commands",
-     "type": "String[][]",
-     "rawValue": "[[\"Left\", \"2\"], [\"Insert\", \"abc\"], [\"Insert\", \"XY\"], [\"Print\", \"3\"]]"
-    }
-   ],
-   "expectedRaw": "[\"cXY\"]"
   }
  ]
 }

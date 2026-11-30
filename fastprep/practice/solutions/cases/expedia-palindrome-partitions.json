@@ -1,7 +1,7 @@
 {
  "problemId": "expedia-palindrome-partitions",
- "generatedAt": "2026-11-06T16:49:23",
- "from": "reference solution, verified 2026-11-06T16:48:47",
+ "generatedAt": "2026-11-30T22:35:38",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,60 +9,60 @@
     {
      "name": "text",
      "type": "String",
-     "rawValue": "\"BaaaB\""
+     "rawValue": "\"bCdBd\""
     }
    ],
-   "expectedRaw": "[[\"B\", \"a\", \"a\", \"a\", \"B\"], [\"B\", \"a\", \"aa\", \"B\"], [\"B\", \"aa\", \"a\", \"B\"], [\"B\", \"aaa\", \"B\"], [\"BaaaB\"]]"
+   "expectedRaw": "[[\"b\", \"C\", \"d\", \"B\", \"d\"], [\"b\", \"C\", \"dBd\"]]"
   },
   {
    "inputs": [
     {
      "name": "text",
      "type": "String",
-     "rawValue": "\"Baa\""
+     "rawValue": "\"Ab\""
     }
    ],
-   "expectedRaw": "[[\"B\", \"a\", \"a\"], [\"B\", \"aa\"]]"
+   "expectedRaw": "[[\"A\", \"b\"]]"
   },
   {
    "inputs": [
     {
      "name": "text",
      "type": "String",
-     "rawValue": "\"1\""
+     "rawValue": "\"BbBbce\""
     }
    ],
-   "expectedRaw": "[[\"1\"]]"
+   "expectedRaw": "[[\"B\", \"b\", \"B\", \"b\", \"c\", \"e\"], [\"B\", \"bBb\", \"c\", \"e\"], [\"BbB\", \"b\", \"c\", \"e\"]]"
   },
   {
    "inputs": [
     {
      "name": "text",
      "type": "String",
-     "rawValue": "\"aabb\""
+     "rawValue": "\"BcA\""
     }
    ],
-   "expectedRaw": "[[\"a\", \"a\", \"b\", \"b\"], [\"a\", \"a\", \"bb\"], [\"aa\", \"b\", \"b\"], [\"aa\", \"bb\"]]"
+   "expectedRaw": "[[\"B\", \"c\", \"A\"]]"
   },
   {
    "inputs": [
     {
      "name": "text",
      "type": "String",
-     "rawValue": "\"BaaBB\""
+     "rawValue": "\"cat\""
     }
    ],
-   "expectedRaw": "[[\"B\", \"a\", \"a\", \"B\", \"B\"], [\"B\", \"a\", \"a\", \"BB\"], [\"B\", \"aa\", \"B\", \"B\"], [\"B\", \"aa\", \"BB\"], [\"BaaB\", \"B\"]]"
+   "expectedRaw": "[[\"c\", \"a\", \"t\"]]"
   },
   {
    "inputs": [
     {
      "name": "text",
      "type": "String",
-     "rawValue": "\"dog\""
+     "rawValue": "\"abc\""
     }
    ],
-   "expectedRaw": "[[\"d\", \"o\", \"g\"]]"
+   "expectedRaw": "[[\"a\", \"b\", \"c\"]]"
   }
  ]
 }

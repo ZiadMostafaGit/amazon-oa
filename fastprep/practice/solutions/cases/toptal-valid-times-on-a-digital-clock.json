@@ -1,7 +1,7 @@
 {
  "problemId": "toptal-valid-times-on-a-digital-clock",
- "generatedAt": "2026-09-18T23:33:59",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:36:04",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,7 +9,7 @@
     {
      "name": "a",
      "type": "int",
-     "rawValue": "2"
+     "rawValue": "11"
     },
     {
      "name": "b",
@@ -27,29 +27,54 @@
      "rawValue": "1"
     }
    ],
-   "expectedRaw": "7"
+   "expectedRaw": "5"
   },
   {
    "inputs": [
     {
      "name": "a",
      "type": "int",
-     "rawValue": "-1"
+     "rawValue": "2"
     },
     {
      "name": "b",
      "type": "int",
-     "rawValue": "7"
+     "rawValue": "1"
     },
     {
      "name": "c",
      "type": "int",
-     "rawValue": "-1"
+     "rawValue": "4"
     },
     {
      "name": "d",
      "type": "int",
      "rawValue": "4"
+    }
+   ],
+   "expectedRaw": "4"
+  },
+  {
+   "inputs": [
+    {
+     "name": "a",
+     "type": "int",
+     "rawValue": "16"
+    },
+    {
+     "name": "b",
+     "type": "int",
+     "rawValue": "11"
+    },
+    {
+     "name": "c",
+     "type": "int",
+     "rawValue": "14"
+    },
+    {
+     "name": "d",
+     "type": "int",
+     "rawValue": "7"
     }
    ],
    "expectedRaw": "0"
@@ -59,12 +84,37 @@
     {
      "name": "a",
      "type": "int",
-     "rawValue": "2"
+     "rawValue": "14"
     },
     {
      "name": "b",
      "type": "int",
-     "rawValue": "4"
+     "rawValue": "11"
+    },
+    {
+     "name": "c",
+     "type": "int",
+     "rawValue": "2"
+    },
+    {
+     "name": "d",
+     "type": "int",
+     "rawValue": "3"
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "a",
+     "type": "int",
+     "rawValue": "1"
+    },
+    {
+     "name": "b",
+     "type": "int",
+     "rawValue": "7"
     },
     {
      "name": "c",
@@ -74,85 +124,35 @@
     {
      "name": "d",
      "type": "int",
-     "rawValue": "-5"
+     "rawValue": "3"
+    }
+   ],
+   "expectedRaw": "2"
+  },
+  {
+   "inputs": [
+    {
+     "name": "a",
+     "type": "int",
+     "rawValue": "10"
+    },
+    {
+     "name": "b",
+     "type": "int",
+     "rawValue": "3"
+    },
+    {
+     "name": "c",
+     "type": "int",
+     "rawValue": "3"
+    },
+    {
+     "name": "d",
+     "type": "int",
+     "rawValue": "2"
     }
    ],
    "expectedRaw": "1"
-  },
-  {
-   "inputs": [
-    {
-     "name": "a",
-     "type": "int",
-     "rawValue": "1"
-    },
-    {
-     "name": "b",
-     "type": "int",
-     "rawValue": "1"
-    },
-    {
-     "name": "c",
-     "type": "int",
-     "rawValue": "0"
-    },
-    {
-     "name": "d",
-     "type": "int",
-     "rawValue": "4"
-    }
-   ],
-   "expectedRaw": "9"
-  },
-  {
-   "inputs": [
-    {
-     "name": "a",
-     "type": "int",
-     "rawValue": "0"
-    },
-    {
-     "name": "b",
-     "type": "int",
-     "rawValue": "0"
-    },
-    {
-     "name": "c",
-     "type": "int",
-     "rawValue": "2"
-    },
-    {
-     "name": "d",
-     "type": "int",
-     "rawValue": "4"
-    }
-   ],
-   "expectedRaw": "8"
-  },
-  {
-   "inputs": [
-    {
-     "name": "a",
-     "type": "int",
-     "rawValue": "1"
-    },
-    {
-     "name": "b",
-     "type": "int",
-     "rawValue": "2"
-    },
-    {
-     "name": "c",
-     "type": "int",
-     "rawValue": "0"
-    },
-    {
-     "name": "d",
-     "type": "int",
-     "rawValue": "2"
-    }
-   ],
-   "expectedRaw": "12"
   }
  ]
 }

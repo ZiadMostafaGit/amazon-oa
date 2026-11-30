@@ -1,7 +1,7 @@
 {
  "problemId": "snap-inc-sort-characters-by-frequency",
- "generatedAt": "2026-09-18T23:33:57",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:59",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,60 +9,60 @@
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"trree\""
+     "rawValue": "\"bCdBd\""
     }
    ],
-   "expectedRaw": "\"eerrt\""
+   "expectedRaw": "\"ddBCb\""
   },
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"tre\""
+     "rawValue": "\"Ab\""
     }
    ],
-   "expectedRaw": "\"ert\""
+   "expectedRaw": "\"Ab\""
   },
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"Aabbb\""
+     "rawValue": "\"BbBbce\""
     }
    ],
-   "expectedRaw": "\"bbbAa\""
+   "expectedRaw": "\"BBbbce\""
   },
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"Aaabb\""
+     "rawValue": "\"BcA\""
     }
    ],
-   "expectedRaw": "\"aabbA\""
+   "expectedRaw": "\"ABc\""
   },
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"1\""
+     "rawValue": "\"cat\""
     }
    ],
-   "expectedRaw": "\"1\""
+   "expectedRaw": "\"act\""
   },
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"cccaaaa\""
+     "rawValue": "\"abc\""
     }
    ],
-   "expectedRaw": "\"aaaaccc\""
+   "expectedRaw": "\"abc\""
   }
  ]
 }

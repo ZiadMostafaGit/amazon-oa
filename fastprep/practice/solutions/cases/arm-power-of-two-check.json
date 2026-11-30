@@ -1,7 +1,7 @@
 {
  "problemId": "arm-power-of-two-check",
- "generatedAt": "2026-09-18T23:33:33",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:27",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -19,7 +19,7 @@
     {
      "name": "n",
      "type": "int",
-     "rawValue": "-2"
+     "rawValue": "6"
     }
    ],
    "expectedRaw": "false"
@@ -29,7 +29,17 @@
     {
      "name": "n",
      "type": "int",
-     "rawValue": "-1"
+     "rawValue": "14"
+    }
+   ],
+   "expectedRaw": "false"
+  },
+  {
+   "inputs": [
+    {
+     "name": "n",
+     "type": "int",
+     "rawValue": "9"
     }
    ],
    "expectedRaw": "false"
@@ -49,17 +59,7 @@
     {
      "name": "n",
      "type": "int",
-     "rawValue": "0"
-    }
-   ],
-   "expectedRaw": "false"
-  },
-  {
-   "inputs": [
-    {
-     "name": "n",
-     "type": "int",
-     "rawValue": "15"
+     "rawValue": "11"
     }
    ],
    "expectedRaw": "false"

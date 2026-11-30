@@ -1,8 +1,8 @@
 {
  "problemId": "bytedance-meeting-rooms",
- "generatedAt": "2026-11-06T15:49:50",
- "from": "reference solution, verified 2026-11-06T15:49:26",
- "rejected": 2,
+ "generatedAt": "2026-11-30T22:35:32",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 1,
  "cases": [
   {
    "inputs": [
@@ -19,27 +19,7 @@
     {
      "name": "intervals",
      "type": "int[][]",
-     "rawValue": "[[9, 12], [11, 14], [9, 12], [13, 15]]"
-    }
-   ],
-   "expectedRaw": "false"
-  },
-  {
-   "inputs": [
-    {
-     "name": "intervals",
-     "type": "int[][]",
-     "rawValue": "[[13, 15], [15, 15], [11, 14]]"
-    }
-   ],
-   "expectedRaw": "false"
-  },
-  {
-   "inputs": [
-    {
-     "name": "intervals",
-     "type": "int[][]",
-     "rawValue": "[]"
+     "rawValue": "[[15, 2], [12, 5], [7, 6], [15, 6], [17, 6]]"
     }
    ],
    "expectedRaw": "true"
@@ -49,17 +29,37 @@
     {
      "name": "intervals",
      "type": "int[][]",
-     "rawValue": "[[5, 8], [5, 8]]"
+     "rawValue": "[[16, 22]]"
     }
    ],
-   "expectedRaw": "false"
+   "expectedRaw": "true"
   },
   {
    "inputs": [
     {
      "name": "intervals",
      "type": "int[][]",
-     "rawValue": "[[11, 14], [9, 12], [9, 12]]"
+     "rawValue": "[[5, 12], [18, 12], [13, 15]]"
+    }
+   ],
+   "expectedRaw": "true"
+  },
+  {
+   "inputs": [
+    {
+     "name": "intervals",
+     "type": "int[][]",
+     "rawValue": "[[8, 2], [18, 15]]"
+    }
+   ],
+   "expectedRaw": "true"
+  },
+  {
+   "inputs": [
+    {
+     "name": "intervals",
+     "type": "int[][]",
+     "rawValue": "[[4, 11, 7], [8, 13, 10]]"
     }
    ],
    "expectedRaw": "false"

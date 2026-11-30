@@ -1,35 +1,45 @@
 {
  "problemId": "intuit-find-median-from-data-stream",
- "generatedAt": "2026-09-18T23:33:48",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 1,
+ "generatedAt": "2026-11-30T22:35:47",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 4,
  "cases": [
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"add\", \"1\"], [\"median\"], [\"add\", \"9\"]]"
+     "rawValue": "[[\"add\", \"9\"], [\"median\"], [\"add\", \"9\"]]"
     }
    ],
-   "expectedRaw": "[1.0]"
+   "expectedRaw": "[9.0]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"add\", \"1000000000\"], [\"1000000000\", \"999999999\", \"1000000000\"], [\"add\", \"999999999\"]]"
+     "rawValue": "[[\"add\", \"1000000000\"], [\"9\", \"999999999\", \"999999999\"], [\"median\"]]"
     }
    ],
-   "expectedRaw": "[1000000000.0]"
+   "expectedRaw": "[1000000000.0, 1000000000.0]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"add\", \"999999999\"], [\"median\"], [\"add\", \"999999999\"], [\"add\", \"1000000000\"]]"
+     "rawValue": "[[\"add\", \"5\"], [\"1\", \"1\"], [\"add\", \"9\"], [\"median\"], [\"median\"]]"
+    }
+   ],
+   "expectedRaw": "[5.0, 7.0, 7.0]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[][]",
+     "rawValue": "[[\"add\", \"999999999\"], [\"median\"]]"
     }
    ],
    "expectedRaw": "[999999999.0]"
@@ -39,30 +49,20 @@
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[]"
+     "rawValue": "[[\"add\", \"8\"], [\"add\", \"8\"], [\"999999999\"], [\"add\", \"-4\"], [\"9\"], [\"add\", \"20\"]]"
     }
    ],
-   "expectedRaw": "[]"
+   "expectedRaw": "[8.0, 8.0]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"add\", \"1\"], [\"add\", \"5\"], [\"median\"], [\"median\"], [\"median\"]]"
+     "rawValue": "[[\"add\", \"-4\"], [\"add\", \"8\"], [\"-4\"], [\"median\"], [\"add\", \"8\"], [\"median\"], [\"add\", \"20\"]]"
     }
    ],
-   "expectedRaw": "[3.0, 3.0, 3.0]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "operations",
-     "type": "String[][]",
-     "rawValue": "[[\"add\", \"20\"], [\"median\"], [\"median\"], [\"add\", \"8\"], [\"median\"], [\"add\", \"-4\"], [\"add\", \"8\"]]"
-    }
-   ],
-   "expectedRaw": "[20.0, 20.0, 14.0]"
+   "expectedRaw": "[2.0, 2.0, 8.0]"
   }
  ]
 }

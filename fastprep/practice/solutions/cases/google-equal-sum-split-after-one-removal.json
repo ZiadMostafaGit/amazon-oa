@@ -1,7 +1,7 @@
 {
  "problemId": "google-equal-sum-split-after-one-removal",
- "generatedAt": "2026-11-30T01:14:48",
- "from": "reference solution, verified 2026-11-30T01:14:03",
+ "generatedAt": "2026-11-30T22:35:40",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,7 +9,7 @@
     {
      "name": "nums",
      "type": "int[]",
-     "rawValue": "[3]"
+     "rawValue": "[7]"
     }
    ],
    "expectedRaw": "true"
@@ -19,7 +19,7 @@
     {
      "name": "nums",
      "type": "int[]",
-     "rawValue": "[1, 6, 2, 3]"
+     "rawValue": "[3, 4, 6, 7]"
     }
    ],
    "expectedRaw": "true"
@@ -29,7 +29,17 @@
     {
      "name": "nums",
      "type": "int[]",
-     "rawValue": "[-5, 5]"
+     "rawValue": "[1, 2, 8, 10]"
+    }
+   ],
+   "expectedRaw": "true"
+  },
+  {
+   "inputs": [
+    {
+     "name": "nums",
+     "type": "int[]",
+     "rawValue": "[3, 4, 7, 8, 10]"
     }
    ],
    "expectedRaw": "false"
@@ -39,27 +49,17 @@
     {
      "name": "nums",
      "type": "int[]",
-     "rawValue": "[2, 3, 3, 1, 3]"
+     "rawValue": "[2]"
     }
    ],
-   "expectedRaw": "false"
+   "expectedRaw": "true"
   },
   {
    "inputs": [
     {
      "name": "nums",
      "type": "int[]",
-     "rawValue": "[3, 2, 3, 2]"
-    }
-   ],
-   "expectedRaw": "false"
-  },
-  {
-   "inputs": [
-    {
-     "name": "nums",
-     "type": "int[]",
-     "rawValue": "[1, 2, 3]"
+     "rawValue": "[2, 2, 7, 7]"
     }
    ],
    "expectedRaw": "false"

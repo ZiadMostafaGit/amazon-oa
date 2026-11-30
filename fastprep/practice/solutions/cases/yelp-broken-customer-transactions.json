@@ -1,8 +1,8 @@
 {
  "problemId": "yelp-broken-customer-transactions",
- "generatedAt": "2026-09-18T23:34:01",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:36:07",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 4,
  "cases": [
   {
    "inputs": [
@@ -24,75 +24,75 @@
     {
      "name": "initiatedCustomers",
      "type": "String[]",
-     "rawValue": "[\"b\", \"abc\", \"cat\", \"blue\", \"abc\"]"
+     "rawValue": "[\"Cy\", \"Ada\", \"Ada\", \"Cy\", \"Bo\", \"Ada\"]"
     },
     {
      "name": "completedCustomers",
      "type": "String[]",
-     "rawValue": "[\"x\", \"ab\", \"0\", \"dog\"]"
+     "rawValue": "[\"Ada\", \"cC\", \"Bo\", \"Cy\"]"
     }
    ],
-   "expectedRaw": "[\"0\", \"ab\", \"abc\", \"b\", \"blue\", \"cat\", \"dog\", \"x\"]"
+   "expectedRaw": "[\"Ada\", \"Cy\", \"cC\"]"
   },
   {
    "inputs": [
     {
      "name": "initiatedCustomers",
      "type": "String[]",
-     "rawValue": "[\"Bo\", \"Ada\", \"Cy\", \"Ada\", \"Ada\"]"
+     "rawValue": "[\"Bo\", \"BcA\"]"
     },
     {
      "name": "completedCustomers",
      "type": "String[]",
-     "rawValue": "[\"Cy\", \"Ada\", \"Ada\"]"
+     "rawValue": "[\"Ada\", \"Cy\", \"Cy\"]"
     }
    ],
-   "expectedRaw": "[\"Ada\", \"Bo\"]"
+   "expectedRaw": "[\"Ada\", \"BcA\", \"Bo\", \"Cy\"]"
   },
   {
    "inputs": [
     {
      "name": "initiatedCustomers",
      "type": "String[]",
-     "rawValue": "[\"Cy\", \"Ada\", \"Cy\"]"
+     "rawValue": "[\"cB\", \"dA\", \"debA\"]"
     },
     {
      "name": "completedCustomers",
      "type": "String[]",
-     "rawValue": "[\"Ada\", \"Bo\", \"Ada\"]"
+     "rawValue": "[\"e\", \"a\"]"
     }
    ],
-   "expectedRaw": "[\"Ada\", \"Bo\", \"Cy\"]"
+   "expectedRaw": "[\"a\", \"cB\", \"dA\", \"debA\", \"e\"]"
   },
   {
    "inputs": [
     {
      "name": "initiatedCustomers",
      "type": "String[]",
-     "rawValue": "[\"Bo\", \"Ada\", \"Cy\", \"Cy\"]"
+     "rawValue": "[\"ABBB\", \"bca\", \"BCd\", \"deb\"]"
     },
     {
      "name": "completedCustomers",
      "type": "String[]",
-     "rawValue": "[\"Cy\", \"Ada\", \"Ada\"]"
+     "rawValue": "[\"AddBeC\", \"C\", \"ebeA\", \"ceBe\", \"ceBC\", \"BA\"]"
     }
    ],
-   "expectedRaw": "[\"Ada\", \"Bo\", \"Cy\"]"
+   "expectedRaw": "[\"ABBB\", \"AddBeC\", \"BA\", \"BCd\", \"C\", \"bca\", \"ceBC\", \"ceBe\", \"deb\", \"ebeA\"]"
   },
   {
    "inputs": [
     {
      "name": "initiatedCustomers",
      "type": "String[]",
-     "rawValue": "[\"0\"]"
+     "rawValue": "[\"Noah\", \"Mia\", \"BCedab\", \"Noah\", \"Mia\"]"
     },
     {
      "name": "completedCustomers",
      "type": "String[]",
-     "rawValue": "[\"1\", \"0\", \"abc\", \"red\"]"
+     "rawValue": "[\"CAc\", \"Noah\", \"Liam\"]"
     }
    ],
-   "expectedRaw": "[\"1\", \"abc\", \"red\"]"
+   "expectedRaw": "[\"BCedab\", \"CAc\", \"Liam\", \"Mia\", \"Noah\"]"
   }
  ]
 }

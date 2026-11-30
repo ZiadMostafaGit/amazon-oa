@@ -1,7 +1,7 @@
 {
  "problemId": "factset-last-stone-weight",
- "generatedAt": "2026-11-06T15:18:27",
- "from": "reference solution, verified 2026-11-06T15:17:56",
+ "generatedAt": "2026-11-30T22:35:38",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,7 +9,17 @@
     {
      "name": "weights",
      "type": "int[]",
-     "rawValue": "[3, 6, 7]"
+     "rawValue": "[6, 7, 7]"
+    }
+   ],
+   "expectedRaw": "6"
+  },
+  {
+   "inputs": [
+    {
+     "name": "weights",
+     "type": "int[]",
+     "rawValue": "[2, 4, 4, 6, 7, 9]"
     }
    ],
    "expectedRaw": "2"
@@ -19,50 +29,40 @@
     {
      "name": "weights",
      "type": "int[]",
-     "rawValue": "[6, 7, 3, 7, 1, 7, 2]"
-    }
-   ],
-   "expectedRaw": "1"
-  },
-  {
-   "inputs": [
-    {
-     "name": "weights",
-     "type": "int[]",
-     "rawValue": "[2, 3, 6, 7, 7]"
-    }
-   ],
-   "expectedRaw": "1"
-  },
-  {
-   "inputs": [
-    {
-     "name": "weights",
-     "type": "int[]",
-     "rawValue": "[1, 3, 6, -7]"
-    }
-   ],
-   "expectedRaw": "9"
-  },
-  {
-   "inputs": [
-    {
-     "name": "weights",
-     "type": "int[]",
-     "rawValue": "[3, 3, 6, 7]"
-    }
-   ],
-   "expectedRaw": "1"
-  },
-  {
-   "inputs": [
-    {
-     "name": "weights",
-     "type": "int[]",
-     "rawValue": "[2, 1, 6, 7]"
+     "rawValue": "[2, 3, 7, 8]"
     }
    ],
    "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "weights",
+     "type": "int[]",
+     "rawValue": "[1, 4, 7]"
+    }
+   ],
+   "expectedRaw": "2"
+  },
+  {
+   "inputs": [
+    {
+     "name": "weights",
+     "type": "int[]",
+     "rawValue": "[1, 3, 3, 6, 7, 7]"
+    }
+   ],
+   "expectedRaw": "1"
+  },
+  {
+   "inputs": [
+    {
+     "name": "weights",
+     "type": "int[]",
+     "rawValue": "[1, 3, 6, 7, 7]"
+    }
+   ],
+   "expectedRaw": "2"
   }
  ]
 }

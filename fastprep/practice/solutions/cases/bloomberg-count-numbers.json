@@ -1,38 +1,58 @@
 {
  "problemId": "bloomberg-count-numbers",
- "generatedAt": "2026-09-18T23:33:35",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 2,
+ "generatedAt": "2026-11-30T22:35:30",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 4,
  "cases": [
   {
    "inputs": [
     {
      "name": "arr",
      "type": "int[][]",
-     "rawValue": "[[9, 12], [9, 19]]"
+     "rawValue": "[[14, 12], [9, 2]]"
     }
    ],
-   "expectedRaw": "[3, 10]"
+   "expectedRaw": "[3, 8]"
   },
   {
    "inputs": [
     {
      "name": "arr",
      "type": "int[][]",
-     "rawValue": "[[20, 20, 1], [9, 19]]"
+     "rawValue": "[[15, 6], [17, 6], [2, 4], [1, 6], [16, 14], [3, 14]]"
     }
    ],
-   "expectedRaw": "[1, 10]"
+   "expectedRaw": "[9, 11, 3, 6, 3, 11]"
   },
   {
    "inputs": [
     {
      "name": "arr",
      "type": "int[][]",
-     "rawValue": "[[20, 1, 20], [9, 19]]"
+     "rawValue": "[[1, 20], [9, 9], [9, 19]]"
     }
    ],
-   "expectedRaw": "[19, 10]"
+   "expectedRaw": "[19, 1, 10]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "arr",
+     "type": "int[][]",
+     "rawValue": "[[13, 9]]"
+    }
+   ],
+   "expectedRaw": "[4]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "arr",
+     "type": "int[][]",
+     "rawValue": "[[11, 16, 18, 5, 9, 14], [10, 14, 22, 20, 6, 10], [13, 22, 22, 20, 20, 22]]"
+    }
+   ],
+   "expectedRaw": "[5, 4, 9]"
   },
   {
    "inputs": [
@@ -43,26 +63,6 @@
     }
    ],
    "expectedRaw": "[10, 10]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "arr",
-     "type": "int[][]",
-     "rawValue": "[[-2, -5, -1, -4, 4, -5]]"
-    }
-   ],
-   "expectedRaw": "[0]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "arr",
-     "type": "int[][]",
-     "rawValue": "[[1, 20], [9, 19, 19]]"
-    }
-   ],
-   "expectedRaw": "[19, 10]"
   }
  ]
 }

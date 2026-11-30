@@ -1,7 +1,7 @@
 {
  "problemId": "amazon-warehouse-robots-with-threshold",
- "generatedAt": "2026-11-10T15:26:06",
- "from": "reference solution, verified 2026-11-10T15:25:39",
+ "generatedAt": "2026-11-30T22:35:26",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,7 +9,17 @@
     {
      "name": "arr",
      "type": "int[]",
-     "rawValue": "[3, 2]"
+     "rawValue": "[3, 3]"
+    }
+   ],
+   "expectedRaw": "1"
+  },
+  {
+   "inputs": [
+    {
+     "name": "arr",
+     "type": "int[]",
+     "rawValue": "[6, 2]"
     }
    ],
    "expectedRaw": "0"
@@ -19,10 +29,20 @@
     {
      "name": "arr",
      "type": "int[]",
-     "rawValue": "[-1, 0]"
+     "rawValue": "[10, 1, 2, 8]"
     }
    ],
    "expectedRaw": "1"
+  },
+  {
+   "inputs": [
+    {
+     "name": "arr",
+     "type": "int[]",
+     "rawValue": "[8, 10, 7, 4, 3]"
+    }
+   ],
+   "expectedRaw": "0"
   },
   {
    "inputs": [
@@ -39,30 +59,10 @@
     {
      "name": "arr",
      "type": "int[]",
-     "rawValue": "[1, 1]"
+     "rawValue": "[7, 2, 7, 2]"
     }
    ],
    "expectedRaw": "1"
-  },
-  {
-   "inputs": [
-    {
-     "name": "arr",
-     "type": "int[]",
-     "rawValue": "[]"
-    }
-   ],
-   "expectedRaw": "1"
-  },
-  {
-   "inputs": [
-    {
-     "name": "arr",
-     "type": "int[]",
-     "rawValue": "[2, 2, 2]"
-    }
-   ],
-   "expectedRaw": "4"
   }
  ]
 }

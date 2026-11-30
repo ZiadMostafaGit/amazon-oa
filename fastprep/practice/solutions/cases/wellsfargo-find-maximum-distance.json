@@ -1,7 +1,7 @@
 {
  "problemId": "wellsfargo-find-maximum-distance",
- "generatedAt": "2026-09-18T23:34:01",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:36:06",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,7 +9,7 @@
     {
      "name": "grid",
      "type": "String[]",
-     "rawValue": "[\". . . .\"]"
+     "rawValue": "[\"..BC\"]"
     }
    ],
    "expectedRaw": "0"
@@ -19,7 +19,27 @@
     {
      "name": "grid",
      "type": "String[]",
-     "rawValue": "[\" S . . *\", \". . * .\", \". . . E\", \". . * .\", \". . . E\"]"
+     "rawValue": "[\" S . . *\", \". . . .\", \"AC.A\", \". . . .\", \". . . E\"]"
+    }
+   ],
+   "expectedRaw": "3"
+  },
+  {
+   "inputs": [
+    {
+     "name": "grid",
+     "type": "String[]",
+     "rawValue": "[\"B\", \"A*CB.\"]"
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "grid",
+     "type": "String[]",
+     "rawValue": "[\"A\", \". . * .\", \"B*\", \" S . . *\", \". . . E\"]"
     }
    ],
    "expectedRaw": "1"
@@ -29,17 +49,7 @@
     {
      "name": "grid",
      "type": "String[]",
-     "rawValue": "[\". . * .\", \". . . .\", \" S . . *\", \". . . E\", \" S . . *\"]"
-    }
-   ],
-   "expectedRaw": "1"
-  },
-  {
-   "inputs": [
-    {
-     "name": "grid",
-     "type": "String[]",
-     "rawValue": "[\". . . E\", \". . . .\"]"
+     "rawValue": "[\"C*B\"]"
     }
    ],
    "expectedRaw": "0"
@@ -49,17 +59,7 @@
     {
      "name": "grid",
      "type": "String[]",
-     "rawValue": "[\". . * .\", \". . . .\"]"
-    }
-   ],
-   "expectedRaw": "0"
-  },
-  {
-   "inputs": [
-    {
-     "name": "grid",
-     "type": "String[]",
-     "rawValue": "[]"
+     "rawValue": "[\"CBB*C*\", \"CB\", \". . * .\"]"
     }
    ],
    "expectedRaw": "0"

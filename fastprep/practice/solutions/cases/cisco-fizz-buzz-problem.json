@@ -1,7 +1,7 @@
 {
  "problemId": "cisco-fizz-buzz-problem",
- "generatedAt": "2026-09-18T23:33:36",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:34",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,30 +9,10 @@
     {
      "name": "inputNum",
      "type": "int",
-     "rawValue": "6"
+     "rawValue": "9"
     }
    ],
-   "expectedRaw": "[\"1\", \"2\", \"Fizz\", \"4\", \"Buzz\", \"Fizz\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "inputNum",
-     "type": "int",
-     "rawValue": "0"
-    }
-   ],
-   "expectedRaw": "[]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "inputNum",
-     "type": "int",
-     "rawValue": "-2"
-    }
-   ],
-   "expectedRaw": "[]"
+   "expectedRaw": "[\"1\", \"2\", \"Fizz\", \"4\", \"Buzz\", \"Fizz\", \"7\", \"8\", \"Fizz\"]"
   },
   {
    "inputs": [
@@ -49,10 +29,10 @@
     {
      "name": "inputNum",
      "type": "int",
-     "rawValue": "-5"
+     "rawValue": "7"
     }
    ],
-   "expectedRaw": "[]"
+   "expectedRaw": "[\"1\", \"2\", \"Fizz\", \"4\", \"Buzz\", \"Fizz\", \"7\"]"
   },
   {
    "inputs": [
@@ -63,6 +43,26 @@
     }
    ],
    "expectedRaw": "[\"1\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "inputNum",
+     "type": "int",
+     "rawValue": "4"
+    }
+   ],
+   "expectedRaw": "[\"1\", \"2\", \"Fizz\", \"4\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "inputNum",
+     "type": "int",
+     "rawValue": "8"
+    }
+   ],
+   "expectedRaw": "[\"1\", \"2\", \"Fizz\", \"4\", \"Buzz\", \"Fizz\", \"7\", \"8\"]"
   }
  ]
 }

@@ -1,9 +1,39 @@
 {
  "problemId": "amazon-basic-calculator",
- "generatedAt": "2026-09-18T23:33:29",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:19",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 1,
  "cases": [
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"+0+31\""
+    }
+   ],
+   "expectedRaw": "31"
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"1+20+0\""
+    }
+   ],
+   "expectedRaw": "21"
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"11\""
+    }
+   ],
+   "expectedRaw": "11"
+  },
   {
    "inputs": [
     {
@@ -19,50 +49,20 @@
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"1 +1\""
+     "rawValue": "\"+1+300\""
     }
    ],
-   "expectedRaw": "2"
+   "expectedRaw": "301"
   },
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"1\""
+     "rawValue": "\"113\""
     }
    ],
-   "expectedRaw": "1"
-  },
-  {
-   "inputs": [
-    {
-     "name": "s",
-     "type": "String",
-     "rawValue": "\"1 + 11\""
-    }
-   ],
-   "expectedRaw": "12"
-  },
-  {
-   "inputs": [
-    {
-     "name": "s",
-     "type": "String",
-     "rawValue": "\"1 +  1\""
-    }
-   ],
-   "expectedRaw": "2"
-  },
-  {
-   "inputs": [
-    {
-     "name": "s",
-     "type": "String",
-     "rawValue": "\"1 ++ 1\""
-    }
-   ],
-   "expectedRaw": "2"
+   "expectedRaw": "113"
   }
  ]
 }

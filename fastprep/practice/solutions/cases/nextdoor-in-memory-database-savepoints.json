@@ -1,7 +1,7 @@
 {
  "problemId": "nextdoor-in-memory-database-savepoints",
- "generatedAt": "2026-09-18T23:33:51",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:53",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,30 +9,20 @@
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"BEGIN\", \"SET a 1\", \"COUNT\", \"COUNT\", \"GET a\"]"
+     "rawValue": "[\"BEGIN\", \"311d\", \"COUNT\", \"COUNT\", \"GET a\"]"
     }
    ],
-   "expectedRaw": "[\"OK\", \"OK\", \"0\", \"0\", \"1\"]"
+   "expectedRaw": "[\"OK\", \"0\", \"0\", \"NOT_FOUND\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"COUNT\", \"BEGIN\", \"SET a 1\", \"COMMIT\", \"COUNT\", \"GET a\", \"GET a\", \"COUNT\", \"GET a\"]"
+     "rawValue": "[\"BEGIN\", \"SET x outer\", \"ROLLBACK\", \"BEGIN\", \"COMMIT\", \"ae0a\", \"ROLLBACK\", \"GET x\", \"COMMIT\", \"GET x\"]"
     }
    ],
-   "expectedRaw": "[\"0\", \"OK\", \"OK\", \"OK\", \"1\", \"1\", \"1\", \"1\", \"1\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "operations",
-     "type": "String[]",
-     "rawValue": "[\"BEGIN\", \"SET a 1\", \"GET a\", \"COUNT\", \"COMMIT\", \"COUNT\", \"COUNT\", \"GET a\", \"BEGIN\"]"
-    }
-   ],
-   "expectedRaw": "[\"OK\", \"OK\", \"1\", \"0\", \"OK\", \"1\", \"1\", \"1\", \"OK\"]"
+   "expectedRaw": "[\"OK\", \"OK\", \"OK\", \"OK\", \"OK\", \"ERROR\", \"NOT_FOUND\", \"ERROR\", \"NOT_FOUND\"]"
   },
   {
    "inputs": [
@@ -49,20 +39,30 @@
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"GET x\", \"ROLLBACK\", \"COMMIT\", \"BEGIN\", \"GET x\", \"SET x inner\", \"SET x outer\", \"SET x inner\", \"GET x\"]"
+     "rawValue": "[\"GET a\", \"COUNT\", \"COUNT\", \"0Bc\", \"bbbc\", \"ac33\", \"2\"]"
     }
    ],
-   "expectedRaw": "[\"NOT_FOUND\", \"ERROR\", \"ERROR\", \"OK\", \"NOT_FOUND\", \"OK\", \"OK\", \"OK\", \"inner\"]"
+   "expectedRaw": "[\"NOT_FOUND\", \"0\", \"0\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"COUNT\", \"COMMIT\", \"COUNT\", \"GET a\", \"SET a 1\", \"SET a 1\", \"GET a\"]"
+     "rawValue": "[\"cd\"]"
     }
    ],
-   "expectedRaw": "[\"0\", \"ERROR\", \"0\", \"NOT_FOUND\", \"ERROR\", \"ERROR\", \"NOT_FOUND\"]"
+   "expectedRaw": "[]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[]",
+     "rawValue": "[\"1\", \"cat\"]"
+    }
+   ],
+   "expectedRaw": "[]"
   }
  ]
 }

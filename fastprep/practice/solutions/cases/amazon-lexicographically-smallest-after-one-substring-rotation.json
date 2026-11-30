@@ -1,7 +1,7 @@
 {
  "problemId": "amazon-lexicographically-smallest-after-one-substring-rotation",
- "generatedAt": "2026-11-10T15:26:05",
- "from": "reference solution, verified 2026-11-10T15:25:39",
+ "generatedAt": "2026-11-30T22:35:22",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,60 +9,60 @@
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"baaca\""
+     "rawValue": "\"eaedb\""
     }
    ],
-   "expectedRaw": "\"abaac\""
+   "expectedRaw": "\"aeedb\""
   },
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"bac\""
+     "rawValue": "\"b\""
     }
    ],
-   "expectedRaw": "\"abc\""
+   "expectedRaw": "\"b\""
   },
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"1\""
+     "rawValue": "\"becaea\""
     }
    ],
-   "expectedRaw": "\"1\""
+   "expectedRaw": "\"abecae\""
   },
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"cbaa\""
+     "rawValue": "\"bb\""
     }
    ],
-   "expectedRaw": "\"acba\""
+   "expectedRaw": "\"bb\""
   },
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"bacaa\""
+     "rawValue": "\"ccba\""
     }
    ],
-   "expectedRaw": "\"abaca\""
+   "expectedRaw": "\"accb\""
   },
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"bacca\""
+     "rawValue": "\"ebedaa\""
     }
    ],
-   "expectedRaw": "\"abacc\""
+   "expectedRaw": "\"aebeda\""
   }
  ]
 }

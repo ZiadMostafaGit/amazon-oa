@@ -1,7 +1,7 @@
 {
  "problemId": "tiktok-count-access-code-pairs",
- "generatedAt": "2026-09-18T23:33:59",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:36:03",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -24,72 +24,72 @@
     {
      "name": "fragments",
      "type": "int[]",
-     "rawValue": "[-2, 1, 4]"
+     "rawValue": "[21, 121, 4]"
+    },
+    {
+     "name": "accessCode",
+     "type": "int",
+     "rawValue": "14"
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "fragments",
+     "type": "int[]",
+     "rawValue": "[4, 2, 2, 2]"
+    },
+    {
+     "name": "accessCode",
+     "type": "int",
+     "rawValue": "17"
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "fragments",
+     "type": "int[]",
+     "rawValue": "[22, 14, 3, 14]"
+    },
+    {
+     "name": "accessCode",
+     "type": "int",
+     "rawValue": "21"
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "fragments",
+     "type": "int[]",
+     "rawValue": "[10, 1]"
+    },
+    {
+     "name": "accessCode",
+     "type": "int",
+     "rawValue": "7"
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "fragments",
+     "type": "int[]",
+     "rawValue": "[4, 13, 1, 11]"
     },
     {
      "name": "accessCode",
      "type": "int",
      "rawValue": "4"
-    }
-   ],
-   "expectedRaw": "0"
-  },
-  {
-   "inputs": [
-    {
-     "name": "fragments",
-     "type": "int[]",
-     "rawValue": "[10, 0, 21]"
-    },
-    {
-     "name": "accessCode",
-     "type": "int",
-     "rawValue": "12121"
-    }
-   ],
-   "expectedRaw": "0"
-  },
-  {
-   "inputs": [
-    {
-     "name": "fragments",
-     "type": "int[]",
-     "rawValue": "[212, 12, 12, 12]"
-    },
-    {
-     "name": "accessCode",
-     "type": "int",
-     "rawValue": "-1212"
-    }
-   ],
-   "expectedRaw": "0"
-  },
-  {
-   "inputs": [
-    {
-     "name": "fragments",
-     "type": "int[]",
-     "rawValue": "[1, 12, 12, 212]"
-    },
-    {
-     "name": "accessCode",
-     "type": "int",
-     "rawValue": "1212"
-    }
-   ],
-   "expectedRaw": "3"
-  },
-  {
-   "inputs": [
-    {
-     "name": "fragments",
-     "type": "int[]",
-     "rawValue": "[1, 12, 212, 12]"
-    },
-    {
-     "name": "accessCode",
-     "type": "int",
-     "rawValue": "-1212"
     }
    ],
    "expectedRaw": "0"

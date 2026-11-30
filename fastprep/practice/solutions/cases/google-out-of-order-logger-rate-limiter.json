@@ -1,20 +1,20 @@
 {
  "problemId": "google-out-of-order-logger-rate-limiter",
- "generatedAt": "2026-09-18T23:33:43",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:41",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 17,
  "cases": [
   {
    "inputs": [
     {
      "name": "timestamps",
      "type": "long[]",
-     "rawValue": "[5]"
+     "rawValue": "[7]"
     },
     {
      "name": "messages",
      "type": "String[]",
-     "rawValue": "[\"foo\", \"foo\", \"foo\"]"
+     "rawValue": "[\"a\"]"
     }
    ],
    "expectedRaw": "[true]"
@@ -24,75 +24,75 @@
     {
      "name": "timestamps",
      "type": "long[]",
-     "rawValue": "[15, 5, 10, 20, 10]"
+     "rawValue": "[3, 6]"
     },
     {
      "name": "messages",
      "type": "String[]",
-     "rawValue": "[\"foo\", \"foo\", \"foo\", \"foo\"]"
+     "rawValue": "[\"a\", \"foo\"]"
     }
    ],
-   "expectedRaw": "[true, true, false, false]"
+   "expectedRaw": "[true, true]"
   },
   {
    "inputs": [
     {
      "name": "timestamps",
      "type": "long[]",
-     "rawValue": "[10, 15, 20]"
+     "rawValue": "[4, 6, 5]"
     },
     {
      "name": "messages",
      "type": "String[]",
-     "rawValue": "[\"foo\", \"foo\"]"
+     "rawValue": "[\"a\", \"foo\", \"foo\"]"
     }
    ],
-   "expectedRaw": "[true, false]"
+   "expectedRaw": "[true, true, true]"
   },
   {
    "inputs": [
     {
      "name": "timestamps",
      "type": "long[]",
-     "rawValue": "[11, 20, 21, 30]"
+     "rawValue": "[20, 11, 12, 21, 30, 22]"
     },
     {
      "name": "messages",
      "type": "String[]",
-     "rawValue": "[\"a\", \"a\", \"a\", \"a\", \"a\"]"
+     "rawValue": "[\"a\", \"a\", \"a\", \"b\", \"a\", \"b\"]"
     }
    ],
-   "expectedRaw": "[true, false, true, false]"
+   "expectedRaw": "[true, true, false, true, true, false]"
   },
   {
    "inputs": [
     {
      "name": "timestamps",
      "type": "long[]",
-     "rawValue": "[20, 12, 21, 30, 22]"
+     "rawValue": "[10, 2, 5, 20]"
     },
     {
      "name": "messages",
      "type": "String[]",
-     "rawValue": "[\"a\", \"b\", \"a\", \"a\", \"a\", \"b\"]"
+     "rawValue": "[\"foo\", \"foo\", \"b\", \"foo\"]"
     }
    ],
-   "expectedRaw": "[true, true, false, true, false]"
+   "expectedRaw": "[true, true, true, true]"
   },
   {
    "inputs": [
     {
      "name": "timestamps",
      "type": "long[]",
-     "rawValue": "[23, 11, 12, 21, 30, 22]"
+     "rawValue": "[8, 11, 14, 5, 16]"
     },
     {
      "name": "messages",
      "type": "String[]",
-     "rawValue": "[\"a\", \"a\", \"a\", \"b\", \"b\"]"
+     "rawValue": "[\"a\", \"b\", \"foo\", \"a\", \"a\"]"
     }
    ],
-   "expectedRaw": "[true, true, false, true, false]"
+   "expectedRaw": "[true, true, true, true, false]"
   }
  ]
 }

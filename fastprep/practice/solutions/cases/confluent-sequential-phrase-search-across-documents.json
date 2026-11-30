@@ -1,80 +1,20 @@
 {
  "problemId": "confluent-sequential-phrase-search-across-documents",
- "generatedAt": "2026-11-10T17:22:21",
- "from": "reference solution, verified 2026-11-10T17:21:53",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:35",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 1,
  "cases": [
   {
    "inputs": [
     {
      "name": "documents",
      "type": "String[]",
-     "rawValue": "[\"alpha gamma beta\", \"alpha gamma beta\"]"
+     "rawValue": "[\"alpha gamma beta\", \"bedac\"]"
     },
     {
      "name": "phrase",
      "type": "String",
-     "rawValue": "\"alpha beta\""
-    }
-   ],
-   "expectedRaw": "[0, 1]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "documents",
-     "type": "String[]",
-     "rawValue": "[\"alpha\", \"alphabet\", \"alphabet\", \"alphabet\", \"beta\"]"
-    },
-    {
-     "name": "phrase",
-     "type": "String",
-     "rawValue": "\"alpha OR deta\""
-    }
-   ],
-   "expectedRaw": "[0]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "documents",
-     "type": "String[]",
-     "rawValue": "[\"careful distributed systems testing\", \"distributed systems need careful testing\", \"careful distributed systems testing\", \"distributed reliable systems\"]"
-    },
-    {
-     "name": "phrase",
-     "type": "String",
-     "rawValue": "\"distributed systems\""
-    }
-   ],
-   "expectedRaw": "[0, 1, 2, 3]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "documents",
-     "type": "String[]",
-     "rawValue": "[\"alpha\", \"beta\", \"beta\", \"alphabet\", \"alpha\"]"
-    },
-    {
-     "name": "phrase",
-     "type": "String",
-     "rawValue": "\"alpha OR delta\""
-    }
-   ],
-   "expectedRaw": "[0, 4]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "documents",
-     "type": "String[]",
-     "rawValue": "[\"distributed systems need careful testing\", \"distributed reliable systems\"]"
-    },
-    {
-     "name": "phrase",
-     "type": "String",
-     "rawValue": "\"distributed syystems\""
+     "rawValue": "\"bCABae\""
     }
    ],
    "expectedRaw": "[]"
@@ -84,15 +24,75 @@
     {
      "name": "documents",
      "type": "String[]",
-     "rawValue": "[\"alpha\", \"beta\"]"
+     "rawValue": "[\"ebeb\", \"a\"]"
     },
     {
      "name": "phrase",
      "type": "String",
-     "rawValue": "\"alpha OR dela\""
+     "rawValue": "\"c\""
     }
    ],
-   "expectedRaw": "[0]"
+   "expectedRaw": "[]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "documents",
+     "type": "String[]",
+     "rawValue": "[\"alphabet\", \"beta\", \"delta alpha\", \"alphabet\"]"
+    },
+    {
+     "name": "phrase",
+     "type": "String",
+     "rawValue": "\"BcACa\""
+    }
+   ],
+   "expectedRaw": "[]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "documents",
+     "type": "String[]",
+     "rawValue": "[\"ebedaa\", \"b\", \"bbd\", \"be\", \"dbc\", \"c\", \"ae\"]"
+    },
+    {
+     "name": "phrase",
+     "type": "String",
+     "rawValue": "\"aaA\""
+    }
+   ],
+   "expectedRaw": "[]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "documents",
+     "type": "String[]",
+     "rawValue": "[\"dd\", \"ce\"]"
+    },
+    {
+     "name": "phrase",
+     "type": "String",
+     "rawValue": "\"c\""
+    }
+   ],
+   "expectedRaw": "[]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "documents",
+     "type": "String[]",
+     "rawValue": "[\"alpha betaa gamma\", \"beta alpha gamma\"]"
+    },
+    {
+     "name": "phrase",
+     "type": "String",
+     "rawValue": "\"beta alpha gamma\""
+    }
+   ],
+   "expectedRaw": "[1]"
   }
  ]
 }

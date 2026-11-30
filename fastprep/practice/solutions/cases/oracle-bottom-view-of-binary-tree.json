@@ -1,0 +1,68 @@
+{
+ "problemId": "oracle-bottom-view-of-binary-tree",
+ "generatedAt": "2026-11-30T22:35:55",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 0,
+ "cases": [
+  {
+   "inputs": [
+    {
+     "name": "root",
+     "type": "TreeNode",
+     "rawValue": "[]"
+    }
+   ],
+   "expectedRaw": "[]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "root",
+     "type": "TreeNode",
+     "rawValue": "[3, 8, 10, 3]"
+    }
+   ],
+   "expectedRaw": "[3, 8, 3, 10]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "root",
+     "type": "TreeNode",
+     "rawValue": "[7, null, null, 1, null]"
+    }
+   ],
+   "expectedRaw": "[7]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "root",
+     "type": "TreeNode",
+     "rawValue": "[8, 1, 3, 10, 3, 4]"
+    }
+   ],
+   "expectedRaw": "[10, 1, 4, 3]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "root",
+     "type": "TreeNode",
+     "rawValue": "[2]"
+    }
+   ],
+   "expectedRaw": "[2]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "root",
+     "type": "TreeNode",
+     "rawValue": "[3]"
+    }
+   ],
+   "expectedRaw": "[3]"
+  }
+ ]
+}

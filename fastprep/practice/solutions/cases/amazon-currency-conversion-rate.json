@@ -1,50 +1,80 @@
 {
  "problemId": "amazon-currency-conversion-rate",
- "generatedAt": "2026-11-30T01:14:48",
- "from": "reference solution, verified 2026-11-30T01:14:03",
- "rejected": 18,
+ "generatedAt": "2026-11-30T22:35:20",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 41,
  "cases": [
   {
    "inputs": [
     {
      "name": "rates",
      "type": "String[][]",
-     "rawValue": "[[\"USD\", \"JPY\", \"110\"], [\"USD\", \"AUD\", \"1.45\"], [\"JPY\", \"GBP\", \"0.0070\"], [\"USD\", \"AUD\", \"1.45\"], [\"USD\", \"AUD\", \"1.45\"]]"
+     "rawValue": "[[\"USD\", \"AUD\", \"1.45\"], [\"JPY\", \"GBP\", \"0.0070\"], [\"USD\", \"JPY\", \"110\"], [\"USD\", \"AUD\", \"1.45\"]]"
     },
     {
      "name": "query",
      "type": "String[]",
-     "rawValue": "[\"GBP\", \"AUD\"]"
+     "rawValue": "[\"BA\", \"JPY\"]"
     }
    ],
-   "expectedRaw": "\"1.88\""
+   "expectedRaw": "\"-1.00\""
   },
   {
    "inputs": [
     {
      "name": "rates",
      "type": "String[][]",
-     "rawValue": "[[\"USD\", \"JPY\", \"110\"], [\"USD\", \"AUD\", \"1.45\"]]"
+     "rawValue": "[[\"JPY\", \"GBP\", \"0.0070\"], [\"USD\", \"JPY\", \"110\"], [\"USD\", \"AUD\", \"1.45\"], [\"JPY\", \"GBP\", \"0.0070\"]]"
     },
     {
      "name": "query",
      "type": "String[]",
-     "rawValue": "[\"JPY\", \"AUD\"]"
+     "rawValue": "[\"CBBC\", \"JPY\"]"
     }
    ],
-   "expectedRaw": "\"0.01\""
+   "expectedRaw": "\"-1.00\""
   },
   {
    "inputs": [
     {
      "name": "rates",
      "type": "String[][]",
-     "rawValue": "[[\"USD\", \"JPY\", \"110\"], [\"USD\", \"AUD\", \"1.45\"]]"
+     "rawValue": "[[\"USD\", \"JPY\", \"110\"], [\"USD\", \"AUD\", \"1.45\"], [\"USD\", \"0C\", \"1.45\"], [\"JPY\", \"GBP\", \"0.0070\"]]"
     },
     {
      "name": "query",
      "type": "String[]",
-     "rawValue": "[\"AUD\", \"AUD\"]"
+     "rawValue": "[\"CAABC\", \"BBCB\"]"
+    }
+   ],
+   "expectedRaw": "\"-1.00\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "rates",
+     "type": "String[][]",
+     "rawValue": "[[\"USD\", \"AUD\", \"1.45\"], [\"USD\", \"JPY\", \"110\"], [\"JPY\", \"GBP\", \"0.0070\"]]"
+    },
+    {
+     "name": "query",
+     "type": "String[]",
+     "rawValue": "[\"BC\", \"CCBCAC\"]"
+    }
+   ],
+   "expectedRaw": "\"-1.00\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "rates",
+     "type": "String[][]",
+     "rawValue": "[[\"JPY\", \"GBP\", \"0.0070\"], [\"USD\", \"AUD\", \"1.45\"], [\"JPY\", \"GBP\", \"0.0070\"]]"
+    },
+    {
+     "name": "query",
+     "type": "String[]",
+     "rawValue": "[\"JPY\", \"JPY\"]"
     }
    ],
    "expectedRaw": "\"1.00\""
@@ -54,7 +84,7 @@
     {
      "name": "rates",
      "type": "String[][]",
-     "rawValue": "[[\"USD\", \"AUD\", \"1.45\"], [\"JPY\", \"GBP\", \"0.0070\"], [\"USD\", \"JPY\", \"110\"]]"
+     "rawValue": "[[\"USD\", \"JPY\", \"110\"], [\"JPY\", \"GBP\", \"0.0070\"]]"
     },
     {
      "name": "query",
@@ -62,37 +92,7 @@
      "rawValue": "[\"AUD\", \"GBP\"]"
     }
    ],
-   "expectedRaw": "\"0.53\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "rates",
-     "type": "String[][]",
-     "rawValue": "[[\"USD\", \"JPY\", \"110\"], [\"USD\", \"JPY\", \"110\"], [\"USD\", \"AUD\", \"1.45\"], [\"JPY\", \"GBP\", \"0.0070\"]]"
-    },
-    {
-     "name": "query",
-     "type": "String[]",
-     "rawValue": "[\"GBP\", \"AUD\"]"
-    }
-   ],
-   "expectedRaw": "\"1.88\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "rates",
-     "type": "String[][]",
-     "rawValue": "[[\"USD\", \"JPY\", \"110\"], [\"JPY\", \"GBP\", \"0.0070\"], [\"JPY\", \"GBP\", \"0.0070\"], [\"USD\", \"JPY\", \"110\"]]"
-    },
-    {
-     "name": "query",
-     "type": "String[]",
-     "rawValue": "[\"AUD\", \"AUD\"]"
-    }
-   ],
-   "expectedRaw": "\"1.00\""
+   "expectedRaw": "\"-1.00\""
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
  "problemId": "agoda-longest-all-present-streak",
- "generatedAt": "2026-09-18T23:33:28",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:18",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,27 +9,7 @@
     {
      "name": "attendance",
      "type": "String[]",
-     "rawValue": "[\"YNY\"]"
-    }
-   ],
-   "expectedRaw": "0"
-  },
-  {
-   "inputs": [
-    {
-     "name": "attendance",
-     "type": "String[]",
-     "rawValue": "[\"NN\", \"YN\", \"NN\", \"NN\"]"
-    }
-   ],
-   "expectedRaw": "0"
-  },
-  {
-   "inputs": [
-    {
-     "name": "attendance",
-     "type": "String[]",
-     "rawValue": "[\"YYY\", \"YNY\", \"YYY\"]"
+     "rawValue": "[\"CCCA\"]"
     }
    ],
    "expectedRaw": "1"
@@ -39,7 +19,7 @@
     {
      "name": "attendance",
      "type": "String[]",
-     "rawValue": "[\"a\"]"
+     "rawValue": "[\"NN\", \"NY\", \"ABCA\", \"NY\"]"
     }
    ],
    "expectedRaw": "1"
@@ -49,7 +29,17 @@
     {
      "name": "attendance",
      "type": "String[]",
-     "rawValue": "[\"YYY\", \"YNY\", \"YYY\", \"YYY\"]"
+     "rawValue": "[\"NN\", \"NN\", \"NN\"]"
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "attendance",
+     "type": "String[]",
+     "rawValue": "[\"YYY\", \"YYY\"]"
     }
    ],
    "expectedRaw": "2"
@@ -59,10 +49,20 @@
     {
      "name": "attendance",
      "type": "String[]",
-     "rawValue": "[\"YYY\", \"YYY\", \"YYY\", \"YNY\", \"YNY\", \"YYY\"]"
+     "rawValue": "[\"B\", \"AC\", \"AA\"]"
     }
    ],
    "expectedRaw": "3"
+  },
+  {
+   "inputs": [
+    {
+     "name": "attendance",
+     "type": "String[]",
+     "rawValue": "[\"A\", \"AB\", \"NN\"]"
+    }
+   ],
+   "expectedRaw": "2"
   }
  ]
 }

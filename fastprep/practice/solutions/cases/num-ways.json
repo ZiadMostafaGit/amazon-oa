@@ -1,50 +1,20 @@
 {
  "problemId": "num-ways",
- "generatedAt": "2026-09-18T23:33:51",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 1,
+ "generatedAt": "2026-11-30T22:35:53",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 7,
  "cases": [
   {
    "inputs": [
     {
      "name": "words",
      "type": "String[]",
-     "rawValue": "[\"vldoh\", \"vldoh\"]"
+     "rawValue": "[\"cdac\", \"vldoh\"]"
     },
     {
      "name": "target",
      "type": "String",
-     "rawValue": "\"vldoh\""
-    }
-   ],
-   "expectedRaw": "32"
-  },
-  {
-   "inputs": [
-    {
-     "name": "words",
-     "type": "String[]",
-     "rawValue": "[\"valya\", \"lyglb\"]"
-    },
-    {
-     "name": "target",
-     "type": "String",
-     "rawValue": "\"val\""
-    }
-   ],
-   "expectedRaw": "2"
-  },
-  {
-   "inputs": [
-    {
-     "name": "words",
-     "type": "String[]",
-     "rawValue": "[\"ab\", \"0\"]"
-    },
-    {
-     "name": "target",
-     "type": "String",
-     "rawValue": "\"dog\""
+     "rawValue": "\"bbdbec\""
     }
    ],
    "expectedRaw": "0"
@@ -54,42 +24,72 @@
     {
      "name": "words",
      "type": "String[]",
-     "rawValue": "[\"lyglb\", \"valya\", \"lyglb\", \"vldoh\"]"
+     "rawValue": "[\"aec\", \"adc\", \"aec\", \"efg\"]"
     },
     {
      "name": "target",
      "type": "String",
-     "rawValue": "\"lyglb\""
+     "rawValue": "\"adc\""
     }
    ],
-   "expectedRaw": "32"
+   "expectedRaw": "9"
   },
   {
    "inputs": [
     {
      "name": "words",
      "type": "String[]",
-     "rawValue": "[\"valya\", \"lyglb\", \"vldoh\", \"valya\"]"
+     "rawValue": "[\"adc\", \"aec\", \"efg\", \"adc\"]"
     },
     {
      "name": "target",
      "type": "String",
-     "rawValue": "\"vldoh\""
+     "rawValue": "\"adc\""
     }
    ],
-   "expectedRaw": "3"
+   "expectedRaw": "18"
   },
   {
    "inputs": [
     {
      "name": "words",
      "type": "String[]",
-     "rawValue": "[]"
+     "rawValue": "[\"vldoh\"]"
     },
     {
      "name": "target",
      "type": "String",
-     "rawValue": "\"blue\""
+     "rawValue": "\"aecaea\""
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "words",
+     "type": "String[]",
+     "rawValue": "[\"adc\", \"aec\", \"adc\"]"
+    },
+    {
+     "name": "target",
+     "type": "String",
+     "rawValue": "\"aec\""
+    }
+   ],
+   "expectedRaw": "9"
+  },
+  {
+   "inputs": [
+    {
+     "name": "words",
+     "type": "String[]",
+     "rawValue": "[\"valya\", \"lyglb\", \"vldoh\"]"
+    },
+    {
+     "name": "target",
+     "type": "String",
+     "rawValue": "\"edba\""
     }
    ],
    "expectedRaw": "0"

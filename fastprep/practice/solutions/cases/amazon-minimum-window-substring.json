@@ -1,7 +1,7 @@
 {
  "problemId": "amazon-minimum-window-substring",
- "generatedAt": "2026-11-30T01:14:50",
- "from": "reference solution, verified 2026-11-30T01:14:03",
+ "generatedAt": "2026-11-30T22:35:24",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,7 +9,7 @@
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"ADOBBECODEBANC\""
+     "rawValue": "\"BAB\""
     },
     {
      "name": "t",
@@ -17,67 +17,7 @@
      "rawValue": "\"BC\""
     }
    ],
-   "expectedRaw": "\"BEC\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "s",
-     "type": "String",
-     "rawValue": "\"ADOBECODEBANNC\""
-    },
-    {
-     "name": "t",
-     "type": "String",
-     "rawValue": "\"ABCC\""
-    }
-   ],
-   "expectedRaw": "\"CODEBANNC\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "s",
-     "type": "String",
-     "rawValue": "\"10\""
-    },
-    {
-     "name": "t",
-     "type": "String",
-     "rawValue": "\"blue\""
-    }
-   ],
    "expectedRaw": "\"\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "s",
-     "type": "String",
-     "rawValue": "\"ADOBECODEBBANC\""
-    },
-    {
-     "name": "t",
-     "type": "String",
-     "rawValue": "\"AB\""
-    }
-   ],
-   "expectedRaw": "\"BA\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "s",
-     "type": "String",
-     "rawValue": "\"ADOBECOODEBANC\""
-    },
-    {
-     "name": "t",
-     "type": "String",
-     "rawValue": "\"AB\""
-    }
-   ],
-   "expectedRaw": "\"BA\""
   },
   {
    "inputs": [
@@ -93,6 +33,66 @@
     }
    ],
    "expectedRaw": "\"BA\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"ADOECODEBANC\""
+    },
+    {
+     "name": "t",
+     "type": "String",
+     "rawValue": "\"ABC\""
+    }
+   ],
+   "expectedRaw": "\"BANC\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"ADOOBECODEBANC\""
+    },
+    {
+     "name": "t",
+     "type": "String",
+     "rawValue": "\"ABC\""
+    }
+   ],
+   "expectedRaw": "\"BANC\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"A\""
+    },
+    {
+     "name": "t",
+     "type": "String",
+     "rawValue": "\"CB\""
+    }
+   ],
+   "expectedRaw": "\"\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"CAAB\""
+    },
+    {
+     "name": "t",
+     "type": "String",
+     "rawValue": "\"B\""
+    }
+   ],
+   "expectedRaw": "\"B\""
   }
  ]
 }

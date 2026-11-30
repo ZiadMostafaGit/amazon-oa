@@ -1,0 +1,98 @@
+{
+ "problemId": "google-minimum-swaps-to-sort-ternary-array-after-updates",
+ "generatedAt": "2026-11-30T22:35:41",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 52,
+ "cases": [
+  {
+   "inputs": [
+    {
+     "name": "nums",
+     "type": "int[]",
+     "rawValue": "[3, 2]"
+    },
+    {
+     "name": "queries",
+     "type": "int[][]",
+     "rawValue": "[[2, 2], [2, 2]]"
+    }
+   ],
+   "expectedRaw": "[1, 1]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "nums",
+     "type": "int[]",
+     "rawValue": "[2, 3, 1]"
+    },
+    {
+     "name": "queries",
+     "type": "int[][]",
+     "rawValue": "[[2, 2], [2, 2]]"
+    }
+   ],
+   "expectedRaw": "[1, 1]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "nums",
+     "type": "int[]",
+     "rawValue": "[2, 3, 1]"
+    },
+    {
+     "name": "queries",
+     "type": "int[][]",
+     "rawValue": "[[1, 3], [1, 3]]"
+    }
+   ],
+   "expectedRaw": "[1, 1]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "nums",
+     "type": "int[]",
+     "rawValue": "[3, 1, 2]"
+    },
+    {
+     "name": "queries",
+     "type": "int[][]",
+     "rawValue": "[[1, 3], [2, 2]]"
+    }
+   ],
+   "expectedRaw": "[2, 1]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "nums",
+     "type": "int[]",
+     "rawValue": "[3, 3, 2, 1, 3, 2, 1]"
+    },
+    {
+     "name": "queries",
+     "type": "int[][]",
+     "rawValue": "[[6, 2], [1, 1]]"
+    }
+   ],
+   "expectedRaw": "[3, 3]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "nums",
+     "type": "int[]",
+     "rawValue": "[1, 1, 2]"
+    },
+    {
+     "name": "queries",
+     "type": "int[][]",
+     "rawValue": "[[1, 3]]"
+    }
+   ],
+   "expectedRaw": "[2]"
+  }
+ ]
+}

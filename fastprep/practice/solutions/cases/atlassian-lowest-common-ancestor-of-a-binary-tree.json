@@ -1,8 +1,8 @@
 {
  "problemId": "atlassian-lowest-common-ancestor-of-a-binary-tree",
- "generatedAt": "2026-09-18T23:33:34",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 1,
+ "generatedAt": "2026-11-30T22:35:28",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 0,
  "cases": [
   {
    "inputs": [
@@ -14,12 +14,92 @@
     {
      "name": "p",
      "type": "int",
-     "rawValue": "6"
+     "rawValue": "3"
     },
     {
      "name": "q",
      "type": "int",
-     "rawValue": "1"
+     "rawValue": "6"
+    }
+   ],
+   "expectedRaw": "3"
+  },
+  {
+   "inputs": [
+    {
+     "name": "root",
+     "type": "TreeNode",
+     "rawValue": "[3, 5, 1, 6, 2, 0, 8, null, null, 7, 4]"
+    },
+    {
+     "name": "p",
+     "type": "int",
+     "rawValue": "7"
+    },
+    {
+     "name": "q",
+     "type": "int",
+     "rawValue": "4"
+    }
+   ],
+   "expectedRaw": "2"
+  },
+  {
+   "inputs": [
+    {
+     "name": "root",
+     "type": "TreeNode",
+     "rawValue": "[3, 5, 1, 6, 2, 0, 8, null, null, 7, 4]"
+    },
+    {
+     "name": "p",
+     "type": "int",
+     "rawValue": "5"
+    },
+    {
+     "name": "q",
+     "type": "int",
+     "rawValue": "10"
+    }
+   ],
+   "expectedRaw": "3"
+  },
+  {
+   "inputs": [
+    {
+     "name": "root",
+     "type": "TreeNode",
+     "rawValue": "[6, null]"
+    },
+    {
+     "name": "p",
+     "type": "int",
+     "rawValue": "2"
+    },
+    {
+     "name": "q",
+     "type": "int",
+     "rawValue": "7"
+    }
+   ],
+   "expectedRaw": "6"
+  },
+  {
+   "inputs": [
+    {
+     "name": "root",
+     "type": "TreeNode",
+     "rawValue": "[3, 5, 1, 6, 2, 0, 8, null, null, 7, 4]"
+    },
+    {
+     "name": "p",
+     "type": "int",
+     "rawValue": "5"
+    },
+    {
+     "name": "q",
+     "type": "int",
+     "rawValue": "8"
     }
    ],
    "expectedRaw": "3"
@@ -39,90 +119,10 @@
     {
      "name": "q",
      "type": "int",
-     "rawValue": "0"
+     "rawValue": "5"
     }
    ],
-   "expectedRaw": "3"
-  },
-  {
-   "inputs": [
-    {
-     "name": "root",
-     "type": "TreeNode",
-     "rawValue": "[3, 5, 1, 6, 2, 0, 8, null, null, 7, 4]"
-    },
-    {
-     "name": "p",
-     "type": "int",
-     "rawValue": "0"
-    },
-    {
-     "name": "q",
-     "type": "int",
-     "rawValue": "4"
-    }
-   ],
-   "expectedRaw": "3"
-  },
-  {
-   "inputs": [
-    {
-     "name": "root",
-     "type": "TreeNode",
-     "rawValue": "[3, 5, 1, 6, 2, 0, 8, null, null, 7, 4]"
-    },
-    {
-     "name": "p",
-     "type": "int",
-     "rawValue": "0"
-    },
-    {
-     "name": "q",
-     "type": "int",
-     "rawValue": "1"
-    }
-   ],
-   "expectedRaw": "1"
-  },
-  {
-   "inputs": [
-    {
-     "name": "root",
-     "type": "TreeNode",
-     "rawValue": "[3, 5, 1, 6, 2, 0, 8, null, null, 7, 4]"
-    },
-    {
-     "name": "p",
-     "type": "int",
-     "rawValue": "3"
-    },
-    {
-     "name": "q",
-     "type": "int",
-     "rawValue": "4"
-    }
-   ],
-   "expectedRaw": "3"
-  },
-  {
-   "inputs": [
-    {
-     "name": "root",
-     "type": "TreeNode",
-     "rawValue": "[3, 5, 1, 6, 2, 0, 8, null, null, 7, 4]"
-    },
-    {
-     "name": "p",
-     "type": "int",
-     "rawValue": "-5"
-    },
-    {
-     "name": "q",
-     "type": "int",
-     "rawValue": "1"
-    }
-   ],
-   "expectedRaw": "3"
+   "expectedRaw": "5"
   }
  ]
 }

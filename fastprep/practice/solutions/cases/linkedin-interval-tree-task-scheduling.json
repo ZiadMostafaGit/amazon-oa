@@ -1,68 +1,68 @@
 {
  "problemId": "linkedin-interval-tree-task-scheduling",
- "generatedAt": "2026-09-18T23:33:48",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 2,
+ "generatedAt": "2026-11-30T22:35:49",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 31,
  "cases": [
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"BOOK overlap 9 12\", \"CONFLICTS 9 12\", \"BOOK lunch 12 13\"]"
+     "rawValue": "[\"BOOK night 20 30\", \"BOOK touch_left 10 20\"]"
     }
    ],
-   "expectedRaw": "[\"true\", \"overlap\", \"true\"]"
+   "expectedRaw": "[\"true\", \"true\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"BOOK only 40 60\", \"CONFLICTS 0 100\"]"
+     "rawValue": "[\"CONFLICTS 9 12\", \"CONFLICTS 11 13\", \"BOOK overlap 9 12\", \"BOOK focus 9 10\", \"BOOK standup 10 11\"]"
     }
    ],
-   "expectedRaw": "[\"true\", \"only\"]"
+   "expectedRaw": "[\"\", \"\", \"true\", \"false\", \"false\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"CONFLICTS 9 12\", \"CONFLICTS 11 13\", \"BOOK lunch 12 13\", \"BOOK overlap 9 12\", \"BOOK standup 10 11\", \"BOOK focus 9 10\", \"BOOK overlap 9 12\"]"
+     "rawValue": "[\"BOOK focus 9 10\", \"BOOK standup 10 11\", \"BOOK overlap 9 12\", \"BOOK overlap 9 12\", \"CONFLICTS 9 12\", \"BOOK lunch 12 13\"]"
     }
    ],
-   "expectedRaw": "[\"\", \"\", \"true\", \"true\", \"false\", \"false\", \"false\"]"
+   "expectedRaw": "[\"true\", \"true\", \"false\", \"false\", \"focus,standup\", \"true\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"BOOK focus 9 10\", \"BOOK standup 10 11\", \"BOOK overlap 9 12\", \"BOOK lunch 12 13\"]"
+     "rawValue": "[\"BOOK focus 9 10\", \"BOOK standup 10 11\", \"BOOK overlap 9 12\", \"CONFLICTS 9 12\", \"BOOK lunch 12 13\"]"
     }
    ],
-   "expectedRaw": "[\"true\", \"true\", \"false\", \"true\"]"
+   "expectedRaw": "[\"true\", \"true\", \"false\", \"focus,standup\", \"true\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"BOOK standup 10 11\", \"CONFLICTS 11 13\", \"CONFLICTS 9 12\", \"BOOK focus 9 10\", \"BOOK lunch 12 13\"]"
+     "rawValue": "[\"BOOK duplicate_start 20 21\", \"BOOK touch_right 30 40\", \"COONFLICTS 19 31\", \"BOOK touch_left 10 20\", \"BOOK night 20 30\"]"
     }
    ],
-   "expectedRaw": "[\"true\", \"\", \"standup\", \"true\", \"true\"]"
+   "expectedRaw": "[\"true\", \"true\", \"duplicate_start,touch_right\", \"true\", \"false\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"BOOK duplicate_start 20 21\", \"CONFLICTS 19 31\", \"BOOK touch_right 30 40\", \"BOOK night 20 30\", \"BOOK touch_left 10 20\"]"
+     "rawValue": "[\"CONFLICTS 0 100\", \"BOOK only 40 60\", \"COONFLCTS 0 40\", \"CONFLICTS 40 41\"]"
     }
    ],
-   "expectedRaw": "[\"true\", \"duplicate_start\", \"true\", \"false\", \"true\"]"
+   "expectedRaw": "[\"\", \"true\", \"\", \"only\"]"
   }
  ]
 }

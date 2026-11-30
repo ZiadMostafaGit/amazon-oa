@@ -1,7 +1,7 @@
 {
  "problemId": "bytedance-minimize-expression-value-with-parentheses",
- "generatedAt": "2026-09-18T23:33:35",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:32",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 4,
  "cases": [
   {
@@ -9,10 +9,10 @@
     {
      "name": "expr",
      "type": "String",
-     "rawValue": "\"2447+38\""
+     "rawValue": "\"+0+31\""
     }
    ],
-   "expectedRaw": "970"
+   "expectedRaw": "null"
   },
   {
    "inputs": [
@@ -29,40 +29,40 @@
     {
      "name": "expr",
      "type": "String",
-     "rawValue": "\"12+344\""
+     "rawValue": "\"1+302\""
     }
    ],
-   "expectedRaw": "144"
+   "expectedRaw": "8"
   },
   {
    "inputs": [
     {
      "name": "expr",
      "type": "String",
-     "rawValue": "\"12+3\""
+     "rawValue": "\"12+4\""
     }
    ],
-   "expectedRaw": "5"
+   "expectedRaw": "6"
   },
   {
    "inputs": [
     {
      "name": "expr",
      "type": "String",
-     "rawValue": "\"27+38\""
+     "rawValue": "\"0321+\""
     }
    ],
-   "expectedRaw": "65"
+   "expectedRaw": "null"
   },
   {
    "inputs": [
     {
      "name": "expr",
      "type": "String",
-     "rawValue": "\"122+34\""
+     "rawValue": "\"+\""
     }
    ],
-   "expectedRaw": "56"
+   "expectedRaw": "null"
   }
  ]
 }

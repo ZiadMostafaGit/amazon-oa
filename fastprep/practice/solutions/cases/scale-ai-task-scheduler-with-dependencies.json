@@ -1,15 +1,15 @@
 {
  "problemId": "scale-ai-task-scheduler-with-dependencies",
- "generatedAt": "2026-09-18T23:33:56",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:59",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 1,
  "cases": [
   {
    "inputs": [
     {
      "name": "operations",
      "type": "List<List<String>>",
-     "rawValue": "[[\"ADD\", \"C\", \"1\", \"A\", \"B\"], [\"CONSUME\"], [\"CONSUME\"]]"
+     "rawValue": "[[\"ADD\", \"A\", \"1\", \"A\", \"B\"], [\"CONSUME\"], [\"CONSUME\"]]"
     }
    ],
    "expectedRaw": "[\"NONE\", \"NONE\"]"
@@ -19,7 +19,7 @@
     {
      "name": "operations",
      "type": "List<List<String>>",
-     "rawValue": "[[\"ADD\", \"A\", \"3\", \"B\"], [\"CONSUME\"], [\"3\", \"1\", \"C\", \"1\"], [\"CONSUME\"], [\"CONSUME\"]]"
+     "rawValue": "[[\"3\", \"9\", \"B\", \"10\"], [\"B\", \"3\", \"C\", \"ADD\"], [\"9\"], [\"3\", \"UPDATE\"], [\"UPDATE\", \"ADD\"]]"
     }
    ],
    "expectedRaw": "[\"NONE\", \"NONE\", \"NONE\", \"NONE\"]"
@@ -29,40 +29,40 @@
     {
      "name": "operations",
      "type": "List<List<String>>",
-     "rawValue": "[[\"CONSUME\"], [\"CONSUME\"], [\"CONSUME\"]]"
+     "rawValue": "[[\"CONSUME\", \"B\", \"2\"], [\"CONSUME\"], [\"CONSUME\"], [\"ADD\", \"A\", \"5\"], [\"A\"]]"
     }
    ],
-   "expectedRaw": "[\"NONE\", \"NONE\", \"NONE\"]"
+   "expectedRaw": "[\"NONE\", \"NONE\", \"NONE\", \"A\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "List<List<String>>",
-     "rawValue": "[[\"ADD\", \"C\", \"9\"], [\"CONSUME\"], [\"ADD\", \"A\", \"9\"], [\"ADD\", \"B\", \"10\"], [\"CONSUME\"], [\"CONSUME\"], [\"CONSUME\"]]"
+     "rawValue": "[[\"ADD\", \"B\", \"2\"], [\"ADD\", \"C\", \"1\", \"2\", \"B\"], [\"9\", \"CONSUME\"], [\"CONSUME\"], [\"CONSUME\"]]"
     }
    ],
-   "expectedRaw": "[\"C\", \"A\", \"B\", \"NONE\"]"
+   "expectedRaw": "[\"B\", \"NONE\", \"NONE\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "List<List<String>>",
-     "rawValue": "[[\"ADD\", \"A\", \"5\"], [\"B\", \"B\"], [\"CONSUME\"]]"
+     "rawValue": "[[\"ADD\", \"B\", \"3\"], [\"CONSUME\"], [\"CONSUME\"], [\"CONSUME\"]]"
     }
    ],
-   "expectedRaw": "[\"A\", \"NONE\"]"
+   "expectedRaw": "[\"B\", \"NONE\", \"NONE\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "List<List<String>>",
-     "rawValue": "[[\"A\", \"ADD\", \"A\", \"10\"], [\"ADD\", \"B\", \"5\", \"A\"], [\"UPDATE\", \"B\", \"1\"], [\"CONSUME\"], [\"CONSUME\"]]"
+     "rawValue": "[[\"ADD\", \"B\", \"2\"], [\"CONSUME\"], [\"UPDATE\", \"B\", \"10\"], [\"CONSUME\"], [\"CONSUME\"]]"
     }
    ],
-   "expectedRaw": "[\"NONE\", \"NONE\", \"NONE\"]"
+   "expectedRaw": "[\"B\", \"NONE\", \"NONE\"]"
   }
  ]
 }

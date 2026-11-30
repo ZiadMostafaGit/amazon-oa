@@ -1,25 +1,15 @@
 {
  "problemId": "mt-cave",
- "generatedAt": "2026-11-06T15:18:35",
- "from": "reference solution, verified 2026-11-06T15:17:56",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:53",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 4,
  "cases": [
   {
    "inputs": [
     {
      "name": "A",
      "type": "String[]",
-     "rawValue": "[\"....\"]"
-    }
-   ],
-   "expectedRaw": "4"
-  },
-  {
-   "inputs": [
-    {
-     "name": "A",
-     "type": "String[]",
-     "rawValue": "[\"......\", \".XXXX.\", \".XXXX.\", \".XXXX.\", \"...X.X\"]"
+     "rawValue": "[\"BC.B\"]"
     }
    ],
    "expectedRaw": "-1"
@@ -29,7 +19,7 @@
     {
      "name": "A",
      "type": "String[]",
-     "rawValue": "[\"abc\"]"
+     "rawValue": "[\"CAA.C\", \"ACA.\"]"
     }
    ],
    "expectedRaw": "-1"
@@ -39,17 +29,7 @@
     {
      "name": "A",
      "type": "String[]",
-     "rawValue": "[\"...X\", \"....\", \"..X.\", \"X...\", \"..X.\"]"
-    }
-   ],
-   "expectedRaw": "12"
-  },
-  {
-   "inputs": [
-    {
-     "name": "A",
-     "type": "String[]",
-     "rawValue": "[\".X...\"]"
+     "rawValue": "[\".\", \"B.ACB\", \"B.\", \"BBAAA\", \"..\"]"
     }
    ],
    "expectedRaw": "-1"
@@ -59,7 +39,27 @@
     {
      "name": "A",
      "type": "String[]",
-     "rawValue": "[\".X...\", \"...X.\", \"...X.\"]"
+     "rawValue": "[\"ABCA.C\", \".B\", \"AB.C.BC\", \".ABB.A\"]"
+    }
+   ],
+   "expectedRaw": "-1"
+  },
+  {
+   "inputs": [
+    {
+     "name": "A",
+     "type": "String[]",
+     "rawValue": "[\"BB\"]"
+    }
+   ],
+   "expectedRaw": "-1"
+  },
+  {
+   "inputs": [
+    {
+     "name": "A",
+     "type": "String[]",
+     "rawValue": "[\"AACAAA\", \"CBA\", \"BC..\"]"
     }
    ],
    "expectedRaw": "-1"

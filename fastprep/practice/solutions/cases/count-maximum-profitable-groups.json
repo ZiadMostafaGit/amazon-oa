@@ -1,7 +1,7 @@
 {
  "problemId": "count-maximum-profitable-groups",
- "generatedAt": "2026-09-18T23:33:37",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:35",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,7 +9,7 @@
     {
      "name": "stockPrice",
      "type": "int[]",
-     "rawValue": "[3]"
+     "rawValue": "[7]"
     }
    ],
    "expectedRaw": "1"
@@ -19,17 +19,7 @@
     {
      "name": "stockPrice",
      "type": "int[]",
-     "rawValue": "[2, 5, 3]"
-    }
-   ],
-   "expectedRaw": "5"
-  },
-  {
-   "inputs": [
-    {
-     "name": "stockPrice",
-     "type": "int[]",
-     "rawValue": "[2, 2, 2]"
+     "rawValue": "[9, 6, 2]"
     }
    ],
    "expectedRaw": "6"
@@ -39,30 +29,40 @@
     {
      "name": "stockPrice",
      "type": "int[]",
-     "rawValue": "[1, 3, 5, 3, 3]"
+     "rawValue": "[5, 4, 2, 5]"
     }
    ],
-   "expectedRaw": "11"
+   "expectedRaw": "10"
   },
   {
    "inputs": [
     {
      "name": "stockPrice",
      "type": "int[]",
-     "rawValue": "[3, 1, 3, 1]"
+     "rawValue": "[4, 5]"
     }
    ],
-   "expectedRaw": "9"
+   "expectedRaw": "3"
   },
   {
    "inputs": [
     {
      "name": "stockPrice",
      "type": "int[]",
-     "rawValue": "[3, 1, 3]"
+     "rawValue": "[1, 5]"
     }
    ],
-   "expectedRaw": "6"
+   "expectedRaw": "3"
+  },
+  {
+   "inputs": [
+    {
+     "name": "stockPrice",
+     "type": "int[]",
+     "rawValue": "[7, 4, 1, 4, 8]"
+    }
+   ],
+   "expectedRaw": "15"
   }
  ]
 }

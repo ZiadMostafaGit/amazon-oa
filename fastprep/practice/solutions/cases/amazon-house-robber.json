@@ -1,7 +1,7 @@
 {
  "problemId": "amazon-house-robber",
- "generatedAt": "2026-11-30T01:14:49",
- "from": "reference solution, verified 2026-11-30T01:14:03",
+ "generatedAt": "2026-11-30T22:35:22",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,17 +9,7 @@
     {
      "name": "nums",
      "type": "int[]",
-     "rawValue": "[3]"
-    }
-   ],
-   "expectedRaw": "3"
-  },
-  {
-   "inputs": [
-    {
-     "name": "nums",
-     "type": "int[]",
-     "rawValue": "[1, 6, 2, 1]"
+     "rawValue": "[7]"
     }
    ],
    "expectedRaw": "7"
@@ -29,40 +19,50 @@
     {
      "name": "nums",
      "type": "int[]",
-     "rawValue": "[-5, 5]"
+     "rawValue": "[7, 4, 6, 1]"
     }
    ],
-   "expectedRaw": "5"
+   "expectedRaw": "13"
   },
   {
    "inputs": [
     {
      "name": "nums",
      "type": "int[]",
-     "rawValue": "[2, 3, 1, 1, 3]"
+     "rawValue": "[10, 1, 2, 8]"
     }
    ],
-   "expectedRaw": "6"
+   "expectedRaw": "18"
   },
   {
    "inputs": [
     {
      "name": "nums",
      "type": "int[]",
-     "rawValue": "[3, 2, 3, 2]"
+     "rawValue": "[8, 10, 7, 4, 3]"
     }
    ],
-   "expectedRaw": "6"
+   "expectedRaw": "18"
   },
   {
    "inputs": [
     {
      "name": "nums",
      "type": "int[]",
-     "rawValue": "[1, 2, 3]"
+     "rawValue": "[2]"
     }
    ],
-   "expectedRaw": "4"
+   "expectedRaw": "2"
+  },
+  {
+   "inputs": [
+    {
+     "name": "nums",
+     "type": "int[]",
+     "rawValue": "[7, 2, 7, 2]"
+    }
+   ],
+   "expectedRaw": "14"
   }
  ]
 }

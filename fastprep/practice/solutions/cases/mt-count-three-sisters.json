@@ -1,7 +1,7 @@
 {
  "problemId": "mt-count-three-sisters",
- "generatedAt": "2026-11-06T15:18:35",
- "from": "reference solution, verified 2026-11-06T15:17:56",
+ "generatedAt": "2026-11-30T22:35:53",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,7 +9,52 @@
     {
      "name": "l",
      "type": "int",
-     "rawValue": "877"
+     "rawValue": "7"
+    },
+    {
+     "name": "r",
+     "type": "int",
+     "rawValue": "19"
+    }
+   ],
+   "expectedRaw": "12"
+  },
+  {
+   "inputs": [
+    {
+     "name": "l",
+     "type": "int",
+     "rawValue": "3"
+    },
+    {
+     "name": "r",
+     "type": "int",
+     "rawValue": "16"
+    }
+   ],
+   "expectedRaw": "13"
+  },
+  {
+   "inputs": [
+    {
+     "name": "l",
+     "type": "int",
+     "rawValue": "2"
+    },
+    {
+     "name": "r",
+     "type": "int",
+     "rawValue": "9"
+    }
+   ],
+   "expectedRaw": "8"
+  },
+  {
+   "inputs": [
+    {
+     "name": "l",
+     "type": "int",
+     "rawValue": "890"
     },
     {
      "name": "r",
@@ -17,19 +62,19 @@
      "rawValue": "890"
     }
    ],
-   "expectedRaw": "2"
+   "expectedRaw": "1"
   },
   {
    "inputs": [
     {
      "name": "l",
      "type": "int",
-     "rawValue": "876"
+     "rawValue": "16"
     },
     {
      "name": "r",
      "type": "int",
-     "rawValue": "0"
+     "rawValue": "7"
     }
    ],
    "expectedRaw": "0"
@@ -39,60 +84,15 @@
     {
      "name": "l",
      "type": "int",
-     "rawValue": "0"
+     "rawValue": "7"
     },
     {
      "name": "r",
      "type": "int",
-     "rawValue": "893"
+     "rawValue": "11"
     }
    ],
-   "expectedRaw": "663"
-  },
-  {
-   "inputs": [
-    {
-     "name": "l",
-     "type": "int",
-     "rawValue": "0"
-    },
-    {
-     "name": "r",
-     "type": "int",
-     "rawValue": "890"
-    }
-   ],
-   "expectedRaw": "660"
-  },
-  {
-   "inputs": [
-    {
-     "name": "l",
-     "type": "int",
-     "rawValue": "876"
-    },
-    {
-     "name": "r",
-     "type": "int",
-     "rawValue": "889"
-    }
-   ],
-   "expectedRaw": "2"
-  },
-  {
-   "inputs": [
-    {
-     "name": "l",
-     "type": "int",
-     "rawValue": "-3"
-    },
-    {
-     "name": "r",
-     "type": "int",
-     "rawValue": "2"
-    }
-   ],
-   "expectedRaw": "6"
+   "expectedRaw": "4"
   }
  ]
 }

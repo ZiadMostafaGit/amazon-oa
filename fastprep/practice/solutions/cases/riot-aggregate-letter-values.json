@@ -1,45 +1,45 @@
 {
  "problemId": "riot-aggregate-letter-values",
- "generatedAt": "2026-09-18T23:33:55",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:57",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 1,
  "cases": [
   {
    "inputs": [
     {
      "name": "encoded",
      "type": "String",
-     "rawValue": "\"A12BB3C32B9\""
+     "rawValue": "\"221A1\""
     }
    ],
-   "expectedRaw": "\"A12B12C32\""
+   "expectedRaw": "\"A1L21\""
   },
   {
    "inputs": [
     {
      "name": "encoded",
      "type": "String",
-     "rawValue": "\"A12B3C2B9\""
+     "rawValue": "\"B10AC\""
     }
    ],
-   "expectedRaw": "\"A12B12C2\""
+   "expectedRaw": "\"B10\""
   },
   {
    "inputs": [
     {
      "name": "encoded",
      "type": "String",
-     "rawValue": "\"C10A1C7B3AA4\""
+     "rawValue": "\"B2301B\""
     }
    ],
-   "expectedRaw": "\"A5B3C17\""
+   "expectedRaw": "\"B2301\""
   },
   {
    "inputs": [
     {
      "name": "encoded",
      "type": "String",
-     "rawValue": "\"1\""
+     "rawValue": "\"A\""
     }
    ],
    "expectedRaw": "\"\""
@@ -49,20 +49,20 @@
     {
      "name": "encoded",
      "type": "String",
-     "rawValue": "\"Z55\""
+     "rawValue": "\"A02A\""
     }
    ],
-   "expectedRaw": "\"Z55\""
+   "expectedRaw": "\"A2\""
   },
   {
    "inputs": [
     {
      "name": "encoded",
      "type": "String",
-     "rawValue": "\"C110A1C7B3A4\""
+     "rawValue": "\"A0CB1\""
     }
    ],
-   "expectedRaw": "\"A5B3C117\""
+   "expectedRaw": "\"A0B1\""
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
  "problemId": "google-maximum-weighted-end-pick-score",
- "generatedAt": "2026-11-06T16:49:23",
- "from": "reference solution, verified 2026-11-06T16:48:47",
+ "generatedAt": "2026-11-30T22:35:41",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 3,
  "cases": [
   {
@@ -9,30 +9,15 @@
     {
      "name": "nums",
      "type": "int[]",
-     "rawValue": "[-5, -2, -4]"
+     "rawValue": "[2, 3]"
     },
     {
      "name": "multipliers",
      "type": "int[]",
-     "rawValue": "[1, 1, 1]"
+     "rawValue": "[3, 2]"
     }
    ],
-   "expectedRaw": "-11"
-  },
-  {
-   "inputs": [
-    {
-     "name": "nums",
-     "type": "int[]",
-     "rawValue": "[-5, -4, -2, -4]"
-    },
-    {
-     "name": "multipliers",
-     "type": "int[]",
-     "rawValue": "[1, -2]"
-    }
-   ],
-   "expectedRaw": "6"
+   "expectedRaw": "13"
   },
   {
    "inputs": [
@@ -44,55 +29,70 @@
     {
      "name": "multipliers",
      "type": "int[]",
-     "rawValue": "[-1]"
+     "rawValue": "[0, 1, -1]"
     }
    ],
-   "expectedRaw": "-1"
+   "expectedRaw": "7"
   },
   {
    "inputs": [
     {
      "name": "nums",
      "type": "int[]",
-     "rawValue": "[-2, -1, 4]"
+     "rawValue": "[1]"
     },
     {
      "name": "multipliers",
+     "type": "int[]",
+     "rawValue": "[2]"
+    }
+   ],
+   "expectedRaw": "2"
+  },
+  {
+   "inputs": [
+    {
+     "name": "nums",
      "type": "int[]",
      "rawValue": "[3, -1]"
+    },
+    {
+     "name": "multipliers",
+     "type": "int[]",
+     "rawValue": "[1, 1]"
     }
    ],
-   "expectedRaw": "14"
+   "expectedRaw": "2"
   },
   {
    "inputs": [
     {
      "name": "nums",
      "type": "int[]",
-     "rawValue": "[3, 2, 1]"
+     "rawValue": "[-2, -4]"
     },
     {
      "name": "multipliers",
      "type": "int[]",
-     "rawValue": "[3, 2, 2]"
+     "rawValue": "[-1, 1]"
     }
    ],
-   "expectedRaw": "15"
+   "expectedRaw": "2"
   },
   {
    "inputs": [
     {
      "name": "nums",
      "type": "int[]",
-     "rawValue": "[2, 6, 2]"
+     "rawValue": "[1, 3]"
     },
     {
      "name": "multipliers",
      "type": "int[]",
-     "rawValue": "[0, 2]"
+     "rawValue": "[2]"
     }
    ],
-   "expectedRaw": "12"
+   "expectedRaw": "6"
   }
  ]
 }

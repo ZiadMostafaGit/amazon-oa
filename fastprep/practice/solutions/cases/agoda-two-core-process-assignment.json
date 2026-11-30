@@ -1,7 +1,7 @@
 {
  "problemId": "agoda-two-core-process-assignment",
- "generatedAt": "2026-11-06T16:49:14",
- "from": "reference solution, verified 2026-11-06T16:48:47",
+ "generatedAt": "2026-11-30T22:35:18",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,27 +9,27 @@
     {
      "name": "time",
      "type": "int[]",
-     "rawValue": "[10, 10]"
+     "rawValue": "[14, 10]"
     }
    ],
-   "expectedRaw": "[10, 10]"
+   "expectedRaw": "[14, 10]"
   },
   {
    "inputs": [
     {
      "name": "time",
      "type": "int[]",
-     "rawValue": "[21, 21, 10, 10, 10, 10]"
+     "rawValue": "[10, 19, 18, 7, 7]"
     }
    ],
-   "expectedRaw": "[41, 41]"
+   "expectedRaw": "[32, 29]"
   },
   {
    "inputs": [
     {
      "name": "time",
      "type": "int[]",
-     "rawValue": "[21, 10, 21, 10]"
+     "rawValue": "[10, 10, 21, 21]"
     }
    ],
    "expectedRaw": "[31, 31]"
@@ -39,30 +39,30 @@
     {
      "name": "time",
      "type": "int[]",
-     "rawValue": "[10, 10, 18]"
+     "rawValue": "[6]"
     }
    ],
-   "expectedRaw": "[20, 18]"
+   "expectedRaw": "[6, 0]"
   },
   {
    "inputs": [
     {
      "name": "time",
      "type": "int[]",
-     "rawValue": "[10, 10, 21, 10, 10]"
+     "rawValue": "[7, 21, 18, 21, 13]"
     }
    ],
-   "expectedRaw": "[31, 30]"
+   "expectedRaw": "[41, 39]"
   },
   {
    "inputs": [
     {
      "name": "time",
      "type": "int[]",
-     "rawValue": "[]"
+     "rawValue": "[10, 7, 10, 21, 10]"
     }
    ],
-   "expectedRaw": "[0, 0]"
+   "expectedRaw": "[30, 28]"
   }
  ]
 }

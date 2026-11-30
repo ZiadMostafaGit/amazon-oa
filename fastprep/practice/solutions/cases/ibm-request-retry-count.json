@@ -1,125 +1,125 @@
 {
  "problemId": "ibm-request-retry-count",
- "generatedAt": "2026-09-18T23:33:45",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 2,
+ "generatedAt": "2026-11-30T22:35:44",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 19,
  "cases": [
   {
    "inputs": [
     {
      "name": "gap",
      "type": "int",
-     "rawValue": "11"
+     "rawValue": "16"
     },
     {
      "name": "requestIds",
      "type": "String[]",
-     "rawValue": "[\"r1\", \"r1\", \"r2\", \"r2\"]"
+     "rawValue": "[\"r1\", \"r2\", \"r2\", \"r2\"]"
     },
     {
      "name": "timestamps",
      "type": "int[]",
-     "rawValue": "[100, 105, 200, 300]"
+     "rawValue": "[12, 100, 200, 300]"
     }
    ],
-   "expectedRaw": "1"
+   "expectedRaw": "0"
   },
   {
    "inputs": [
     {
      "name": "gap",
      "type": "int",
-     "rawValue": "300"
+     "rawValue": "2"
     },
     {
      "name": "requestIds",
      "type": "String[]",
-     "rawValue": "[\"r1\", \"r1\", \"r2\", \"r2\", \"r2\"]"
+     "rawValue": "[\"r1\", \"r2\", \"r1\"]"
     },
     {
      "name": "timestamps",
      "type": "int[]",
-     "rawValue": "[105, 302, 100, 105, 200]"
+     "rawValue": "[3, 7, 15]"
     }
    ],
-   "expectedRaw": "3"
+   "expectedRaw": "0"
   },
   {
    "inputs": [
     {
      "name": "gap",
      "type": "int",
-     "rawValue": "12"
+     "rawValue": "7"
     },
     {
      "name": "requestIds",
      "type": "String[]",
-     "rawValue": "[\"r1\", \"r1\", \"r1\", \"r2\"]"
+     "rawValue": "[\"r1\"]"
     },
     {
      "name": "timestamps",
      "type": "int[]",
-     "rawValue": "[100, 302, 302, 105]"
+     "rawValue": "[3]"
     }
    ],
-   "expectedRaw": "1"
+   "expectedRaw": "0"
   },
   {
    "inputs": [
     {
      "name": "gap",
      "type": "int",
-     "rawValue": "10"
+     "rawValue": "4"
     },
     {
      "name": "requestIds",
      "type": "String[]",
-     "rawValue": "[\"r1\", \"r1\", \"r1\", \"r2\", \"r2\"]"
+     "rawValue": "[\"r2\", \"r1\"]"
     },
     {
      "name": "timestamps",
      "type": "int[]",
-     "rawValue": "[100, 105, 0, 300, 300]"
+     "rawValue": "[6, 15]"
     }
    ],
-   "expectedRaw": "3"
+   "expectedRaw": "0"
   },
   {
    "inputs": [
     {
      "name": "gap",
      "type": "int",
-     "rawValue": "11"
+     "rawValue": "20"
     },
     {
      "name": "requestIds",
      "type": "String[]",
-     "rawValue": "[\"r1\", \"r1\", \"r1\", \"r2\", \"r2\"]"
+     "rawValue": "[\"r2\"]"
     },
     {
      "name": "timestamps",
      "type": "int[]",
-     "rawValue": "[100, 105, 200, 300, 302, 105]"
+     "rawValue": "[12]"
     }
    ],
-   "expectedRaw": "2"
+   "expectedRaw": "0"
   },
   {
    "inputs": [
     {
      "name": "gap",
      "type": "int",
-     "rawValue": "-10"
+     "rawValue": "2"
     },
     {
      "name": "requestIds",
      "type": "String[]",
-     "rawValue": "[\"r1\", \"r2\", \"r1\", \"r2\", \"r2\"]"
+     "rawValue": "[\"r1\"]"
     },
     {
      "name": "timestamps",
      "type": "int[]",
-     "rawValue": "[300, 100, 300, 105, 200, 300, 302]"
+     "rawValue": "[3]"
     }
    ],
    "expectedRaw": "0"

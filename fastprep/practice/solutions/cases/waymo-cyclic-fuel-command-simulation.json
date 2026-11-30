@@ -1,15 +1,15 @@
 {
  "problemId": "waymo-cyclic-fuel-command-simulation",
- "generatedAt": "2026-09-18T23:34:01",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 7,
+ "generatedAt": "2026-11-30T22:36:06",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 15,
  "cases": [
   {
    "inputs": [
     {
      "name": "grid",
      "type": "String[]",
-     "rawValue": "[\"S..\"]"
+     "rawValue": "[\"S..\", \"S..\"]"
     },
     {
      "name": "program",
@@ -24,117 +24,57 @@
     {
      "name": "refillAmount",
      "type": "int",
-     "rawValue": "2"
+     "rawValue": "3"
     },
     {
      "name": "maxSteps",
      "type": "int",
-     "rawValue": "0"
+     "rawValue": "5"
     }
    ],
-   "expectedRaw": "-1"
+   "expectedRaw": "2"
   },
   {
    "inputs": [
     {
      "name": "grid",
      "type": "String[]",
-     "rawValue": "[\"SG..\"]"
+     "rawValue": "[\"C\", \"A.\", \"A.A\"]"
     },
     {
      "name": "program",
      "type": "String",
-     "rawValue": "\"RFR\""
+     "rawValue": "\"ABB\""
     },
     {
      "name": "initialFuel",
      "type": "int",
-     "rawValue": "0"
+     "rawValue": "6"
     },
     {
      "name": "refillAmount",
      "type": "int",
-     "rawValue": "0"
+     "rawValue": "7"
     },
     {
      "name": "maxSteps",
      "type": "int",
-     "rawValue": "-6"
+     "rawValue": "7"
     }
    ],
-   "expectedRaw": "-1"
+   "expectedRaw": "0"
   },
   {
    "inputs": [
     {
      "name": "grid",
      "type": "String[]",
-     "rawValue": "[\"S..\"]"
+     "rawValue": "[\"#\", \"B\"]"
     },
     {
      "name": "program",
      "type": "String",
-     "rawValue": "\"R\""
-    },
-    {
-     "name": "initialFuel",
-     "type": "int",
-     "rawValue": "1"
-    },
-    {
-     "name": "refillAmount",
-     "type": "int",
-     "rawValue": "-3"
-    },
-    {
-     "name": "maxSteps",
-     "type": "int",
-     "rawValue": "-5"
-    }
-   ],
-   "expectedRaw": "-1"
-  },
-  {
-   "inputs": [
-    {
-     "name": "grid",
-     "type": "String[]",
-     "rawValue": "[\"RDL\", \"S#.\", \"RDL\", \"RDL\"]"
-    },
-    {
-     "name": "program",
-     "type": "String",
-     "rawValue": "\"S#.\""
-    },
-    {
-     "name": "initialFuel",
-     "type": "int",
-     "rawValue": "-5"
-    },
-    {
-     "name": "refillAmount",
-     "type": "int",
-     "rawValue": "2"
-    },
-    {
-     "name": "maxSteps",
-     "type": "int",
-     "rawValue": "0"
-    }
-   ],
-   "expectedRaw": "-1"
-  },
-  {
-   "inputs": [
-    {
-     "name": "grid",
-     "type": "String[]",
-     "rawValue": "[\"SG..\", \"SG..\"]"
-    },
-    {
-     "name": "program",
-     "type": "String",
-     "rawValue": "\"RFR\""
+     "rawValue": "\"B\""
     },
     {
      "name": "initialFuel",
@@ -144,12 +84,72 @@
     {
      "name": "refillAmount",
      "type": "int",
-     "rawValue": "-2"
+     "rawValue": "5"
     },
     {
      "name": "maxSteps",
      "type": "int",
-     "rawValue": "8"
+     "rawValue": "5"
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "grid",
+     "type": "String[]",
+     "rawValue": "[\"#BCBAB\"]"
+    },
+    {
+     "name": "program",
+     "type": "String",
+     "rawValue": "\"R\""
+    },
+    {
+     "name": "initialFuel",
+     "type": "int",
+     "rawValue": "5"
+    },
+    {
+     "name": "refillAmount",
+     "type": "int",
+     "rawValue": "3"
+    },
+    {
+     "name": "maxSteps",
+     "type": "int",
+     "rawValue": "11"
+    }
+   ],
+   "expectedRaw": "5"
+  },
+  {
+   "inputs": [
+    {
+     "name": "grid",
+     "type": "String[]",
+     "rawValue": "[\"ACBA\"]"
+    },
+    {
+     "name": "program",
+     "type": "String",
+     "rawValue": "\"RDL\""
+    },
+    {
+     "name": "initialFuel",
+     "type": "int",
+     "rawValue": "10"
+    },
+    {
+     "name": "refillAmount",
+     "type": "int",
+     "rawValue": "5"
+    },
+    {
+     "name": "maxSteps",
+     "type": "int",
+     "rawValue": "3"
     }
    ],
    "expectedRaw": "-1"
@@ -159,30 +159,30 @@
     {
      "name": "grid",
      "type": "String[]",
-     "rawValue": "[\"SG..\"]"
+     "rawValue": "[\".\", \"BCA\", \"C#\"]"
     },
     {
      "name": "program",
      "type": "String",
-     "rawValue": "\"RFR\""
+     "rawValue": "\"CB\""
     },
     {
      "name": "initialFuel",
      "type": "int",
-     "rawValue": "0"
+     "rawValue": "9"
     },
     {
      "name": "refillAmount",
      "type": "int",
-     "rawValue": "6"
+     "rawValue": "5"
     },
     {
      "name": "maxSteps",
      "type": "int",
-     "rawValue": "6"
+     "rawValue": "4"
     }
    ],
-   "expectedRaw": "-1"
+   "expectedRaw": "0"
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
  "problemId": "nielsen-special-bst-preorder",
- "generatedAt": "2026-11-06T15:18:36",
- "from": "reference solution, verified 2026-11-06T15:17:56",
+ "generatedAt": "2026-11-30T22:35:53",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,15 +9,15 @@
     {
      "name": "n",
      "type": "int",
-     "rawValue": "9"
+     "rawValue": "7"
     },
     {
      "name": "arr",
      "type": "int[]",
-     "rawValue": "[12, 7, 16, 19, 41, 33, 29]"
+     "rawValue": "[12, 7, 16, 19, 41, 19, 29]"
     }
    ],
-   "expectedRaw": "[0, 12, 0, 16, 33, 0, 41]"
+   "expectedRaw": "[0, 12, 0, 16, 0, 0, 41]"
   },
   {
    "inputs": [
@@ -29,55 +29,25 @@
     {
      "name": "arr",
      "type": "int[]",
-     "rawValue": "[1, 26, 51, 49]"
+     "rawValue": "[12, 12, 19, 19]"
     }
    ],
-   "expectedRaw": "[26, 0, 0, 51]"
+   "expectedRaw": "[12, 12, 0, 0]"
   },
   {
    "inputs": [
     {
      "name": "n",
      "type": "int",
-     "rawValue": "-1"
+     "rawValue": "2"
     },
     {
      "name": "arr",
      "type": "int[]",
-     "rawValue": "[]"
+     "rawValue": "[51, 49]"
     }
    ],
-   "expectedRaw": "[]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "n",
-     "type": "int",
-     "rawValue": "1"
-    },
-    {
-     "name": "arr",
-     "type": "int[]",
-     "rawValue": "[0]"
-    }
-   ],
-   "expectedRaw": "[0]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "n",
-     "type": "int",
-     "rawValue": "8"
-    },
-    {
-     "name": "arr",
-     "type": "int[]",
-     "rawValue": "[12, 7, 16, 41, 19, 41, 33, 29]"
-    }
-   ],
-   "expectedRaw": "[0, 12, 0, 16, 33, 0, 41, 41]"
+   "expectedRaw": "[0, 51]"
   },
   {
    "inputs": [
@@ -89,10 +59,40 @@
     {
      "name": "arr",
      "type": "int[]",
-     "rawValue": "[41, 7, 16, 12, 33, 8]"
+     "rawValue": "[5, 12, 16, 2, 5, 20, 5]"
     }
    ],
-   "expectedRaw": "[12, 0, 0, 33, 16, 41]"
+   "expectedRaw": "[0, 0, 0, 0, 16, 12, 20]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "n",
+     "type": "int",
+     "rawValue": "3"
+    },
+    {
+     "name": "arr",
+     "type": "int[]",
+     "rawValue": "[12, 8, 49]"
+    }
+   ],
+   "expectedRaw": "[12, 0, 0]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "n",
+     "type": "int",
+     "rawValue": "3"
+    },
+    {
+     "name": "arr",
+     "type": "int[]",
+     "rawValue": "[1, 10, 1]"
+    }
+   ],
+   "expectedRaw": "[0, 0, 10]"
   }
  ]
 }

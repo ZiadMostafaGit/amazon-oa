@@ -1,8 +1,8 @@
 {
  "problemId": "affirm-redeemable-promotion-offers",
- "generatedAt": "2026-09-18T23:33:28",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 2,
+ "generatedAt": "2026-11-30T22:35:18",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 11,
  "cases": [
   {
    "inputs": [
@@ -19,7 +19,7 @@
     {
      "name": "cutoffDate",
      "type": "String",
-     "rawValue": "\"205-12-31\""
+     "rawValue": "\"2015-12-31\""
     }
    ],
    "expectedRaw": "[\"None\"]"
@@ -29,12 +29,52 @@
     {
      "name": "offers",
      "type": "String[]",
-     "rawValue": "[\"A,2015-01-01,2015-01-31,1\", \"A,2015--01-01,2015-01-31,1\"]"
+     "rawValue": "[\"O1,2015-011-01,2015-12-31,2\"]"
     },
     {
      "name": "events",
      "type": "String[]",
-     "rawValue": "[\"u1,2015-01-02,redeem,A\", \"u1,2015-01-02,redeem,A\"]"
+     "rawValue": "[\"u1,2015-07-01,redeem,O1\", \"u1,2015-07-02,edeem,O1\", \"u1,2015-08-01,redeem,O2\", \"u1,2015-09-01,unredeem,O1\", \"u2,2015-08-01,redeem,O1\"]"
+    },
+    {
+     "name": "cutoffDate",
+     "type": "String",
+     "rawValue": "\"2015-12-31\""
+    }
+   ],
+   "expectedRaw": "[\"u1:O1\", \"u2:O1\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "offers",
+     "type": "String[]",
+     "rawValue": "[\"O1,2015-01-01,2015-12-31,2\", \"O2,2015-06-01,2016-01-31,1\", \"O2,2015-06-0,2016-01-31,1\"]"
+    },
+    {
+     "name": "events",
+     "type": "String[]",
+     "rawValue": "[\"u1,2015-08-01,redeem,O2\", \"u1,2015-07-01,redeem,O1\", \"u1,2015-07-01,redeem,O1\", \"u1,2015-09-01,unredeem,O1\", \"u2,2015-08-01,redeem,O1\"]"
+    },
+    {
+     "name": "cutoffDate",
+     "type": "String",
+     "rawValue": "\"2015-12-31\""
+    }
+   ],
+   "expectedRaw": "[\"u1:O1\", \"u2:O1,O2\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "offers",
+     "type": "String[]",
+     "rawValue": "[\"AA,2015-01-01,2015-01-31,1\"]"
+    },
+    {
+     "name": "events",
+     "type": "String[]",
+     "rawValue": "[\"u1,2015-01-02,redeem,A\"]"
     },
     {
      "name": "cutoffDate",
@@ -49,17 +89,17 @@
     {
      "name": "offers",
      "type": "String[]",
-     "rawValue": "[\"O1,2015-01-01,2015-12-31,2\"]"
+     "rawValue": "[\"A,2015-01-01,22015-01-31,1\"]"
     },
     {
      "name": "events",
      "type": "String[]",
-     "rawValue": "[\"u2,2015-08-01,redeem,O1\", \"u1,2015-07-02,redeem,O1\", \"u1,2015-07-01,redeem,O1\", \"u1,2015-09-01,unredeem,O1\", \"u1,2015-08-01,redeem,O2\", \"u1,2015-07-02,redeem,O1\"]"
+     "rawValue": "[\"u1,2015-001-02,redeem,A\"]"
     },
     {
      "name": "cutoffDate",
      "type": "String",
-     "rawValue": "\"22015-12-31\""
+     "rawValue": "\"2015-12-31\""
     }
    ],
    "expectedRaw": "[\"None\"]"
@@ -69,60 +109,20 @@
     {
      "name": "offers",
      "type": "String[]",
-     "rawValue": "[]"
+     "rawValue": "[\"O1,2015-01-01,2015-12-331,2\", \"O2,2015-06-01,2016-01-31,1\"]"
     },
     {
      "name": "events",
      "type": "String[]",
-     "rawValue": "[]"
+     "rawValue": "[\"u1,2015-07-01,redeem,O1\", \"u1,2015-7-02,redeem,O1\", \"u1,2015-08-01,redeem,O2\", \"u1,2015-07-02,redeem,O1\", \"u2,2015-08-01,redeem,O1\"]"
     },
     {
      "name": "cutoffDate",
      "type": "String",
-     "rawValue": "\"ab\""
+     "rawValue": "\"2015-12-31\""
     }
    ],
-   "expectedRaw": "[\"None\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "offers",
-     "type": "String[]",
-     "rawValue": "[\"O2,2015-06-01,2016-01-31,1\", \"O1,2015-01-01,2015-12-31,2\", \"O2,2015-06-01,2016-01-31,1\"]"
-    },
-    {
-     "name": "events",
-     "type": "String[]",
-     "rawValue": "[\"u1,2015-07-02,redeem,O1\", \"u1,2015-08-1,redeem,O2\", \"u1,2015-09-01,unredeem,O1\", \"u2,2015-08-01,redeem,O1\"]"
-    },
-    {
-     "name": "cutoffDate",
-     "type": "String",
-     "rawValue": "\"22015-12-31\""
-    }
-   ],
-   "expectedRaw": "[\"None\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "offers",
-     "type": "String[]",
-     "rawValue": "[\"O1,2015-01-01,2015-12-31,2\", \"O1,2015-01-01,2015-12-31,2\"]"
-    },
-    {
-     "name": "events",
-     "type": "String[]",
-     "rawValue": "[\"u1,2015-07-01,redeem,O1\", \"u1,2015-07-02,redeem,O1\", \"u1,2015-08-01,redeem,O2\", \"u1,2015-07-02,redeem,O1\", \"u,2015-08-01,redeem,O1\"]"
-    },
-    {
-     "name": "cutoffDate",
-     "type": "String",
-     "rawValue": "\"201-12-31\""
-    }
-   ],
-   "expectedRaw": "[\"None\"]"
+   "expectedRaw": "[\"u2:O1,O2\"]"
   }
  ]
 }

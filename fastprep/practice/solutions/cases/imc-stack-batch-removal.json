@@ -1,7 +1,7 @@
 {
  "problemId": "imc-stack-batch-removal",
- "generatedAt": "2026-09-18T23:33:46",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:45",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,60 +9,60 @@
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"push 2\", \"push 4\", \"remove_upper 3\", \"pop\", \"pop\"]"
+     "rawValue": "[\"push 2\", \"__d0\", \"remove_upper 3\", \"pop\", \"pop\"]"
     }
    ],
-   "expectedRaw": "[\"2\", \"4\", \"2\", \"EMPTY\", \"EMPTY\"]"
+   "expectedRaw": "[\"2\", \"2\", \"2\", \"EMPTY\", \"EMPTY\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"push 3\", \"push 2\", \"push 4\", \"remove_lowr 3\", \"remove_upper 3\", \"push 4\", \"remove_lower 3\", \"pop\", \"pop\"]"
+     "rawValue": "[\"push 3\", \"push 2\", \"push 2\", \"push 4\", \"remove_lower 3\", \"ae3a\", \"push 2\", \"pop\", \"pop\"]"
     }
    ],
-   "expectedRaw": "[\"3\", \"2\", \"4\", \"4\", \"2\", \"4\", \"4\", \"3\", \"EMPTY\"]"
+   "expectedRaw": "[\"3\", \"2\", \"2\", \"4\", \"4\", \"4\", \"2\", \"4\", \"3\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"push 3\", \"push 4\", \"push 4\", \"remove_lower 3\", \"remove_upper 3\", \"push 2\", \"pop\", \"pop\"]"
+     "rawValue": "[\"remove_upper 3\", \"pop\", \"pop\", \"push 2\", \"push 2\", \"push 4\", \"push 3\"]"
     }
    ],
-   "expectedRaw": "[\"3\", \"4\", \"4\", \"4\", \"3\", \"2\", \"3\", \"EMPTY\"]"
+   "expectedRaw": "[\"EMPTY\", \"EMPTY\", \"EMPTY\", \"2\", \"2\", \"4\", \"3\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"pop\", \"push 3\", \"push 2\", \"remove_upper 3\", \"push 4\", \"remove_lower 3\", \"pop\", \"push 2\"]"
+     "rawValue": "[\"push 3\", \"push 2\", \"push 4\", \"remove_lower 3\", \"remove_upper 3\", \"push 2\", \"pop\"]"
     }
    ],
-   "expectedRaw": "[\"EMPTY\", \"3\", \"2\", \"2\", \"4\", \"4\", \"3\", \"2\"]"
+   "expectedRaw": "[\"3\", \"2\", \"4\", \"4\", \"3\", \"2\", \"3\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"remove_lower 3\", \"pop\", \"push 3\", \"push 2\", \"push 2\", \"push 4\", \"remove_upper 3\"]"
+     "rawValue": "[\"push 4\", \"pop\", \"push 2\", \"remove_lower 3\", \"push 2\", \"push 3\", \"pop\"]"
     }
    ],
-   "expectedRaw": "[\"EMPTY\", \"EMPTY\", \"3\", \"2\", \"2\", \"4\", \"2\"]"
+   "expectedRaw": "[\"4\", \"EMPTY\", \"2\", \"EMPTY\", \"2\", \"3\", \"2\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"push 2\", \"push 2\", \"push 4\", \"remove_lower 3\", \"remove_upper 3\", \"push 2\", \"pop\", \"pop\"]"
+     "rawValue": "[\"push 3\", \"push 2\", \"push 4\", \"remove_lower 3\", \"c1\", \"push 2\", \"pop\", \"pop\"]"
     }
    ],
-   "expectedRaw": "[\"2\", \"2\", \"4\", \"4\", \"EMPTY\", \"2\", \"EMPTY\", \"EMPTY\"]"
+   "expectedRaw": "[\"3\", \"2\", \"4\", \"4\", \"4\", \"2\", \"4\", \"3\"]"
   }
  ]
 }

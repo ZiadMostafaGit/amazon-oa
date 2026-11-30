@@ -1,45 +1,30 @@
 {
  "problemId": "pinterest-mark-deleted-forest-subtree",
- "generatedAt": "2026-09-18T23:33:54",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 4,
+ "generatedAt": "2026-11-30T22:35:56",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 19,
  "cases": [
   {
    "inputs": [
     {
      "name": "parent",
      "type": "int[]",
-     "rawValue": "[2, 0, 0, 2]"
+     "rawValue": "[0, 0, 0, 1]"
     },
     {
      "name": "deleteIndex",
      "type": "int",
-     "rawValue": "0"
+     "rawValue": "3"
     }
    ],
-   "expectedRaw": "[-1, -1, -1, -1]"
+   "expectedRaw": "[0, 0, 0, -1]"
   },
   {
    "inputs": [
     {
      "name": "parent",
      "type": "int[]",
-     "rawValue": "[2, 4, 4, 0, 0, 0, 0]"
-    },
-    {
-     "name": "deleteIndex",
-     "type": "int",
-     "rawValue": "2"
-    }
-   ],
-   "expectedRaw": "[-1, -1, -1, -1, -1, -1, -1]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "parent",
-     "type": "int[]",
-     "rawValue": "[0, 0]"
+     "rawValue": "[0, 0, 2, 2, 4]"
     },
     {
      "name": "deleteIndex",
@@ -47,14 +32,14 @@
      "rawValue": "1"
     }
    ],
-   "expectedRaw": "[0, -1]"
+   "expectedRaw": "[0, -1, 2, 2, 4]"
   },
   {
    "inputs": [
     {
      "name": "parent",
      "type": "int[]",
-     "rawValue": "[0, 1, 1]"
+     "rawValue": "[0, 0, 2, 4, 4, 4, 4]"
     },
     {
      "name": "deleteIndex",
@@ -62,37 +47,52 @@
      "rawValue": "2"
     }
    ],
-   "expectedRaw": "[0, 1, -1]"
+   "expectedRaw": "[0, 0, -1, 4, 4, 4, 4]"
   },
   {
    "inputs": [
     {
      "name": "parent",
      "type": "int[]",
-     "rawValue": "[0, 0, 0, 4, 4, 4]"
+     "rawValue": "[0, 0, 0, 2, 4, 4, 4]"
     },
     {
      "name": "deleteIndex",
      "type": "int",
-     "rawValue": "-2"
+     "rawValue": "1"
     }
    ],
-   "expectedRaw": "[0, 0, 0, -1, -1, -1]"
+   "expectedRaw": "[0, -1, 0, 2, 4, 4, 4]"
   },
   {
    "inputs": [
     {
      "name": "parent",
      "type": "int[]",
-     "rawValue": "[0, 0, 0, 2, 4, 0]"
+     "rawValue": "[1, 2, 2]"
     },
     {
      "name": "deleteIndex",
      "type": "int",
-     "rawValue": "0"
+     "rawValue": "1"
     }
    ],
-   "expectedRaw": "[-1, -1, -1, -1, 4, -1]"
+   "expectedRaw": "[-1, -1, 2]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "parent",
+     "type": "int[]",
+     "rawValue": "[0, 0, 2, 4, 5, 5]"
+    },
+    {
+     "name": "deleteIndex",
+     "type": "int",
+     "rawValue": "5"
+    }
+   ],
+   "expectedRaw": "[0, 0, 2, -1, -1, -1]"
   }
  ]
 }

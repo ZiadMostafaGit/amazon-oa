@@ -1,7 +1,7 @@
 {
  "problemId": "airbnb-round-prices-to-match-target",
- "generatedAt": "2026-09-18T23:33:28",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:19",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,7 +9,7 @@
     {
      "name": "prices",
      "type": "float[]",
-     "rawValue": "[5.8]"
+     "rawValue": "[-2.203]"
     },
     {
      "name": "target",
@@ -24,12 +24,12 @@
     {
      "name": "prices",
      "type": "float[]",
-     "rawValue": "[1.2, 0.0, 4.3]"
+     "rawValue": "[-4.924, -2.962, 4.896, 0.343, -0.379]"
     },
     {
      "name": "target",
      "type": "int",
-     "rawValue": "0"
+     "rawValue": "7"
     }
    ],
    "expectedRaw": "[]"
@@ -39,27 +39,12 @@
     {
      "name": "prices",
      "type": "float[]",
-     "rawValue": "[5.8, 4.3, 1.2, 6.4]"
+     "rawValue": "[1.2, 5.8, 6.4]"
     },
     {
      "name": "target",
      "type": "int",
-     "rawValue": "18"
-    }
-   ],
-   "expectedRaw": "[6, 4, 1, 7]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "prices",
-     "type": "float[]",
-     "rawValue": "[5.8, 1.2]"
-    },
-    {
-     "name": "target",
-     "type": "int",
-     "rawValue": "0"
+     "rawValue": "5"
     }
    ],
    "expectedRaw": "[]"
@@ -69,12 +54,12 @@
     {
      "name": "prices",
      "type": "float[]",
-     "rawValue": "[1.2, 4.3]"
+     "rawValue": "[-1.665]"
     },
     {
      "name": "target",
      "type": "int",
-     "rawValue": "16"
+     "rawValue": "5"
     }
    ],
    "expectedRaw": "[]"
@@ -84,15 +69,30 @@
     {
      "name": "prices",
      "type": "float[]",
-     "rawValue": "[1.2, 4.3, 5.8, 1.2, 6.4]"
+     "rawValue": "[1.2, 5.8, 4.3, 6.4]"
     },
     {
      "name": "target",
      "type": "int",
-     "rawValue": "18"
+     "rawValue": "8"
     }
    ],
-   "expectedRaw": "[1, 4, 6, 1, 6]"
+   "expectedRaw": "[]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "prices",
+     "type": "float[]",
+     "rawValue": "[1.908]"
+    },
+    {
+     "name": "target",
+     "type": "int",
+     "rawValue": "10"
+    }
+   ],
+   "expectedRaw": "[]"
   }
  ]
 }

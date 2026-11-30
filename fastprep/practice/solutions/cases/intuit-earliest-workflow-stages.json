@@ -1,68 +1,68 @@
 {
  "problemId": "intuit-earliest-workflow-stages",
- "generatedAt": "2026-11-06T16:49:31",
- "from": "reference solution, verified 2026-11-06T16:48:47",
- "rejected": 2,
+ "generatedAt": "2026-11-30T22:35:47",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 6,
  "cases": [
   {
    "inputs": [
     {
      "name": "precursorSteps",
      "type": "String[][]",
-     "rawValue": "[[\"build\", \"link\"], [\"link\", \"binary\"], [\"clean\", \"metadata\"]]"
+     "rawValue": "[[\"build\", \"eebc\"], [\"link\", \"binary\"], [\"clean\", \"metadata\"]]"
     }
    ],
-   "expectedRaw": "[[\"build\", \"clean\"], [\"link\", \"metadata\"], [\"binary\"]]"
+   "expectedRaw": "[[\"build\", \"clean\", \"link\"], [\"binary\", \"eebc\", \"metadata\"]]"
   },
   {
    "inputs": [
     {
      "name": "precursorSteps",
      "type": "String[][]",
-     "rawValue": "[[\"link\", \"binary\"], [\"build\", \"resources\"], [\"build\", \"link\"], [\"clean\", \"metadata\"], [\"clean\", \"build\"], [\"build\", \"resources\"], [\"metadata\", \"binary\"]]"
+     "rawValue": "[[\"clean\", \"build\"], [\"clean\", \"metadata\"], [\"metadata\", \"acea\"], [\"build\", \"link\"], [\"link\", \"binary\"], [\"clean\", \"metadata\"], [\"build\", \"resources\"]]"
     }
    ],
-   "expectedRaw": "[[\"clean\"], [\"build\", \"metadata\"], [\"link\", \"resources\"], [\"binary\"]]"
+   "expectedRaw": "[[\"clean\"], [\"build\", \"metadata\"], [\"acea\", \"link\", \"resources\"], [\"binary\"]]"
   },
   {
    "inputs": [
     {
      "name": "precursorSteps",
      "type": "String[][]",
-     "rawValue": "[[\"chop\", \"boil\"], [\"stir\", \"boil\"], [\"set table\", \"serve\"]]"
+     "rawValue": "[[\"set table\", \"b\"], [\"adcbe\", \"boil\"]]"
     }
    ],
-   "expectedRaw": "[[\"chop\", \"set table\", \"stir\"], [\"boil\", \"serve\"]]"
+   "expectedRaw": "[[\"adcbe\", \"set table\"], [\"b\", \"boil\"]]"
   },
   {
    "inputs": [
     {
      "name": "precursorSteps",
      "type": "String[][]",
-     "rawValue": "[[\"set table\", \"serve\"], [\"stir\", \"boil\"]]"
+     "rawValue": "[[\"boil\", \"a\"], [\"chop\", \"boil\"], [\"bd\", \"boil\"], [\"boil\", \"serve\"], [\"set table\", \"serve\"]]"
     }
    ],
-   "expectedRaw": "[[\"set table\", \"stir\"], [\"boil\", \"serve\"]]"
+   "expectedRaw": "[[\"bd\", \"chop\", \"set table\"], [\"boil\"], [\"a\", \"serve\"]]"
   },
   {
    "inputs": [
     {
      "name": "precursorSteps",
      "type": "String[][]",
-     "rawValue": "[[\"clean\", \"build\"], [\"build\", \"link\"], [\"link\", \"build\"], [\"clean\", \"metadata\"], [\"build\", \"resources\"]]"
+     "rawValue": "[[\"clean\", \"build\"], [\"metadata\", \"binary\"], [\"build\", \"link\"], [\"link\", \"binary\"], [\"metadata\", \"metadata\"], [\"clean\", \"metadata\"], [\"build\", \"resources\"]]"
     }
    ],
-   "expectedRaw": "[[\"clean\"], [\"metadata\"]]"
+   "expectedRaw": "[[\"clean\"], [\"build\"], [\"link\", \"resources\"]]"
   },
   {
    "inputs": [
     {
      "name": "precursorSteps",
      "type": "String[][]",
-     "rawValue": "[[\"stir\", \"boil\"], [\"set table\", \"serve\"], [\"chop\", \"boil\"], [\"boil\", \"serve\"]]"
+     "rawValue": "[[\"clean\", \"build\"], [\"metadata\", \"binary\"], [\"link\", \"binary\"], [\"bbe\", \"aacda\"], [\"build\", \"resources\"], [\"aeecae\", \"metadata\"]]"
     }
    ],
-   "expectedRaw": "[[\"chop\", \"set table\", \"stir\"], [\"boil\"], [\"serve\"]]"
+   "expectedRaw": "[[\"aeecae\", \"bbe\", \"clean\", \"link\"], [\"aacda\", \"build\", \"metadata\"], [\"binary\", \"resources\"]]"
   }
  ]
 }

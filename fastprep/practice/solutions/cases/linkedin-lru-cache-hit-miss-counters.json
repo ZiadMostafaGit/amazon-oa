@@ -1,23 +1,23 @@
 {
  "problemId": "linkedin-lru-cache-hit-miss-counters",
- "generatedAt": "2026-09-18T23:33:48",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 2,
+ "generatedAt": "2026-11-30T22:35:49",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 22,
  "cases": [
   {
    "inputs": [
     {
      "name": "capacity",
      "type": "int",
-     "rawValue": "3"
+     "rawValue": "4"
     },
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"PUT b 20\", \"GET a\", \"PUT c 30\", \"GET b\", \"GET c\"]"
+     "rawValue": "[\"PUT a 10\", \"PUT b 20\", \"GET a\", \"GET b\"]"
     }
    ],
-   "expectedRaw": "[\"MISS\", \"HIT 20\", \"HIT 30\", \"STATS 2 1 0.667\"]"
+   "expectedRaw": "[\"HIT 10\", \"HIT 20\", \"STATS 2 0 1.000\"]"
   },
   {
    "inputs": [
@@ -29,25 +29,10 @@
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"PUT x new\", \"PUT x old\"]"
-    }
-   ],
-   "expectedRaw": "[\"STATS 0 0 0.000\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "capacity",
-     "type": "int",
-     "rawValue": "0"
-    },
-    {
-     "name": "operations",
-     "type": "String[]",
      "rawValue": "[\"PUT x old\", \"GET x\", \"GET x\"]"
     }
    ],
-   "expectedRaw": "[\"MISS\", \"MISS\", \"STATS 0 2 0.000\"]"
+   "expectedRaw": "[\"HIT old\", \"HIT old\", \"STATS 2 0 1.000\"]"
   },
   {
    "inputs": [
@@ -59,10 +44,10 @@
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"PUT a 10\", \"PUT b 20\", \"GET b\", \"PUT c 30\", \"GET b\"]"
+     "rawValue": "[\"PUT b 20\", \"GET a\", \"PUT c 30\", \"PUT a 10\", \"GET b\", \"GET c\"]"
     }
    ],
-   "expectedRaw": "[\"HIT 20\", \"HIT 20\", \"STATS 2 0 1.000\"]"
+   "expectedRaw": "[\"MISS\", \"MISS\", \"HIT 30\", \"STATS 1 2 0.333\"]"
   },
   {
    "inputs": [
@@ -74,25 +59,40 @@
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"PUT x new\"]"
+     "rawValue": "[\"GET x\"]"
     }
    ],
-   "expectedRaw": "[\"STATS 0 0 0.000\"]"
+   "expectedRaw": "[\"MISS\", \"STATS 0 1 0.000\"]"
   },
   {
    "inputs": [
     {
      "name": "capacity",
      "type": "int",
-     "rawValue": "3"
+     "rawValue": "2"
     },
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"PUT x old\", \"PUT x new\"]"
+     "rawValue": "[\"PUT b 20\", \"GET a\", \"GET b\", \"GET c\"]"
     }
    ],
-   "expectedRaw": "[\"STATS 0 0 0.000\"]"
+   "expectedRaw": "[\"MISS\", \"HIT 20\", \"MISS\", \"STATS 1 2 0.333\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "capacity",
+     "type": "int",
+     "rawValue": "7"
+    },
+    {
+     "name": "operations",
+     "type": "String[]",
+     "rawValue": "[\"PUT a 10\", \"PUT b 20\", \"PUT a 10\", \"GET a\", \"PUT c 30\", \"GET b\", \"GET c\"]"
+    }
+   ],
+   "expectedRaw": "[\"HIT 10\", \"HIT 20\", \"HIT 30\", \"STATS 3 0 1.000\"]"
   }
  ]
 }

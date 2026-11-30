@@ -1,8 +1,8 @@
 {
  "problemId": "superhuman-mutual-friend-recommendations",
- "generatedAt": "2026-11-06T15:18:36",
- "from": "reference solution, verified 2026-11-06T15:17:56",
- "rejected": 2,
+ "generatedAt": "2026-11-30T22:36:02",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 14,
  "cases": [
   {
    "inputs": [
@@ -24,75 +24,75 @@
     {
      "name": "friends",
      "type": "String[][]",
-     "rawValue": "[[\"Frank\", \"Grace\"], [\"Bob\", \"Eve\"], [\"Eve\", \"Grace\"], [\"Carol\", \"Dave\"], [\"Alice\", \"Bob\"], [\"Eve\", \"Frank\"], [\"Bob\", \"Carol\"], [\"Alice\", \"Dave\"], [\"Carol\", \"Grace\"], [\"Eve\", \"Frank\"], [\"Dave\", \"Grace\"], [\"Alice\", \"Carol\"], [\"Bob\", \"Frank\"], [\"Dave\", \"Henry\"]]"
+     "rawValue": "[[\"B\", \"C\"], [\"Alice\", \"D\"]]"
     },
     {
      "name": "t",
      "type": "String",
-     "rawValue": "\"Bob\""
+     "rawValue": "\"AC\""
     }
    ],
-   "expectedRaw": "[\"Grace\", \"Dave\"]"
+   "expectedRaw": "[]"
   },
   {
    "inputs": [
     {
      "name": "friends",
      "type": "String[][]",
-     "rawValue": "[[\"Bob\", \"Frank\"], [\"Alice\", \"Bob\"], [\"Alice\", \"Carol\"], [\"Alice\", \"Dave\"], [\"Bob\", \"Carol\"], [\"Bob\", \"Eve\"], [\"Bob\", \"Frank\"], [\"Carol\", \"Dave\"], [\"Carol\", \"Grace\"], [\"Dave\", \"Grace\"], [\"Dave\", \"Henry\"], [\"Eve\", \"Grace\"]]"
+     "rawValue": "[[\"A\", \"B\"], [\"B\", \"C\"], [\"B\", \"C\"], [\"B\", \"D\"]]"
     },
     {
      "name": "t",
      "type": "String",
-     "rawValue": "\"Henry\""
+     "rawValue": "\"A\""
     }
    ],
-   "expectedRaw": "[\"Alice\", \"Carol\", \"Grace\"]"
+   "expectedRaw": "[\"C\", \"D\"]"
   },
   {
    "inputs": [
     {
      "name": "friends",
      "type": "String[][]",
-     "rawValue": "[[\"Dave\", \"Henry\"], [\"Bob\", \"Eve\"], [\"Carol\", \"Grace\"], [\"Bob\", \"Frank\"], [\"Eve\", \"Grace\"], [\"Dave\", \"Grace\"], [\"Bob\", \"Carol\"], [\"Eve\", \"Frank\"], [\"Carol\", \"Dave\"], [\"Carol\", \"Grace\"], [\"Alice\", \"Dave\"], [\"Frank\", \"Grace\"], [\"Alice\", \"Carol\"], [\"Alice\", \"Bob\"], [\"Alice\", \"Carol\"]]"
+     "rawValue": "[[\"Alice\", \"Carol\"], [\"Bob\", \"Frank\"], [\"Eve\", \"Grace\"], [\"Alice\", \"Bob\"], [\"Alice\", \"Dave\"], [\"Carol\", \"Grace\"], [\"Dave\", \"Henry\"], [\"Bob\", \"Carol\"], [\"Carol\", \"Dave\"], [\"Bob\", \"Eve\"], [\"Eve\", \"Frank\"], [\"Frank\", \"Grace\"]]"
     },
     {
      "name": "t",
      "type": "String",
-     "rawValue": "\"Alice\""
+     "rawValue": "\"CAc\""
     }
    ],
-   "expectedRaw": "[\"Grace\", \"Eve\", \"Frank\"]"
+   "expectedRaw": "[]"
   },
   {
    "inputs": [
     {
      "name": "friends",
      "type": "String[][]",
-     "rawValue": "[[\"Alice\", \"Bob\"], [\"Alice\", \"Carol\"], [\"Bob\", \"Carol\"], [\"Bob\", \"Eve\"], [\"Bob\", \"Frank\"], [\"Carol\", \"Dave\"], [\"Carol\", \"Grace\"], [\"Dave\", \"Grace\"], [\"Dave\", \"Henry\"], [\"Eve\", \"Frank\"], [\"Eve\", \"Grace\"], [\"Frank\", \"Grace\"]]"
+     "rawValue": "[[\"Eve\", \"Grace\"], [\"Frank\", \"Grace\"], [\"Bob\", \"Carol\"], [\"Bob\", \"Eve\"], [\"Alice\", \"Carol\"], [\"Carol\", \"Grace\"], [\"Dave\", \"Henry\"], [\"Bob\", \"Frank\"], [\"Alice\", \"Dave\"], [\"Carol\", \"Dave\"], [\"Eve\", \"Frank\"], [\"Dave\", \"Grace\"], [\"Alice\", \"Bob\"]]"
     },
     {
      "name": "t",
      "type": "String",
-     "rawValue": "\"Grace\""
+     "rawValue": "\"Frank\""
     }
    ],
-   "expectedRaw": "[\"Bob\", \"Alice\", \"Henry\"]"
+   "expectedRaw": "[\"Carol\", \"Alice\", \"Dave\"]"
   },
   {
    "inputs": [
     {
      "name": "friends",
      "type": "String[][]",
-     "rawValue": "[[\"Alice\", \"Bob\"], [\"Alice\", \"Carol\"], [\"Alice\", \"Dave\"], [\"Bob\", \"Carol\"], [\"Bob\", \"Frank\"], [\"Frank\", \"Grace\"], [\"Carol\", \"Grace\"], [\"Dave\", \"Grace\"], [\"Dave\", \"Henry\"], [\"Eve\", \"Frank\"], [\"Eve\", \"Grace\"], [\"Frank\", \"Grace\"]]"
+     "rawValue": "[[\"B\", \"D\"], [\"Carol\", \"D\"]]"
     },
     {
      "name": "t",
      "type": "String",
-     "rawValue": "\"Carol\""
+     "rawValue": "\"dcBa\""
     }
    ],
-   "expectedRaw": "[\"Dave\", \"Frank\", \"Eve\"]"
+   "expectedRaw": "[]"
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
  "problemId": "wayfair-distinct-letter-values-minimum-xor",
- "generatedAt": "2026-09-18T23:34:01",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:36:06",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,27 +9,17 @@
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"abbbccc\""
+     "rawValue": "\"eaedb\""
     }
    ],
-   "expectedRaw": "[1, 2, 3]"
+   "expectedRaw": "[1, 2, 3, 0]"
   },
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"abbcc\""
-    }
-   ],
-   "expectedRaw": "[0, 1, 2]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "s",
-     "type": "String",
-     "rawValue": "\"1\""
+     "rawValue": "\"b\""
     }
    ],
    "expectedRaw": "[0]"
@@ -39,7 +29,17 @@
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"aabbb\""
+     "rawValue": "\"becaea\""
+    }
+   ],
+   "expectedRaw": "[0, 1, 2, 3]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"aab\""
     }
    ],
    "expectedRaw": "[0, 1]"
@@ -49,20 +49,20 @@
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"abbcccc\""
+     "rawValue": "\"adcbe\""
     }
    ],
-   "expectedRaw": "[0, 1, 2]"
+   "expectedRaw": "[0, 1, 2, 4, 7]"
   },
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"dog\""
+     "rawValue": "\"cdbca\""
     }
    ],
-   "expectedRaw": "[1, 2, 3]"
+   "expectedRaw": "[1, 2, 3, 0]"
   }
  ]
 }

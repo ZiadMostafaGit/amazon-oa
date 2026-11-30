@@ -1,7 +1,7 @@
 {
  "problemId": "amazon-next-greater-perfect-string",
- "generatedAt": "2026-11-10T15:26:06",
- "from": "reference solution, verified 2026-11-10T15:25:39",
+ "generatedAt": "2026-11-30T22:35:24",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,37 +9,37 @@
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"abbzzzcd\""
+     "rawValue": "\"eaedb\""
     }
    ],
-   "expectedRaw": "\"abcababa\""
+   "expectedRaw": "\"eaedc\""
   },
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"abzzcd\""
+     "rawValue": "\"b\""
     }
    ],
-   "expectedRaw": "\"acabab\""
+   "expectedRaw": "\"c\""
   },
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"1\""
+     "rawValue": "\"becaea\""
     }
    ],
-   "expectedRaw": "\"2\""
+   "expectedRaw": "\"becaeb\""
   },
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"zzaab\""
+     "rawValue": "\"zza\""
     }
    ],
    "expectedRaw": "\"-1\""
@@ -49,20 +49,20 @@
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"abzzzzcd\""
+     "rawValue": "\"adcbe\""
     }
    ],
-   "expectedRaw": "\"acababab\""
+   "expectedRaw": "\"adcbf\""
   },
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"dog\""
+     "rawValue": "\"cdbca\""
     }
    ],
-   "expectedRaw": "\"doh\""
+   "expectedRaw": "\"cdbcb\""
   }
  ]
 }

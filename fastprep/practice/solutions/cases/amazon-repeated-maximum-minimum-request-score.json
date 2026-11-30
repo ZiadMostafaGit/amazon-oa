@@ -1,7 +1,7 @@
 {
  "problemId": "amazon-repeated-maximum-minimum-request-score",
- "generatedAt": "2026-11-10T15:26:06",
- "from": "reference solution, verified 2026-11-10T15:25:39",
+ "generatedAt": "2026-11-30T22:35:25",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,22 +9,7 @@
     {
      "name": "values",
      "type": "int[]",
-     "rawValue": "[4, 4]"
-    },
-    {
-     "name": "requests",
-     "type": "int",
-     "rawValue": "3"
-    }
-   ],
-   "expectedRaw": "21"
-  },
-  {
-   "inputs": [
-    {
-     "name": "values",
-     "type": "int[]",
-     "rawValue": "[-1, 0]"
+     "rawValue": "[4, 3]"
     },
     {
      "name": "requests",
@@ -32,7 +17,7 @@
      "rawValue": "4"
     }
    ],
-   "expectedRaw": "-10"
+   "expectedRaw": "22"
   },
   {
    "inputs": [
@@ -44,47 +29,17 @@
     {
      "name": "requests",
      "type": "int",
-     "rawValue": "2"
+     "rawValue": "8"
     }
    ],
-   "expectedRaw": "2"
+   "expectedRaw": "-40"
   },
   {
    "inputs": [
     {
      "name": "values",
      "type": "int[]",
-     "rawValue": "[4, 3]"
-    },
-    {
-     "name": "requests",
-     "type": "int",
-     "rawValue": "0"
-    }
-   ],
-   "expectedRaw": "0"
-  },
-  {
-   "inputs": [
-    {
-     "name": "values",
-     "type": "int[]",
-     "rawValue": "[5, 5]"
-    },
-    {
-     "name": "requests",
-     "type": "int",
-     "rawValue": "0"
-    }
-   ],
-   "expectedRaw": "0"
-  },
-  {
-   "inputs": [
-    {
-     "name": "values",
-     "type": "int[]",
-     "rawValue": "[5, 5]"
+     "rawValue": "[8, 4]"
     },
     {
      "name": "requests",
@@ -92,7 +47,52 @@
      "rawValue": "5"
     }
    ],
-   "expectedRaw": "40"
+   "expectedRaw": "50"
+  },
+  {
+   "inputs": [
+    {
+     "name": "values",
+     "type": "int[]",
+     "rawValue": "[3, 1, 4]"
+    },
+    {
+     "name": "requests",
+     "type": "int",
+     "rawValue": "4"
+    }
+   ],
+   "expectedRaw": "16"
+  },
+  {
+   "inputs": [
+    {
+     "name": "values",
+     "type": "int[]",
+     "rawValue": "[1, 1]"
+    },
+    {
+     "name": "requests",
+     "type": "int",
+     "rawValue": "8"
+    }
+   ],
+   "expectedRaw": "-12"
+  },
+  {
+   "inputs": [
+    {
+     "name": "values",
+     "type": "int[]",
+     "rawValue": "[5, 2]"
+    },
+    {
+     "name": "requests",
+     "type": "int",
+     "rawValue": "6"
+    }
+   ],
+   "expectedRaw": "27"
   }
  ]
 }

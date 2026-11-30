@@ -1,15 +1,15 @@
 {
  "problemId": "amazon-wildcard-word-dictionary",
- "generatedAt": "2026-11-06T16:49:14",
- "from": "reference solution, verified 2026-11-06T16:48:47",
- "rejected": 2,
+ "generatedAt": "2026-11-30T22:35:26",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 12,
  "cases": [
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"insert\", \"cart\"], [\"find\", \"ca.\"], [\"find\", \"c..t\"], [\"find\", \"d..\"]]"
+     "rawValue": "[[\"insert\", \"cart\"], [\"find\", \".eeb\"], [\"find\", \"c..t\"], [\"find\", \"d..\"]]"
     }
    ],
    "expectedRaw": "[false, true, false]"
@@ -19,50 +19,50 @@
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"insert\", \"car\"], [\"insert\", \"cat\"], [\"find\", \"c..t\"], [\"find\", \"ca\"], [\"find\", \"d..\"], [\"find\", \"ca.\"], [\"find\", \"ca\"], [\"insert\", \"cart\"]]"
+     "rawValue": "[[\"bbd\", \"be\"]]"
     }
    ],
-   "expectedRaw": "[false, false, false, true, false]"
+   "expectedRaw": "[false]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"insert\", \"cat\"], [\"insert\", \"cart\"], [\"find\", \"ca.\"], [\"insert\", \"cat\"], [\"find\", \"c..t\"], [\"insert\", \"cat\"], [\"find\", \"ca\"], [\"find\", \"d..\"]]"
+     "rawValue": "[[\"find\", \"c..t\"], [\"insert\", \"cat\"], [\"insert\", \"car\"], [\"find\", \"d..\"], [\"find\", \"c..t\"], [\"find\", \"ca\"], [\"find\", \"ca.\"], [\"insert\", \"cart\"]]"
     }
    ],
-   "expectedRaw": "[true, true, false, false]"
+   "expectedRaw": "[false, false, false, false, true]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"insert\", \"cat\"], [\"insert\", \"car\"], [\"insert\", \"cart\"], [\"find\", \"c..t\"], [\"find\", \"d..\"]]"
+     "rawValue": "[[\"insert\", \"cat\"], [\"insert\", \"car\"], [\"insert\", \"cart\"], [\".b.c.d\", \"ca\"], [\"find\", \"ca.\"], [\"find\", \"c..t\"], [\"find\", \".da\"], [\"find\", \"d..\"], [\"baec.\", \"car\"]]"
     }
    ],
-   "expectedRaw": "[true, false]"
+   "expectedRaw": "[false, true, true, false, false, true]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"find\", \"ca\"], [\"find\", \"d..\"], [\"insert\", \"cat\"], [\"find\", \"c..t\"], [\"find\", \"ca.\"], [\"insert\", \"cart\"]]"
+     "rawValue": "[[\"find\", \"ca\"], [\"insert\", \"cat\"], [\"caebeb\", \"ca.\"], [\"insert\", \"car\"], [\"insert\", \"cart\"], [\"a..a.\", \"c..t\"]]"
     }
    ],
-   "expectedRaw": "[false, false, false, true]"
+   "expectedRaw": "[false, true, true]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[]"
+     "rawValue": "[[\"aae.d\", \"c.\"], [\"ee\", \"bcac.\"]]"
     }
    ],
-   "expectedRaw": "[]"
+   "expectedRaw": "[false, false]"
   }
  ]
 }

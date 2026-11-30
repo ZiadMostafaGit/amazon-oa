@@ -1,23 +1,53 @@
 {
  "problemId": "makemytripcom-bounded-producer-consumer",
- "generatedAt": "2026-09-18T23:33:49",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:49",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 1,
  "cases": [
   {
    "inputs": [
     {
      "name": "capacity",
      "type": "int",
-     "rawValue": "3"
+     "rawValue": "4"
     },
     {
      "name": "events",
      "type": "String[]",
-     "rawValue": "[\"PRODUCE b\", \"PRODUCE c\", \"CONSUME\", \"CONSUME\", \"CONSUME\"]"
+     "rawValue": "[\"aBd\", \"AbbCA\", \"CONSUME\", \"CONSUME\", \"dABdc\"]"
     }
    ],
-   "expectedRaw": "[\"ENQUEUED b\", \"ENQUEUED c\", \"CONSUMED b\", \"CONSUMED c\", \"IDLE\"]"
+   "expectedRaw": "[\"IDLE\", \"IDLE\", \"IDLE\", \"IDLE\", \"IDLE\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "capacity",
+     "type": "int",
+     "rawValue": "5"
+    },
+    {
+     "name": "events",
+     "type": "String[]",
+     "rawValue": "[\"PRODUCE a\", \"PRODUCE b\", \"PRODUCE a\", \"B\", \"CONSUME\"]"
+    }
+   ],
+   "expectedRaw": "[\"ENQUEUED a\", \"ENQUEUED b\", \"ENQUEUED a\", \"CONSUMED a\", \"CONSUMED b\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "capacity",
+     "type": "int",
+     "rawValue": "2"
+    },
+    {
+     "name": "events",
+     "type": "String[]",
+     "rawValue": "[\"PRODUCE x\", \"CONSUME\", \"accB\"]"
+    }
+   ],
+   "expectedRaw": "[\"ENQUEUED x\", \"CONSUMED x\", \"IDLE\"]"
   },
   {
    "inputs": [
@@ -29,40 +59,10 @@
     {
      "name": "events",
      "type": "String[]",
-     "rawValue": "[\"CONSUME\", \"PRODUCE x\", \"CONSUME\"]"
+     "rawValue": "[\"cdAC\", \"debAcbe\"]"
     }
    ],
-   "expectedRaw": "[\"IDLE\", \"ENQUEUED x\", \"CONSUMED x\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "capacity",
-     "type": "int",
-     "rawValue": "-3"
-    },
-    {
-     "name": "events",
-     "type": "String[]",
-     "rawValue": "[\"cat\"]"
-    }
-   ],
-   "expectedRaw": "[\"IDLE\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "capacity",
-     "type": "int",
-     "rawValue": "0"
-    },
-    {
-     "name": "events",
-     "type": "String[]",
-     "rawValue": "[\"CONSUME\", \"PRODUCE x\", \"CONSUME\", \"CONSUME\", \"PRODUCE y\", \"CONSUME\"]"
-    }
-   ],
-   "expectedRaw": "[\"IDLE\", \"WAIT x\", \"IDLE\", \"IDLE\", \"WAIT y\", \"IDLE\"]"
+   "expectedRaw": "[\"IDLE\", \"IDLE\"]"
   },
   {
    "inputs": [
@@ -74,25 +74,25 @@
     {
      "name": "events",
      "type": "String[]",
-     "rawValue": "[\"PRODUCE a\", \"PRODUCE b\", \"PRODUCE c\", \"CONSUME\"]"
+     "rawValue": "[\"PRODUCE a\", \"PRODUCE b\", \"PRODUCE c\", \"CONSUME\", \"CONSUME\", \"CONSUME\", \"dede\", \"CONSUME\"]"
     }
    ],
-   "expectedRaw": "[\"ENQUEUED a\", \"ENQUEUED b\", \"WAIT c\", \"CONSUMED a RESUMED c\"]"
+   "expectedRaw": "[\"ENQUEUED a\", \"ENQUEUED b\", \"WAIT c\", \"CONSUMED a RESUMED c\", \"CONSUMED b\", \"CONSUMED c\", \"IDLE\", \"IDLE\"]"
   },
   {
    "inputs": [
     {
      "name": "capacity",
      "type": "int",
-     "rawValue": "2"
+     "rawValue": "6"
     },
     {
      "name": "events",
      "type": "String[]",
-     "rawValue": "[\"PRODUCE a\", \"PRODUCE b\", \"PRODUCE c\", \"CONSUME\", \"CONSUME\"]"
+     "rawValue": "[\"PRODUCE a\", \"AdAa\", \"PRODUCE c\", \"ceBeB\", \"CONSUME\", \"CONSUME\"]"
     }
    ],
-   "expectedRaw": "[\"ENQUEUED a\", \"ENQUEUED b\", \"WAIT c\", \"CONSUMED a RESUMED c\", \"CONSUMED b\"]"
+   "expectedRaw": "[\"ENQUEUED a\", \"CONSUMED a\", \"ENQUEUED c\", \"CONSUMED c\", \"IDLE\", \"IDLE\"]"
   }
  ]
 }

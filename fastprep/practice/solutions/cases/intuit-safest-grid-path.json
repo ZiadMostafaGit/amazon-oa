@@ -1,8 +1,8 @@
 {
  "problemId": "intuit-safest-grid-path",
- "generatedAt": "2026-11-06T15:18:30",
- "from": "reference solution, verified 2026-11-06T15:17:56",
- "rejected": 6,
+ "generatedAt": "2026-11-30T22:35:47",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 5,
  "cases": [
   {
    "inputs": [
@@ -19,50 +19,50 @@
     {
      "name": "grid",
      "type": "int[][]",
-     "rawValue": "[[0, 0, 0], [0, 0, 0], [0, 0, 0]]"
+     "rawValue": "[[1, 1]]"
     }
    ],
-   "expectedRaw": "-1"
+   "expectedRaw": "0"
   },
   {
    "inputs": [
     {
      "name": "grid",
      "type": "int[][]",
-     "rawValue": "[[5, 3, 6, 5, -4]]"
+     "rawValue": "[[1, 1, 0, 1, 1, 1], [1, 0, 1, 1, 1, 0], [1, 1, 0, 1, 0, 1]]"
     }
    ],
-   "expectedRaw": "-1"
+   "expectedRaw": "0"
   },
   {
    "inputs": [
     {
      "name": "grid",
      "type": "int[][]",
-     "rawValue": "[[0, 1]]"
+     "rawValue": "[[1, 1, 1]]"
     }
    ],
-   "expectedRaw": "-1"
+   "expectedRaw": "0"
   },
   {
    "inputs": [
     {
      "name": "grid",
      "type": "int[][]",
-     "rawValue": "[[0, 0, 0], [0, -3, 0]]"
+     "rawValue": "[[1]]"
     }
    ],
-   "expectedRaw": "-1"
+   "expectedRaw": "0"
   },
   {
    "inputs": [
     {
      "name": "grid",
      "type": "int[][]",
-     "rawValue": "[[-2, 1, 6]]"
+     "rawValue": "[[1, 0, 0, 1, 1, 0], [1, 1, 1, 0, 0, 1], [1, 1, 0, 1, 1, 0], [1, 1, 1, 0, 1, 1], [0, 0, 0, 1, 0, 0]]"
     }
    ],
-   "expectedRaw": "-1"
+   "expectedRaw": "0"
   }
  ]
 }

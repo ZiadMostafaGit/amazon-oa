@@ -1,7 +1,7 @@
 {
  "problemId": "google-realtime-temperature-window-statistics",
- "generatedAt": "2026-09-18T23:33:43",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:42",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,7 +9,7 @@
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"AVERAGE\", \"ADD 5\", \"MAX\", \"ADD 1\", \"ADD 9\", \"AVERAGE\", \"ADD 3\", \"AVERAGE\", \"MAX\"]"
+     "rawValue": "[\"AVERAGE\", \"ADD 5\", \"AVERAGE\", \"ADD 1\", \"ADD 9\", \"ADD -4\", \"ADD 3\", \"ADD 5\", \"MAX\"]"
     },
     {
      "name": "windowSize",
@@ -17,44 +17,59 @@
      "rawValue": "3"
     }
    ],
-   "expectedRaw": "[\"null\", \"5\", \"5/1\", \"13/3\", \"9\"]"
+   "expectedRaw": "[\"null\", \"5/1\", \"5\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"ADD -2\", \"MAX\", \"AVERAGE\", \"AVERAGE\", \"ADD -4\", \"MAX\", \"ADD -2\", \"ADD 2\"]"
+     "rawValue": "[\"ADD -4\", \"AVERAGE\", \"MAX\", \"ADD -4\", \"ADD -2\", \"ADD -4\", \"AVERAGE\", \"MAX\"]"
     },
     {
      "name": "windowSize",
      "type": "int",
-     "rawValue": "0"
+     "rawValue": "1"
     }
    ],
-   "expectedRaw": "[\"null\", \"null\", \"null\", \"null\"]"
+   "expectedRaw": "[\"-4/1\", \"-4\", \"-4/1\", \"-4\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"MAX\", \"MAX\", \"ADD 5\", \"MAX\", \"AVERAGE\", \"ADD 9\", \"MAX\", \"ADD 1\", \"AVERAGE\", \"AVERAGE\", \"ADD 3\", \"AVERAGE\"]"
+     "rawValue": "[\"ADD 9\", \"ADD -4\", \"ADD 9\", \"ADD -4\", \"ADD 1\", \"ADD 3\"]"
     },
     {
      "name": "windowSize",
      "type": "int",
-     "rawValue": "3"
+     "rawValue": "1"
     }
    ],
-   "expectedRaw": "[\"null\", \"null\", \"5\", \"5/1\", \"9\", \"5/1\", \"5/1\", \"13/3\"]"
+   "expectedRaw": "[]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"ADD -4\", \"ADD 2\", \"AVERAGE\", \"MAX\", \"ADD -2\", \"ADD -2\", \"MAX\"]"
+     "rawValue": "[\"ADD 5\", \"ADD 1\", \"ADD 3\", \"AVERAGE\", \"MAX\", \"AVERAGE\", \"ADD 9\", \"AVERAGE\", \"AVERAGE\", \"MAX\", \"MAX\", \"MAX\", \"AVERAGE\"]"
+    },
+    {
+     "name": "windowSize",
+     "type": "int",
+     "rawValue": "6"
+    }
+   ],
+   "expectedRaw": "[\"3/1\", \"5\", \"3/1\", \"9/2\", \"9/2\", \"9\", \"9\", \"9\", \"9/2\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[]",
+     "rawValue": "[\"ADD 1\", \"ADD -4\"]"
     },
     {
      "name": "windowSize",
@@ -62,37 +77,22 @@
      "rawValue": "2"
     }
    ],
-   "expectedRaw": "[\"-1/1\", \"2\", \"-2\"]"
+   "expectedRaw": "[]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"AVERAGE\", \"AVERAGE\", \"ADD -2\", \"MAX\", \"MAX\", \"ADD -4\", \"ADD 2\"]"
+     "rawValue": "[\"ADD 5\"]"
     },
     {
      "name": "windowSize",
      "type": "int",
-     "rawValue": "-2"
+     "rawValue": "1"
     }
    ],
-   "expectedRaw": "[\"null\", \"null\", \"null\", \"null\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "operations",
-     "type": "String[]",
-     "rawValue": "[\"a\", \"abc\", \"0\"]"
-    },
-    {
-     "name": "windowSize",
-     "type": "int",
-     "rawValue": "-2"
-    }
-   ],
-   "expectedRaw": "[\"null\", \"null\", \"null\"]"
+   "expectedRaw": "[]"
   }
  ]
 }

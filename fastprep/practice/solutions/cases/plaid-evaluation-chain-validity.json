@@ -1,8 +1,8 @@
 {
  "problemId": "plaid-evaluation-chain-validity",
- "generatedAt": "2026-09-18T23:33:54",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 3,
+ "generatedAt": "2026-11-30T22:35:57",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 0,
  "cases": [
   {
    "inputs": [
@@ -19,7 +19,7 @@
     {
      "name": "links",
      "type": "String[][]",
-     "rawValue": "[[\"check\", \"missing\"], [\"check\", \"missing\"], [\"check\", \"missing\"]]"
+     "rawValue": "[[\"a\", \"d1CaA\", \"B\"]]"
     }
    ],
    "expectedRaw": "[\"INVALID\"]"
@@ -29,7 +29,7 @@
     {
      "name": "links",
      "type": "String[][]",
-     "rawValue": "[[\"A\", \"B\"], [\"B\", \"A\"], [\"A\", \"B\"]]"
+     "rawValue": "[[\"B\", \"bce1aB\", \"c0B\", \"a2\"], [\"Ce\", \"BcA3C\", \"c\", \"313c1B\"], [\"b\", \"c\", \"ccB\", \"d0\"], [\"Cde\", \"A\", \"2b\", \"ea1aA\"], [\"BB\", \"BBB\", \"0bc\", \"A\"], [\"BCde2d\", \"3eb33A\", \"32\", \"dBeCbC\"]]"
     }
    ],
    "expectedRaw": "[\"INVALID\"]"
@@ -39,7 +39,7 @@
     {
      "name": "links",
      "type": "String[][]",
-     "rawValue": "[[\"B\", \"A\", \"B\"], [\"B\", \"A\"]]"
+     "rawValue": "[[\"33dB\", \"2Ba\", \"0\"], [\"a0\", \"23c\", \"de33\"]]"
     }
    ],
    "expectedRaw": "[\"INVALID\"]"
@@ -49,7 +49,7 @@
     {
      "name": "links",
      "type": "String[][]",
-     "rawValue": "[[\"0\", \"cat\", \"a\", \"abc\", \"0\"]]"
+     "rawValue": "[[\"missing\", \"CAc\"], [\"missing\", \"3BB03c\"]]"
     }
    ],
    "expectedRaw": "[\"INVALID\"]"
@@ -59,7 +59,7 @@
     {
      "name": "links",
      "type": "String[][]",
-     "rawValue": "[[\"ab\", \"ab\", \"ab\"]]"
+     "rawValue": "[[\"E1\", \"E2\"], [\"E2\", \"ecCa3\"], [\"E5\", \"ecc1\"], [\"a\", \"false\"]]"
     }
    ],
    "expectedRaw": "[\"INVALID\"]"

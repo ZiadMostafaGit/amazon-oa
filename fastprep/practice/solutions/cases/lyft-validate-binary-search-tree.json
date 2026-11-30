@@ -1,115 +1,15 @@
 {
  "problemId": "lyft-validate-binary-search-tree",
- "generatedAt": "2026-09-18T23:33:49",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 6,
+ "generatedAt": "2026-11-30T22:35:49",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 128,
  "cases": [
   {
    "inputs": [
     {
      "name": "values",
      "type": "int[]",
-     "rawValue": "[2]"
-    },
-    {
-     "name": "left",
-     "type": "int[]",
-     "rawValue": "[-1, -1, -1]"
-    },
-    {
-     "name": "right",
-     "type": "int[]",
-     "rawValue": "[-1, 2, -1]"
-    },
-    {
-     "name": "root",
-     "type": "int",
-     "rawValue": "0"
-    }
-   ],
-   "expectedRaw": "true"
-  },
-  {
-   "inputs": [
-    {
-     "name": "values",
-     "type": "int[]",
-     "rawValue": "[2, 3, 3]"
-    },
-    {
-     "name": "left",
-     "type": "int[]",
-     "rawValue": "[1, -1, 0]"
-    },
-    {
-     "name": "right",
-     "type": "int[]",
-     "rawValue": "[2, -1, -1, -1]"
-    },
-    {
-     "name": "root",
-     "type": "int",
-     "rawValue": "0"
-    }
-   ],
-   "expectedRaw": "false"
-  },
-  {
-   "inputs": [
-    {
-     "name": "values",
-     "type": "int[]",
-     "rawValue": "[5, 6, 1, 3, 0]"
-    },
-    {
-     "name": "left",
-     "type": "int[]",
-     "rawValue": "[3, 1, 1, -1, -1]"
-    },
-    {
-     "name": "right",
-     "type": "int[]",
-     "rawValue": "[2, 0, -1, -1]"
-    },
-    {
-     "name": "root",
-     "type": "int",
-     "rawValue": "3"
-    }
-   ],
-   "expectedRaw": "true"
-  },
-  {
-   "inputs": [
-    {
-     "name": "values",
-     "type": "int[]",
-     "rawValue": "[2, 3, 1, 0, 1]"
-    },
-    {
-     "name": "left",
-     "type": "int[]",
-     "rawValue": "[1, -1, -1]"
-    },
-    {
-     "name": "right",
-     "type": "int[]",
-     "rawValue": "[-1, -1]"
-    },
-    {
-     "name": "root",
-     "type": "int",
-     "rawValue": "0"
-    }
-   ],
-   "expectedRaw": "false"
-  },
-  {
-   "inputs": [
-    {
-     "name": "values",
-     "type": "int[]",
-     "rawValue": "[2, 3]"
+     "rawValue": "[2, 3, 1]"
     },
     {
      "name": "left",
@@ -119,6 +19,81 @@
     {
      "name": "right",
      "type": "int[]",
+     "rawValue": "[-1, -1, 2]"
+    },
+    {
+     "name": "root",
+     "type": "int",
+     "rawValue": "0"
+    }
+   ],
+   "expectedRaw": "true"
+  },
+  {
+   "inputs": [
+    {
+     "name": "values",
+     "type": "int[]",
+     "rawValue": "[3, 4, 6, 5, 1]"
+    },
+    {
+     "name": "left",
+     "type": "int[]",
+     "rawValue": "[-1, 3, 0, 1, 1]"
+    },
+    {
+     "name": "right",
+     "type": "int[]",
+     "rawValue": "[-1, -1, 4, 4, 2]"
+    },
+    {
+     "name": "root",
+     "type": "int",
+     "rawValue": "1"
+    }
+   ],
+   "expectedRaw": "false"
+  },
+  {
+   "inputs": [
+    {
+     "name": "values",
+     "type": "int[]",
+     "rawValue": "[2, 1, 3]"
+    },
+    {
+     "name": "left",
+     "type": "int[]",
+     "rawValue": "[-1, 1, -1]"
+    },
+    {
+     "name": "right",
+     "type": "int[]",
+     "rawValue": "[2, -1, -1]"
+    },
+    {
+     "name": "root",
+     "type": "int",
+     "rawValue": "0"
+    }
+   ],
+   "expectedRaw": "true"
+  },
+  {
+   "inputs": [
+    {
+     "name": "values",
+     "type": "int[]",
+     "rawValue": "[1, 3]"
+    },
+    {
+     "name": "left",
+     "type": "int[]",
+     "rawValue": "[-1, -1]"
+    },
+    {
+     "name": "right",
+     "type": "int[]",
      "rawValue": "[-1, -1]"
     },
     {
@@ -134,22 +109,47 @@
     {
      "name": "values",
      "type": "int[]",
-     "rawValue": "[5, 2]"
+     "rawValue": "[8, 12, 4]"
     },
     {
      "name": "left",
      "type": "int[]",
-     "rawValue": "[-1, -1, 1]"
+     "rawValue": "[8, 5, 3]"
     },
     {
      "name": "right",
      "type": "int[]",
-     "rawValue": "[2, -1, -1, -1]"
+     "rawValue": "[3, 0, 3]"
     },
     {
      "name": "root",
      "type": "int",
      "rawValue": "1"
+    }
+   ],
+   "expectedRaw": "false"
+  },
+  {
+   "inputs": [
+    {
+     "name": "values",
+     "type": "int[]",
+     "rawValue": "[3, 2]"
+    },
+    {
+     "name": "left",
+     "type": "int[]",
+     "rawValue": "[-1, 8]"
+    },
+    {
+     "name": "right",
+     "type": "int[]",
+     "rawValue": "[-1, -1]"
+    },
+    {
+     "name": "root",
+     "type": "int",
+     "rawValue": "0"
     }
    ],
    "expectedRaw": "true"

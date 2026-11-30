@@ -103,9 +103,9 @@ def catalogue(detail: dict) -> list[dict]:
                         "the runner calls it with exactly these arguments."})
     import cpp
     if cpp.supported(detail):
-        out.append({"id": "cpp", "label": "C++17", "mode": "cpp",
+        out.append({"id": "cpp", "label": "C++23", "mode": "cpp",
                     "runnable": _HAS_CPP, "starter": cpp.starter(detail),
-                    "note": "g++ -std=gnu++17 -O2. Write the function (or a class Solution "
+                    "note": "g++ -std=gnu++23 -O2 (C++23: ranges, std::format, std::print, contains). Write the function (or a class Solution "
                             "with it as a method); bits/stdc++.h and namespace std are in. "
                             "cout inside your function is shown per case."
                             if _HAS_CPP else
@@ -113,9 +113,9 @@ def catalogue(detail: dict) -> list[dict]:
     import compiled, java, rust
     if java.supported(detail):
         ok = compiled.runnable("java")
-        out.append({"id": "java", "label": "Java 21", "mode": "java", "runnable": ok,
+        out.append({"id": "java", "label": "Java 25", "mode": "java", "runnable": ok,
                     "starter": java.starter(detail),
-                    "note": "javac + java 21. Write class Solution with this method; java.util.*, "
+                    "note": "javac + java 25. Write class Solution with this method; java.util.*, "
                             "streams and java.math are imported. System.out inside your method "
                             "is shown per case." if ok else
                             "No JDK on this machine, so this is for reading only."})

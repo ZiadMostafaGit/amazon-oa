@@ -1,7 +1,7 @@
 {
  "problemId": "salesforce-flatten-nested-map-paths",
- "generatedAt": "2026-09-18T23:33:56",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:59",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,60 +9,60 @@
     {
      "name": "tokens",
      "type": "String[]",
-     "rawValue": "[\"c=1\", \"}\", \"d=2\"]"
+     "rawValue": "[\"}{{d\", \"}\", \"d=2\"]"
     }
    ],
-   "expectedRaw": "[\"c=1\", \"d=2\"]"
+   "expectedRaw": "[\"}{{d\", \"d=2\"]"
   },
   {
    "inputs": [
     {
      "name": "tokens",
      "type": "String[]",
-     "rawValue": "[\"x=1\", \"x=1\"]"
+     "rawValue": "[\"items=[x,y]\", \"}\", \"ae3a\", \"}\"]"
     }
    ],
-   "expectedRaw": "[\"x=1\", \"x=1\"]"
+   "expectedRaw": "[\"items=[x,y]\", \"ae3a\"]"
   },
   {
    "inputs": [
     {
      "name": "tokens",
      "type": "String[]",
-     "rawValue": "[\"c=1\", \"a{\", \"}\", \"d=2\", \"}\", \"b{\", \"d=2\"]"
+     "rawValue": "[\"root{\", \"root{\", \"items=[x,y]\"]"
     }
    ],
-   "expectedRaw": "[\"c=1\", \"d=2\", \"b.d=2\"]"
+   "expectedRaw": "[\"root.root.items=[x,y]\"]"
   },
   {
    "inputs": [
     {
      "name": "tokens",
      "type": "String[]",
-     "rawValue": "[\"a{\", \"b{\", \"c=1\", \"d=2\"]"
+     "rawValue": "[\"b{\", \"}\", \"2[ac}=\", \"31=\", \"d[,a\"]"
     }
    ],
-   "expectedRaw": "[\"a.b.c=1\", \"a.b.d=2\"]"
+   "expectedRaw": "[\"2[ac}=\", \"31=\", \"d[,a\"]"
   },
   {
    "inputs": [
     {
      "name": "tokens",
      "type": "String[]",
-     "rawValue": "[\"b{\", \"}\", \"}\", \"a{\", \"d=2\"]"
+     "rawValue": "[\"x=1\", \"c1\"]"
     }
    ],
-   "expectedRaw": "[\"a.d=2\"]"
+   "expectedRaw": "[\"x=1\", \"c1\"]"
   },
   {
    "inputs": [
     {
      "name": "tokens",
      "type": "String[]",
-     "rawValue": "[\"items=[x,y]\", \"}\", \"root{\"]"
+     "rawValue": "[\",2,\", \"=e\"]"
     }
    ],
-   "expectedRaw": "[\"items=[x,y]\"]"
+   "expectedRaw": "[\",2,\", \"=e\"]"
   }
  ]
 }

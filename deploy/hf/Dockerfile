@@ -3,10 +3,10 @@
 FROM python:3.12-alpine
 
 RUN apk add --no-cache g++ git \
- && H=$(echo '#include <bits/stdc++.h>' | g++ -std=gnu++17 -x c++ -H -fsyntax-only - 2>&1 | grep -m1 'stdc++.h' | awk '{print $2}') \
+ && H=$(echo '#include <bits/stdc++.h>' | g++ -std=gnu++23 -x c++ -H -fsyntax-only - 2>&1 | grep -m1 'stdc++.h' | awk '{print $2}') \
  && mkdir -p /usr/local/share/fp-pch/bits \
  && cp "$H" /usr/local/share/fp-pch/bits/stdc++.h \
- && g++ -std=gnu++17 -O2 -pipe -fdiagnostics-color=never -w -x c++-header "$H" \
+ && g++ -std=gnu++23 -O2 -pipe -fdiagnostics-color=never -w -x c++-header "$H" \
         -o /usr/local/share/fp-pch/bits/stdc++.h.gch
 
 # the code and the problem bank, from GitHub (change CODE_REV or Factory rebuild to update)

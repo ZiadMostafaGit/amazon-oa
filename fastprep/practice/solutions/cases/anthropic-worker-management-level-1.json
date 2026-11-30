@@ -1,68 +1,68 @@
 {
  "problemId": "anthropic-worker-management-level-1",
- "generatedAt": "2026-09-18T23:33:33",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 4,
+ "generatedAt": "2026-11-30T22:35:27",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 3,
  "cases": [
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"ADD_WORKER\", \"Ashley\", \"Middle Developer\", \"150\"], [\"REGISTER\", \"Ashley\", \"10\"], [\"GET\", \"Ashley\"], [\"REGISTER\", \"Ashley\", \"40\"], [\"REGISTER\", \"Ashley\", \"67\"], [\"REGISTER\", \"Ashley\", \"100\"], [\"GET\", \"Walter\"], [\"REGISTER\", \"Walter\", \"120\"]]"
+     "rawValue": "[[\"0aB\"], [\"0bC\", \"d1CaA\"], [\"3c\", \"_C1c02\"]]"
     }
    ],
-   "expectedRaw": "[\"true\", \"registered\", \"0\", \"registered\", \"registered\", \"registered\", \"\", \"invalid_request\"]"
+   "expectedRaw": "[\"\", \"\", \"\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"GET\", \"Walter\"], [\"GET\", \"Ashley\"], [\"ADD_WORKER\", \"Ashley\", \"Middle Developer\", \"150\"], [\"REGISTER\", \"Ashley\", \"100\"], [\"GET\", \"Ashley\"], [\"ADD_WORKER\", \"Ashley\", \"Junior Developer\", \"100\"], [\"GET\", \"Walter\"], [\"REGISTER\", \"Walter\", \"120\"], [\"REGISTER\", \"Ashley\", \"67\"], [\"REGISTER\", \"Ashley\", \"10\"], [\"REGISTER\", \"Ashley\", \"25\"], [\"GET\", \"Walter\"], [\"REGISTER\", \"Ashley\", \"40\"]]"
+     "rawValue": "[[\"2BbB\", \"bce1aB\"]]"
     }
    ],
-   "expectedRaw": "[\"\", \"\", \"true\", \"registered\", \"0\", \"false\", \"\", \"invalid_request\", \"registered\", \"registered\", \"registered\", \"\", \"registered\"]"
+   "expectedRaw": "[\"\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"ADD_WORKER\", \"Ashley\", \"Middle Developer\", \"150\"], [\"ADD_WORKER\", \"Ashley\", \"Junior Developer\", \"100\"], [\"REGISTER\", \"Ashley\", \"10\"], [\"REGISTER\", \"Ashley\", \"25\"], [\"GET\", \"Ashley\"], [\"REGISTER\", \"Ashley\", \"40\"], [\"REGISTER\", \"Ashley\", \"67\"], [\"REGISTER\", \"Ashley\", \"100\"], [\"REGISTER\", \"Walter\", \"120\"]]"
+     "rawValue": "[[\"2\"], [\"e0\"], [\"A\", \"Cac\"]]"
     }
    ],
-   "expectedRaw": "[\"true\", \"false\", \"registered\", \"registered\", \"15\", \"registered\", \"registered\", \"registered\", \"invalid_request\"]"
+   "expectedRaw": "[\"\", \"\", \"\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"REGISTER\", \"Ashley\", \"67\"], [\"GET\", \"Walter\"], [\"Junior Developer\", \"Ashley\", \"ADD_WORKER\", \"100\", \"Ashley\"], [\"GET\", \"Ashley\"], [\"REGISTER\", \"Ashley\", \"25\"], [\"REGISTER\", \"Ashley\", \"10\"], [\"REGISTER\", \"Walter\", \"120\"], [\"REGISTER\", \"Ashley\", \"100\"], [\"REGISTER\", \"Ashley\", \"40\"], [\"GET\", \"Ashley\"]]"
+     "rawValue": "[[\"10\", \"yz\", \"1\", \"cat\", \"b\"], [\"10\", \"blue\"]]"
     }
    ],
-   "expectedRaw": "[\"invalid_request\", \"\", \"\", \"\", \"invalid_request\", \"invalid_request\", \"invalid_request\", \"invalid_request\", \"invalid_request\", \"\"]"
+   "expectedRaw": "[\"\", \"\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"ADD_WORKER\", \"Ashley\", \"Middle Developer\", \"150\"], [\"Junior Developer\", \"100\", \"Ashley\"], [\"REGISTER\", \"Ashley\", \"10\"], [\"REGISTER\", \"Ashley\", \"25\"], [\"GET\", \"Ashley\"], [\"REGISTER\", \"Ashley\", \"40\"], [\"REGISTER\", \"Ashley\", \"67\"], [\"REGISTER\", \"Ashley\", \"100\"], [\"GET\", \"Ashley\"], [\"GET\", \"Walter\"], [\"REGISTER\", \"Walter\", \"120\"]]"
+     "rawValue": "[[\"3Ad__3\"], [\"dBeC_b\", \"Beb0\", \"2A_\", \"0ceB\", \"B21\", \"eB\"], [\"1123Cd\", \"AdAa\", \"A3ed22\", \"_2\", \"2B3\", \"dBA2Ba\"], [\"0da0e\"], [\"c0__Cd\", \"33B\", \"0021\", \"_1_ed3\", \"b\", \"b1a\"], [\"eA02\"]]"
     }
    ],
-   "expectedRaw": "[\"true\", \"\", \"registered\", \"registered\", \"15\", \"registered\", \"registered\", \"registered\", \"42\", \"\", \"invalid_request\"]"
+   "expectedRaw": "[\"\", \"\", \"\", \"\", \"\", \"\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"ADD_WORKER\", \"Ashley\", \"Middle Developer\", \"150\"], [\"ADD_WORKER\", \"Ashley\", \"Junior Developer\", \"100\"], [\"REGISTER\", \"Ashley\", \"10\"], [\"REGISTER\", \"Ashley\", \"25\"], [\"GET\", \"Ashley\"], [\"25\", \"67\", \"Ashley\", \"67\", \"25\"], [\"REGISTER\", \"Ashley\", \"100\"], [\"GET\", \"Ashley\"], [\"GET\", \"Walter\"], [\"REGISTER\", \"Walter\", \"120\"]]"
+     "rawValue": "[[\"1\", \"ab\", \"10\"], [\"yz\", \"1\", \"abc\", \"bc\", \"cat\", \"x\"]]"
     }
    ],
-   "expectedRaw": "[\"true\", \"false\", \"registered\", \"registered\", \"15\", \"\", \"registered\", \"15\", \"\", \"invalid_request\"]"
+   "expectedRaw": "[\"\", \"\"]"
   }
  ]
 }

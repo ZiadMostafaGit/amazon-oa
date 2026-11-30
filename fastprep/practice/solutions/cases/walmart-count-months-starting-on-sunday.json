@@ -1,7 +1,7 @@
 {
  "problemId": "walmart-count-months-starting-on-sunday",
- "generatedAt": "2026-09-18T23:34:01",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:36:06",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,27 +9,12 @@
     {
      "name": "startYear",
      "type": "int",
-     "rawValue": "2001"
+     "rawValue": "7"
     },
     {
      "name": "endYear",
      "type": "int",
-     "rawValue": "2024"
-    }
-   ],
-   "expectedRaw": "42"
-  },
-  {
-   "inputs": [
-    {
-     "name": "startYear",
-     "type": "int",
-     "rawValue": "2000"
-    },
-    {
-     "name": "endYear",
-     "type": "int",
-     "rawValue": "0"
+     "rawValue": "19"
     }
    ],
    "expectedRaw": "0"
@@ -39,57 +24,72 @@
     {
      "name": "startYear",
      "type": "int",
-     "rawValue": "0"
+     "rawValue": "3"
     },
     {
      "name": "endYear",
      "type": "int",
-     "rawValue": "2007"
+     "rawValue": "16"
     }
    ],
-   "expectedRaw": "13"
+   "expectedRaw": "0"
   },
   {
    "inputs": [
     {
      "name": "startYear",
-     "type": "int",
-     "rawValue": "0"
-    },
-    {
-     "name": "endYear",
-     "type": "int",
-     "rawValue": "2024"
-    }
-   ],
-   "expectedRaw": "43"
-  },
-  {
-   "inputs": [
-    {
-     "name": "startYear",
-     "type": "int",
-     "rawValue": "2000"
-    },
-    {
-     "name": "endYear",
-     "type": "int",
-     "rawValue": "2003"
-    }
-   ],
-   "expectedRaw": "6"
-  },
-  {
-   "inputs": [
-    {
-     "name": "startYear",
-     "type": "int",
-     "rawValue": "-3"
-    },
-    {
-     "name": "endYear",
      "type": "int",
      "rawValue": "2"
+    },
+    {
+     "name": "endYear",
+     "type": "int",
+     "rawValue": "9"
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "startYear",
+     "type": "int",
+     "rawValue": "16"
+    },
+    {
+     "name": "endYear",
+     "type": "int",
+     "rawValue": "7"
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "startYear",
+     "type": "int",
+     "rawValue": "7"
+    },
+    {
+     "name": "endYear",
+     "type": "int",
+     "rawValue": "11"
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "startYear",
+     "type": "int",
+     "rawValue": "10"
+    },
+    {
+     "name": "endYear",
+     "type": "int",
+     "rawValue": "1"
     }
    ],
    "expectedRaw": "0"

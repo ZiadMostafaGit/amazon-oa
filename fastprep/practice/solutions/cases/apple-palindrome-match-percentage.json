@@ -1,7 +1,7 @@
 {
  "problemId": "apple-palindrome-match-percentage",
- "generatedAt": "2026-09-18T23:33:33",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:27",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,50 +9,10 @@
     {
      "name": "text",
      "type": "String",
-     "rawValue": "\"raacecar\""
+     "rawValue": "\"eaedb\""
     }
    ],
-   "expectedRaw": "\"50.00\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "text",
-     "type": "String",
-     "rawValue": "\"raccar\""
-    }
-   ],
-   "expectedRaw": "\"100.00\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "text",
-     "type": "String",
-     "rawValue": "\"abcdeefa\""
-    }
-   ],
-   "expectedRaw": "\"25.00\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "text",
-     "type": "String",
-     "rawValue": "\"1\""
-    }
-   ],
-   "expectedRaw": "\"100.00\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "text",
-     "type": "String",
-     "rawValue": "\"abcca\""
-    }
-   ],
-   "expectedRaw": "\"50.00\""
+   "expectedRaw": "\"0.00\""
   },
   {
    "inputs": [
@@ -63,6 +23,46 @@
     }
    ],
    "expectedRaw": "\"25.00\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "text",
+     "type": "String",
+     "rawValue": "\"bedac\""
+    }
+   ],
+   "expectedRaw": "\"0.00\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "text",
+     "type": "String",
+     "rawValue": "\"bdebeb\""
+    }
+   ],
+   "expectedRaw": "\"33.33\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "text",
+     "type": "String",
+     "rawValue": "\"b\""
+    }
+   ],
+   "expectedRaw": "\"100.00\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "text",
+     "type": "String",
+     "rawValue": "\"abc\""
+    }
+   ],
+   "expectedRaw": "\"0.00\""
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
  "problemId": "voleon-count-palindromic-substrings",
- "generatedAt": "2026-09-18T23:34:00",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:36:06",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,30 +9,10 @@
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"aabc\""
+     "rawValue": "\"eaedb\""
     }
    ],
-   "expectedRaw": "5"
-  },
-  {
-   "inputs": [
-    {
-     "name": "s",
-     "type": "String",
-     "rawValue": "\"ac\""
-    }
-   ],
-   "expectedRaw": "2"
-  },
-  {
-   "inputs": [
-    {
-     "name": "s",
-     "type": "String",
-     "rawValue": "\"abbaa\""
-    }
-   ],
-   "expectedRaw": "8"
+   "expectedRaw": "6"
   },
   {
    "inputs": [
@@ -49,10 +29,30 @@
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"1\""
+     "rawValue": "\"b\""
     }
    ],
    "expectedRaw": "1"
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"becaea\""
+    }
+   ],
+   "expectedRaw": "7"
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"bb\""
+    }
+   ],
+   "expectedRaw": "3"
   },
   {
    "inputs": [

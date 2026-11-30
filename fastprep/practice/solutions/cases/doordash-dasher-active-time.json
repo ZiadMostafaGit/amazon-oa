@@ -1,35 +1,20 @@
 {
  "problemId": "doordash-dasher-active-time",
- "generatedAt": "2026-09-18T23:33:39",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 1,
+ "generatedAt": "2026-11-30T22:35:37",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 22,
  "cases": [
   {
    "inputs": [
     {
      "name": "timestamps",
      "type": "int[]",
-     "rawValue": "[620, 735, 765]"
+     "rawValue": "[2, 2, 5, 10]"
     },
     {
      "name": "actions",
      "type": "String[]",
-     "rawValue": "[\"PICKUP\", \"DROPOFF\", \"PICKUP\", \"PICKUP\", \"DROPOFF\", \"DROPOFF\"]"
-    }
-   ],
-   "expectedRaw": "115"
-  },
-  {
-   "inputs": [
-    {
-     "name": "timestamps",
-     "type": "int[]",
-     "rawValue": "[-3]"
-    },
-    {
-     "name": "actions",
-     "type": "String[]",
-     "rawValue": "[\"blue\", \"abc\", \"10\"]"
+     "rawValue": "[\"PICKUP\", \"PICKUP\", \"DROPOFF\", \"PICKUP\"]"
     }
    ],
    "expectedRaw": "0"
@@ -39,27 +24,12 @@
     {
      "name": "timestamps",
      "type": "int[]",
-     "rawValue": "[865, 550, 510, 620, 735, 510]"
+     "rawValue": "[12]"
     },
     {
      "name": "actions",
      "type": "String[]",
-     "rawValue": "[\"PICKUP\", \"DROPOFF\", \"DROPOFF\", \"PICKUP\", \"PICKUP\", \"DROPOFF\", \"DROPOFF\"]"
-    }
-   ],
-   "expectedRaw": "-315"
-  },
-  {
-   "inputs": [
-    {
-     "name": "timestamps",
-     "type": "int[]",
-     "rawValue": "[510, 550, 620, 765]"
-    },
-    {
-     "name": "actions",
-     "type": "String[]",
-     "rawValue": "[\"DROPOFF\", \"PICKUP\", \"PICKUP\", \"DROPOFF\"]"
+     "rawValue": "[\"DROPOFF\"]"
     }
    ],
    "expectedRaw": "0"
@@ -69,7 +39,22 @@
     {
      "name": "timestamps",
      "type": "int[]",
-     "rawValue": "[0, 5]"
+     "rawValue": "[1, 3, 3, 12]"
+    },
+    {
+     "name": "actions",
+     "type": "String[]",
+     "rawValue": "[\"DROPOFF\", \"PICKUP\", \"PICKUP\", \"PICKUP\"]"
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "timestamps",
+     "type": "int[]",
+     "rawValue": "[5, 10, 20, 20]"
     },
     {
      "name": "actions",
@@ -77,22 +62,37 @@
      "rawValue": "[\"DROPOFF\", \"PICKUP\", \"DROPOFF\", \"DROPOFF\"]"
     }
    ],
-   "expectedRaw": "0"
+   "expectedRaw": "10"
   },
   {
    "inputs": [
     {
      "name": "timestamps",
      "type": "int[]",
-     "rawValue": "[765, 550, 550, 865, 513, 620, 735]"
+     "rawValue": "[0, 7, 620, 735, 765, 865]"
     },
     {
      "name": "actions",
      "type": "String[]",
-     "rawValue": "[\"PICKUP\", \"DROPOFF\", \"PICKUP\", \"PICKUP\", \"DROPOFF\", \"DROPOFF\", \"DROPOFF\", \"PICKUP\"]"
+     "rawValue": "[\"PICKUP\", \"DROPOFF\", \"PICKUP\", \"DROPOFF\", \"DROPOFF\", \"DROPOFF\"]"
     }
    ],
-   "expectedRaw": "-145"
+   "expectedRaw": "122"
+  },
+  {
+   "inputs": [
+    {
+     "name": "timestamps",
+     "type": "int[]",
+     "rawValue": "[1, 2]"
+    },
+    {
+     "name": "actions",
+     "type": "String[]",
+     "rawValue": "[\"PICKUP\", \"PICKUP\"]"
+    }
+   ],
+   "expectedRaw": "0"
   }
  ]
 }

@@ -1,8 +1,8 @@
 {
  "problemId": "microsoft-maximum-alloy-production",
- "generatedAt": "2026-11-06T16:49:32",
- "from": "reference solution, verified 2026-11-06T16:48:47",
- "rejected": 3,
+ "generatedAt": "2026-11-30T22:35:51",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 89,
  "cases": [
   {
    "inputs": [
@@ -14,17 +14,67 @@
     {
      "name": "stock",
      "type": "int[]",
-     "rawValue": "[-2, 1]"
+     "rawValue": "[6, 10]"
     },
     {
      "name": "cost",
      "type": "int[]",
-     "rawValue": "[1, 1, 1]"
+     "rawValue": "[5, 6]"
     },
     {
      "name": "budget",
      "type": "long",
-     "rawValue": "-3"
+     "rawValue": "6"
+    }
+   ],
+   "expectedRaw": "2"
+  },
+  {
+   "inputs": [
+    {
+     "name": "composition",
+     "type": "int[]",
+     "rawValue": "[1, 1]"
+    },
+    {
+     "name": "stock",
+     "type": "int[]",
+     "rawValue": "[4, 11]"
+    },
+    {
+     "name": "cost",
+     "type": "int[]",
+     "rawValue": "[4, 2]"
+    },
+    {
+     "name": "budget",
+     "type": "long",
+     "rawValue": "9"
+    }
+   ],
+   "expectedRaw": "6"
+  },
+  {
+   "inputs": [
+    {
+     "name": "composition",
+     "type": "int[]",
+     "rawValue": "[8]"
+    },
+    {
+     "name": "stock",
+     "type": "int[]",
+     "rawValue": "[7]"
+    },
+    {
+     "name": "cost",
+     "type": "int[]",
+     "rawValue": "[10]"
+    },
+    {
+     "name": "budget",
+     "type": "long",
+     "rawValue": "5"
     }
    ],
    "expectedRaw": "0"
@@ -34,17 +84,17 @@
     {
      "name": "composition",
      "type": "int[]",
-     "rawValue": "[-4, 2, 3, -2]"
+     "rawValue": "[7, 5, 10, 6]"
     },
     {
      "name": "stock",
      "type": "int[]",
-     "rawValue": "[2, -5, 0, -3]"
+     "rawValue": "[1, 8, 10, 2]"
     },
     {
      "name": "cost",
      "type": "int[]",
-     "rawValue": "[-3]"
+     "rawValue": "[2, 7, 8, 4]"
     },
     {
      "name": "budget",
@@ -59,67 +109,17 @@
     {
      "name": "composition",
      "type": "int[]",
-     "rawValue": "[1, 1]"
+     "rawValue": "[7, 1, 1]"
     },
     {
      "name": "stock",
      "type": "int[]",
-     "rawValue": "[0, 1, 0]"
+     "rawValue": "[8, 1, 8]"
     },
     {
      "name": "cost",
      "type": "int[]",
-     "rawValue": "[1, 1]"
-    },
-    {
-     "name": "budget",
-     "type": "long",
-     "rawValue": "0"
-    }
-   ],
-   "expectedRaw": "0"
-  },
-  {
-   "inputs": [
-    {
-     "name": "composition",
-     "type": "int[]",
-     "rawValue": "[1, 2]"
-    },
-    {
-     "name": "stock",
-     "type": "int[]",
-     "rawValue": "[0]"
-    },
-    {
-     "name": "cost",
-     "type": "int[]",
-     "rawValue": "[1, 2]"
-    },
-    {
-     "name": "budget",
-     "type": "long",
-     "rawValue": "0"
-    }
-   ],
-   "expectedRaw": "0"
-  },
-  {
-   "inputs": [
-    {
-     "name": "composition",
-     "type": "int[]",
-     "rawValue": "[2, -1]"
-    },
-    {
-     "name": "stock",
-     "type": "int[]",
-     "rawValue": "[2]"
-    },
-    {
-     "name": "cost",
-     "type": "int[]",
-     "rawValue": "[3]"
+     "rawValue": "[6, 10, 10]"
     },
     {
      "name": "budget",
@@ -134,22 +134,22 @@
     {
      "name": "composition",
      "type": "int[]",
-     "rawValue": "[-7, 3, -2, 4, -3]"
+     "rawValue": "[2, 2]"
     },
     {
      "name": "stock",
      "type": "int[]",
-     "rawValue": "[7, 3, 3]"
+     "rawValue": "[0, 0]"
     },
     {
      "name": "cost",
      "type": "int[]",
-     "rawValue": "[5, 3]"
+     "rawValue": "[4, 4]"
     },
     {
      "name": "budget",
      "type": "long",
-     "rawValue": "-3"
+     "rawValue": "2"
     }
    ],
    "expectedRaw": "0"

@@ -1,20 +1,50 @@
 {
  "problemId": "google-horse-genetic-relatedness",
- "generatedAt": "2026-09-18T23:33:42",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:40",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 74,
  "cases": [
   {
    "inputs": [
     {
      "name": "horseIds",
      "type": "String[]",
-     "rawValue": "[\"Blaze\", \"Blaze\"]"
+     "rawValue": "[\"Comet\", \"Nova\", \"Blaze\"]"
     },
     {
      "name": "motherIds",
      "type": "String[]",
-     "rawValue": "[\"\", \"Blaze\", \"\", \"Nova\"]"
+     "rawValue": "[\"\", \"Nova\", \"\"]"
+    },
+    {
+     "name": "fatherIds",
+     "type": "String[]",
+     "rawValue": "[\"\", \"\", \"\"]"
+    },
+    {
+     "name": "horseA",
+     "type": "String",
+     "rawValue": "\"Nova\""
+    },
+    {
+     "name": "horseB",
+     "type": "String",
+     "rawValue": "\"Blaze\""
+    }
+   ],
+   "expectedRaw": "false"
+  },
+  {
+   "inputs": [
+    {
+     "name": "horseIds",
+     "type": "String[]",
+     "rawValue": "[\"b\", \"cad\"]"
+    },
+    {
+     "name": "motherIds",
+     "type": "String[]",
+     "rawValue": "[\"BAc\", \"d\"]"
     },
     {
      "name": "fatherIds",
@@ -24,132 +54,12 @@
     {
      "name": "horseA",
      "type": "String",
-     "rawValue": "\"\""
+     "rawValue": "\"dC\""
     },
     {
      "name": "horseB",
      "type": "String",
-     "rawValue": "\"Nova\""
-    }
-   ],
-   "expectedRaw": "false"
-  },
-  {
-   "inputs": [
-    {
-     "name": "horseIds",
-     "type": "String[]",
-     "rawValue": "[\"Nova\", \"Blaze\", \"Nova\", \"Comet\"]"
-    },
-    {
-     "name": "motherIds",
-     "type": "String[]",
-     "rawValue": "[\"\", \"Blaze\"]"
-    },
-    {
-     "name": "fatherIds",
-     "type": "String[]",
-     "rawValue": "[\"\", \"Blaze\", \"\"]"
-    },
-    {
-     "name": "horseA",
-     "type": "String",
-     "rawValue": "\"Blaze\""
-    },
-    {
-     "name": "horseB",
-     "type": "String",
-     "rawValue": "\"\""
-    }
-   ],
-   "expectedRaw": "false"
-  },
-  {
-   "inputs": [
-    {
-     "name": "horseIds",
-     "type": "String[]",
-     "rawValue": "[\"Blaze\", \"Nova\", \"\"]"
-    },
-    {
-     "name": "motherIds",
-     "type": "String[]",
-     "rawValue": "[\"Nova\", \"\", \"Nova\", \"\"]"
-    },
-    {
-     "name": "fatherIds",
-     "type": "String[]",
-     "rawValue": "[\"\"]"
-    },
-    {
-     "name": "horseA",
-     "type": "String",
-     "rawValue": "\"Blaze\""
-    },
-    {
-     "name": "horseB",
-     "type": "String",
-     "rawValue": "\"Nova\""
-    }
-   ],
-   "expectedRaw": "true"
-  },
-  {
-   "inputs": [
-    {
-     "name": "horseIds",
-     "type": "String[]",
-     "rawValue": "[\"Nova\", \"Comet\", \"Blaze\", \"Nova\"]"
-    },
-    {
-     "name": "motherIds",
-     "type": "String[]",
-     "rawValue": "[\"\", \"Nova\", \"Blaze\"]"
-    },
-    {
-     "name": "fatherIds",
-     "type": "String[]",
-     "rawValue": "[\"\"]"
-    },
-    {
-     "name": "horseA",
-     "type": "String",
-     "rawValue": "\"Nova\""
-    },
-    {
-     "name": "horseB",
-     "type": "String",
-     "rawValue": "\"Blaze\""
-    }
-   ],
-   "expectedRaw": "false"
-  },
-  {
-   "inputs": [
-    {
-     "name": "horseIds",
-     "type": "String[]",
-     "rawValue": "[\"1\", \"cat\"]"
-    },
-    {
-     "name": "motherIds",
-     "type": "String[]",
-     "rawValue": "[\"10\"]"
-    },
-    {
-     "name": "fatherIds",
-     "type": "String[]",
-     "rawValue": "[\"ab\", \"10\"]"
-    },
-    {
-     "name": "horseA",
-     "type": "String",
-     "rawValue": "\"10\""
-    },
-    {
-     "name": "horseB",
-     "type": "String",
-     "rawValue": "\"x\""
+     "rawValue": "\"e\""
     }
    ],
    "expectedRaw": "false"
@@ -164,12 +74,42 @@
     {
      "name": "motherIds",
      "type": "String[]",
-     "rawValue": "[\"Nova\", \"\", \"\"]"
+     "rawValue": "[\"\", \"Nova\", \"\"]"
     },
     {
      "name": "fatherIds",
      "type": "String[]",
-     "rawValue": "[\"\", \"Nova\"]"
+     "rawValue": "[\"\", \"\", \"\"]"
+    },
+    {
+     "name": "horseA",
+     "type": "String",
+     "rawValue": "\"Nova\""
+    },
+    {
+     "name": "horseB",
+     "type": "String",
+     "rawValue": "\"Comet\""
+    }
+   ],
+   "expectedRaw": "false"
+  },
+  {
+   "inputs": [
+    {
+     "name": "horseIds",
+     "type": "String[]",
+     "rawValue": "[\"Nova\", \"Blaze\"]"
+    },
+    {
+     "name": "motherIds",
+     "type": "String[]",
+     "rawValue": "[\"\", \"\"]"
+    },
+    {
+     "name": "fatherIds",
+     "type": "String[]",
+     "rawValue": "[\"\", \"\"]"
     },
     {
      "name": "horseA",
@@ -179,7 +119,67 @@
     {
      "name": "horseB",
      "type": "String",
-     "rawValue": "\"Comet\""
+     "rawValue": "\"Blaze\""
+    }
+   ],
+   "expectedRaw": "true"
+  },
+  {
+   "inputs": [
+    {
+     "name": "horseIds",
+     "type": "String[]",
+     "rawValue": "[\"Bb\", \"A\"]"
+    },
+    {
+     "name": "motherIds",
+     "type": "String[]",
+     "rawValue": "[\"\", \"\"]"
+    },
+    {
+     "name": "fatherIds",
+     "type": "String[]",
+     "rawValue": "[\"\", \"\"]"
+    },
+    {
+     "name": "horseA",
+     "type": "String",
+     "rawValue": "\"BCB\""
+    },
+    {
+     "name": "horseB",
+     "type": "String",
+     "rawValue": "\"e\""
+    }
+   ],
+   "expectedRaw": "false"
+  },
+  {
+   "inputs": [
+    {
+     "name": "horseIds",
+     "type": "String[]",
+     "rawValue": "[\"e\", \"Cb\", \"dbb\"]"
+    },
+    {
+     "name": "motherIds",
+     "type": "String[]",
+     "rawValue": "[\"AdA\", \"b\", \"Ae\"]"
+    },
+    {
+     "name": "fatherIds",
+     "type": "String[]",
+     "rawValue": "[\"\", \"\", \"\"]"
+    },
+    {
+     "name": "horseA",
+     "type": "String",
+     "rawValue": "\"cBa\""
+    },
+    {
+     "name": "horseB",
+     "type": "String",
+     "rawValue": "\"dBb\""
     }
    ],
    "expectedRaw": "false"

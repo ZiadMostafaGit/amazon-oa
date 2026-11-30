@@ -1,7 +1,7 @@
 {
  "problemId": "linkedin-restricted-decimal-number-validator",
- "generatedAt": "2026-09-18T23:33:48",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:49",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,27 +9,7 @@
     {
      "name": "toTest",
      "type": "String",
-     "rawValue": "\"-4455\""
-    }
-   ],
-   "expectedRaw": "true"
-  },
-  {
-   "inputs": [
-    {
-     "name": "toTest",
-     "type": "String",
-     "rawValue": "\"24\""
-    }
-   ],
-   "expectedRaw": "true"
-  },
-  {
-   "inputs": [
-    {
-     "name": "toTest",
-     "type": "String",
-     "rawValue": "\"2.2.44\""
+     "rawValue": "\".-3b^\""
     }
    ],
    "expectedRaw": "false"
@@ -39,17 +19,7 @@
     {
      "name": "toTest",
      "type": "String",
-     "rawValue": "\"1\""
-    }
-   ],
-   "expectedRaw": "true"
-  },
-  {
-   "inputs": [
-    {
-     "name": "toTest",
-     "type": "String",
-     "rawValue": "\"12^^2\""
+     "rawValue": "\"d^2a0\""
     }
    ],
    "expectedRaw": "false"
@@ -59,7 +29,37 @@
     {
      "name": "toTest",
      "type": "String",
-     "rawValue": "\"22.2.4\""
+     "rawValue": "\"c-2^c3\""
+    }
+   ],
+   "expectedRaw": "false"
+  },
+  {
+   "inputs": [
+    {
+     "name": "toTest",
+     "type": "String",
+     "rawValue": "\"-^-c^1\""
+    }
+   ],
+   "expectedRaw": "false"
+  },
+  {
+   "inputs": [
+    {
+     "name": "toTest",
+     "type": "String",
+     "rawValue": "\"c\""
+    }
+   ],
+   "expectedRaw": "false"
+  },
+  {
+   "inputs": [
+    {
+     "name": "toTest",
+     "type": "String",
+     "rawValue": "\"1c\""
     }
    ],
    "expectedRaw": "false"

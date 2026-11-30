@@ -1,18 +1,68 @@
 {
  "problemId": "adobe-group-third-linked-list-nodes",
- "generatedAt": "2026-11-06T15:18:19",
- "from": "reference solution, verified 2026-11-06T15:17:56",
- "rejected": 31,
+ "generatedAt": "2026-11-30T22:35:18",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 3,
  "cases": [
   {
    "inputs": [
     {
      "name": "head",
      "type": "ListNode",
-     "rawValue": "[]"
+     "rawValue": "[8]"
     }
    ],
-   "expectedRaw": "null"
+   "expectedRaw": "[8]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "head",
+     "type": "ListNode",
+     "rawValue": "[7, 3]"
+    }
+   ],
+   "expectedRaw": "[7, 3]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "head",
+     "type": "ListNode",
+     "rawValue": "[2, 5, 10]"
+    }
+   ],
+   "expectedRaw": "[2, 5, 10]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "head",
+     "type": "ListNode",
+     "rawValue": "[7, 4]"
+    }
+   ],
+   "expectedRaw": "[7, 4]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "head",
+     "type": "ListNode",
+     "rawValue": "[2, 2]"
+    }
+   ],
+   "expectedRaw": "[2, 2]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "head",
+     "type": "ListNode",
+     "rawValue": "[3]"
+    }
+   ],
+   "expectedRaw": "[3]"
   }
  ]
 }

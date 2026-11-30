@@ -1,15 +1,15 @@
 {
  "problemId": "citadel-reference-counted-deduplicating-file-system",
- "generatedAt": "2026-09-18T23:33:37",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 3,
+ "generatedAt": "2026-11-30T22:35:34",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 4,
  "cases": [
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"READ\", \"/b\"], [\"DELETE\", \"/a\"], [\"READ\", \"/b\"], [\"READ\", \"/b\"]]"
+     "rawValue": "[[\"READ\", \"/b\"], [\"DELETE\", \"dABd\"], [\"READ\", \"/b\"], [\"READ\", \"/b\"]]"
     }
    ],
    "expectedRaw": "[[], [\"false\"], [], []]"
@@ -19,50 +19,50 @@
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"WRITE\", \"/x\", \"red\"], [\"WRITE\", \"/y\", \"red\"], [\"WRITE\", \"/x\", \"blue\"], [\"READ\", \"/x\"], [\"READ\", \"/y\"], [\"WRITE\", \"/y\", \"blue\"], [\"/y\", \"/y\", \"/y\"]]"
+     "rawValue": "[[\"/\", \"C\", \"Bae\"], [\"B\", \"A/\", \"C\", \"dCaAc\", \"cC\"]]"
     }
    ],
-   "expectedRaw": "[[\"true\"], [\"false\"], [\"true\"], [\"blue\"], [\"red\"], [\"false\"], [\"true\"]]"
+   "expectedRaw": "[[\"false\"], [\"false\"]]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"READ\", \"/y\"], [\"READ\", \"/x\"], [\"READ\", \"/y\"], [\"WRITE\", \"/y\", \"blue\"], [\"WRITE\", \"/x\", \"red\"], [\"WRITE\", \"/y\", \"red\"], [\"DELETE\", \"/missing\"], [\"WRITE\", \"/x\", \"blue\"], [\"WRITE\", \"/y\", \"red\"]]"
+     "rawValue": "[[\"DELETE\", \"/b\"], [\"Bc\", \"/b\"], [\"BcACa\", \"/a\", \"alpha\"], [\"READ\", \"/b\"], [\"DELETE\", \"/a\"], [\"cBbbbc\", \"d\"]]"
     }
    ],
-   "expectedRaw": "[[], [], [], [\"true\"], [\"true\"], [\"false\"], [\"false\"], [\"true\"], [\"true\"]]"
+   "expectedRaw": "[[\"false\"], [\"false\"], [\"false\"], [], [\"false\"], [\"false\"]]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"WRITE\", \"/right\", \"ba\"], [\"WRITE\", \"/copy\", \"ab\"], [\"READ\", \"/copy\"], [\"READ\", \"/right\"]]"
+     "rawValue": "[[\"WRITE\", \"/right\", \"ba\"], [\"READ\", \"/copy\"], [\"WRITE\", \"/copy\", \"ab\"], [\"DELETE\", \"/left\"], [\"READ\", \"/copy\"], [\"READ\", \"/right\"]]"
     }
    ],
-   "expectedRaw": "[[\"true\"], [\"true\"], [\"ab\"], [\"ba\"]]"
+   "expectedRaw": "[[\"true\"], [], [\"true\"], [\"false\"], [\"ab\"], [\"ba\"]]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"WRITE\", \"/right\", \"ba\"], [\"DELETE\", \"/left\"], [\"READ\", \"/right\"], [\"WRITE\", \"/left\", \"ab\"], [\"WRITE\", \"/copy\", \"ab\"], [\"READ\", \"/copy\"]]"
+     "rawValue": "[[\"WRITE\", \"/left\", \"ab\"], [\"eCbC\", \"/\", \"/ceB\"], [\"DELETE\", \"/left\"], [\"READ\", \"/copy\"]]"
     }
    ],
-   "expectedRaw": "[[\"true\"], [\"false\"], [\"ba\"], [\"true\"], [\"false\"], [\"ab\"]]"
+   "expectedRaw": "[[\"true\"], [\"false\"], [\"true\"], []]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"WRITE\", \"/left\", \"ab\"], [\"WRITE\", \"/right\", \"ba\"], [\"WRITE\", \"/copy\", \"ab\"], [\"DELETE\", \"/left\"], [\"READ\", \"/copy\"], [\"READ\", \"/copy\"], [\"READ\", \"/right\"], [\"DELETE\", \"/left\"]]"
+     "rawValue": "[[\"WRITE\", \"/left\", \"ab\"], [\"/right\", \"WRITE\"], [\"WRITE\", \"/right\", \"ba\"], [\"WRITE\", \"/copy\", \"ab\"], [\"DELETE\", \"/left\"], [\"READ\", \"/copy\"], [\"/right\", \"READ\"]]"
     }
    ],
-   "expectedRaw": "[[\"true\"], [\"true\"], [\"false\"], [\"true\"], [\"ab\"], [\"ab\"], [\"ba\"], [\"false\"]]"
+   "expectedRaw": "[[\"true\"], [\"false\"], [\"true\"], [\"false\"], [\"true\"], [\"ab\"], [\"false\"]]"
   }
  ]
 }

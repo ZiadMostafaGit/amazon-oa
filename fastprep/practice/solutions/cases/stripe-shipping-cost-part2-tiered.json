@@ -1,15 +1,115 @@
 {
  "problemId": "stripe-shipping-cost-part2-tiered",
- "generatedAt": "2026-09-18T23:33:58",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 1,
+ "generatedAt": "2026-11-30T22:36:01",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 5,
  "cases": [
   {
    "inputs": [
     {
      "name": "country",
      "type": "String",
-     "rawValue": "\"mouse,20\""
+     "rawValue": "\"BABCAA\""
+    },
+    {
+     "name": "items",
+     "type": "String[]",
+     "rawValue": "[\"laptop,5\", \"mouse,20\", \"mouse,20\"]"
+    },
+    {
+     "name": "rules",
+     "type": "String[]",
+     "rawValue": "[\"Bd,a2\", \"Ce\"]"
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "country",
+     "type": "String",
+     "rawValue": "\"ACC\""
+    },
+    {
+     "name": "items",
+     "type": "String[]",
+     "rawValue": "[\"laptop,5\", \"laptop,5\", \"mouse,20\"]"
+    },
+    {
+     "name": "rules",
+     "type": "String[]",
+     "rawValue": "[\",bCB\", \"b0e\", \",C0\"]"
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "country",
+     "type": "String",
+     "rawValue": "\"BBB\""
+    },
+    {
+     "name": "items",
+     "type": "String[]",
+     "rawValue": "[\"laptop,5\", \"mouse,20\", \"mouse,20\", \"mouse,20\", \"laptop,5\"]"
+    },
+    {
+     "name": "rules",
+     "type": "String[]",
+     "rawValue": "[\"dAa\", \"3e*\", \"22\", \",2\"]"
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "country",
+     "type": "String",
+     "rawValue": "\"CCAB\""
+    },
+    {
+     "name": "items",
+     "type": "String[]",
+     "rawValue": "[\"mouse,20\", \"laptop,5\", \"laptop,5\"]"
+    },
+    {
+     "name": "rules",
+     "type": "String[]",
+     "rawValue": "[\"da0e2\", \"c0,,Cd\", \"3*3\", \"C002\", \",2*,1\"]"
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "country",
+     "type": "String",
+     "rawValue": "\"CBCAA\""
+    },
+    {
+     "name": "items",
+     "type": "String[]",
+     "rawValue": "[\"mouse,20\", \"mouse,20\", \"mouse,20\"]"
+    },
+    {
+     "name": "rules",
+     "type": "String[]",
+     "rawValue": "[\"20e2a\", \"US,laptop,0,2,1000\", \"US,laptop,3,*,900\", \"0abA\", \"CA,mouse,0,*,750\", \"CA,laptop,0,2,1100\", \"US,laptop,0,2,1000\", \"CA,laptop,3,*,1000\"]"
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "country",
+     "type": "String",
+     "rawValue": "\"CBA\""
     },
     {
      "name": "items",
@@ -19,107 +119,7 @@
     {
      "name": "rules",
      "type": "String[]",
-     "rawValue": "[\"US,mouse,0,*,550\", \"US,laptop,0,2,1000\", \"US,laptop,3,*,900\", \"CA,laptop,0,2,1100\", \"CA,laptop,3,*,1000\"]"
-    }
-   ],
-   "expectedRaw": "0"
-  },
-  {
-   "inputs": [
-    {
-     "name": "country",
-     "type": "String",
-     "rawValue": "\"mouse,20\""
-    },
-    {
-     "name": "items",
-     "type": "String[]",
-     "rawValue": "[\"laptop,5\"]"
-    },
-    {
-     "name": "rules",
-     "type": "String[]",
-     "rawValue": "[\"US,laptop,0,2,1000\", \"CA,laptop,0,2,1100\", \"US,mouse,0,*,550\", \"US,laptop,0,2,1000\", \"US,laptop,3,*,900\", \"CA,laptop,3,*,1000\"]"
-    }
-   ],
-   "expectedRaw": "0"
-  },
-  {
-   "inputs": [
-    {
-     "name": "country",
-     "type": "String",
-     "rawValue": "\"laptop,5\""
-    },
-    {
-     "name": "items",
-     "type": "String[]",
-     "rawValue": "[\"mouse,20\", \"laptop,5\", \"mouse,20\"]"
-    },
-    {
-     "name": "rules",
-     "type": "String[]",
-     "rawValue": "[\"US,laptop,3,*,900\", \"CA,laptop,3,*,1000\", \"US,mouse,0,*,550\", \"CA,mouse,0,*,750\", \"CA,laptop,0,2,1100\"]"
-    }
-   ],
-   "expectedRaw": "0"
-  },
-  {
-   "inputs": [
-    {
-     "name": "country",
-     "type": "String",
-     "rawValue": "\"mouse,20\""
-    },
-    {
-     "name": "items",
-     "type": "String[]",
-     "rawValue": "[\"CA\", \"laptop,5\"]"
-    },
-    {
-     "name": "rules",
-     "type": "String[]",
-     "rawValue": "[\"US,mouse,0,*,550\", \"US,laptop,0,2,1000\", \"US,laptop,3,*,900\", \"CA,laptop,0,2,1100\", \"CA,laptop,3,*,1000\"]"
-    }
-   ],
-   "expectedRaw": "0"
-  },
-  {
-   "inputs": [
-    {
-     "name": "country",
-     "type": "String",
-     "rawValue": "\"CA\""
-    },
-    {
-     "name": "items",
-     "type": "String[]",
-     "rawValue": "[\"mouse,20\", \"laptop,5\", \"mouse,20\"]"
-    },
-    {
-     "name": "rules",
-     "type": "String[]",
-     "rawValue": "[\"US,laptop,0,2,1000\", \"US,laptop,3,*,900\", \"CA,laptop,0,2,1100\", \"CA,laptop,3,*,1000\"]"
-    }
-   ],
-   "expectedRaw": "5200"
-  },
-  {
-   "inputs": [
-    {
-     "name": "country",
-     "type": "String",
-     "rawValue": "\"yz\""
-    },
-    {
-     "name": "items",
-     "type": "String[]",
-     "rawValue": "[\"b\"]"
-    },
-    {
-     "name": "rules",
-     "type": "String[]",
-     "rawValue": "[\"x\", \"1\", \"cat\", \"1\"]"
+     "rawValue": "[\"2b3c*c\", \"c3A2*\", \"US,mouse,0,*,550\", \"CA,mouse,0,*,750\", \"CA,laptop,3,*,1000\"]"
     }
    ],
    "expectedRaw": "0"

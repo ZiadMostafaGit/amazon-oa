@@ -1,98 +1,98 @@
 {
  "problemId": "tower-research-capital-maximum-signal-walk-server-tree",
- "generatedAt": "2026-11-06T15:18:37",
- "from": "reference solution, verified 2026-11-06T15:17:56",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:36:04",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 64,
  "cases": [
   {
    "inputs": [
     {
      "name": "parent",
      "type": "int[]",
-     "rawValue": "[0, 1]"
+     "rawValue": "[-1, -1]"
     },
     {
      "name": "signals",
      "type": "int[]",
-     "rawValue": "[30, -1, -2, 4]"
+     "rawValue": "[1, 2]"
     }
    ],
-   "expectedRaw": "75497471"
+   "expectedRaw": "2"
   },
   {
    "inputs": [
     {
      "name": "parent",
+     "type": "int[]",
+     "rawValue": "[-1, 4, 1, 2, 0]"
+    },
+    {
+     "name": "signals",
+     "type": "int[]",
+     "rawValue": "[-5, 2, -4, 1, -3]"
+    }
+   ],
+   "expectedRaw": "1024"
+  },
+  {
+   "inputs": [
+    {
+     "name": "parent",
+     "type": "int[]",
+     "rawValue": "[8, 1, 1, 1, 0]"
+    },
+    {
+     "name": "signals",
+     "type": "int[]",
+     "rawValue": "[-2, -3, 0, -4, -5]"
+    }
+   ],
+   "expectedRaw": "128"
+  },
+  {
+   "inputs": [
+    {
+     "name": "parent",
+     "type": "int[]",
+     "rawValue": "[0, 1, 0, -1, 3]"
+    },
+    {
+     "name": "signals",
+     "type": "int[]",
+     "rawValue": "[-3, -4, -5, 1, 2]"
+    }
+   ],
+   "expectedRaw": "256"
+  },
+  {
+   "inputs": [
+    {
+     "name": "parent",
+     "type": "int[]",
+     "rawValue": "[3]"
+    },
+    {
+     "name": "signals",
      "type": "int[]",
      "rawValue": "[0]"
-    },
-    {
-     "name": "signals",
-     "type": "int[]",
-     "rawValue": "[-3, -3, -3]"
     }
    ],
-   "expectedRaw": "998244345"
+   "expectedRaw": "998244352"
   },
   {
    "inputs": [
     {
      "name": "parent",
      "type": "int[]",
-     "rawValue": "[0, -1, 0, 1]"
+     "rawValue": "[1]"
     },
     {
      "name": "signals",
      "type": "int[]",
-     "rawValue": "[30, 4, -1, 30, 5]"
+     "rawValue": "[-2]"
     }
    ],
-   "expectedRaw": "75497471"
-  },
-  {
-   "inputs": [
-    {
-     "name": "parent",
-     "type": "int[]",
-     "rawValue": "[-5]"
-    },
-    {
-     "name": "signals",
-     "type": "int[]",
-     "rawValue": "[2, -7, -1, -2]"
-    }
-   ],
-   "expectedRaw": "4"
-  },
-  {
-   "inputs": [
-    {
-     "name": "parent",
-     "type": "int[]",
-     "rawValue": "[0, 4, 1, 1, 0]"
-    },
-    {
-     "name": "signals",
-     "type": "int[]",
-     "rawValue": "[2, -3, -4, 1, -3]"
-    }
-   ],
-   "expectedRaw": "512"
-  },
-  {
-   "inputs": [
-    {
-     "name": "parent",
-     "type": "int[]",
-     "rawValue": "[-1, 1, 1, 0]"
-    },
-    {
-     "name": "signals",
-     "type": "int[]",
-     "rawValue": "[2, -4, 1, -4, -5]"
-    }
-   ],
-   "expectedRaw": "4"
+   "expectedRaw": "998244349"
   }
  ]
 }

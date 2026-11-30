@@ -1,7 +1,7 @@
 {
  "problemId": "arista-networks-first-missing-number-in-consecutive-array",
- "generatedAt": "2026-09-18T23:33:33",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:27",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,17 +9,17 @@
     {
      "name": "nums",
      "type": "int[]",
-     "rawValue": "[14, 16]"
+     "rawValue": "[10, 16]"
     }
    ],
-   "expectedRaw": "15"
+   "expectedRaw": "11"
   },
   {
    "inputs": [
     {
      "name": "nums",
      "type": "int[]",
-     "rawValue": "[-2, -3]"
+     "rawValue": "[-2, 2, 7, 13]"
     }
    ],
    "expectedRaw": "-1"
@@ -29,40 +29,40 @@
     {
      "name": "nums",
      "type": "int[]",
-     "rawValue": "[-1, 0, 4, -3, -4, 1]"
+     "rawValue": "[3, 7, 8]"
     }
    ],
-   "expectedRaw": "1"
+   "expectedRaw": "4"
   },
   {
    "inputs": [
     {
      "name": "nums",
      "type": "int[]",
-     "rawValue": "[-2, -1, 1, -2]"
+     "rawValue": "[4, 5]"
     }
    ],
-   "expectedRaw": "0"
+   "expectedRaw": "5"
   },
   {
    "inputs": [
     {
      "name": "nums",
      "type": "int[]",
-     "rawValue": "[11, 14, 15]"
+     "rawValue": "[3, 12, 14, 15, 16]"
     }
    ],
-   "expectedRaw": "12"
+   "expectedRaw": "4"
   },
   {
    "inputs": [
     {
      "name": "nums",
      "type": "int[]",
-     "rawValue": "[11, 14, 15, 12]"
+     "rawValue": "[-3, 0, 7, 9]"
     }
    ],
-   "expectedRaw": "12"
+   "expectedRaw": "-2"
   }
  ]
 }

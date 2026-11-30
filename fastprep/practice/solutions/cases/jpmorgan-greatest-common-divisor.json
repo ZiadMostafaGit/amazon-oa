@@ -1,7 +1,7 @@
 {
  "problemId": "jpmorgan-greatest-common-divisor",
- "generatedAt": "2026-11-06T16:49:31",
- "from": "reference solution, verified 2026-11-06T16:48:47",
+ "generatedAt": "2026-11-30T22:35:48",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,12 +9,12 @@
     {
      "name": "a",
      "type": "int",
-     "rawValue": "49"
+     "rawValue": "6"
     },
     {
      "name": "b",
      "type": "int",
-     "rawValue": "18"
+     "rawValue": "19"
     }
    ],
    "expectedRaw": "1"
@@ -24,22 +24,7 @@
     {
      "name": "a",
      "type": "int",
-     "rawValue": "0"
-    },
-    {
-     "name": "b",
-     "type": "int",
-     "rawValue": "0"
-    }
-   ],
-   "expectedRaw": "0"
-  },
-  {
-   "inputs": [
-    {
-     "name": "a",
-     "type": "int",
-     "rawValue": "0"
+     "rawValue": "2"
     },
     {
      "name": "b",
@@ -47,49 +32,64 @@
      "rawValue": "16"
     }
    ],
-   "expectedRaw": "16"
+   "expectedRaw": "2"
   },
   {
    "inputs": [
     {
      "name": "a",
      "type": "int",
-     "rawValue": "48"
+     "rawValue": "1"
     },
     {
      "name": "b",
      "type": "int",
-     "rawValue": "0"
+     "rawValue": "9"
     }
    ],
-   "expectedRaw": "48"
+   "expectedRaw": "1"
   },
   {
    "inputs": [
     {
      "name": "a",
      "type": "int",
-     "rawValue": "0"
+     "rawValue": "25"
     },
     {
      "name": "b",
      "type": "int",
-     "rawValue": "18"
+     "rawValue": "25"
     }
    ],
-   "expectedRaw": "18"
+   "expectedRaw": "25"
   },
   {
    "inputs": [
     {
      "name": "a",
+     "type": "int",
+     "rawValue": "15"
+    },
+    {
+     "name": "b",
      "type": "int",
      "rawValue": "7"
+    }
+   ],
+   "expectedRaw": "1"
+  },
+  {
+   "inputs": [
+    {
+     "name": "a",
+     "type": "int",
+     "rawValue": "6"
     },
     {
      "name": "b",
      "type": "int",
-     "rawValue": "12"
+     "rawValue": "11"
     }
    ],
    "expectedRaw": "1"

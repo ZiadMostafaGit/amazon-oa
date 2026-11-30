@@ -1,7 +1,7 @@
 {
  "problemId": "amazon-count-substrings",
- "generatedAt": "2026-11-10T15:26:05",
- "from": "reference solution, verified 2026-11-10T15:25:39",
+ "generatedAt": "2026-11-30T22:35:20",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,30 +9,40 @@
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"aabc\""
+     "rawValue": "\"eaedb\""
     }
    ],
-   "expectedRaw": "5"
+   "expectedRaw": "6"
   },
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"ac\""
-    }
-   ],
-   "expectedRaw": "2"
-  },
-  {
-   "inputs": [
-    {
-     "name": "s",
-     "type": "String",
-     "rawValue": "\"1\""
+     "rawValue": "\"b\""
     }
    ],
    "expectedRaw": "1"
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"becaea\""
+    }
+   ],
+   "expectedRaw": "7"
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"bb\""
+    }
+   ],
+   "expectedRaw": "3"
   },
   {
    "inputs": [
@@ -49,20 +59,10 @@
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"abbc\""
+     "rawValue": "\"ebedaa\""
     }
    ],
-   "expectedRaw": "5"
-  },
-  {
-   "inputs": [
-    {
-     "name": "s",
-     "type": "String",
-     "rawValue": "\"dog\""
-    }
-   ],
-   "expectedRaw": "3"
+   "expectedRaw": "8"
   }
  ]
 }

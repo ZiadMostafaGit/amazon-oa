@@ -1,7 +1,7 @@
 {
  "problemId": "hrt-count-key-changes",
- "generatedAt": "2026-09-18T23:33:44",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:43",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,7 +9,7 @@
     {
      "name": "recording",
      "type": "char[]",
-     "rawValue": "[\"a\", \"A\", \"a\", \"B\"]"
+     "rawValue": "[\"a\", \"a\", \"a\", \"B\"]"
     }
    ],
    "expectedRaw": "1"
@@ -19,17 +19,37 @@
     {
      "name": "recording",
      "type": "char[]",
-     "rawValue": "[\"w\", \"W\", \"a\", \"b\", \"B\", \"A\", \"b\", \"a\"]"
+     "rawValue": "[\"W\", \"w\", \"a\", \"a\", \"b\", \"w\"]"
     }
    ],
-   "expectedRaw": "5"
+   "expectedRaw": "3"
   },
   {
    "inputs": [
     {
      "name": "recording",
      "type": "char[]",
-     "rawValue": "[\"w\", \"w\", \"a\", \"w\", \"a\", \"w\"]"
+     "rawValue": "[\"w\", \"w\", \"b\", \"B\", \"B\"]"
+    }
+   ],
+   "expectedRaw": "1"
+  },
+  {
+   "inputs": [
+    {
+     "name": "recording",
+     "type": "char[]",
+     "rawValue": "[\"A\", \"a\", \"a\", \"a\", \"B\"]"
+    }
+   ],
+   "expectedRaw": "1"
+  },
+  {
+   "inputs": [
+    {
+     "name": "recording",
+     "type": "char[]",
+     "rawValue": "[\"a\", \"w\", \"B\", \"w\", \"a\"]"
     }
    ],
    "expectedRaw": "4"
@@ -39,30 +59,10 @@
     {
      "name": "recording",
      "type": "char[]",
-     "rawValue": "[\"W\", \"w\", \"a\", \"a\", \"B\"]"
+     "rawValue": "[\"b\", \"w\", \"W\", \"B\", \"a\", \"a\", \"A\"]"
     }
    ],
-   "expectedRaw": "2"
-  },
-  {
-   "inputs": [
-    {
-     "name": "recording",
-     "type": "char[]",
-     "rawValue": "[\"b\", \"B\", \"W\", \"a\", \"A\", \"a\"]"
-    }
-   ],
-   "expectedRaw": "2"
-  },
-  {
-   "inputs": [
-    {
-     "name": "recording",
-     "type": "char[]",
-     "rawValue": "[\"a\", \"w\", \"a\", \"w\", \"a\"]"
-    }
-   ],
-   "expectedRaw": "4"
+   "expectedRaw": "3"
   }
  ]
 }

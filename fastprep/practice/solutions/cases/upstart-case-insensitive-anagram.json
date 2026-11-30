@@ -1,7 +1,7 @@
 {
  "problemId": "upstart-case-insensitive-anagram",
- "generatedAt": "2026-09-18T23:34:00",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:36:05",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -14,10 +14,70 @@
     {
      "name": "wordB",
      "type": "String",
+     "rawValue": "\"bCdBd\""
+    }
+   ],
+   "expectedRaw": "false"
+  },
+  {
+   "inputs": [
+    {
+     "name": "wordA",
+     "type": "String",
+     "rawValue": "\"Ab\""
+    },
+    {
+     "name": "wordB",
+     "type": "String",
+     "rawValue": "\"bCABae\""
+    }
+   ],
+   "expectedRaw": "false"
+  },
+  {
+   "inputs": [
+    {
+     "name": "wordA",
+     "type": "String",
+     "rawValue": "\"BbBbce\""
+    },
+    {
+     "name": "wordB",
+     "type": "String",
      "rawValue": "\"Drier\""
     }
    ],
-   "expectedRaw": "true"
+   "expectedRaw": "false"
+  },
+  {
+   "inputs": [
+    {
+     "name": "wordA",
+     "type": "String",
+     "rawValue": "\"eBcA\""
+    },
+    {
+     "name": "wordB",
+     "type": "String",
+     "rawValue": "\"cB\""
+    }
+   ],
+   "expectedRaw": "false"
+  },
+  {
+   "inputs": [
+    {
+     "name": "wordA",
+     "type": "String",
+     "rawValue": "\"c\""
+    },
+    {
+     "name": "wordB",
+     "type": "String",
+     "rawValue": "\"cc\""
+    }
+   ],
+   "expectedRaw": "false"
   },
   {
    "inputs": [
@@ -33,66 +93,6 @@
     }
    ],
    "expectedRaw": "true"
-  },
-  {
-   "inputs": [
-    {
-     "name": "wordA",
-     "type": "String",
-     "rawValue": "\"Rider\""
-    },
-    {
-     "name": "wordB",
-     "type": "String",
-     "rawValue": "\"Drier\""
-    }
-   ],
-   "expectedRaw": "true"
-  },
-  {
-   "inputs": [
-    {
-     "name": "wordA",
-     "type": "String",
-     "rawValue": "\"b\""
-    },
-    {
-     "name": "wordB",
-     "type": "String",
-     "rawValue": "\"abc\""
-    }
-   ],
-   "expectedRaw": "false"
-  },
-  {
-   "inputs": [
-    {
-     "name": "wordA",
-     "type": "String",
-     "rawValue": "\"dog\""
-    },
-    {
-     "name": "wordB",
-     "type": "String",
-     "rawValue": "\"blue\""
-    }
-   ],
-   "expectedRaw": "false"
-  },
-  {
-   "inputs": [
-    {
-     "name": "wordA",
-     "type": "String",
-     "rawValue": "\"cat\""
-    },
-    {
-     "name": "wordB",
-     "type": "String",
-     "rawValue": "\"x\""
-    }
-   ],
-   "expectedRaw": "false"
   }
  ]
 }

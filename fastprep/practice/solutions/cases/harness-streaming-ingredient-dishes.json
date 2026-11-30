@@ -1,7 +1,7 @@
 {
  "problemId": "harness-streaming-ingredient-dishes",
- "generatedAt": "2026-09-18T23:33:44",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:43",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -19,7 +19,27 @@
     {
      "name": "ingredients",
      "type": "String[]",
-     "rawValue": "[\"carb\", \"fib\", \"fat\", \"carb\", \"fat\", \"fib\", \"fib\"]"
+     "rawValue": "[\"fat\", \"fib\", \"fat\", \"fat\", \"fib\"]"
+    }
+   ],
+   "expectedRaw": "[0, 0, 1, 0, 0]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "ingredients",
+     "type": "String[]",
+     "rawValue": "[\"fat\", \"fib\", \"carb\", \"fat\", \"fat\"]"
+    }
+   ],
+   "expectedRaw": "[0, 0, 0, 1, 0]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "ingredients",
+     "type": "String[]",
+     "rawValue": "[\"fat\", \"fib\", \"carb\", \"fib\", \"fib\", \"carb\", \"carb\"]"
     }
    ],
    "expectedRaw": "[0, 0, 0, 1, 0, 1, 0]"
@@ -29,40 +49,20 @@
     {
      "name": "ingredients",
      "type": "String[]",
-     "rawValue": "[\"fib\", \"carb\", \"fat\"]"
+     "rawValue": "[\"fat\"]"
     }
    ],
-   "expectedRaw": "[0, 0, 0]"
+   "expectedRaw": "[0]"
   },
   {
    "inputs": [
     {
      "name": "ingredients",
      "type": "String[]",
-     "rawValue": "[\"fat\", \"carb\"]"
+     "rawValue": "[\"carb\", \"fib\", \"carb\", \"fat\"]"
     }
    ],
-   "expectedRaw": "[0, 0]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "ingredients",
-     "type": "String[]",
-     "rawValue": "[\"fat\", \"fib\"]"
-    }
-   ],
-   "expectedRaw": "[0, 0]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "ingredients",
-     "type": "String[]",
-     "rawValue": "[\"fat\", \"fib\", \"carb\", \"carb\", \"fib\"]"
-    }
-   ],
-   "expectedRaw": "[0, 0, 0, 1, 0]"
+   "expectedRaw": "[0, 0, 1, 0]"
   }
  ]
 }

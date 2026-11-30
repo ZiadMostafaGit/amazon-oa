@@ -1,7 +1,7 @@
 {
  "problemId": "hsbc-remove-vowels",
- "generatedAt": "2026-09-18T23:33:45",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:43",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,60 +9,60 @@
     {
      "name": "engStr",
      "type": "String",
-     "rawValue": "\"haveeaniceday\""
+     "rawValue": "\"eaedb\""
     }
    ],
-   "expectedRaw": "\"hvncdy\""
+   "expectedRaw": "\"db\""
   },
   {
    "inputs": [
     {
      "name": "engStr",
      "type": "String",
-     "rawValue": "\"haveanceday\""
+     "rawValue": "\"b\""
     }
    ],
-   "expectedRaw": "\"hvncdy\""
+   "expectedRaw": "\"b\""
   },
   {
    "inputs": [
     {
      "name": "engStr",
      "type": "String",
-     "rawValue": "\"1\""
+     "rawValue": "\"becaea\""
     }
    ],
-   "expectedRaw": "\"1\""
+   "expectedRaw": "\"bc\""
   },
   {
    "inputs": [
     {
      "name": "engStr",
      "type": "String",
-     "rawValue": "\"haveanicedday\""
+     "rawValue": "\"bb\""
     }
    ],
-   "expectedRaw": "\"hvncddy\""
+   "expectedRaw": "\"bb\""
   },
   {
    "inputs": [
     {
      "name": "engStr",
      "type": "String",
-     "rawValue": "\"haveaniiceday\""
+     "rawValue": "\"havveaniceday\""
     }
    ],
-   "expectedRaw": "\"hvncdy\""
+   "expectedRaw": "\"hvvncdy\""
   },
   {
    "inputs": [
     {
      "name": "engStr",
      "type": "String",
-     "rawValue": "\"haveanniceday\""
+     "rawValue": "\"ebedaa\""
     }
    ],
-   "expectedRaw": "\"hvnncdy\""
+   "expectedRaw": "\"bd\""
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
  "problemId": "amazon-minimum-path-sum",
- "generatedAt": "2026-09-18T23:33:31",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:24",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 2,
  "cases": [
   {
@@ -19,50 +19,50 @@
     {
      "name": "grid",
      "type": "int[][]",
-     "rawValue": "[[1], [4, 4, -2, 0, 1], [-2, -3, 2, 5, -3]]"
+     "rawValue": "[[10, 6, 18], [7, 7, 6]]"
     }
    ],
-   "expectedRaw": "3"
+   "expectedRaw": "29"
   },
   {
    "inputs": [
     {
      "name": "grid",
      "type": "int[][]",
-     "rawValue": "[[1, 3, 1], [4, 2, 1], [1, 3, 1], [1, 5, 1]]"
+     "rawValue": "[[16, 3, 1]]"
     }
    ],
-   "expectedRaw": "8"
+   "expectedRaw": "20"
   },
   {
    "inputs": [
     {
      "name": "grid",
      "type": "int[][]",
-     "rawValue": "[[1, 5, 1], [5, 5, 1], [4, 2, 1]]"
+     "rawValue": "[[1]]"
     }
    ],
-   "expectedRaw": "9"
+   "expectedRaw": "1"
   },
   {
    "inputs": [
     {
      "name": "grid",
      "type": "int[][]",
-     "rawValue": "[[1, 99, 1], [1, 1, 1], [1, 99, 1], [1, 1, 1]]"
+     "rawValue": "[[6, 6, 14], [5, 7, 11]]"
     }
    ],
-   "expectedRaw": "6"
+   "expectedRaw": "29"
   },
   {
    "inputs": [
     {
      "name": "grid",
      "type": "int[][]",
-     "rawValue": "[[4, 2, 1], [1, 3, 1], [1, 3, 1]]"
+     "rawValue": "[[4, 7, 1]]"
     }
    ],
-   "expectedRaw": "9"
+   "expectedRaw": "12"
   }
  ]
 }

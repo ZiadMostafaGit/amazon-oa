@@ -1,7 +1,7 @@
 {
  "problemId": "elevenlabs-next-number-with-disjoint-digits",
- "generatedAt": "2026-11-06T15:18:27",
- "from": "reference solution, verified 2026-11-06T15:17:56",
+ "generatedAt": "2026-11-30T22:35:38",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,27 +9,47 @@
     {
      "name": "n",
      "type": "int",
-     "rawValue": "654322"
+     "rawValue": "17"
     }
    ],
-   "expectedRaw": "700000"
+   "expectedRaw": "20"
   },
   {
    "inputs": [
     {
      "name": "n",
      "type": "int",
-     "rawValue": "0"
+     "rawValue": "6"
     }
    ],
-   "expectedRaw": "1"
+   "expectedRaw": "7"
   },
   {
    "inputs": [
     {
      "name": "n",
      "type": "int",
-     "rawValue": "-2"
+     "rawValue": "14"
+    }
+   ],
+   "expectedRaw": "20"
+  },
+  {
+   "inputs": [
+    {
+     "name": "n",
+     "type": "int",
+     "rawValue": "18"
+    }
+   ],
+   "expectedRaw": "20"
+  },
+  {
+   "inputs": [
+    {
+     "name": "n",
+     "type": "int",
+     "rawValue": "9"
     }
    ],
    "expectedRaw": "10"
@@ -43,26 +63,6 @@
     }
    ],
    "expectedRaw": "4"
-  },
-  {
-   "inputs": [
-    {
-     "name": "n",
-     "type": "int",
-     "rawValue": "-654321"
-    }
-   ],
-   "expectedRaw": "7000000"
-  },
-  {
-   "inputs": [
-    {
-     "name": "n",
-     "type": "int",
-     "rawValue": "1"
-    }
-   ],
-   "expectedRaw": "2"
   }
  ]
 }

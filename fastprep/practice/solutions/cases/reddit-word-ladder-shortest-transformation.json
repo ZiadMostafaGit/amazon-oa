@@ -1,8 +1,8 @@
 {
  "problemId": "reddit-word-ladder-shortest-transformation",
- "generatedAt": "2026-09-18T23:33:55",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:57",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 2,
  "cases": [
   {
    "inputs": [
@@ -14,55 +14,15 @@
     {
      "name": "endWord",
      "type": "String",
-     "rawValue": "\"dog\""
+     "rawValue": "\"db\""
     },
     {
      "name": "wordList",
      "type": "String[]",
-     "rawValue": "[\"dot\", \"dog\", \"lot\", \"log\", \"cog\"]"
-    }
-   ],
-   "expectedRaw": "3"
-  },
-  {
-   "inputs": [
-    {
-     "name": "beginWord",
-     "type": "String",
-     "rawValue": "\"hot\""
-    },
-    {
-     "name": "endWord",
-     "type": "String",
-     "rawValue": "\"log\""
-    },
-    {
-     "name": "wordList",
-     "type": "String[]",
-     "rawValue": "[\"dog\", \"dot\", \"lot\", \"lot\", \"dog\"]"
+     "rawValue": "[\"dot\", \"dog\", \"e\", \"log\", \"e\"]"
     }
    ],
    "expectedRaw": "0"
-  },
-  {
-   "inputs": [
-    {
-     "name": "beginWord",
-     "type": "String",
-     "rawValue": "\"a\""
-    },
-    {
-     "name": "endWord",
-     "type": "String",
-     "rawValue": "\"a\""
-    },
-    {
-     "name": "wordList",
-     "type": "String[]",
-     "rawValue": "[\"a\", \"b\"]"
-    }
-   ],
-   "expectedRaw": "3"
   },
   {
    "inputs": [
@@ -74,7 +34,7 @@
     {
      "name": "endWord",
      "type": "String",
-     "rawValue": "\"dot\""
+     "rawValue": "\"dacbb\""
     },
     {
      "name": "wordList",
@@ -89,7 +49,7 @@
     {
      "name": "beginWord",
      "type": "String",
-     "rawValue": "\"a\""
+     "rawValue": "\"bdcedb\""
     },
     {
      "name": "endWord",
@@ -99,7 +59,7 @@
     {
      "name": "wordList",
      "type": "String[]",
-     "rawValue": "[\"a\", \"a\"]"
+     "rawValue": "[\"ce\", \"dot\", \"dog\", \"lot\", \"log\", \"cog\", \"lot\"]"
     }
    ],
    "expectedRaw": "0"
@@ -109,20 +69,60 @@
     {
      "name": "beginWord",
      "type": "String",
-     "rawValue": "\"hot\""
+     "rawValue": "\"bcac\""
     },
     {
      "name": "endWord",
      "type": "String",
-     "rawValue": "\"dog\""
+     "rawValue": "\"db\""
     },
     {
      "name": "wordList",
      "type": "String[]",
-     "rawValue": "[\"dot\", \"dog\", \"lot\", \"dot\", \"log\", \"cog\"]"
+     "rawValue": "[\"c\", \"a\", \"b\"]"
     }
    ],
-   "expectedRaw": "3"
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "beginWord",
+     "type": "String",
+     "rawValue": "\"e\""
+    },
+    {
+     "name": "endWord",
+     "type": "String",
+     "rawValue": "\"aea\""
+    },
+    {
+     "name": "wordList",
+     "type": "String[]",
+     "rawValue": "[\"dd\", \"ddd\", \"eab\"]"
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "beginWord",
+     "type": "String",
+     "rawValue": "\"bcacbb\""
+    },
+    {
+     "name": "endWord",
+     "type": "String",
+     "rawValue": "\"cdad\""
+    },
+    {
+     "name": "wordList",
+     "type": "String[]",
+     "rawValue": "[\"aec\", \"cdebcd\", \"deb\", \"dee\"]"
+    }
+   ],
+   "expectedRaw": "0"
   }
  ]
 }

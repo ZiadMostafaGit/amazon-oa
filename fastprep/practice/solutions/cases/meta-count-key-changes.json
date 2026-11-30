@@ -1,7 +1,7 @@
 {
  "problemId": "meta-count-key-changes",
- "generatedAt": "2026-11-06T15:18:31",
- "from": "reference solution, verified 2026-11-06T15:17:56",
+ "generatedAt": "2026-11-30T22:35:50",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,7 +9,7 @@
     {
      "name": "recording",
      "type": "String[]",
-     "rawValue": "[\"a\", \"A\", \"a\", \"B\"]"
+     "rawValue": "[\"a\", \"a\", \"a\", \"B\"]"
     }
    ],
    "expectedRaw": "1"
@@ -19,27 +19,17 @@
     {
      "name": "recording",
      "type": "String[]",
-     "rawValue": "[\"w\", \"W\", \"a\", \"b\", \"B\", \"A\", \"b\", \"a\"]"
+     "rawValue": "[\"W\", \"w\", \"a\", \"a\", \"b\", \"w\"]"
     }
    ],
-   "expectedRaw": "5"
+   "expectedRaw": "3"
   },
   {
    "inputs": [
     {
      "name": "recording",
      "type": "String[]",
-     "rawValue": "[\"w\", \"w\", \"A\", \"w\", \"a\", \"w\"]"
-    }
-   ],
-   "expectedRaw": "4"
-  },
-  {
-   "inputs": [
-    {
-     "name": "recording",
-     "type": "String[]",
-     "rawValue": "[\"W\", \"w\", \"a\", \"a\", \"B\"]"
+     "rawValue": "[\"w\", \"w\", \"A\", \"w\", \"w\"]"
     }
    ],
    "expectedRaw": "2"
@@ -49,20 +39,30 @@
     {
      "name": "recording",
      "type": "String[]",
-     "rawValue": "[\"b\", \"B\", \"W\", \"a\", \"A\", \"a\"]"
+     "rawValue": "[\"w\", \"B\", \"w\", \"A\"]"
     }
    ],
-   "expectedRaw": "2"
+   "expectedRaw": "3"
   },
   {
    "inputs": [
     {
      "name": "recording",
      "type": "String[]",
-     "rawValue": "[\"w\", \"A\", \"w\", \"A\", \"w\"]"
+     "rawValue": "[\"a\"]"
     }
    ],
-   "expectedRaw": "4"
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "recording",
+     "type": "String[]",
+     "rawValue": "[\"B\", \"W\", \"W\", \"W\", \"A\", \"a\"]"
+    }
+   ],
+   "expectedRaw": "2"
   }
  ]
 }

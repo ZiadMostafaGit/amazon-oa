@@ -1,7 +1,7 @@
 {
  "problemId": "tiktok-construct-wdl-string",
- "generatedAt": "2026-09-18T23:33:59",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:36:03",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,27 +9,7 @@
     {
      "name": "inputStr",
      "type": "String",
-     "rawValue": "\"LDDWDL\""
-    }
-   ],
-   "expectedRaw": "\"WDLDLD\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "inputStr",
-     "type": "String",
-     "rawValue": "\"LDWL\""
-    }
-   ],
-   "expectedRaw": "\"WDLL\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "inputStr",
-     "type": "String",
-     "rawValue": "\"1\""
+     "rawValue": "\"CCCAC\""
     }
    ],
    "expectedRaw": "\"\""
@@ -39,30 +19,50 @@
     {
      "name": "inputStr",
      "type": "String",
-     "rawValue": "\"LLDWWW\""
+     "rawValue": "\"ACBAB\""
     }
    ],
-   "expectedRaw": "\"WDLWLW\""
+   "expectedRaw": "\"\""
   },
   {
    "inputs": [
     {
      "name": "inputStr",
      "type": "String",
-     "rawValue": "\"LDWDDL\""
+     "rawValue": "\"ACBCAC\""
     }
    ],
-   "expectedRaw": "\"WDLDLD\""
+   "expectedRaw": "\"\""
   },
   {
    "inputs": [
     {
      "name": "inputStr",
      "type": "String",
-     "rawValue": "\"LDWWDL\""
+     "rawValue": "\"CCCACB\""
     }
    ],
-   "expectedRaw": "\"WDLWDL\""
+   "expectedRaw": "\"\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "inputStr",
+     "type": "String",
+     "rawValue": "\"A\""
+    }
+   ],
+   "expectedRaw": "\"\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "inputStr",
+     "type": "String",
+     "rawValue": "\"BA\""
+    }
+   ],
+   "expectedRaw": "\"\""
   }
  ]
 }

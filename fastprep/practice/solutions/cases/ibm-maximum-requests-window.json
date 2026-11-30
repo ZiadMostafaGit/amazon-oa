@@ -1,20 +1,20 @@
 {
  "problemId": "ibm-maximum-requests-window",
- "generatedAt": "2026-09-18T23:33:45",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 5,
+ "generatedAt": "2026-11-30T22:35:44",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 0,
  "cases": [
   {
    "inputs": [
     {
      "name": "window",
      "type": "int",
-     "rawValue": "6"
+     "rawValue": "4"
     },
     {
      "name": "timestamps",
      "type": "int[]",
-     "rawValue": "[2, 3, 8, 10]"
+     "rawValue": "[2, 8, 10, 19]"
     }
    ],
    "expectedRaw": "2"
@@ -24,30 +24,60 @@
     {
      "name": "window",
      "type": "int",
-     "rawValue": "10"
+     "rawValue": "1"
     },
     {
      "name": "timestamps",
      "type": "int[]",
-     "rawValue": "[1, 2, 3, 3, 10]"
+     "rawValue": "[16]"
     }
    ],
-   "expectedRaw": "5"
+   "expectedRaw": "1"
   },
   {
    "inputs": [
     {
      "name": "window",
      "type": "int",
-     "rawValue": "8"
+     "rawValue": "3"
     },
     {
      "name": "timestamps",
      "type": "int[]",
-     "rawValue": "[1, 10, 2, 3, 8, 10]"
+     "rawValue": "[1, 14, 18]"
     }
    ],
-   "expectedRaw": "4"
+   "expectedRaw": "1"
+  },
+  {
+   "inputs": [
+    {
+     "name": "window",
+     "type": "int",
+     "rawValue": "1"
+    },
+    {
+     "name": "timestamps",
+     "type": "int[]",
+     "rawValue": "[15]"
+    }
+   ],
+   "expectedRaw": "1"
+  },
+  {
+   "inputs": [
+    {
+     "name": "window",
+     "type": "int",
+     "rawValue": "3"
+    },
+    {
+     "name": "timestamps",
+     "type": "int[]",
+     "rawValue": "[1, 3, 8]"
+    }
+   ],
+   "expectedRaw": "2"
   },
   {
    "inputs": [
@@ -59,40 +89,10 @@
     {
      "name": "timestamps",
      "type": "int[]",
-     "rawValue": "[3, 10, 2, 1]"
+     "rawValue": "[8, 11]"
     }
    ],
-   "expectedRaw": "2"
-  },
-  {
-   "inputs": [
-    {
-     "name": "window",
-     "type": "int",
-     "rawValue": "5"
-    },
-    {
-     "name": "timestamps",
-     "type": "int[]",
-     "rawValue": "[2, 2, 10, 4, 3, 8]"
-    }
-   ],
-   "expectedRaw": "4"
-  },
-  {
-   "inputs": [
-    {
-     "name": "window",
-     "type": "int",
-     "rawValue": "2"
-    },
-    {
-     "name": "timestamps",
-     "type": "int[]",
-     "rawValue": "[-1, 0, -1]"
-    }
-   ],
-   "expectedRaw": "3"
+   "expectedRaw": "1"
   }
  ]
 }

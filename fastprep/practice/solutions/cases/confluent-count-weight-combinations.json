@@ -1,7 +1,7 @@
 {
  "problemId": "confluent-count-weight-combinations",
- "generatedAt": "2026-11-06T15:18:19",
- "from": "reference solution, verified 2026-11-06T15:17:56",
+ "generatedAt": "2026-11-30T22:35:35",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,37 +9,7 @@
     {
      "name": "total",
      "type": "int",
-     "rawValue": "9"
-    },
-    {
-     "name": "k",
-     "type": "int",
-     "rawValue": "2"
-    }
-   ],
-   "expectedRaw": "5"
-  },
-  {
-   "inputs": [
-    {
-     "name": "total",
-     "type": "int",
-     "rawValue": "5"
-    },
-    {
-     "name": "k",
-     "type": "int",
-     "rawValue": "0"
-    }
-   ],
-   "expectedRaw": "0"
-  },
-  {
-   "inputs": [
-    {
-     "name": "total",
-     "type": "int",
-     "rawValue": "0"
+     "rawValue": "7"
     },
     {
      "name": "k",
@@ -47,37 +17,7 @@
      "rawValue": "11"
     }
    ],
-   "expectedRaw": "1"
-  },
-  {
-   "inputs": [
-    {
-     "name": "total",
-     "type": "int",
-     "rawValue": "8"
-    },
-    {
-     "name": "k",
-     "type": "int",
-     "rawValue": "0"
-    }
-   ],
-   "expectedRaw": "0"
-  },
-  {
-   "inputs": [
-    {
-     "name": "total",
-     "type": "int",
-     "rawValue": "0"
-    },
-    {
-     "name": "k",
-     "type": "int",
-     "rawValue": "2"
-    }
-   ],
-   "expectedRaw": "1"
+   "expectedRaw": "15"
   },
   {
    "inputs": [
@@ -89,10 +29,70 @@
     {
      "name": "k",
      "type": "int",
-     "rawValue": "7"
+     "rawValue": "16"
     }
    ],
    "expectedRaw": "3"
+  },
+  {
+   "inputs": [
+    {
+     "name": "total",
+     "type": "int",
+     "rawValue": "2"
+    },
+    {
+     "name": "k",
+     "type": "int",
+     "rawValue": "9"
+    }
+   ],
+   "expectedRaw": "2"
+  },
+  {
+   "inputs": [
+    {
+     "name": "total",
+     "type": "int",
+     "rawValue": "3"
+    },
+    {
+     "name": "k",
+     "type": "int",
+     "rawValue": "3"
+    }
+   ],
+   "expectedRaw": "3"
+  },
+  {
+   "inputs": [
+    {
+     "name": "total",
+     "type": "int",
+     "rawValue": "16"
+    },
+    {
+     "name": "k",
+     "type": "int",
+     "rawValue": "7"
+    }
+   ],
+   "expectedRaw": "164"
+  },
+  {
+   "inputs": [
+    {
+     "name": "total",
+     "type": "int",
+     "rawValue": "10"
+    },
+    {
+     "name": "k",
+     "type": "int",
+     "rawValue": "1"
+    }
+   ],
+   "expectedRaw": "1"
   }
  ]
 }

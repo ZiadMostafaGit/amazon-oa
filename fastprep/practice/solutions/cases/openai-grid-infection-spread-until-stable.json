@@ -1,15 +1,25 @@
 {
  "problemId": "openai-grid-infection-spread-until-stable",
- "generatedAt": "2026-09-18T23:33:52",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 2,
+ "generatedAt": "2026-11-30T22:35:54",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 81,
  "cases": [
   {
    "inputs": [
     {
      "name": "input",
      "type": "String",
-     "rawValue": "\"3 3\\n1\\n....\\n.X.\\n...\""
+     "rawValue": "\"3 33\\n1\\n...\\n.X.\\n...\""
+    }
+   ],
+   "expectedRaw": "[\"31\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "input",
+     "type": "String",
+     "rawValue": "\"3 3\\n1\\n..\\n.X.\\n...\""
     }
    ],
    "expectedRaw": "[\"1\"]"
@@ -19,7 +29,17 @@
     {
      "name": "input",
      "type": "String",
-     "rawValue": "\"3 3\\n1\\n...\\n.X\\n...\""
+     "rawValue": "\"3  3\\n1\\n...\\n.X.\\n...\""
+    }
+   ],
+   "expectedRaw": "[\"1\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "input",
+     "type": "String",
+     "rawValue": "\"3 3\\n1\\n....\\n.X.\\n...\""
     }
    ],
    "expectedRaw": "[\"1\"]"
@@ -39,27 +59,7 @@
     {
      "name": "input",
      "type": "String",
-     "rawValue": "\"3 3\\n1\\n...\\n.X..\\n...\""
-    }
-   ],
-   "expectedRaw": "[\"1\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "input",
-     "type": "String",
-     "rawValue": "\"3 3\\n1\\n...\\n.XX.\\n...\""
-    }
-   ],
-   "expectedRaw": "[\"1\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "input",
-     "type": "String",
-     "rawValue": "\"3  3\\n1\\n...\\n.X.\\n...\""
+     "rawValue": "\"3 3\\n1\\n...\\n.X.\\n..\""
     }
    ],
    "expectedRaw": "[\"1\"]"

@@ -1,15 +1,30 @@
 {
  "problemId": "wellsfargo-get-substring",
- "generatedAt": "2026-09-18T23:34:01",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 6,
+ "generatedAt": "2026-11-30T22:36:06",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 1,
  "cases": [
   {
    "inputs": [
     {
      "name": "input_str",
      "type": "String",
-     "rawValue": "\"01101101\""
+     "rawValue": "\"120032\""
+    },
+    {
+     "name": "k",
+     "type": "int",
+     "rawValue": "5"
+    }
+   ],
+   "expectedRaw": "\"\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "input_str",
+     "type": "String",
+     "rawValue": "\"010101\""
     },
     {
      "name": "k",
@@ -17,37 +32,52 @@
      "rawValue": "3"
     }
    ],
-   "expectedRaw": "\"1011\""
+   "expectedRaw": "\"10101\""
   },
   {
    "inputs": [
     {
      "name": "input_str",
      "type": "String",
-     "rawValue": "\"01011001\""
+     "rawValue": "\"303012\""
     },
     {
      "name": "k",
      "type": "int",
-     "rawValue": "3"
+     "rawValue": "10"
     }
    ],
-   "expectedRaw": "\"1011\""
+   "expectedRaw": "\"\""
   },
   {
    "inputs": [
     {
      "name": "input_str",
      "type": "String",
-     "rawValue": "\"00101101\""
+     "rawValue": "\"131\""
     },
     {
      "name": "k",
      "type": "int",
-     "rawValue": "2"
+     "rawValue": "1"
     }
    ],
-   "expectedRaw": "\"11\""
+   "expectedRaw": "\"1\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "input_str",
+     "type": "String",
+     "rawValue": "\"010101\""
+    },
+    {
+     "name": "k",
+     "type": "int",
+     "rawValue": "8"
+    }
+   ],
+   "expectedRaw": "\"\""
   },
   {
    "inputs": [
@@ -59,40 +89,10 @@
     {
      "name": "k",
      "type": "int",
-     "rawValue": "3"
+     "rawValue": "1"
     }
    ],
-   "expectedRaw": "\"1011\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "input_str",
-     "type": "String",
-     "rawValue": "\"01011101\""
-    },
-    {
-     "name": "k",
-     "type": "int",
-     "rawValue": "3"
-    }
-   ],
-   "expectedRaw": "\"111\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "input_str",
-     "type": "String",
-     "rawValue": "\"x\""
-    },
-    {
-     "name": "k",
-     "type": "int",
-     "rawValue": "2"
-    }
-   ],
-   "expectedRaw": "\"\""
+   "expectedRaw": "\"1\""
   }
  ]
 }

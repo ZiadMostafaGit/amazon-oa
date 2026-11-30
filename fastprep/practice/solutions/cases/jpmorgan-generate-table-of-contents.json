@@ -1,25 +1,25 @@
 {
  "problemId": "jpmorgan-generate-table-of-contents",
- "generatedAt": "2026-09-18T23:33:48",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:48",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 1,
  "cases": [
   {
    "inputs": [
     {
      "name": "text",
      "type": "String[]",
-     "rawValue": "[\"# Algorithms\", \"## Sorting\", \"Merge sort is a deterministic algorithm\", \"## Searching\", \"DFS and BFS are widely used graph searching algorithms\", \"Some variants of DFS are also used in game theory applications\", \"This chapter is all about data structures\", \"It's a draft for now and will contain more sections in the future\", \"# Binary Search Trees\"]"
+     "rawValue": "[\"# Algorithms\", \"## Sorting\", \"Merge sort is a deterministic algorithm\", \"''dA\", \"DFS and BFS are widely used graph searching algorithms\", \"Some variants of DFS are also used in game theory applications\", \"This chapter is all about data structures\", \"It's a draft for now and will contain more sections in the future\", \"# Binary Search Trees\"]"
     }
    ],
-   "expectedRaw": "[\"1. Algorithms\", \"1.1. Sorting\", \"1.2. Searching\", \"2. Binary Search Trees\"]"
+   "expectedRaw": "[\"1. Algorithms\", \"1.1. Sorting\", \"2. Binary Search Trees\"]"
   },
   {
    "inputs": [
     {
      "name": "text",
      "type": "String[]",
-     "rawValue": "[\"a\", \"x\", \"abc\", \"b\", \"0\", \"abc\", \"0\"]"
+     "rawValue": "[\"dCe#Bc\", \"Merge sort is a deterministic algorithm\", \"Bc\", \"DFS and BFS are widely used graph searching algorithms\", \"This chapter is all about data structures\", \"## Searching\", \"Some variants of DFS are also used in game theory applications\", \"c\", \"This chapter covers the most basic algorithms.\", \"bbbc\"]"
     }
    ],
    "expectedRaw": "[]"
@@ -39,27 +39,27 @@
     {
      "name": "text",
      "type": "String[]",
-     "rawValue": "[\"This chapter covers the most basic algorithms.\", \"## Sorting\", \"Quicksort is fast and widely used in practice\", \"Merge sort is a deterministic algorithm\", \"## Searching\", \"Some variants of DFS are also used in game theory applications\", \"# Data Structures\", \"This chapter is all about data structures\", \"It's a draft for now and will contain more sections in the future\", \"# Binary Search Trees\"]"
+     "rawValue": "[\"e\", \"This chapter covers the most basic algorithms.\", \"## Sorting\", \"Quicksort is fast and widely used in practice\", \"#.'\", \"## Searching\", \"DFS and BFS are widely used graph searching algorithms\", \"Some variants of DFS are also used in game theory applications\", \"# Data Structures\", \"a\", \"It's a draft for now and will contain more sections in the future\"]"
     }
    ],
-   "expectedRaw": "[\"1. Data Structures\", \"2. Binary Search Trees\"]"
+   "expectedRaw": "[\"1. Data Structures\"]"
   },
   {
    "inputs": [
     {
      "name": "text",
      "type": "String[]",
-     "rawValue": "[\"# Algorithms\", \"This chapter covers the most basic algorithms.\", \"## Searching\", \"Merge sort is a deterministic algorithm\", \"## Searching\", \"Some variants of DFS are also used in game theory applications\", \"# Data Structures\", \"This chapter is all about data structures\", \"It's a draft for now and will contain more sections in the future\", \"# Binary Search Trees\"]"
+     "rawValue": "[\"dC#ab\"]"
     }
    ],
-   "expectedRaw": "[\"1. Algorithms\", \"1.1. Searching\", \"1.2. Searching\", \"2. Data Structures\", \"3. Binary Search Trees\"]"
+   "expectedRaw": "[]"
   },
   {
    "inputs": [
     {
      "name": "text",
      "type": "String[]",
-     "rawValue": "[\"0\"]"
+     "rawValue": "[\"A\", \"a'.#e.\", \"'\", \"Bec\"]"
     }
    ],
    "expectedRaw": "[]"

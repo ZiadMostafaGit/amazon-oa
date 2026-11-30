@@ -1,7 +1,7 @@
 {
  "problemId": "bloomberg-group-anagrams",
- "generatedAt": "2026-11-30T01:14:48",
- "from": "reference solution, verified 2026-11-30T01:14:03",
+ "generatedAt": "2026-11-30T22:35:30",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,60 +9,60 @@
     {
      "name": "strs",
      "type": "String[]",
-     "rawValue": "[\"tan\", \"ate\", \"nat\"]"
+     "rawValue": "[\"eeb\", \"ate\", \"nat\"]"
     }
    ],
-   "expectedRaw": "[[\"ate\"], [\"nat\", \"tan\"]]"
+   "expectedRaw": "[[\"ate\"], [\"eeb\"], [\"nat\"]]"
   },
   {
    "inputs": [
     {
      "name": "strs",
      "type": "String[]",
-     "rawValue": "[\"ate\", \"bat\", \"tan\", \"nat\", \"eat\", \"bat\", \"tea\"]"
+     "rawValue": "[\"baaa\"]"
     }
    ],
-   "expectedRaw": "[[\"ate\", \"eat\", \"tea\"], [\"bat\", \"bat\"], [\"nat\", \"tan\"]]"
+   "expectedRaw": "[[\"baaa\"]]"
   },
   {
    "inputs": [
     {
      "name": "strs",
      "type": "String[]",
-     "rawValue": "[\"\", \"\"]"
+     "rawValue": "[\"dadabc\", \"adcb\", \"dbab\", \"ced\", \"bcdabe\", \"bedaaa\"]"
     }
    ],
-   "expectedRaw": "[[\"\", \"\"]]"
+   "expectedRaw": "[[\"adcb\"], [\"bcdabe\"], [\"bedaaa\"], [\"ced\"], [\"dadabc\"], [\"dbab\"]]"
   },
   {
    "inputs": [
     {
      "name": "strs",
      "type": "String[]",
-     "rawValue": "[\"tan\", \"bat\", \"eat\", \"ate\", \"nat\"]"
+     "rawValue": "[\"db\", \"ecd\"]"
     }
    ],
-   "expectedRaw": "[[\"ate\", \"eat\"], [\"bat\"], [\"nat\", \"tan\"]]"
+   "expectedRaw": "[[\"db\"], [\"ecd\"]]"
   },
   {
    "inputs": [
     {
      "name": "strs",
      "type": "String[]",
-     "rawValue": "[\"bat\", \"tea\", \"eat\", \"ate\", \"nat\", \"tan\", \"ate\"]"
+     "rawValue": "[\"d\"]"
     }
    ],
-   "expectedRaw": "[[\"ate\", \"ate\", \"eat\", \"tea\"], [\"bat\"], [\"nat\", \"tan\"]]"
+   "expectedRaw": "[[\"d\"]]"
   },
   {
    "inputs": [
     {
      "name": "strs",
      "type": "String[]",
-     "rawValue": "[\"ate\", \"ate\", \"nat\", \"bat\"]"
+     "rawValue": "[\"ccde\"]"
     }
    ],
-   "expectedRaw": "[[\"ate\", \"ate\"], [\"bat\"], [\"nat\"]]"
+   "expectedRaw": "[[\"ccde\"]]"
   }
  ]
 }

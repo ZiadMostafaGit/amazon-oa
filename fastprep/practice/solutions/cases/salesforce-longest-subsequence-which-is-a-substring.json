@@ -1,7 +1,7 @@
 {
  "problemId": "salesforce-longest-subsequence-which-is-a-substring",
- "generatedAt": "2026-09-18T23:33:56",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:59",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -14,52 +14,7 @@
     {
      "name": "y",
      "type": "String",
-     "rawValue": "\"abcd\""
-    }
-   ],
-   "expectedRaw": "4"
-  },
-  {
-   "inputs": [
-    {
-     "name": "x",
-     "type": "String",
-     "rawValue": "\"abdc\""
-    },
-    {
-     "name": "y",
-     "type": "String",
-     "rawValue": "\"abdc\""
-    }
-   ],
-   "expectedRaw": "4"
-  },
-  {
-   "inputs": [
-    {
-     "name": "x",
-     "type": "String",
-     "rawValue": "\"abdc\""
-    },
-    {
-     "name": "y",
-     "type": "String",
-     "rawValue": "\"abcd\""
-    }
-   ],
-   "expectedRaw": "3"
-  },
-  {
-   "inputs": [
-    {
-     "name": "x",
-     "type": "String",
-     "rawValue": "\"b\""
-    },
-    {
-     "name": "y",
-     "type": "String",
-     "rawValue": "\"abc\""
+     "rawValue": "\"eaedb\""
     }
    ],
    "expectedRaw": "1"
@@ -69,12 +24,42 @@
     {
      "name": "x",
      "type": "String",
-     "rawValue": "\"dog\""
+     "rawValue": "\"abdc\""
     },
     {
      "name": "y",
      "type": "String",
-     "rawValue": "\"blue\""
+     "rawValue": "\"abdc\""
+    }
+   ],
+   "expectedRaw": "4"
+  },
+  {
+   "inputs": [
+    {
+     "name": "x",
+     "type": "String",
+     "rawValue": "\"beca\""
+    },
+    {
+     "name": "y",
+     "type": "String",
+     "rawValue": "\"eadcda\""
+    }
+   ],
+   "expectedRaw": "2"
+  },
+  {
+   "inputs": [
+    {
+     "name": "x",
+     "type": "String",
+     "rawValue": "\"d\""
+    },
+    {
+     "name": "y",
+     "type": "String",
+     "rawValue": "\"ce\""
     }
    ],
    "expectedRaw": "0"
@@ -84,15 +69,30 @@
     {
      "name": "x",
      "type": "String",
-     "rawValue": "\"cat\""
+     "rawValue": "\"bed\""
     },
     {
      "name": "y",
      "type": "String",
-     "rawValue": "\"x\""
+     "rawValue": "\"c\""
     }
    ],
    "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "x",
+     "type": "String",
+     "rawValue": "\"de\""
+    },
+    {
+     "name": "y",
+     "type": "String",
+     "rawValue": "\"eb\""
+    }
+   ],
+   "expectedRaw": "1"
   }
  ]
 }

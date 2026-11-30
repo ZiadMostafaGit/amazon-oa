@@ -22,15 +22,15 @@ RUN apk add --no-cache bubblewrap iptables ip6tables git
 # well under a second instead of three. The header itself sits next to its
 # .gch, so a second #include of it (the starter has one) still resolves.
 RUN apk add --no-cache g++ \
- && H=$(echo '#include <bits/stdc++.h>' | g++ -std=gnu++17 -x c++ -H -fsyntax-only - 2>&1 | grep -m1 'stdc++.h' | awk '{print $2}') \
+ && H=$(echo '#include <bits/stdc++.h>' | g++ -std=gnu++23 -x c++ -H -fsyntax-only - 2>&1 | grep -m1 'stdc++.h' | awk '{print $2}') \
  && mkdir -p /usr/local/share/fp-pch/bits \
  && cp "$H" /usr/local/share/fp-pch/bits/stdc++.h \
- && g++ -std=gnu++17 -O2 -pipe -fdiagnostics-color=never -w -x c++-header "$H" \
+ && g++ -std=gnu++23 -O2 -pipe -fdiagnostics-color=never -w -x c++-header "$H" \
         -o /usr/local/share/fp-pch/bits/stdc++.h.gch
 
 # Java and Rust solutions. The JDK's class-data archive makes every JVM start
 # faster; javac and java are found through PATH.
-RUN apk add --no-cache openjdk21-jdk rust \
+RUN apk add --no-cache openjdk25-jdk rust \
  && (/usr/lib/jvm/default-jvm/bin/java -Xshare:dump >/dev/null 2>&1 || true)
 ENV PATH="/usr/lib/jvm/default-jvm/bin:${PATH}"
 

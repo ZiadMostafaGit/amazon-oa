@@ -1,15 +1,15 @@
 {
  "problemId": "doordash-customer-bootstrap-api",
- "generatedAt": "2026-09-18T23:33:39",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 4,
+ "generatedAt": "2026-11-30T22:35:37",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 15,
  "cases": [
   {
    "inputs": [
     {
      "name": "email",
      "type": "String",
-     "rawValue": "\"alex@exaample.com\""
+     "rawValue": "\"alex@xample.com\""
     },
     {
      "name": "timeoutMs",
@@ -24,107 +24,32 @@
     {
      "name": "responses",
      "type": "String[][]",
-     "rawValue": "[[\"PAYMENT\", \"1\", \"150\", \"200\", \"card-old\"], [\"PAYMENT\", \"2\", \"40\", \"200\", \"card-7\"], [\"200\", \"1\", \"20\", \"c42\", \"USER\", \"c42\"], [\"ADDRESS\", \"1\", \"30\", \"503\", \"\"], [\"ADDRESS\", \"2\", \"25\", \"200\", \"12 Main St\"]]"
+     "rawValue": "[[\"PAYMENT\", \"1\", \"150\", \"200\", \"card-old\"], [\"USER\", \"1\", \"20\", \"200\", \"c42\"], [\"PAYMENT\", \"2\", \"40\", \"200\", \"card-7\"], [\"ADDRESS\", \"1\", \"30\", \"503\", \"\"]]"
     }
    ],
-   "expectedRaw": "[\"\", \"\", \"\"]"
+   "expectedRaw": "[\"c42\", \"card-7\", \"UNKNOWN_ADDRESS\"]"
   },
   {
    "inputs": [
     {
      "name": "email",
      "type": "String",
-     "rawValue": "\"alex@example.com\""
+     "rawValue": "\"c\""
     },
     {
      "name": "timeoutMs",
-     "type": "int",
-     "rawValue": "0"
-    },
-    {
-     "name": "maxAttempts",
-     "type": "int",
-     "rawValue": "100"
-    },
-    {
-     "name": "responses",
-     "type": "String[][]",
-     "rawValue": "[[\"USER\", \"1\", \"20\", \"200\", \"c42\"], [\"PAYMENT\", \"1\", \"150\", \"200\", \"card-old\"], [\"PAYMENT\", \"40\", \"200\", \"card-7\"], [\"card-old\", \"30\", \"503\", \"card-old\", \"\", \"ADDRESS\"], [\"ADDRESS\", \"2\", \"25\", \"200\", \"12 Main St\"]]"
-    }
-   ],
-   "expectedRaw": "[\"\", \"\", \"\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "email",
-     "type": "String",
-     "rawValue": "\"2\""
-    },
-    {
-     "name": "timeoutMs",
-     "type": "int",
-     "rawValue": "-100"
-    },
-    {
-     "name": "maxAttempts",
-     "type": "int",
-     "rawValue": "3"
-    },
-    {
-     "name": "responses",
-     "type": "String[][]",
-     "rawValue": "[[\"USER\", \"1\", \"20\", \"200\", \"c42\"], [\"PAYMENT\", \"1\", \"150\", \"200\", \"card-old\"], [\"PAYMENT\", \"2\", \"40\", \"200\", \"card-7\"], [\"\", \"30\", \"ADDRESS\", \"503\"], [\"ADDRESS\", \"2\", \"25\", \"200\", \"12 Main St\"]]"
-    }
-   ],
-   "expectedRaw": "[\"\", \"\", \"\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "email",
-     "type": "String",
-     "rawValue": "\"alex@example.cm\""
-    },
-    {
-     "name": "timeoutMs",
-     "type": "int",
-     "rawValue": "0"
-    },
-    {
-     "name": "maxAttempts",
-     "type": "int",
-     "rawValue": "2"
-    },
-    {
-     "name": "responses",
-     "type": "String[][]",
-     "rawValue": "[[\"USER\", \"1\", \"20\", \"200\", \"c42\"], [\"PAYMENT\", \"1\", \"200\", \"150\", \"20\", \"card-old\"], [\"ADDRESS\", \"1\", \"30\", \"503\", \"\"]]"
-    }
-   ],
-   "expectedRaw": "[\"\", \"\", \"\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "email",
-     "type": "String",
-     "rawValue": "\"alex@example.com\""
-    },
-    {
-     "name": "timeoutMs",
-     "type": "int",
-     "rawValue": "-100"
-    },
-    {
-     "name": "maxAttempts",
      "type": "int",
      "rawValue": "4"
     },
     {
+     "name": "maxAttempts",
+     "type": "int",
+     "rawValue": "2"
+    },
+    {
      "name": "responses",
      "type": "String[][]",
-     "rawValue": "[[\"PAYMENT\", \"1\", \"150\", \"200\", \"card-old\"], [\"USER\", \"1\", \"20\", \"200\", \"c42\"], [\"ADDRESS\", \"1\", \"30\", \"503\", \"\"], [\"ADDRESS\", \"2\", \"25\", \"200\", \"12 Main St\"], [\"PAYMENT\", \"2\", \"40\", \"200\", \"card-7\"]]"
+     "rawValue": "[[\"PAYMENT\", \"2\", \"40\", \"200\", \"card-7\"], [\"ADDRESS\", \"2\", \"25\", \"200\", \"12 Main St\"], [\"-BBBA0\", \"1\", \"30\", \"503\", \"e\"], [\"PAYMENT\", \"1\", \"150\", \"200\", \"card-old\"]]"
     }
    ],
    "expectedRaw": "[\"\", \"\", \"\"]"
@@ -134,22 +59,97 @@
     {
      "name": "email",
      "type": "String",
-     "rawValue": "\"alex@eexample.com\""
+     "rawValue": "\"alex@examle.com\""
     },
     {
      "name": "timeoutMs",
      "type": "int",
-     "rawValue": "101"
+     "rawValue": "100"
     },
     {
      "name": "maxAttempts",
      "type": "int",
-     "rawValue": "0"
+     "rawValue": "5"
     },
     {
      "name": "responses",
      "type": "String[][]",
-     "rawValue": "[[\"PAYMENT\", \"1\", \"150\", \"200\", \"card-old\"], [\"ADDRESS\", \"1\", \"30\", \"503\", \"\"], [\"c42\", \"20\", \"1\", \"200\", \"USER\"], [\"PAYMENT\", \"2\", \"40\", \"200\", \"card-7\"], [\"2\", \"25\", \"c42\", \"PAYMENT\"]]"
+     "rawValue": "[[\"ADDRESS\", \"2\", \"25\", \"200\", \"12 Main St\"], [\"PAYMENT\", \"2\", \"40\", \"200\", \"card-7\"], [\"PAYMENT\", \"1\", \"150\", \"200\", \"card-old\"], [\"1\", \"503\", \"12 Main St\", \"30\", \"\"], [\"USER\", \"1\", \"20\", \"200\", \"c42\"]]"
+    }
+   ],
+   "expectedRaw": "[\"c42\", \"card-7\", \"12 Main St\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "email",
+     "type": "String",
+     "rawValue": "\"cc\""
+    },
+    {
+     "name": "timeoutMs",
+     "type": "int",
+     "rawValue": "100"
+    },
+    {
+     "name": "maxAttempts",
+     "type": "int",
+     "rawValue": "1"
+    },
+    {
+     "name": "responses",
+     "type": "String[][]",
+     "rawValue": "[[\"USER\", \"1\", \"20\", \"200\", \"c42\"], [\"PAYMENT\", \"1\", \"150\", \"200\", \"card-old\"], [\"PAYMENT\", \"2\", \"40\", \"200\", \"card-7\"]]"
+    }
+   ],
+   "expectedRaw": "[\"c42\", \"UNKNOWN_CARD\", \"UNKNOWN_ADDRESS\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "email",
+     "type": "String",
+     "rawValue": "\"aex@example.com\""
+    },
+    {
+     "name": "timeoutMs",
+     "type": "int",
+     "rawValue": "3"
+    },
+    {
+     "name": "maxAttempts",
+     "type": "int",
+     "rawValue": "2"
+    },
+    {
+     "name": "responses",
+     "type": "String[][]",
+     "rawValue": "[[\"USER\", \"1\", \"20\", \"200\", \"c42\"], [\"PAYMENT\", \"1\", \"150\", \"200\", \"card-old\"], [\"PAYMENT\", \"2\", \"40\", \"200\", \"card-7\"], [\"ADDRESS\", \"1\", \"30\", \"503\", \"\"], [\"USER\", \"1\", \"20\", \"200\", \"c42\"], [\"ADDRESS\", \"2\", \"25\", \"200\", \"12 Main St\"]]"
+    }
+   ],
+   "expectedRaw": "[\"\", \"\", \"\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "email",
+     "type": "String",
+     "rawValue": "\"a\""
+    },
+    {
+     "name": "timeoutMs",
+     "type": "int",
+     "rawValue": "1"
+    },
+    {
+     "name": "maxAttempts",
+     "type": "int",
+     "rawValue": "1"
+    },
+    {
+     "name": "responses",
+     "type": "String[][]",
+     "rawValue": "[[\"ab\", \"10\", \"10\", \"yz\"]]"
     }
    ],
    "expectedRaw": "[\"\", \"\", \"\"]"

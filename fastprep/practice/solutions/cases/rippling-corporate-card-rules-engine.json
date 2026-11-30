@@ -1,8 +1,8 @@
 {
  "problemId": "rippling-corporate-card-rules-engine",
- "generatedAt": "2026-09-18T23:33:55",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 5,
+ "generatedAt": "2026-11-30T22:35:57",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 18,
  "cases": [
   {
    "inputs": [
@@ -19,50 +19,50 @@
     {
      "name": "expenses",
      "type": "String[][]",
-     "rawValue": "[[\"a\", \"trip9\", \"1000\", \"LODGING\", \"HOTEL\", \"North\"], [\"b\", \"trip9\", \"1100\", \"LODGING\", \"HOTEL\", \"South\"], [\"c\", \"RESTAURANT\", \"50\", \"LODGING\", \"RESTAURANT\", \"Deli\"]]"
+     "rawValue": "[[\"c\", \"trip10\", \"50\", \"MEAL\", \"RESTAURANT\", \"ae0a\"], [\"b\", \"trip9\", \"1100\", \"LODGING\", \"HOTEL\", \"South\"]]"
     }
    ],
-   "expectedRaw": "[[\"a\", \"EXPENSE_LIMIT\", \"TRIP_LIMIT\"], [\"b\", \"EXPENSE_LIMIT\", \"TRIP_LIMIT\"], [\"c\"]]"
+   "expectedRaw": "[[\"c\"], [\"b\", \"EXPENSE_LIMIT\"]]"
   },
   {
    "inputs": [
     {
      "name": "expenses",
      "type": "String[][]",
-     "rawValue": "[[\"e3\", \"trip2\", \"300\", \"AIRFARE\", \"AIRLINE\", \"Sky\"], [\"e2\", \"trip1\", \"130\", \"MEAL\", \"CAFE\"], [\"e1\", \"trip1\", \"80\", \"MEAL\", \"RESTAURANT\", \"Bistro\"]]"
+     "rawValue": "[[\"a\", \"trip9\", \"1000\", \"BbB2bc\", \"HOTEL\", \"North\"]]"
     }
    ],
-   "expectedRaw": "[[\"e3\", \"NO_AIRFARE\", \"EXPENSE_LIMIT\"], [\"e2\", \"MEAL_LIMIT\"], [\"e1\", \"RESTAURANT_LIMIT\", \"MEAL_LIMIT\"]]"
+   "expectedRaw": "[[\"a\", \"EXPENSE_LIMIT\"]]"
   },
   {
    "inputs": [
     {
      "name": "expenses",
      "type": "String[][]",
-     "rawValue": "[[\"e3\", \"trip2\", \"300\", \"AIRFARE\", \"AIRLINE\", \"Sky\"], [\"e1\", \"trip1\", \"80\", \"MEAL\", \"RESTAURANT\", \"Bistro\"], [\"e1\", \"trip1\", \"80\", \"MEAL\", \"RESTAURANT\", \"Bistro\"]]"
+     "rawValue": "[[\"e1\", \"trip1\", \"80\", \"MEAL\", \"RESTAURANT\", \"Bistro\"], [\"e2\", \"1b\", \"130\", \"MEAL\", \"CAFE\", \"Coffee\"], [\"e3\", \"trip2\", \"300\", \"AIRFARE\", \"AIRLINE\", \"Sky\"]]"
     }
    ],
-   "expectedRaw": "[[\"e3\", \"NO_AIRFARE\", \"EXPENSE_LIMIT\"], [\"e1\", \"RESTAURANT_LIMIT\"], [\"e1\", \"RESTAURANT_LIMIT\"]]"
+   "expectedRaw": "[[\"e1\", \"RESTAURANT_LIMIT\"], [\"e2\"], [\"e3\", \"NO_AIRFARE\", \"EXPENSE_LIMIT\"]]"
   },
   {
    "inputs": [
     {
      "name": "expenses",
      "type": "String[][]",
-     "rawValue": "[[\"b\", \"trip9\", \"1100\", \"LODGING\", \"HOTEL\", \"South\"], [\"c\", \"trip10\", \"50\", \"MEAL\", \"RESTAURANT\", \"Deli\"]]"
+     "rawValue": "[[\"c\", \"trip9\", \"1000\", \"LODGING\", \"HOTEL\", \"North\"], [\"b\", \"1eb\", \"1100\", \"LODGING\", \"HOTEL\", \"South\"], [\"b\", \"trip9\", \"1100\", \"LODGING\", \"HOTEL\", \"South\"], [\"c\", \"trip10\", \"50\", \"MEAL\", \"RESTAURANT\", \"Deli\"]]"
     }
    ],
-   "expectedRaw": "[[\"b\", \"EXPENSE_LIMIT\"], [\"c\"]]"
+   "expectedRaw": "[[\"c\", \"EXPENSE_LIMIT\", \"TRIP_LIMIT\"], [\"b\", \"EXPENSE_LIMIT\"], [\"b\", \"EXPENSE_LIMIT\", \"TRIP_LIMIT\"], [\"c\"]]"
   },
   {
    "inputs": [
     {
      "name": "expenses",
      "type": "String[][]",
-     "rawValue": "[[\"c\", \"trip10\", \"50\", \"MEAL\", \"RESTAURANT\", \"Deli\"], [\"b\", \"trip9\", \"1100\", \"LODGING\", \"HOTEL\", \"South\"], [\"a\", \"trip9\", \"1000\", \"LODGING\", \"HOTEL\", \"North\"]]"
+     "rawValue": "[[\"c\", \"trip10\", \"50\", \"MEAL\", \"RESTAURANT\", \"Deli\"], [\"b\", \"A1b\", \"1100\", \"1ddC2\", \"Abe0db\", \"South\"], [\"a\", \"trip9\", \"1000\", \"LODGING\", \"1\", \"North\"]]"
     }
    ],
-   "expectedRaw": "[[\"c\"], [\"b\", \"EXPENSE_LIMIT\", \"TRIP_LIMIT\"], [\"a\", \"EXPENSE_LIMIT\", \"TRIP_LIMIT\"]]"
+   "expectedRaw": "[[\"c\"], [\"b\", \"EXPENSE_LIMIT\"], [\"a\", \"EXPENSE_LIMIT\"]]"
   }
  ]
 }

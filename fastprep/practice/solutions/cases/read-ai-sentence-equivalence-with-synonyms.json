@@ -1,25 +1,45 @@
 {
  "problemId": "read-ai-sentence-equivalence-with-synonyms",
- "generatedAt": "2026-09-18T23:33:55",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:57",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 32,
  "cases": [
   {
    "inputs": [
     {
      "name": "firstSentence",
      "type": "String[]",
-     "rawValue": "[\"useful\", \"useful\"]"
+     "rawValue": "[\"meeting\"]"
     },
     {
      "name": "secondSentence",
      "type": "String[]",
-     "rawValue": "[\"flatting\", \"flatting\", \"useful\", \"is\"]"
+     "rawValue": "[\"session\"]"
     },
     {
      "name": "synonymPairs",
      "type": "String[][]",
-     "rawValue": "[[\"useful\", \"flatting\"]]"
+     "rawValue": "[[\"rapid\", \"fast\"], [\"fast\", \"quick\"], [\"dbb\", \"session\"], [\"meeting\", \"session\"]]"
+    }
+   ],
+   "expectedRaw": "true"
+  },
+  {
+   "inputs": [
+    {
+     "name": "firstSentence",
+     "type": "String[]",
+     "rawValue": "[\"the\", \"ball\", \"ball\"]"
+    },
+    {
+     "name": "secondSentence",
+     "type": "String[]",
+     "rawValue": "[\"hits\", \"ball\", \"ball\"]"
+    },
+    {
+     "name": "synonymPairs",
+     "type": "String[][]",
+     "rawValue": "[[\"a\", \"hits\", \"a\"]]"
     }
    ],
    "expectedRaw": "false"
@@ -29,17 +49,17 @@
     {
      "name": "firstSentence",
      "type": "String[]",
-     "rawValue": "[\"flat\", \"useful\", \"flat\", \"is\"]"
+     "rawValue": "[\"e\", \"eebd\"]"
     },
     {
      "name": "secondSentence",
      "type": "String[]",
-     "rawValue": "[\"flatting\", \"flatting\"]"
+     "rawValue": "[\"d\", \"dec\"]"
     },
     {
      "name": "synonymPairs",
      "type": "String[][]",
-     "rawValue": "[[\"flatting\", \"flatting\"]]"
+     "rawValue": "[[\"a\", \"bd\"], [\"bd\", \"ca\"], [\"aa\", \"d\"]]"
     }
    ],
    "expectedRaw": "false"
@@ -49,17 +69,17 @@
     {
      "name": "firstSentence",
      "type": "String[]",
-     "rawValue": "[\"ab\", \"abc\", \"bc\", \"red\", \"a\"]"
+     "rawValue": "[\"the\", \"the\", \"ball\"]"
     },
     {
      "name": "secondSentence",
      "type": "String[]",
-     "rawValue": "[\"x\", \"abc\", \"dog\"]"
+     "rawValue": "[\"ceaaeb\", \"a\", \"a\"]"
     },
     {
      "name": "synonymPairs",
      "type": "String[][]",
-     "rawValue": "[[\"1\"], [], [\"b\", \"cat\", \"bc\", \"dog\", \"yz\"]]"
+     "rawValue": "[[\"edcac\", \"hits\"]]"
     }
    ],
    "expectedRaw": "false"
@@ -69,17 +89,17 @@
     {
      "name": "firstSentence",
      "type": "String[]",
-     "rawValue": "[\"x\", \"0\"]"
+     "rawValue": "[\"ede\", \"cbdbb\", \"dd\", \"ccdc\", \"e\"]"
     },
     {
      "name": "secondSentence",
      "type": "String[]",
-     "rawValue": "[\"a\", \"abc\", \"0\", \"10\", \"0\", \"red\", \"1\"]"
+     "rawValue": "[\"b\", \"eead\", \"eaba\", \"edda\", \"ba\"]"
     },
     {
      "name": "synonymPairs",
      "type": "String[][]",
-     "rawValue": "[[\"ab\", \"ab\", \"ab\", \"abc\", \"bc\", \"abc\"]]"
+     "rawValue": "[[\"bbbc\", \"caee\", \"abde\", \"bace\", \"bcc\"], [\"b\", \"cdce\", \"baae\", \"aecec\", \"aadb\"]]"
     }
    ],
    "expectedRaw": "false"
@@ -89,37 +109,17 @@
     {
      "name": "firstSentence",
      "type": "String[]",
-     "rawValue": "[\"abc\", \"b\", \"dog\"]"
+     "rawValue": "[\"d\", \"da\", \"edba\", \"e\"]"
     },
     {
      "name": "secondSentence",
      "type": "String[]",
-     "rawValue": "[\"1\", \"cat\"]"
+     "rawValue": "[\"eebaa\", \"c\", \"ebec\", \"cc\"]"
     },
     {
      "name": "synonymPairs",
      "type": "String[][]",
-     "rawValue": "[[\"ab\", \"10\"]]"
-    }
-   ],
-   "expectedRaw": "false"
-  },
-  {
-   "inputs": [
-    {
-     "name": "firstSentence",
-     "type": "String[]",
-     "rawValue": "[\"blue\"]"
-    },
-    {
-     "name": "secondSentence",
-     "type": "String[]",
-     "rawValue": "[]"
-    },
-    {
-     "name": "synonymPairs",
-     "type": "String[][]",
-     "rawValue": "[[], [\"10\", \"a\", \"x\", \"b\"]]"
+     "rawValue": "[[\"a\", \"d\", \"be\", \"ab\"], [\"eebcb\", \"bac\", \"caa\", \"ec\"], [\"cdbccd\", \"eae\", \"acea\", \"eacb\"], [\"dd\", \"adb\", \"ddcd\", \"dbedc\"], [\"a\", \"bdcbd\", \"daaec\", \"a\"]]"
     }
    ],
    "expectedRaw": "false"

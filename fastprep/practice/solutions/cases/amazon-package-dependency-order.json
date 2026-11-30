@@ -1,8 +1,8 @@
 {
  "problemId": "amazon-package-dependency-order",
- "generatedAt": "2026-09-18T23:33:31",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:24",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 1,
  "cases": [
   {
    "inputs": [
@@ -24,75 +24,75 @@
     {
      "name": "dependencies",
      "type": "String[][]",
-     "rawValue": "[[\"B\", \"F\"], [\"H\", \"J\"], [\"A\", \"B\"], [\"F\", \"G\"], [\"A\", \"C\"], [\"J\", \"G\"], [\"B\", \"F\"], [\"H\", \"I\"], [\"B\", \"D\"], [\"B\", \"E\"], [\"J\", \"G\"], [\"C\", \"F\"]]"
+     "rawValue": "[[\"A\", \"B\"], [\"A\", \"C\"], [\"B\", \"D\"], [\"B\", \"E\"], [\"B\", \"F\"], [\"C\", \"F\"], [\"F\", \"G\"], [\"H\", \"I\"], [\"H\", \"J\"], [\"J\", \"G\"], [\"J\", \"G\"]]"
     },
     {
      "name": "target",
      "type": "String",
-     "rawValue": "\"E\""
+     "rawValue": "\"D\""
     }
    ],
-   "expectedRaw": "[\"E\"]"
+   "expectedRaw": "[\"D\"]"
   },
   {
    "inputs": [
     {
      "name": "dependencies",
      "type": "String[][]",
-     "rawValue": "[[\"A\", \"B\"], [\"A\", \"C\"], [\"B\", \"D\"], [\"B\", \"E\"], [\"B\", \"F\"], [\"C\", \"F\"], [\"F\", \"G\"], [\"H\", \"I\"], [\"A\", \"C\"], [\"H\", \"J\"], [\"J\", \"G\"]]"
+     "rawValue": "[[\"F\", \"G\"], [\"B\", \"D\"], [\"H\", \"J\"], [\"B\", \"E\"], [\"A\", \"B\"], [\"B\", \"F\"], [\"J\", \"G\"], [\"A\", \"C\"]]"
     },
     {
      "name": "target",
      "type": "String",
-     "rawValue": "\"H\""
+     "rawValue": "\"A\""
     }
    ],
-   "expectedRaw": "[\"I\", \"G\", \"J\", \"H\"]"
+   "expectedRaw": "[\"D\", \"E\", \"G\", \"F\", \"B\", \"C\", \"A\"]"
   },
   {
    "inputs": [
     {
      "name": "dependencies",
      "type": "String[][]",
-     "rawValue": "[[\"C\", \"F\"], [\"A\", \"B\"], [\"B\", \"D\"], [\"B\", \"E\"], [\"B\", \"F\"], [\"C\", \"F\"], [\"F\", \"G\"], [\"I\"], [\"H\", \"J\"], [\"J\", \"G\"]]"
+     "rawValue": "[[\"F\", \"C\"]]"
     },
     {
      "name": "target",
      "type": "String",
-     "rawValue": "\"H\""
+     "rawValue": "\"C\""
     }
    ],
-   "expectedRaw": "[\"G\", \"J\", \"H\"]"
+   "expectedRaw": "[\"C\"]"
   },
   {
    "inputs": [
     {
      "name": "dependencies",
      "type": "String[][]",
-     "rawValue": "[[\"A\", \"B\"], [\"C\", \"A\", \"C\"], [\"B\", \"D\"], [\"B\", \"E\"], [\"B\", \"F\"], [\"C\", \"F\"], [\"F\", \"G\"], [\"H\", \"I\"], [\"H\", \"J\"], [\"J\", \"G\"]]"
+     "rawValue": "[[\"A\", \"B\"], [\"A\", \"C\"], [\"B\", \"E\"], [\"J\", \"G\"], [\"F\", \"G\"], [\"B\", \"D\"], [\"H\", \"I\"], [\"C\", \"F\"], [\"H\", \"J\"]]"
     },
     {
      "name": "target",
      "type": "String",
-     "rawValue": "\"F\""
+     "rawValue": "\"B\""
     }
    ],
-   "expectedRaw": "[\"G\", \"F\"]"
+   "expectedRaw": "[\"E\", \"D\", \"B\"]"
   },
   {
    "inputs": [
     {
      "name": "dependencies",
      "type": "String[][]",
-     "rawValue": "[[\"F\"], [\"A\", \"C\"], [\"B\", \"D\"], [\"B\", \"E\"], [\"B\", \"F\"], [\"C\", \"F\"], [\"F\", \"G\"], [\"H\", \"I\"], [\"H\", \"J\"], [\"J\", \"G\"]]"
+     "rawValue": "[[\"E\", \"A\", \"J\", \"A\", \"F\"]]"
     },
     {
      "name": "target",
      "type": "String",
-     "rawValue": "\"H\""
+     "rawValue": "\"A\""
     }
    ],
-   "expectedRaw": "[\"I\", \"G\", \"J\", \"H\"]"
+   "expectedRaw": "[\"A\"]"
   }
  ]
 }

@@ -1,8 +1,8 @@
 {
  "problemId": "amazon-word-search",
- "generatedAt": "2026-11-30T01:14:46",
- "from": "reference solution, verified 2026-11-30T01:14:03",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:26",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 1,
  "cases": [
   {
    "inputs": [
@@ -14,7 +14,7 @@
     {
      "name": "word",
      "type": "String",
-     "rawValue": "\"S\""
+     "rawValue": "\"CCABBB\""
     }
    ],
    "expectedRaw": "false"
@@ -24,12 +24,42 @@
     {
      "name": "board",
      "type": "char[][]",
-     "rawValue": "[[\"A\", \"B\", \"C\", \"E\"], [\"S\", \"F\", \"C\", \"S\"], [\"A\", \"E\", \"E\"]]"
+     "rawValue": "[[\"B\"], [\"A\"], [\"B\"], [\"C\"], [\"A\"]]"
     },
     {
      "name": "word",
      "type": "String",
-     "rawValue": "\"E\""
+     "rawValue": "\"CACB\""
+    }
+   ],
+   "expectedRaw": "false"
+  },
+  {
+   "inputs": [
+    {
+     "name": "board",
+     "type": "char[][]",
+     "rawValue": "[[\"B\", \"A\", \"B\", \"C\", \"A\", \"A\"], [\"B\", \"C\", \"A\", \"B\", \"B\", \"A\"], [\"C\", \"B\", \"A\", \"A\", \"C\", \"A\"], [\"B\", \"B\", \"C\", \"B\", \"A\", \"B\"]]"
+    },
+    {
+     "name": "word",
+     "type": "String",
+     "rawValue": "\"BAACCC\""
+    }
+   ],
+   "expectedRaw": "false"
+  },
+  {
+   "inputs": [
+    {
+     "name": "board",
+     "type": "char[][]",
+     "rawValue": "[[\"A\", \"D\", \"E\", \"E\"], [\"S\", \"F\", \"C\", \"S\"], [\"A\", \"D\", \"E\", \"E\"]]"
+    },
+    {
+     "name": "word",
+     "type": "String",
+     "rawValue": "\"S\""
     }
    ],
    "expectedRaw": "true"
@@ -39,27 +69,12 @@
     {
      "name": "board",
      "type": "char[][]",
-     "rawValue": "[[\"S\", \"F\", \"C\", \"S\"], [\"S\", \"F\", \"C\", \"S\"], [\"A\", \"D\", \"E\", \"E\"], [\"S\", \"F\", \"C\", \"S\"]]"
+     "rawValue": "[[\"A\", \"D\", \"A\", \"E\"], [\"S\", \"F\", \"C\", \"S\"]]"
     },
     {
      "name": "word",
      "type": "String",
-     "rawValue": "\"S\""
-    }
-   ],
-   "expectedRaw": "true"
-  },
-  {
-   "inputs": [
-    {
-     "name": "board",
-     "type": "char[][]",
-     "rawValue": "[[\"x\", \"c\"], [\"c\", \"c\", \"a\", \"b\", \"a\", \"c\", \"1\"]]"
-    },
-    {
-     "name": "word",
-     "type": "String",
-     "rawValue": "\"blue\""
+     "rawValue": "\"CBACCC\""
     }
    ],
    "expectedRaw": "false"
@@ -69,27 +84,12 @@
     {
      "name": "board",
      "type": "char[][]",
-     "rawValue": "[]"
+     "rawValue": "[[\"A\", \"B\", \"B\", \"B\"], [\"A\", \"C\", \"B\", \"C\"], [\"B\", \"B\", \"C\", \"A\"]]"
     },
     {
      "name": "word",
      "type": "String",
-     "rawValue": "\"yz\""
-    }
-   ],
-   "expectedRaw": "false"
-  },
-  {
-   "inputs": [
-    {
-     "name": "board",
-     "type": "char[][]",
-     "rawValue": "[[\"A\", \"B\", \"C\", \"E\"], [\"S\", \"F\", \"C\", \"S\"]]"
-    },
-    {
-     "name": "word",
-     "type": "String",
-     "rawValue": "\"C\""
+     "rawValue": "\"BBB\""
     }
    ],
    "expectedRaw": "true"

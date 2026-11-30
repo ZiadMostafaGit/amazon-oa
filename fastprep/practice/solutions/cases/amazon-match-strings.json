@@ -1,23 +1,23 @@
 {
  "problemId": "amazon-match-strings",
- "generatedAt": "2026-09-18T23:33:31",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 2,
+ "generatedAt": "2026-11-30T22:35:23",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 23,
  "cases": [
   {
    "inputs": [
     {
      "name": "text",
      "type": "String[]",
-     "rawValue": "[\"coder\", \"coder\"]"
+     "rawValue": "[\"aace\", \"da\"]"
     },
     {
      "name": "pat",
      "type": "String[]",
-     "rawValue": "[\"co*d\", \"co*er\", \"co*d\"]"
+     "rawValue": "[\"co*er\", \"co*d\"]"
     }
    ],
-   "expectedRaw": "[\"NO\", \"YES\"]"
+   "expectedRaw": "[\"NO\", \"NO\"]"
   },
   {
    "inputs": [
@@ -29,40 +29,10 @@
     {
      "name": "pat",
      "type": "String[]",
-     "rawValue": "[\"co*d\", \"co*er\"]"
+     "rawValue": "[\"co*d\"]"
     }
    ],
    "expectedRaw": "[\"NO\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "text",
-     "type": "String[]",
-     "rawValue": "[\"co*d\"]"
-    },
-    {
-     "name": "pat",
-     "type": "String[]",
-     "rawValue": "[\"co*d\"]"
-    }
-   ],
-   "expectedRaw": "[\"YES\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "text",
-     "type": "String[]",
-     "rawValue": "[\"hac*rank\", \"hackerrnak\"]"
-    },
-    {
-     "name": "pat",
-     "type": "String[]",
-     "rawValue": "[\"hac*rank\", \"hac*rank\", \"hac*rank\"]"
-    }
-   ],
-   "expectedRaw": "[\"YES\", \"NO\"]"
   },
   {
    "inputs": [
@@ -74,7 +44,7 @@
     {
      "name": "pat",
      "type": "String[]",
-     "rawValue": "[\"co*er\", \"co*d\", \"co*d\"]"
+     "rawValue": "[\"abbb*\"]"
     }
    ],
    "expectedRaw": "[\"NO\"]"
@@ -84,7 +54,37 @@
     {
      "name": "text",
      "type": "String[]",
-     "rawValue": "[\"coder\", \"coder\"]"
+     "rawValue": "[\"bba\"]"
+    },
+    {
+     "name": "pat",
+     "type": "String[]",
+     "rawValue": "[\"cbb*\"]"
+    }
+   ],
+   "expectedRaw": "[\"NO\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "text",
+     "type": "String[]",
+     "rawValue": "[\"ab\", \"code\"]"
+    },
+    {
+     "name": "pat",
+     "type": "String[]",
+     "rawValue": "[\"co*d\", \"co*d\"]"
+    }
+   ],
+   "expectedRaw": "[\"NO\", \"NO\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "text",
+     "type": "String[]",
+     "rawValue": "[\"code\", \"code\"]"
     },
     {
      "name": "pat",
@@ -92,7 +92,7 @@
      "rawValue": "[\"co*d\", \"co*er\"]"
     }
    ],
-   "expectedRaw": "[\"NO\", \"YES\"]"
+   "expectedRaw": "[\"NO\", \"NO\"]"
   }
  ]
 }

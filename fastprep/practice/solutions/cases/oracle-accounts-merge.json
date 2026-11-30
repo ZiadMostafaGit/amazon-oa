@@ -1,7 +1,7 @@
 {
  "problemId": "oracle-accounts-merge",
- "generatedAt": "2026-09-18T23:33:53",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:55",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,60 +9,60 @@
     {
      "name": "accounts",
      "type": "List<List<String>>",
-     "rawValue": "[[\"Mary\", \"mary@mail.com\"]]"
+     "rawValue": "[[\"311d\", \"mary@mail.com\"]]"
     }
    ],
-   "expectedRaw": "[[\"Mary\", \"mary@mail.com\"]]"
+   "expectedRaw": "[[\"311d\", \"mary@mail.com\"]]"
   },
   {
    "inputs": [
     {
      "name": "accounts",
      "type": "List<List<String>>",
-     "rawValue": "[[\"Solo\", \"only@mail.com\"], [\"Slo\", \"only@mail.cm\"], [\"Solo\", \"only@mail.com\"]]"
+     "rawValue": "[[\"a@mail.com\", \"Alex\", \"ae0a\"], [\"Alex\", \"b@mail.com\"]]"
     }
    ],
-   "expectedRaw": "[[\"Slo\", \"only@mail.cm\"], [\"Solo\", \"only@mail.com\"]]"
+   "expectedRaw": "[[\"Alex\", \"b@mail.com\"], [\"a@mail.com\", \"Alex\", \"ae0a\"]]"
   },
   {
    "inputs": [
     {
      "name": "accounts",
      "type": "List<List<String>>",
-     "rawValue": "[[\"John\", \"johnsmith@mail.com\", \"john00@mail.com\"], [\"Mary\", \"mary@mail.com\"], [\"John\", \"johnnybravo@mail.com\"], [\"John\", \"johnsmith@mail.com\", \"john_newyork@mail.com\"], [\"Mary\", \"mary@mail.com\"]]"
+     "rawValue": "[[\"Bd._a\", \"C.ac3@\"], [\"Alex\"]]"
     }
    ],
-   "expectedRaw": "[[\"John\", \"john00@mail.com\", \"john_newyork@mail.com\", \"johnsmith@mail.com\"], [\"John\", \"johnnybravo@mail.com\"], [\"Mary\", \"mary@mail.com\"]]"
+   "expectedRaw": "[[\"Bd._a\", \"C.ac3@\"]]"
   },
   {
    "inputs": [
     {
      "name": "accounts",
      "type": "List<List<String>>",
-     "rawValue": "[[\"Mary\", \"mary@mail.com\"], [\"John\", \"johnsmith@mail.com\", \"john00@mail.com\"], [\"Mary\", \"mary@mail.com\"], [\"johnnybravo@mail.com\", \"johnnybravo@mail.com\"]]"
+     "rawValue": "[[\"ccB\", \"only@mail.com\"]]"
     }
    ],
-   "expectedRaw": "[[\"John\", \"john00@mail.com\", \"johnsmith@mail.com\"], [\"Mary\", \"mary@mail.com\"], [\"johnnybravo@mail.com\", \"johnnybravo@mail.com\"]]"
+   "expectedRaw": "[[\"ccB\", \"only@mail.com\"]]"
   },
   {
    "inputs": [
     {
      "name": "accounts",
      "type": "List<List<String>>",
-     "rawValue": "[]"
+     "rawValue": "[[\"_d\", \"b@\"]]"
     }
    ],
-   "expectedRaw": "[]"
+   "expectedRaw": "[[\"_d\", \"b@\"]]"
   },
   {
    "inputs": [
     {
      "name": "accounts",
      "type": "List<List<String>>",
-     "rawValue": "[[\"Solo\", \"only@mail.com\"], [\"Solo\", \"only@mail.com\"]]"
+     "rawValue": "[[\"John\", \"johnsmith@mail.com\", \"@B_Cde\"], [\"0bc\", \"johnnybravo@mail.com\"], [\"eb@33A\", \"23dBeC\"]]"
     }
    ],
-   "expectedRaw": "[[\"Solo\", \"only@mail.com\"]]"
+   "expectedRaw": "[[\"0bc\", \"johnnybravo@mail.com\"], [\"John\", \"@B_Cde\", \"johnsmith@mail.com\"], [\"eb@33A\", \"23dBeC\"]]"
   }
  ]
 }

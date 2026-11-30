@@ -1,9 +1,24 @@
 {
  "problemId": "atlassian-dice-roll-simulation",
- "generatedAt": "2026-09-18T23:33:34",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 19,
+ "generatedAt": "2026-11-30T22:35:28",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 16,
  "cases": [
+  {
+   "inputs": [
+    {
+     "name": "n",
+     "type": "int",
+     "rawValue": "3"
+    },
+    {
+     "name": "rollMax",
+     "type": "int[]",
+     "rawValue": "[2, 2, 2, 3, 3, 6]"
+    }
+   ],
+   "expectedRaw": "213"
+  },
   {
    "inputs": [
     {
@@ -14,10 +29,10 @@
     {
      "name": "rollMax",
      "type": "int[]",
-     "rawValue": "[1, 2, 1, 2, 2, 2, 3]"
+     "rawValue": "[1, 1, 2, 2, 3, 4]"
     }
    ],
-   "expectedRaw": "5938"
+   "expectedRaw": "6110"
   },
   {
    "inputs": [
@@ -25,66 +40,6 @@
      "name": "n",
      "type": "int",
      "rawValue": "2"
-    },
-    {
-     "name": "rollMax",
-     "type": "int[]",
-     "rawValue": "[2, 1, 1, 2, 2, 2, 3]"
-    }
-   ],
-   "expectedRaw": "34"
-  },
-  {
-   "inputs": [
-    {
-     "name": "n",
-     "type": "int",
-     "rawValue": "-2"
-    },
-    {
-     "name": "rollMax",
-     "type": "int[]",
-     "rawValue": "[1, 1, 2, 2, 2, 2]"
-    }
-   ],
-   "expectedRaw": "6"
-  },
-  {
-   "inputs": [
-    {
-     "name": "n",
-     "type": "int",
-     "rawValue": "0"
-    },
-    {
-     "name": "rollMax",
-     "type": "int[]",
-     "rawValue": "[1, 1, 2, 2, 2, 3]"
-    }
-   ],
-   "expectedRaw": "6"
-  },
-  {
-   "inputs": [
-    {
-     "name": "n",
-     "type": "int",
-     "rawValue": "2"
-    },
-    {
-     "name": "rollMax",
-     "type": "int[]",
-     "rawValue": "[2, 1, 3, 1, 2, 2]"
-    }
-   ],
-   "expectedRaw": "34"
-  },
-  {
-   "inputs": [
-    {
-     "name": "n",
-     "type": "int",
-     "rawValue": "0"
     },
     {
      "name": "rollMax",
@@ -92,7 +47,52 @@
      "rawValue": "[1, 1, 2, 2, 2, 2, 3]"
     }
    ],
-   "expectedRaw": "6"
+   "expectedRaw": "34"
+  },
+  {
+   "inputs": [
+    {
+     "name": "n",
+     "type": "int",
+     "rawValue": "6"
+    },
+    {
+     "name": "rollMax",
+     "type": "int[]",
+     "rawValue": "[1, 2, 2, 3, 3, 4, 5]"
+    }
+   ],
+   "expectedRaw": "39480"
+  },
+  {
+   "inputs": [
+    {
+     "name": "n",
+     "type": "int",
+     "rawValue": "2"
+    },
+    {
+     "name": "rollMax",
+     "type": "int[]",
+     "rawValue": "[3, 3, 5, 6, 7, 7, 8]"
+    }
+   ],
+   "expectedRaw": "36"
+  },
+  {
+   "inputs": [
+    {
+     "name": "n",
+     "type": "int",
+     "rawValue": "3"
+    },
+    {
+     "name": "rollMax",
+     "type": "int[]",
+     "rawValue": "[1, 2, 2, 2, 3, 3]"
+    }
+   ],
+   "expectedRaw": "202"
   }
  ]
 }

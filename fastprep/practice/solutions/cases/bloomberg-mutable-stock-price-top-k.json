@@ -1,15 +1,15 @@
 {
  "problemId": "bloomberg-mutable-stock-price-top-k",
- "generatedAt": "2026-11-30T01:14:50",
- "from": "reference solution, verified 2026-11-30T01:14:03",
- "rejected": 2,
+ "generatedAt": "2026-11-30T22:35:31",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 16,
  "cases": [
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"update\", \"GOOG\", \"310\"], [\"topK\", \"2\"], [\"update\", \"AAPL\", \"400\"]]"
+     "rawValue": "[[\"update\", \"GOOG\", \"310\"], [\"311d\", \"2\"], [\"update\", \"AAPL\", \"400\"]]"
     }
    ],
    "expectedRaw": "[[\"GOOG\"]]"
@@ -19,27 +19,7 @@
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"topK\", \"2\"], [\"topK\", \"3\"], [\"update\", \"GOOG\", \"310\"], [\"update\", \"AAPL\", \"400\"], [\"update\", \"AAPL\", \"150\"], [\"topK\", \"3\"], [\"update\", \"MSFT\", \"310\"]]"
-    }
-   ],
-   "expectedRaw": "[[], [], [\"GOOG\", \"AAPL\"]]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "operations",
-     "type": "String[][]",
-     "rawValue": "[[\"topK\", \"3\"], [\"update\", \"IBM\", \"90\"], [\"topK\", \"1\"]]"
-    }
-   ],
-   "expectedRaw": "[[], [\"IBM\"]]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "operations",
-     "type": "String[][]",
-     "rawValue": "[[\"topK\", \"1\"], [\"update\", \"IBM\", \"90\"]]"
+     "rawValue": "[[\"topK\", \"1\"], [\"update\", \"IBM\", \"100\"], [\"update\", \"IBM\", \"90\"]]"
     }
    ],
    "expectedRaw": "[[]]"
@@ -49,20 +29,40 @@
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"update\", \"AAPL\", \"150\"], [\"update\", \"GOOG\", \"310\"], [\"topK\", \"3\"], [\"update\", \"AAPL\", \"400\"], [\"topK\", \"3\"]]"
+     "rawValue": "[[\"update\", \"AAPL\", \"150\"], [\"update\", \"MSFT\", \"12\"], [\"update\", \"GOOG\", \"310\"], [\"update\", \"AAPL\", \"400\"], [\"topK\", \"3\"]]"
     }
    ],
-   "expectedRaw": "[[\"GOOG\", \"AAPL\"], [\"AAPL\", \"GOOG\"]]"
+   "expectedRaw": "[[\"AAPL\", \"GOOG\", \"MSFT\"]]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"update\", \"IBM\", \"90\"], [\"topK\", \"1\"], [\"topK\", \"3\"], [\"update\", \"IBM\", \"100\"]]"
+     "rawValue": "[[\"topK\", \"3\"], [\"update\", \"MSFT\", \"310\"], [\"update\", \"AAPL\", \"400\"], [\"update\", \"GOOG\", \"310\"], [\"update\", \"AAPL\", \"150\"], [\"topK\", \"2\"]]"
     }
    ],
-   "expectedRaw": "[[\"IBM\"], [\"IBM\"]]"
+   "expectedRaw": "[[], [\"GOOG\", \"MSFT\"]]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[][]",
+     "rawValue": "[[\"update\", \"AAPL\", \"150\"], [\"update\", \"AAPL\", \"150\"], [\"topK\", \"2\"], [\"topK\", \"3\"], [\"update\", \"AAPL\", \"400\"], [\"update\", \"GOOG\", \"310\"], [\"update\", \"MSFT\", \"310\"]]"
+    }
+   ],
+   "expectedRaw": "[[\"AAPL\"], [\"AAPL\"]]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[][]",
+     "rawValue": "[[\"update\", \"AAPL\", \"150\"], [\"update\", \"MSFT\", \"310\"], [\"update\", \"GOOG\", \"400\"], [\"topK\", \"2\"], [\"update\", \"AAPL\", \"400\"], [\"topK\", \"3\"]]"
+    }
+   ],
+   "expectedRaw": "[[\"GOOG\", \"MSFT\"], [\"AAPL\", \"GOOG\", \"MSFT\"]]"
   }
  ]
 }

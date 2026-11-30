@@ -1,15 +1,15 @@
 {
  "problemId": "stripe-split-tender-surcharges",
- "generatedAt": "2026-11-30T01:14:49",
- "from": "reference solution, verified 2026-11-30T01:14:03",
- "rejected": 7,
+ "generatedAt": "2026-11-30T22:36:01",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 33,
  "cases": [
   {
    "inputs": [
     {
      "name": "events",
      "type": "String[]",
-     "rawValue": "[\"2,CHARGE,chg1,cust1,15000,90210\", \"1,ADD_GIFTCARD,cust1,gc1,5000,10\", \"1,ADD_GIFTCARD,cust1,gc1,5000,10\"]"
+     "rawValue": "[\"1,ADD_GIFFTCARD,alice,g1,1000,3\", \"2,CHARGE,c1,alice,500,90210\", \"3,CHARGE,c2,alice,1000,90210\"]"
     },
     {
      "name": "surchargeRates",
@@ -17,34 +17,19 @@
      "rawValue": "[\"90000-99999:0.05\", \"90000-99999:0.05\"]"
     }
    ],
-   "expectedRaw": "[\"15750\", \"\", \"\"]"
+   "expectedRaw": "[\"\", \"525\", \"1050\"]"
   },
   {
    "inputs": [
     {
      "name": "events",
      "type": "String[]",
-     "rawValue": "[\"3,CHARGE,c2,alice,1000,90210\", \"1,ADD_GIFTCARD,alice,g1,1000,3\", \"2,CHARGE,c1,alice,500,90210\"]"
+     "rawValue": "[\"1,ADD_GIFTCARD,cust1,gc1,5000,10\"]"
     },
     {
      "name": "surchargeRates",
      "type": "String[]",
-     "rawValue": "[\"90000-99999:0.05\"]"
-    }
-   ],
-   "expectedRaw": "[\"1050\", \"\", \"0,g1:500\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "events",
-     "type": "String[]",
-     "rawValue": "[\"1,ADD_GIFTCARD,cust1,gc1,5000,0\"]"
-    },
-    {
-     "name": "surchargeRates",
-     "type": "String[]",
-     "rawValue": "[\"90000-99999:0.05\"]"
+     "rawValue": "[\"80000-89999:0.02\", \"90000-9999:0.05\"]"
     }
    ],
    "expectedRaw": "[\"\"]"
@@ -54,7 +39,22 @@
     {
      "name": "events",
      "type": "String[]",
-     "rawValue": "[\"2,CHARGE,c1,alice,500,90210\", \"3,CHARGE,c2,alice,1000,90210\"]"
+     "rawValue": "[\"2,CCHARGE,chg1,cust1,15000,90210\"]"
+    },
+    {
+     "name": "surchargeRates",
+     "type": "String[]",
+     "rawValue": "[\"80000-89999:0.02\", \"90000-99999:0.05\"]"
+    }
+   ],
+   "expectedRaw": "[\"\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "events",
+     "type": "String[]",
+     "rawValue": "[\"1,ADD_GIFTCARD,alice,g1,1000,3\", \"2,CHARGE,c1,alice,500,90210\"]"
     },
     {
      "name": "surchargeRates",
@@ -62,37 +62,37 @@
      "rawValue": "[\"90000-99999:0.05\"]"
     }
    ],
-   "expectedRaw": "[\"525\", \"1050\"]"
+   "expectedRaw": "[\"\", \"0,g1:500\"]"
   },
   {
    "inputs": [
     {
      "name": "events",
      "type": "String[]",
-     "rawValue": "[\"2,CHARGE,chg1,cust1,15000,90210\", \"2,CHARGE,chg1,cust1,15000,90210\", \"2,CHARGE,chg1,cust1,15000,90210\"]"
+     "rawValue": "[\"2,CHARGE,c1,alice,500,90210\", \"3,CHARGEc2,alice,1000,90210\"]"
     },
     {
      "name": "surchargeRates",
      "type": "String[]",
-     "rawValue": "[\"80000-89999:0.02\", \"80000-89999:0.02\", \"90000-99999:0.05\"]"
+     "rawValue": "[\"90000-99999:0.05\", \"90000-99999:0.05\", \"90000-99999:0.05\"]"
     }
    ],
-   "expectedRaw": "[\"15750\", \"15750\", \"15750\"]"
+   "expectedRaw": "[\"525\", \"\"]"
   },
   {
    "inputs": [
     {
      "name": "events",
      "type": "String[]",
-     "rawValue": "[\"2,CHARGE,chg1,cust1,15000,90210\", \"1,ADD_GIFTCARD,cust1,gc1,5000,10\"]"
+     "rawValue": "[\"1,ADD_GIFTCARD,alice,g1,1000,3\", \"2,CHARGE,c1,alice,500,90210\", \"3,CHARGE,c2,alice,1000,90210\"]"
     },
     {
      "name": "surchargeRates",
      "type": "String[]",
-     "rawValue": "[\"80000-89999:0.02\", \"80000-89999:0.02\"]"
+     "rawValue": "[\"90000-99999:0.05\", \"90000-999999:0.05\"]"
     }
    ],
-   "expectedRaw": "[\"15000\", \"\"]"
+   "expectedRaw": "[\"\", \"0,g1:500\", \"1050\"]"
   }
  ]
 }

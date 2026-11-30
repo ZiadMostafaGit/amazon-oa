@@ -18,7 +18,7 @@ def _main():
     try:
         with open(src, "w", encoding="utf-8") as f:
             f.write(payload["source"])
-        argv = [payload.get("cxx") or "g++", "-std=gnu++17", "-O2", "-pipe",
+        argv = [payload.get("cxx") or "g++", "-std=gnu++23", "-O2", "-pipe",
                 "-fdiagnostics-color=never", "-w"]
         if payload.get("pch"):
             argv += ["-I", payload["pch"]]

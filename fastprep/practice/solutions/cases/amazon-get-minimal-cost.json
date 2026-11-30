@@ -1,20 +1,35 @@
 {
  "problemId": "amazon-get-minimal-cost",
- "generatedAt": "2026-11-10T15:26:05",
- "from": "reference solution, verified 2026-11-10T15:25:39",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:22",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 31,
  "cases": [
   {
    "inputs": [
     {
      "name": "dimensions",
      "type": "int[]",
-     "rawValue": "[9, 8]"
+     "rawValue": "[7, 3, 7, 9, 3, 8]"
     },
     {
      "name": "adjustmentCosts",
      "type": "int[]",
-     "rawValue": "[5, 7, 2, 5]"
+     "rawValue": "[5, 2, 7, 5, 10, 5]"
+    }
+   ],
+   "expectedRaw": "17"
+  },
+  {
+   "inputs": [
+    {
+     "name": "dimensions",
+     "type": "int[]",
+     "rawValue": "[8, 2]"
+    },
+    {
+     "name": "adjustmentCosts",
+     "type": "int[]",
+     "rawValue": "[1, 10]"
     }
    ],
    "expectedRaw": "0"
@@ -24,27 +39,12 @@
     {
      "name": "dimensions",
      "type": "int[]",
-     "rawValue": "[2, 3, 0, 2]"
+     "rawValue": "[7, 7]"
     },
     {
      "name": "adjustmentCosts",
      "type": "int[]",
-     "rawValue": "[2, 4, 1, 2, 5, 1]"
-    }
-   ],
-   "expectedRaw": "4"
-  },
-  {
-   "inputs": [
-    {
-     "name": "dimensions",
-     "type": "int[]",
-     "rawValue": "[3, 2, 3, 2]"
-    },
-    {
-     "name": "adjustmentCosts",
-     "type": "int[]",
-     "rawValue": "[2, 1, 5, 1]"
+     "rawValue": "[5, 6]"
     }
    ],
    "expectedRaw": "5"
@@ -54,12 +54,12 @@
     {
      "name": "dimensions",
      "type": "int[]",
-     "rawValue": "[1, 3]"
+     "rawValue": "[10, 2, 5]"
     },
     {
      "name": "adjustmentCosts",
      "type": "int[]",
-     "rawValue": "[-7, -6]"
+     "rawValue": "[10, 10, 4]"
     }
    ],
    "expectedRaw": "0"
@@ -69,30 +69,30 @@
     {
      "name": "dimensions",
      "type": "int[]",
-     "rawValue": "[5, 3, 3, 4, 4, 5]"
+     "rawValue": "[3, 7, 17, 7, 8]"
     },
     {
      "name": "adjustmentCosts",
      "type": "int[]",
-     "rawValue": "[0, 2, 2, 1]"
+     "rawValue": "[5, 2, 5, 7, 5]"
     }
    ],
-   "expectedRaw": "3"
+   "expectedRaw": "4"
   },
   {
    "inputs": [
     {
      "name": "dimensions",
      "type": "int[]",
-     "rawValue": "[3, 3, 4, 3, 5]"
+     "rawValue": "[3, 18, 13, 7, 7, 9]"
     },
     {
      "name": "adjustmentCosts",
      "type": "int[]",
-     "rawValue": "[5, 2, 2, 1]"
+     "rawValue": "[5, 10, 5, 5, 7, 5]"
     }
    ],
-   "expectedRaw": "7"
+   "expectedRaw": "5"
   }
  ]
 }

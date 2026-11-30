@@ -1,7 +1,7 @@
 {
  "problemId": "amazon-task-scheduler",
- "generatedAt": "2026-09-18T23:33:32",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:25",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,7 +9,7 @@
     {
      "name": "tasks",
      "type": "char[]",
-     "rawValue": "[\"A\", \"B\", \"B\"]"
+     "rawValue": "[\"B\", \"B\", \"A\"]"
     },
     {
      "name": "n",
@@ -24,7 +24,22 @@
     {
      "name": "tasks",
      "type": "char[]",
-     "rawValue": "[\"B\", \"A\", \"B\", \"B\"]"
+     "rawValue": "[\"A\", \"A\", \"B\", \"B\", \"B\"]"
+    },
+    {
+     "name": "n",
+     "type": "int",
+     "rawValue": "1"
+    }
+   ],
+   "expectedRaw": "5"
+  },
+  {
+   "inputs": [
+    {
+     "name": "tasks",
+     "type": "char[]",
+     "rawValue": "[\"A\", \"A\", \"A\", \"B\", \"B\"]"
     },
     {
      "name": "n",
@@ -39,7 +54,37 @@
     {
      "name": "tasks",
      "type": "char[]",
-     "rawValue": "[\"B\", \"B\", \"B\", \"A\", \"A\", \"A\", \"A\"]"
+     "rawValue": "[\"A\"]"
+    },
+    {
+     "name": "n",
+     "type": "int",
+     "rawValue": "1"
+    }
+   ],
+   "expectedRaw": "1"
+  },
+  {
+   "inputs": [
+    {
+     "name": "tasks",
+     "type": "char[]",
+     "rawValue": "[\"A\", \"A\"]"
+    },
+    {
+     "name": "n",
+     "type": "int",
+     "rawValue": "1"
+    }
+   ],
+   "expectedRaw": "3"
+  },
+  {
+   "inputs": [
+    {
+     "name": "tasks",
+     "type": "char[]",
+     "rawValue": "[\"B\", \"A\", \"A\", \"A\", \"B\", \"A\", \"B\"]"
     },
     {
      "name": "n",
@@ -48,51 +93,6 @@
     }
    ],
    "expectedRaw": "10"
-  },
-  {
-   "inputs": [
-    {
-     "name": "tasks",
-     "type": "char[]",
-     "rawValue": "[\"B\", \"A\", \"A\", \"A\"]"
-    },
-    {
-     "name": "n",
-     "type": "int",
-     "rawValue": "2"
-    }
-   ],
-   "expectedRaw": "7"
-  },
-  {
-   "inputs": [
-    {
-     "name": "tasks",
-     "type": "char[]",
-     "rawValue": "[]"
-    },
-    {
-     "name": "n",
-     "type": "int",
-     "rawValue": "-2"
-    }
-   ],
-   "expectedRaw": "0"
-  },
-  {
-   "inputs": [
-    {
-     "name": "tasks",
-     "type": "char[]",
-     "rawValue": "[\"A\", \"A\", \"A\", \"B\", \"B\", \"B\"]"
-    },
-    {
-     "name": "n",
-     "type": "int",
-     "rawValue": "0"
-    }
-   ],
-   "expectedRaw": "6"
   }
  ]
 }

@@ -1,55 +1,25 @@
 {
  "problemId": "datologyai-multiline-cursor-text-editor",
- "generatedAt": "2026-11-10T17:22:21",
- "from": "reference solution, verified 2026-11-10T17:21:53",
- "rejected": 1,
+ "generatedAt": "2026-11-30T22:35:36",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 0,
  "cases": [
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"LEFT\"], [\"NEWLINE\"], [\"PRINT\"], [\"INSERT\", \"z\"], [\"PRINT\"]]"
+     "rawValue": "[[\"LEFT\"], [\"dABd\"], [\"PRINT\"], [\"INSERT\", \"z\"], [\"PRINT\"]]"
     }
    ],
-   "expectedRaw": "[[\"\", \"\"], [\"\", \"z\"]]"
+   "expectedRaw": "[[\"\"], [\"z\"]]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"STR\"], [\"UP\"], [\"STR\"], [\"PRINT\"], [\"STR\"], [\"INSERT\", \"abcd\"], [\"STR\"], [\"INSERT\", \"x\"], [\"LEFT\"], [\"RIGHT\"], [\"STR\"], [\"NEWLINE\"], [\"DOWN\"], [\"LEFT\"]]"
-    }
-   ],
-   "expectedRaw": "[[\"|\"], [\"|\"], [\"\"], [\"|\"], [\"abcd|\"], [\"abcdx|\"]]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "operations",
-     "type": "String[][]",
-     "rawValue": "[[\"NEWLINE\"], [\"INSERT\", \"x\"], [\"NEWLINE\"], [\"INSERT\", \"wxyz\"], [\"UP\"], [\"UP\"], [\"INSERT\", \"q\"], [\"PRINT\"]]"
-    }
-   ],
-   "expectedRaw": "[[\"q\", \"x\", \"wxyz\"]]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "operations",
-     "type": "String[][]",
-     "rawValue": "[[\"UP\"], [\"INSERT\", \"x\"], [\"NEWLINE\"], [\"PRINT\"], [\"NEWLINE\"], [\"UP\"], [\"INSERT\", \"abcd\"], [\"INSERT\", \"q\"]]"
-    }
-   ],
-   "expectedRaw": "[[\"x\", \"\"]]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "operations",
-     "type": "String[][]",
-     "rawValue": "[[\"1\", \"0\", \"abc\", \"red\"]]"
+     "rawValue": "[[\"b\", \"ABae\", \"aBdAb\"], [\"dCaAc\", \"cC\", \"ccaba\", \"CB\"]]"
     }
    ],
    "expectedRaw": "[]"
@@ -59,10 +29,40 @@
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[]"
+     "rawValue": "[[\"ea\"], [\"cBd\", \"d\", \"eBcA\", \"CaccBb\"], [\"c\"], [\"cB\", \"dA\", \"debA\"]]"
     }
    ],
    "expectedRaw": "[]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[][]",
+     "rawValue": "[[\"a\", \"dBB\", \"BBB\"]]"
+    }
+   ],
+   "expectedRaw": "[]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[][]",
+     "rawValue": "[[\"STR\"], [\"LEFT\"], [\"LEFT\"], [\"STR\"], [\"NEWLINE\"], [\"STR\"], [\"INSERT\", \"x\"], [\"PRINT\"], [\"UP\"], [\"STR\"], [\"BACKSPACE\"], [\"STR\"], [\"DOWN\"], [\"RIGHT\"], [\"STR\"]]"
+    }
+   ],
+   "expectedRaw": "[[\"|\"], [\"|\"], [\"\", \"|\"], [\"\", \"x\"], [\"|\", \"x\"], [\"|\", \"x\"], [\"\", \"x|\"]]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[][]",
+     "rawValue": "[[\"INSERT\", \"wxyz\"], [\"INSERT\", \"aAe\"], [\"PRINT\"], [\"NEWLINE\"], [\"ceBCdB\", \"ebeA\"], [\"eB\"], [\"INSERT\", \"abcd\"], [\"UP\"]]"
+    }
+   ],
+   "expectedRaw": "[[\"wxyzaAe\"]]"
   }
  ]
 }

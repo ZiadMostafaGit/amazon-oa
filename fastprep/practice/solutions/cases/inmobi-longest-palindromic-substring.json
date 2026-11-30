@@ -1,7 +1,7 @@
 {
  "problemId": "inmobi-longest-palindromic-substring",
- "generatedAt": "2026-09-18T23:33:47",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:46",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,60 +9,60 @@
     {
      "name": "text",
      "type": "String",
-     "rawValue": "\"abbabc\""
+     "rawValue": "\"eaedb\""
     }
    ],
-   "expectedRaw": "\"abba\""
+   "expectedRaw": "\"eae\""
   },
   {
    "inputs": [
     {
      "name": "text",
      "type": "String",
-     "rawValue": "\"abac\""
+     "rawValue": "\"b\""
     }
    ],
-   "expectedRaw": "\"aba\""
+   "expectedRaw": "\"b\""
   },
   {
    "inputs": [
     {
      "name": "text",
      "type": "String",
-     "rawValue": "\"1\""
+     "rawValue": "\"becaea\""
     }
    ],
-   "expectedRaw": "\"1\""
+   "expectedRaw": "\"aea\""
   },
   {
    "inputs": [
     {
      "name": "text",
      "type": "String",
-     "rawValue": "\"cbbbd\""
+     "rawValue": "\"cbb\""
     }
    ],
-   "expectedRaw": "\"bbb\""
+   "expectedRaw": "\"bb\""
   },
   {
    "inputs": [
     {
      "name": "text",
      "type": "String",
-     "rawValue": "\"ababbc\""
+     "rawValue": "\"adcbe\""
     }
    ],
-   "expectedRaw": "\"aba\""
+   "expectedRaw": "\"a\""
   },
   {
    "inputs": [
     {
      "name": "text",
      "type": "String",
-     "rawValue": "\"abaabc\""
+     "rawValue": "\"cdbca\""
     }
    ],
-   "expectedRaw": "\"baab\""
+   "expectedRaw": "\"c\""
   }
  ]
 }

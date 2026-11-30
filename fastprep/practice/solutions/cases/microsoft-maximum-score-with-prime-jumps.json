@@ -1,7 +1,7 @@
 {
  "problemId": "microsoft-maximum-score-with-prime-jumps",
- "generatedAt": "2026-09-18T23:33:50",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:52",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,60 +9,60 @@
     {
      "name": "cell",
      "type": "int[]",
-     "rawValue": "[-20, 50]"
+     "rawValue": "[-17, 50]"
     }
    ],
-   "expectedRaw": "30"
+   "expectedRaw": "33"
   },
   {
    "inputs": [
     {
      "name": "cell",
      "type": "int[]",
-     "rawValue": "[-30, -10, -20, 50, 0, 50]"
+     "rawValue": "[0, -12, -13, -24]"
     }
    ],
-   "expectedRaw": "70"
+   "expectedRaw": "-24"
   },
   {
    "inputs": [
     {
      "name": "cell",
      "type": "int[]",
-     "rawValue": "[-10, -20, -30, 50]"
+     "rawValue": "[0, -20, -30, -10]"
+    }
+   ],
+   "expectedRaw": "-10"
+  },
+  {
+   "inputs": [
+    {
+     "name": "cell",
+     "type": "int[]",
+     "rawValue": "[-25]"
+    }
+   ],
+   "expectedRaw": "-25"
+  },
+  {
+   "inputs": [
+    {
+     "name": "cell",
+     "type": "int[]",
+     "rawValue": "[-24, -10, -13, -30, -18]"
+    }
+   ],
+   "expectedRaw": "-52"
+  },
+  {
+   "inputs": [
+    {
+     "name": "cell",
+     "type": "int[]",
+     "rawValue": "[0, -24, -20, -10, 50]"
     }
    ],
    "expectedRaw": "40"
-  },
-  {
-   "inputs": [
-    {
-     "name": "cell",
-     "type": "int[]",
-     "rawValue": "[0, -20, -33]"
-    }
-   ],
-   "expectedRaw": "-53"
-  },
-  {
-   "inputs": [
-    {
-     "name": "cell",
-     "type": "int[]",
-     "rawValue": "[0, -20, -30, 0, 50]"
-    }
-   ],
-   "expectedRaw": "50"
-  },
-  {
-   "inputs": [
-    {
-     "name": "cell",
-     "type": "int[]",
-     "rawValue": "[]"
-    }
-   ],
-   "expectedRaw": "0"
   }
  ]
 }

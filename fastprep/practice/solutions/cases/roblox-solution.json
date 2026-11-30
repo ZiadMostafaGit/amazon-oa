@@ -1,7 +1,7 @@
 {
  "problemId": "roblox-solution",
- "generatedAt": "2026-11-06T15:18:36",
- "from": "reference solution, verified 2026-11-06T15:17:56",
+ "generatedAt": "2026-11-30T22:35:58",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,60 +9,60 @@
     {
      "name": "words",
      "type": "String[]",
-     "rawValue": "[\"gammon\", \"backgammon\", \"comeback\", \"door\"]"
+     "rawValue": "[\"gammon\", \"eebc\", \"comeback\", \"door\"]"
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "words",
+     "type": "String[]",
+     "rawValue": "[\"back\", \"backdoor\", \"door\", \"gammon\", \"backgammon\", \"comeback\", \"come\", \"dac\"]"
+    }
+   ],
+   "expectedRaw": "3"
+  },
+  {
+   "inputs": [
+    {
+     "name": "words",
+     "type": "String[]",
+     "rawValue": "[\"bbb\", \"a\", \"a\", \"b\", \"eb\", \"ba\", \"ca\"]"
+    }
+   ],
+   "expectedRaw": "7"
+  },
+  {
+   "inputs": [
+    {
+     "name": "words",
+     "type": "String[]",
+     "rawValue": "[\"dd\"]"
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "words",
+     "type": "String[]",
+     "rawValue": "[\"abc\", \"adc\"]"
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "words",
+     "type": "String[]",
+     "rawValue": "[\"ab\", \"cedb\", \"dab\", \"ed\"]"
     }
    ],
    "expectedRaw": "1"
-  },
-  {
-   "inputs": [
-    {
-     "name": "words",
-     "type": "String[]",
-     "rawValue": "[\"backdoor\", \"back\", \"comeback\", \"come\", \"door\", \"backgammon\", \"come\", \"gammon\"]"
-    }
-   ],
-   "expectedRaw": "4"
-  },
-  {
-   "inputs": [
-    {
-     "name": "words",
-     "type": "String[]",
-     "rawValue": "[\"cba\", \"cba\", \"a\", \"b\", \"ba\", \"cba\", \"ca\"]"
-    }
-   ],
-   "expectedRaw": "11"
-  },
-  {
-   "inputs": [
-    {
-     "name": "words",
-     "type": "String[]",
-     "rawValue": "[\"back\", \"backdoor\", \"gammon\", \"comeback\", \"door\"]"
-    }
-   ],
-   "expectedRaw": "2"
-  },
-  {
-   "inputs": [
-    {
-     "name": "words",
-     "type": "String[]",
-     "rawValue": "[\"come\", \"door\", \"back\", \"comeback\", \"backgammon\", \"gammon\"]"
-    }
-   ],
-   "expectedRaw": "2"
-  },
-  {
-   "inputs": [
-    {
-     "name": "words",
-     "type": "String[]",
-     "rawValue": "[\"b\", \"a\", \"a\", \"b\", \"ba\", \"ca\"]"
-    }
-   ],
-   "expectedRaw": "6"
   }
  ]
 }

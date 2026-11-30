@@ -1,7 +1,7 @@
 {
  "problemId": "coupang-dynamic-largest-anagram-group",
- "generatedAt": "2026-09-18T23:33:38",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:36",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,17 +9,17 @@
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"add\", \"tan\"], [\"largestGroup\"], [\"remove\", \"eat\"]]"
+     "rawValue": "[[\"add\", \"dABd\"], [\"largestGroup\"], [\"remove\", \"eat\"]]"
     }
    ],
-   "expectedRaw": "[[\"tan\"]]"
+   "expectedRaw": "[[\"dABd\"]]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"largestGroup\"], [\"remove\", \"ghost\"], [\"listen\", \"ghost\", \"listen\"], [\"remove\", \"ghost\"], [\"add\", \"silent\"]]"
+     "rawValue": "[[\"b\", \"ABae\", \"aBdAb\"], [\"dCaAc\", \"cC\", \"ccaba\", \"CB\"]]"
     }
    ],
    "expectedRaw": "[[], []]"
@@ -29,7 +29,17 @@
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"largestGroup\"], [\"remove\", \"ghost\"], [\"add\", \"silent\"]]"
+     "rawValue": "[[\"ea\"], [\"cBd\", \"d\", \"eBcA\", \"CaccBb\"], [\"c\"], [\"cB\", \"dA\", \"debA\"]]"
+    }
+   ],
+   "expectedRaw": "[[], [], [], []]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[][]",
+     "rawValue": "[[\"a\", \"dBB\", \"BBB\"]]"
     }
    ],
    "expectedRaw": "[[]]"
@@ -39,30 +49,20 @@
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"largestGroup\"], [\"largestGroup\"], [\"remove\", \"ghost\"], [\"add\", \"listen\"], [\"add\", \"silent\"], [\"largestGroup\"]]"
+     "rawValue": "[[\"remove\", \"ghost\"], [\"add\", \"listen\"], [\"add\", \"silent\"], [\"largestGroup\"]]"
     }
    ],
-   "expectedRaw": "[[], [], [\"listen\", \"silent\"]]"
+   "expectedRaw": "[[\"listen\", \"silent\"]]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"add\", \"eat\"], [\"add\", \"tea\"], [\"add\", \"tan\"], [\"remove\", \"eat\"]]"
+     "rawValue": "[[\"add\", \"cat\"], [\"remove\", \"aAe\"], [\"largestGroup\"], [\"add\", \"ceBCdB\"], [\"ebeA\"], [\"eB\", \"ab\"], [\"add\", \"ab\"]]"
     }
    ],
-   "expectedRaw": "[]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "operations",
-     "type": "String[][]",
-     "rawValue": "[[\"add\", \"tea\"], [\"largestGroup\"], [\"largestGroup\"], [\"add\", \"eat\"], [\"remove\", \"eat\"]]"
-    }
-   ],
-   "expectedRaw": "[[\"tea\"], [\"tea\"]]"
+   "expectedRaw": "[[\"cat\"], [\"ceBCdB\"], [\"ceBCdB\"]]"
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
  "problemId": "stripe-request-routing-system",
- "generatedAt": "2026-11-30T01:27:15",
- "from": "reference solution, verified 2026-11-30T01:27:10",
+ "generatedAt": "2026-11-30T22:36:01",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -19,50 +19,50 @@
     {
      "name": "commands",
      "type": "String[]",
-     "rawValue": "[\"b\", \"yz\", \"0\"]"
+     "rawValue": "[\"REGISTER a 0 0 1.5\", \"register a 0 0 1\", \"ROUTE 1.5 -2\", \"\", \"aBdA\", \"d\", \"DISTANCE 0 0 0\", \".c02\", \"REGGISTER a 1.5 -2 1\", \"REGISTER a 0 0\"]"
     }
    ],
-   "expectedRaw": "[\"ERROR\", \"ERROR\", \"ERROR\"]"
+   "expectedRaw": "[\"ERROR\", \"ERROR\", \"None\", \"ERROR\", \"ERROR\", \"ERROR\", \"ERROR\", \"ERROR\", \"ERROR\"]"
   },
   {
    "inputs": [
     {
      "name": "commands",
      "type": "String[]",
-     "rawValue": "[\"DISTANCE 38 -122 41 -74\", \"DISTANCE 0 0 0 0\", \"DISTANCE 91 0  0\"]"
+     "rawValue": "[\"\"]"
     }
    ],
-   "expectedRaw": "[\"4080\", \"0\", \"ERROR\"]"
+   "expectedRaw": "[]"
   },
   {
    "inputs": [
     {
      "name": "commands",
      "type": "String[]",
-     "rawValue": "[\"REGISTER us-east 41 -74 150\", \"REGISTER eu-west 52 0 200\", \"REGISTER invalid 91 0 100\", \"ST_HEALTHY us-east false\", \"REGISTER us-west 50 -100 50\", \"REGISTER invalid 91 0 100\", \"REGISTER invalid2 0 0 0\"]"
+     "rawValue": "[\"b.B2bc\", \"1aBA\", \"0B\", \"._a\", \"Ce0\", \"-_cA3C\"]"
     }
    ],
-   "expectedRaw": "[\"OK\", \"OK\", \"ERROR\", \"ERROR\", \"OK\", \"ERROR\", \"ERROR\"]"
+   "expectedRaw": "[\"ERROR\", \"ERROR\", \"ERROR\", \"ERROR\", \"ERROR\", \"ERROR\"]"
   },
   {
    "inputs": [
     {
      "name": "commands",
      "type": "String[]",
-     "rawValue": "[\"SET_HEALTHY us-east false\", \"REGISTER invalid2 0 0 0\", \"REGISTER invalid 91 0 100\", \"REGISTER us-west 50 -100 50\", \"REGISTER us-east 41 -74 150\", \"REGISTER eu-west 52 0 200\", \"REGISTER us-west 38 -122 100\"]"
+     "rawValue": "[\"0\"]"
     }
    ],
-   "expectedRaw": "[\"ERROR\", \"ERROR\", \"ERROR\", \"OK\", \"OK\", \"OK\", \"ERROR\"]"
+   "expectedRaw": "[\"ERROR\"]"
   },
   {
    "inputs": [
     {
      "name": "commands",
      "type": "String[]",
-     "rawValue": "[\"REGISTER a 0 0 1.5\", \"\", \"ROUTE 91 0\", \"DISTANCE 0 0 0\", \"REGISTER a 1.5 -2 1\", \"REGISTER a 0 0\", \"PING\", \"ROUTE 1.5 -2\", \"REGISTER a abc 0 1\"]"
+     "rawValue": "[\"1\", \"0\", \"abc\", \"red\"]"
     }
    ],
-   "expectedRaw": "[\"ERROR\", \"ERROR\", \"ERROR\", \"OK\", \"ERROR\", \"ERROR\", \"a 0 a\", \"ERROR\"]"
+   "expectedRaw": "[\"ERROR\", \"ERROR\", \"ERROR\", \"ERROR\"]"
   }
  ]
 }

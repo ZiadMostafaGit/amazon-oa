@@ -1,9 +1,49 @@
 {
  "problemId": "paypay-board-coloring-and-query-processing",
- "generatedAt": "2026-09-18T23:33:54",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 14,
+ "generatedAt": "2026-11-30T22:35:56",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 30,
  "cases": [
+  {
+   "inputs": [
+    {
+     "name": "h",
+     "type": "int",
+     "rawValue": "5"
+    },
+    {
+     "name": "w",
+     "type": "int",
+     "rawValue": "5"
+    },
+    {
+     "name": "queries",
+     "type": "String[]",
+     "rawValue": "[\"> 2 1\", \"< 2 0\", \"> 2 1\", \"x 2 3\", \"x 2 2\", \"v 1 2\", \"v 1 2\"]"
+    }
+   ],
+   "expectedRaw": "[[2, 2], [-1, -1], [2, 2], [3, 2], [3, 2]]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "h",
+     "type": "int",
+     "rawValue": "3"
+    },
+    {
+     "name": "w",
+     "type": "int",
+     "rawValue": "5"
+    },
+    {
+     "name": "queries",
+     "type": "String[]",
+     "rawValue": "[\"v 1 2\", \"x 2 2\", \"v 1 2\", \"> 2 1\", \"x 2 3\", \"x 2 3\", \"< 2 0\"]"
+    }
+   ],
+   "expectedRaw": "[[2, 2], [-1, -1], [2, 3], [-1, -1]]"
+  },
   {
    "inputs": [
     {
@@ -19,17 +59,37 @@
     {
      "name": "queries",
      "type": "String[]",
-     "rawValue": "[\"v 1 2\", \"x 2 2\", \"v 1 2\", \"> 2 1\", \"> 2 1\", \"< 2 0\"]"
+     "rawValue": "[\"x 2 2\", \"v 1 2\", \"> 2 1\", \"x 2 3\", \"> 2 1\", \"< 2 0\"]"
     }
    ],
-   "expectedRaw": "[[2, 2], [3, 2], [2, 3], [2, 3], [-1, -1]]"
+   "expectedRaw": "[[3, 2], [2, 3], [2, 4], [-1, -1]]"
   },
   {
    "inputs": [
     {
      "name": "h",
      "type": "int",
+     "rawValue": "5"
+    },
+    {
+     "name": "w",
+     "type": "int",
      "rawValue": "3"
+    },
+    {
+     "name": "queries",
+     "type": "String[]",
+     "rawValue": "[\"v 1 2\", \"x 2 2\", \"v 1 2\", \"> 2 1\", \"x 2 2\", \"< 2 0\", \"< 2 0\"]"
+    }
+   ],
+   "expectedRaw": "[[2, 2], [3, 2], [-1, -1], [-1, -1], [-1, -1]]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "h",
+     "type": "int",
+     "rawValue": "5"
     },
     {
      "name": "w",
@@ -39,17 +99,17 @@
     {
      "name": "queries",
      "type": "String[]",
-     "rawValue": "[\"v 1 2\", \"x 2 2\", \"v 1 2\", \"x 2 3\", \"> 2 1\", \"< 2 0\"]"
+     "rawValue": "[\"x 2 3\", \"x 2 2\", \"> 2 1\", \"v 1 2\", \"v 1 2\", \"< 2 0\", \"> 2 1\"]"
     }
    ],
-   "expectedRaw": "[[2, 2], [-1, -1], [2, 4], [-1, -1]]"
+   "expectedRaw": "[[2, 4], [3, 2], [3, 2], [-1, -1], [2, 4]]"
   },
   {
    "inputs": [
     {
      "name": "h",
      "type": "int",
-     "rawValue": "3"
+     "rawValue": "4"
     },
     {
      "name": "w",
@@ -59,70 +119,10 @@
     {
      "name": "queries",
      "type": "String[]",
-     "rawValue": "[\"v 1 2\", \"x 2 2\", \"x 2 3\", \"v 1 2\", \"> 2 1\", \"x 2 3\", \"> 2 1\", \"< 2 0\"]"
+     "rawValue": "[\"x 2 2\", \"x 2 2\", \"v 1 2\", \"x 2 3\", \"> 2 1\", \"< 2 0\"]"
     }
    ],
-   "expectedRaw": "[[2, 2], [-1, -1], [2, 4], [2, 4], [-1, -1]]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "h",
-     "type": "int",
-     "rawValue": "3"
-    },
-    {
-     "name": "w",
-     "type": "int",
-     "rawValue": "8"
-    },
-    {
-     "name": "queries",
-     "type": "String[]",
-     "rawValue": "[\"v 1 2\", \"x 2 2\", \"v 1 2\", \"> 2 1\", \"x 2 2\", \"x 2 3\", \"x 2 2\", \"< 2 0\"]"
-    }
-   ],
-   "expectedRaw": "[[2, 2], [-1, -1], [2, 3], [-1, -1]]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "h",
-     "type": "int",
-     "rawValue": "3"
-    },
-    {
-     "name": "w",
-     "type": "int",
-     "rawValue": "5"
-    },
-    {
-     "name": "queries",
-     "type": "String[]",
-     "rawValue": "[\"x 2 2\", \"> 2 1\", \"v 1 2\", \"v 1 2\", \"> 2 1\", \"< 2 0\"]"
-    }
-   ],
-   "expectedRaw": "[[2, 3], [-1, -1], [-1, -1], [2, 3], [-1, -1]]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "h",
-     "type": "int",
-     "rawValue": "3"
-    },
-    {
-     "name": "w",
-     "type": "int",
-     "rawValue": "7"
-    },
-    {
-     "name": "queries",
-     "type": "String[]",
-     "rawValue": "[\"v 1 2\", \"v 1 2\", \"> 2 1\", \"x 2 3\", \"> 2 1\", \"< 2 0\"]"
-    }
-   ],
-   "expectedRaw": "[[2, 2], [2, 2], [2, 2], [2, 2], [-1, -1]]"
+   "expectedRaw": "[[3, 2], [2, 4], [-1, -1]]"
   }
  ]
 }

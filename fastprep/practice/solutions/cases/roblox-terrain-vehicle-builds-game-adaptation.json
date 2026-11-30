@@ -1,8 +1,8 @@
 {
  "problemId": "roblox-terrain-vehicle-builds-game-adaptation",
- "generatedAt": "2026-11-30T01:14:48",
- "from": "reference solution, verified 2026-11-30T01:14:03",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:58",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 2,
  "cases": [
   {
    "inputs": [
@@ -14,10 +14,25 @@
     {
      "name": "requiredMask",
      "type": "int",
-     "rawValue": "-3"
+     "rawValue": "6"
     }
    ],
-   "expectedRaw": "0"
+   "expectedRaw": "2"
+  },
+  {
+   "inputs": [
+    {
+     "name": "componentMasks",
+     "type": "int[][]",
+     "rawValue": "[[6], [3], [5], [8]]"
+    },
+    {
+     "name": "requiredMask",
+     "type": "int",
+     "rawValue": "1"
+    }
+   ],
+   "expectedRaw": "1"
   },
   {
    "inputs": [
@@ -29,22 +44,7 @@
     {
      "name": "requiredMask",
      "type": "int",
-     "rawValue": "3"
-    }
-   ],
-   "expectedRaw": "1"
-  },
-  {
-   "inputs": [
-    {
-     "name": "componentMasks",
-     "type": "int[][]",
-     "rawValue": "[[3, 3]]"
-    },
-    {
-     "name": "requiredMask",
-     "type": "int",
-     "rawValue": "3"
+     "rawValue": "2"
     }
    ],
    "expectedRaw": "2"
@@ -54,45 +54,45 @@
     {
      "name": "componentMasks",
      "type": "int[][]",
-     "rawValue": "[[2, 3], [2, 3]]"
+     "rawValue": "[]"
     },
     {
      "name": "requiredMask",
      "type": "int",
-     "rawValue": "0"
-    }
-   ],
-   "expectedRaw": "4"
-  },
-  {
-   "inputs": [
-    {
-     "name": "componentMasks",
-     "type": "int[][]",
-     "rawValue": "[[0], [1], [1]]"
-    },
-    {
-     "name": "requiredMask",
-     "type": "int",
-     "rawValue": "0"
-    }
-   ],
-   "expectedRaw": "1"
-  },
-  {
-   "inputs": [
-    {
-     "name": "componentMasks",
-     "type": "int[][]",
-     "rawValue": "[[1, -4, -4, -4]]"
-    },
-    {
-     "name": "requiredMask",
-     "type": "int",
-     "rawValue": "-3"
+     "rawValue": "7"
     }
    ],
    "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "componentMasks",
+     "type": "int[][]",
+     "rawValue": "[[1, 0], [1, 2]]"
+    },
+    {
+     "name": "requiredMask",
+     "type": "int",
+     "rawValue": "7"
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "componentMasks",
+     "type": "int[][]",
+     "rawValue": "[[3, 10, 4, 1, 5, 3], [10, 3, 6, 4, 7, 1], [7, 6, 4, 1, 8, 4], [10, 5, 7, 8, 2, 4], [6, 4, 6, 10, 9, 2], [4, 6, 10, 10, 9, 9]]"
+    },
+    {
+     "name": "requiredMask",
+     "type": "int",
+     "rawValue": "10"
+    }
+   ],
+   "expectedRaw": "42260"
   }
  ]
 }

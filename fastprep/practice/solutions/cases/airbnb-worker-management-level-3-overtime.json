@@ -1,35 +1,25 @@
 {
  "problemId": "airbnb-worker-management-level-3-overtime",
- "generatedAt": "2026-09-18T23:33:28",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 3,
+ "generatedAt": "2026-11-30T22:35:19",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 4,
  "cases": [
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"ADD_WORKER\", \"Alice\", \"Developer\", \"10\"], [\"REGISTER\", \"Alice\", \"20\"], [\"REGISTER\", \"Alice\", \"26\"], [\"CALC_SALARY\", \"Alice\", \"0\", \"100\"], [\"REGISTER\", \"Alice\", \"30\"], [\"REGISTER\", \"Alice\", \"34\"], [\"CALC_SALARY\", \"Alice\", \"22\", \"33\"], [\"TOP_N_WORKERS\", \"1\", \"Developer\"]]"
+     "rawValue": "[[\"0aB\"], [\"0bC\", \"d1CaA\"], [\"3c\", \"_C1c02\"]]"
     }
    ],
-   "expectedRaw": "[\"true\", \"registered\", \"registered\", \"60\", \"registered\", \"registered\", \"70\", \"Alice(10)\"]"
+   "expectedRaw": "[\"\", \"\", \"\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"ADD_WORKER\", \"Alice\", \"Developer\", \"10\"], [\"SET_OVERTIME_RULE\", \"Alice\", \"3\", \"10\"], [\"REGISTER\", \"Alice\", \"20\"], [\"SET_OVERTIME_RULE\", \"Alice\", \"1\", \"25\"], [\"REGISTER\", \"Alice\", \"26\"], [\"CALC_SALARY\", \"Alice\", \"0\", \"100\"], [\"REGISTER\", \"Alice\", \"30\"], [\"REGISTER\", \"Alice\", \"34\"], [\"TOP_N_WORKERS\", \"1\", \"Developer\"]]"
-    }
-   ],
-   "expectedRaw": "[\"true\", \"success\", \"registered\", \"success\", \"registered\", \"90\", \"registered\", \"registered\", \"Alice(10)\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "operations",
-     "type": "String[][]",
-     "rawValue": "[[\"0\", \"cat\"]]"
+     "rawValue": "[[\"2BbB\", \"bce1aB\"]]"
     }
    ],
    "expectedRaw": "[\"\"]"
@@ -39,7 +29,27 @@
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"10\", \"0\", \"red\", \"1\", \"0\"]]"
+     "rawValue": "[[\"2\"], [\"e0\"], [\"A\", \"Cac\"]]"
+    }
+   ],
+   "expectedRaw": "[\"\", \"\", \"\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[][]",
+     "rawValue": "[[\"bc\"], [\"b\", \"blue\", \"0\", \"bc\", \"ab\"], [\"0\", \"x\", \"b\", \"1\", \"1\"]]"
+    }
+   ],
+   "expectedRaw": "[\"\", \"\", \"\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[][]",
+     "rawValue": "[[\"10\", \"10\", \"x\"]]"
     }
    ],
    "expectedRaw": "[\"\"]"
@@ -49,20 +59,10 @@
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"ADD_WORKER\", \"Alice\", \"Developer\", \"10\"], [\"SET_OVERTIME_RULE\", \"Alice\", \"3\", \"10\"], [\"REGISTER\", \"Alice\", \"20\"], [\"REGISTER\", \"Alice\", \"26\"], [\"CALC_SALARY\", \"Alice\", \"0\", \"100\"], [\"REGISTER\", \"22\", \"30\"], [\"REGISTER\", \"Alice\", \"34\"], [\"GET\", \"Alice\"], [\"CALC_SALARY\", \"Alice\", \"22\", \"33\"], [\"TOP_N_WORKERS\", \"1\", \"Developer\"]]"
+     "rawValue": "[[\"REGISTER\", \"Alice\", \"20\"], [\"REGISTER\", \"Alice\", \"34\"], [\"CALC_SALARY\", \"Alice\", \"22\", \"33\"], [\"TOP_N_WORKERS\", \"1\", \"Developer\"], [\"SET_OVERTIME_RULE\", \"Alice\", \"3\", \"10\"], [\"REGISTER\", \"Alice\", \"30\"], [\"CALC_SALARY\", \"Alice\", \"0\", \"100\"], [\"REGISTER\", \"Alice\", \"26\"], [\"GET\", \"Alice\"], [\"ADD_WORKER\", \"Alice\", \"Developer\", \"10\"], [\"SET_OVERTIME_RULE\", \"Alice\", \"1\", \"25\"]]"
     }
    ],
-   "expectedRaw": "[\"true\", \"success\", \"registered\", \"registered\", \"90\", \"invalid_request\", \"registered\", \"6\", \"70\", \"Alice(6)\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "operations",
-     "type": "String[][]",
-     "rawValue": "[[\"ADD_WORKER\", \"Bob\", \"QA\", \"8\"], [\"ADD_WORKER\", \"Cara\", \"QA\", \"12\"], [\"REGISTER\", \"Bob\", \"5\"], [\"REGISTER\", \"Bob\", \"9\"], [\"SET_OVERTIME_RULE\", \"Cara\", \"2\", \"10\"], [\"5\", \"12\", \"Cara\", \"12\", \"5\"], [\"REGISTER\", \"Cara\", \"15\"], [\"CALC_SALARY\", \"Bob\", \"6\", \"8\"], [\"CALC_SALARY\", \"Cara\", \"13\", \"15\"], [\"GET\", \"Missing\"], [\"SET_OVERTIME_RULE\", \"Missing\", \"3\", \"16\"], [\"TOP_N_WORKERS\", \"5\", \"QA\"]]"
-    }
-   ],
-   "expectedRaw": "[\"true\", \"true\", \"registered\", \"registered\", \"success\", \"\", \"registered\", \"16\", \"0\", \"\", \"invalid_request\", \"Bob(4), Cara(0)\"]"
+   "expectedRaw": "[\"invalid_request\", \"invalid_request\", \"\", \"\", \"invalid_request\", \"invalid_request\", \"\", \"invalid_request\", \"\", \"true\", \"success\"]"
   }
  ]
 }

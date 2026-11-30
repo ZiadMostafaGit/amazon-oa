@@ -1,68 +1,68 @@
 {
  "problemId": "robinhood-friendship-balance-tracker",
- "generatedAt": "2026-09-18T23:33:55",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 1,
+ "generatedAt": "2026-11-30T22:35:58",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 35,
  "cases": [
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"3 REQUEST a b\", \"5 TRANSFER a b 30\"]"
+     "rawValue": "[\"r1 REGISTER a 10\", \"r1 REGISTER a 10\", \"r2 REGISTER b 0\"]"
     }
    ],
-   "expectedRaw": "[\"3 REJECTED\", \"5 REJECTED\"]"
+   "expectedRaw": "[\"r1 OK\", \"r1 REJECTED\", \"r2 OK\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"1 REGISTERa 5\", \"1 REGISTER a 5\"]"
+     "rawValue": "[\"2 REGISTER b 0\", \"3 REQUEST a b\", \"4 ACCEPT 3\", \"2 REGISTER b 0\", \"5 TRANSFER a b 30\", \"1 REGISTE a 100\"]"
     }
    ],
-   "expectedRaw": "[\"1 REJECTED\", \"1 OK\"]"
+   "expectedRaw": "[\"2 OK\", \"3 REJECTED\", \"4 REJECTED\", \"2 REJECTED\", \"5 REJECTED\", \"1 REJECTED\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"2 REGISTER a 9\", \"2 REGISTER a 9\"]"
+     "rawValue": "[\"2 REGISTER b 0\", \"1 REGISTER a 10\", \"2 REGISTER b 0\", \"3 REQUEST a b\", \"3 REQUEST a b\", \"4 ACCEPT 3\", \"5 TRANSFER a b 30\"]"
     }
    ],
-   "expectedRaw": "[\"2 OK\", \"2 REJECTED\"]"
+   "expectedRaw": "[\"2 OK\", \"1 OK\", \"2 REJECTED\", \"3 OK\", \"3 OK\", \"4 OK\", \"5 REJECTED\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"1 REGISTER a 100\", \"3 REQUEST a b\", \"4 ACCEPT 3\"]"
+     "rawValue": "[\"5 TRANSFER a b 30\", \"1 REGISTER a 100\", \"4 ACCEPT 3\", \"2 REGISTER b 0\"]"
     }
    ],
-   "expectedRaw": "[\"1 OK\", \"3 REJECTED\", \"4 REJECTED\"]"
+   "expectedRaw": "[\"5 REJECTED\", \"1 OK\", \"4 REJECTED\", \"2 OK\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"1 REGISTER a 100\", \"3 REQUEST a b\", \"4 ACCEPT 3\", \"5 TRANNSFER a b 30\"]"
+     "rawValue": "[\"r1 REGISTER a 10\", \"r2 REGISTER b 0\", \"r3 TRANSER a b 1\"]"
     }
    ],
-   "expectedRaw": "[\"1 OK\", \"3 REJECTED\", \"4 REJECTED\", \"5 REJECTED\"]"
+   "expectedRaw": "[\"r1 OK\", \"r2 OK\", \"r3 REJECTED\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"3 REQUEST a b\", \"5 TRANSFER a b 30\", \"2 REGISTER b 0\", \"1 REGISTER a 100\"]"
+     "rawValue": "[\"r2 REGISTER b 0\", \"r3 TRANSER a b 1\"]"
     }
    ],
-   "expectedRaw": "[\"3 REJECTED\", \"5 REJECTED\", \"2 OK\", \"1 OK\"]"
+   "expectedRaw": "[\"r2 OK\", \"r3 REJECTED\"]"
   }
  ]
 }

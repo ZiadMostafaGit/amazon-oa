@@ -1,15 +1,15 @@
 {
  "problemId": "affirm-propagating-fraud-detector",
- "generatedAt": "2026-09-18T23:33:28",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:18",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 1,
  "cases": [
   {
    "inputs": [
     {
      "name": "events",
      "type": "String[][]",
-     "rawValue": "[[\"underwriting\", \"3 Pine St\", \"333\", \"b@example.com\", \"S3\"]]"
+     "rawValue": "[[\"underwriting\", \"311\", \"333\", \"b@example.com\", \"S3\"]]"
     }
    ],
    "expectedRaw": "[\"0\"]"
@@ -19,17 +19,27 @@
     {
      "name": "events",
      "type": "String[][]",
-     "rawValue": "[[\"fraud_flag\", \"\", \"same\", \"\", \"\", \"\"], [\"fraud_flag\", \"same\", \"\", \"\", \"\"]]"
+     "rawValue": "[[\"dcC2c\", \"Ab30\", \".bCAB\", \"\"], [\"0a\", \"dA_\", \"bC0_\", \"1\"], [\"aAc\", \"_\", \"c3.C1\", \"0\"]]"
     }
    ],
-   "expectedRaw": "[\"\", \"\"]"
+   "expectedRaw": "[\"0\", \"0\", \"0\"]"
   },
   {
    "inputs": [
     {
      "name": "events",
      "type": "String[][]",
-     "rawValue": "[[\"underwriting\", \"\", \"same\", \"\", \"\"], [\"fraud_flag\", \"same\", \"\", \"\", \"\"]]"
+     "rawValue": "[[\"fraud_flag\", \"1 Main St\", \"111\", \"\", \"\"], [\"underwriting\", \"2 Oak St\", \"111\", \"b@example.com\", \"S2\"], [\"underwriting\", \"3 Pine St\", \"333\", \"b@example.com\", \"S3\"]]"
+    }
+   ],
+   "expectedRaw": "[\"\", \"1\", \"1\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "events",
+     "type": "String[][]",
+     "rawValue": "[[\"underwriting\", \"A\", \"P\", \"\", \"\"], [\"fraud_flag\", \"B\", \"0B\", \"\", \"\"]]"
     }
    ],
    "expectedRaw": "[\"0\", \"\"]"
@@ -39,30 +49,20 @@
     {
      "name": "events",
      "type": "String[][]",
-     "rawValue": "[[\"underwriting\", \"C\", \"P\", \"\", \"\"], [\"underwriting\", \"A\", \"Q\", \"\", \"\"]]"
+     "rawValue": "[[\"underwriting\", \"A\", \"P\", \"\", \"\"], [\"\", \"B\", \"Q\", \"\", \"\"], [\"underwriting\", \"C\", \"P\", \"\", \"\"], [\"underwriting\", \"A\", \"Q\", \"\", \"\"], [\"eb@33\", \"C\", \"P\", \"B.Cde@\", \"\"]]"
+    }
+   ],
+   "expectedRaw": "[\"0\", \"0\", \"0\", \"0\", \"0\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "events",
+     "type": "String[][]",
+     "rawValue": "[[\"C.\", \"\", \"B_e\", \"\"], [\"e_2@\", \".C\", \"c__e\", \"_eB\"]]"
     }
    ],
    "expectedRaw": "[\"0\", \"0\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "events",
-     "type": "String[][]",
-     "rawValue": "[[\"B\", \"Q\", \"\", \"B\", \"\", \"A\"], [\"underwriting\", \"C\", \"P\", \"\", \"\"], [\"underwriting\", \"A\", \"Q\", \"\", \"\"], [\"underwriting\", \"C\", \"P\", \"\", \"\"]]"
-    }
-   ],
-   "expectedRaw": "[\"0\", \"0\", \"0\", \"0\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "events",
-     "type": "String[][]",
-     "rawValue": "[[\"underwriting\", \"4 Elm St\", \"444\", \"d@example.com\", \"S4\"], [\"underwriting\", \"2 Oak St\", \"111\", \"b@example.com\"], [\"fraud_flag\", \"1 Main St\", \"111\", \"\", \"\"]]"
-    }
-   ],
-   "expectedRaw": "[\"0\", \"0\", \"\"]"
   }
  ]
 }

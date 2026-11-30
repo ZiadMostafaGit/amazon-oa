@@ -1,7 +1,7 @@
 {
  "problemId": "anthropic-in-memory-database-historical-lookup",
- "generatedAt": "2026-09-18T23:33:33",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:26",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 3,
  "cases": [
   {
@@ -9,37 +9,17 @@
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"SET_AT\", \"A\", \"score\", \"10\", \"1\"], [\"GET_WHEN\", \"6\", \"A\", \"score\", \"2\"], [\"GET_WHEN\", \"10\", \"A\", \"score\", \"9\"], [\"GET_WHEN\", \"11\", \"A\", \"score\", \"10\"], [\"SET_AT\", \"A\", \"score\", \"30\", \"12\"], [\"GET_WHEN\", \"13\", \"A\", \"score\", \"0\"], [\"GET_WHEN\", \"15\", \"A\", \"score\", \"13\"], [\"GET_WHEN\", \"16\", \"A\", \"score\", \"14\"]]"
+     "rawValue": "[[\"SET_AT\", \"A\", \"score\", \"10\", \"1\"], [\"GET_WHEN\", \"6\", \"A\", \"score\", \"2\"], [\"GET_WHEN\", \"10\", \"311d\", \"score\", \"9\"], [\"GET_WHEN\", \"11\", \"A\", \"score\", \"10\"], [\"SET_AT\", \"A\", \"score\", \"30\", \"12\"], [\"GET_WHEN\", \"13\", \"A\", \"score\", \"0\"], [\"GET_WHEN\", \"15\", \"A\", \"score\", \"13\"], [\"GET_WHEN\", \"16\", \"A\", \"score\", \"14\"]]"
     }
    ],
-   "expectedRaw": "[\"\", \"10\", \"10\", \"10\", \"\", \"30\", \"30\", \"30\"]"
+   "expectedRaw": "[\"\", \"10\", \"null\", \"10\", \"\", \"30\", \"30\", \"30\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"SET_AT\", \"A\", \"score\", \"10\", \"1\"], [\"SET_AT_WITH_TTL\", \"A\", \"score\", \"20\", \"5\", \"5\"], [\"GET_WHEN\", \"6\", \"A\", \"score\", \"2\"], [\"GET_WHEN\", \"7\", \"A\", \"score\", \"5\"], [\"GET_WHEN\", \"10\", \"A\", \"score\", \"9\"], [\"GET_WHEN\", \"11\", \"A\", \"score\", \"10\"], [\"SET_AT\", \"A\", \"score\", \"30\", \"12\"], [\"GET_WHEN\", \"13\", \"A\", \"score\", \"0\"], [\"GET_WHEN\", \"16\", \"A\", \"score\", \"14\"]]"
-    }
-   ],
-   "expectedRaw": "[\"\", \"\", \"10\", \"20\", \"20\", \"null\", \"\", \"30\", \"30\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "operations",
-     "type": "String[][]",
-     "rawValue": "[[\"SET_AT\", \"A\", \"score\", \"30\", \"12\"], [\"GET_WHEN\", \"15\", \"A\", \"score\", \"13\"], [\"20\", \"5\", \"5\", \"score\", \"A\"], [\"GET_WHEN\", \"10\", \"A\", \"score\", \"9\"], [\"GET_WHEN\", \"7\", \"A\", \"score\", \"5\"], [\"GET_WHEN\", \"6\", \"A\", \"score\", \"2\"], [\"GET_WHEN\", \"16\", \"A\", \"score\", \"14\"], [\"GET_WHEN\", \"13\", \"A\", \"score\", \"0\"], [\"GET_WHEN\", \"11\", \"A\", \"score\", \"10\"], [\"DELETE_AT\", \"A\", \"score\", \"14\"]]"
-    }
-   ],
-   "expectedRaw": "[\"\", \"30\", \"\", \"null\", \"null\", \"null\", \"30\", \"30\", \"null\", \"true\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "operations",
-     "type": "String[][]",
-     "rawValue": "[[\"b\", \"bc\", \"10\", \"blue\", \"b\", \"blue\", \"0\"], [\"ab\", \"10\", \"0\", \"0\"], [\"b\", \"1\", \"1\", \"0\", \"blue\"]]"
+     "rawValue": "[[\"0aB\"], [\"0bC\", \"d1CaA\"], [\"3c\", \"_C1c02\"]]"
     }
    ],
    "expectedRaw": "[\"\", \"\", \"\"]"
@@ -49,20 +29,40 @@
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"SET_AT\", \"A\", \"score\", \"10\", \"1\"], [\"GET_WHEN\", \"7\", \"A\", \"score\", \"5\"], [\"GET_WHEN\", \"13\", \"A\", \"score\", \"0\"], [\"GET_WHEN\", \"6\", \"A\", \"score\", \"2\"], [\"SET_AT_WITH_TTL\", \"A\", \"score\", \"20\", \"5\", \"5\"], [\"GET_WHEN\", \"11\", \"A\", \"score\", \"10\"], [\"GET_WHEN\", \"15\", \"A\", \"score\", \"13\"], [\"GET_WHEN\", \"16\", \"A\", \"score\", \"14\"], [\"SET_AT\", \"A\", \"score\", \"30\", \"12\"], [\"GET_WHEN\", \"10\", \"A\", \"score\", \"9\"]]"
+     "rawValue": "[[\"2BbB\", \"bce1aB\"]]"
     }
    ],
-   "expectedRaw": "[\"\", \"10\", \"10\", \"10\", \"\", \"null\", \"null\", \"null\", \"\", \"20\"]"
+   "expectedRaw": "[\"\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"blue\", \"bc\", \"blue\", \"yz\", \"0\", \"1\"]]"
+     "rawValue": "[[\"2\"], [\"e0\"], [\"A\", \"Cac\"]]"
+    }
+   ],
+   "expectedRaw": "[\"\", \"\", \"\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[][]",
+     "rawValue": "[[\"de2d\", \"b33\", \"d__\", \"Be\"]]"
     }
    ],
    "expectedRaw": "[\"\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[][]",
+     "rawValue": "[[\"e23c0\"], [\"Cde33BC\", \"021_2\", \"_1_ed3a\", \"_\", \"b1a\", \"B\", \"A02\"], [\"1ed_b\", \"_BB_ceC\", \"ccC\", \"33BB03c\", \"ede\", \"13Bc\"], [\"12C2\", \"b0\", \"C0\", \"b\", \"_Cb\", \"23a\", \"20e2a\"], [\"Bec\", \"1a\", \"aaA0\", \"0_\", \"cCa\"]]"
+    }
+   ],
+   "expectedRaw": "[\"\", \"\", \"\", \"\", \"\"]"
   }
  ]
 }

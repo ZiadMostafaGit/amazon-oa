@@ -1,90 +1,60 @@
 {
  "problemId": "openai-durable-work-queue-operations",
- "generatedAt": "2026-11-10T17:22:21",
- "from": "reference solution, verified 2026-11-10T17:21:53",
- "rejected": 10,
+ "generatedAt": "2026-11-30T22:35:54",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 46,
  "cases": [
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"RESERVE\", \"FAIL 1\", \"RESERVE\", \"RESERVE\"]"
+     "rawValue": "[\"RESERVE\", \"ADD\", \"FAIL 1\", \"RESERVE\", \"ADD\", \"RESERVE\"]"
     },
     {
      "name": "taskIds",
      "type": "String[]",
-     "rawValue": "[\"\", \"b\", \"b\", \"a\", \"ADD\", \"a\", \"COMPLETE 2\"]"
+     "rawValue": "[\"a\", \"b\", \"\", \"a\", \"\", \"\"]"
     },
     {
      "name": "timestamps",
      "type": "int[]",
-     "rawValue": "[0, -2, 1, 2, 2, 3, 4]"
+     "rawValue": "[0, 0, 1, 2, 3, 4]"
     },
     {
      "name": "leaseDuration",
      "type": "int",
-     "rawValue": "0"
+     "rawValue": "6"
     },
     {
      "name": "maxAttempts",
      "type": "int",
-     "rawValue": "2"
+     "rawValue": "1"
     }
    ],
-   "expectedRaw": "[\"EMPTY\", \"IGNORED\", \"EMPTY\", \"EMPTY\"]"
+   "expectedRaw": "[\"EMPTY\", \"ADDED\", \"IGNORED\", \"b:1\", \"ADDED\", \":2\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"x\", \"0\"]"
+     "rawValue": "[\"ADD\", \"ADD\", \"RESERVE\", \"COMPLETE 2\", \"RESERVE\", \"A\", \"FAIL 1\"]"
     },
     {
      "name": "taskIds",
      "type": "String[]",
-     "rawValue": "[\"a\", \"abc\", \"0\", \"10\", \"0\", \"red\", \"1\"]"
+     "rawValue": "[\"b\", \"\", \"\", \"b\", \"a\", \"\", \"b\"]"
     },
     {
      "name": "timestamps",
      "type": "int[]",
-     "rawValue": "[2, -1]"
+     "rawValue": "[0, 0, 1, 2, 2, 2, 4]"
     },
     {
      "name": "leaseDuration",
      "type": "int",
-     "rawValue": "-6"
-    },
-    {
-     "name": "maxAttempts",
-     "type": "int",
-     "rawValue": "-6"
-    }
-   ],
-   "expectedRaw": "[\"IGNORED\", \"IGNORED\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "operations",
-     "type": "String[]",
-     "rawValue": "[\"ADD\", \"ADD\", \"RESERVE\", \"FAIL 1\", \"RESERVE\", \"RESERVE\", \"COMPLETE 2\", \"RESERVE\"]"
-    },
-    {
-     "name": "taskIds",
-     "type": "String[]",
-     "rawValue": "[\"b\", \"\", \"a\", \"\", \"b\", \"\"]"
-    },
-    {
-     "name": "timestamps",
-     "type": "int[]",
-     "rawValue": "[0, 0, 1, 3, 5, 2, 3, 4]"
-    },
-    {
-     "name": "leaseDuration",
-     "type": "int",
-     "rawValue": "3"
+     "rawValue": "4"
     },
     {
      "name": "maxAttempts",
@@ -92,54 +62,24 @@
      "rawValue": "5"
     }
    ],
-   "expectedRaw": "[\"ADDED\", \"ADDED\", \"b:1\", \"REQUEUED\", \":2\", \"b:3\", \"COMPLETED\", \"EMPTY\"]"
+   "expectedRaw": "[\"ADDED\", \"ADDED\", \"b:1\", \"IGNORED\", \":2\", \"IGNORED\", \"REQUEUED\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[]"
+     "rawValue": "[\"AC2\", \"A\"]"
     },
     {
      "name": "taskIds",
      "type": "String[]",
-     "rawValue": "[\"a\", \"a\", \"yz\", \"bc\"]"
+     "rawValue": "[\"\", \"\"]"
     },
     {
      "name": "timestamps",
      "type": "int[]",
-     "rawValue": "[4, 0]"
-    },
-    {
-     "name": "leaseDuration",
-     "type": "int",
-     "rawValue": "-1"
-    },
-    {
-     "name": "maxAttempts",
-     "type": "int",
-     "rawValue": "-3"
-    }
-   ],
-   "expectedRaw": "[]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "operations",
-     "type": "String[]",
-     "rawValue": "[\"ADD\", \"ADD\", \"FAIL 1\", \"RESERVE\", \"COMPLETE 2\", \"RESERVE\", \"RESERVE\"]"
-    },
-    {
-     "name": "taskIds",
-     "type": "String[]",
-     "rawValue": "[\"b\", \"\", \"a\", \"b\", \"\", \"\"]"
-    },
-    {
-     "name": "timestamps",
-     "type": "int[]",
-     "rawValue": "[0, 4, 2, 1, 3, 0, 2]"
+     "rawValue": "[3, 9]"
     },
     {
      "name": "leaseDuration",
@@ -149,27 +89,57 @@
     {
      "name": "maxAttempts",
      "type": "int",
-     "rawValue": "2"
+     "rawValue": "1"
     }
    ],
-   "expectedRaw": "[\"ADDED\", \"ADDED\", \"IGNORED\", \"b:1\", \"IGNORED\", \":2\", \"b:3\"]"
+   "expectedRaw": "[\"IGNORED\", \"IGNORED\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"ADD\", \"ADD\", \"b\", \"FAIL 1\", \"RESERVE\", \"COMPLETE 2\", \"RESERVE\"]"
+     "rawValue": "[\"RESERVE\", \"RESERVE\", \"ADD\", \"ADD\", \"COMPLETE 2\", \"FAIL 1\", \"ADD\"]"
     },
     {
      "name": "taskIds",
      "type": "String[]",
-     "rawValue": "[\"b\", \"a\", \"\", \"b\", \"\", \"b\"]"
+     "rawValue": "[\"\", \"b\", \"\", \"a\", \"a\", \"b\", \"a\"]"
     },
     {
      "name": "timestamps",
      "type": "int[]",
-     "rawValue": "[4, 1, 0, 1, 0, 2, 2, 3]"
+     "rawValue": "[0, 0, 1, 2, 2, 3, 4]"
+    },
+    {
+     "name": "leaseDuration",
+     "type": "int",
+     "rawValue": "6"
+    },
+    {
+     "name": "maxAttempts",
+     "type": "int",
+     "rawValue": "1"
+    }
+   ],
+   "expectedRaw": "[\"EMPTY\", \"EMPTY\", \"ADDED\", \"ADDED\", \"IGNORED\", \"IGNORED\", \"EXISTS\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[]",
+     "rawValue": "[\"ADD\", \"FAIL 1\", \"RESERVE\", \"FAIL 1\", \"RESERVE\", \"COMPLETE 2\", \"RESERVE\"]"
+    },
+    {
+     "name": "taskIds",
+     "type": "String[]",
+     "rawValue": "[\"a\", \"b\", \"a\", \"a\", \"\", \"b\", \"\"]"
+    },
+    {
+     "name": "timestamps",
+     "type": "int[]",
+     "rawValue": "[0, 0, 1, 2, 2, 3, 10]"
     },
     {
      "name": "leaseDuration",
@@ -179,10 +149,40 @@
     {
      "name": "maxAttempts",
      "type": "int",
-     "rawValue": "-2"
+     "rawValue": "2"
     }
    ],
-   "expectedRaw": "[\"ADDED\", \"ADDED\", \"IGNORED\", \"IGNORED\", \"b:1\", \"IGNORED\", \"a:2\"]"
+   "expectedRaw": "[\"ADDED\", \"IGNORED\", \"a:1\", \"REQUEUED\", \"a:2\", \"IGNORED\", \"EMPTY\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[]",
+     "rawValue": "[\"3\", \"BB2B\", \"2AC\", \"C30AB\", \"302BC\"]"
+    },
+    {
+     "name": "taskIds",
+     "type": "String[]",
+     "rawValue": "[\"b\", \"a\", \"a\", \"b\", \"\"]"
+    },
+    {
+     "name": "timestamps",
+     "type": "int[]",
+     "rawValue": "[0, 0, 1, 2, 9]"
+    },
+    {
+     "name": "leaseDuration",
+     "type": "int",
+     "rawValue": "4"
+    },
+    {
+     "name": "maxAttempts",
+     "type": "int",
+     "rawValue": "5"
+    }
+   ],
+   "expectedRaw": "[\"IGNORED\", \"IGNORED\", \"IGNORED\", \"IGNORED\", \"IGNORED\"]"
   }
  ]
 }

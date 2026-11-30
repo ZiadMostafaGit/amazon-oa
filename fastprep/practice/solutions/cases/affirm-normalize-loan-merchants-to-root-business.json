@@ -1,0 +1,128 @@
+{
+ "problemId": "affirm-normalize-loan-merchants-to-root-business",
+ "generatedAt": "2026-11-30T22:35:17",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 18,
+ "cases": [
+  {
+   "inputs": [
+    {
+     "name": "parents",
+     "type": "String[]",
+     "rawValue": "[\"B\", \"B\"]"
+    },
+    {
+     "name": "children",
+     "type": "String[]",
+     "rawValue": "[\"B1\", \"ec\"]"
+    },
+    {
+     "name": "loanMerchants",
+     "type": "String[]",
+     "rawValue": "[\"A1\", \"B\", \"A1\"]"
+    }
+   ],
+   "expectedRaw": "[\"A1\", \"B\", \"A1\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "parents",
+     "type": "String[]",
+     "rawValue": "[\"Bc\", \"a\", \"BCbcd\"]"
+    },
+    {
+     "name": "children",
+     "type": "String[]",
+     "rawValue": "[\"cC1b\", \"0cd\", \"1Cd3bB\"]"
+    },
+    {
+     "name": "loanMerchants",
+     "type": "String[]",
+     "rawValue": "[\"cc\", \"3dc2\", \"c20\", \"00bdd0\", \"23\"]"
+    }
+   ],
+   "expectedRaw": "[\"cc\", \"3dc2\", \"c20\", \"00bdd0\", \"23\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "parents",
+     "type": "String[]",
+     "rawValue": "[\"B\", \"B\"]"
+    },
+    {
+     "name": "children",
+     "type": "String[]",
+     "rawValue": "[\"3\", \"A1\"]"
+    },
+    {
+     "name": "loanMerchants",
+     "type": "String[]",
+     "rawValue": "[\"CBc\", \"A1\", \"A\"]"
+    }
+   ],
+   "expectedRaw": "[\"CBc\", \"B\", \"A\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "parents",
+     "type": "String[]",
+     "rawValue": "[\"bd\", \"A\"]"
+    },
+    {
+     "name": "children",
+     "type": "String[]",
+     "rawValue": "[\"B1\", \"A1\"]"
+    },
+    {
+     "name": "loanMerchants",
+     "type": "String[]",
+     "rawValue": "[\"A\"]"
+    }
+   ],
+   "expectedRaw": "[\"A\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "parents",
+     "type": "String[]",
+     "rawValue": "[\"eAcAb\", \"eaABdc\", \"c\", \"bCBBBA\", \"BebdA\", \"be\"]"
+    },
+    {
+     "name": "children",
+     "type": "String[]",
+     "rawValue": "[\"a\", \"BA1\", \"1b\", \"2eeBc\", \"2c\", \"32a\"]"
+    },
+    {
+     "name": "loanMerchants",
+     "type": "String[]",
+     "rawValue": "[\"0ecdB\", \"0ceeB\", \"BbAaCd\", \"2bCe\", \"0a\"]"
+    }
+   ],
+   "expectedRaw": "[\"0ecdB\", \"0ceeB\", \"BbAaCd\", \"2bCe\", \"0a\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "parents",
+     "type": "String[]",
+     "rawValue": "[\"bAcAaba\", \"daCdCCa\", \"ad\", \"Bc\", \"Ce\", \"aaeaadB\", \"ACceAca\"]"
+    },
+    {
+     "name": "children",
+     "type": "String[]",
+     "rawValue": "[\"1A0\", \"d2B2ec0\", \"CbB\", \"B3e1eC\", \"0\", \"a3\", \"dc2\"]"
+    },
+    {
+     "name": "loanMerchants",
+     "type": "String[]",
+     "rawValue": "[\"ac0deeA\", \"ABce\", \"cac\", \"CCe3C\", \"A32cA1\", \"31\"]"
+    }
+   ],
+   "expectedRaw": "[\"ac0deeA\", \"ABce\", \"cac\", \"CCe3C\", \"A32cA1\", \"31\"]"
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 {
  "problemId": "amazon-find-min-trips",
- "generatedAt": "2026-09-18T23:33:29",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:21",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,7 +9,7 @@
     {
      "name": "packageweight",
      "type": "int[]",
-     "rawValue": "[5, 8, 5, 1]"
+     "rawValue": "[5, 14, 5, 1]"
     }
    ],
    "expectedRaw": "-1"
@@ -19,17 +19,7 @@
     {
      "name": "packageweight",
      "type": "int[]",
-     "rawValue": "[2, 6, 2, 4, 4, 6, 4]"
-    }
-   ],
-   "expectedRaw": "3"
-  },
-  {
-   "inputs": [
-    {
-     "name": "packageweight",
-     "type": "int[]",
-     "rawValue": "[4, 4, 4, 6, 6, 2]"
+     "rawValue": "[6, 11, 3, 3, 16, 11]"
     }
    ],
    "expectedRaw": "-1"
@@ -39,7 +29,7 @@
     {
      "name": "packageweight",
      "type": "int[]",
-     "rawValue": "[1, 8, 5, 8, 1]"
+     "rawValue": "[3, 7, 4, 3, 1, 3]"
     }
    ],
    "expectedRaw": "-1"
@@ -49,7 +39,7 @@
     {
      "name": "packageweight",
      "type": "int[]",
-     "rawValue": "[-3, -1, -2]"
+     "rawValue": "[2]"
     }
    ],
    "expectedRaw": "-1"
@@ -59,7 +49,17 @@
     {
      "name": "packageweight",
      "type": "int[]",
-     "rawValue": "[2, 4, 6, 4, 4, 2, 4]"
+     "rawValue": "[14, 10, 6, 11, 13, 2, 4]"
+    }
+   ],
+   "expectedRaw": "-1"
+  },
+  {
+   "inputs": [
+    {
+     "name": "packageweight",
+     "type": "int[]",
+     "rawValue": "[7]"
     }
    ],
    "expectedRaw": "-1"

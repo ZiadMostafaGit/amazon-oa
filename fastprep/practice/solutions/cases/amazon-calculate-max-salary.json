@@ -1,68 +1,68 @@
 {
  "problemId": "amazon-calculate-max-salary",
- "generatedAt": "2026-11-10T15:26:05",
- "from": "reference solution, verified 2026-11-10T15:25:39",
- "rejected": 2,
+ "generatedAt": "2026-11-30T22:35:19",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 0,
  "cases": [
   {
    "inputs": [
     {
      "name": "schedule",
      "type": "String",
-     "rawValue": "\"ABCDDEEDCBA\""
+     "rawValue": "\"CCCAC\""
     }
    ],
-   "expectedRaw": "30000"
+   "expectedRaw": "10299"
   },
   {
    "inputs": [
     {
      "name": "schedule",
      "type": "String",
-     "rawValue": "\"ABCDEECBA\""
+     "rawValue": "\"ACBAB\""
     }
    ],
-   "expectedRaw": "30000"
+   "expectedRaw": "10119"
   },
   {
    "inputs": [
     {
      "name": "schedule",
      "type": "String",
-     "rawValue": "\"ABCDEEDCBAA\""
+     "rawValue": "\"ACBCAC\""
     }
    ],
-   "expectedRaw": "31001"
+   "expectedRaw": "10289"
   },
   {
    "inputs": [
     {
      "name": "schedule",
      "type": "String",
-     "rawValue": "\"ABCDEEDDCBA\""
+     "rawValue": "\"CCCACB\""
     }
    ],
-   "expectedRaw": "32000"
+   "expectedRaw": "10309"
   },
   {
    "inputs": [
     {
      "name": "schedule",
      "type": "String",
-     "rawValue": "\"ABCDEEEDCBA\""
+     "rawValue": "\"A\""
     }
    ],
-   "expectedRaw": "41000"
+   "expectedRaw": "10000"
   },
   {
    "inputs": [
     {
      "name": "schedule",
      "type": "String",
-     "rawValue": "\"AABCDEEDCBA\""
+     "rawValue": "\"BA\""
     }
    ],
-   "expectedRaw": "30999"
+   "expectedRaw": "10001"
   }
  ]
 }

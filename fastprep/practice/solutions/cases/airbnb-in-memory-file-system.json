@@ -1,15 +1,15 @@
 {
  "problemId": "airbnb-in-memory-file-system",
- "generatedAt": "2026-09-18T23:33:28",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:18",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 1,
  "cases": [
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"COPY_FILE\", \"/docs/a.txt\", \"/docs/b.txt\"], [\"COMPRESS_FILE\", \"alice\", \"/docs/a.txt\"], [\"COPY_FILE\", \"/docs/a.txt.COMPRESSED\", \"/docs/b.txt.COMPRESSED\"], [\"DECOMPRESS_FILE\", \"alice\", \"/docs/a.txt.COMPRESSED\"]]"
+     "rawValue": "[[\"COPY_FILE\", \"/docs/a.txt\", \"/docs/b.txt\"], [\"311d\", \"alice\", \"/docs/a.txt\"], [\"COPY_FILE\", \"/docs/a.txt.COMPRESSED\", \"/docs/b.txt.COMPRESSED\"], [\"DECOMPRESS_FILE\", \"alice\", \"/docs/a.txt.COMPRESSED\"]]"
     }
    ],
    "expectedRaw": "[\"false\", \"false\", \"false\", \"false\"]"
@@ -19,50 +19,50 @@
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"FIND_FILES\", \"/tmp/\", \".log\"], [\"ADD_FILE\", \"dev\", \"/src/a.log\", \"8\"], [\"ADD_USER\", \"dev\", \"30\"], [\"ADD_FILE\", \"dev\", \"/src/z.log\", \"3\"], [\"FIND_FILES\", \"/tmp/\", \".log\"], [\"ADD_FILE\", \"dev\", \"/src/b.log\", \"8\"]]"
+     "rawValue": "[[\"ADD_FILE\", \"admin\", \"/odd.txt\", \"5\"], [\"COMPRESS_FILE\", \"/odd.txt\", \"admin\", \"/odd.txt\"], [\"FIND_FILES\", \"/\", \".COMPRESSED\"], [\"DECOMPRESS_FILE\", \"admin\", \"/odd.txt.COMPRESSED\"], [\"FIND_FILES\", \"/\", \".txt\"], [\"FIND_FILES\", \"/\", \".txt\"]]"
     }
    ],
-   "expectedRaw": "[\"\", \"false\", \"true\", \"true\", \"\", \"true\"]"
+   "expectedRaw": "[\"true\", \"false\", \"\", \"false\", \"/odd.txt(5)\", \"/odd.txt(5)\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"FIND_FILES\", \"/src/\", \".log\"], [\"ADD_FILE\", \"dev\", \"/src/b.log\", \"8\"], [\"ADD_FILE\", \"dev\", \"/src/z.log\", \"3\"], [\"ADD_FILE\", \"dev\", \"/src/a.log\", \"8\"], [\"ADD_USER\", \"dev\", \"30\"]]"
+     "rawValue": "[[\"0aB\"], [\".0b\", \"0.d1\"], [\"A\", \"d.\", \"c3/C1.\", \"02\"]]"
     }
    ],
-   "expectedRaw": "[\"\", \"false\", \"false\", \"false\", \"true\"]"
+   "expectedRaw": "[\"false\", \"false\", \"false\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"ADD_USER\", \"dev\", \"30\"], [\"ADD_FILE\", \"dev\", \"/src/z.log\", \"3\"], [\"FIND_FILES\", \"/src/\", \".log\"], [\"ADD_FILE\", \"dev\", \"/src/b.log\", \"8\"], [\"ADD_FILE\", \"dev\", \"/src/a.log\", \"8\"], [\"FIND_FILES\", \"/src/\", \".log\"], [\"FIND_FILES\", \"/tmp/\", \".log\"]]"
+     "rawValue": "[[\"2_Bb\", \"2bce\"]]"
     }
    ],
-   "expectedRaw": "[\"true\", \"true\", \"/src/z.log(3)\", \"true\", \"true\", \"/src/a.log(8), /src/b.log(8), /src/z.log(3)\", \"\"]"
+   "expectedRaw": "[\"false\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"ADD_FILE\", \"dev\", \"/src/a.log\", \"8\"], [\"FIND_FILES\", \"/src/\", \".log\"], [\"FIND_FILES\", \"/tmp/\", \".log\"], [\"ADD_FILE\", \"dev\", \"/src/z.log\", \"3\"], [\"ADD_FILE\", \"dev\", \"/src/b.log\", \"8\"], [\"ADD_USER\", \"dev\", \"30\"]]"
+     "rawValue": "[[\"COMPRESS_FILE\", \"admin\", \"/odd.txt\"], [\"FIND_FILES\", \"/\", \".COMPRESSED\"], [\"FIND_FILES\", \"/\", \".txt\"]]"
     }
    ],
-   "expectedRaw": "[\"false\", \"\", \"\", \"false\", \"false\", \"true\"]"
+   "expectedRaw": "[\"false\", \"\", \"\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"FIND_FILES\", \"/\", \".COMPRESSED\"], [\"ADD_FILE\", \"admin\", \"/odd.txt\", \"5\"], [\"FIND_FILES\", \"/\", \".txt\"], [\"admin\", \"COMPRESS_FILE\"]]"
+     "rawValue": "[[\"ea1_a\"], [\"BB\", \"_/B\", \"B_A0\"], [\".a\"]]"
     }
    ],
-   "expectedRaw": "[\"\", \"true\", \"/odd.txt(5)\", \"false\"]"
+   "expectedRaw": "[\"false\", \"false\", \"false\"]"
   }
  ]
 }

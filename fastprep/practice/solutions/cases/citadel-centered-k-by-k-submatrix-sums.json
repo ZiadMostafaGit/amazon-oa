@@ -1,15 +1,15 @@
 {
  "problemId": "citadel-centered-k-by-k-submatrix-sums",
- "generatedAt": "2026-09-18T23:33:36",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:34",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 1,
  "cases": [
   {
    "inputs": [
     {
      "name": "matrix",
      "type": "int[][]",
-     "rawValue": "[[7, 8, 9], [7, 8, 9]]"
+     "rawValue": "[[7, 8, 9], [4, 8, 9]]"
     },
     {
      "name": "k",
@@ -17,22 +17,22 @@
      "rawValue": "4"
     }
    ],
-   "expectedRaw": "[[30, 48, 34], [30, 48, 34]]"
+   "expectedRaw": "[[27, 45, 34], [27, 45, 34]]"
   },
   {
    "inputs": [
     {
      "name": "matrix",
      "type": "int[][]",
-     "rawValue": "[[1, 3, 2, 3], [1, 3, 2, 3]]"
+     "rawValue": "[[13, 5]]"
     },
     {
      "name": "k",
      "type": "int",
-     "rawValue": "5"
+     "rawValue": "3"
     }
    ],
-   "expectedRaw": "[[12, 18, 18, 16], [12, 18, 18, 16]]"
+   "expectedRaw": "[[18, 18]]"
   },
   {
    "inputs": [
@@ -44,55 +44,55 @@
     {
      "name": "k",
      "type": "int",
-     "rawValue": "3"
+     "rawValue": "5"
     }
    ],
-   "expectedRaw": "[[9, 15, 11]]"
+   "expectedRaw": "[[15, 15, 15]]"
   },
   {
    "inputs": [
     {
      "name": "matrix",
      "type": "int[][]",
-     "rawValue": "[[8, 9], [1, 2, 3]]"
+     "rawValue": "[[3], [0]]"
     },
     {
      "name": "k",
      "type": "int",
-     "rawValue": "3"
+     "rawValue": "6"
     }
    ],
-   "expectedRaw": "[[20, 20], [20, 20]]"
+   "expectedRaw": "[[3], [3]]"
   },
   {
    "inputs": [
     {
      "name": "matrix",
      "type": "int[][]",
-     "rawValue": "[]"
+     "rawValue": "[[-1, 8, -1]]"
     },
     {
      "name": "k",
      "type": "int",
-     "rawValue": "-2"
+     "rawValue": "6"
     }
    ],
-   "expectedRaw": "[]"
+   "expectedRaw": "[[6, 6, 6]]"
   },
   {
    "inputs": [
     {
      "name": "matrix",
      "type": "int[][]",
-     "rawValue": "[[3, 1, 1], [4, 5, 6], [7, 8, 9], [1, 2, 3]]"
+     "rawValue": "[[11, 11, 12], [10, 1, 4], [0, 10, 11], [13, 6, 8]]"
     },
     {
      "name": "k",
      "type": "int",
-     "rawValue": "3"
+     "rawValue": "4"
     }
    ],
-   "expectedRaw": "[[13, 20, 13], [28, 44, 30], [27, 45, 33], [18, 30, 22]]"
+   "expectedRaw": "[[33, 49, 28], [43, 70, 49], [40, 63, 40], [29, 48, 35]]"
   }
  ]
 }

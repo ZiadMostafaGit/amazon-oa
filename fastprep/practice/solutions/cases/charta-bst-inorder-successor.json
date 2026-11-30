@@ -1,8 +1,8 @@
 {
  "problemId": "charta-bst-inorder-successor",
- "generatedAt": "2026-09-18T23:33:36",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 2,
+ "generatedAt": "2026-11-30T22:35:34",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 1,
  "cases": [
   {
    "inputs": [
@@ -14,7 +14,7 @@
     {
      "name": "targetValue",
      "type": "int",
-     "rawValue": "16"
+     "rawValue": "17"
     }
    ],
    "expectedRaw": "20"
@@ -29,40 +29,10 @@
     {
      "name": "targetValue",
      "type": "int",
-     "rawValue": "0"
+     "rawValue": "7"
     }
    ],
-   "expectedRaw": "1"
-  },
-  {
-   "inputs": [
-    {
-     "name": "root",
-     "type": "TreeNode",
-     "rawValue": "[2, 1, 3]"
-    },
-    {
-     "name": "targetValue",
-     "type": "int",
-     "rawValue": "-3"
-    }
-   ],
-   "expectedRaw": "1"
-  },
-  {
-   "inputs": [
-    {
-     "name": "root",
-     "type": "TreeNode",
-     "rawValue": "[20, 10, 30, 5, 15, 25, 35]"
-    },
-    {
-     "name": "targetValue",
-     "type": "int",
-     "rawValue": "0"
-    }
-   ],
-   "expectedRaw": "5"
+   "expectedRaw": "-1"
   },
   {
    "inputs": [
@@ -84,15 +54,45 @@
     {
      "name": "root",
      "type": "TreeNode",
+     "rawValue": "[20, 10, 30, 5, 15, 25, 35]"
+    },
+    {
+     "name": "targetValue",
+     "type": "int",
+     "rawValue": "2"
+    }
+   ],
+   "expectedRaw": "5"
+  },
+  {
+   "inputs": [
+    {
+     "name": "root",
+     "type": "TreeNode",
      "rawValue": "[20, 10, 30, 5, 15, 25, 35, 2, 7, 13, 17]"
     },
     {
      "name": "targetValue",
      "type": "int",
-     "rawValue": "8"
+     "rawValue": "7"
     }
    ],
    "expectedRaw": "10"
+  },
+  {
+   "inputs": [
+    {
+     "name": "root",
+     "type": "TreeNode",
+     "rawValue": "[3, 5]"
+    },
+    {
+     "name": "targetValue",
+     "type": "int",
+     "rawValue": "3"
+    }
+   ],
+   "expectedRaw": "-1"
   }
  ]
 }

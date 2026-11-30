@@ -1,7 +1,7 @@
 {
  "problemId": "ibm-sum-remainders-integer-ranges",
- "generatedAt": "2026-09-18T23:33:45",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:44",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -14,40 +14,25 @@
     {
      "name": "j",
      "type": "int",
-     "rawValue": "2"
+     "rawValue": "10"
     }
    ],
-   "expectedRaw": "2"
+   "expectedRaw": "72"
   },
   {
    "inputs": [
     {
      "name": "i",
      "type": "int",
+     "rawValue": "9"
+    },
+    {
+     "name": "j",
+     "type": "int",
      "rawValue": "2"
-    },
-    {
-     "name": "j",
-     "type": "int",
-     "rawValue": "0"
     }
    ],
-   "expectedRaw": "0"
-  },
-  {
-   "inputs": [
-    {
-     "name": "i",
-     "type": "int",
-     "rawValue": "0"
-    },
-    {
-     "name": "j",
-     "type": "int",
-     "rawValue": "5"
-    }
-   ],
-   "expectedRaw": "0"
+   "expectedRaw": "5"
   },
   {
    "inputs": [
@@ -59,17 +44,32 @@
     {
      "name": "j",
      "type": "int",
-     "rawValue": "0"
+     "rawValue": "10"
     }
    ],
-   "expectedRaw": "0"
+   "expectedRaw": "47"
   },
   {
    "inputs": [
     {
      "name": "i",
      "type": "int",
-     "rawValue": "0"
+     "rawValue": "8"
+    },
+    {
+     "name": "j",
+     "type": "int",
+     "rawValue": "7"
+    }
+   ],
+   "expectedRaw": "81"
+  },
+  {
+   "inputs": [
+    {
+     "name": "i",
+     "type": "int",
+     "rawValue": "7"
     },
     {
      "name": "j",
@@ -77,14 +77,14 @@
      "rawValue": "2"
     }
    ],
-   "expectedRaw": "0"
+   "expectedRaw": "4"
   },
   {
    "inputs": [
     {
      "name": "i",
      "type": "int",
-     "rawValue": "3"
+     "rawValue": "10"
     },
     {
      "name": "j",

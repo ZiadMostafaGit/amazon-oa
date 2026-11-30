@@ -1,83 +1,68 @@
 {
  "problemId": "drw-2020-account-balance",
- "generatedAt": "2026-09-18T23:33:39",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:37",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 22,
  "cases": [
   {
    "inputs": [
     {
      "name": "A",
      "type": "int[]",
-     "rawValue": "[-40]"
+     "rawValue": "[-35, -30, -38, -38]"
     },
     {
      "name": "D",
      "type": "String[]",
-     "rawValue": "[\"2020-01-30\", \"2020-01-30\", \"2020-01-01\"]"
+     "rawValue": "[\"302\", \"0312-\", \"3\", \"1-302\"]"
     }
    ],
-   "expectedRaw": "-100"
+   "expectedRaw": "-201"
   },
   {
    "inputs": [
     {
      "name": "A",
      "type": "int[]",
-     "rawValue": "[-3]"
+     "rawValue": "[101]"
     },
     {
      "name": "D",
      "type": "String[]",
-     "rawValue": "[\"blue\", \"abc\", \"10\"]"
+     "rawValue": "[\"2020-12-01\"]"
     }
    ],
-   "expectedRaw": "-63"
+   "expectedRaw": "41"
   },
   {
    "inputs": [
     {
      "name": "A",
      "type": "int[]",
-     "rawValue": "[-30, -40, 100, -30, -30, 100]"
+     "rawValue": "[-30, 100, -30, -40, -30]"
     },
     {
      "name": "D",
      "type": "String[]",
-     "rawValue": "[\"2020-01-01\", \"2020-01-30\", \"2020-01-10\", \"2020-01-20\", \"2020-01-30\"]"
+     "rawValue": "[\"110\", \"2020-01-10\", \"2020-01-20\", \"2020-01-30\", \"2020-01-01\"]"
     }
    ],
-   "expectedRaw": "15"
+   "expectedRaw": "-85"
   },
   {
    "inputs": [
     {
      "name": "A",
      "type": "int[]",
-     "rawValue": "[-5, -4, 7, 4, -5]"
+     "rawValue": "[-38, -31]"
     },
     {
      "name": "D",
      "type": "String[]",
-     "rawValue": "[\"red\", \"abc\", \"dog\", \"blue\", \"abc\", \"a\", \"ab\"]"
+     "rawValue": "[\"0\", \"0-3\"]"
     }
    ],
-   "expectedRaw": "-63"
-  },
-  {
-   "inputs": [
-    {
-     "name": "A",
-     "type": "int[]",
-     "rawValue": "[100, 100, 100]"
-    },
-    {
-     "name": "D",
-     "type": "String[]",
-     "rawValue": "[\"2020-12--01\"]"
-    }
-   ],
-   "expectedRaw": "240"
+   "expectedRaw": "-129"
   },
   {
    "inputs": [
@@ -89,10 +74,25 @@
     {
      "name": "D",
      "type": "String[]",
-     "rawValue": "[\"2020-122-01\"]"
+     "rawValue": "[\"2020-12-01\", \"2020-12-01\"]"
     }
    ],
    "expectedRaw": "140"
+  },
+  {
+   "inputs": [
+    {
+     "name": "A",
+     "type": "int[]",
+     "rawValue": "[-28, -37, -40, -31, -25, -26, -27]"
+    },
+    {
+     "name": "D",
+     "type": "String[]",
+     "rawValue": "[\"2-1--02\", \"10-2\", \"32-0\", \"00-013\", \"3-\", \"00021\", \"00\"]"
+    }
+   ],
+   "expectedRaw": "-274"
   }
  ]
 }

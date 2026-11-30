@@ -1,8 +1,8 @@
 {
  "problemId": "stripe-invoice-payment-reconciliation",
- "generatedAt": "2026-11-30T01:14:50",
- "from": "reference solution, verified 2026-11-30T01:14:03",
- "rejected": 6,
+ "generatedAt": "2026-11-30T22:36:01",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 28,
  "cases": [
   {
    "inputs": [
@@ -29,12 +29,12 @@
     {
      "name": "payment",
      "type": "String",
-     "rawValue": "\"pay_1, 100, paying for: INV-7\""
+     "rawValue": "\"pay_4, 500, no matching invoice here\""
     },
     {
      "name": "invoices",
      "type": "String[]",
-     "rawValue": "[\"INV-3, 2026-02-01, 100\"]"
+     "rawValue": "[\"INV-1, 2026-05-01, 100\", \"INV-2, 2026-06-011, 130\"]"
     },
     {
      "name": "forgiveness",
@@ -42,39 +42,39 @@
      "rawValue": "0"
     }
    ],
-   "expectedRaw": "\"Payment pay_1 paid 100 for invoice INV-3 due on 2026-02-01\""
+   "expectedRaw": "\"Payment pay_4 could not be matched to any invoice\""
   },
   {
    "inputs": [
     {
      "name": "payment",
      "type": "String",
-     "rawValue": "\"pay_3, 98, bank transfr\""
+     "rawValue": "\"paay_2, 100, March rent, thanks\""
     },
     {
      "name": "invoices",
      "type": "String[]",
-     "rawValue": "[\"INV-2, 2026-06-01, 130\", \"INV-1, 2026-05-01, 100\"]"
+     "rawValue": "[\"INV-9, 2026-04-01, 100\", \"INV-4, 2026-01-15, 100\", \"INV-4, 2026-01-15, 100\"]"
     },
     {
      "name": "forgiveness",
      "type": "int",
-     "rawValue": "-2"
+     "rawValue": "0"
     }
    ],
-   "expectedRaw": "\"Payment pay_3 could not be matched to any invoice\""
+   "expectedRaw": "\"Payment paay_2 paid 100 for invoice INV-4 due on 2026-01-15\""
   },
   {
    "inputs": [
     {
      "name": "payment",
      "type": "String",
-     "rawValue": "\"pay_2, 100, March rent, thanks\""
+     "rawValue": "\"pay3, 98, bank transfer\""
     },
     {
      "name": "invoices",
      "type": "String[]",
-     "rawValue": "[\"INV-4, 2026-01-15, 100\"]"
+     "rawValue": "[\"INV-1, 2026-05-01, 100\", \"INV-2, 2026-06-01, 130\", \"INV-1, 2026-05-01, 100\"]"
     },
     {
      "name": "forgiveness",
@@ -82,19 +82,39 @@
      "rawValue": "2"
     }
    ],
-   "expectedRaw": "\"Payment pay_2 paid 100 for invoice INV-4 due on 2026-01-15\""
+   "expectedRaw": "\"Payment pay3 paid 98 for invoice INV-1 due on 2026-05-01\""
   },
   {
    "inputs": [
     {
      "name": "payment",
      "type": "String",
-     "rawValue": "\"pay_, 100, paying for: INV-7\""
+     "rawValue": "\"payy_3, 98, bank transfer\""
     },
     {
      "name": "invoices",
      "type": "String[]",
-     "rawValue": "[\"INV-7, 2026-03-01, 250\", \"INV-7, 2026-03-01, 250\", \"INV-3, 2026-02-01, 100\", \"INV-7, 2026-03-01, 250\", \"INV-7, 2026-03-01, 250\"]"
+     "rawValue": "[\"INV-1, 2026-05-01, 100\"]"
+    },
+    {
+     "name": "forgiveness",
+     "type": "int",
+     "rawValue": "9"
+    }
+   ],
+   "expectedRaw": "\"Payment payy_3 paid 98 for invoice INV-1 due on 2026-05-01\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "payment",
+     "type": "String",
+     "rawValue": "\"pay_2, 100, Marrch rent, thanks\""
+    },
+    {
+     "name": "invoices",
+     "type": "String[]",
+     "rawValue": "[\"INV-9, 2026-04-01, 100\", \"INV-9, 2026-04--01, 100\"]"
     },
     {
      "name": "forgiveness",
@@ -102,27 +122,7 @@
      "rawValue": "0"
     }
    ],
-   "expectedRaw": "\"Payment pay_ paid 100 for invoice INV-7 due on 2026-03-01\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "payment",
-     "type": "String",
-     "rawValue": "\"paay_1, 100, paying for: INV-7\""
-    },
-    {
-     "name": "invoices",
-     "type": "String[]",
-     "rawValue": "[\"INV-7, 2026-03-01, 250\", \"INV-7, 2026-03-01, 250\"]"
-    },
-    {
-     "name": "forgiveness",
-     "type": "int",
-     "rawValue": "0"
-    }
-   ],
-   "expectedRaw": "\"Payment paay_1 paid 100 for invoice INV-7 due on 2026-03-01\""
+   "expectedRaw": "\"Payment pay_2 paid 100 for invoice INV-9 due on 2026-04--01\""
   }
  ]
 }

@@ -1,15 +1,15 @@
 {
  "problemId": "rippling-stateful-log-transform-and-search",
- "generatedAt": "2026-11-10T17:22:21",
- "from": "reference solution, verified 2026-11-10T17:21:53",
- "rejected": 3,
+ "generatedAt": "2026-11-30T22:35:58",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 0,
  "cases": [
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"REMOVE\", \"aaaa\", \"aa\"], [\"SEARCH\", \"false\", \"a\", \"aa\"]]"
+     "rawValue": "[[\"REMOVE\", \"311d\", \"aa\"], [\"SEARCH\", \"false\", \"a\", \"aa\"]]"
     }
    ],
    "expectedRaw": "[[\"0\"], []]"
@@ -19,50 +19,50 @@
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"ADD_HANDLER\", \"ARRAY\"], [\"ADD_HANDLER\", \"UPPERCASE\"], [\"LOG\", \"disk full, retry\"], [\"LOG\", \"retry ok\"], [\"ADD_HANDLER\", \"ARRAY\"], [\"LOG\", \"Disk ok\"], [\"SEARCH_ARRAY\", \"0\", \"true\", \"retry\", \"disk\"], [\"SEARCH_ARRAY\", \"0\", \"false\", \"retry\", \"disk\", \"disk\"], [\"SEARCH_ARRAY\", \"2\", \"true\", \"ok\"], [\"SEARCH\", \"true\", \"ok\"]]"
+     "rawValue": "[[\"TRUNCATE\", \"a\", \"0\"], [\"SEARCH\", \"x\", \"true\", \"c3_C1c\"], [\"REMOVE\", \"aBdA0\", \"xx\"], [\"SEARCH\", \"false\", \"x\", \"x\", \"d1CaA\"], [\"TRUNCATE\", \"hello\", \"0\"]]"
     }
    ],
-   "expectedRaw": "[[\"0\"], [\"1\"], [\"DISK FULL, RETRY\"], [\"RETRY OK\"], [\"2\"], [\"DISK OK\"], [\"disk full, retry\", \"retry ok\"], [\"disk full, retry\", \"disk full, retry\", \"retry ok\"], [\"Disk ok\"], []]"
+   "expectedRaw": "[[\"0\"], [], [\"1\"], [], [\"2\"]]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"TRUNCATE\", \"hello\", \"0\"], [\"SEARCH\", \"x\", \"true\", \"x\"], [\"REMOVE\", \"xxxyxx\", \"xx\"], [\"SEARCH\", \"false\", \"x\", \"x\", \"y\"], [\"TRUNCATE\", \"hello\", \"0\"]]"
+     "rawValue": "[[\"2bce\"], [\"B\", \"c0B\", \"_a\", \"dCe0B,\", \"A3\"], [\"c\", \",31_3c\", \"Bbbbc\", \"ccB\"], [\"0A\", \"_d,e\"], [\"c2b\"], [\"a1,\", \"A\", \"BB\", \",_B\", \"B,A0\"]]"
     }
    ],
-   "expectedRaw": "[[\"0\"], [], [\"1\"], [\"xy\", \"xy\"], [\"2\"]]"
+   "expectedRaw": "[]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"SEARCH\", \"false\", \"x\", \"x\", \"y\"], [\"REMOVE\", \"xxxyxx\", \"xx\"]]"
+     "rawValue": "[[\"B_Cde,2\", \"23\", \"b,3\", \"Ad__32\", \"dBeC_b\", \"Beb0\"]]"
     }
    ],
-   "expectedRaw": "[[], [\"0\"]]"
+   "expectedRaw": "[]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"TRUNCATE\", \"alphabet\", \"5\"], [\"5\"], [\"TRUNCATE\", \"alphabet\", \"5\"], [\"REMOVE\", \"aaaa\", \"aa\"], [\"REMOVE\", \"aaaa\", \"aa\"], [\"SEARCH\", \"true\", \"alpha\", \"ALP\"], [\"SEARCH\", \"false\", \"a\", \"aa\"]]"
+     "rawValue": "[[\"ceB\", \"B2\"], [\"e\", \"22\", \",12\"], [\"dB\", \"dA\", \"2\"]]"
     }
    ],
-   "expectedRaw": "[[\"0\"], [\"1\"], [\"2\"], [\"3\"], [\"alpha\", \"alpha\"], [\"alpha\", \"alpha\"]]"
+   "expectedRaw": "[]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"CAPITALIZE\", \"alpha\"], [\"REMOVE\", \"aaaa\", \"aa\"], [\"SEARCH\", \"true\", \"CAPITALIZE\", \"ALP\"], [\"SEARCH\", \"false\", \"a\", \"aa\"]]"
+     "rawValue": "[[\"e23c0\", \"hello\", \"0\"], [\"true\", \"y\"], [\"REMOVE\", \"xxxyxx\", \"xx\"], [\"SEARCH\", \"false\", \"x\", \"x\", \"y\"]]"
     }
    ],
-   "expectedRaw": "[[\"0\"], [\"1\"], [\"ALPHA\"], []]"
+   "expectedRaw": "[[\"0\"], [\"xy\", \"xy\"]]"
   }
  ]
 }

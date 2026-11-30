@@ -1,98 +1,98 @@
 {
  "problemId": "wayfair-moving-cost-calculator",
- "generatedAt": "2026-09-18T23:34:01",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 13,
+ "generatedAt": "2026-11-30T22:36:06",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 6,
  "cases": [
   {
    "inputs": [
     {
      "name": "packages",
      "type": "int[][]",
-     "rawValue": "[[1, 5, 1, 5], [1, 1, 2, 5]]"
+     "rawValue": "[[1, 5, 1, 5], [1, 1, 2, 1]]"
     },
     {
      "name": "categoryRates",
      "type": "int[]",
-     "rawValue": "[5, 3, 3]"
+     "rawValue": "[7, 3, 3]"
     }
    ],
-   "expectedRaw": "105"
+   "expectedRaw": "81"
   },
   {
    "inputs": [
     {
      "name": "packages",
      "type": "int[][]",
-     "rawValue": "[[2, 1, 1, 1]]"
+     "rawValue": "[[0, 2, 3, 12], [0, 2, 3, 4]]"
     },
     {
      "name": "categoryRates",
      "type": "int[]",
-     "rawValue": "[4, 2, 2]"
+     "rawValue": "[11, 8]"
     }
    ],
-   "expectedRaw": "2"
+   "expectedRaw": "1056"
   },
   {
    "inputs": [
     {
      "name": "packages",
      "type": "int[][]",
-     "rawValue": "[[2, 3, 3, 3], [0, 10, 1, 1], [2, 1, 1, 2]]"
+     "rawValue": "[[0, 10, 1, 1], [2, 1, 1, 16]]"
     },
     {
      "name": "categoryRates",
      "type": "int[]",
-     "rawValue": "[4, 2, 7, 2]"
+     "rawValue": "[7, 3, 2, 4]"
     }
    ],
-   "expectedRaw": "243"
+   "expectedRaw": "102"
   },
   {
    "inputs": [
     {
      "name": "packages",
      "type": "int[][]",
-     "rawValue": "[[2, 3, 3, 3], [0, 10, 1, 1], [2, 1, 1, 1], [2, 1, 1, 1]]"
+     "rawValue": "[[1, 1, 2, 5], [0, 2, 3, 4]]"
     },
     {
      "name": "categoryRates",
      "type": "int[]",
-     "rawValue": "[4, 9, 4]"
+     "rawValue": "[18, 3]"
     }
    ],
-   "expectedRaw": "156"
+   "expectedRaw": "462"
   },
   {
    "inputs": [
     {
      "name": "packages",
      "type": "int[][]",
-     "rawValue": "[[0, 10, 1, 1], [2, 1, 1, 0]]"
+     "rawValue": "[[0, 4, 3, 4], [0, 17, 3, 4]]"
     },
     {
      "name": "categoryRates",
      "type": "int[]",
-     "rawValue": "[7, 2, 2, 4]"
+     "rawValue": "[3]"
     }
    ],
-   "expectedRaw": "70"
+   "expectedRaw": "756"
   },
   {
    "inputs": [
     {
      "name": "packages",
      "type": "int[][]",
-     "rawValue": "[[1, 1, 2, 5], [1, 1, 2, 5]]"
+     "rawValue": "[[0, 2, 3, 4], [0, 2, 3, 4], [0, 2, 3, 4]]"
     },
     {
      "name": "categoryRates",
      "type": "int[]",
-     "rawValue": "[5, 3]"
+     "rawValue": "[3, 3]"
     }
    ],
-   "expectedRaw": "60"
+   "expectedRaw": "216"
   }
  ]
 }

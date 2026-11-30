@@ -1,7 +1,7 @@
 {
  "problemId": "cisco-find-largest-sum-contiguous-subarray",
- "generatedAt": "2026-09-18T23:33:36",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:34",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -19,7 +19,37 @@
     {
      "name": "inputArr",
      "type": "int[]",
-     "rawValue": "[-2, -10, 3, 4, 2, -10, -8]"
+     "rawValue": "[-8, -2, 7, -4, 4]"
+    }
+   ],
+   "expectedRaw": "7"
+  },
+  {
+   "inputs": [
+    {
+     "name": "inputArr",
+     "type": "int[]",
+     "rawValue": "[-7, 5, 3, 4]"
+    }
+   ],
+   "expectedRaw": "12"
+  },
+  {
+   "inputs": [
+    {
+     "name": "inputArr",
+     "type": "int[]",
+     "rawValue": "[2, -8, 3, -2, 4, 10]"
+    }
+   ],
+   "expectedRaw": "15"
+  },
+  {
+   "inputs": [
+    {
+     "name": "inputArr",
+     "type": "int[]",
+     "rawValue": "[-10, -8, 2, 4, 3, -2]"
     }
    ],
    "expectedRaw": "9"
@@ -29,40 +59,10 @@
     {
      "name": "inputArr",
      "type": "int[]",
-     "rawValue": "[-8, 3, -2, 4, -10]"
+     "rawValue": "[-9, -8]"
     }
    ],
-   "expectedRaw": "5"
-  },
-  {
-   "inputs": [
-    {
-     "name": "inputArr",
-     "type": "int[]",
-     "rawValue": "[2, 3, -2, 10]"
-    }
-   ],
-   "expectedRaw": "13"
-  },
-  {
-   "inputs": [
-    {
-     "name": "inputArr",
-     "type": "int[]",
-     "rawValue": "[-7, 3, -2, -10]"
-    }
-   ],
-   "expectedRaw": "3"
-  },
-  {
-   "inputs": [
-    {
-     "name": "inputArr",
-     "type": "int[]",
-     "rawValue": "[-8, 2, -2, 4]"
-    }
-   ],
-   "expectedRaw": "4"
+   "expectedRaw": "-8"
   }
  ]
 }

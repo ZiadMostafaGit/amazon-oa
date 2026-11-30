@@ -1,7 +1,7 @@
 {
  "problemId": "jpmorgan-bitwise-xor-subsequences",
- "generatedAt": "2026-09-18T23:33:48",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:48",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,12 +9,72 @@
     {
      "name": "n",
      "type": "int",
-     "rawValue": "6"
+     "rawValue": "4"
     },
     {
      "name": "arr",
      "type": "int[]",
      "rawValue": "[1, 3, 5, 2]"
+    },
+    {
+     "name": "k",
+     "type": "int",
+     "rawValue": "3"
+    }
+   ],
+   "expectedRaw": "2"
+  },
+  {
+   "inputs": [
+    {
+     "name": "n",
+     "type": "int",
+     "rawValue": "5"
+    },
+    {
+     "name": "arr",
+     "type": "int[]",
+     "rawValue": "[2, 10, 2, 5, 4]"
+    },
+    {
+     "name": "k",
+     "type": "int",
+     "rawValue": "2"
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "n",
+     "type": "int",
+     "rawValue": "3"
+    },
+    {
+     "name": "arr",
+     "type": "int[]",
+     "rawValue": "[2, 3, 1]"
+    },
+    {
+     "name": "k",
+     "type": "int",
+     "rawValue": "3"
+    }
+   ],
+   "expectedRaw": "2"
+  },
+  {
+   "inputs": [
+    {
+     "name": "n",
+     "type": "int",
+     "rawValue": "3"
+    },
+    {
+     "name": "arr",
+     "type": "int[]",
+     "rawValue": "[6, 8, 1]"
     },
     {
      "name": "k",
@@ -29,52 +89,12 @@
     {
      "name": "n",
      "type": "int",
-     "rawValue": "6"
+     "rawValue": "3"
     },
     {
      "name": "arr",
      "type": "int[]",
-     "rawValue": "[2, -1, 3, 5, -2]"
-    },
-    {
-     "name": "k",
-     "type": "int",
-     "rawValue": "-2"
-    }
-   ],
-   "expectedRaw": "0"
-  },
-  {
-   "inputs": [
-    {
-     "name": "n",
-     "type": "int",
-     "rawValue": "0"
-    },
-    {
-     "name": "arr",
-     "type": "int[]",
-     "rawValue": "[1, 3, 5, 2]"
-    },
-    {
-     "name": "k",
-     "type": "int",
-     "rawValue": "-2"
-    }
-   ],
-   "expectedRaw": "0"
-  },
-  {
-   "inputs": [
-    {
-     "name": "n",
-     "type": "int",
-     "rawValue": "1"
-    },
-    {
-     "name": "arr",
-     "type": "int[]",
-     "rawValue": "[0]"
+     "rawValue": "[3, 10, 7]"
     },
     {
      "name": "k",
@@ -89,37 +109,17 @@
     {
      "name": "n",
      "type": "int",
-     "rawValue": "1"
+     "rawValue": "3"
     },
     {
      "name": "arr",
      "type": "int[]",
-     "rawValue": "[-3, -1, -2]"
+     "rawValue": "[3, 3, 7]"
     },
     {
      "name": "k",
      "type": "int",
-     "rawValue": "-2"
-    }
-   ],
-   "expectedRaw": "0"
-  },
-  {
-   "inputs": [
-    {
-     "name": "n",
-     "type": "int",
-     "rawValue": "-2"
-    },
-    {
-     "name": "arr",
-     "type": "int[]",
-     "rawValue": "[-2, 4, -2]"
-    },
-    {
-     "name": "k",
-     "type": "int",
-     "rawValue": "-4"
+     "rawValue": "2"
     }
    ],
    "expectedRaw": "0"

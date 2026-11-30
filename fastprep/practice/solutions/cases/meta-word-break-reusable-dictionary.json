@@ -1,7 +1,7 @@
 {
  "problemId": "meta-word-break-reusable-dictionary",
- "generatedAt": "2026-09-18T23:33:50",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:51",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -24,12 +24,12 @@
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"bc\""
+     "rawValue": "\"eeae\""
     },
     {
      "name": "dictionary",
      "type": "String[]",
-     "rawValue": "[\"yz\", \"dog\", \"blue\", \"0\", \"dog\"]"
+     "rawValue": "[\"de\", \"bcdbb\", \"beca\", \"adcda\"]"
     }
    ],
    "expectedRaw": "false"
@@ -39,12 +39,12 @@
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"catsandog\""
+     "rawValue": "\"d\""
     },
     {
      "name": "dictionary",
      "type": "String[]",
-     "rawValue": "[\"cats\", \"dog\", \"sand\", \"and\", \"cat\", \"cat\"]"
+     "rawValue": "[\"ead\", \"bedac\"]"
     }
    ],
    "expectedRaw": "false"
@@ -54,27 +54,12 @@
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"pen\""
+     "rawValue": "\"bdebeb\""
     },
     {
      "name": "dictionary",
      "type": "String[]",
-     "rawValue": "[\"pen\"]"
-    }
-   ],
-   "expectedRaw": "true"
-  },
-  {
-   "inputs": [
-    {
-     "name": "s",
-     "type": "String",
-     "rawValue": "\"x\""
-    },
-    {
-     "name": "dictionary",
-     "type": "String[]",
-     "rawValue": "[]"
+     "rawValue": "[\"a\"]"
     }
    ],
    "expectedRaw": "false"
@@ -84,12 +69,27 @@
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"dog\""
+     "rawValue": "\"dad\""
     },
     {
      "name": "dictionary",
      "type": "String[]",
-     "rawValue": "[]"
+     "rawValue": "[\"b\", \"ea\", \"cb\"]"
+    }
+   ],
+   "expectedRaw": "false"
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"code\""
+    },
+    {
+     "name": "dictionary",
+     "type": "String[]",
+     "rawValue": "[\"leet\"]"
     }
    ],
    "expectedRaw": "false"

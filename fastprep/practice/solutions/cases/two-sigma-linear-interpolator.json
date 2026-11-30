@@ -1,15 +1,15 @@
 {
  "problemId": "two-sigma-linear-interpolator",
- "generatedAt": "2026-09-18T23:34:00",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:36:04",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 7,
  "cases": [
   {
    "inputs": [
     {
      "name": "n",
      "type": "int",
-     "rawValue": "6"
+     "rawValue": "4"
     },
     {
      "name": "x_knots",
@@ -34,75 +34,25 @@
     {
      "name": "n",
      "type": "int",
-     "rawValue": "0"
+     "rawValue": "4"
     },
     {
      "name": "x_knots",
      "type": "float[]",
-     "rawValue": "[-1.0, 2.0, -2.0, -1.0, 0.0]"
+     "rawValue": "[-1.0, -2.0, 3.247, -4.254]"
     },
     {
      "name": "y_knots",
      "type": "float[]",
-     "rawValue": "[15.0, 0.0, 0.0, 5.0, 10.0, 0.0]"
+     "rawValue": "[0.0, 0.0, 5.0, 10.0]"
     },
     {
      "name": "x_input",
      "type": "float",
-     "rawValue": "-0.3"
+     "rawValue": "0.0"
     }
    ],
-   "expectedRaw": "11.5"
-  },
-  {
-   "inputs": [
-    {
-     "name": "n",
-     "type": "int",
-     "rawValue": "0"
-    },
-    {
-     "name": "x_knots",
-     "type": "float[]",
-     "rawValue": "[0.0, 0.0, 1.0]"
-    },
-    {
-     "name": "y_knots",
-     "type": "float[]",
-     "rawValue": "[0.0, 0.0, 10.0, 5.0]"
-    },
-    {
-     "name": "x_input",
-     "type": "float",
-     "rawValue": "-0.3"
-    }
-   ],
-   "expectedRaw": "-3.0"
-  },
-  {
-   "inputs": [
-    {
-     "name": "n",
-     "type": "int",
-     "rawValue": "-7"
-    },
-    {
-     "name": "x_knots",
-     "type": "float[]",
-     "rawValue": "[-0.798, 0.637, 4.552]"
-    },
-    {
-     "name": "y_knots",
-     "type": "float[]",
-     "rawValue": "[-2.047, 2.73]"
-    },
-    {
-     "name": "x_input",
-     "type": "float",
-     "rawValue": "5.911"
-    }
-   ],
-   "expectedRaw": "20.286723344947735"
+   "expectedRaw": "1.177301624676242"
   },
   {
    "inputs": [
@@ -114,45 +64,95 @@
     {
      "name": "x_knots",
      "type": "float[]",
-     "rawValue": "[-2.0, -1.0, 1.0, 2.0]"
+     "rawValue": "[-2.0, -1.0, -5.948, 2.855, 2.0]"
     },
     {
      "name": "y_knots",
      "type": "float[]",
-     "rawValue": "[0.0, 10.0, 15.0, 0.0, 5.0]"
+     "rawValue": "[10.0, 0.0, 5.0, 0.0, 15.0]"
     },
     {
      "name": "x_input",
      "type": "float",
-     "rawValue": "1.222"
+     "rawValue": "-1.442"
     }
    ],
-   "expectedRaw": "11.67"
+   "expectedRaw": "4.42"
   },
   {
    "inputs": [
     {
      "name": "n",
      "type": "int",
-     "rawValue": "-1"
+     "rawValue": "4"
     },
     {
      "name": "x_knots",
      "type": "float[]",
-     "rawValue": "[-3.062, 2.579]"
+     "rawValue": "[-1.0, 0.0, 1.0, 0.0]"
     },
     {
      "name": "y_knots",
      "type": "float[]",
-     "rawValue": "[1.427]"
+     "rawValue": "[0.0, 10.0, 0.0, 5.0]"
     },
     {
      "name": "x_input",
      "type": "float",
-     "rawValue": "0.01"
+     "rawValue": "-0.3"
     }
    ],
-   "expectedRaw": "1.427"
+   "expectedRaw": "3.5"
+  },
+  {
+   "inputs": [
+    {
+     "name": "n",
+     "type": "int",
+     "rawValue": "6"
+    },
+    {
+     "name": "x_knots",
+     "type": "float[]",
+     "rawValue": "[-1.146, 6.361, -4.496, -3.498, -3.17, 1.017]"
+    },
+    {
+     "name": "y_knots",
+     "type": "float[]",
+     "rawValue": "[-4.429, 5.777, 6.974, 1.019, 1.762, 5.824]"
+    },
+    {
+     "name": "x_input",
+     "type": "float",
+     "rawValue": "2.31"
+    }
+   ],
+   "expectedRaw": "5.8126281811377245"
+  },
+  {
+   "inputs": [
+    {
+     "name": "n",
+     "type": "int",
+     "rawValue": "5"
+    },
+    {
+     "name": "x_knots",
+     "type": "float[]",
+     "rawValue": "[-2.0, 0.0, 0.0, 1.0, 2.0]"
+    },
+    {
+     "name": "y_knots",
+     "type": "float[]",
+     "rawValue": "[0.0, 0.0, 15.0, 0.0, 5.0]"
+    },
+    {
+     "name": "x_input",
+     "type": "float",
+     "rawValue": "-0.3"
+    }
+   ],
+   "expectedRaw": "0.0"
   }
  ]
 }

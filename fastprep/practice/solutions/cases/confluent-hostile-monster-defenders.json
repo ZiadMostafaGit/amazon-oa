@@ -1,25 +1,45 @@
 {
  "problemId": "confluent-hostile-monster-defenders",
- "generatedAt": "2026-09-18T23:33:37",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 9,
+ "generatedAt": "2026-11-30T22:35:35",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 146,
  "cases": [
   {
    "inputs": [
     {
      "name": "names",
      "type": "String[]",
-     "rawValue": "[\"oak\", \"oak\", \"goblin\"]"
+     "rawValue": "[\"guardian\", \"atlas\", \"guardian\", \"rat\"]"
     },
     {
      "name": "parent",
      "type": "int[]",
-     "rawValue": "[0, 2, -1, -1]"
+     "rawValue": "[-1, 0, 1, 0]"
     },
     {
      "name": "hostile",
      "type": "boolean[]",
-     "rawValue": "[false, true, false, true]"
+     "rawValue": "[false, false, true, true]"
+    }
+   ],
+   "expectedRaw": "[\"guardian\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "names",
+     "type": "String[]",
+     "rawValue": "[\"griffin\", \"be\", \"orc\"]"
+    },
+    {
+     "name": "parent",
+     "type": "int[]",
+     "rawValue": "[0, 0, 0]"
+    },
+    {
+     "name": "hostile",
+     "type": "boolean[]",
+     "rawValue": "[true, false, false]"
     }
    ],
    "expectedRaw": "[]"
@@ -29,17 +49,17 @@
     {
      "name": "names",
      "type": "String[]",
-     "rawValue": "[\"guardian\"]"
+     "rawValue": "[\"oak\", \"wolf\", \"elm\"]"
     },
     {
      "name": "parent",
      "type": "int[]",
-     "rawValue": "[0, 1]"
+     "rawValue": "[1, 0, -1]"
     },
     {
      "name": "hostile",
      "type": "boolean[]",
-     "rawValue": "[false, true]"
+     "rawValue": "[false, true, true]"
     }
    ],
    "expectedRaw": "[]"
@@ -49,72 +69,12 @@
     {
      "name": "names",
      "type": "String[]",
-     "rawValue": "[\"oak\", \"goblin\", \"wolf\", \"wolf\"]"
+     "rawValue": "[\"guardian\", \"rat\", \"guardian\"]"
     },
     {
      "name": "parent",
      "type": "int[]",
-     "rawValue": "[-1, false, -1, -2]"
-    },
-    {
-     "name": "hostile",
-     "type": "boolean[]",
-     "rawValue": "[false, true, false, false, true]"
-    }
-   ],
-   "expectedRaw": "[]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "names",
-     "type": "String[]",
-     "rawValue": "[\"0\", \"10\"]"
-    },
-    {
-     "name": "parent",
-     "type": "int[]",
-     "rawValue": "[0, 1, 1]"
-    },
-    {
-     "name": "hostile",
-     "type": "boolean[]",
-     "rawValue": "[true, true]"
-    }
-   ],
-   "expectedRaw": "[]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "names",
-     "type": "String[]",
-     "rawValue": "[\"rat\", \"guardian\", \"atlas\"]"
-    },
-    {
-     "name": "parent",
-     "type": "int[]",
-     "rawValue": "[-1, 0, -1, -1]"
-    },
-    {
-     "name": "hostile",
-     "type": "boolean[]",
-     "rawValue": "[false, false, false, false]"
-    }
-   ],
-   "expectedRaw": "[\"rat\", \"guardian\", \"atlas\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "names",
-     "type": "String[]",
-     "rawValue": "[\"oak\", \"elm\", \"goblin\"]"
-    },
-    {
-     "name": "parent",
-     "type": "int[]",
-     "rawValue": "[1, 0, -1, 0]"
+     "rawValue": "[0, -1, 1]"
     },
     {
      "name": "hostile",

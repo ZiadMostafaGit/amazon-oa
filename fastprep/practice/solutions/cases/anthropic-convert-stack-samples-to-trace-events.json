@@ -1,98 +1,98 @@
 {
  "problemId": "anthropic-convert-stack-samples-to-trace-events",
- "generatedAt": "2026-09-18T23:33:33",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:26",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 18,
  "cases": [
   {
    "inputs": [
     {
      "name": "timestamps",
      "type": "int[]",
-     "rawValue": "[3, 3]"
+     "rawValue": "[2, 1]"
     },
     {
      "name": "stacks",
      "type": "String[][]",
-     "rawValue": "[[\"main\"], [\"main\", \"main\"], [\"main\"], [\"main\", \"f1\", \"f2\", \"f3\"]]"
+     "rawValue": "[[\"0\", \"cd2db\", \"dcc2\", \"dcec33\", \"3bdd3d1\"], [\"3bde0\", \"02dbaa1\", \"0\", \"ae\"]]"
     }
    ],
-   "expectedRaw": "[[\"start\", \"main\"], [\"start\", \"main\"], [\"end\", \"main\"], [\"start\", \"f1\"], [\"start\", \"f2\"], [\"start\", \"f3\"]]"
+   "expectedRaw": "[[\"start\", \"0\"], [\"start\", \"cd2db\"], [\"start\", \"dcc2\"], [\"start\", \"dcec33\"], [\"start\", \"3bdd3d1\"], [\"end\", \"3bdd3d1\"], [\"end\", \"dcec33\"], [\"end\", \"dcc2\"], [\"end\", \"cd2db\"], [\"end\", \"0\"], [\"start\", \"3bde0\"], [\"start\", \"02dbaa1\"], [\"start\", \"0\"], [\"start\", \"ae\"]]"
   },
   {
    "inputs": [
     {
      "name": "timestamps",
      "type": "int[]",
-     "rawValue": "[2, 1, 2, 3]"
+     "rawValue": "[2, 3, 1]"
     },
     {
      "name": "stacks",
      "type": "String[][]",
-     "rawValue": "[[\"main\"], [\"f2\", \"f1\", \"f2\"]]"
+     "rawValue": "[[\"0bc\"], [\"ce\", \"ed2\"], [\"0\"]]"
     }
    ],
-   "expectedRaw": "[[\"start\", \"main\"], [\"end\", \"main\"], [\"start\", \"f2\"], [\"start\", \"f1\"], [\"start\", \"f2\"]]"
+   "expectedRaw": "[[\"start\", \"0bc\"], [\"end\", \"0bc\"], [\"start\", \"ce\"], [\"start\", \"ed2\"], [\"end\", \"ed2\"], [\"end\", \"ce\"], [\"start\", \"0\"]]"
   },
   {
    "inputs": [
     {
      "name": "timestamps",
      "type": "int[]",
-     "rawValue": "[1, 3, 3]"
+     "rawValue": "[2, 1]"
     },
     {
      "name": "stacks",
      "type": "String[][]",
-     "rawValue": "[[\"f3\", \"f1\"], [\"main\", \"f1\", \"f2\", \"f3\"], [\"main\"]]"
+     "rawValue": "[[\"main\"], [\"main\", \"f1\", \"f2\", \"e\"]]"
     }
    ],
-   "expectedRaw": "[[\"start\", \"f3\"], [\"start\", \"f1\"], [\"end\", \"f1\"], [\"end\", \"f3\"], [\"start\", \"main\"], [\"start\", \"f1\"], [\"start\", \"f2\"], [\"start\", \"f3\"], [\"end\", \"f3\"], [\"end\", \"f2\"], [\"end\", \"f1\"]]"
+   "expectedRaw": "[[\"start\", \"main\"], [\"start\", \"f1\"], [\"start\", \"f2\"], [\"start\", \"e\"]]"
   },
   {
    "inputs": [
     {
      "name": "timestamps",
      "type": "int[]",
-     "rawValue": "[3, 2, 3]"
+     "rawValue": "[1, 3, 2]"
     },
     {
      "name": "stacks",
      "type": "String[][]",
-     "rawValue": "[[\"main\"], [\"main\", \"f1\", \"f2\", \"f3\"], [\"main\"]]"
+     "rawValue": "[[\"main\"], [\"main\", \"f1\", \"f2\", \"f3\"], [\"main\", \"main\", \"main\"]]"
     }
    ],
-   "expectedRaw": "[[\"start\", \"main\"], [\"start\", \"f1\"], [\"start\", \"f2\"], [\"start\", \"f3\"], [\"end\", \"f3\"], [\"end\", \"f2\"], [\"end\", \"f1\"]]"
+   "expectedRaw": "[[\"start\", \"main\"], [\"start\", \"f1\"], [\"start\", \"f2\"], [\"start\", \"f3\"], [\"end\", \"f3\"], [\"end\", \"f2\"], [\"end\", \"f1\"], [\"start\", \"main\"], [\"start\", \"main\"]]"
   },
   {
    "inputs": [
     {
      "name": "timestamps",
      "type": "int[]",
-     "rawValue": "[1, 3, 3]"
+     "rawValue": "[4, 3, 1, 2]"
     },
     {
      "name": "stacks",
      "type": "String[][]",
-     "rawValue": "[[\"main\"], [\"f3\", \"main\", \"f2\"], [\"main\", \"main\"]]"
+     "rawValue": "[[\"main\", \"f1\", \"f2\", \"f3\"], [\"main\"], [\"main\", \"f1\", \"f2\", \"f3\"], [\"main\"]]"
     }
    ],
-   "expectedRaw": "[[\"start\", \"main\"], [\"end\", \"main\"], [\"start\", \"f3\"], [\"start\", \"main\"], [\"start\", \"f2\"], [\"end\", \"f2\"], [\"end\", \"main\"], [\"end\", \"f3\"], [\"start\", \"main\"], [\"start\", \"main\"]]"
+   "expectedRaw": "[[\"start\", \"main\"], [\"start\", \"f1\"], [\"start\", \"f2\"], [\"start\", \"f3\"], [\"end\", \"f3\"], [\"end\", \"f2\"], [\"end\", \"f1\"], [\"start\", \"f1\"], [\"start\", \"f2\"], [\"start\", \"f3\"], [\"end\", \"f3\"], [\"end\", \"f2\"], [\"end\", \"f1\"]]"
   },
   {
    "inputs": [
     {
      "name": "timestamps",
      "type": "int[]",
-     "rawValue": "[-1, -1]"
+     "rawValue": "[3, 1, 2]"
     },
     {
      "name": "stacks",
      "type": "String[][]",
-     "rawValue": "[[\"cat\", \"1\"], [], [\"yz\", \"bc\", \"ab\"]]"
+     "rawValue": "[[\"main\", \"dd132\", \"f2\", \"db3aca\"], [\"d\"], [\"main\"]]"
     }
    ],
-   "expectedRaw": "[[\"start\", \"cat\"], [\"start\", \"1\"], [\"end\", \"1\"], [\"end\", \"cat\"], [\"start\", \"yz\"], [\"start\", \"bc\"], [\"start\", \"ab\"]]"
+   "expectedRaw": "[[\"start\", \"main\"], [\"start\", \"dd132\"], [\"start\", \"f2\"], [\"start\", \"db3aca\"], [\"end\", \"db3aca\"], [\"end\", \"f2\"], [\"end\", \"dd132\"], [\"end\", \"main\"], [\"start\", \"d\"], [\"end\", \"d\"], [\"start\", \"main\"]]"
   }
  ]
 }

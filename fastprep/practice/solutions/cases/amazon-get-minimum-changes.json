@@ -1,8 +1,8 @@
 {
  "problemId": "amazon-get-minimum-changes",
- "generatedAt": "2026-09-18T23:33:30",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 4,
+ "generatedAt": "2026-11-30T22:35:22",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 0,
  "cases": [
   {
    "inputs": [
@@ -14,7 +14,7 @@
     {
      "name": "k",
      "type": "int",
-     "rawValue": "2"
+     "rawValue": "1"
     }
    ],
    "expectedRaw": "0"
@@ -24,12 +24,42 @@
     {
      "name": "prod_price",
      "type": "int[]",
-     "rawValue": "[-2, 1, 4]"
+     "rawValue": "[7, 12, 13, 7, 5]"
     },
     {
      "name": "k",
      "type": "int",
-     "rawValue": "4"
+     "rawValue": "2"
+    }
+   ],
+   "expectedRaw": "3"
+  },
+  {
+   "inputs": [
+    {
+     "name": "prod_price",
+     "type": "int[]",
+     "rawValue": "[1, 3, 2, 2, 9]"
+    },
+    {
+     "name": "k",
+     "type": "int",
+     "rawValue": "1"
+    }
+   ],
+   "expectedRaw": "3"
+  },
+  {
+   "inputs": [
+    {
+     "name": "prod_price",
+     "type": "int[]",
+     "rawValue": "[7, 7, 7, 7]"
+    },
+    {
+     "name": "k",
+     "type": "int",
+     "rawValue": "3"
     }
    ],
    "expectedRaw": "0"
@@ -39,12 +69,12 @@
     {
      "name": "prod_price",
      "type": "int[]",
-     "rawValue": "[7, 7, 5, 8]"
+     "rawValue": "[5, 7, 7, 8]"
     },
     {
      "name": "k",
      "type": "int",
-     "rawValue": "2"
+     "rawValue": "1"
     }
    ],
    "expectedRaw": "2"
@@ -54,45 +84,15 @@
     {
      "name": "prod_price",
      "type": "int[]",
-     "rawValue": "[3, 3, 2, 1]"
+     "rawValue": "[5, 14, 4, 4, 4]"
     },
     {
      "name": "k",
      "type": "int",
-     "rawValue": "2"
+     "rawValue": "3"
     }
    ],
    "expectedRaw": "2"
-  },
-  {
-   "inputs": [
-    {
-     "name": "prod_price",
-     "type": "int[]",
-     "rawValue": "[5, 10, 8]"
-    },
-    {
-     "name": "k",
-     "type": "int",
-     "rawValue": "2"
-    }
-   ],
-   "expectedRaw": "1"
-  },
-  {
-   "inputs": [
-    {
-     "name": "prod_price",
-     "type": "int[]",
-     "rawValue": "[5, 7, 7, 7]"
-    },
-    {
-     "name": "k",
-     "type": "int",
-     "rawValue": "7"
-    }
-   ],
-   "expectedRaw": "0"
   }
  ]
 }

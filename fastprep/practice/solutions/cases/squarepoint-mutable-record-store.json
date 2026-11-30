@@ -1,18 +1,58 @@
 {
  "problemId": "squarepoint-mutable-record-store",
- "generatedAt": "2026-09-18T23:33:57",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:36:00",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 45,
  "cases": [
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"UPDATE a two\", \"GET a\", \"REMOVE a\"]"
+     "rawValue": "[\"INSERT x 1\", \"INSERT x 1\", \"GET x\"]"
     }
    ],
-   "expectedRaw": "[\"ERROR\", \"ERROR\", \"ERROR\"]"
+   "expectedRaw": "[\"OK\", \"ERROR\", \"1\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[]",
+     "rawValue": "[\"INSERT a one\", \"GET a\", \"UPDATE a two\", \"GET a\", \"REMOVE a\", \"GET a\", \"INSERT a one\"]"
+    }
+   ],
+   "expectedRaw": "[\"OK\", \"one\", \"OK\", \"two\", \"OK\", \"ERROR\", \"OK\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[]",
+     "rawValue": "[\"GET x\", \"GET x\"]"
+    }
+   ],
+   "expectedRaw": "[\"ERROR\", \"ERROR\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[]",
+     "rawValue": "[\"REMOVE q\", \"REMOVE q\"]"
+    }
+   ],
+   "expectedRaw": "[\"ERROR\", \"ERROR\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[]",
+     "rawValue": "[\"INSERT a one\", \"GET a\", \"INSERT a one\", \"GET a\", \"REMOVE a\", \"GET a\"]"
+    }
+   ],
+   "expectedRaw": "[\"OK\", \"one\", \"ERROR\", \"one\", \"OK\", \"ERROR\"]"
   },
   {
    "inputs": [
@@ -23,46 +63,6 @@
     }
    ],
    "expectedRaw": "[\"ERROR\", \"ERROR\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "operations",
-     "type": "String[]",
-     "rawValue": "[\"UPDATE a two\", \"INSERT a one\", \"GET a\", \"REMOVE a\", \"GET a\", \"GET a\", \"REMOVE a\"]"
-    }
-   ],
-   "expectedRaw": "[\"ERROR\", \"OK\", \"one\", \"OK\", \"ERROR\", \"ERROR\", \"ERROR\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "operations",
-     "type": "String[]",
-     "rawValue": "[\"INSERT a one\", \"GET a\", \"UPDATE a two\", \"REMOVE a\"]"
-    }
-   ],
-   "expectedRaw": "[\"OK\", \"one\", \"OK\", \"OK\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "operations",
-     "type": "String[]",
-     "rawValue": "[\"GET a\", \"GET a\", \"GET a\", \"INSERT a one\", \"REMOVE a\"]"
-    }
-   ],
-   "expectedRaw": "[\"ERROR\", \"ERROR\", \"ERROR\", \"OK\", \"OK\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "operations",
-     "type": "String[]",
-     "rawValue": "[\"INSERT x 2\", \"GET x\", \"INSERT x 1\"]"
-    }
-   ],
-   "expectedRaw": "[\"OK\", \"2\", \"ERROR\"]"
   }
  ]
 }

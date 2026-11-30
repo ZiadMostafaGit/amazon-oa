@@ -1,7 +1,7 @@
 {
  "problemId": "google-directed-graph-reachability-queries",
- "generatedAt": "2026-09-18T23:33:42",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:40",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 23,
  "cases": [
   {
@@ -9,80 +9,60 @@
     {
      "name": "n",
      "type": "int",
-     "rawValue": "5"
+     "rawValue": "4"
     },
     {
      "name": "edges",
      "type": "int[][]",
-     "rawValue": "[[1, 2], [2, 3]]"
+     "rawValue": "[[1, 2], [0, 1], [1, 2], [2, 3]]"
     },
     {
      "name": "queries",
      "type": "int[][]",
-     "rawValue": "[[0, 3], [3, 0], [0, 2]]"
+     "rawValue": "[[3, 0], [1, 1]]"
     }
    ],
-   "expectedRaw": "[false, false, false]"
+   "expectedRaw": "[false, true]"
   },
   {
    "inputs": [
     {
      "name": "n",
      "type": "int",
-     "rawValue": "9"
+     "rawValue": "12"
     },
     {
      "name": "edges",
      "type": "int[][]",
-     "rawValue": "[[0, 1], [1, 3], [4, 5]]"
+     "rawValue": "[[0, 2], [0, 2], [1, 6], [5, 3], [5, 5]]"
     },
     {
      "name": "queries",
      "type": "int[][]",
-     "rawValue": "[[0, 3], [1, 2], [4, 5], [4, 5], [5, 4], [3, 3]]"
+     "rawValue": "[[1, 2], [4, 5], [1, 2], [5, 4], [3, 3]]"
     }
    ],
-   "expectedRaw": "[true, false, true, true, false, true]"
+   "expectedRaw": "[false, false, false, false, true]"
   },
   {
    "inputs": [
     {
      "name": "n",
      "type": "int",
-     "rawValue": "9"
+     "rawValue": "11"
     },
     {
      "name": "edges",
      "type": "int[][]",
-     "rawValue": "[[0, 1], [0, 5], [1, 3], [0, 1], [4, 5]]"
+     "rawValue": "[[0, 1], [1, 2], [2, 3]]"
     },
     {
      "name": "queries",
      "type": "int[][]",
-     "rawValue": "[[0, 3], [1, 2], [1, 2], [4, 5], [5, 4], [3, 3]]"
+     "rawValue": "[[0, 3], [0, 2], [3, 4], [1, 1], [0, 2]]"
     }
    ],
-   "expectedRaw": "[true, false, false, true, false, true]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "n",
-     "type": "int",
-     "rawValue": "6"
-    },
-    {
-     "name": "edges",
-     "type": "int[][]",
-     "rawValue": "[[0, 1], [1, 3], [3, 2], [4, 5]]"
-    },
-    {
-     "name": "queries",
-     "type": "int[][]",
-     "rawValue": "[[0, 3], [1, 2], [4, 5], [5, 4]]"
-    }
-   ],
-   "expectedRaw": "[true, true, true, false]"
+   "expectedRaw": "[true, true, false, true, true]"
   },
   {
    "inputs": [
@@ -94,7 +74,27 @@
     {
      "name": "edges",
      "type": "int[][]",
-     "rawValue": "[[0, 1], [1, 2]]"
+     "rawValue": "[[2, 7], [0, 6], [3, 3]]"
+    },
+    {
+     "name": "queries",
+     "type": "int[][]",
+     "rawValue": "[[2, 4]]"
+    }
+   ],
+   "expectedRaw": "[false]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "n",
+     "type": "int",
+     "rawValue": "5"
+    },
+    {
+     "name": "edges",
+     "type": "int[][]",
+     "rawValue": "[[1, 2], [0, 1]]"
     },
     {
      "name": "queries",
@@ -109,20 +109,20 @@
     {
      "name": "n",
      "type": "int",
-     "rawValue": "7"
+     "rawValue": "6"
     },
     {
      "name": "edges",
      "type": "int[][]",
-     "rawValue": "[[2, 3], [2, 0], [2, 3], [2, 0], [2, 3], [0, 1], [1, 2]]"
+     "rawValue": "[[0, 2], [4, 5], [1, 3]]"
     },
     {
      "name": "queries",
      "type": "int[][]",
-     "rawValue": "[[3, 0], [2, 1], [4, 0], [4, 4]]"
+     "rawValue": "[[3, 3], [1, 2], [4, 5], [0, 3], [5, 4]]"
     }
    ],
-   "expectedRaw": "[false, true, false, true]"
+   "expectedRaw": "[true, false, true, false, false]"
   }
  ]
 }

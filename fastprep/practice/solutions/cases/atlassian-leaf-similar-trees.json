@@ -1,0 +1,98 @@
+{
+ "problemId": "atlassian-leaf-similar-trees",
+ "generatedAt": "2026-11-30T22:35:28",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 2,
+ "cases": [
+  {
+   "inputs": [
+    {
+     "name": "root1",
+     "type": "TreeNode",
+     "rawValue": "[9]"
+    },
+    {
+     "name": "root2",
+     "type": "TreeNode",
+     "rawValue": "[2, 1, null]"
+    }
+   ],
+   "expectedRaw": "false"
+  },
+  {
+   "inputs": [
+    {
+     "name": "root1",
+     "type": "TreeNode",
+     "rawValue": "[2, 1, 3, 8]"
+    },
+    {
+     "name": "root2",
+     "type": "TreeNode",
+     "rawValue": "[7, 1, 2, 4, null]"
+    }
+   ],
+   "expectedRaw": "false"
+  },
+  {
+   "inputs": [
+    {
+     "name": "root1",
+     "type": "TreeNode",
+     "rawValue": "[1]"
+    },
+    {
+     "name": "root2",
+     "type": "TreeNode",
+     "rawValue": "[2, null, 1, 7]"
+    }
+   ],
+   "expectedRaw": "false"
+  },
+  {
+   "inputs": [
+    {
+     "name": "root1",
+     "type": "TreeNode",
+     "rawValue": "[3, 2, null, null]"
+    },
+    {
+     "name": "root2",
+     "type": "TreeNode",
+     "rawValue": "[4, 2]"
+    }
+   ],
+   "expectedRaw": "true"
+  },
+  {
+   "inputs": [
+    {
+     "name": "root1",
+     "type": "TreeNode",
+     "rawValue": "[3, 6, 4]"
+    },
+    {
+     "name": "root2",
+     "type": "TreeNode",
+     "rawValue": "[4, 2]"
+    }
+   ],
+   "expectedRaw": "false"
+  },
+  {
+   "inputs": [
+    {
+     "name": "root1",
+     "type": "TreeNode",
+     "rawValue": "[1, 9, null]"
+    },
+    {
+     "name": "root2",
+     "type": "TreeNode",
+     "rawValue": "[5, 2]"
+    }
+   ],
+   "expectedRaw": "false"
+  }
+ ]
+}

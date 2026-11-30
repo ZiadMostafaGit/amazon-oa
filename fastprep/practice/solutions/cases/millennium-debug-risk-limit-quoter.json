@@ -1,7 +1,7 @@
 {
  "problemId": "millennium-debug-risk-limit-quoter",
- "generatedAt": "2026-09-18T23:33:51",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:52",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -19,7 +19,7 @@
     {
      "name": "quantity",
      "type": "int",
-     "rawValue": "0"
+     "rawValue": "4"
     },
     {
      "name": "reference",
@@ -34,7 +34,7 @@
     {
      "name": "baseLimit",
      "type": "int",
-     "rawValue": "0"
+     "rawValue": "3"
     },
     {
      "name": "softFraction",
@@ -54,52 +54,7 @@
     {
      "name": "currentInventory",
      "type": "int",
-     "rawValue": "5"
-    },
-    {
-     "name": "side",
-     "type": "String",
-     "rawValue": "\"b\""
-    },
-    {
-     "name": "quantity",
-     "type": "int",
-     "rawValue": "-3"
-    },
-    {
-     "name": "reference",
-     "type": "double",
-     "rawValue": "-0.385"
-    },
-    {
-     "name": "halfSpread",
-     "type": "double",
-     "rawValue": "-3.21"
-    },
-    {
-     "name": "baseLimit",
-     "type": "int",
-     "rawValue": "4"
-    },
-    {
-     "name": "softFraction",
-     "type": "double",
-     "rawValue": "-1.612"
-    },
-    {
-     "name": "skewCoefficient",
-     "type": "double",
-     "rawValue": "4.469"
-    }
-   ],
-   "expectedRaw": "[\"reject\", \"null\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "currentInventory",
-     "type": "int",
-     "rawValue": "0"
+     "rawValue": "10"
     },
     {
      "name": "side",
@@ -109,12 +64,12 @@
     {
      "name": "quantity",
      "type": "int",
-     "rawValue": "97"
+     "rawValue": "100"
     },
     {
      "name": "reference",
      "type": "double",
-     "rawValue": "0.0"
+     "rawValue": "99.876"
     },
     {
      "name": "halfSpread",
@@ -124,12 +79,12 @@
     {
      "name": "baseLimit",
      "type": "int",
-     "rawValue": "0"
+     "rawValue": "997"
     },
     {
      "name": "softFraction",
      "type": "double",
-     "rawValue": "2.507"
+     "rawValue": "0.0"
     },
     {
      "name": "skewCoefficient",
@@ -137,104 +92,59 @@
      "rawValue": "0.0"
     }
    ],
-   "expectedRaw": "[\"reject\", \"null\"]"
+   "expectedRaw": "[\"widen\", \"99.876000\"]"
   },
   {
    "inputs": [
     {
      "name": "currentInventory",
      "type": "int",
-     "rawValue": "500"
+     "rawValue": "15"
     },
     {
      "name": "side",
      "type": "String",
-     "rawValue": "\"SSELL\""
+     "rawValue": "\"CAB\""
     },
     {
      "name": "quantity",
      "type": "int",
-     "rawValue": "97"
+     "rawValue": "5"
     },
     {
      "name": "reference",
      "type": "double",
-     "rawValue": "99.895"
+     "rawValue": "100.0"
     },
     {
      "name": "halfSpread",
      "type": "double",
-     "rawValue": "-1.625"
+     "rawValue": "0.0"
     },
     {
      "name": "baseLimit",
      "type": "int",
-     "rawValue": "1002"
+     "rawValue": "17"
     },
     {
      "name": "softFraction",
      "type": "double",
-     "rawValue": "0.6"
+     "rawValue": "4.8"
     },
     {
      "name": "skewCoefficient",
      "type": "double",
-     "rawValue": "0.001"
+     "rawValue": "0.736"
     }
    ],
-   "expectedRaw": "[\"accept\", \"101.020000\"]"
+   "expectedRaw": "[\"accept\", \"88.960000\"]"
   },
   {
    "inputs": [
     {
      "name": "currentInventory",
      "type": "int",
-     "rawValue": "903"
-    },
-    {
-     "name": "side",
-     "type": "String",
-     "rawValue": "\"BUYY\""
-    },
-    {
-     "name": "quantity",
-     "type": "int",
-     "rawValue": "-100"
-    },
-    {
-     "name": "reference",
-     "type": "double",
-     "rawValue": "101.765"
-    },
-    {
-     "name": "halfSpread",
-     "type": "double",
-     "rawValue": "0.05"
-    },
-    {
-     "name": "baseLimit",
-     "type": "int",
-     "rawValue": "1000"
-    },
-    {
-     "name": "softFraction",
-     "type": "double",
-     "rawValue": "0.6"
-    },
-    {
-     "name": "skewCoefficient",
-     "type": "double",
-     "rawValue": "0.433"
-    }
-   ],
-   "expectedRaw": "[\"reject\", \"null\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "currentInventory",
-     "type": "int",
-     "rawValue": "898"
+     "rawValue": "6"
     },
     {
      "name": "side",
@@ -244,27 +154,117 @@
     {
      "name": "quantity",
      "type": "int",
-     "rawValue": "100"
+     "rawValue": "200"
     },
     {
      "name": "reference",
      "type": "double",
-     "rawValue": "101.522"
+     "rawValue": "100.0"
     },
     {
      "name": "halfSpread",
      "type": "double",
-     "rawValue": "0.05"
+     "rawValue": "4.294"
     },
     {
      "name": "baseLimit",
      "type": "int",
-     "rawValue": "1000"
+     "rawValue": "8"
     },
     {
      "name": "softFraction",
      "type": "double",
-     "rawValue": "2.031"
+     "rawValue": "0.6"
+    },
+    {
+     "name": "skewCoefficient",
+     "type": "double",
+     "rawValue": "1.965"
+    }
+   ],
+   "expectedRaw": "[\"reject\", \"null\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "currentInventory",
+     "type": "int",
+     "rawValue": "2"
+    },
+    {
+     "name": "side",
+     "type": "String",
+     "rawValue": "\"BAC\""
+    },
+    {
+     "name": "quantity",
+     "type": "int",
+     "rawValue": "1"
+    },
+    {
+     "name": "reference",
+     "type": "double",
+     "rawValue": "-0.975"
+    },
+    {
+     "name": "halfSpread",
+     "type": "double",
+     "rawValue": "-0.738"
+    },
+    {
+     "name": "baseLimit",
+     "type": "int",
+     "rawValue": "6"
+    },
+    {
+     "name": "softFraction",
+     "type": "double",
+     "rawValue": "1.934"
+    },
+    {
+     "name": "skewCoefficient",
+     "type": "double",
+     "rawValue": "-0.604"
+    }
+   ],
+   "expectedRaw": "[\"accept\", \"0.971000\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "currentInventory",
+     "type": "int",
+     "rawValue": "501"
+    },
+    {
+     "name": "side",
+     "type": "String",
+     "rawValue": "\"SELL\""
+    },
+    {
+     "name": "quantity",
+     "type": "int",
+     "rawValue": "4"
+    },
+    {
+     "name": "reference",
+     "type": "double",
+     "rawValue": "100.0"
+    },
+    {
+     "name": "halfSpread",
+     "type": "double",
+     "rawValue": "0.0"
+    },
+    {
+     "name": "baseLimit",
+     "type": "int",
+     "rawValue": "7"
+    },
+    {
+     "name": "softFraction",
+     "type": "double",
+     "rawValue": "0.0"
     },
     {
      "name": "skewCoefficient",
@@ -272,7 +272,7 @@
      "rawValue": "0.001"
     }
    ],
-   "expectedRaw": "[\"accept\", \"100.674000\"]"
+   "expectedRaw": "[\"reject\", \"null\"]"
   }
  ]
 }

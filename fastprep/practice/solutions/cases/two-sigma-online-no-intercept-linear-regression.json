@@ -1,45 +1,90 @@
 {
  "problemId": "two-sigma-online-no-intercept-linear-regression",
- "generatedAt": "2026-09-18T23:34:00",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:36:04",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 15,
  "cases": [
   {
    "inputs": [
     {
      "name": "xBatches",
      "type": "double[][]",
-     "rawValue": "[[3.0], [3.0]]"
+     "rawValue": "[[3.0, 3.0]]"
     },
     {
      "name": "yBatches",
      "type": "double[][]",
-     "rawValue": "[[2.0, 4.0], [2.0, 4.0], [2.0, 4.0]]"
+     "rawValue": "[[4.294]]"
     }
    ],
-   "expectedRaw": "[0.6666666666666666, 0.6666666666666666]"
+   "expectedRaw": "[1.4313333333333331]"
   },
   {
    "inputs": [
     {
      "name": "xBatches",
      "type": "double[][]",
-     "rawValue": "[[-2.0, 1.0], [0.0, 4.0], [-2.0, 1.0]]"
+     "rawValue": "[[0.0, 4.0], [0.0, -3.938]]"
     },
     {
      "name": "yBatches",
      "type": "double[][]",
-     "rawValue": "[[4.0, 1.0], [5.0, 8.0]]"
+     "rawValue": "[[4.0, 1.0], [-5.152, 1.0]]"
     }
    ],
-   "expectedRaw": "[-1.4, 1.1904761904761905]"
+   "expectedRaw": "[0.25, 0.00196776396379263]"
   },
   {
    "inputs": [
     {
      "name": "xBatches",
      "type": "double[][]",
-     "rawValue": "[[2.0]]"
+     "rawValue": "[[-1.463, 4.6, 0.35, 2.434, -3.864]]"
+    },
+    {
+     "name": "yBatches",
+     "type": "double[][]",
+     "rawValue": "[[-3.498]]"
+    }
+   ],
+   "expectedRaw": "[2.3909774436090223]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "xBatches",
+     "type": "double[][]",
+     "rawValue": "[[-4.001, 4.45, 2.603, 1.38], [-4.067, 3.278, 4.717, 3.713, -0.766], [-3.845, -4.666, -0.041], [2.768, -5.85, -1.478, 2.185, -4.836], [0.801, 2.796]]"
+    },
+    {
+     "name": "yBatches",
+     "type": "double[][]",
+     "rawValue": "[[4.505, 4.063], [-1.523, -2.239, -5.453, -1.242], [5.383, -4.407, -5.865], [3.716, -2.451, -4.517], [3.619, -5.516, -4.033, 2.203]]"
+    }
+   ],
+   "expectedRaw": "[0.001559458774396871, -0.31697807945008516, -0.23079823409823427, -9.260742625554852e-05, -0.06662786095947594]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "xBatches",
+     "type": "double[][]",
+     "rawValue": "[[-4.228, -2.595, -2.732, 2.05, -1.046], [-4.275, -2.495, 2.671, -1.658, -3.109], [4.433], [-4.378, -3.104, -4.5, -2.071], [4.002, 1.719, -4.899]]"
+    },
+    {
+     "name": "yBatches",
+     "type": "double[][]",
+     "rawValue": "[[2.257, -3.859], [-1.108, 1.966, 0.309], [-0.476, 4.435], [-1.451], [1.083, 3.348]]"
+    }
+   ],
+   "expectedRaw": "[0.019159237203042107, 0.02006187227641976, -0.012935134502907616, 0.056496560979969655, 0.1355744228325532]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "xBatches",
+     "type": "double[][]",
+     "rawValue": "[[2.0, 1.222]]"
     },
     {
      "name": "yBatches",
@@ -47,52 +92,7 @@
      "rawValue": "[[2.0, 4.0]]"
     }
    ],
-   "expectedRaw": "[1.0]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "xBatches",
-     "type": "double[][]",
-     "rawValue": "[[1.0, 2.0], [3.0], [3.0]]"
-    },
-    {
-     "name": "yBatches",
-     "type": "double[][]",
-     "rawValue": "[[0.0], [9.0]]"
-    }
-   ],
-   "expectedRaw": "[0.0, 2.7]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "xBatches",
-     "type": "double[][]",
-     "rawValue": "[[2.0, 2.0], [3.0]]"
-    },
-    {
-     "name": "yBatches",
-     "type": "double[][]",
-     "rawValue": "[[9.0], [2.0, 4.0]]"
-    }
-   ],
-   "expectedRaw": "[4.5, 1.8461538461538463]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "xBatches",
-     "type": "double[][]",
-     "rawValue": "[[1.0, 2.0], [1.0, 2.0]]"
-    },
-    {
-     "name": "yBatches",
-     "type": "double[][]",
-     "rawValue": "[[2.613], [9.0]]"
-    }
-   ],
-   "expectedRaw": "[2.613, 5.8065]"
+   "expectedRaw": "[1.6179756954127986]"
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
  "problemId": "meta-exclusive-user-dictionary-values",
- "generatedAt": "2026-09-18T23:33:49",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:50",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 2,
  "cases": [
   {
@@ -9,7 +9,37 @@
     {
      "name": "userValues",
      "type": "String[][]",
-     "rawValue": "[[\"yellow\"], [\"yellow\"]]"
+     "rawValue": "[[\"blue\", \"bdebeb\"], [\"red\", \"blue\"], [\"blue\", \"green\"], [\"yellow\"]]"
+    },
+    {
+     "name": "currentUser",
+     "type": "int",
+     "rawValue": "0"
+    }
+   ],
+   "expectedRaw": "[\"bdebeb\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "userValues",
+     "type": "String[][]",
+     "rawValue": "[[\"c\"], [\"x\"], [\"x\"]]"
+    },
+    {
+     "name": "currentUser",
+     "type": "int",
+     "rawValue": "2"
+    }
+   ],
+   "expectedRaw": "[]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "userValues",
+     "type": "String[][]",
+     "rawValue": "[[\"b\", \"cd\"], [\"dc\"], [\"ccd\"]]"
     },
     {
      "name": "currentUser",
@@ -17,44 +47,14 @@
      "rawValue": "1"
     }
    ],
-   "expectedRaw": "[]"
+   "expectedRaw": "[\"dc\"]"
   },
   {
    "inputs": [
     {
      "name": "userValues",
      "type": "String[][]",
-     "rawValue": "[[\"x\"]]"
-    },
-    {
-     "name": "currentUser",
-     "type": "int",
-     "rawValue": "0"
-    }
-   ],
-   "expectedRaw": "[\"x\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "userValues",
-     "type": "String[][]",
-     "rawValue": "[[\"x\"], [\"x\"], [\"x\"], [\"x\"]]"
-    },
-    {
-     "name": "currentUser",
-     "type": "int",
-     "rawValue": "1"
-    }
-   ],
-   "expectedRaw": "[]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "userValues",
-     "type": "String[][]",
-     "rawValue": "[[\"x\"], [\"x\"]]"
+     "rawValue": "[[\"bc\", \"yz\", \"blue\"], [\"abc\", \"bc\", \"yz\", \"blue\"]]"
     },
     {
      "name": "currentUser",
@@ -69,7 +69,7 @@
     {
      "name": "userValues",
      "type": "String[][]",
-     "rawValue": "[[\"x\"], [\"x\"], [\"x\"], [\"x\"]]"
+     "rawValue": "[[\"yellow\"], [\"red\", \"blue\"]]"
     },
     {
      "name": "currentUser",
@@ -77,19 +77,19 @@
      "rawValue": "0"
     }
    ],
-   "expectedRaw": "[]"
+   "expectedRaw": "[\"yellow\"]"
   },
   {
    "inputs": [
     {
      "name": "userValues",
      "type": "String[][]",
-     "rawValue": "[[\"red\", \"blue\"], [\"red\", \"blue\"], [\"blue\", \"green\", \"green\"]]"
+     "rawValue": "[[\"x\"], [\"x\"], [\"bedbcd\"], [\"x\"]]"
     },
     {
      "name": "currentUser",
      "type": "int",
-     "rawValue": "0"
+     "rawValue": "3"
     }
    ],
    "expectedRaw": "[]"

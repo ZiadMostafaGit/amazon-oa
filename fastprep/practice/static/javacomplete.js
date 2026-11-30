@@ -11,6 +11,11 @@
  * offers that class's static members. Anywhere else it offers keywords,
  * types and every name already in the buffer.
  *
+ * The member set is JDK 25 (sequenced collections, Math.clamp, Gatherers,
+ * StringBuilder.repeat, IO.println ...). Lambda parameters get their type
+ * from the call they are passed to (`list.forEach(x -> x.`, the comparator
+ * of `Arrays.sort(grid, (a, b) -> ...)` or `new PriorityQueue<int[]>(...)`).
+ *
  * Member data is written as `name(params) => Ret` or `NAME: Type`; return
  * types drive both the label and chained-call resolution.
  */
@@ -66,7 +71,18 @@ window.JavaComplete = (function () {
     toArray() => Object[]
     toArray(arr) => T[]`);
 
-  def('List', 'E', ['Collection<E>'], `
+  def('SequencedCollection', 'E', ['Collection<E>'], `
+    addFirst(e) => void
+    addLast(e) => void
+    getFirst() => E
+    getLast() => E
+    removeFirst() => E
+    removeLast() => E
+    reversed() => SequencedCollection<E>`);
+  def('SequencedSet', 'E', ['Set<E>', 'SequencedCollection<E>'], `
+    reversed() => SequencedSet<E>`);
+  def('List', 'E', ['SequencedCollection<E>'], `
+    reversed() => List<E>
     get(index) => E
     set(index, e) => E
     add(e) => boolean
@@ -92,7 +108,8 @@ window.JavaComplete = (function () {
     peek() => E
     element() => E
     remove() => E`);
-  def('Deque', 'E', ['Queue<E>'], `
+  def('Deque', 'E', ['Queue<E>', 'SequencedCollection<E>'], `
+    reversed() => Deque<E>
     addFirst(e) => void
     addLast(e) => void
     offerFirst(e) => boolean
@@ -126,8 +143,11 @@ window.JavaComplete = (function () {
   def('Set', 'E', ['Collection<E>'], ``);
   def('HashSet', 'E', ['Set<E>'], `
     clone() => Object`);
-  def('LinkedHashSet', 'E', ['Set<E>'], ``);
-  def('NavigableSet', 'E', ['Set<E>'], `
+  def('LinkedHashSet', 'E', ['SequencedSet<E>'], ``);
+  def('NavigableSet', 'E', ['SequencedSet<E>'], `
+    reversed() => NavigableSet<E>
+    addFirst(e) => void (unsupported)
+    addLast(e) => void (unsupported)
     first() => E
     last() => E
     floor(e) => E
@@ -170,8 +190,22 @@ window.JavaComplete = (function () {
     replaceAll((k, v) -> v) => void`);
   def('HashMap', 'K,V', ['Map<K,V>'], `
     clone() => Object`);
-  def('LinkedHashMap', 'K,V', ['Map<K,V>'], ``);
-  def('NavigableMap', 'K,V', ['Map<K,V>'], `
+  def('SequencedMap', 'K,V', ['Map<K,V>'], `
+    firstEntry() => Map.Entry<K,V>
+    lastEntry() => Map.Entry<K,V>
+    pollFirstEntry() => Map.Entry<K,V>
+    pollLastEntry() => Map.Entry<K,V>
+    putFirst(key, value) => V
+    putLast(key, value) => V
+    reversed() => SequencedMap<K,V>
+    sequencedKeySet() => SequencedSet<K>
+    sequencedValues() => SequencedCollection<V>
+    sequencedEntrySet() => SequencedSet<Map.Entry<K,V>>`);
+  def('LinkedHashMap', 'K,V', ['SequencedMap<K,V>'], ``);
+  def('NavigableMap', 'K,V', ['SequencedMap<K,V>'], `
+    reversed() => NavigableMap<K,V>
+    putFirst(key, value) => V (unsupported)
+    putLast(key, value) => V (unsupported)
     firstKey() => K
     lastKey() => K
     floorKey(key) => K
@@ -239,6 +273,7 @@ window.JavaComplete = (function () {
     charAt(i) => char
     substring(begin[, end]) => String
     indexOf(str[, from]) => int
+    indexOf(ch, from, to) => int
     lastIndexOf(str[, from]) => int
     contains(s) => boolean
     startsWith(prefix) => boolean
@@ -257,6 +292,9 @@ window.JavaComplete = (function () {
     stripLeading() => String
     stripTrailing() => String
     split(regex[, limit]) => String[]
+    splitWithDelimiters(regex, limit) => String[]
+    formatted(args...) => String
+    stripIndent() => String
     replace(old, new) => String
     replaceAll(regex, s) => String
     replaceFirst(regex, s) => String
@@ -271,6 +309,7 @@ window.JavaComplete = (function () {
     subSequence(begin, end) => CharSequence`);
   def('StringBuilder', '', ['Object'], `
     append(x) => StringBuilder
+    repeat(x, count) => StringBuilder
     insert(i, x) => StringBuilder
     reverse() => StringBuilder
     deleteCharAt(i) => StringBuilder
@@ -391,6 +430,8 @@ window.JavaComplete = (function () {
     mapToLong(x -> long) => LongStream
     mapToDouble(x -> double) => DoubleStream
     flatMap(x -> stream) => Stream<?>
+    mapMulti((x, sink) -> ...) => Stream<?>
+    gather(Gatherers.windowFixed(k)) => Stream<?>
     distinct() => Stream<T>
     sorted([cmp]) => Stream<T>
     peek(x -> ...) => Stream<T>
@@ -429,6 +470,7 @@ window.JavaComplete = (function () {
     map(x -> ${p}) => ${S}
     mapToObj(x -> obj) => Stream<?>
     flatMap(x -> ${S}) => ${S}
+    mapMulti((x, sink) -> ...) => ${S}
     boxed() => Stream<${B}>
     distinct() => ${S}
     sorted() => ${S}
@@ -496,6 +538,10 @@ window.JavaComplete = (function () {
     signum(x) => double
     floorDiv(a, b) => int
     floorMod(a, b) => int
+    ceilDiv(a, b) => int
+    ceilMod(a, b) => int
+    clamp(value, min, max) => num
+    divideExact(a, b) => int
     addExact(a, b) => int
     subtractExact(a, b) => int
     multiplyExact(a, b) => int
@@ -539,6 +585,8 @@ window.JavaComplete = (function () {
     rotateRight(i, d) => int
     parseUnsignedInt(s) => int
     toUnsignedString(i) => String
+    compress(i, mask) => int
+    expand(i, mask) => int
     divideUnsigned(a, b) => int
     remainderUnsigned(a, b) => int
     hashCode(i) => int`);
@@ -563,6 +611,8 @@ window.JavaComplete = (function () {
     numberOfLeadingZeros(l) => int
     numberOfTrailingZeros(l) => int
     reverse(l) => long
+    compress(l, mask) => long
+    expand(l, mask) => long
     hashCode(l) => int`);
   stat('Double', `
     MAX_VALUE: double
@@ -601,6 +651,12 @@ window.JavaComplete = (function () {
     isLowerCase(c) => boolean
     isWhitespace(c) => boolean
     isSpaceChar(c) => boolean
+    isEmoji(cp) => boolean
+    isEmojiPresentation(cp) => boolean
+    isEmojiModifier(cp) => boolean
+    isEmojiModifierBase(cp) => boolean
+    isEmojiComponent(cp) => boolean
+    isExtendedPictographic(cp) => boolean
     toUpperCase(c) => char
     toLowerCase(c) => char
     getNumericValue(c) => int
@@ -639,7 +695,7 @@ window.JavaComplete = (function () {
   stat('Collections', `
     sort(list[, cmp]) => void
     reverse(list) => void
-    shuffle(list) => void
+    shuffle(list[, rnd]) => void
     swap(list, i, j) => void
     max(coll[, cmp]) => T
     min(coll[, cmp]) => T
@@ -661,7 +717,11 @@ window.JavaComplete = (function () {
     rotate(list, dist) => void
     disjoint(c1, c2) => boolean
     copy(dest, src) => void
-    synchronizedList(list) => List<T>`);
+    synchronizedList(list) => List<T>
+    unmodifiableSequencedCollection(c) => SequencedCollection<T>
+    unmodifiableSequencedSet(s) => SequencedSet<T>
+    unmodifiableSequencedMap(m) => SequencedMap<K,V>
+    newSequencedSetFromMap(map) => SequencedSet<T>`);
   stat('Objects', `
     equals(a, b) => boolean
     hash(values...) => int
@@ -703,6 +763,24 @@ window.JavaComplete = (function () {
     generate(() -> v) => ${S}
     empty() => ${S}
     concat(a, b) => ${S}`));
+  stat('Gatherers', `
+    windowFixed(size) => Gatherer
+    windowSliding(size) => Gatherer
+    fold(() -> init, (acc, x) -> acc) => Gatherer
+    scan(() -> init, (acc, x) -> acc) => Gatherer
+    mapConcurrent(maxConcurrency, x -> y) => Gatherer`);
+  stat('HashMap', `
+    newHashMap(expectedSize) => HashMap<K,V>`);
+  stat('LinkedHashMap', `
+    newLinkedHashMap(expectedSize) => LinkedHashMap<K,V>`);
+  stat('HashSet', `
+    newHashSet(expectedSize) => HashSet<E>`);
+  stat('LinkedHashSet', `
+    newLinkedHashSet(expectedSize) => LinkedHashSet<E>`);
+  stat('IO', `
+    println([x]) => void
+    print(x) => void
+    readln([prompt]) => String`);
   stat('Collectors', `
     toList() => Collector
     toSet() => Collector
@@ -783,7 +861,7 @@ window.JavaComplete = (function () {
     'Byte', 'Number', 'Void', 'Exception', 'RuntimeException', 'IllegalArgumentException', 'Function',
     'BiFunction', 'Supplier', 'Consumer', 'BiConsumer', 'Predicate', 'BiPredicate', 'UnaryOperator',
     'BinaryOperator', 'IntBinaryOperator', 'Random', 'SortedMap', 'SortedSet', 'Entry', 'Collector',
-    'Iterable', 'CharSequence']))).filter(k => k.indexOf('.') < 0);
+    'Iterable', 'CharSequence', 'Gatherer', 'RandomGenerator']))).filter(k => k.indexOf('.') < 0);
 
   /* ---- types ---------------------------------------------------------- */
   // Split "Map<String, List<Integer>>" into {name: "Map", args: ["String", "List<Integer>"], dims: 0}.
@@ -944,7 +1022,7 @@ window.JavaComplete = (function () {
       const idx = m.index + m[1].length, endN = idx + name.length;
       const f = text.slice(endN, endN + 40).match(/^\s*(=(?!=)|;|,|\)|:(?!:))/);
       if (!f) continue;
-      const t = typeBefore(text, idx);
+      const t = typeBefore(text, idx) || laterDeclarator(text, idx, endN);
       if (!t) continue;
       let ty = t;
       if (parseType(t).name === 'var') {
@@ -960,7 +1038,149 @@ window.JavaComplete = (function () {
       if (idx < pos) before = ty;
       else if (!after) after = ty;
     }
-    return before || after;
+    return before || after || lambdaParamType(text, name, pos, depth);
+  }
+
+  // `int a = 0, b = 1;` / `for (int i = 0, j = n - 1; ...)`: the type of a later declarator.
+  function laterDeclarator(text, idx, endN) {
+    let k = wsBack(text, idx) - 1;
+    if (text[k] !== ',') return '';
+    const pairs = { ')': '(', ']': '[' };
+    for (; k >= 0; k--) {
+      const c = text[k];
+      if (pairs[c]) { k = matchBack(text, k + 1, pairs[c], c); if (k < 0) return ''; continue; }
+      if (c === ';' || c === '{' || c === '}' || c === '(') break;
+    }
+    let i = k + 1;
+    const mods = text.slice(i, idx).match(/^\s*(?:(?:final|private|public|protected|static)\s+)*/);
+    i += mods[0].length;
+    const hm = text.slice(i, idx).match(/^[A-Za-z_$][\w$.]*/);
+    if (!hm) return '';
+    let e = i + hm[0].length;
+    if (text[e] === '<') { const g = matchFwd(text, e, '<', '>'); if (g < 0 || g > idx) return ''; e = g + 1; }
+    while (/^\s*\[\s*\]/.test(text.slice(e, idx))) e = text.indexOf(']', e) + 1;
+    const decl = text.slice(e, idx).match(/^\s+[A-Za-z_$][\w$]*\s*(?:\[\s*\])*\s*[=,]/);
+    if (!decl) return '';
+    const type = text.slice(i, e).trim();
+    return typeBefore(type + ' ', type.length + 1) ? type : '';
+  }
+
+  /* ---- lambda parameters ---------------------------------------------- */
+  // The element type a stream/collection/optional hands to its lambdas.
+  function lambdaElem(t) {
+    const p = parseType(t);
+    const prim = { IntStream: 'int', LongStream: 'long', DoubleStream: 'double' }[p.name];
+    if (prim) return prim;
+    if (['Stream', 'Optional', 'Comparator'].includes(p.name)) return p.args[0] || '';
+    return elementOf(t);
+  }
+  function known(t) { return t && t !== '?' && !/^[A-Z]$/.test(t) ? t : ''; }
+  const ELEM_LAMBDA = ['forEach', 'removeIf', 'filter', 'map', 'mapToInt', 'mapToLong', 'mapToDouble',
+    'mapToObj', 'flatMap', 'mapMulti', 'anyMatch', 'allMatch', 'noneMatch', 'peek', 'takeWhile',
+    'dropWhile', 'forEachOrdered', 'ifPresent', 'ifPresentOrElse', 'replaceAll', 'sorted', 'min', 'max',
+    'reduce', 'sort', 'forEachRemaining', 'thenComparing', 'thenComparingInt', 'thenComparingLong',
+    'thenComparingDouble'];
+  const ORDERED = ['PriorityQueue', 'TreeSet', 'TreeMap', 'ConcurrentSkipListSet', 'ConcurrentSkipListMap'];
+
+  // Types a lambda (or comparator factory) written at index `at` receives as parameters.
+  function argLambdaTypes(text, at, depth) {
+    if (depth > 6) return [];
+    let k = wsBack(text, at) - 1;
+    if (text[k] !== '(' && text[k] !== ',') return [];
+    const pairs = { ')': '(', ']': '[', '}': '{' };
+    let argIdx = 0;
+    for (; k >= 0; k--) {
+      const c = text[k];
+      if (pairs[c]) { k = matchBack(text, k + 1, pairs[c], c); if (k < 0) return []; continue; }
+      if (c === '"' || c === "'") { k = text.lastIndexOf(c, k - 1); if (k < 0) return []; continue; }
+      if (c === '(') break;
+      if (c === ',') argIdx++;
+      if (c === ';' || c === '{' || c === '}') return [];
+    }
+    if (k < 0) return [];
+    const open = k;
+    let j = wsBack(text, open), gen = '';
+    if (text[j - 1] === '>') {
+      const q = matchBack(text, j, '<', '>');
+      if (q < 0) return [];
+      gen = text.slice(q, j);
+      j = wsBack(text, q);
+    }
+    let s = j;
+    while (s > 0 && isId(text[s - 1])) s--;
+    const name = text.slice(s, j);
+    if (!name) return [];
+    const nw = wsBack(text, s);
+    const arg0 = () => { const e = exprEnd(text, open + 1, ',)'); return e > 0 ? exprType(text, e, depth + 1) : ''; };
+    if (text.slice(nw - 3, nw) === 'new' && !isId(text[nw - 4])) {
+      if (!ORDERED.includes(name)) return [];
+      let T = parseType(name + gen).args[0] || '';
+      if (!T) {          // diamond: take it from `PriorityQueue<int[]> pq = new ...`
+        const eq = wsBack(text, nw - 3);
+        if (text[eq - 1] === '=') {
+          let v = wsBack(text, eq - 1), v0 = v;
+          while (v > 0 && isId(text[v - 1])) v--;
+          const lhs = v < v0 ? typeBefore(text, v) : '';
+          T = lhs ? parseType(lhs).args[0] || '' : '';
+        }
+      }
+      return [known(T), known(T)];
+    }
+    const dot = wsBack(text, s);
+    if (text[dot - 1] !== '.') return [];
+    const st = resolve(text, dot - 1, depth + 1);
+    if (!st) return [];
+    if (st.cls) {
+      const key = st.cls + '.' + name;
+      if (/^(Arrays\.(sort|parallelSort|parallelPrefix)|Collections\.(sort|max|min|binarySearch))$/.test(key)) {
+        const e = elementOf(arg0());
+        return [known(e), known(e)];
+      }
+      if (key === 'Arrays.setAll') return ['int'];
+      if (/^(Comparator\.comparing\w*|Comparator\.(nullsFirst|nullsLast))$/.test(key)) {
+        const outer = argLambdaTypes(text, outerStart(text, s), depth + 1);
+        return [outer[0] || '', outer[0] || ''];
+      }
+      if (/^Stream\.(iterate|generate)$/.test(key)) return [];
+      return [];
+    }
+    const t = st.type, p = parseType(t);
+    if (p.name === 'Comparator' && !known(p.args[0] || '')) {
+      const outer = argLambdaTypes(text, outerStart(text, s), depth + 1);
+      return [outer[0] || '', outer[0] || ''];
+    }
+    const mem = instanceMembers(t) || [];
+    if (mem.some(m => m.name === 'entrySet')) {
+      const K = known(p.args[0] || ''), V = known(p.args[1] || '');
+      if (['forEach', 'replaceAll', 'compute', 'computeIfPresent'].includes(name)) return [K, V];
+      if (name === 'computeIfAbsent') return [K];
+      if (name === 'merge') return [V, V];
+      return [];
+    }
+    if (ELEM_LAMBDA.includes(name)) {
+      const e = known(lambdaElem(t));
+      return [e, e];
+    }
+    return [];
+  }
+  // Start of the dotted expression whose last name begins at `s` (e.g. `Comparator.comparingInt`).
+  function outerStart(text, s) {
+    const segs = scanBack(text, s + (text.slice(s).match(/^[\w$]+/) || [''])[0].length);
+    return segs ? segs.start : s;
+  }
+
+  // The nearest lambda before `pos` that has a parameter called `name`.
+  function lambdaParamType(text, name, pos, depth) {
+    if (depth > 6) return '';
+    const re = /(\(([^()]*)\)|([A-Za-z_$][\w$]*))\s*->/g;
+    let m, hit = null;
+    while ((m = re.exec(text)) && m.index < pos) {
+      const params = m[2] != null ? m[2].split(',').map(x => x.trim()) : [m[3]];
+      const i = params.indexOf(name);
+      if (i >= 0) hit = { at: m.index, i: i };
+    }
+    if (!hit) return '';
+    return argLambdaTypes(text, hit.at, depth + 1)[hit.i] || '';
   }
 
   // Type of the right-hand side of `var x = ...` starting at `i`.
@@ -1006,7 +1226,7 @@ window.JavaComplete = (function () {
   // Split the expression ending at `end` into segments: base, then .field / .call() / [index].
   function scanBack(text, end) {
     const segs = [];
-    let i = end;
+    let i = end, start = end;
     for (let guard = 0; guard < 60; guard++) {
       i = wsBack(text, i);
       const c = text[i - 1];
@@ -1023,25 +1243,30 @@ window.JavaComplete = (function () {
         let k = j;
         while (k > 0 && isId(text[k - 1])) k--;
         const name = text.slice(k, j);
-        if (!name) { segs.unshift({ kind: 'paren', open: p, close: i - 1 }); break; }
+        if (!name) { segs.unshift({ kind: 'paren', open: p, close: i - 1 }); start = p; break; }
         const nw = wsBack(text, k);
         if (text.slice(nw - 3, nw) === 'new' && !isId(text[nw - 4])) {
           // `new java.util.X` is rare; `new X<..>(..)`
           segs.unshift({ kind: 'new', type: gen === '<>' ? name : name + gen });
+          start = nw - 3;
           break;
         }
         segs.unshift({ kind: 'call', name: name, aStart: p + 1, aEnd: i - 1 });
-        i = k;
+        i = start = k;
       } else if (c === ']') {
         const p = matchBack(text, i, '[', ']');
         if (p < 0) return null;
         segs.unshift({ kind: 'index' });
-        i = p;
+        i = start = p;
         continue;
       } else if (c === '"') {
-        segs.unshift({ kind: 'lit', type: 'String' }); break;
+        segs.unshift({ kind: 'lit', type: 'String' });
+        start = Math.max(0, text.lastIndexOf('"', i - 2));
+        break;
       } else if (c === "'") {
-        segs.unshift({ kind: 'lit', type: 'char' }); break;
+        segs.unshift({ kind: 'lit', type: 'char' });
+        start = Math.max(0, text.lastIndexOf("'", i - 2));
+        break;
       } else if (isId(c)) {
         let k = i;
         while (k > 0 && isId(text[k - 1])) k--;
@@ -1049,6 +1274,7 @@ window.JavaComplete = (function () {
         if (/^\d/.test(name)) {
           if (text[k - 1] === '.') return null;
           segs.unshift({ kind: 'lit', type: /[lL]$/.test(name) ? 'long' : 'int' });
+          start = k;
           break;
         }
         const nw = wsBack(text, k);
@@ -1056,16 +1282,18 @@ window.JavaComplete = (function () {
           let d = 0;
           while (segs.length && segs[0].kind === 'index') { segs.shift(); d++; }
           segs.unshift({ kind: 'new', type: name + '[]'.repeat(d) });
+          start = nw - 3;
           break;
         }
         segs.unshift({ kind: 'name', name: name });
-        i = k;
+        i = start = k;
       } else return null;
       const j = wsBack(text, i);
       if (text[j - 1] === '.' && text[j - 2] !== '.') { i = j - 1; continue; }
       break;
     }
     if (!segs.length || segs[0].kind === 'index') return null;
+    segs.start = start;
     return segs;
   }
 
@@ -1187,6 +1415,11 @@ window.JavaComplete = (function () {
     }
     const p = parseType(st.type);
     if (s.kind === 'index') return p.dims ? { type: stripDim(st.type) } : null;
+    if (s.kind === 'call' && s.name === 'gather' && p.name === 'Stream') {
+      const g = text.slice(s.aStart, s.aEnd).replace(/\s+/g, '');
+      const T = p.args[0] || '?';
+      return { type: /^Gatherers\.window(Fixed|Sliding)\(/.test(g) ? 'Stream<List<' + T + '>>' : 'Stream<?>' };
+    }
     if (s.kind === 'call' && s.name === 'collect' && p.name === 'Stream') {
       const t = collectType(st.type, text.slice(s.aStart, s.aEnd));
       return t ? { type: t } : null;

@@ -1,95 +1,35 @@
 {
  "problemId": "tiktok-decision-tree-classifier",
- "generatedAt": "2026-09-18T23:33:59",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 6,
+ "generatedAt": "2026-11-30T22:36:03",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 29,
  "cases": [
   {
    "inputs": [
     {
      "name": "xTrain",
      "type": "double[][]",
-     "rawValue": "[[2.0]]"
+     "rawValue": "[[-5.847], [-0.843], [5.263], [-2.557], [4.055], [3.827]]"
     },
     {
      "name": "yTrain",
      "type": "int[]",
-     "rawValue": "[1, 4, 0]"
+     "rawValue": "[0, 0, 0, 1, 1, 1]"
     },
     {
      "name": "xTest",
      "type": "double[][]",
-     "rawValue": "[[2.5], [0.5], [2.5]]"
+     "rawValue": "[[1.582, -5.068, 5.383, -2.353], [4.186, 2.727, 3.035, 2.731], [-5.578, 1.259, -5.162, -0.318], [-4.459, -2.511, -0.188, 4.152]]"
     }
    ],
-   "expectedRaw": "[0, 0, 0]"
+   "expectedRaw": "[1, 0, 1, 1]"
   },
   {
    "inputs": [
     {
      "name": "xTrain",
      "type": "double[][]",
-     "rawValue": "[[3.0], [1.0, 1.0], [0.0]]"
-    },
-    {
-     "name": "yTrain",
-     "type": "int[]",
-     "rawValue": "[0, 1, 1]"
-    },
-    {
-     "name": "xTest",
-     "type": "double[][]",
-     "rawValue": "[[2.5], [2.5]]"
-    }
-   ],
-   "expectedRaw": "[0, 0]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "xTrain",
-     "type": "double[][]",
-     "rawValue": "[[-5.359, 4.513, -4.397, -5.987]]"
-    },
-    {
-     "name": "yTrain",
-     "type": "int[]",
-     "rawValue": "[-7, 2, 6, -7]"
-    },
-    {
-     "name": "xTest",
-     "type": "double[][]",
-     "rawValue": "[[-1.722, -2.285, 4.373], [-1.203, -1.806, -5.703, 5.314, 5.923, 3.103]]"
-    }
-   ],
-   "expectedRaw": "[-7, -7]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "xTrain",
-     "type": "double[][]",
-     "rawValue": "[[], [-5.616, -5.3, -2.403, 5.65]]"
-    },
-    {
-     "name": "yTrain",
-     "type": "int[]",
-     "rawValue": "[5, 3, 3, -2, -3]"
-    },
-    {
-     "name": "xTest",
-     "type": "double[][]",
-     "rawValue": "[]"
-    }
-   ],
-   "expectedRaw": "[]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "xTrain",
-     "type": "double[][]",
-     "rawValue": "[[2.0], [1.0], [1.0], [2.0], [3.0]]"
+     "rawValue": "[[-1.208]]"
     },
     {
      "name": "yTrain",
@@ -99,30 +39,90 @@
     {
      "name": "xTest",
      "type": "double[][]",
-     "rawValue": "[[0.5], [2.5]]"
+     "rawValue": "[[1.248, -1.961], [0.33, 0.847], [-2.466, -2.331]]"
     }
    ],
-   "expectedRaw": "[0, 0]"
+   "expectedRaw": "[0, 0, 0]"
   },
   {
    "inputs": [
     {
      "name": "xTrain",
      "type": "double[][]",
-     "rawValue": "[[3.0], [1.0], [2.0], [0.0]]"
+     "rawValue": "[[-0.764, 0.031, -0.456], [3.731, -0.164, 0.932]]"
     },
     {
      "name": "yTrain",
      "type": "int[]",
-     "rawValue": "[0, 0, 0, 1, 1]"
+     "rawValue": "[0, 1]"
     },
     {
      "name": "xTest",
      "type": "double[][]",
-     "rawValue": "[[0.5], [0.0, 2.5]]"
+     "rawValue": "[[1.566, 0.427, 1.386]]"
     }
    ],
-   "expectedRaw": "[0, 1]"
+   "expectedRaw": "[1]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "xTrain",
+     "type": "double[][]",
+     "rawValue": "[[3.45], [0.0], [3.0], [2.0]]"
+    },
+    {
+     "name": "yTrain",
+     "type": "int[]",
+     "rawValue": "[0, 1, 1, 1]"
+    },
+    {
+     "name": "xTest",
+     "type": "double[][]",
+     "rawValue": "[[2.37]]"
+    }
+   ],
+   "expectedRaw": "[1]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "xTrain",
+     "type": "double[][]",
+     "rawValue": "[[-0.285, 3.944, -1.839], [4.802, -3.073, -5.791], [-0.578, -3.991, 5.461], [3.864, 5.232, -3.438]]"
+    },
+    {
+     "name": "yTrain",
+     "type": "int[]",
+     "rawValue": "[0, 1, 1, 1]"
+    },
+    {
+     "name": "xTest",
+     "type": "double[][]",
+     "rawValue": "[[-0.35, 1.847, 3.447, -0.239, -0.069, -0.366], [-2.94, 1.258, -2.016, 5.771, -5.661, -0.903], [5.111, -1.523, 4.957, 2.457, -3.901, -1.693], [1.075, 2.089, 5.515, 5.013, 4.728, 5.221], [-2.816, -3.992, 3.934, 1.984, 4.022, 5.537], [-5.055, 2.019, -5.135, -5.021, -3.574, -1.871]]"
+    }
+   ],
+   "expectedRaw": "[0, 1, 1, 1, 1, 1]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "xTrain",
+     "type": "double[][]",
+     "rawValue": "[[0.0], [1.0], [3.0]]"
+    },
+    {
+     "name": "yTrain",
+     "type": "int[]",
+     "rawValue": "[0, 0, 1]"
+    },
+    {
+     "name": "xTest",
+     "type": "double[][]",
+     "rawValue": "[[2.5], [0.5]]"
+    }
+   ],
+   "expectedRaw": "[1, 0]"
   }
  ]
 }

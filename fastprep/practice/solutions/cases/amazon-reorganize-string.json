@@ -1,15 +1,55 @@
 {
  "problemId": "amazon-reorganize-string",
- "generatedAt": "2026-09-18T23:33:32",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 1,
+ "generatedAt": "2026-11-30T22:35:25",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 0,
  "cases": [
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"aaab\""
+     "rawValue": "\"eaedb\""
+    }
+   ],
+   "expectedRaw": "\"eabde\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"aabbbcc\""
+    }
+   ],
+   "expectedRaw": "\"babcabc\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"b\""
+    }
+   ],
+   "expectedRaw": "\"b\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"becaea\""
+    }
+   ],
+   "expectedRaw": "\"aeabce\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"aaa\""
     }
    ],
    "expectedRaw": "\"\""
@@ -19,50 +59,10 @@
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"ab\""
+     "rawValue": "\"adcbe\""
     }
    ],
-   "expectedRaw": "\"ab\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "s",
-     "type": "String",
-     "rawValue": "\"aabb\""
-    }
-   ],
-   "expectedRaw": "\"abab\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "s",
-     "type": "String",
-     "rawValue": "\"dog\""
-    }
-   ],
-   "expectedRaw": "\"dgo\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "s",
-     "type": "String",
-     "rawValue": "\"blue\""
-    }
-   ],
-   "expectedRaw": "\"belu\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "s",
-     "type": "String",
-     "rawValue": "\"a\""
-    }
-   ],
-   "expectedRaw": "\"a\""
+   "expectedRaw": "\"abcde\""
   }
  ]
 }

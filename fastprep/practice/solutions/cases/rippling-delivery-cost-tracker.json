@@ -1,68 +1,68 @@
 {
  "problemId": "rippling-delivery-cost-tracker",
- "generatedAt": "2026-11-30T01:14:51",
- "from": "reference solution, verified 2026-11-30T01:14:03",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:57",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 2,
  "cases": [
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"GET_TOTAL_COST\"], [\"GET_UNPAID_COST\"], [\"PAY_UP_TO\", \"5400\"]]"
+     "rawValue": "[[\"GET_TOTAL_COST\"], [\"311d\"], [\"PAY_UP_TO\", \"5400\"]]"
     }
    ],
-   "expectedRaw": "[\"0.00\", \"0.00\"]"
+   "expectedRaw": "[\"0.00\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"GET_UNPAID_COST\"], [\"GET_UNPAID_COST\"], [\"GET_TOTAL_COST\"], [\"PAY_UP_TO\", \"5400\"], [\"ADD_DRIVER\", \"alice\", \"10.00\"], [\"GET_UNPAID_COST\"], [\"RECORD_DELIVERY\", \"alice\", \"0\", \"5400\"]]"
+     "rawValue": "[[\"d1CaA\", \"d3\", \"3_\", \"1c02\"], [\"b\", \"c\"], [\".BbB2b\", \"e1\", \"B\", \"c0B\"], [\"2\", \"Ce\"], [\"._cA\", \"Cac3.3\", \"_3c1B\", \"b\", \"c\"]]"
     }
    ],
-   "expectedRaw": "[\"0.00\", \"0.00\", \"0.00\", \"0.00\"]"
+   "expectedRaw": "[]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"ADD_DRIVER\", \"b\", \"24.00\"], [\"RECORD_DELIVERY\", \"a\", \"100\", \"1300\"], [\"RECORD_DELIVERY\", \"b\", \"500\", \"2300\"], [\"GET_TOTAL_COST\"], [\"PAY_UP_TO\", \"1500\"], [\"GET_UNPAID_COST\"]]"
+     "rawValue": "[[\"0A\", \"C_d.eb.\"], [\"c2b\", \"ea1.a\", \"dBB\", \"._B\", \"B.A0\", \"c\", \"A\"]]"
     }
    ],
-   "expectedRaw": "[\"12.00\", \"12.00\"]"
+   "expectedRaw": "[]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"ADD_DRIVER\", \"a\", \"18.00\"], [\"ADD_DRIVER\", \"b\", \"24.00\"], [\"RECORD_DELIVERY\", \"a\", \"100\", \"1300\"], [\"PAY_UP_TO\", \"500\", \"2300\"], [\"1500\"], [\"GET_UNPAID_COST\"]]"
+     "rawValue": "[[\"ADD_DRIVER\", \"alice\", \"10.00\"], [\"RECORD_DELIVERY\", \"alice\", \"0\", \"5400\"], [\"GET_UNPAID_COST\"], [\"GET_TOTAL_COST\"], [\"GET_UNPAID_COST\"], [\"PAY_UP_TO\", \"5400\"], [\"GET_UPAID_COST\"]]"
     }
    ],
-   "expectedRaw": "[\"6.00\"]"
+   "expectedRaw": "[\"15.00\", \"15.00\", \"15.00\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"GET_UNPAID_COST\"], [\"PAY_UP_TO\", \"1500\"], [\"ADD_DRIVER\", \"b\", \"24.00\"], [\"RECORD_DELIVERY\", \"b\", \"500\", \"2300\"], [\"GET_TOTAL_COST\"]]"
+     "rawValue": "[[\"blue\", \"abc\", \"1\", \"blue\", \"bc\"]]"
     }
    ],
-   "expectedRaw": "[\"0.00\", \"12.00\"]"
+   "expectedRaw": "[]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"PAY_UP_TO\", \"1500\"], [\"GET_TOTAL_COST\"], [\"ADD_DRIVER\", \"a\", \"18.00\"], [\"RECORD_DELIVERY\", \"b\", \"500\", \"2300\"], [\"RECORD_DELIVERY\", \"a\", \"100\", \"1300\"], [\"1300\", \"24.00\"], [\"GET_UNPAID_COST\"]]"
+     "rawValue": "[[\"ADD_DRIVER\", \"alice\", \"10.00\"], [\"GET_TOTAL_COSST\"], [\"RECORD_DELIVERY\", \"alice\", \"0\", \"5400\"], [\"GET_TOTAL_COSST\"], [\"GET_UNPAID_COST\"], [\"PAY_UP_TO\", \"5400\"], [\"GET_UNPAID_COST\"]]"
     }
    ],
-   "expectedRaw": "[\"0.00\", \"6.00\"]"
+   "expectedRaw": "[\"15.00\", \"0.00\"]"
   }
  ]
 }

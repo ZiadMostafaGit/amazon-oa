@@ -1,55 +1,90 @@
 {
  "problemId": "decagon-versioned-recipe-shopping-cart",
- "generatedAt": "2026-11-10T17:22:21",
- "from": "reference solution, verified 2026-11-10T17:21:53",
- "rejected": 1,
+ "generatedAt": "2026-11-30T22:35:36",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 147,
  "cases": [
   {
    "inputs": [
     {
      "name": "recipeNames",
      "type": "String[]",
-     "rawValue": "[\"C\", \"C\"]"
+     "rawValue": "[\"cbe\"]"
     },
     {
      "name": "recipeIngredients",
      "type": "String[][]",
-     "rawValue": "[[\"Chicken\", \"Garlic\"], [\"Chicken\", \"Chicken\"], [\"Chicken\"], [\"Garlic\", \"Rice\"]]"
+     "rawValue": "[[\"Garlic\"]]"
     },
     {
      "name": "discountedIngredients",
      "type": "String[]",
-     "rawValue": "[\"add_recipe\", \"Garlic\"]"
+     "rawValue": "[\"Garlic\"]"
     },
     {
      "name": "discountThresholds",
      "type": "int[]",
-     "rawValue": "[2, 2, 2, 2]"
+     "rawValue": "[7]"
     },
     {
      "name": "discountAmounts",
      "type": "int[]",
-     "rawValue": "[3, 5, 3]"
+     "rawValue": "[9]"
     },
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"add_recipe\", \"A\"], [\"add_recipe\", \"B\"], [\"remove_recipe\", \"A\"], [\"remove_recipe\", \"A\"], [\"get_total_discounts\"], [\"get_version\"], [\"checkout\", \"2\"], [\"get_version\"], [\"add_recipe\", \"C\"], [\"get_total_discounts\"], [\"get_version\"]]"
+     "rawValue": "[[\"add_recipe\", \"A\"], [\"get_total_discounts\"], [\"checkout\", \"0\"], [\"get_version\"], [\"add_recipe\", \"B\"], [\"get_total_discounts\"]]"
     }
    ],
-   "expectedRaw": "[0, 3, 2, 0, 3]"
+   "expectedRaw": "[0, 0, 0]"
   },
   {
    "inputs": [
     {
      "name": "recipeNames",
      "type": "String[]",
-     "rawValue": "[\"get_version\", \"Soup\", \"Salad\"]"
+     "rawValue": "[\"b\", \"d\", \"edd\"]"
     },
     {
      "name": "recipeIngredients",
      "type": "String[][]",
-     "rawValue": "[[\"Garlic\", \"Garlic\"], [\"Garlic\"], [\"Garlic\"], [\"Garlic\"]]"
+     "rawValue": "[[\"Garlic\"], [\"Garlic\"], [\"Garlic\", \"Garlic\", \"Rice\"]]"
+    },
+    {
+     "name": "discountedIngredients",
+     "type": "String[]",
+     "rawValue": "[\"Chicken\"]"
+    },
+    {
+     "name": "discountThresholds",
+     "type": "int[]",
+     "rawValue": "[10]"
+    },
+    {
+     "name": "discountAmounts",
+     "type": "int[]",
+     "rawValue": "[2]"
+    },
+    {
+     "name": "operations",
+     "type": "String[][]",
+     "rawValue": "[[\"31\", \"d\", \"Be_\"], [\"b\"]]"
+    }
+   ],
+   "expectedRaw": "[]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "recipeNames",
+     "type": "String[]",
+     "rawValue": "[\"cC\"]"
+    },
+    {
+     "name": "recipeIngredients",
+     "type": "String[][]",
+     "rawValue": "[[\"Garlic\"]]"
     },
     {
      "name": "discountedIngredients",
@@ -59,160 +94,20 @@
     {
      "name": "discountThresholds",
      "type": "int[]",
-     "rawValue": "[2]"
-    },
-    {
-     "name": "discountAmounts",
-     "type": "int[]",
-     "rawValue": "[3, 8]"
-    },
-    {
-     "name": "operations",
-     "type": "String[][]",
-     "rawValue": "[[\"add_recipe\", \"Chicken Parm\"], [\"add_recipe\", \"Stir Fry\"], [\"add_recipe\", \"Soup\"], [\"add_recipe\", \"Salad\"], [\"add_recipe\", \"Chicken Parm\"], [\"get_version\"], [\"checkout\", \"2\"], [\"get_total_discount\"], [\"get_version\"]]"
-    }
-   ],
-   "expectedRaw": "[4, 0, 2]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "recipeNames",
-     "type": "String[]",
-     "rawValue": "[\"B\", \"add_recipe\"]"
-    },
-    {
-     "name": "recipeIngredients",
-     "type": "String[][]",
-     "rawValue": "[[\"Garlic\"], [\"Garlic\", \"Rice\"], [\"Chicken\"]]"
-    },
-    {
-     "name": "discountedIngredients",
-     "type": "String[]",
-     "rawValue": "[\"Garlic\", \"Chicken\"]"
-    },
-    {
-     "name": "discountThresholds",
-     "type": "int[]",
      "rawValue": "[2, 2]"
     },
     {
      "name": "discountAmounts",
      "type": "int[]",
-     "rawValue": "[-5, 6]"
+     "rawValue": "[4, 4]"
     },
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"add_recipe\", \"A\"], [\"add_recipe\", \"B\"], [\"remove_recipe\", \"A\"], [\"C\"], [\"checkout\", \"2\"], [\"get_version\"], [\"add_recipe\", \"C\"], [\"get_total_discounts\"], [\"get_version\"]]"
+     "rawValue": "[[\"get_total_discounts\"], [\"add_recipe\", \"B\"], [\"bcd3\", \"A\"], [\"get_version\"], [\"add_recipe\", \"B\"], [\"get_total_discounts\"]]"
     }
    ],
-   "expectedRaw": "[2, 0, 3]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "recipeNames",
-     "type": "String[]",
-     "rawValue": "[\"C\", \"A\", \"B\", \"A\"]"
-    },
-    {
-     "name": "recipeIngredients",
-     "type": "String[][]",
-     "rawValue": "[[\"Chicken\", \"Garlic\"], [\"Garlic\", \"Rice\"], [\"Garlic\", \"Rice\"], [\"Chicken\"]]"
-    },
-    {
-     "name": "discountedIngredients",
-     "type": "String[]",
-     "rawValue": "[\"Chicken\", \"Garlic\", \"Garlic\"]"
-    },
-    {
-     "name": "discountThresholds",
-     "type": "int[]",
-     "rawValue": "[0]"
-    },
-    {
-     "name": "discountAmounts",
-     "type": "int[]",
-     "rawValue": "[3]"
-    },
-    {
-     "name": "operations",
-     "type": "String[][]",
-     "rawValue": "[[\"add_recipe\", \"B\"], [\"checkout\", \"1\"], [\"add_recipe\", \"A\"], [\"get_total_discounts\"], [\"get_version\"], [\"get_total_discounts\"], [\"get_version\"]]"
-    }
-   ],
-   "expectedRaw": "[3, 2, 3, 2]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "recipeNames",
-     "type": "String[]",
-     "rawValue": "[\"Stir Fry\", \"Salad\", \"Chicken Parm\", \"Soup\"]"
-    },
-    {
-     "name": "recipeIngredients",
-     "type": "String[][]",
-     "rawValue": "[[\"Garlic\"], [\"Garlic\"], [\"Garlic\"], [\"Garlic\"]]"
-    },
-    {
-     "name": "discountedIngredients",
-     "type": "String[]",
-     "rawValue": "[\"Garlic\", \"Garlic\", \"Garlic\", \"Garlic\"]"
-    },
-    {
-     "name": "discountThresholds",
-     "type": "int[]",
-     "rawValue": "[2]"
-    },
-    {
-     "name": "discountAmounts",
-     "type": "int[]",
-     "rawValue": "[3]"
-    },
-    {
-     "name": "operations",
-     "type": "String[][]",
-     "rawValue": "[[\"add_recipe\", \"Chicken Parm\"], [\"add_recipe\", \"Stir Fry\"], [\"add_recipe\", \"Soup\"], [\"add_recipe\", \"Salad\"], [\"get_total_discounts\"], [\"add_recipe\", \"Chicken Parm\"], [\"get_version\"], [\"add_recipe\", \"Stir Fry\"], [\"Chicken Parm\"], [\"get_total_discount\"], [\"get_version\"], [\"add_recipe\", \"Chicken Parm\"]]"
-    }
-   ],
-   "expectedRaw": "[3, 4, 3, 4]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "recipeNames",
-     "type": "String[]",
-     "rawValue": "[\"red\"]"
-    },
-    {
-     "name": "recipeIngredients",
-     "type": "String[][]",
-     "rawValue": "[[\"1\", \"red\", \"10\", \"ab\", \"10\"], [\"10\"], [\"1\"]]"
-    },
-    {
-     "name": "discountedIngredients",
-     "type": "String[]",
-     "rawValue": "[\"x\", \"bc\", \"x\"]"
-    },
-    {
-     "name": "discountThresholds",
-     "type": "int[]",
-     "rawValue": "[-5, 4, 1, -5]"
-    },
-    {
-     "name": "discountAmounts",
-     "type": "int[]",
-     "rawValue": "[-3, -3]"
-    },
-    {
-     "name": "operations",
-     "type": "String[][]",
-     "rawValue": "[]"
-    }
-   ],
-   "expectedRaw": "[]"
+   "expectedRaw": "[0, 1, 0]"
   }
  ]
 }

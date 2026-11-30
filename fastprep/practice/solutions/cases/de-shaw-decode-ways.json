@@ -1,35 +1,25 @@
 {
  "problemId": "de-shaw-decode-ways",
- "generatedAt": "2026-09-18T23:33:38",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:36",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 2,
  "cases": [
   {
    "inputs": [
     {
      "name": "digits",
      "type": "String",
-     "rawValue": "\"21116\""
+     "rawValue": "\"03131\""
     }
    ],
-   "expectedRaw": "8"
+   "expectedRaw": "0"
   },
   {
    "inputs": [
     {
      "name": "digits",
      "type": "String",
-     "rawValue": "\"211\""
-    }
-   ],
-   "expectedRaw": "3"
-  },
-  {
-   "inputs": [
-    {
-     "name": "digits",
-     "type": "String",
-     "rawValue": "\"1\""
+     "rawValue": "\"20\""
     }
    ],
    "expectedRaw": "1"
@@ -39,30 +29,40 @@
     {
      "name": "digits",
      "type": "String",
-     "rawValue": "\"21166\""
+     "rawValue": "\"303012\""
     }
    ],
-   "expectedRaw": "5"
+   "expectedRaw": "0"
   },
   {
    "inputs": [
     {
      "name": "digits",
      "type": "String",
-     "rawValue": "\"dog\""
+     "rawValue": "\"312\""
     }
    ],
-   "expectedRaw": "1"
+   "expectedRaw": "2"
   },
   {
    "inputs": [
     {
      "name": "digits",
      "type": "String",
-     "rawValue": "\"22116\""
+     "rawValue": "\"13\""
     }
    ],
-   "expectedRaw": "8"
+   "expectedRaw": "2"
+  },
+  {
+   "inputs": [
+    {
+     "name": "digits",
+     "type": "String",
+     "rawValue": "\"23\""
+    }
+   ],
+   "expectedRaw": "2"
   }
  ]
 }

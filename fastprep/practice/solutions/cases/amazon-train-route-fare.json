@@ -1,7 +1,7 @@
 {
  "problemId": "amazon-train-route-fare",
- "generatedAt": "2026-09-18T23:33:32",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:25",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,17 +9,17 @@
     {
      "name": "route",
      "type": "String[]",
-     "rawValue": "[\"H\", \"I\"]"
+     "rawValue": "[\"H\", \"C\"]"
     },
     {
      "name": "start",
      "type": "String",
-     "rawValue": "\"U\""
+     "rawValue": "\"C\""
     },
     {
      "name": "stop",
      "type": "String",
-     "rawValue": "\"U\""
+     "rawValue": "\"B\""
     }
    ],
    "expectedRaw": "-1"
@@ -29,17 +29,37 @@
     {
      "name": "route",
      "type": "String[]",
-     "rawValue": "[\"G\", \"U\", \"H\", \"K\", \"I\", \"I\"]"
+     "rawValue": "[\"C\", \"A\", \"B\", \"B\", \"B\"]"
     },
     {
      "name": "start",
      "type": "String",
-     "rawValue": "\"H\""
+     "rawValue": "\"A\""
     },
     {
      "name": "stop",
      "type": "String",
-     "rawValue": "\"I\""
+     "rawValue": "\"B\""
+    }
+   ],
+   "expectedRaw": "1"
+  },
+  {
+   "inputs": [
+    {
+     "name": "route",
+     "type": "String[]",
+     "rawValue": "[\"G\", \"U\", \"H\", \"K\", \"G\", \"I\"]"
+    },
+    {
+     "name": "start",
+     "type": "String",
+     "rawValue": "\"K\""
+    },
+    {
+     "name": "stop",
+     "type": "String",
+     "rawValue": "\"U\""
     }
    ],
    "expectedRaw": "2"
@@ -49,32 +69,12 @@
     {
      "name": "route",
      "type": "String[]",
-     "rawValue": "[\"blue\", \"b\", \"abc\", \"cat\", \"blue\", \"abc\"]"
+     "rawValue": "[\"G\", \"H\", \"K\", \"U\"]"
     },
     {
      "name": "start",
      "type": "String",
-     "rawValue": "\"10\""
-    },
-    {
-     "name": "stop",
-     "type": "String",
-     "rawValue": "\"red\""
-    }
-   ],
-   "expectedRaw": "-1"
-  },
-  {
-   "inputs": [
-    {
-     "name": "route",
-     "type": "String[]",
-     "rawValue": "[\"K\", \"H\", \"I\", \"U\", \"G\", \"H\"]"
-    },
-    {
-     "name": "start",
-     "type": "String",
-     "rawValue": "\"K\""
+     "rawValue": "\"H\""
     },
     {
      "name": "stop",
@@ -82,24 +82,24 @@
      "rawValue": "\"U\""
     }
    ],
-   "expectedRaw": "3"
+   "expectedRaw": "2"
   },
   {
    "inputs": [
     {
      "name": "route",
      "type": "String[]",
-     "rawValue": "[\"a\", \"x\", \"abc\"]"
+     "rawValue": "[\"A\"]"
     },
     {
      "name": "start",
      "type": "String",
-     "rawValue": "\"b\""
+     "rawValue": "\"B\""
     },
     {
      "name": "stop",
      "type": "String",
-     "rawValue": "\"0\""
+     "rawValue": "\"C\""
     }
    ],
    "expectedRaw": "-1"
@@ -109,7 +109,7 @@
     {
      "name": "route",
      "type": "String[]",
-     "rawValue": "[\"U\", \"H\", \"K\", \"U\", \"I\", \"G\"]"
+     "rawValue": "[\"I\", \"U\", \"G\", \"K\", \"H\", \"U\"]"
     },
     {
      "name": "start",
@@ -119,10 +119,10 @@
     {
      "name": "stop",
      "type": "String",
-     "rawValue": "\"G\""
+     "rawValue": "\"H\""
     }
    ],
-   "expectedRaw": "3"
+   "expectedRaw": "1"
   }
  ]
 }

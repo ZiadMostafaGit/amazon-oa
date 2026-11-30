@@ -323,7 +323,8 @@ def run_python(code: str, cases: list, function_name: str) -> dict:
 
 
 def run_diff(code: str, reference: str, function: str, inputs: list,
-             out_type: str, trials: int = 300, budget: float = 6.0, seed: int = 1234) -> dict:
+             out_type: str, trials: int = 300, budget: float = 6.0, seed: int = 1234,
+             examples: list | None = None, constraints: str = "") -> dict:
     """Fuzz the user's code against a stored reference on generated inputs.
 
     Only useful where a verified reference exists, which is the whole point of
@@ -339,7 +340,37 @@ def run_diff(code: str, reference: str, function: str, inputs: list,
     # module to find: drop it and unqualify the references it guards.
     gen_src = gen_src.replace("import parsing\n", "").replace("parsing.", "")
     src = [parsing_src, gen_src]
-    glue = "\ndef gen_args(inputs, rng):\n    return args_for(inputs, rng)\n"
+    # random inputs follow the rules the problem's own examples agree on
+    glue = ("\nimport json as _gj\n"
+            "_SEEDS = []\n"
+            "for _ex in _gj.loads(%r):\n"
+            "    try:\n"
+            "        _SEEDS.append([parse_value(i['rawValue'], i['type']) for i in _ex])\n"
+            "    except Exception:\n"
+            "        pass\n"
+            "try:\n"
+            "    _PROF = learn(_SEEDS, %r, %r) if _SEEDS else None\n"
+            "except Exception:\n"
+            "    _PROF = None\n"
+            "def gen_args(inputs, rng):\n"
+            "    for _ in range(30):\n"
+            "        r = rng.random()\n"
+            "        if _PROF and r < 0.45:\n"
+            "            raw = fresh(_PROF, inputs, rng)\n"
+            "        elif _SEEDS and r < 0.9:\n"
+            "            raw = perturb(variant_of(rng.choice(_SEEDS), rng), _PROF, rng) if _PROF else variant_of(rng.choice(_SEEDS), rng)\n"
+            "        else:\n"
+            "            raw = args_for(inputs, rng)\n"
+            "        if not _PROF:\n"
+            "            return raw\n"
+            "        try:\n"
+            "            raw = conform(raw, _PROF, rng)\n"
+            "        except Exception:\n"
+            "            raw = None\n"
+            "        if raw is not None:\n"
+            "            return raw\n"
+            "    return args_for(inputs, rng)\n"
+            % (json.dumps(examples or []), inputs, constraints or ""))
     payload = {"code": code, "reference": reference, "function": function,
                "inputs": inputs, "outputType": out_type, "trials": trials,
                "budget": budget, "seed": seed, "maxOutput": MAX_OUTPUT}
@@ -348,7 +379,7 @@ def run_diff(code: str, reference: str, function: str, inputs: list,
 
 def run_generate(reference: str, function: str, inputs: list, out_type: str,
                  count: int = 6, budget: float = 6.0, seed: int = 99,
-                 examples: list | None = None) -> dict:
+                 examples: list | None = None, constraints: str = "") -> dict:
     """Generate extra test cases by running a verified reference over random
     inputs. The expected values are that reference's behaviour - which is why
     only verified references are ever used, and why the app labels them."""
@@ -358,8 +389,18 @@ def run_generate(reference: str, function: str, inputs: list, out_type: str,
         gen_src = f.read().replace("import parsing\n", "").replace("parsing.", "")
     payload = {"reference": reference, "function": function, "inputs": inputs,
                "outputType": out_type, "count": count, "budget": budget, "seed": seed,
-               "examples": examples or [], "maxOutput": MAX_OUTPUT}
+               "examples": examples or [], "constraints": constraints or "",
+               "maxOutput": MAX_OUTPUT}
     return _run_child(parsing_src + "\n\n" + gen_src + "\n\n" + _harness("gen"), payload)
+
+
+def constraints_text(detail: dict) -> str:
+    """The constraints in plain text, the repaired ones when a fix has them."""
+    import fixes as _fx
+    import fpdb as _fp
+    fx = _fx.get(detail.get("id") or "") or {}
+    raw = fx.get("constraints") or detail.get("constraints") or ""
+    return _fp.html_to_text(raw) if "<" in raw else raw
 
 
 def run_script(code: str) -> dict:
@@ -590,7 +631,7 @@ def fuzz_cpp(code: str, reference: str, detail: dict, cases: list, budget: float
     out_type = ((detail.get("examples") or [{}])[0] or {}).get("outputType") or "int"
     gen = run_generate(reference, detail.get("functionName") or "solve", cases[0]["inputs"],
                        out_type, count=150, budget=budget, seed=int(time.time()) % 100000,
-                       examples=[c["inputs"] for c in cases])
+                       examples=[c["inputs"] for c in cases], constraints=constraints_text(detail))
     made = gen.get("cases") or []
     if not made:
         return {"error": gen.get("error") or "could not generate inputs for this problem"}

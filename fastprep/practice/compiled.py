@@ -373,7 +373,8 @@ def fuzz(lang: str, code: str, reference: str, detail: dict, cases: list, budget
     out_type = ((detail.get("examples") or [{}])[0] or {}).get("outputType") or "int"
     gen = runner.run_generate(reference, detail.get("functionName") or "solve", cases[0]["inputs"],
                               out_type, count=150, budget=budget, seed=int(time.time()) % 100000,
-                              examples=[c["inputs"] for c in cases])
+                              examples=[c["inputs"] for c in cases],
+                              constraints=runner.constraints_text(detail))
     made = gen.get("cases") or []
     if not made:
         return {"error": gen.get("error") or "could not generate inputs for this problem"}

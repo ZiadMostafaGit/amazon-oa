@@ -1,7 +1,7 @@
 {
  "problemId": "snowflake-vowel-substring",
- "generatedAt": "2026-09-18T23:33:57",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:36:00",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,27 +9,7 @@
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"aaeiiouxa\""
-    }
-   ],
-   "expectedRaw": "2"
-  },
-  {
-   "inputs": [
-    {
-     "name": "s",
-     "type": "String",
-     "rawValue": "\"aaeioua\""
-    }
-   ],
-   "expectedRaw": "5"
-  },
-  {
-   "inputs": [
-    {
-     "name": "s",
-     "type": "String",
-     "rawValue": "\"1\""
+     "rawValue": "\"eaedb\""
     }
    ],
    "expectedRaw": "0"
@@ -39,7 +19,37 @@
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"axyzaeeiou\""
+     "rawValue": "\"b\""
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"becaea\""
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"bb\""
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "s",
+     "type": "String",
+     "rawValue": "\"axyyzaeiou\""
     }
    ],
    "expectedRaw": "1"
@@ -49,20 +59,10 @@
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"aaeiouxxa\""
+     "rawValue": "\"ebedaa\""
     }
    ],
-   "expectedRaw": "2"
-  },
-  {
-   "inputs": [
-    {
-     "name": "s",
-     "type": "String",
-     "rawValue": "\"aaeiouuxa\""
-    }
-   ],
-   "expectedRaw": "4"
+   "expectedRaw": "0"
   }
  ]
 }

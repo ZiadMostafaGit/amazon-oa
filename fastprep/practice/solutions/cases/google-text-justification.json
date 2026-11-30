@@ -1,98 +1,98 @@
 {
  "problemId": "google-text-justification",
- "generatedAt": "2026-11-30T01:14:49",
- "from": "reference solution, verified 2026-11-30T01:14:03",
- "rejected": 4,
+ "generatedAt": "2026-11-30T22:35:42",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 1,
  "cases": [
   {
    "inputs": [
     {
      "name": "words",
      "type": "String[]",
-     "rawValue": "[\"an\", \"example\", \"of\", \"justification.\"]"
+     "rawValue": "[\"an\", \"example\", \"dcCc\", \"A.\"]"
     },
     {
      "name": "maxWidth",
      "type": "int",
-     "rawValue": "16"
+     "rawValue": "17"
     }
    ],
-   "expectedRaw": "[\"an   example  of\", \"justification.  \"]"
+   "expectedRaw": "[\"an  example  dcCc\", \"A.               \"]"
   },
   {
    "inputs": [
     {
      "name": "words",
      "type": "String[]",
-     "rawValue": "[\"an\", \"text\", \"justification.\", \"This\", \"example\", \"is\"]"
+     "rawValue": "[\"ab\", \"abc\", \"bc\", \"red\", \"a\"]"
     },
     {
      "name": "maxWidth",
      "type": "int",
-     "rawValue": "16"
+     "rawValue": "6"
     }
    ],
-   "expectedRaw": "[\"an          text\", \"justification.  \", \"This example is \"]"
+   "expectedRaw": "[\"ab abc\", \"bc red\", \"a     \"]"
   },
   {
    "inputs": [
     {
      "name": "words",
      "type": "String[]",
-     "rawValue": "[\"This\", \"is\", \"an\", \"example\", \"of\", \"text\", \"This\", \"justification.\"]"
+     "rawValue": "[\"ad\", \"e.Bc\", \"Cac\", \"cBbbbc\"]"
     },
     {
      "name": "maxWidth",
      "type": "int",
-     "rawValue": "16"
+     "rawValue": "10"
     }
    ],
-   "expectedRaw": "[\"This    is    an\", \"example  of text\", \"This            \", \"justification.  \"]"
+   "expectedRaw": "[\"ad    e.Bc\", \"Cac cBbbbc\"]"
   },
   {
    "inputs": [
     {
      "name": "words",
      "type": "String[]",
-     "rawValue": "[\"This\", \"is\", \"an\", \"This\", \"of\", \"text\"]"
+     "rawValue": "[\"cd\"]"
     },
     {
      "name": "maxWidth",
      "type": "int",
-     "rawValue": "16"
+     "rawValue": "9"
     }
    ],
-   "expectedRaw": "[\"This  is an This\", \"of text         \"]"
+   "expectedRaw": "[\"cd       \"]"
   },
   {
    "inputs": [
     {
      "name": "words",
      "type": "String[]",
-     "rawValue": "[]"
+     "rawValue": "[\"eb\", \"cb.\", \"aaA\", \"BB\"]"
     },
     {
      "name": "maxWidth",
      "type": "int",
-     "rawValue": "-5"
+     "rawValue": "6"
     }
    ],
-   "expectedRaw": "[]"
+   "expectedRaw": "[\"eb cb.\", \"aaA BB\"]"
   },
   {
    "inputs": [
     {
      "name": "words",
      "type": "String[]",
-     "rawValue": "[\"ab\", \"10\"]"
+     "rawValue": "[\"is\", \"an\", \"example\", \"of\", \"of\", \"text\", \"dBeCbC\"]"
     },
     {
      "name": "maxWidth",
      "type": "int",
-     "rawValue": "3"
+     "rawValue": "11"
     }
    ],
-   "expectedRaw": "[\"ab \", \"10 \"]"
+   "expectedRaw": "[\"is       an\", \"example  of\", \"of     text\", \"dBeCbC     \"]"
   }
  ]
 }

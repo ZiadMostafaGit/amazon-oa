@@ -1,7 +1,7 @@
 {
  "problemId": "openai-streaming-entropy-part-3",
- "generatedAt": "2026-09-18T23:33:53",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:55",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,17 +9,17 @@
     {
      "name": "blocks",
      "type": "double[][]",
-     "rawValue": "[[2.0], [1.0, -1.0, 0.0]]"
+     "rawValue": "[[0.0, 0.0], [4.803]]"
     }
    ],
-   "expectedRaw": "0.9475369639754256"
+   "expectedRaw": "0.09382260026119393"
   },
   {
    "inputs": [
     {
      "name": "blocks",
      "type": "double[][]",
-     "rawValue": "[[1.0986122886681098]]"
+     "rawValue": "[[-0.684]]"
     }
    ],
    "expectedRaw": "0.0"
@@ -29,17 +29,27 @@
     {
      "name": "blocks",
      "type": "double[][]",
-     "rawValue": "[[1.0986122886681098, 1.0986122886681098]]"
+     "rawValue": "[[0.0, 3.247]]"
     }
    ],
-   "expectedRaw": "0.6931471805599454"
+   "expectedRaw": "0.1597044327745385"
   },
   {
    "inputs": [
     {
      "name": "blocks",
      "type": "double[][]",
-     "rawValue": "[]"
+     "rawValue": "[[0.0], [-3.404]]"
+    }
+   ],
+   "expectedRaw": "0.1422085616828135"
+  },
+  {
+   "inputs": [
+    {
+     "name": "blocks",
+     "type": "double[][]",
+     "rawValue": "[[-5.164]]"
     }
    ],
    "expectedRaw": "0.0"
@@ -49,20 +59,10 @@
     {
      "name": "blocks",
      "type": "double[][]",
-     "rawValue": "[[1.0, -1.0, 0.0], [-2.0, 0.5], [2.0], [-2.0, 0.5]]"
+     "rawValue": "[[0.399, 5.158, -2.918, 4.579], [5.617, 3.916, -4.087, -1.452], [1.251, 5.848, 2.001, -0.719, -1.442, 4.65], [-5.948, -1.737, -2.455], [4.696, 2.014], [-2.868, -0.999, 3.032, 2.475, -1.101, 4.341]]"
     }
    ],
-   "expectedRaw": "1.498710171591959"
-  },
-  {
-   "inputs": [
-    {
-     "name": "blocks",
-     "type": "double[][]",
-     "rawValue": "[[0.432]]"
-    }
-   ],
-   "expectedRaw": "1.1102230246251565e-16"
+   "expectedRaw": "2.0627500968598955"
   }
  ]
 }

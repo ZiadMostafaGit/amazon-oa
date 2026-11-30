@@ -1,7 +1,7 @@
 {
  "problemId": "google-ad-score-scheduler-with-delay",
- "generatedAt": "2026-11-10T17:22:21",
- "from": "reference solution, verified 2026-11-10T17:21:53",
+ "generatedAt": "2026-11-30T22:35:39",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,7 +9,7 @@
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"GET\", \"GET\"]"
+     "rawValue": "[\"311d\", \"GET\"]"
     }
    ],
    "expectedRaw": "[\"NONE\", \"NONE\"]"
@@ -19,50 +19,50 @@
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"GET\", \"INSERT beta 4 0\", \"GET\", \"GET\", \"INSERT alpha 5 0\", \"GET\"]"
+     "rawValue": "[\"INSERT a 10 2\", \"GET\", \"ae0a\", \"GET\", \"GET\", \"GET\", \"GET\"]"
     }
    ],
-   "expectedRaw": "[\"NONE\", \"beta\", \"NONE\", \"alpha\"]"
+   "expectedRaw": "[\"a\", \"NONE\", \"NONE\", \"a\", \"NONE\", \"NONE\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"INSERT b 5 0\", \"GET\", \"GET\", \"GET\", \"GET\"]"
+     "rawValue": "[\"a\", \"INSERT b 5 0\", \"GET\", \"GET\", \"02\"]"
     }
    ],
-   "expectedRaw": "[\"b\", \"NONE\", \"b\", \"NONE\"]"
+   "expectedRaw": "[\"NONE\", \"b\", \"NONE\", \"b\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"INSERT a 10 2\", \"INSERT b 5 0\", \"GET\", \"GET\", \"INSERT b 5 0\"]"
+     "rawValue": "[\"BbB2bce\", \"aBAc0\", \"da2d\", \"e0Bc\", \"3Ca\", \"33\"]"
     }
    ],
-   "expectedRaw": "[\"a\", \"b\"]"
+   "expectedRaw": "[\"NONE\", \"NONE\", \"NONE\", \"NONE\", \"NONE\", \"NONE\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"INSERT beta 4 0\", \"GET\", \"GET\", \"INSERT alpha 5 0\"]"
+     "rawValue": "[\"INSET alpha 5 0\", \"GET\", \"GET\", \"GET\", \"GET\"]"
     }
    ],
-   "expectedRaw": "[\"beta\", \"NONE\"]"
+   "expectedRaw": "[\"NONE\", \"NONE\", \"NONE\", \"NONE\", \"NONE\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"INSERT beta 4 0\", \"GET\", \"GET\", \"GET\", \"GET\"]"
+     "rawValue": "[\"INSERT alpha 5 0\", \"INSERT beta 4 0\", \"GET\", \"GT\", \"GET\", \"Cde2\", \"GET\"]"
     }
    ],
-   "expectedRaw": "[\"beta\", \"NONE\", \"beta\", \"NONE\"]"
+   "expectedRaw": "[\"alpha\", \"beta\", \"alpha\", \"beta\", \"alpha\"]"
   }
  ]
 }

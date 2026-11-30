@@ -1,8 +1,8 @@
 {
  "problemId": "optiver-count-bounded-share-transactions",
- "generatedAt": "2026-11-06T15:18:36",
- "from": "reference solution, verified 2026-11-06T15:17:56",
- "rejected": 4,
+ "generatedAt": "2026-11-30T22:35:55",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 0,
  "cases": [
   {
    "inputs": [
@@ -19,7 +19,47 @@
     {
      "name": "maxTransactions",
      "type": "int",
+     "rawValue": "4"
+    }
+   ],
+   "expectedRaw": "9"
+  },
+  {
+   "inputs": [
+    {
+     "name": "startShares",
+     "type": "int",
      "rawValue": "0"
+    },
+    {
+     "name": "targetShares",
+     "type": "int",
+     "rawValue": "5"
+    },
+    {
+     "name": "maxTransactions",
+     "type": "int",
+     "rawValue": "1"
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "startShares",
+     "type": "int",
+     "rawValue": "8"
+    },
+    {
+     "name": "targetShares",
+     "type": "int",
+     "rawValue": "10"
+    },
+    {
+     "name": "maxTransactions",
+     "type": "int",
+     "rawValue": "2"
     }
    ],
    "expectedRaw": "1"
@@ -29,7 +69,7 @@
     {
      "name": "startShares",
      "type": "int",
-     "rawValue": "-1"
+     "rawValue": "0"
     },
     {
      "name": "targetShares",
@@ -39,7 +79,7 @@
     {
      "name": "maxTransactions",
      "type": "int",
-     "rawValue": "0"
+     "rawValue": "1"
     }
    ],
    "expectedRaw": "0"
@@ -49,72 +89,12 @@
     {
      "name": "startShares",
      "type": "int",
-     "rawValue": "1"
-    },
-    {
-     "name": "targetShares",
-     "type": "int",
-     "rawValue": "-2"
-    },
-    {
-     "name": "maxTransactions",
-     "type": "int",
-     "rawValue": "0"
-    }
-   ],
-   "expectedRaw": "1"
-  },
-  {
-   "inputs": [
-    {
-     "name": "startShares",
-     "type": "int",
-     "rawValue": "1"
-    },
-    {
-     "name": "targetShares",
-     "type": "int",
-     "rawValue": "1"
-    },
-    {
-     "name": "maxTransactions",
-     "type": "int",
-     "rawValue": "0"
-    }
-   ],
-   "expectedRaw": "1"
-  },
-  {
-   "inputs": [
-    {
-     "name": "startShares",
-     "type": "int",
      "rawValue": "2"
     },
     {
      "name": "targetShares",
      "type": "int",
-     "rawValue": "0"
-    },
-    {
-     "name": "maxTransactions",
-     "type": "int",
-     "rawValue": "2"
-    }
-   ],
-   "expectedRaw": "1"
-  },
-  {
-   "inputs": [
-    {
-     "name": "startShares",
-     "type": "int",
-     "rawValue": "1"
-    },
-    {
-     "name": "targetShares",
-     "type": "int",
-     "rawValue": "-1"
+     "rawValue": "7"
     },
     {
      "name": "maxTransactions",
@@ -123,6 +103,26 @@
     }
    ],
    "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "startShares",
+     "type": "int",
+     "rawValue": "2"
+    },
+    {
+     "name": "targetShares",
+     "type": "int",
+     "rawValue": "0"
+    },
+    {
+     "name": "maxTransactions",
+     "type": "int",
+     "rawValue": "3"
+    }
+   ],
+   "expectedRaw": "1"
   }
  ]
 }

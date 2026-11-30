@@ -1,68 +1,68 @@
 {
  "problemId": "compute-parameter-value",
- "generatedAt": "2026-09-18T23:33:37",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:35",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 1,
  "cases": [
   {
    "inputs": [
     {
      "name": "sources",
      "type": "String[][]",
-     "rawValue": "[[\"P1:b\", \"P1:b\", \"P5:x\", \"P2:q\"], [\"P1:b\", \"P2:q\", \"P5:x\"]]"
+     "rawValue": "[[\"0d1C\"], [\"A\"], [\"d3\"], [\"3:\"], [\"1c02\"]]"
     }
    ],
-   "expectedRaw": "[\"b\", \"x\", \"q\"]"
+   "expectedRaw": "[\"\", \"\", \"\", \"\", \"\"]"
   },
   {
    "inputs": [
     {
      "name": "sources",
      "type": "String[][]",
-     "rawValue": "[[\"P1:b\", \"P2:q\", \"P5:x\"], [\"P1:a\", \"P3:b\", \"P5:x\"], [\"P1:a\", \"P3:b\", \"P5:x\"]]"
+     "rawValue": "[[\"C2\"]]"
     }
    ],
-   "expectedRaw": "[\"a\", \"q\", \"x\", \"b\"]"
+   "expectedRaw": "[\"\"]"
   },
   {
    "inputs": [
     {
      "name": "sources",
      "type": "String[][]",
-     "rawValue": "[[\"P1:b\", \"P2:q\"]]"
+     "rawValue": "[[\"dCe0B:\", \"P3:b\", \"ccB\"], [\"P1:b\", \"P2:q\", \"Cac331\"], [\"b\", \"P3:b\", \"P5:x\"]]"
     }
    ],
-   "expectedRaw": "[\"b\", \"q\"]"
+   "expectedRaw": "[\"\", \"b\", \"\", \"b\", \"q\", \"\", \"\", \"x\"]"
   },
   {
    "inputs": [
     {
      "name": "sources",
      "type": "String[][]",
-     "rawValue": "[[\"P3:b\", \"P1:a\"]]"
+     "rawValue": "[[\":C\", \"e\", \"A\"]]"
     }
    ],
-   "expectedRaw": "[\"b\", \"a\"]"
+   "expectedRaw": "[\"C\", \"\", \"\"]"
   },
   {
    "inputs": [
     {
      "name": "sources",
      "type": "String[][]",
-     "rawValue": "[[\"P1:b\", \"P2:q\", \"P5:x\"], [\"P1:b\", \"P2:q\", \"P5:x\"]]"
+     "rawValue": "[[\"1\", \"A\", \"BB\"]]"
     }
    ],
-   "expectedRaw": "[\"b\", \"q\", \"x\"]"
+   "expectedRaw": "[\"\", \"\", \"\"]"
   },
   {
    "inputs": [
     {
      "name": "sources",
      "type": "String[][]",
-     "rawValue": "[[\"10\", \"0\", \"red\", \"1\", \"0\"]]"
+     "rawValue": "[[\"A0bc\", \"A\", \":Cde\", \"23\"], [\"b33\", \"d::\", \"Be\", \":bCB\"], [\"b0e\", \":C0\", \"eB\", \"B21\"], [\"eB\", \"123Cd\", \"AdAa\", \"3ed\"]]"
     }
    ],
-   "expectedRaw": "[\"\", \"\", \"\", \"\"]"
+   "expectedRaw": "[\"\", \"\", \"C0\", \"\", \"\", \":\", \"\", \"\", \"\", \"\", \"\", \"\", \"\"]"
   }
  ]
 }

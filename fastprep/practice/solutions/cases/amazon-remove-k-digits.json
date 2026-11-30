@@ -1,45 +1,15 @@
 {
  "problemId": "amazon-remove-k-digits",
- "generatedAt": "2026-09-18T23:33:32",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:25",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 1,
  "cases": [
   {
    "inputs": [
     {
      "name": "num",
      "type": "String",
-     "rawValue": "\"14432219\""
-    },
-    {
-     "name": "k",
-     "type": "int",
-     "rawValue": "3"
-    }
-   ],
-   "expectedRaw": "\"12219\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "num",
-     "type": "String",
-     "rawValue": "\"102000\""
-    },
-    {
-     "name": "k",
-     "type": "int",
-     "rawValue": "-2"
-    }
-   ],
-   "expectedRaw": "\"102000\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "num",
-     "type": "String",
-     "rawValue": "\"100\""
+     "rawValue": "\"120032\""
     },
     {
      "name": "k",
@@ -54,45 +24,75 @@
     {
      "name": "num",
      "type": "String",
-     "rawValue": "\"1\""
+     "rawValue": "\"1020\""
     },
     {
      "name": "k",
      "type": "int",
-     "rawValue": "0"
+     "rawValue": "1"
     }
    ],
-   "expectedRaw": "\"1\""
+   "expectedRaw": "\"20\""
   },
   {
    "inputs": [
     {
      "name": "num",
      "type": "String",
-     "rawValue": "\"432219\""
+     "rawValue": "\"303012\""
     },
     {
      "name": "k",
      "type": "int",
-     "rawValue": "-3"
+     "rawValue": "10"
     }
    ],
-   "expectedRaw": "\"432219\""
+   "expectedRaw": "\"0\""
   },
   {
    "inputs": [
     {
      "name": "num",
      "type": "String",
-     "rawValue": "\"dog\""
+     "rawValue": "\"131\""
     },
     {
      "name": "k",
      "type": "int",
-     "rawValue": "-3"
+     "rawValue": "1"
     }
    ],
-   "expectedRaw": "\"dog\""
+   "expectedRaw": "\"11\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "num",
+     "type": "String",
+     "rawValue": "\"1020\""
+    },
+    {
+     "name": "k",
+     "type": "int",
+     "rawValue": "8"
+    }
+   ],
+   "expectedRaw": "\"0\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "num",
+     "type": "String",
+     "rawValue": "\"0200\""
+    },
+    {
+     "name": "k",
+     "type": "int",
+     "rawValue": "7"
+    }
+   ],
+   "expectedRaw": "\"0\""
   }
  ]
 }

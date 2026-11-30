@@ -1,28 +1,28 @@
 {
  "problemId": "microsoft-count-digit-replacements-with-no-equal-adjacent-digits",
- "generatedAt": "2026-11-30T01:14:49",
- "from": "reference solution, verified 2026-11-30T01:14:03",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:51",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 1,
  "cases": [
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"1??3?\""
+     "rawValue": "\"?0?31\""
     }
    ],
-   "expectedRaw": "657"
+   "expectedRaw": "72"
   },
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"1?3\""
+     "rawValue": "\"1?20?0\""
     }
    ],
-   "expectedRaw": "8"
+   "expectedRaw": "72"
   },
   {
    "inputs": [
@@ -39,30 +39,30 @@
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"???\""
+     "rawValue": "\"?\""
     }
    ],
-   "expectedRaw": "810"
+   "expectedRaw": "10"
   },
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"1?3??\""
+     "rawValue": "\"0321?\""
     }
    ],
-   "expectedRaw": "648"
+   "expectedRaw": "9"
   },
   {
    "inputs": [
     {
      "name": "s",
      "type": "String",
-     "rawValue": "\"1?33?\""
+     "rawValue": "\"23120\""
     }
    ],
-   "expectedRaw": "0"
+   "expectedRaw": "1"
   }
  ]
 }

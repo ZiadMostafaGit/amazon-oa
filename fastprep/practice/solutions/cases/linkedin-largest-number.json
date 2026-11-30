@@ -1,68 +1,68 @@
 {
  "problemId": "linkedin-largest-number",
- "generatedAt": "2026-09-18T23:33:48",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 1,
+ "generatedAt": "2026-11-30T22:35:49",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 0,
  "cases": [
   {
    "inputs": [
     {
      "name": "nums",
      "type": "int[]",
-     "rawValue": "[3, 2]"
+     "rawValue": "[3, 6]"
     }
    ],
-   "expectedRaw": "\"32\""
+   "expectedRaw": "\"63\""
   },
   {
    "inputs": [
     {
      "name": "nums",
      "type": "int[]",
-     "rawValue": "[8, 0]"
+     "rawValue": "[3, 30, 34, 5, 1]"
     }
    ],
-   "expectedRaw": "\"80\""
+   "expectedRaw": "\"5343301\""
   },
   {
    "inputs": [
     {
      "name": "nums",
      "type": "int[]",
-     "rawValue": "[2]"
+     "rawValue": "[3, 34, 2]"
     }
    ],
-   "expectedRaw": "\"2\""
+   "expectedRaw": "\"3432\""
   },
   {
    "inputs": [
     {
      "name": "nums",
      "type": "int[]",
-     "rawValue": "[10, 10]"
+     "rawValue": "[10]"
     }
    ],
-   "expectedRaw": "\"1010\""
+   "expectedRaw": "\"10\""
   },
   {
    "inputs": [
     {
      "name": "nums",
      "type": "int[]",
-     "rawValue": "[2, 2]"
+     "rawValue": "[10, 9, 2]"
     }
    ],
-   "expectedRaw": "\"22\""
+   "expectedRaw": "\"9210\""
   },
   {
    "inputs": [
     {
      "name": "nums",
      "type": "int[]",
-     "rawValue": "[3, 11, 5, 34, 30]"
+     "rawValue": "[7, 10]"
     }
    ],
-   "expectedRaw": "\"53433011\""
+   "expectedRaw": "\"710\""
   }
  ]
 }

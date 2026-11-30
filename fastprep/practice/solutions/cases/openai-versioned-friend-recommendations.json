@@ -1,35 +1,20 @@
 {
  "problemId": "openai-versioned-friend-recommendations",
- "generatedAt": "2026-09-18T23:33:53",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:55",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 1,
  "cases": [
   {
    "inputs": [
     {
      "name": "n",
      "type": "int",
-     "rawValue": "6"
+     "rawValue": "2"
     },
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"FOLLOW 0 2\", \"FOLLOW 1 3\", \"FOLLOW 2 3\", \"FOLLOW 2 4\", \"SNAPSHOT\", \"RECOMMEND 0 0 2\"]"
-    }
-   ],
-   "expectedRaw": "[\"0\", \"[3,4]\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "n",
-     "type": "int",
-     "rawValue": "6"
-    },
-    {
-     "name": "operations",
-     "type": "String[]",
-     "rawValue": "[\"FOLLOW 2 4\", \"FOLLOW 0 1\", \"SNAPSHOT\", \"FOLLOW 1 3\", \"FOLLOW 0 2\"]"
+     "rawValue": "[\"FOLLOW 0 2\", \"FOLLOW 1 3\", \"FOLLOW 2 3\", \"FOLLOW 2 4\", \"SNAPSHOT\", \"B0\"]"
     }
    ],
    "expectedRaw": "[\"0\"]"
@@ -39,27 +24,12 @@
     {
      "name": "n",
      "type": "int",
-     "rawValue": "5"
+     "rawValue": "1"
     },
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"SNAPSHOT\", \"FOLLOW 1 3\", \"RECOMMEND 0 1 3\", \"FOLLOW 0 2\", \"FOLLOW 0 1\", \"RECOMMEND 0 0 3\", \"FOLLOW 1 3\", \"SNAPSHOT\", \"FOLLOW 0 2\", \"FOLLOW 1 2\"]"
-    }
-   ],
-   "expectedRaw": "[\"0\", \"[]\", \"[]\", \"1\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "n",
-     "type": "int",
-     "rawValue": "-2"
-    },
-    {
-     "name": "operations",
-     "type": "String[]",
-     "rawValue": "[\"b\", \"0\"]"
+     "rawValue": "[\"BC1A\"]"
     }
    ],
    "expectedRaw": "[]"
@@ -69,30 +39,60 @@
     {
      "name": "n",
      "type": "int",
-     "rawValue": "6"
+     "rawValue": "4"
     },
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"FOLLOW 2 4\", \"FOLLOW 1 3\", \"FOLLOW 0 2\", \"RECOMMEND 0 0 5\"]"
+     "rawValue": "[\"FOLLOW 0 1\", \"FOLLOW 0 2\", \"FOLLOW 1 3\", \"FOLLOW 2 4\", \"RECOMMEND 0 0 2\"]"
     }
    ],
-   "expectedRaw": "[\"[4]\"]"
+   "expectedRaw": "[\"[3,4]\"]"
   },
   {
    "inputs": [
     {
      "name": "n",
      "type": "int",
-     "rawValue": "0"
+     "rawValue": "3"
     },
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"FOLLOW 0 2\", \"FOLLOW 1 3\", \"FOLLOW 2 4\", \"SNAPSHOT\", \"RECOMMEND 0 0 2\"]"
+     "rawValue": "[\"B\", \"1A\", \"CB\"]"
     }
    ],
-   "expectedRaw": "[\"0\", \"[4]\"]"
+   "expectedRaw": "[]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "n",
+     "type": "int",
+     "rawValue": "3"
+    },
+    {
+     "name": "operations",
+     "type": "String[]",
+     "rawValue": "[\"SNAPSHOT\", \"FOLLOW 2 4\", \"FOLLOW 0 1\", \"FOLLOW 2 3\", \"FOLLOW 1 3\", \"FOLLOW 2 4\", \"RECOMMEND 0 0 2\"]"
+    }
+   ],
+   "expectedRaw": "[\"0\", \"[]\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "n",
+     "type": "int",
+     "rawValue": "3"
+    },
+    {
+     "name": "operations",
+     "type": "String[]",
+     "rawValue": "[\"FOLLOW 0 1\", \"FOLLOW 1 3\", \"FOLLOW 2 4\", \"3C\", \"RECOMMEND 0 0 5\"]"
+    }
+   ],
+   "expectedRaw": "[\"[3]\"]"
   }
  ]
 }

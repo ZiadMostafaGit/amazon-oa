@@ -1,15 +1,15 @@
 {
  "problemId": "amazon-lexicographically-maximum-final-sequence",
- "generatedAt": "2026-11-10T15:26:05",
- "from": "reference solution, verified 2026-11-10T15:25:39",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:22",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 2,
  "cases": [
   {
    "inputs": [
     {
      "name": "shipmentData",
      "type": "String",
-     "rawValue": "\"00011\""
+     "rawValue": "\"03131\""
     }
    ],
    "expectedRaw": "\"00101\""
@@ -19,7 +19,27 @@
     {
      "name": "shipmentData",
      "type": "String",
-     "rawValue": "\"001\""
+     "rawValue": "\"20\""
+    }
+   ],
+   "expectedRaw": "\"00\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "shipmentData",
+     "type": "String",
+     "rawValue": "\"303012\""
+    }
+   ],
+   "expectedRaw": "\"000001\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "shipmentData",
+     "type": "String",
+     "rawValue": "\"312\""
     }
    ],
    "expectedRaw": "\"001\""
@@ -29,40 +49,20 @@
     {
      "name": "shipmentData",
      "type": "String",
-     "rawValue": "\"1\""
+     "rawValue": "\"13\""
     }
    ],
-   "expectedRaw": "\"1\""
+   "expectedRaw": "\"01\""
   },
   {
    "inputs": [
     {
      "name": "shipmentData",
      "type": "String",
-     "rawValue": "\"101000\""
+     "rawValue": "\"23\""
     }
    ],
-   "expectedRaw": "\"000101\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "shipmentData",
-     "type": "String",
-     "rawValue": "\"00111\""
-    }
-   ],
-   "expectedRaw": "\"10101\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "shipmentData",
-     "type": "String",
-     "rawValue": "\"dog\""
-    }
-   ],
-   "expectedRaw": "\"000\""
+   "expectedRaw": "\"00\""
   }
  ]
 }

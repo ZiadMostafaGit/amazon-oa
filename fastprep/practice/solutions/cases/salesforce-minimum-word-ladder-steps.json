@@ -1,8 +1,8 @@
 {
  "problemId": "salesforce-minimum-word-ladder-steps",
- "generatedAt": "2026-09-18T23:33:56",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:59",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 1,
  "cases": [
   {
    "inputs": [
@@ -14,32 +14,52 @@
     {
      "name": "endWord",
      "type": "String",
-     "rawValue": "\"dog\""
+     "rawValue": "\"db\""
     },
     {
      "name": "wordList",
      "type": "String[]",
-     "rawValue": "[\"dot\", \"dog\", \"lot\", \"log\", \"cog\"]"
+     "rawValue": "[\"dot\", \"dog\", \"e\", \"log\", \"e\"]"
     }
    ],
-   "expectedRaw": "3"
+   "expectedRaw": "0"
   },
   {
    "inputs": [
     {
      "name": "beginWord",
      "type": "String",
-     "rawValue": "\"hot\""
+     "rawValue": "\"hit\""
     },
     {
      "name": "endWord",
      "type": "String",
-     "rawValue": "\"log\""
+     "rawValue": "\"dacbb\""
     },
     {
      "name": "wordList",
      "type": "String[]",
-     "rawValue": "[\"dog\", \"dot\", \"lot\", \"lot\", \"dog\"]"
+     "rawValue": "[\"hot\", \"dog\", \"lot\", \"cog\"]"
+    }
+   ],
+   "expectedRaw": "0"
+  },
+  {
+   "inputs": [
+    {
+     "name": "beginWord",
+     "type": "String",
+     "rawValue": "\"bdcedb\""
+    },
+    {
+     "name": "endWord",
+     "type": "String",
+     "rawValue": "\"b\""
+    },
+    {
+     "name": "wordList",
+     "type": "String[]",
+     "rawValue": "[\"ce\", \"dot\", \"dog\", \"lot\", \"log\", \"cog\", \"lot\"]"
     }
    ],
    "expectedRaw": "0"
@@ -54,7 +74,7 @@
     {
      "name": "endWord",
      "type": "String",
-     "rawValue": "\"came\""
+     "rawValue": "\"acb\""
     },
     {
      "name": "wordList",
@@ -62,24 +82,24 @@
      "rawValue": "[\"came\"]"
     }
    ],
-   "expectedRaw": "1"
+   "expectedRaw": "0"
   },
   {
    "inputs": [
     {
      "name": "beginWord",
      "type": "String",
-     "rawValue": "\"cog\""
+     "rawValue": "\"same\""
     },
     {
      "name": "endWord",
      "type": "String",
-     "rawValue": "\"dot\""
+     "rawValue": "\"bcbc\""
     },
     {
      "name": "wordList",
      "type": "String[]",
-     "rawValue": "[\"hot\", \"hot\", \"dog\", \"lot\", \"log\", \"hot\"]"
+     "rawValue": "[\"same\", \"came\", \"came\", \"came\"]"
     }
    ],
    "expectedRaw": "0"
@@ -89,40 +109,20 @@
     {
      "name": "beginWord",
      "type": "String",
-     "rawValue": "\"dot\""
+     "rawValue": "\"bbd\""
     },
     {
      "name": "endWord",
      "type": "String",
-     "rawValue": "\"dog\""
+     "rawValue": "\"dad\""
     },
     {
      "name": "wordList",
      "type": "String[]",
-     "rawValue": "[\"hot\", \"dot\", \"dog\", \"lot\", \"log\", \"dog\"]"
+     "rawValue": "[\"aec\", \"deb\", \"dcd\", \"bcdee\"]"
     }
    ],
-   "expectedRaw": "2"
-  },
-  {
-   "inputs": [
-    {
-     "name": "beginWord",
-     "type": "String",
-     "rawValue": "\"hot\""
-    },
-    {
-     "name": "endWord",
-     "type": "String",
-     "rawValue": "\"dog\""
-    },
-    {
-     "name": "wordList",
-     "type": "String[]",
-     "rawValue": "[\"dot\", \"dog\", \"lot\", \"dot\", \"log\", \"cog\"]"
-    }
-   ],
-   "expectedRaw": "3"
+   "expectedRaw": "0"
   }
  ]
 }

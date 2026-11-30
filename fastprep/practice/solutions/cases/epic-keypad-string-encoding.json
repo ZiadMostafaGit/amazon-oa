@@ -1,7 +1,7 @@
 {
  "problemId": "epic-keypad-string-encoding",
- "generatedAt": "2026-09-18T23:33:39",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:38",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,10 +9,40 @@
     {
      "name": "text",
      "type": "String",
-     "rawValue": "\"AAB\""
+     "rawValue": "\"CCCAC\""
     }
    ],
-   "expectedRaw": "\"2#2#22\""
+   "expectedRaw": "\"222#222#222#2#222\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "text",
+     "type": "String",
+     "rawValue": "\"ACBAB\""
+    }
+   ],
+   "expectedRaw": "\"2#222#22#2#22\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "text",
+     "type": "String",
+     "rawValue": "\"ACBCAC\""
+    }
+   ],
+   "expectedRaw": "\"2#222#22#222#2#222\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "text",
+     "type": "String",
+     "rawValue": "\"CCCACB\""
+    }
+   ],
+   "expectedRaw": "\"222#222#222#2#222#22\""
   },
   {
    "inputs": [
@@ -29,40 +59,10 @@
     {
      "name": "text",
      "type": "String",
-     "rawValue": "\"1\""
+     "rawValue": "\"BA\""
     }
    ],
-   "expectedRaw": "\"\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "text",
-     "type": "String",
-     "rawValue": "\"HEY EPPIC\""
-    }
-   ],
-   "expectedRaw": "\"4433999337#7444222\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "text",
-     "type": "String",
-     "rawValue": "\"ABB\""
-    }
-   ],
-   "expectedRaw": "\"2#22#22\""
-  },
-  {
-   "inputs": [
-    {
-     "name": "text",
-     "type": "String",
-     "rawValue": "\"dog\""
-    }
-   ],
-   "expectedRaw": "\"36664\""
+   "expectedRaw": "\"22#2\""
   }
  ]
 }

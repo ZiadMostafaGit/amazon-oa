@@ -1,7 +1,7 @@
 {
  "problemId": "aristanetworks-generate-matrix-b",
- "generatedAt": "2026-09-18T23:33:33",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:27",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 1,
  "cases": [
   {
@@ -9,10 +9,40 @@
     {
      "name": "A",
      "type": "int[][]",
-     "rawValue": "[[], [3, 5, -4, 2, 0]]"
+     "rawValue": "[[8], [6], [7], [1], [5]]"
     }
    ],
-   "expectedRaw": "[[], [3, 5, -4, 2, 0]]"
+   "expectedRaw": "[[8], [14], [21], [22], [27]]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "A",
+     "type": "int[][]",
+     "rawValue": "[[6, 2, 3], [12, 5, 6], [1, 2, 3]]"
+    }
+   ],
+   "expectedRaw": "[[6, 8, 11], [18, 25, 34], [19, 28, 40]]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "A",
+     "type": "int[][]",
+     "rawValue": "[[10, 3, 9, 11], [3, 1, 2, 1], [3, 8, 11, 7], [2, 7, 11, 2], [3, 5, 10, 1], [7, 6, 3, 9], [7, 4, 1, 11]]"
+    }
+   ],
+   "expectedRaw": "[[10, 13, 22, 33], [13, 17, 28, 40], [16, 28, 50, 69], [18, 37, 70, 91], [21, 45, 88, 110], [28, 58, 104, 135], [35, 69, 116, 158]]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "A",
+     "type": "int[][]",
+     "rawValue": "[[7, 3, 6], [8, 1, 3]]"
+    }
+   ],
+   "expectedRaw": "[[7, 10, 16], [15, 19, 28]]"
   },
   {
    "inputs": [
@@ -29,40 +59,10 @@
     {
      "name": "A",
      "type": "int[][]",
-     "rawValue": "[[5]]"
+     "rawValue": "[[1, 7, 3], [4, 5, 6]]"
     }
    ],
-   "expectedRaw": "[[5]]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "A",
-     "type": "int[][]",
-     "rawValue": "[[1, 2, 3], [1, 2, 3]]"
-    }
-   ],
-   "expectedRaw": "[[1, 3, 6], [2, 6, 12]]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "A",
-     "type": "int[][]",
-     "rawValue": "[[1, 2, 3]]"
-    }
-   ],
-   "expectedRaw": "[[1, 3, 6]]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "A",
-     "type": "int[][]",
-     "rawValue": "[[-2, -5, -1, -4, 4, -5]]"
-    }
-   ],
-   "expectedRaw": "[[-2, -7, -8, -12, -8, -13]]"
+   "expectedRaw": "[[1, 8, 11], [5, 17, 26]]"
   }
  ]
 }

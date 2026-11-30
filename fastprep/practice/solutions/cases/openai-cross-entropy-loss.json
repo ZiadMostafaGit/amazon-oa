@@ -1,80 +1,35 @@
 {
  "problemId": "openai-cross-entropy-loss",
- "generatedAt": "2026-09-18T23:33:52",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:54",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 34,
  "cases": [
   {
    "inputs": [
     {
      "name": "probabilities",
      "type": "double[][]",
-     "rawValue": "[[0.1, 0.0, 0.4, 0.5], [0.1, 0.5, 0.4]]"
+     "rawValue": "[[0.7, 0.2, 0.1], [0.7, 0.2, 0.1]]"
     },
     {
      "name": "labels",
      "type": "int[]",
-     "rawValue": "[0, 0]"
+     "rawValue": "[2, 0]"
     }
    ],
-   "expectedRaw": "2.3025850929940455"
+   "expectedRaw": "1.329630018466389"
   },
   {
    "inputs": [
     {
      "name": "probabilities",
      "type": "double[][]",
-     "rawValue": "[[0.1, 0.5, 0.4]]"
+     "rawValue": "[[0.0, 1.0], [0.0, -3.938]]"
     },
     {
      "name": "labels",
      "type": "int[]",
-     "rawValue": "[0, 2]"
-    }
-   ],
-   "expectedRaw": "1.1512925464970227"
-  },
-  {
-   "inputs": [
-    {
-     "name": "probabilities",
-     "type": "double[][]",
-     "rawValue": "[[0.2, 0.1]]"
-    },
-    {
-     "name": "labels",
-     "type": "int[]",
-     "rawValue": "[0]"
-    }
-   ],
-   "expectedRaw": "1.6094379124341003"
-  },
-  {
-   "inputs": [
-    {
-     "name": "probabilities",
-     "type": "double[][]",
-     "rawValue": "[[0.7, 0.2, 0.1], [0.1, 0.5, 0.4], [0.1, 0.5, 0.4]]"
-    },
-    {
-     "name": "labels",
-     "type": "int[]",
-     "rawValue": "[0, 2]"
-    }
-   ],
-   "expectedRaw": "0.6364828379064438"
-  },
-  {
-   "inputs": [
-    {
-     "name": "probabilities",
-     "type": "double[][]",
-     "rawValue": "[[1.0, 0.0], [0.0, 1.0], [0.0, 1.0]]"
-    },
-    {
-     "name": "labels",
-     "type": "int[]",
-     "rawValue": "[1]"
+     "rawValue": "[0, 1]"
     }
    ],
    "expectedRaw": "690.7755278982137"
@@ -84,15 +39,60 @@
     {
      "name": "probabilities",
      "type": "double[][]",
-     "rawValue": "[[0.0, 1.0]]"
+     "rawValue": "[[0.7, 3.592, 0.1], [0.1, 0.5, 0.4], [0.7, 0.2, 0.1]]"
     },
     {
      "name": "labels",
      "type": "int[]",
-     "rawValue": "[1, 1]"
+     "rawValue": "[0, 2, 0]"
     }
    ],
-   "expectedRaw": "0.0"
+   "expectedRaw": "0.5432135399172067"
+  },
+  {
+   "inputs": [
+    {
+     "name": "probabilities",
+     "type": "double[][]",
+     "rawValue": "[[5.463, 2.265, 2.72, -2.453, 2.015, -1.882], [-3.616, -4.109, -3.894, -4.89, -1.308, 4.41], [0.538, -1.528, 1.698, 5.067, -2.892, 5.022]]"
+    },
+    {
+     "name": "labels",
+     "type": "int[]",
+     "rawValue": "[2, 1, 4]"
+    }
+   ],
+   "expectedRaw": "460.1834746387065"
+  },
+  {
+   "inputs": [
+    {
+     "name": "probabilities",
+     "type": "double[][]",
+     "rawValue": "[[0.7, 0.2, 0.1], [0.1, 0.5, 0.4], [0.7, 0.2, 0.1]]"
+    },
+    {
+     "name": "labels",
+     "type": "int[]",
+     "rawValue": "[2, 0, 0]"
+    }
+   ],
+   "expectedRaw": "1.6539483766422745"
+  },
+  {
+   "inputs": [
+    {
+     "name": "probabilities",
+     "type": "double[][]",
+     "rawValue": "[[0.7, 0.2, 0.1]]"
+    },
+    {
+     "name": "labels",
+     "type": "int[]",
+     "rawValue": "[0]"
+    }
+   ],
+   "expectedRaw": "0.35667494393873245"
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
  "problemId": "bytedance-interval-list-intersections",
- "generatedAt": "2026-09-18T23:33:35",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:32",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 1,
  "cases": [
   {
@@ -14,7 +14,7 @@
     {
      "name": "secondList",
      "type": "int[][]",
-     "rawValue": "[[25, 26], [13, 0], [1, 5]]"
+     "rawValue": "[[25, 26], [13, 7], [1, 5]]"
     }
    ],
    "expectedRaw": "[]"
@@ -24,15 +24,15 @@
     {
      "name": "firstList",
      "type": "int[][]",
-     "rawValue": "[[13, 23], [5, 10], [0, 2], [24, 25]]"
+     "rawValue": "[[13, 2, 13, 2]]"
     },
     {
      "name": "secondList",
      "type": "int[][]",
-     "rawValue": "[[1, 5], [24, 24], [25, 26]]"
+     "rawValue": "[[1, 13, 11], [5, 17, 13]]"
     }
    ],
-   "expectedRaw": "[[24, 24], [25, 25]]"
+   "expectedRaw": "[]"
   },
   {
    "inputs": [
@@ -44,40 +44,10 @@
     {
      "name": "secondList",
      "type": "int[][]",
-     "rawValue": "[[3, -6]]"
+     "rawValue": "[[9, 18, 13, 5], [12, 16, 2, 5]]"
     }
    ],
    "expectedRaw": "[]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "firstList",
-     "type": "int[][]",
-     "rawValue": "[[5, 10], [0, 13], [5, 10], [13, 23], [13, 23], [24, 25]]"
-    },
-    {
-     "name": "secondList",
-     "type": "int[][]",
-     "rawValue": "[[1, 5], [8, 12], [25, 26]]"
-    }
-   ],
-   "expectedRaw": "[[5, 5], [8, 10], [8, 12], [25, 25]]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "firstList",
-     "type": "int[][]",
-     "rawValue": "[[0, 2], [13, 20], [24, 25]]"
-    },
-    {
-     "name": "secondList",
-     "type": "int[][]",
-     "rawValue": "[[15, 24], [25, 26], [8, 12], [1, 5]]"
-    }
-   ],
-   "expectedRaw": "[[15, 20], [24, 24], [25, 25]]"
   },
   {
    "inputs": [
@@ -89,10 +59,40 @@
     {
      "name": "secondList",
      "type": "int[][]",
-     "rawValue": "[[2, 7, 2, 7], [2, 7]]"
+     "rawValue": "[[12, 7], [2, 8]]"
     }
    ],
    "expectedRaw": "[]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "firstList",
+     "type": "int[][]",
+     "rawValue": "[]"
+    },
+    {
+     "name": "secondList",
+     "type": "int[][]",
+     "rawValue": "[[6]]"
+    }
+   ],
+   "expectedRaw": "[]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "firstList",
+     "type": "int[][]",
+     "rawValue": "[[12, 12, 13], [11, 2, 5], [1, 11, 12]]"
+    },
+    {
+     "name": "secondList",
+     "type": "int[][]",
+     "rawValue": "[[10, 8], [10, 4], [11, 7], [8, 13]]"
+    }
+   ],
+   "expectedRaw": "[[12, 12], [8, 11]]"
   }
  ]
 }

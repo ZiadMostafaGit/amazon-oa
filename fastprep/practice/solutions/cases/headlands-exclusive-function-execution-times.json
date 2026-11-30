@@ -1,9 +1,24 @@
 {
  "problemId": "headlands-exclusive-function-execution-times",
- "generatedAt": "2026-11-06T16:49:24",
- "from": "reference solution, verified 2026-11-06T16:48:47",
- "rejected": 24,
+ "generatedAt": "2026-11-30T22:35:43",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 31,
  "cases": [
+  {
+   "inputs": [
+    {
+     "name": "n",
+     "type": "int",
+     "rawValue": "3"
+    },
+    {
+     "name": "logs",
+     "type": "String[]",
+     "rawValue": "[\"0:start:0\", \"2:start:4\", \"2:end:5\", \"0:start:0\", \"1:end:10\", \"1:end:10\"]"
+    }
+   ],
+   "expectedRaw": "[9, 0, 2]"
+  },
   {
    "inputs": [
     {
@@ -29,55 +44,40 @@
     {
      "name": "logs",
      "type": "String[]",
-     "rawValue": "[\"1:start:3\", \"1:start:3\", \"2:end:12\"]"
+     "rawValue": "[\"0:start:0\", \"0:start:0\", \"2:end:5\", \"1:start:7\", \"1:end:10\", \"0:end:11\"]"
     }
    ],
-   "expectedRaw": "[0, 10, 0]"
+   "expectedRaw": "[8, 4, 0]"
   },
   {
    "inputs": [
     {
      "name": "n",
      "type": "int",
-     "rawValue": "-2"
+     "rawValue": "1"
     },
     {
      "name": "logs",
      "type": "String[]",
-     "rawValue": "[]"
+     "rawValue": "[\"0:start:0\", \"0:start:0\", \"0:start:2\", \"0:end:3\", \"0:end:5\", \"0:end:3\"]"
     }
    ],
-   "expectedRaw": "[]"
+   "expectedRaw": "[4]"
   },
   {
    "inputs": [
     {
      "name": "n",
      "type": "int",
-     "rawValue": "4"
+     "rawValue": "2"
     },
     {
      "name": "logs",
      "type": "String[]",
-     "rawValue": "[\"1:start:3\", \"2:start:10\", \"2:start:10\", \"2:end:12\"]"
+     "rawValue": "[\"0:start:0\", \"0:start:2\", \"0:end:5\"]"
     }
    ],
-   "expectedRaw": "[0, 7, 3, 0]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "n",
-     "type": "int",
-     "rawValue": "3"
-    },
-    {
-     "name": "logs",
-     "type": "String[]",
-     "rawValue": "[\"1:start:3\", \"2:end:12\", \"2:start:10\", \"2:start:10\", \"2:end:12\", \"2:end:12\"]"
-    }
-   ],
-   "expectedRaw": "[0, 10, 3]"
+   "expectedRaw": "[6, 0]"
   },
   {
    "inputs": [
@@ -89,10 +89,10 @@
     {
      "name": "logs",
      "type": "String[]",
-     "rawValue": "[\"2:start:10\", \"1:start:3\", \"1:start:3\", \"2:start:10\", \"2:end:12\"]"
+     "rawValue": "[\"1:start:3\", \"1:start:3\", \"1:start:3\", \"2:start:10\", \"2:end:12\"]"
     }
    ],
-   "expectedRaw": "[0, 7, -4, 0, 0]"
+   "expectedRaw": "[0, 7, 3, 0, 0]"
   }
  ]
 }

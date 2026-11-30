@@ -1,0 +1,68 @@
+{
+ "problemId": "concentric-ai-rearrange-linked-list",
+ "generatedAt": "2026-11-30T22:35:35",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 0,
+ "cases": [
+  {
+   "inputs": [
+    {
+     "name": "head",
+     "type": "ListNode",
+     "rawValue": "[]"
+    }
+   ],
+   "expectedRaw": "null"
+  },
+  {
+   "inputs": [
+    {
+     "name": "head",
+     "type": "ListNode",
+     "rawValue": "[3, 4, 8, 10]"
+    }
+   ],
+   "expectedRaw": "[3, 10, 4, 8]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "head",
+     "type": "ListNode",
+     "rawValue": "[3, 8]"
+    }
+   ],
+   "expectedRaw": "[3, 8]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "head",
+     "type": "ListNode",
+     "rawValue": "[2, 5, 10]"
+    }
+   ],
+   "expectedRaw": "[2, 10, 5]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "head",
+     "type": "ListNode",
+     "rawValue": "[4, 7]"
+    }
+   ],
+   "expectedRaw": "[4, 7]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "head",
+     "type": "ListNode",
+     "rawValue": "[2, 2]"
+    }
+   ],
+   "expectedRaw": "[2, 2]"
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "problemId": "microsoft-employee-hierarchy-cycle-and-depth",
+ "generatedAt": "2026-11-30T22:35:51",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 7,
+ "cases": [
+  {
+   "inputs": [
+    {
+     "name": "manager",
+     "type": "int[]",
+     "rawValue": "[0, -1, 0, 1]"
+    }
+   ],
+   "expectedRaw": "[1, -1]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "manager",
+     "type": "int[]",
+     "rawValue": "[1, 0, -1, 0]"
+    }
+   ],
+   "expectedRaw": "[1, -1]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "manager",
+     "type": "int[]",
+     "rawValue": "[-1, 2, 0, 0, 1, 3]"
+    }
+   ],
+   "expectedRaw": "[0, 3]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "manager",
+     "type": "int[]",
+     "rawValue": "[-1, 0, 0, 1, 1, 1, 6, 1]"
+    }
+   ],
+   "expectedRaw": "[1, -1]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "manager",
+     "type": "int[]",
+     "rawValue": "[-1, -1]"
+    }
+   ],
+   "expectedRaw": "[1, -1]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "manager",
+     "type": "int[]",
+     "rawValue": "[-1, 1]"
+    }
+   ],
+   "expectedRaw": "[1, -1]"
+  }
+ ]
+}

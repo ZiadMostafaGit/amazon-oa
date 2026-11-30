@@ -1,7 +1,7 @@
 {
  "problemId": "amazon-prefix-search-collection",
- "generatedAt": "2026-09-18T23:33:32",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:24",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,47 +9,17 @@
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"INSERT moneypot\", \"INSERT monitor\", \"INSERT mousepad\", \"SEARCH mou\"]"
+     "rawValue": "[\"INSERT moneypot\", \"dABd\", \"INSERT mousepad\", \"SEARCH mou\"]"
     }
    ],
-   "expectedRaw": "[[\"mousepad\"]]"
+   "expectedRaw": "[[\"moneypot\"], [\"mousepad\"]]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"INSERT mobile\", \"INSERT mouse\", \"INSERT mousepad\", \"SEARCH mo\", \"SEARCH mou\", \"INSERT monitor\", \"SEARCH mo\", \"INSERT moneypot\"]"
-    }
-   ],
-   "expectedRaw": "[[\"mobile\", \"mouse\", \"mousepad\"], [\"mouse\", \"mousepad\"], [\"mobile\", \"monitor\", \"mouse\"]]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "operations",
-     "type": "String[]",
-     "rawValue": "[\"INSERT mouse\", \"INSERT moneypot\", \"INSERT monitor\", \"INSERT mouse\", \"INSERT mousepad\", \"INSERT mouse\", \"SEARCH mo\", \"SEARCH mou\"]"
-    }
-   ],
-   "expectedRaw": "[[\"moneypot\", \"monitor\", \"mouse\"], [\"mouse\", \"mousepad\"]]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "operations",
-     "type": "String[]",
-     "rawValue": "[\"INSERT mouse\", \"INSERT mobile\", \"INSERT moneypot\", \"INSERT mousepad\", \"SEARCH mou\"]"
-    }
-   ],
-   "expectedRaw": "[[\"mouse\", \"mousepad\"]]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "operations",
-     "type": "String[]",
-     "rawValue": "[\"SEARCH mo\", \"SEARCH mou\", \"INSERT mouse\", \"INSERT mousepad\", \"INSERT monitor\", \"INSERT moneypot\"]"
+     "rawValue": "[\"AbbCA\", \"aeaB\"]"
     }
    ],
    "expectedRaw": "[[], []]"
@@ -59,10 +29,40 @@
     {
      "name": "operations",
      "type": "String[]",
-     "rawValue": "[\"SEARCH mou\", \"INSERT mobile\", \"INSERT moneypot\", \"INSERT monitor\", \"INSERT mousepad\", \"SEARCH mo\", \"SEARCH mou\"]"
+     "rawValue": "[\"C\", \"dCaAc\", \"cC\", \"ccaba\", \"CB\"]"
     }
    ],
-   "expectedRaw": "[[], [\"mobile\", \"moneypot\", \"monitor\"], [\"mousepad\"]]"
+   "expectedRaw": "[[], [], [], [], []]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[]",
+     "rawValue": "[\"bceaBA\", \"Bd\", \"adCeBcA\", \"CaccBb\"]"
+    }
+   ],
+   "expectedRaw": "[[], [], [], []]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[]",
+     "rawValue": "[\"cc\"]"
+    }
+   ],
+   "expectedRaw": "[[]]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[]",
+     "rawValue": "[\"aAdBB\", \"INSERT mobile\", \"INSERT moneypot\", \"INSERT monitor\", \"SEARCH mo\", \"SEARCH mou\"]"
+    }
+   ],
+   "expectedRaw": "[[], [\"mobile\", \"moneypot\", \"monitor\"], []]"
   }
  ]
 }

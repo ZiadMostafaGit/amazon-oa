@@ -1,8 +1,8 @@
 {
  "problemId": "meta-minimum-time-target-courses",
- "generatedAt": "2026-09-18T23:33:49",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 1,
+ "generatedAt": "2026-11-30T22:35:50",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 52,
  "cases": [
   {
    "inputs": [
@@ -19,47 +19,27 @@
     {
      "name": "targets",
      "type": "int[]",
-     "rawValue": "[2]"
+     "rawValue": "[1, 1]"
     }
    ],
-   "expectedRaw": "2"
+   "expectedRaw": "1"
   },
   {
    "inputs": [
     {
      "name": "durations",
      "type": "int[]",
-     "rawValue": "[2, 5]"
+     "rawValue": "[3, 5, 2]"
     },
     {
      "name": "prerequisites",
      "type": "int[][]",
-     "rawValue": "[]"
+     "rawValue": "[[2, 0], [2, 0], [2, 1]]"
     },
     {
      "name": "targets",
      "type": "int[]",
-     "rawValue": "[0, 1]"
-    }
-   ],
-   "expectedRaw": "5"
-  },
-  {
-   "inputs": [
-    {
-     "name": "durations",
-     "type": "int[]",
-     "rawValue": "[2, 4, 3, 2, 7]"
-    },
-    {
-     "name": "prerequisites",
-     "type": "int[][]",
-     "rawValue": "[[0, 0], [2, 0]]"
-    },
-    {
-     "name": "targets",
-     "type": "int[]",
-     "rawValue": "[1, -1]"
+     "rawValue": "[2, 2]"
     }
    ],
    "expectedRaw": "7"
@@ -69,47 +49,67 @@
     {
      "name": "durations",
      "type": "int[]",
-     "rawValue": "[3, 5, 5]"
+     "rawValue": "[5, 2, 11]"
     },
     {
      "name": "prerequisites",
      "type": "int[][]",
-     "rawValue": "[[2, 1]]"
+     "rawValue": "[[2, 0]]"
     },
     {
      "name": "targets",
      "type": "int[]",
-     "rawValue": "[0]"
+     "rawValue": "[2, 2]"
     }
    ],
-   "expectedRaw": "3"
+   "expectedRaw": "16"
   },
   {
    "inputs": [
     {
      "name": "durations",
      "type": "int[]",
-     "rawValue": "[2, 4, -7, 3, 0]"
+     "rawValue": "[2, 4, 3, 7]"
     },
     {
      "name": "prerequisites",
      "type": "int[][]",
-     "rawValue": "[[1, 0]]"
+     "rawValue": "[[2, 0]]"
     },
     {
      "name": "targets",
      "type": "int[]",
-     "rawValue": "[0, 2]"
+     "rawValue": "[2, 2, 2]"
     }
    ],
-   "expectedRaw": "2"
+   "expectedRaw": "5"
   },
   {
    "inputs": [
     {
      "name": "durations",
      "type": "int[]",
-     "rawValue": "[5, 1, 2, 2]"
+     "rawValue": "[1, 2, 5]"
+    },
+    {
+     "name": "prerequisites",
+     "type": "int[][]",
+     "rawValue": "[[2, 1], [2, 0], [2, 1]]"
+    },
+    {
+     "name": "targets",
+     "type": "int[]",
+     "rawValue": "[2]"
+    }
+   ],
+   "expectedRaw": "7"
+  },
+  {
+   "inputs": [
+    {
+     "name": "durations",
+     "type": "int[]",
+     "rawValue": "[5, 1, 2]"
     },
     {
      "name": "prerequisites",
@@ -119,7 +119,7 @@
     {
      "name": "targets",
      "type": "int[]",
-     "rawValue": "[2]"
+     "rawValue": "[2, 1, 2]"
     }
    ],
    "expectedRaw": "2"

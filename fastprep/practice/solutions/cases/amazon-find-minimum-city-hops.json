@@ -1,20 +1,20 @@
 {
  "problemId": "amazon-find-minimum-city-hops",
- "generatedAt": "2026-09-18T23:33:29",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 0,
+ "generatedAt": "2026-11-30T22:35:21",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 1,
  "cases": [
   {
    "inputs": [
     {
      "name": "cities",
      "type": "String[]",
-     "rawValue": "[\"acd\"]"
+     "rawValue": "[\"cdac\"]"
     },
     {
      "name": "startCity",
      "type": "String",
-     "rawValue": "\"abc\""
+     "rawValue": "\"bbdbec\""
     },
     {
      "name": "endCity",
@@ -29,77 +29,37 @@
     {
      "name": "cities",
      "type": "String[]",
-     "rawValue": "[\"abc\", \"abd\", \"xyz\", \"abd\"]"
+     "rawValue": "[\"aaa\", \"aab\", \"abb\", \"bbb\", \"aaa\"]"
     },
     {
      "name": "startCity",
      "type": "String",
-     "rawValue": "\"abd\""
+     "rawValue": "\"bbb\""
     },
     {
      "name": "endCity",
      "type": "String",
-     "rawValue": "\"abc\""
+     "rawValue": "\"aab\""
     }
    ],
-   "expectedRaw": "1"
+   "expectedRaw": "2"
   },
   {
    "inputs": [
     {
      "name": "cities",
      "type": "String[]",
-     "rawValue": "[\"blue\", \"1\", \"ab\", \"cat\"]"
+     "rawValue": "[\"aab\", \"abb\"]"
     },
     {
      "name": "startCity",
      "type": "String",
-     "rawValue": "\"x\""
+     "rawValue": "\"bbb\""
     },
     {
      "name": "endCity",
      "type": "String",
-     "rawValue": "\"yz\""
-    }
-   ],
-   "expectedRaw": "-1"
-  },
-  {
-   "inputs": [
-    {
-     "name": "cities",
-     "type": "String[]",
-     "rawValue": "[\"abc\", \"abd\", \"xyz\", \"xyz\"]"
-    },
-    {
-     "name": "startCity",
-     "type": "String",
-     "rawValue": "\"abc\""
-    },
-    {
-     "name": "endCity",
-     "type": "String",
-     "rawValue": "\"abd\""
-    }
-   ],
-   "expectedRaw": "1"
-  },
-  {
-   "inputs": [
-    {
-     "name": "cities",
-     "type": "String[]",
-     "rawValue": "[\"acd\", \"abd\", \"acd\", \"abd\"]"
-    },
-    {
-     "name": "startCity",
-     "type": "String",
-     "rawValue": "\"abd\""
-    },
-    {
-     "name": "endCity",
-     "type": "String",
-     "rawValue": "\"abc\""
+     "rawValue": "\"aaa\""
     }
    ],
    "expectedRaw": "-1"
@@ -109,17 +69,57 @@
     {
      "name": "cities",
      "type": "String[]",
-     "rawValue": "[\"abc\", \"acd\", \"xyz\", \"abd\"]"
+     "rawValue": "[\"xyz\", \"abd\", \"acd\", \"abc\"]"
     },
     {
      "name": "startCity",
      "type": "String",
-     "rawValue": "\"xyz\""
+     "rawValue": "\"b\""
     },
     {
      "name": "endCity",
      "type": "String",
-     "rawValue": "\"acd\""
+     "rawValue": "\"daaab\""
+    }
+   ],
+   "expectedRaw": "-1"
+  },
+  {
+   "inputs": [
+    {
+     "name": "cities",
+     "type": "String[]",
+     "rawValue": "[\"bbec\", \"bcac\"]"
+    },
+    {
+     "name": "startCity",
+     "type": "String",
+     "rawValue": "\"ae\""
+    },
+    {
+     "name": "endCity",
+     "type": "String",
+     "rawValue": "\"aea\""
+    }
+   ],
+   "expectedRaw": "-1"
+  },
+  {
+   "inputs": [
+    {
+     "name": "cities",
+     "type": "String[]",
+     "rawValue": "[\"cddd\", \"eab\", \"c\", \"dbcb\"]"
+    },
+    {
+     "name": "startCity",
+     "type": "String",
+     "rawValue": "\"acb\""
+    },
+    {
+     "name": "endCity",
+     "type": "String",
+     "rawValue": "\"dc\""
     }
    ],
    "expectedRaw": "-1"

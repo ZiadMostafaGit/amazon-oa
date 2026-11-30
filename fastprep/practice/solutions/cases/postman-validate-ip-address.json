@@ -1,7 +1,7 @@
 {
  "problemId": "postman-validate-ip-address",
- "generatedAt": "2026-09-18T23:33:54",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:57",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,7 +9,7 @@
     {
      "name": "queryIP",
      "type": "String",
-     "rawValue": "\"172..16.254.1\""
+     "rawValue": "\"230b1\""
     }
    ],
    "expectedRaw": "\"Neither\""
@@ -19,7 +19,7 @@
     {
      "name": "queryIP",
      "type": "String",
-     "rawValue": "\"172.16254.1\""
+     "rawValue": "\"d1CaA\""
     }
    ],
    "expectedRaw": "\"Neither\""
@@ -29,7 +29,7 @@
     {
      "name": "queryIP",
      "type": "String",
-     "rawValue": "\"256.256.2556.256\""
+     "rawValue": "\"c3:C1c\""
     }
    ],
    "expectedRaw": "\"Neither\""
@@ -39,7 +39,7 @@
     {
      "name": "queryIP",
      "type": "String",
-     "rawValue": "\"1\""
+     "rawValue": "\"blue\""
     }
    ],
    "expectedRaw": "\"Neither\""
@@ -49,7 +49,7 @@
     {
      "name": "queryIP",
      "type": "String",
-     "rawValue": "\"2001:0db8:85a3:0:0:8A22E:0370:7334\""
+     "rawValue": "\"a\""
     }
    ],
    "expectedRaw": "\"Neither\""
@@ -59,7 +59,7 @@
     {
      "name": "queryIP",
      "type": "String",
-     "rawValue": "\"256.256.256.2256\""
+     "rawValue": "\"bB2b\""
     }
    ],
    "expectedRaw": "\"Neither\""

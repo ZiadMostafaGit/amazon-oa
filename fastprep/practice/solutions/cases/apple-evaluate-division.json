@@ -1,128 +1,128 @@
 {
  "problemId": "apple-evaluate-division",
- "generatedAt": "2026-11-06T16:49:14",
- "from": "reference solution, verified 2026-11-06T16:48:47",
- "rejected": 9,
+ "generatedAt": "2026-11-30T22:35:27",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 48,
  "cases": [
   {
    "inputs": [
     {
      "name": "equations",
      "type": "String[][]",
-     "rawValue": "[[\"a\", \"b\"], [\"b\", \"c\"], [\"c\", \"a\"]]"
+     "rawValue": "[[\"a\", \"b\"], [\"y1\", \"c\"], [\"c\", \"a\"]]"
     },
     {
      "name": "values",
      "type": "double[]",
-     "rawValue": "[2.0, 4.0, 0.0]"
+     "rawValue": "[0.125, -3.237, 2.0]"
     },
     {
      "name": "queries",
      "type": "String[][]",
-     "rawValue": "[[\"c\", \"b\"], [\"a\", \"c\"], [\"b\", \"a\"], [\"b\", \"a\"]]"
+     "rawValue": "[[\"a\", \"c\"], [\"c\", \"b\"], [\"c\", \"b\"], [\"b\", \"a\"]]"
     }
    ],
-   "expectedRaw": "[0.25, 8.0, 0.5, 0.5]"
+   "expectedRaw": "[0.5, 0.25, 0.25, 8.0]"
   },
   {
    "inputs": [
     {
      "name": "equations",
      "type": "String[][]",
-     "rawValue": "[[\"a\", \"b\"], [\"b\", \"c\"]]"
+     "rawValue": "[[\"c\", \"b\"], [\"c\", \"a\"], [\"a\", \"b\"]]"
     },
     {
      "name": "values",
      "type": "double[]",
-     "rawValue": "[2.0]"
+     "rawValue": "[0.125, 4.0, 2.0]"
     },
     {
      "name": "queries",
      "type": "String[][]",
-     "rawValue": "[[\"b\", \"a\"], [\"a\", \"a\"], [\"c\", \"a\"], [\"a\", \"e\"], [\"x\", \"x\"]]"
+     "rawValue": "[[\"a\", \"c\"], [\"b\", \"a\"], [\"c\", \"b\"], [\"b\", \"a\"]]"
     }
    ],
-   "expectedRaw": "[0.5, 1.0, -1.0, -1.0, -1.0]"
+   "expectedRaw": "[0.25, 32.0, 0.125, 32.0]"
   },
   {
    "inputs": [
     {
      "name": "equations",
      "type": "String[][]",
-     "rawValue": "[[\"c\", \"a\"], [\"a\", \"b\"], [\"b\", \"c\"], [\"c\", \"a\"]]"
+     "rawValue": "[[\"b\", \"c\"], [\"a\", \"b\"], [\"c\", \"a\"]]"
     },
     {
      "name": "values",
      "type": "double[]",
-     "rawValue": "[4.0, 0.125]"
+     "rawValue": "[0.125, 4.0, 2.0]"
     },
     {
      "name": "queries",
      "type": "String[][]",
-     "rawValue": "[[\"c\", \"b\"], [\"a\", \"c\"], [\"c\", \"b\"], [\"b\", \"a\"]]"
+     "rawValue": "[[\"b\", \"a\"], [\"a\", \"c\"], [\"c\", \"b\"], [\"c\", \"b\"]]"
     }
    ],
-   "expectedRaw": "[0.5, 0.25, 0.5, 8.0]"
+   "expectedRaw": "[0.25, 0.5, 8.0, 8.0]"
   },
   {
    "inputs": [
     {
      "name": "equations",
      "type": "String[][]",
-     "rawValue": "[[\"x1\", \"x2\"], [\"x1\", \"x2\"]]"
+     "rawValue": "[[\"x1\", \"x1\"]]"
     },
     {
      "name": "values",
      "type": "double[]",
-     "rawValue": "[0.4]"
+     "rawValue": "[1.334]"
     },
     {
      "name": "queries",
      "type": "String[][]",
-     "rawValue": "[[\"x1\", \"y1\"], [\"y2\", \"y2\"]]"
+     "rawValue": "[[\"x2\", \"y1\"], [\"x1\", \"y1\"], [\"y2\", \"y1\"], [\"x1\", \"y1\"], [\"y2\", \"c\"], [\"x1\", \"y1\"]]"
     }
    ],
-   "expectedRaw": "[-1.0, -1.0]"
+   "expectedRaw": "[-1.0, -1.0, -1.0, -1.0, -1.0, -1.0]"
   },
   {
    "inputs": [
     {
      "name": "equations",
      "type": "String[][]",
-     "rawValue": "[[\"a\", \"b\"]]"
+     "rawValue": "[[\"a\", \"b\"], [\"c\", \"a\"], [\"b\", \"c\"]]"
     },
     {
      "name": "values",
      "type": "double[]",
-     "rawValue": "[3.0, 3.0, 2.0]"
+     "rawValue": "[2.0, 0.125, -0.525]"
     },
     {
      "name": "queries",
      "type": "String[][]",
-     "rawValue": "[[\"x\", \"x\"], [\"b\", \"a\"], [\"b\", \"a\"], [\"a\", \"e\"]]"
+     "rawValue": "[[\"c\", \"b\"]]"
     }
    ],
-   "expectedRaw": "[-1.0, 0.3333333333333333, 0.3333333333333333, -1.0]"
+   "expectedRaw": "[0.25]"
   },
   {
    "inputs": [
     {
      "name": "equations",
      "type": "String[][]",
-     "rawValue": "[[\"x2\", \"x1\"], [\"y1\", \"y2\"]]"
+     "rawValue": "[[\"y1\", \"y2\"], [\"y1\", \"y2\"]]"
     },
     {
      "name": "values",
      "type": "double[]",
-     "rawValue": "[2.5, 2.5]"
+     "rawValue": "[2.5, -0.279]"
     },
     {
      "name": "queries",
      "type": "String[][]",
-     "rawValue": "[[\"x2\", \"x1\"], [\"y2\", \"y1\"], [\"y2\", \"y1\"], [\"y2\", \"y2\"]]"
+     "rawValue": "[[\"y2\", \"y1\"]]"
     }
    ],
-   "expectedRaw": "[2.5, 0.4, 0.4, 1.0]"
+   "expectedRaw": "[0.4]"
   }
  ]
 }

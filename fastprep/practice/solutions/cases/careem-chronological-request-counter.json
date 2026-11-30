@@ -1,15 +1,45 @@
 {
  "problemId": "careem-chronological-request-counter",
- "generatedAt": "2026-09-18T23:33:36",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 3,
+ "generatedAt": "2026-11-30T22:35:34",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 25,
  "cases": [
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"COUNT\", \"70\", \"1\"]]"
+     "rawValue": "[[\"ADD\", \"70\", \"1\"]]"
+    }
+   ],
+   "expectedRaw": "[]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[][]",
+     "rawValue": "[[\"COUNT\", \"1\", \"70\"], [\"ADD\", \"0\"], [\"COUNT\", \"0\", \"1\"], [\"COUNT\", \"0\", \"5\"]]"
+    }
+   ],
+   "expectedRaw": "[0, 1, 1]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[][]",
+     "rawValue": "[[\"COUNT\", \"0\", \"1\"], [\"COUNT\", \"0\", \"1\"]]"
+    }
+   ],
+   "expectedRaw": "[0, 0]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[][]",
+     "rawValue": "[[\"1\", \"0\", \"71\", \"10\"]]"
     }
    ],
    "expectedRaw": "[0]"
@@ -19,50 +49,20 @@
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"ADD\", \"10\"], [\"ADD\", \"70\"], [\"10\", \"1\", \"70\", \"1\"], [\"ADD\", \"70\"], [\"COUNT\", \"71\", \"1\"], [\"COUNT\", \"71\", \"1\"]]"
-    }
-   ],
-   "expectedRaw": "[0, 2, 2]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "operations",
-     "type": "String[][]",
-     "rawValue": "[[\"ADD\", \"70\"], [\"COUNT\", \"70\", \"1\"], [\"COUNT\", \"71\", \"1\"], [\"ADD\", \"10\"], [\"COUNT\", \"70\", \"1\"]]"
-    }
-   ],
-   "expectedRaw": "[1, 1, 2]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "operations",
-     "type": "String[][]",
-     "rawValue": "[[\"ADD\", \"0\"], [\"COUNT\", \"0\", \"1\"], [\"COUNT\", \"0\", \"5\"]]"
-    }
-   ],
-   "expectedRaw": "[1, 1]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "operations",
-     "type": "String[][]",
-     "rawValue": "[[\"ADD\", \"0\"], [\"COUNT\", \"0\", \"1\"]]"
-    }
-   ],
-   "expectedRaw": "[1]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "operations",
-     "type": "String[][]",
-     "rawValue": "[[\"ADD\", \"10\"], [\"COUNT\", \"10\", \"1\"], [\"COUNT\", \"71\", \"1\"]]"
+     "rawValue": "[[\"ADD\", \"10\"], [\"COUNT\", \"70\", \"1\"], [\"COUNT\", \"71\", \"1\"]]"
     }
    ],
    "expectedRaw": "[1, 0]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "operations",
+     "type": "String[][]",
+     "rawValue": "[[\"1\", \"0\", \"5\"], [\"COUNT\", \"0\", \"5\"], [\"ADD\", \"0\"], [\"5\", \"1\", \"1\", \"COUNT\"]]"
+    }
+   ],
+   "expectedRaw": "[0, 0, 1]"
   }
  ]
 }

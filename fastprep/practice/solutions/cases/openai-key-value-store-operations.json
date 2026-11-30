@@ -1,7 +1,7 @@
 {
  "problemId": "openai-key-value-store-operations",
- "generatedAt": "2026-09-18T23:33:53",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:54",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 1,
  "cases": [
   {
@@ -9,17 +9,17 @@
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"SET\", \"a\", \"-2\"], [\"GET\", \"a\"], [\"DELETE\", \"a\"], [\"DELETE\", \"a\"]]"
+     "rawValue": "[[\"SET\", \"a\", \"-2\"], [\"311d\", \"a\"], [\"DELETE\", \"a\"], [\"DELETE\", \"a\"]]"
     }
    ],
-   "expectedRaw": "[\"VALUE:-2\", \"true\", \"false\"]"
+   "expectedRaw": "[\"true\", \"false\"]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"SET\", \"only\", \"-2147483648\"], [\"-2147483648\", \"-2147483648\", \"only\", \"-2147483648\"], [\"SET\", \"only\", \"-2147483648\"]]"
+     "rawValue": "[[\"0aB\"], [\"0bC\", \"d1CaA\"], [\"3c\", \"-C1c02\"]]"
     }
    ],
    "expectedRaw": "[]"
@@ -29,7 +29,7 @@
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[]"
+     "rawValue": "[[\"2BbB\", \"bce1aB\"]]"
     }
    ],
    "expectedRaw": "[]"
@@ -39,7 +39,7 @@
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"SET\", \"only\", \"-2147483648\"], [\"SET\", \"only\", \"-2147483648\"]]"
+     "rawValue": "[[\"2\"], [\"e0\"], [\"A\", \"Cac\"]]"
     }
    ],
    "expectedRaw": "[]"
@@ -49,20 +49,20 @@
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"DELETE\", \"a\"], [\"GET\", \"a\"], [\"SET\", \"a\", \"1\"], [\"DELETE\", \"a\"], [\"GET\", \"a\"], [\"-2\"]]"
+     "rawValue": "[[\"BA-B\", \"-2147483648\"], [\"-2147483648\"]]"
     }
    ],
-   "expectedRaw": "[\"false\", \"NULL\", \"true\", \"NULL\"]"
+   "expectedRaw": "[]"
   },
   {
    "inputs": [
     {
      "name": "operations",
      "type": "String[][]",
-     "rawValue": "[[\"SET\", \"a\", \"1\"], [\"SET\", \"a\", \"-2\"], [\"GET\", \"1\"], [\"DELETE\", \"a\"], [\"GET\", \"a\"], [\"DELETE\", \"a\"]]"
+     "rawValue": "[[\"SET\", \"e2A-C\", \"0\"], [\"SET\", \"-bCB\", \"2147483647\"], [\"GET\", \"y\"], [\"x\"], [\"GET\", \"x\"], [\"GET\", \"y\"]]"
     }
    ],
-   "expectedRaw": "[\"NULL\", \"true\", \"NULL\", \"false\"]"
+   "expectedRaw": "[\"NULL\", \"NULL\", \"NULL\"]"
   }
  ]
 }

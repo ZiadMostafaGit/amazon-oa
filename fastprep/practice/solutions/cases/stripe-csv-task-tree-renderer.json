@@ -1,58 +1,18 @@
 {
  "problemId": "stripe-csv-task-tree-renderer",
- "generatedAt": "2026-09-18T23:33:58",
- "from": "reference solution, verified 2026-09-18T23:32:55",
- "rejected": 1,
+ "generatedAt": "2026-11-30T22:36:01",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
+ "rejected": 7,
  "cases": [
   {
    "inputs": [
     {
      "name": "rows",
      "type": "String[]",
-     "rawValue": "[\"01/01/2025,subtask,T1,T2,buy groceries\", \"01/01/2025,subtask,T1,T2,buy groceries\"]"
+     "rawValue": "[\"01/01/2025,task,T1,plan launch\", \"01/01/2025,subtask,T1,T2,write brief\", \"01/01/2025,subtask,T1,T2,write brief\", \"01/01/2025,ssubtask,T1,T3,build demo\", \"01/01/2025,subtask,T3,T4,record video\", \"01/001/2025,task,T5,review metrics\"]"
     }
    ],
-   "expectedRaw": "[]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "rows",
-     "type": "String[]",
-     "rawValue": "[\"01/01/2025,subtask,T3,T4,record video\", \"01/01/2025,task,T5,review metrics\", \"01/01/2025,subtask,T1,T3,build deo\", \"01/01/2025,subtask,T1,T2,write brief\"]"
-    }
-   ],
-   "expectedRaw": "[\"T5 review metrics\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "rows",
-     "type": "String[]",
-     "rawValue": "[\"01/01/2025,subtask,T1,T2,buy groceries\", \"01/01/2025,subtask,T1,T2,buy groceries\", \"01/01/2025,task,T1,cook dinner\"]"
-    }
-   ],
-   "expectedRaw": "[\"T1 cook dinner\", \"|- T2 buy groceries\", \"\\\\- T2 buy groceries\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "rows",
-     "type": "String[]",
-     "rawValue": "[\"2025-01-01,task,A,alpha\", \"2025-01-01,subtask,D,E,epsilon\", \"2025-01-01,task,B,beta\", \"2025-01-01,subtask,B,C,gamma\", \"2025-01-01,subtask,B,D,delta\", \"2025-01-01,subtask,D,E,epsilon\"]"
-    }
-   ],
-   "expectedRaw": "[\"A alpha\", \"B beta\", \"|- C gamma\", \"\\\\- D delta\", \"  |- E epsilon\", \"  \\\\- E epsilon\"]"
-  },
-  {
-   "inputs": [
-    {
-     "name": "rows",
-     "type": "String[]",
-     "rawValue": "[\"01/01/2025,ssubtask,T1,T2,buy groceries\"]"
-    }
-   ],
-   "expectedRaw": "[]"
+   "expectedRaw": "[\"T1 plan launch\", \"|- T2 write brief\", \"|- T2 write brief\", \"\\\\- T3 build demo\", \"  \\\\- T4 record video\", \"T5 review metrics\"]"
   },
   {
    "inputs": [
@@ -63,6 +23,46 @@
     }
    ],
    "expectedRaw": "[\"T1 cook dinner\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "rows",
+     "type": "String[]",
+     "rawValue": "[\"01/01/2025,subtask,T3,T4,record video\", \"01/01/2025,subask,T1,T3,build demo\", \"01/01/2025,task,T5,review metrics\", \"01/01/2025,task,T1,plan launch\", \"01/01/2025,subtask,T1,T2,write brief\"]"
+    }
+   ],
+   "expectedRaw": "[\"T5 review metrics\", \"T1 plan launch\", \"|- T3 build demo\", \"  \\\\- T4 record video\", \"\\\\- T2 write brief\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "rows",
+     "type": "String[]",
+     "rawValue": "[\"01/01/2025,subtask,T1,T2,write brief\", \"01/01/2025,task,T1,plan launch\", \"01/01/2025,task,T5,review metrics\", \"01/01/2025,subtask,T3,T4,record video\", \"01/01/2025,subtask,T1,T3,build demo\"]"
+    }
+   ],
+   "expectedRaw": "[\"T1 plan launch\", \"|- T2 write brief\", \"\\\\- T3 build demo\", \"  \\\\- T4 record video\", \"T5 review metrics\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "rows",
+     "type": "String[]",
+     "rawValue": "[\"01/01/2025,task,T1,plan launch\", \"01/01/2025,subtask,T1,T3,build demo\", \"01/01/2025,subtask,T1,T3,build demo\", \"01/01/2025,subtask,T3,T4,record video\", \"01/01/2025,task,T5,review metrics\"]"
+    }
+   ],
+   "expectedRaw": "[\"T1 plan launch\", \"|- T3 build demo\", \"  \\\\- T4 record video\", \"\\\\- T3 build demo\", \"  \\\\- T4 record video\", \"T5 review metrics\"]"
+  },
+  {
+   "inputs": [
+    {
+     "name": "rows",
+     "type": "String[]",
+     "rawValue": "[\"2025-01-01,task,B,beta\", \"2025-01-01,subtask,B,D,delta\", \"225-01-01,task,A,alpha\", \"2025-01-01,subtas,B,C,gamma\", \"2025-01-01,subtask,D,E,epsilon\"]"
+    }
+   ],
+   "expectedRaw": "[\"B beta\", \"|- D delta\", \"  \\\\- E epsilon\", \"\\\\- C gamma\", \"A alpha\"]"
   }
  ]
 }

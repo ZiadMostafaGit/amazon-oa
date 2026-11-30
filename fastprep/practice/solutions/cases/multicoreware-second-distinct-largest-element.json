@@ -1,7 +1,7 @@
 {
  "problemId": "multicoreware-second-distinct-largest-element",
- "generatedAt": "2026-09-18T23:33:51",
- "from": "reference solution, verified 2026-09-18T23:32:55",
+ "generatedAt": "2026-11-30T22:35:53",
+ "from": "reference solution, verified 2026-11-30T01:27:47",
  "rejected": 0,
  "cases": [
   {
@@ -9,7 +9,7 @@
     {
      "name": "nums",
      "type": "int[]",
-     "rawValue": "[5]"
+     "rawValue": "[7]"
     }
    ],
    "expectedRaw": "null"
@@ -19,50 +19,50 @@
     {
      "name": "nums",
      "type": "int[]",
-     "rawValue": "[5, 8, 1, 3]"
+     "rawValue": "[7, 4, 6, 3]"
     }
    ],
-   "expectedRaw": "5"
+   "expectedRaw": "6"
   },
   {
    "inputs": [
     {
      "name": "nums",
      "type": "int[]",
-     "rawValue": "[-5, 5]"
+     "rawValue": "[10, 1, 2, 8]"
     }
    ],
-   "expectedRaw": "-5"
+   "expectedRaw": "8"
   },
   {
    "inputs": [
     {
      "name": "nums",
      "type": "int[]",
-     "rawValue": "[1, 5, 3, 5, 5]"
+     "rawValue": "[8, 10, 7, 4, 3]"
     }
    ],
-   "expectedRaw": "3"
+   "expectedRaw": "8"
   },
   {
    "inputs": [
     {
      "name": "nums",
      "type": "int[]",
-     "rawValue": "[5, 1, 5, 1]"
+     "rawValue": "[2]"
     }
    ],
-   "expectedRaw": "1"
+   "expectedRaw": "null"
   },
   {
    "inputs": [
     {
      "name": "nums",
      "type": "int[]",
-     "rawValue": "[5, 1, 5]"
+     "rawValue": "[7, 2, 7, 2]"
     }
    ],
-   "expectedRaw": "1"
+   "expectedRaw": "2"
   }
  ]
 }
