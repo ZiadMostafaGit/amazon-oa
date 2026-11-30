@@ -491,18 +491,16 @@ window.PyEditor = (function () {
       },
     });
 
-    /* Completion keys. Tab takes the highlighted suggestion; Enter does NOT.
-       Show-hint binds Enter to pick by default, which means a list you did not
-       ask for silently eats the newline you did - in Python, where Enter is
-       also the indent, that is the difference between an editor and a fight.
-       So Enter closes the list and falls through to the real Enter. */
+    /* Completion keys: Enter or Tab takes the highlighted suggestion, Esc
+       closes the list. */
     function complete(c) {
       c.showHint({
         hint: isPy ? pythonHint : cppHint, completeSingle: false, closeOnUnfocus: true,
         extraKeys: {
           Tab: (cm2, h) => h.pick(),
-          // Enter is always a newline, in every language: only Tab picks.
-          Enter: (cm2, h) => { h.close(); return CodeMirror.Pass; },
+          // Enter takes the highlighted suggestion (as in VS Code); Esc closes
+          // the list when you really wanted a new line.
+          Enter: (cm2, h) => h.pick(),
           Home: (cm2, h) => { h.close(); return CodeMirror.Pass; },
           End: (cm2, h) => { h.close(); return CodeMirror.Pass; },
         },

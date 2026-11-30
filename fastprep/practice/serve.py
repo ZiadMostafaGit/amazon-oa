@@ -18,6 +18,7 @@ import argparse
 import json
 import mimetypes
 import os
+import re
 import sys
 import threading
 import traceback
@@ -48,6 +49,24 @@ sys.path.insert(0, os.path.join(HERE, "tools"))
 from gaps import gaps_for
 
 STATIC = os.path.join(HERE, "static")
+
+
+def _static_version() -> str:
+    """A fingerprint of every front-end file. It goes on each script/style URL
+    (so a browser can never mix an old file into a new page) and into
+    /api/health (so an open tab notices a deploy and reloads itself)."""
+    import hashlib
+    h = hashlib.sha1()
+    for root, dirs, files in os.walk(STATIC):
+        dirs.sort()
+        for name in sorted(files):
+            if name.endswith((".js", ".css", ".html")):
+                with open(os.path.join(root, name), "rb") as f:
+                    h.update(name.encode()); h.update(f.read())
+    return h.hexdigest()[:10]
+
+
+VERSION = _static_version()
 mimetypes.add_type("application/javascript", ".js")
 
 BANK: fpdb.Bank
@@ -251,7 +270,7 @@ class Handler(BaseHTTPRequestHandler):
     def _api_get(self, path: str, q: dict):
         if path == "/api/health":
             return self._json({
-                "ok": True, "bank": BANK.path, "problems": BANK.facets()["meta"]["total"],
+                "ok": True, "version": VERSION, "bank": BANK.path, "problems": BANK.facets()["meta"]["total"],
                 "backup": PUSHER.status if PUSHER else None,
                 "progressDb": PROGRESS.path, "imagesCached": images.cached_count(),
                 "environment": languages.environment(),
@@ -719,6 +738,12 @@ class Handler(BaseHTTPRequestHandler):
                % json.dumps(boot).replace("</", "<\\/")) if boot else ""
         html = html.replace("<script src=\"app.js\"></script>",
                             tag + "\n<script src=\"app.js\"></script>")
+        # every local script and stylesheet carries the version, so a deploy
+        # can never leave a browser running yesterday's file in today's page
+        html = re.sub(r'((?:src|href)="(?!https?:|//|data:)[^"?#]+\.(?:js|css))"',
+                      r'\1?v=%s"' % VERSION, html)
+        html = html.replace("<head>", "<head><script>window.__V__=%s</script>"
+                            % json.dumps(VERSION), 1)
         return self._send(200, html.encode("utf-8"), "text/html; charset=utf-8",
                           {"Cache-Control": "no-cache"})
 

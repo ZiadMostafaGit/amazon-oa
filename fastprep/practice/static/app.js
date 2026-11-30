@@ -2316,3 +2316,27 @@ boot().catch(e => {
   document.body.innerHTML = '<pre style="padding:32px;color:#ff8a8a;font:13px/1.6 monospace">' +
     esc('Could not start: ' + (e && e.message || e)) + '</pre>';
 });
+
+/* A deploy must reach tabs that are already open: every few minutes, and
+   whenever the tab comes back into view, ask the server which version it
+   runs; if it changed, save what is typed and reload onto the new one. */
+(function watchVersion() {
+  const mine = window.__V__;
+  if (!mine) return;
+  let busy = false;
+  async function check() {
+    if (busy) return;
+    busy = true;
+    try {
+      const r = await fetch('api/health', { cache: 'no-store' });
+      const v = r.ok && (await r.json()).version;
+      if (v && v !== mine) {
+        try { await saver.flush(); } catch (e) { /* reload anyway */ }
+        location.reload();
+      }
+    } catch (e) { /* offline: try later */ }
+    busy = false;
+  }
+  setInterval(check, 3 * 60 * 1000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });
+})();
