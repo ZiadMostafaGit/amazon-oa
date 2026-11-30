@@ -139,7 +139,7 @@ const Today = {
       shown.forEach(p => {
         const when = String(p.solvedAt || '').replace('T', ' ').slice(0, 16);
         const how = { submit: 'accepted', review: 're-solved', marked: 'marked solved' }[p.via] || p.via;
-        const row = this.row(p, when + ' · ' + (p.language === 'cpp' ? 'C++' : p.language === 'python' ? 'Python' : (p.language || '')) + ' · ' + how);
+        const row = this.row(p, when + ' · ' + (({ cpp: 'C++', python: 'Python', java: 'Java', rust: 'Rust' })[p.language] || p.language || '') + ' · ' + how);
         if (p.hasCode) {
           const code = el('button', 'linkbtn tcode', 'code');
           code.title = 'The code that solved it, as it was then';

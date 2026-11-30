@@ -333,7 +333,7 @@ class TestDetail(ServerCase):
         self.assertIn("<p>", d["problemStatement"])           # HTML, rendered by the page
         self.assertEqual(len(d["images"]), len(stored["sourceImages"]))
         self.assertGreaterEqual(len(d["images"]), 2)
-        self.assertEqual([l["id"] for l in d["languages"]], ["python", "cpp", "java"])
+        self.assertEqual([l["id"] for l in d["languages"]], ["python", "cpp", "java", "rust"])
 
     def test_tabular_problem(self):
         d = self.get("/api/problems/alarm-get-average-thermostat-temperature")

@@ -1366,10 +1366,11 @@ function renderWorkbench() {
      expression for Scratch, which is a strange thing to have to do to read a
      loop you are debugging. */
   const scriptBtn = el('button', 'btn', '▶  Run code');
-  const canScript = spec.runnable && (spec.mode === 'python' || spec.mode === 'cpp');
+  const COMPILED = ['cpp', 'java', 'rust'];
+  const canScript = spec.runnable && (spec.mode === 'python' || COMPILED.includes(spec.mode));
   scriptBtn.disabled = !canScript;
   scriptBtn.title = !canScript ? 'Not available for this language'
-    : spec.mode === 'cpp' ? 'Compile and run your own main() and show what it prints — Alt-Enter'
+    : COMPILED.includes(spec.mode) ? 'Compile and run your own main() and show what it prints — Alt-Enter'
     : 'Run your code as a program and show everything it prints — Alt-Enter';
   scriptBtn.onclick = () => runPlain();
   const mineBtn = el('button', 'btn', 'My cases');
@@ -1377,7 +1378,7 @@ function renderWorkbench() {
   if (spec.runnable) mineBtn.dataset.runnable = '1';
   mineBtn.onclick = () => runCode('custom');
   const fuzzBtn = el('button', 'btn', 'Random');
-  const canFuzz = spec.runnable && (spec.mode === 'python' || spec.mode === 'cpp') &&
+  const canFuzz = spec.runnable && (spec.mode === 'python' || COMPILED.includes(spec.mode)) &&
                   d.solution && d.solution.verified && d.practiceFormat !== 'tabular';
   fuzzBtn.disabled = !canFuzz;
   fuzzBtn.title = canFuzz ? 'Generated inputs, your code against the verified reference'
@@ -1428,12 +1429,12 @@ function renderWorkbench() {
   showOutput(false);                // nothing to read yet, so no room taken
 
   state.editor = window.PyEditor.create(ta, {
-    lang: spec.mode === 'cpp' ? 'cpp' : spec.mode === 'java' ? 'java' : 'python',
+    lang: COMPILED.includes(spec.mode) ? spec.mode : 'python',
     /* C++: the compiler reads what you type (after a short pause) and its
        errors and warnings are underlined where they are, before you run. */
-    lint: spec.mode === 'cpp' && spec.runnable ? (code) => api('/api/check', {
+    lint: COMPILED.includes(spec.mode) && spec.runnable ? (code) => api('/api/check', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ problemId: d.id, code: code }),
+      body: JSON.stringify({ problemId: d.id, code: code, language: spec.mode }),
     }).then((r) => r.diagnostics || []) : null,
     vim: state.vim, relative: state.relno, fontSize: state.fontSize,
     onRun: () => runCode('all'), onSubmit: () => runCode('submit'), onScratch: () => { toggleScratch(true); runScratch(); },
@@ -1801,10 +1802,10 @@ async function runFuzz() {
 async function runPlain() {
   const d = state.current;
   const spec = d.languages.find(l => l.id === state.lang);
-  if (!spec || !spec.runnable || (spec.mode !== 'python' && spec.mode !== 'cpp')) return;
+  if (!spec || !spec.runnable || !['python', 'cpp', 'java', 'rust'].includes(spec.mode)) return;
   const results = outputPanel('');
   const verdict = $('#verdict');
-  verdict.textContent = spec.mode === 'cpp' ? 'compiling…' : 'running…';
+  verdict.textContent = spec.mode !== 'python' ? 'compiling…' : 'running…';
   let out;
   try {
     out = await api('api/script', {

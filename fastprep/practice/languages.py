@@ -110,13 +110,28 @@ def catalogue(detail: dict) -> list[dict]:
                             "cout inside your function is shown per case."
                             if _HAS_CPP else
                             "No C++ compiler on this machine, so this is for reading only."})
-    if detail.get("starterCode"):
-        out.append({"id": "java", "label": "Java", "mode": "java",
-                    "runnable": _HAS_JAVA,
+    import compiled, java, rust
+    if java.supported(detail):
+        ok = compiled.runnable("java")
+        out.append({"id": "java", "label": "Java 21", "mode": "java", "runnable": ok,
+                    "starter": java.starter(detail),
+                    "note": "javac + java 21. Write class Solution with this method; java.util.*, "
+                            "streams and java.math are imported. System.out inside your method "
+                            "is shown per case." if ok else
+                            "No JDK on this machine, so this is for reading only."})
+    elif detail.get("starterCode"):
+        out.append({"id": "java", "label": "Java", "mode": "java", "runnable": False,
                     "starter": detail.get("starterCode"),
-                    "note": None if _HAS_JAVA else
-                            "No JDK on this machine, so the original Java starter "
-                            "code is shown for reading only - switch to Python to run."})
+                    "note": "The original Java starter code, for reading only: this problem "
+                            "uses a type the Java runner does not model."})
+    if rust.supported(detail):
+        ok = compiled.runnable("rust")
+        out.append({"id": "rust", "label": "Rust", "mode": "rust", "runnable": ok,
+                    "starter": rust.starter(detail),
+                    "note": "rustc -O, edition 2021, LeetCode style: impl Solution { pub fn ... }. "
+                            "TreeNode / ListNode are defined as on LeetCode. println! inside your "
+                            "function is shown per case." if ok else
+                            "No Rust compiler on this machine, so this is for reading only."})
     return out
 
 
@@ -142,10 +157,15 @@ _HAS_CPP = bool(shutil.which("g++"))
 _HAS_PANDAS = _probe_pandas()
 
 
+def _has(lang: str) -> bool:
+    import compiled
+    return compiled.runnable(lang)
+
+
 def environment() -> dict:
     import runner
     return {"sandbox": runner.sandbox_kind(), "sandboxNote": runner.sandbox_note(),
-            "java": _HAS_JAVA, "cpp": _HAS_CPP, "pandas": _HAS_PANDAS,
+            "java": _has("java"), "rust": _has("rust"), "cpp": _HAS_CPP, "pandas": _HAS_PANDAS,
             "wallTimeout": runner.WALL_TIMEOUT, "cpuSeconds": runner.CPU_SECONDS,
             "memoryMB": runner.MEMORY_BYTES >> 20}
 

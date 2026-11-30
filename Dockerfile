@@ -11,7 +11,7 @@ FROM python:3.12-alpine
 
 LABEL org.opencontainers.image.title="FastPrep practice" \
       org.opencontainers.image.description="Browse, filter and solve 4,596 reported \
-interview problems offline: rendered statements, source screenshots, a Python/C++/SQL editor \
+interview problems offline: rendered statements, source screenshots, a Python/C++/Java/Rust/SQL editor \
 with Vim keys, and a test runner that executes your code in a bubblewrap sandbox."
 
 # bubblewrap is what isolates user code. Without it the app still runs, but it
@@ -27,6 +27,12 @@ RUN apk add --no-cache g++ \
  && cp "$H" /usr/local/share/fp-pch/bits/stdc++.h \
  && g++ -std=gnu++17 -O2 -pipe -fdiagnostics-color=never -w -x c++-header "$H" \
         -o /usr/local/share/fp-pch/bits/stdc++.h.gch
+
+# Java and Rust solutions. The JDK's class-data archive makes every JVM start
+# faster; javac and java are found through PATH.
+RUN apk add --no-cache openjdk21-jdk rust \
+ && (/usr/lib/jvm/default-jvm/bin/java -Xshare:dump >/dev/null 2>&1 || true)
+ENV PATH="/usr/lib/jvm/default-jvm/bin:${PATH}"
 
 WORKDIR /app
 COPY fastprep/practice/ /app/practice/
