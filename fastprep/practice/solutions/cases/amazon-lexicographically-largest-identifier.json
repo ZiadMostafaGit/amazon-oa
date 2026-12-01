@@ -1,0 +1,68 @@
+{
+ "problemId": "amazon-lexicographically-largest-identifier",
+ "generatedAt": "2026-12-01T22:58:35",
+ "from": "reference solution, verified 2026-12-01T20:58:34Z",
+ "rejected": 0,
+ "cases": [
+  {
+   "inputs": [
+    {
+     "name": "key",
+     "type": "String",
+     "rawValue": "\"eaedb\""
+    }
+   ],
+   "expectedRaw": "\"eedb\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "key",
+     "type": "String",
+     "rawValue": "\"b\""
+    }
+   ],
+   "expectedRaw": "\"b\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "key",
+     "type": "String",
+     "rawValue": "\"becaea\""
+    }
+   ],
+   "expectedRaw": "\"eeca\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "key",
+     "type": "String",
+     "rawValue": "\"bb\""
+    }
+   ],
+   "expectedRaw": "\"bb\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "key",
+     "type": "String",
+     "rawValue": "\"baacab\""
+    }
+   ],
+   "expectedRaw": "\"cbaa\""
+  },
+  {
+   "inputs": [
+    {
+     "name": "key",
+     "type": "String",
+     "rawValue": "\"ebedaa\""
+    }
+   ],
+   "expectedRaw": "\"eedaa\""
+  }
+ ]
+}

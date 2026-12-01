@@ -1,0 +1,16 @@
+{
+  "pattern": "greedy",
+  "why": "In any range the answer must begin with the range's largest letter, and you can grab every copy of it before any smaller letter; each grab discards one side, leaving a gap between two of those maxima, so the problem reduces to the same question on the best gap. The maximum strictly drops as you descend, so a greedy sweep settles it.",
+  "statement": "<p>Given a string <code>key</code> of lowercase English letters, return the lexicographically largest <code>identifier</code> you can build from it with the steps below.</p><p>Positions in <code>key</code> are 1-based, and <code>n</code> is the length of <code>key</code>. The <code>identifier</code> starts empty, and the current range starts as <code>[l, r] = [1, n]</code>. While the range is not empty (<code>l &lt;= r</code>), do one round:</p><ol><li>Choose any position <code>i</code> with <code>l &lt;= i &lt;= r</code>.</li><li>Append the letter <code>key[i]</code> to the end of the <code>identifier</code>.</li><li>Keep <strong>one</strong> side of <code>i</code> and discard the rest: either set the range to <code>[l, i-1]</code> (the left part) or to <code>[i+1, r]</code> (the right part). Both the chosen letter and the discarded side are gone for the remaining rounds.</li></ol><p>Repeat until the range is empty. Among all possible choices of positions and sides, return the lexicographically largest <code>identifier</code> you can produce.</p><p class=\"muted\">Note: the original report captured the task and the limit but no step list, so the three rules above were reconstructed to match the task description and the worked example; they are our wording, not the assessment's verbatim text.</p>",
+  "constraints": "<ul><li><code>1 &lt;= key.length &lt;= 10^5</code></li><li><code>key</code> consists only of lowercase English letters (<code>a</code>-<code>z</code>).</li></ul>",
+  "hints": [
+    "Think about the very first letter of the answer. Whatever position you pick first, every other letter still reachable afterwards lies on the side you keep. What is the best possible first letter?",
+    "The first letter must be the largest letter M in the range. Better still, you can collect every copy of M before any smaller letter: pick the copies from one end, each time keeping the side that still holds the remaining copies. So the answer starts with M repeated (count of M) times.",
+    "After taking all the M's, the part you are left with is exactly one of the gaps between consecutive M's (you may choose which). Recurse: the answer for a range is M*count + the best answer among those gaps. Each gap has no M, so its own maximum is strictly smaller and the recursion is at most 26 deep."
+  ],
+  "pitfalls": [
+    "Treating it as a left-to-right subsequence problem: because you may keep the left side, you can append a letter that sits to the LEFT of one you already took (as in picking the 'c' then the 'b' before it in \"bacab\").",
+    "Taking only one copy of the maximum letter when several exist: all copies can be collected as the prefix, and more leading maxima is always lexicographically larger.",
+    "Forgetting that a longer answer beats a shorter one when the shorter is a prefix, so you should keep going while the range is non-empty."
+  ]
+}
