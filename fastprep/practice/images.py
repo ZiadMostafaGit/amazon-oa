@@ -33,6 +33,19 @@ TIMEOUT = 45           # their image endpoint is a cold serverless function
 UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36")
 
+def _auth_cookie() -> str | None:
+    """A logged-in FastPrep cookie, so premium problems' screenshots fetch.
+
+    Same source as the sync (banksync): FP_SESSION holds just the token,
+    FASTPREP_COOKIE a full raw "name=value". Without either, only public
+    screenshots load - premium ones return 404, as they do signed out.
+    """
+    session = os.environ.get("FP_SESSION", "").strip()
+    if session:
+        return "fastprep_auth_session=" + session
+    return os.environ.get("FASTPREP_COOKIE") or None
+
+
 _SAFE = re.compile(r"^[A-Za-z0-9._-]+$")
 _lock = threading.Lock()
 _last = [0.0]
@@ -87,7 +100,11 @@ def get(problem_id: str, index: int, allow_fetch: bool = True) -> tuple[bytes, s
                 blob = f.read()
             return blob, content_type(blob), True
         url = "%s/api/problem-source-images/%s/%d" % (BASE, problem_id, int(index))
-        req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "image/*"})
+        headers = {"User-Agent": UA, "Accept": "image/*"}
+        cookie = _auth_cookie()
+        if cookie:
+            headers["Cookie"] = cookie
+        req = urllib.request.Request(url, headers=headers)
         blob = mime = None
         last = None
         for attempt in range(2):            # a cold start often eats the first try
