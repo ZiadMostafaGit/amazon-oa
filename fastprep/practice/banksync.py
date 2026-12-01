@@ -132,8 +132,16 @@ class BankSync:
         conn = None
         try:
             conn = fastprep.connect(self.db_path)
+            # FP_SESSION (a logged-in FastPrep cookie) lets the sync see the
+            # premium problems the signed-out index omits. Without it the sync
+            # still works, on the public catalogue only. Kept in the server's
+            # .env, never in git. FASTPREP_COOKIE is accepted as a raw-cookie
+            # fallback (full "name=value"); FP_SESSION holds just the token.
+            session = os.environ.get("FP_SESSION", "").strip()
+            cookie = ("fastprep_auth_session=" + session) if session \
+                else (os.environ.get("FASTPREP_COOKIE") or None)
             client = fastprep.Client(fastprep.Throttle(rps=self.rps, burst=self.rps),
-                                     self.workers, fastprep.DEFAULT_UA, None,
+                                     self.workers, fastprep.DEFAULT_UA, cookie,
                                      timeout=45.0, max_retries=4)
             summary = fastprep.sync_bank(conn, client, self.workers, on_event=self._on_event,
                                          stop=self._stop, base=self.base)
