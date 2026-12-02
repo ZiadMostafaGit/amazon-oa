@@ -486,8 +486,14 @@ window.PyEditor = (function () {
         'Shift-Ctrl-S': () => opts.onSubmit && opts.onSubmit(),
         'Shift-Ctrl-Enter': () => opts.onScratch && opts.onScratch(),
         'Alt-Enter': () => opts.onRunPlain && opts.onRunPlain(),
-        'Ctrl-F': 'findPersistent', 'Ctrl-G': 'findNext', 'Shift-Ctrl-G': 'findPrev',
-        'Shift-Ctrl-F': 'replace',
+        /* find & replace panel (editkit.js); CodeMirror's dialogs otherwise */
+        'Ctrl-F': (c) => window.EditKit ? EditKit.find(c, false) : c.execCommand('findPersistent'),
+        'Ctrl-H': (c) => window.EditKit ? EditKit.find(c, true) : c.execCommand('replace'),
+        'Shift-Ctrl-F': (c) => window.EditKit ? EditKit.find(c, true) : c.execCommand('replace'),
+        'Ctrl-G': (c) => (window.EditKit && EditKit.findNext(c, 1)) || c.execCommand('findNext'),
+        'Shift-Ctrl-G': (c) => (window.EditKit && EditKit.findNext(c, -1)) || c.execCommand('findPrev'),
+        F3: (c) => (window.EditKit && EditKit.findNext(c, 1)) || c.execCommand('findNext'),
+        'Shift-F3': (c) => (window.EditKit && EditKit.findNext(c, -1)) || c.execCommand('findPrev'),
         'Ctrl-Space': (c) => complete(c),
         'Shift-Ctrl-K': (c) => c.execCommand('deleteLine'),
         'Alt-Up': (c) => c.execCommand('swapLineUp'),
@@ -566,8 +572,19 @@ window.PyEditor = (function () {
     if (opts.onChange) {
       cm.on('change', (c, ch) => { if (!ch || ch.origin !== 'setValue') opts.onChange(); });
     }
+    let vimMode = 'normal';
     if (opts.onModeChange && CodeMirror.Vim) {
-      cm.on('vim-mode-change', (e) => opts.onModeChange(e.mode + (e.subMode ? ' ' + e.subMode : '')));
+      cm.on('vim-mode-change', (e) => {
+        vimMode = e.mode + (e.subMode ? ' ' + e.subMode : '');
+        opts.onModeChange(vimMode);
+      });
+    }
+    /* gc, surround, ]d, the clipboard and the find panel (editkit.js); a
+       command waiting for one more key shows it in the mode label */
+    if (window.EditKit) {
+      EditKit.attach(cm, {
+        onMode: (label) => opts.onModeChange && opts.onModeChange(label ? label + ' \u2026' : vimMode),
+      });
     }
 
     const handle = {

@@ -1872,3 +1872,31 @@ body.mocking .stuck, body.mocking .linkbtn.reveal, body.mocking .fixwhy, body.mo
 .tag.prio.p-high{color:var(--good);opacity:.8}
 .tag.prio.p-mid{color:var(--ink-dim)}
 .tag.prio.p-low{color:var(--ink-faint)}
+
+/* --- editkit.js: find & replace panel, yank flash ------------------------ */
+.CodeMirror .fp-find{position:absolute;top:6px;right:18px;z-index:9;display:none;flex-direction:column;gap:5px;
+  padding:6px;background:var(--raised-2);border:1px solid var(--line);border-radius:var(--radius-sm);
+  box-shadow:0 8px 24px rgba(0,0,0,.35);font:12px var(--sans);color:var(--ink)}
+.CodeMirror .fp-find.open{display:flex}
+.fp-find-row{display:flex;align-items:center;gap:3px}
+.fp-find-rep{display:none;padding-left:25px}
+.fp-find.with-replace .fp-find-rep{display:flex}
+.fp-find input{width:210px;height:24px;padding:0 7px;background:var(--pane);color:var(--ink-strong);
+  border:1px solid var(--line);border-radius:5px;font:12.5px var(--mono);outline:none}
+.fp-find input:focus{border-color:var(--accent)}
+.fp-find.bad .fp-find-q,.fp-find.none .fp-find-q{border-color:var(--bad)}
+.fp-find-count{min-width:70px;padding:0 6px;color:var(--ink-dim);font-size:11.5px;white-space:nowrap}
+.fp-find.none .fp-find-count,.fp-find.bad .fp-find-count{color:var(--bad)}
+.fp-find button{height:24px;min-width:24px;padding:0 6px;background:transparent;color:var(--ink-dim);
+  border:1px solid transparent;border-radius:5px;font:12px var(--mono);cursor:pointer}
+.fp-find button:hover{background:var(--raised);color:var(--ink-strong)}
+.fp-find button:disabled{opacity:.35;cursor:default;background:transparent}
+.fp-find .fp-find-tog.on{background:var(--accent-soft);color:var(--ink-strong);border-color:var(--accent)}
+.fp-find-rep .fp-find-btn{border-color:var(--line);font-family:var(--sans)}
+.fp-find-expand{font-size:14px!important}
+.CodeMirror .fp-find-hit{background:rgba(255,204,102,.22);border-radius:2px}
+.CodeMirror .fp-find-cur{background:rgba(255,160,40,.55);outline:1px solid var(--warn);border-radius:2px}
+.CodeMirror .fp-yanked{background:rgba(91,156,255,.38)}
+:root.is-light .CodeMirror .fp-find{box-shadow:0 8px 24px rgba(140,149,159,.3)}
+:root.is-light .CodeMirror .fp-find-hit{background:rgba(255,190,60,.35)}
+:root.is-light .CodeMirror .fp-find-cur{background:rgba(255,150,30,.6)}

@@ -1252,7 +1252,13 @@ function renderWorkbench() {
   const tools = el('div', 'toolgroup');
   const vimBtn = el('button', 'tool', 'Vim');
   vimBtn.setAttribute('aria-pressed', state.vim ? 'true' : 'false');
-  vimBtn.title = 'Vim keybindings — Ctrl-Alt-V';
+  vimBtn.title = 'Vim keybindings \u2014 Ctrl-Alt-V\n\n' +
+    'gcc / gc{motion} / visual gc   toggle comment\n' +
+    'ysiw" yss) visual S]   add surround \u00b7 ds( remove \u00b7 cs\'" change\n' +
+    ']d [d   next / previous error \u00b7 Y   yank to end of line\n' +
+    'y d c x use the system clipboard; p pastes what you copied anywhere\n' +
+    'Ctrl+C copies a visual selection \u00b7 Ctrl+Shift+V pastes in normal mode\n' +
+    'Ctrl+F find \u00b7 Ctrl+H find & replace \u00b7 :%s/a/b/g \u00b7 / ? n N * #';
   const mode = el('span', 'vimmode', '');
   vimBtn.onclick = () => {
     state.vim = !state.vim; remember('vim', state.vim ? '1' : '0');
