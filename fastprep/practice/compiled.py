@@ -1,4 +1,4 @@
-"""Java and Rust: compile in the sandbox, run every case in one process,
+"""Java, Rust and Go: compile in the sandbox, run every case in one process,
 judge in Python with the same comparison code as Python and C++.
 
     run(lang, code, cases, detail)    the judged run (Run tests / Submit)
@@ -7,7 +7,7 @@ judge in Python with the same comparison code as Python and C++.
     fuzz(lang, code, ref, detail, cases)   random tests against the reference
 
 The per-language bits (files, compiler flags, memory) are in LANGS; the
-language modules (java.py, rust.py) know the types and build the sources.
+language modules (java.py, rust.py, golang.py) know the types and build the sources.
 """
 
 from __future__ import annotations
@@ -36,6 +36,25 @@ def _which(*names):
 JAVAC = _which("javac")
 JAVA = os.path.join(os.path.dirname(JAVAC), "java") if JAVAC else _which("java")
 RUSTC = _which("rustc")
+
+
+def _go_tools():
+    """The Go compiler and linker, called directly against the precompiled
+    standard library (FP_GO_IMPORTCFG, built into the image) - no go command,
+    so no build cache that one run could leave behind for the next."""
+    goroot = os.environ.get("FP_GOROOT") or ""
+    if not goroot:
+        go = _which("go")
+        if go:
+            goroot = os.path.dirname(os.path.dirname(go))
+    tooldir = os.path.join(goroot, "pkg", "tool", "linux_amd64") if goroot else ""
+    cfg = os.environ.get("FP_GO_IMPORTCFG") or "/usr/local/share/fp-gostd/importcfg"
+    tools = [os.path.join(tooldir, t) for t in ("compile", "link")]
+    ok = bool(goroot) and all(os.path.exists(t) for t in tools) and os.path.exists(cfg)
+    return goroot, tools[0], tools[1], cfg, ok
+
+
+GOROOT, GO_COMPILE, GO_LINK, GO_IMPORTCFG, HAS_GO = _go_tools()
 
 COMPILE_TIMEOUT = 30
 RUN_TIMEOUT = 8
@@ -81,19 +100,36 @@ def _rust_cfg():
                                        "-A", "dead_code", "--crate-name", "main",
                                        "-o", "chk.rmeta", "main.rs"],
         "run": lambda main=None: ["./main"],
-        "mem": 2 << 30, "nproc": 0, "stackMB": 256, "runMemMB": runner.MEMORY_BYTES >> 20,
+        "mem": 2 << 30, "nproc": 256, "stackMB": 256, "runMemMB": runner.MEMORY_BYTES >> 20,
         "env": {"PATH": ":".join(dict.fromkeys([os.path.dirname(RUSTC or "/usr/bin/rustc"),
                                                 "/usr/bin", "/bin"]))},
     }
 
 
-LANGS = {"java": _java_cfg(), "rust": _rust_cfg()}
+def _go_cfg():
+    base = [GO_COMPILE, "-p", "main", "-importcfg", GO_IMPORTCFG, "-pack", "-complete"]
+    return {
+        "label": "Go", "runnable": HAS_GO,
+        "compile": lambda names: [base + ["-o", "main.a"] + names,
+                                  [GO_LINK, "-s", "-w", "-importcfg", GO_IMPORTCFG, "-o", "main", "main.a"]],
+        "check": lambda names: base + ["-e", "-o", "chk.a"] + names,
+        "run": lambda main=None: ["./main"],
+        # goroutines run on OS threads, which count against RLIMIT_NPROC
+        "mem": 2 << 30, "nproc": 256, "stackMB": None, "runMemMB": runner.MEMORY_BYTES >> 20,
+        "env": {"PATH": "/usr/bin:/bin", "GOROOT": GOROOT, "GOMAXPROCS": "4"},
+    }
+
+
+LANGS = {"java": _java_cfg(), "rust": _rust_cfg(), "go": _go_cfg()}
 
 
 def module(lang: str):
     if lang == "java":
         import java
         return java
+    if lang == "go":
+        import golang
+        return golang
     import rust
     return rust
 
@@ -105,7 +141,8 @@ def runnable(lang: str) -> bool:
 def _child(lang: str, files: dict, mode: str, cases=None, tag="", main=None,
            compile_timeout=COMPILE_TIMEOUT, run_timeout=RUN_TIMEOUT) -> dict:
     cfg = LANGS[lang]
-    names = sorted(n for n in files if n.endswith(".java")) if lang == "java" else ["main.rs"]
+    names = (sorted(n for n in files if n.endswith(".java")) if lang == "java" else
+             sorted(n for n in files if n.endswith(".go")) if lang == "go" else ["main.rs"])
     run_argv = cfg["run"](main) if main else cfg["run"]()
     payload = {"files": files, "mode": mode, "compile": cfg["compile"](names),
                "check": cfg["check"](names), "run": run_argv,
@@ -154,13 +191,17 @@ def _hint(lang: str, detail: dict) -> str:
     fname = mod.signature(detail)[0]
     head = [l.strip() for l in mod.starter(detail).splitlines()
             if re.search(r"\b%s\s*\(" % re.escape(fname), l)]
-    call = "new Solution().%s(...)" % fname if lang == "java" else "Solution::%s(...)" % fname
+    call = {"java": "new Solution().%s(...)", "go": "%s(...)"}.get(lang, "Solution::%s(...)") % fname
     return ("The runner calls %s with these arguments:\n    %s\n"
             "Keep that name and those parameter types.\n\n" % (call, head[0] if head else fname))
 
 
-def _clean_compile_error(lang: str, text: str) -> str:
-    """Java: take the standard imports back off line 1 of what javac echoes."""
+def _clean_compile_error(lang: str, text: str, code: str = "") -> str:
+    """Java: take the standard imports back off line 1 of what javac echoes.
+    Go: line-1 columns as you see them (the runner's package line is there)."""
+    if lang == "go":
+        import golang
+        return golang.clean_errors(text, code)
     if lang != "java":
         return text
     import java
@@ -193,8 +234,8 @@ def run(lang: str, code: str, cases: list, detail: dict) -> dict:
     raw = _child(lang, mod.files(code, detail, nonce), "judge",
                  cases=[cpp.encode_case(c) for c in good], tag="#---CASE:%s:" % nonce)
     if "compileError" in raw:
-        text = _clean_compile_error(lang, raw["compileError"])
-        harness_file = "Main.java" if lang == "java" else "main.rs"
+        text = _clean_compile_error(lang, raw["compileError"], code)
+        harness_file = {"java": "Main.java", "go": "main.go"}.get(lang, "main.rs")
         if harness_file in text:
             text = _hint(lang, detail) + text
         return {"compileError": text, "error": "compilation failed:\n" + text}
@@ -210,6 +251,19 @@ def _crash_reason(lang: str, run_: dict) -> str | None:
     if rc in (0, None):
         return None
     err = (run_.get("stderr") or "").strip()
+    if lang == "go":
+        err = re.sub(r"/tmp/fpcomp\w+/", "", err)
+        # the headline, not the tail of a goroutine dump
+        head = re.search(r"(?m)^(panic|fatal error):", err)
+        if head:
+            err = err[head.start():head.start() + 2500]
+        if "goroutine stack exceeds" in err:
+            return "runtime error: stack overflow (recursion too deep, or infinite)\n" + err[:1200]
+        if "all goroutines are asleep - deadlock" in err:
+            return ("deadlock: every goroutine is blocked (a channel, mutex or WaitGroup is "
+                    "waited on that nothing will ever release)\n" + err[:1500])
+        if "out of memory" in err:
+            return "runtime error: out of memory (the %d MB limit)\n%s" % (runner.MEMORY_BYTES >> 20, err[:800])
     if lang == "rust" and "has overflowed its stack" in err:
         why = "runtime error: stack overflow (recursion too deep, or infinite)"
     elif rc < 0 or rc > 128:
@@ -222,7 +276,7 @@ def _crash_reason(lang: str, run_: dict) -> str | None:
     else:
         why = "runtime error: the program exited with code %d" % rc
     if err:
-        why += "\n" + err[-2000:]
+        why += "\n" + (err[:2500] if lang == "go" else err[-2000:])
     return why
 
 
@@ -284,6 +338,7 @@ def judge(lang: str, runs: list, nonce: str, good: list) -> list:
 # diagnostics for the editor
 # --------------------------------------------------------------------------
 _JAVA_DIAG = re.compile(r"^(\w+)\.java:(\d+): (error|warning): (.*)$")
+_GO_DIAG = re.compile(r"^(\w+)\.go:(\d+):(\d+): (.*)$")
 
 
 def check(lang: str, code: str, detail: dict) -> dict:
@@ -304,6 +359,24 @@ def check(lang: str, code: str, detail: dict) -> dict:
             out.append({"line": max(1, int(ln)), "col": max(1, int(col)),
                         "severity": sev, "message": msg})
 
+    if lang == "go":
+        import golang
+        shift = golang.prepare(code)[1]
+        last = max(1, code.count("\n") + 1)
+        for line in text.splitlines():
+            m = _GO_DIAG.match(line.strip())
+            if not m:
+                continue
+            where, ln, col, msg = m.group(1), int(m.group(2)), int(m.group(3)), m.group(4)
+            if where == "solution":
+                if ln == 1:
+                    col = max(1, col - shift)
+                add(min(ln, last), col, "error", msg)
+            elif where == "main":
+                add(1, 1, "error", "the runner calls %s(...): %s" % (fname, msg))
+            else:
+                add(1, 1, "error", msg)
+        return {"diagnostics": out[:60]}
     if lang == "java":
         import java
         lines = text.split("\n")
@@ -365,7 +438,8 @@ def script(lang: str, code: str) -> dict:
         return {"error": extra}
     raw = _child(lang, files, "script", main=extra if lang == "java" else None)
     if "compileError" in raw:
-        raw["error"] = "compilation failed:\n" + _clean_compile_error(lang, raw["compileError"])
+        raw["compileError"] = _clean_compile_error(lang, raw["compileError"], code)
+        raw["error"] = "compilation failed:\n" + raw["compileError"]
     return raw
 
 

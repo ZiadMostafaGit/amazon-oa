@@ -52,9 +52,10 @@ def _main():
                 resource.setrlimit(resource.RLIMIT_STACK, (want, hard))
             except (ValueError, OSError):
                 pass
-            # the program itself never needs a second process
+            # threads count as processes: concurrency problems start real
+            # std::threads, so allow some (a fork bomb still stops here)
             try:
-                resource.setrlimit(resource.RLIMIT_NPROC, (0, 0))
+                resource.setrlimit(resource.RLIMIT_NPROC, (256, 256))
             except (ValueError, OSError, AttributeError):
                 pass
 

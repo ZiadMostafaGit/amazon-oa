@@ -1366,7 +1366,7 @@ function renderWorkbench() {
      expression for Scratch, which is a strange thing to have to do to read a
      loop you are debugging. */
   const scriptBtn = el('button', 'btn', '▶  Run code');
-  const COMPILED = ['cpp', 'java', 'rust'];
+  const COMPILED = ['cpp', 'java', 'rust', 'go'];
   const canScript = spec.runnable && (spec.mode === 'python' || COMPILED.includes(spec.mode));
   scriptBtn.disabled = !canScript;
   scriptBtn.title = !canScript ? 'Not available for this language'
@@ -1802,7 +1802,7 @@ async function runFuzz() {
 async function runPlain() {
   const d = state.current;
   const spec = d.languages.find(l => l.id === state.lang);
-  if (!spec || !spec.runnable || !['python', 'cpp', 'java', 'rust'].includes(spec.mode)) return;
+  if (!spec || !spec.runnable || !['python', 'cpp', 'java', 'rust', 'go'].includes(spec.mode)) return;
   const results = outputPanel('');
   const verdict = $('#verdict');
   verdict.textContent = spec.mode !== 'python' ? 'compiling…' : 'running…';

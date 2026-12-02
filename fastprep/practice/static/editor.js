@@ -434,6 +434,7 @@ window.PyEditor = (function () {
   function cppHint(cm) { return window.CppComplete ? window.CppComplete.hint(cm) : null; }
   function javaHint(cm) { return window.JavaComplete ? window.JavaComplete.hint(cm) : null; }
   function rustHint(cm) { return window.RustComplete ? window.RustComplete.hint(cm) : null; }
+  function goHint(cm) { return window.GoComplete ? window.GoComplete.hint(cm) : null; }
 
   /* ---------------------------------------------------------------- create */
   function create(textarea, opts) {
@@ -453,7 +454,8 @@ window.PyEditor = (function () {
 
     const lang = opts.lang || 'python';
     const isPy = lang === 'python';
-    const cmMode = { cpp: 'text/x-c++src', java: 'text/x-java', rust: 'rust' }[lang] || 'python';
+    const cmMode = { cpp: 'text/x-c++src', java: 'text/x-java', rust: 'rust', go: 'text/x-go' }[lang] || 'python';
+    if (lang === 'go' && window.GoComplete) window.GoComplete.preload();   /* std API, once */
     const cm = CodeMirror.fromTextArea(textarea, {
       theme: 'material-darker', mode: cmMode, lineNumbers: true,
       indentUnit: 4, tabSize: 4, indentWithTabs: false, smartIndent: true,
@@ -497,7 +499,7 @@ window.PyEditor = (function () {
        closes the list. */
     function complete(c) {
       c.showHint({
-        hint: isPy ? pythonHint : lang === 'java' ? javaHint : lang === 'rust' ? rustHint : cppHint,
+        hint: isPy ? pythonHint : lang === 'java' ? javaHint : lang === 'rust' ? rustHint : lang === 'go' ? goHint : cppHint,
         completeSingle: false, closeOnUnfocus: true,
         extraKeys: {
           Tab: (cm2, h) => h.pick(),

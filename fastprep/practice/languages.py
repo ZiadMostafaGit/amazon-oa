@@ -110,7 +110,7 @@ def catalogue(detail: dict) -> list[dict]:
                             "cout inside your function is shown per case."
                             if _HAS_CPP else
                             "No C++ compiler on this machine, so this is for reading only."})
-    import compiled, java, rust
+    import compiled, golang, java, rust
     if java.supported(detail):
         ok = compiled.runnable("java")
         out.append({"id": "java", "label": "Java 25", "mode": "java", "runnable": ok,
@@ -132,6 +132,15 @@ def catalogue(detail: dict) -> list[dict]:
                             "TreeNode / ListNode are defined as on LeetCode. println! inside your "
                             "function is shown per case." if ok else
                             "No Rust compiler on this machine, so this is for reading only."})
+    if golang.supported(detail):
+        ok = compiled.runnable("go")
+        out.append({"id": "go", "label": "Go", "mode": "go", "runnable": ok,
+                    "starter": golang.starter(detail),
+                    "note": "Go 1.26, LeetCode style: a top-level func, no package line or imports "
+                            "needed (the standard packages you use are imported for you). "
+                            "TreeNode / ListNode are defined as on LeetCode; goroutines, sync and "
+                            "channels work. fmt.Println inside your function is shown per case."
+                            if ok else "No Go toolchain on this machine, so this is for reading only."})
     return out
 
 
@@ -165,7 +174,7 @@ def _has(lang: str) -> bool:
 def environment() -> dict:
     import runner
     return {"sandbox": runner.sandbox_kind(), "sandboxNote": runner.sandbox_note(),
-            "java": _has("java"), "rust": _has("rust"), "cpp": _HAS_CPP, "pandas": _HAS_PANDAS,
+            "java": _has("java"), "rust": _has("rust"), "go": _has("go"), "cpp": _HAS_CPP, "pandas": _HAS_PANDAS,
             "wallTimeout": runner.WALL_TIMEOUT, "cpuSeconds": runner.CPU_SECONDS,
             "memoryMB": runner.MEMORY_BYTES >> 20}
 

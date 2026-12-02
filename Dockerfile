@@ -11,7 +11,7 @@ FROM python:3.12-alpine
 
 LABEL org.opencontainers.image.title="FastPrep practice" \
       org.opencontainers.image.description="Browse, filter and solve 4,596 reported \
-interview problems offline: rendered statements, source screenshots, a Python/C++/Java/Rust/SQL editor \
+interview problems offline: rendered statements, source screenshots, a Python/C++/Java/Rust/Go/SQL editor \
 with Vim keys, and a test runner that executes your code in a bubblewrap sandbox."
 
 # bubblewrap is what isolates user code. Without it the app still runs, but it
@@ -33,6 +33,22 @@ RUN apk add --no-cache g++ \
 RUN apk add --no-cache openjdk25-jdk rust \
  && (/usr/lib/jvm/default-jvm/bin/java -Xshare:dump >/dev/null 2>&1 || true)
 ENV PATH="/usr/lib/jvm/default-jvm/bin:${PATH}"
+
+# Go solutions. The standard library is compiled once, here, into read-only
+# archives; the runner calls the compiler and linker directly against them
+# (importcfg), so no run ever writes a build cache another run would read.
+RUN apk add --no-cache go \
+ && export CGO_ENABLED=0 GOCACHE=/tmp/gobuild HOME=/tmp \
+ && go build std \
+ && mkdir -p /usr/local/share/fp-gostd/pkg \
+ && go list -export -f '{{if .Export}}{{.ImportPath}}={{.Export}}{{end}}' std \
+    | while IFS== read -r p f; do \
+        d=/usr/local/share/fp-gostd/pkg/$p.a; mkdir -p "$(dirname "$d")"; cp "$f" "$d"; \
+        echo "packagefile $p=$d"; \
+      done > /usr/local/share/fp-gostd/importcfg \
+ && rm -rf /tmp/gobuild \
+ && chmod -R a+rX,go-w /usr/local/share/fp-gostd
+ENV FP_GOROOT=/usr/lib/go FP_GO_IMPORTCFG=/usr/local/share/fp-gostd/importcfg
 
 WORKDIR /app
 COPY fastprep/practice/ /app/practice/

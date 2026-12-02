@@ -379,7 +379,7 @@ class Handler(BaseHTTPRequestHandler):
             if url.path == "/api/check":
                 detail = BANK.detail(body.get("problemId") or "")
                 lang = body.get("language") or "cpp"
-                if not detail or lang not in ("cpp", "java", "rust") \
+                if not detail or lang not in ("cpp", "java", "rust", "go") \
                         or not languages.catalogue_has(detail, lang):
                     return self._json({"diagnostics": []})
                 if lang == "cpp":
@@ -476,7 +476,7 @@ class Handler(BaseHTTPRequestHandler):
         if not cases:
             return self._error(400, "this problem declares no inputs to generate")
         out_type = (detail.get("examples") or [{}])[0].get("outputType") or "int"
-        if body.get("language") in ("cpp", "java", "rust"):
+        if body.get("language") in ("cpp", "java", "rust", "go"):
             lang = body["language"]
             result = (runner.fuzz_cpp(body.get("code") or "", sol["code"], detail, cases)
                       if lang == "cpp" else
@@ -511,7 +511,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._error(404, "no problem with id %r" % pid)
         if body.get("language") == "cpp":
             result = runner.run_cpp_script(body.get("code") or "")
-        elif body.get("language") in ("java", "rust"):
+        elif body.get("language") in ("java", "rust", "go"):
             result = compiled.script(body["language"], body.get("code") or "")
         else:
             result = runner.run_script(body.get("code") or "")
@@ -549,7 +549,7 @@ class Handler(BaseHTTPRequestHandler):
 
         if spec["mode"] == "sql":
             result = runner.run_sql(code, detail.get("tabular") or {})
-        elif spec["mode"] in ("python", "cpp", "java", "rust"):
+        elif spec["mode"] in ("python", "cpp", "java", "rust", "go"):
             include = (body.get("include") or "all").lower()
             submit = include == "submit"
             if submit:
@@ -577,7 +577,7 @@ class Handler(BaseHTTPRequestHandler):
                     c["validator"] = validator
             if spec["mode"] == "cpp":
                 result = runner.run_cpp(code, cases, detail)
-            elif spec["mode"] in ("java", "rust"):
+            elif spec["mode"] in ("java", "rust", "go"):
                 result = compiled.run(spec["mode"], code, cases, detail)
             else:
                 result = runner.run_python(code, cases, detail.get("functionName") or "solve")
@@ -663,7 +663,7 @@ class Handler(BaseHTTPRequestHandler):
             return []
         if mode == "cpp":
             res = runner.run_cpp(code, [dict(c) for c in big], detail)
-        elif mode in ("java", "rust"):
+        elif mode in ("java", "rust", "go"):
             res = compiled.run(mode, code, [dict(c) for c in big], detail)
         else:
             res = runner.run_python(code, [dict(c) for c in big], detail.get("functionName") or "solve")
@@ -673,7 +673,7 @@ class Handler(BaseHTTPRequestHandler):
             n = max((len(i["rawValue"]) for i in c["inputs"]), default=0)
             # compiled languages are judged on time spent inside your function
             # (the JVM's start-up is not counted), Python on its own pace
-            limit = (max(1000, 3 * c["refMs"]) if mode in ("cpp", "rust") else
+            limit = (max(1000, 3 * c["refMs"]) if mode in ("cpp", "rust", "go") else
                      max(1500, 4 * c["refMs"]) if mode == "java" else max(2000, 5 * c["refMs"]))
             r = got.get(c["id"]) or {}
             entry = {"id": c["id"], "big": True, "ms": r.get("ms"), "limitMs": round(limit),
