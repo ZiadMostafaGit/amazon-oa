@@ -193,6 +193,28 @@ with sync_playwright() as p:
     setup("cat cat\n"); keys(["/"]); pg.keyboard.type("cat"); pg.keyboard.press("Enter"); keys("x")
     check("vim / search still works", val(), "cat at\n")
 
+    # ---------- motions against real Neovim (tools/vim_nvim_expected.json) ----------
+    X = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "vim_nvim_expected.json")))
+    C, N, KNOWN = X["cases"], X["nvim"], set(X["known"])
+    mism = []
+    for lang, text in C["texts"].items():
+        for (l, c) in C["starts"][lang]:
+            for seq in C["seqs"]:
+                key = "%s|%d,%d|%s" % (lang, l, c, seq)
+                if key in KNOWN: continue
+                setup(text, lang="cpp" if lang == "cpp" else "python", cur=(l, c))
+                keys([{"V": "Shift+V"}.get(ch, ch) for ch in seq]); pg.wait_for_timeout(10)
+                b_ = pg.evaluate("""()=>{const v=cm.state.vim; const m=v.visualMode?(v.visualLine?'V':'v'):(v.insertMode?'i':'n');
+                   const a=v.visualMode?v.sel.anchor:cm.getCursor(), h=v.visualMode?v.sel.head:cm.getCursor();
+                   return {m:m, v:[a.line,a.ch], c:[h.line,h.ch], t:cm.getValue()}}""")
+                a_ = N[key]
+                cur_ = b_["c"] if not (a_["m"][0] == "n" and b_["m"] == "i") else [b_["c"][0], max(0, b_["c"][1] - 1)]
+                same = (a_["t"].rstrip("\n") == b_["t"].rstrip("\n") and a_["c"] == cur_ and
+                        (a_["m"][0] == b_["m"][0] or b_["m"] == "i") and (a_["m"][0] not in "vV" or a_["v"] == b_["v"]))
+                if not same: mism.append("%s nvim=%s cm=%s" % (key, a_["c"], b_["c"]))
+                pg.keyboard.press("Escape"); pg.keyboard.press("Escape")
+    check("%d motion cases match Neovim" % (len(C["texts"]) and sum(len(C["starts"][k]) for k in C["texts"]) * len(C["seqs"]) - len(KNOWN)), mism, [])
+
     print("\npage errors:", errs if errs else "none")
     b.close()
 print("\n%d failed" % len(fails) if fails else "\nall passed")

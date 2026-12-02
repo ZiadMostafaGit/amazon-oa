@@ -25,6 +25,7 @@ window.EditKit = (function () {
   const Pos = CM.Pos;
   const Vim = CM.Vim;
   let active = null;                        /* the editor that last had focus */
+  let recentKeys = '';                      /* last few command-mode keys (yank needs them) */
 
   const firstNonWs = (cm, line) => ((cm.getLine(line) || '').match(/^\s*/)[0].length);
   const inVim = (cm) => !!(cm.state.vim && /^vim/.test(cm.getOption('keyMap')));
@@ -272,6 +273,32 @@ window.EditKit = (function () {
     if (vimDefined || !Vim) return;
     vimDefined = true;
 
+    defineMotions();
+
+    /* y{motion} puts the cursor at the start of what was yanked (yb, yi(,
+       y{), keeps it for yy/yj, follows yk, and goes to column 0 for a
+       linewise text object (yip, a multi-line yi{) - as vim does. */
+    Vim.defineOperator('yank', (cm, args, ranges, oldAnchor, newHead) => {
+      const vim = cm.state.vim, text = cm.getSelection();
+      const r = ranges[0];
+      let to;
+      if (vim.visualMode) {
+        to = [vim.sel.anchor, vim.sel.head, r.head, r.anchor].reduce((m, x) => (CM.cmpPos(x, m) < 0 ? x : m));
+      } else {
+        const start = CM.cmpPos(r.anchor, r.head) <= 0 ? r.anchor : r.head;
+        const textObject = /[ia].$/.test(recentKeys);
+        if (!args.linewise) to = start;
+        else if (textObject) to = Pos(start.line, 0);
+        else if (start.line === oldAnchor.line) to = oldAnchor;
+        else if (newHead && newHead.line === start.line) to = newHead;
+        else to = Pos(start.line, 0);
+      }
+      const len = (cm.getLine(to.line) || '').length;
+      to = Pos(to.line, Math.max(0, Math.min(to.ch, len - 1)));
+      Vim.getRegisterController().pushText(args.registerName, 'yank', text, args.linewise, vim.visualBlock);
+      return to;
+    });
+
     Vim.defineOperator('fpComment', (cm, args, ranges) => {
       const [a, b] = lineSpan(ranges);
       toggleLines(cm, a, b);
@@ -320,6 +347,185 @@ window.EditKit = (function () {
     });
   }
 
+  /* ------------------------------------------------------------------ */
+  /* motions that land where Neovim lands                                */
+  /* CodeMirror's vim gets these wrong: bracket text objects grab the newline
+     after `{` and the indent before `}` and don't search forward; `[(` `])`
+     `[{` `]}` read the raw cursor, which in visual mode is one past the
+     selection; and `}` / `]]` stop on the empty "line" after a file's final
+     newline, which vim doesn't have. Checked against nvim (tools/vimtest.py). */
+  const PAIRS = { '(': ')', '[': ']', '{': '}', '<': '>' };
+
+  function lastRealLine(cm) {
+    const l = cm.lastLine();
+    return l > 0 && cm.getLine(l) === '' ? l - 1 : l;
+  }
+
+  /* the unmatched `ch` (an opening bracket going back, a closing one going
+     forward) from index `at`, or -1 */
+  function unmatched(text, at, ch, dir) {
+    const other = dir < 0 ? PAIRS[ch] : Object.keys(PAIRS).find((k) => PAIRS[k] === ch);
+    let depth = 0;
+    for (let i = at + dir; i >= 0 && i < text.length; i += dir) {
+      if (text[i] === other) depth++;
+      else if (text[i] === ch) { if (depth === 0) return i; depth--; }
+    }
+    return -1;
+  }
+
+  /* the pair of `open` around index `at` (or starting/ending at it): [o, c] */
+  function enclosing(text, at, open) {
+    const close = PAIRS[open];
+    let o;
+    if (text[at] === open) o = at;
+    else if (text[at] === close) { const m = unmatched(text, at, open, -1); o = m; }
+    else o = unmatched(text, at, open, -1);
+    if (o < 0) return null;
+    const c = unmatched(text, o, close, 1);
+    return c < 0 ? null : [o, c];
+  }
+
+  function bracketObject(cm, head, args, vim) {
+    const open = args.ch, close = PAIRS[open], inner = !!args.inner;
+    const text = cm.getValue();
+    const visual = vim.visualMode;
+    const selFrom = visual ? (CM.cmpPos(vim.sel.anchor, vim.sel.head) <= 0 ? vim.sel.anchor : vim.sel.head) : head;
+    const selTo = visual ? (selFrom === vim.sel.anchor ? vim.sel.head : vim.sel.anchor) : head;
+    const a = cm.indexFromPos(selFrom), b = cm.indexFromPos(selTo);
+    const grow = visual && b > a;                  /* repeat i{ / a{ to grow outward */
+
+    const range = (p) => {
+      let s = p[0] + 1, e = p[1];                  /* inner: [s, e) */
+      let linewise = false;
+      if (inner) {
+        const sPos = cm.posFromIndex(s), ePos = cm.posFromIndex(e);
+        const afterOpen = cm.getLine(sPos.line).slice(sPos.ch);
+        const beforeClose = cm.getLine(ePos.line).slice(0, ePos.ch);
+        if (sPos.line < ePos.line && /^\s*$/.test(afterOpen)) s = cm.indexFromPos(Pos(sPos.line + 1, 0));
+        if (sPos.line < ePos.line && /^\s*$/.test(beforeClose)) {
+          e = cm.indexFromPos(Pos(ePos.line, 0)) - 1;          /* through the previous line's newline */
+          linewise = /^\s*$/.test(afterOpen);
+          e++;
+        }
+        if (e < s) e = s;
+      } else { s = p[0]; e = p[1] + 1; }
+      return { s, e, linewise };
+    };
+
+    let found = null, at = a;
+    for (let guard = 0; guard < 200; guard++) {
+      const p = enclosing(text, at, open);
+      if (!p) break;
+      const r = range(p);
+      if (!grow || (r.s <= a && r.e - 1 >= b && (r.s < a || r.e - 1 > b))) { found = r; break; }
+      if (p[0] === 0) break;
+      at = p[0] - 1;
+    }
+    if (!found && !grow) {                         /* not inside one: the next pair forward */
+      const o = text.indexOf(open, a + 1);
+      const c = o >= 0 ? unmatched(text, o, close, 1) : -1;
+      if (c >= 0) found = range([o, c]);
+    }
+    if (!found) return null;
+    if (visual) {
+      if (found.e <= found.s) return null;        /* empty inner: vim leaves the selection */
+      return [cm.posFromIndex(found.s), cm.posFromIndex(found.e - 1)];
+    }
+    if (found.linewise) {
+      args.linewise = true;
+      const sp = cm.posFromIndex(found.s), ep = cm.posFromIndex(found.e - 1);
+      return [Pos(sp.line, 0), Pos(ep.line, 0)];
+    }
+    return [cm.posFromIndex(found.s), cm.posFromIndex(found.e)];
+  }
+
+  /* vim's rule for an exclusive motion under an operator that ends in
+     column 0 of a later line: the end moves back to the end of the previous
+     line, and if the start is at or before the first non-blank the whole
+     thing is linewise (so d} and d]} take whole lines, not a dangling
+     newline). */
+  function exclusiveEnd(cm, head, to, args, input) {
+    if (!input || !input.operator || to.ch !== 0 || to.line <= head.line) return to;
+    if (head.ch <= firstNonWs(cm, head.line)) {
+      args.linewise = true;
+      return Pos(to.line - 1, 0);
+    }
+    return Pos(to.line - 1, cm.getLine(to.line - 1).length);
+  }
+
+  function defineMotions() {
+    /* { and }: to the next empty line (whitespace-only lines are not breaks) */
+    Vim.defineMotion('moveByParagraph', (cm, head, args, vim, input) => {
+      const last = lastRealLine(cm), fwd = !!args.forward;
+      const empty = (l) => cm.getLine(l) === '';
+      let line = Math.min(head.line, last), atEnd = false, atTop = false;
+      for (let n = args.repeat || 1; n > 0; n--) {
+        /* from an empty line, skip the run of empties, then the paragraph;
+           running off the end is only allowed on the last count */
+        if (fwd) {
+          if (atEnd) return null;
+          let l = line;
+          while (l <= last && empty(l)) l++;
+          while (l <= last && !empty(l)) l++;
+          if (l > last) { line = last; atEnd = true; } else line = l;
+        } else {
+          if (atTop) return null;
+          let l = line;
+          while (l >= 0 && empty(l)) l--;
+          while (l >= 0 && !empty(l)) l--;
+          if (l < 0) { line = 0; atTop = true; } else line = l;
+        }
+      }
+      if (fwd && atEnd) {
+        const len = cm.getLine(last).length;
+        const pending = input && input.operator;
+        return Pos(last, pending ? len : Math.max(0, len - 1));
+      }
+      return fwd ? exclusiveEnd(cm, head, Pos(line, 0), args, input) : Pos(line, 0);
+    });
+
+    /* ]] ][ [[ []: a `{` or `}` in column 0, else the first / last line */
+    Vim.defineMotion('fpSection', (cm, head, args) => {
+      const last = lastRealLine(cm), fwd = !!args.forward, ch = args.ch;
+      let line = head.line;
+      for (let n = args.repeat || 1; n > 0; n--) {
+        let l = line + (fwd ? 1 : -1);
+        while (l >= 0 && l <= last && cm.getLine(l).charAt(0) !== ch) l += fwd ? 1 : -1;
+        if (l < 0 || l > last) {
+          if (n > 1) return null;            /* ran out before the count did */
+          line = fwd ? last : 0; break;
+        }
+        line = l;
+      }
+      if (cm.getLine(line).charAt(0) === ch) return Pos(line, 0);
+      return fwd ? Pos(line, firstNonWs(cm, line)) : Pos(0, 0);
+    });
+    [[']]', true, '{'], ['][', true, '}'], ['[[', false, '{'], ['[]', false, '}']].forEach(([k, f, c]) =>
+      Vim.mapCommand(k, 'motion', 'fpSection', { forward: f, ch: c, toJumplist: true }, {}));
+
+    /* [( [{ ]) ]}: the unmatched bracket around the cursor; no move if none */
+    Vim.defineMotion('fpUnmatched', (cm, head, args, vim, input) => {
+      const text = cm.getValue();
+      let at = cm.indexFromPos(head);
+      for (let n = args.repeat || 1; n > 0; n--) {
+        const i = unmatched(text, at, args.ch, args.fwd ? 1 : -1);
+        if (i < 0) return n === (args.repeat || 1) ? null : cm.posFromIndex(at);
+        at = i;
+      }
+      return args.fwd ? exclusiveEnd(cm, head, cm.posFromIndex(at), args, input) : cm.posFromIndex(at);
+    });
+    [['[(', false, '('], ['[{', false, '{'], ['])', true, ')'], [']}', true, '}']].forEach(([k, f, c]) =>
+      Vim.mapCommand(k, 'motion', 'fpUnmatched', { fwd: f, ch: c, toJumplist: true }, {}));
+
+    /* i( a( ib ab i[ a[ i{ a{ iB aB i< a< (and the closing-bracket spellings) */
+    Vim.defineMotion('fpBracketObject', bracketObject);
+    const names = { '(': '(', ')': '(', b: '(', '[': '[', ']': '[', '{': '{', '}': '{', B: '{', '<': '<', '>': '<' };
+    Object.keys(names).forEach((k) => {
+      Vim.mapCommand('i' + k, 'motion', 'fpBracketObject', { inner: true, ch: names[k] }, {});
+      Vim.mapCommand('a' + k, 'motion', 'fpBracketObject', { inner: false, ch: names[k] }, {});
+    });
+  }
+
   /* Keys vim can't express on its own, seen before vim on the input field:
      the char after ys/cs/S, `ds`/`cs`/`ys` (vim would take d, c, y as an
      operator and never see the s), and the first `p` before the clipboard
@@ -336,6 +542,7 @@ window.EditKit = (function () {
         return;
       }
       if (!vimCommandMode(cm) || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key.length === 1) recentKeys = (recentKeys + e.key).slice(-6);
       const vim = cm.state.vim, st = vim.inputState;
       if (e.key === 's' && !vim.visualMode && st.operator && !st.motion && !st.keyBuffer &&
           !st.operatorShortcut && /^(delete|change|yank)$/.test(st.operator)) {

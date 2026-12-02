@@ -1,0 +1,7711 @@
+{
+"about": "Neovim 0.12 (nvim --clean) results for these keys; tools/vimtest.py checks the editor against them. 'known' lists cosmetic or edge-case differences (cursor column in V mode, dap cursor column, whitespace-only lines in ap, yiw on whitespace).",
+"cases": {
+"texts": {
+"py": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"cpp": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"para": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n"
+},
+"starts": {
+"py": [
+[
+4,
+16
+],
+[
+5,
+30
+],
+[
+2,
+15
+]
+],
+"cpp": [
+[
+4,
+17
+],
+[
+3,
+14
+],
+[
+1,
+8
+]
+],
+"para": [
+[
+0,
+2
+],
+[
+3,
+17
+],
+[
+5,
+4
+],
+[
+8,
+0
+]
+]
+},
+"seqs": [
+"}",
+"{",
+"v}",
+"v{",
+"V}",
+"]]",
+"[[",
+"v]]",
+"v[[",
+"][",
+"[]",
+"]}",
+"[{",
+"])",
+"[(",
+"v]}",
+"v[{",
+"v])",
+"v[(",
+"%",
+"v%",
+"vi[",
+"va(",
+"vi{",
+"v2}",
+"d}",
+"y]}",
+"di{",
+"ci(",
+"da[",
+"yi{",
+"vi{i{",
+"va(a(",
+"vi(",
+"d]}",
+"c]}",
+"2}",
+"2{",
+"v2{",
+"d{",
+"dap",
+"vip",
+"di(",
+"di[",
+"vi{",
+"va{",
+"dib",
+"diB",
+"v]}]}",
+"v[(",
+"3]]",
+"yk",
+"yj",
+"yip",
+"yy",
+"yiw",
+"yb",
+"y{",
+"y}",
+"ya(",
+"2yy",
+"yaw",
+"y]}",
+"y[(",
+"vjy",
+"vky"
+]
+},
+"nvim": {
+"py|4,16|}": {
+"v": [
+6,
+15
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"c": [
+6,
+15
+],
+"m": "n"
+},
+"py|4,16|{": {
+"m": "n",
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"c": [
+0,
+0
+],
+"v": [
+0,
+0
+]
+},
+"py|4,16|v}": {
+"c": [
+6,
+15
+],
+"m": "v",
+"v": [
+4,
+16
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n"
+},
+"py|4,16|v{": {
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"v": [
+4,
+16
+],
+"c": [
+0,
+0
+],
+"m": "v"
+},
+"py|4,16|V}": {
+"v": [
+4,
+16
+],
+"m": "V",
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"c": [
+6,
+15
+]
+},
+"py|4,16|]]": {
+"m": "n",
+"c": [
+6,
+8
+],
+"v": [
+6,
+8
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n"
+},
+"py|4,16|[[": {
+"m": "n",
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"v": [
+0,
+0
+],
+"c": [
+0,
+0
+]
+},
+"py|4,16|v]]": {
+"c": [
+6,
+8
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"v": [
+4,
+16
+],
+"m": "v"
+},
+"py|4,16|v[[": {
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"c": [
+0,
+0
+],
+"v": [
+4,
+16
+],
+"m": "v"
+},
+"py|4,16|][": {
+"v": [
+6,
+8
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"c": [
+6,
+8
+],
+"m": "n"
+},
+"py|4,16|[]": {
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"m": "n",
+"v": [
+0,
+0
+],
+"c": [
+0,
+0
+]
+},
+"py|4,16|]}": {
+"v": [
+4,
+16
+],
+"m": "n",
+"c": [
+4,
+16
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n"
+},
+"py|4,16|[{": {
+"v": [
+4,
+16
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"c": [
+4,
+16
+],
+"m": "n"
+},
+"py|4,16|])": {
+"v": [
+4,
+16
+],
+"m": "n",
+"c": [
+4,
+16
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n"
+},
+"py|4,16|[(": {
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"v": [
+4,
+16
+],
+"m": "n",
+"c": [
+4,
+16
+]
+},
+"py|4,16|v]}": {
+"v": [
+4,
+16
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"c": [
+4,
+16
+],
+"m": "v"
+},
+"py|4,16|v[{": {
+"v": [
+4,
+16
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"c": [
+4,
+16
+],
+"m": "v"
+},
+"py|4,16|v])": {
+"m": "v",
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"v": [
+4,
+16
+],
+"c": [
+4,
+16
+]
+},
+"py|4,16|v[(": {
+"v": [
+4,
+16
+],
+"c": [
+4,
+16
+],
+"m": "v",
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n"
+},
+"py|4,16|%": {
+"v": [
+4,
+16
+],
+"c": [
+4,
+16
+],
+"m": "n",
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n"
+},
+"py|4,16|v%": {
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"m": "v",
+"c": [
+4,
+16
+],
+"v": [
+4,
+16
+]
+},
+"py|4,16|vi[": {
+"m": "v",
+"v": [
+5,
+33
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"c": [
+5,
+33
+]
+},
+"py|4,16|va(": {
+"m": "v",
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"v": [
+5,
+23
+],
+"c": [
+5,
+35
+]
+},
+"py|4,16|vi{": {
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"v": [
+4,
+16
+],
+"c": [
+4,
+16
+],
+"m": "v"
+},
+"py|4,16|v2}": {
+"m": "v",
+"c": [
+4,
+16
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"v": [
+4,
+16
+]
+},
+"py|4,16|d}": {
+"c": [
+4,
+15
+],
+"m": "n",
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x\n",
+"v": [
+4,
+15
+]
+},
+"py|4,16|y]}": {
+"m": "n",
+"v": [
+4,
+16
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"c": [
+4,
+16
+]
+},
+"py|4,16|di{": {
+"c": [
+4,
+16
+],
+"m": "n",
+"v": [
+4,
+16
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n"
+},
+"py|4,16|ci(": {
+"m": "n",
+"c": [
+5,
+23
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return ()\n        return 0\n",
+"v": [
+5,
+23
+]
+},
+"py|4,16|da[": {
+"c": [
+5,
+32
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best)\n        return 0\n",
+"m": "n",
+"v": [
+5,
+32
+]
+},
+"py|4,16|yi{": {
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"m": "n",
+"c": [
+4,
+16
+],
+"v": [
+4,
+16
+]
+},
+"py|4,16|vi{i{": {
+"c": [
+4,
+16
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"v": [
+4,
+16
+],
+"m": "v"
+},
+"py|4,16|va(a(": {
+"m": "v",
+"v": [
+5,
+23
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"c": [
+5,
+35
+]
+},
+"py|4,16|vi(": {
+"v": [
+5,
+24
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"c": [
+5,
+34
+],
+"m": "v"
+},
+"py|4,16|d]}": {
+"m": "n",
+"c": [
+4,
+16
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"v": [
+4,
+16
+]
+},
+"py|4,16|c]}": {
+"v": [
+4,
+16
+],
+"m": "n",
+"c": [
+4,
+16
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n"
+},
+"py|4,16|2}": {
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"c": [
+4,
+16
+],
+"m": "n",
+"v": [
+4,
+16
+]
+},
+"py|4,16|2{": {
+"c": [
+4,
+16
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"m": "n",
+"v": [
+4,
+16
+]
+},
+"py|4,16|v2{": {
+"c": [
+4,
+16
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"m": "v",
+"v": [
+4,
+16
+]
+},
+"py|4,16|d{": {
+"t": " in best:\n                return (i - best[x])\n        return 0\n",
+"m": "n",
+"c": [
+0,
+0
+],
+"v": [
+0,
+0
+]
+},
+"py|4,16|dap": {
+"m": "n",
+"v": [
+0,
+0
+],
+"t": "\n",
+"c": [
+0,
+0
+]
+},
+"py|4,16|vip": {
+"v": [
+0,
+0
+],
+"m": "V",
+"c": [
+6,
+0
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n"
+},
+"py|4,16|di(": {
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return ()\n        return 0\n",
+"c": [
+5,
+24
+],
+"m": "n",
+"v": [
+5,
+24
+]
+},
+"py|4,16|di[": {
+"c": [
+5,
+33
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[])\n        return 0\n",
+"m": "n",
+"v": [
+5,
+33
+]
+},
+"py|4,16|va{": {
+"m": "v",
+"v": [
+4,
+16
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"c": [
+4,
+16
+]
+},
+"py|4,16|dib": {
+"m": "n",
+"v": [
+5,
+24
+],
+"c": [
+5,
+24
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return ()\n        return 0\n"
+},
+"py|4,16|diB": {
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"c": [
+4,
+16
+],
+"v": [
+4,
+16
+],
+"m": "n"
+},
+"py|4,16|v]}]}": {
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"v": [
+4,
+16
+],
+"m": "v",
+"c": [
+4,
+16
+]
+},
+"py|4,16|3]]": {
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"m": "n",
+"v": [
+4,
+16
+],
+"c": [
+4,
+16
+]
+},
+"py|4,16|yk": {
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"m": "n",
+"c": [
+3,
+16
+],
+"v": [
+3,
+16
+]
+},
+"py|4,16|yj": {
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"m": "n",
+"c": [
+4,
+16
+],
+"v": [
+4,
+16
+]
+},
+"py|4,16|yip": {
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"m": "n",
+"v": [
+0,
+0
+],
+"c": [
+0,
+0
+]
+},
+"py|4,16|yy": {
+"m": "n",
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"v": [
+4,
+16
+],
+"c": [
+4,
+16
+]
+},
+"py|4,16|yiw": {
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"v": [
+4,
+16
+],
+"m": "n",
+"c": [
+4,
+16
+]
+},
+"py|4,16|yb": {
+"c": [
+4,
+15
+],
+"m": "n",
+"v": [
+4,
+15
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n"
+},
+"py|4,16|y{": {
+"m": "n",
+"v": [
+0,
+0
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"c": [
+0,
+0
+]
+},
+"py|4,16|y}": {
+"m": "n",
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"c": [
+4,
+16
+],
+"v": [
+4,
+16
+]
+},
+"py|4,16|ya(": {
+"m": "n",
+"c": [
+5,
+23
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"v": [
+5,
+23
+]
+},
+"py|4,16|2yy": {
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"m": "n",
+"v": [
+4,
+16
+],
+"c": [
+4,
+16
+]
+},
+"py|4,16|yaw": {
+"v": [
+4,
+16
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"c": [
+4,
+16
+],
+"m": "n"
+},
+"py|4,16|y[(": {
+"c": [
+4,
+16
+],
+"m": "n",
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"v": [
+4,
+16
+]
+},
+"py|4,16|vjy": {
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"c": [
+4,
+16
+],
+"m": "n",
+"v": [
+4,
+16
+]
+},
+"py|4,16|vky": {
+"m": "n",
+"v": [
+3,
+16
+],
+"c": [
+3,
+16
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n"
+},
+"py|5,30|}": {
+"c": [
+6,
+15
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"m": "n",
+"v": [
+6,
+15
+]
+},
+"py|5,30|{": {
+"m": "n",
+"v": [
+0,
+0
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"c": [
+0,
+0
+]
+},
+"py|5,30|v}": {
+"m": "v",
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"c": [
+6,
+15
+],
+"v": [
+5,
+30
+]
+},
+"py|5,30|v{": {
+"v": [
+5,
+30
+],
+"c": [
+0,
+0
+],
+"m": "v",
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n"
+},
+"py|5,30|V}": {
+"c": [
+6,
+15
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"m": "V",
+"v": [
+5,
+30
+]
+},
+"py|5,30|]]": {
+"v": [
+6,
+8
+],
+"c": [
+6,
+8
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"m": "n"
+},
+"py|5,30|[[": {
+"m": "n",
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"v": [
+0,
+0
+],
+"c": [
+0,
+0
+]
+},
+"py|5,30|v]]": {
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"m": "v",
+"c": [
+6,
+8
+],
+"v": [
+5,
+30
+]
+},
+"py|5,30|v[[": {
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"v": [
+5,
+30
+],
+"m": "v",
+"c": [
+0,
+0
+]
+},
+"py|5,30|][": {
+"m": "n",
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"v": [
+6,
+8
+],
+"c": [
+6,
+8
+]
+},
+"py|5,30|[]": {
+"c": [
+0,
+0
+],
+"v": [
+0,
+0
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"m": "n"
+},
+"py|5,30|]}": {
+"m": "n",
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"v": [
+5,
+30
+],
+"c": [
+5,
+30
+]
+},
+"py|5,30|[{": {
+"c": [
+5,
+30
+],
+"m": "n",
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"v": [
+5,
+30
+]
+},
+"py|5,30|])": {
+"v": [
+5,
+35
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"c": [
+5,
+35
+],
+"m": "n"
+},
+"py|5,30|[(": {
+"c": [
+5,
+23
+],
+"v": [
+5,
+23
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"m": "n"
+},
+"py|5,30|v]}": {
+"c": [
+5,
+30
+],
+"m": "v",
+"v": [
+5,
+30
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n"
+},
+"py|5,30|v[{": {
+"m": "v",
+"v": [
+5,
+30
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"c": [
+5,
+30
+]
+},
+"py|5,30|v])": {
+"c": [
+5,
+35
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"v": [
+5,
+30
+],
+"m": "v"
+},
+"py|5,30|v[(": {
+"v": [
+5,
+30
+],
+"c": [
+5,
+23
+],
+"m": "v",
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n"
+},
+"py|5,30|%": {
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"c": [
+5,
+34
+],
+"m": "n",
+"v": [
+5,
+34
+]
+},
+"py|5,30|v%": {
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"v": [
+5,
+30
+],
+"c": [
+5,
+34
+],
+"m": "v"
+},
+"py|5,30|vi[": {
+"v": [
+5,
+33
+],
+"m": "v",
+"c": [
+5,
+33
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n"
+},
+"py|5,30|va(": {
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"v": [
+5,
+23
+],
+"m": "v",
+"c": [
+5,
+35
+]
+},
+"py|5,30|vi{": {
+"m": "v",
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"v": [
+5,
+30
+],
+"c": [
+5,
+30
+]
+},
+"py|5,30|v2}": {
+"c": [
+5,
+30
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"v": [
+5,
+30
+],
+"m": "v"
+},
+"py|5,30|d}": {
+"v": [
+5,
+29
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - be\n",
+"m": "n",
+"c": [
+5,
+29
+]
+},
+"py|5,30|y]}": {
+"m": "n",
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"c": [
+5,
+30
+],
+"v": [
+5,
+30
+]
+},
+"py|5,30|di{": {
+"m": "n",
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"c": [
+5,
+30
+],
+"v": [
+5,
+30
+]
+},
+"py|5,30|ci(": {
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return ()\n        return 0\n",
+"v": [
+5,
+23
+],
+"c": [
+5,
+23
+],
+"m": "n"
+},
+"py|5,30|da[": {
+"m": "n",
+"c": [
+5,
+32
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best)\n        return 0\n",
+"v": [
+5,
+32
+]
+},
+"py|5,30|yi{": {
+"c": [
+5,
+30
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"m": "n",
+"v": [
+5,
+30
+]
+},
+"py|5,30|vi{i{": {
+"m": "v",
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"c": [
+5,
+30
+],
+"v": [
+5,
+30
+]
+},
+"py|5,30|va(a(": {
+"v": [
+5,
+23
+],
+"m": "v",
+"c": [
+5,
+35
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n"
+},
+"py|5,30|vi(": {
+"c": [
+5,
+34
+],
+"v": [
+5,
+24
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"m": "v"
+},
+"py|5,30|d]}": {
+"c": [
+5,
+30
+],
+"m": "n",
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"v": [
+5,
+30
+]
+},
+"py|5,30|c]}": {
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"c": [
+5,
+30
+],
+"m": "n",
+"v": [
+5,
+30
+]
+},
+"py|5,30|2}": {
+"c": [
+5,
+30
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"v": [
+5,
+30
+],
+"m": "n"
+},
+"py|5,30|2{": {
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"m": "n",
+"v": [
+5,
+30
+],
+"c": [
+5,
+30
+]
+},
+"py|5,30|v2{": {
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"m": "v",
+"v": [
+5,
+30
+],
+"c": [
+5,
+30
+]
+},
+"py|5,30|d{": {
+"v": [
+0,
+0
+],
+"m": "n",
+"t": "st[x])\n        return 0\n",
+"c": [
+0,
+0
+]
+},
+"py|5,30|dap": {
+"m": "n",
+"t": "\n",
+"v": [
+0,
+0
+],
+"c": [
+0,
+0
+]
+},
+"py|5,30|vip": {
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"m": "V",
+"v": [
+0,
+0
+],
+"c": [
+6,
+0
+]
+},
+"py|5,30|di(": {
+"c": [
+5,
+24
+],
+"m": "n",
+"v": [
+5,
+24
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return ()\n        return 0\n"
+},
+"py|5,30|di[": {
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[])\n        return 0\n",
+"v": [
+5,
+33
+],
+"m": "n",
+"c": [
+5,
+33
+]
+},
+"py|5,30|va{": {
+"m": "v",
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"v": [
+5,
+30
+],
+"c": [
+5,
+30
+]
+},
+"py|5,30|dib": {
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return ()\n        return 0\n",
+"c": [
+5,
+24
+],
+"m": "n",
+"v": [
+5,
+24
+]
+},
+"py|5,30|diB": {
+"m": "n",
+"v": [
+5,
+30
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"c": [
+5,
+30
+]
+},
+"py|5,30|v]}]}": {
+"m": "v",
+"c": [
+5,
+30
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"v": [
+5,
+30
+]
+},
+"py|5,30|3]]": {
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"v": [
+5,
+30
+],
+"c": [
+5,
+30
+],
+"m": "n"
+},
+"py|5,30|yk": {
+"c": [
+4,
+24
+],
+"m": "n",
+"v": [
+4,
+24
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n"
+},
+"py|5,30|yj": {
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"m": "n",
+"v": [
+5,
+30
+],
+"c": [
+5,
+30
+]
+},
+"py|5,30|yip": {
+"v": [
+0,
+0
+],
+"m": "n",
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"c": [
+0,
+0
+]
+},
+"py|5,30|yy": {
+"m": "n",
+"v": [
+5,
+30
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"c": [
+5,
+30
+]
+},
+"py|5,30|yiw": {
+"m": "n",
+"v": [
+5,
+28
+],
+"c": [
+5,
+28
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n"
+},
+"py|5,30|yb": {
+"v": [
+5,
+28
+],
+"m": "n",
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"c": [
+5,
+28
+]
+},
+"py|5,30|y{": {
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"c": [
+0,
+0
+],
+"m": "n",
+"v": [
+0,
+0
+]
+},
+"py|5,30|y}": {
+"m": "n",
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"c": [
+5,
+30
+],
+"v": [
+5,
+30
+]
+},
+"py|5,30|ya(": {
+"c": [
+5,
+23
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"m": "n",
+"v": [
+5,
+23
+]
+},
+"py|5,30|2yy": {
+"v": [
+5,
+30
+],
+"c": [
+5,
+30
+],
+"m": "n",
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n"
+},
+"py|5,30|yaw": {
+"v": [
+5,
+27
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"m": "n",
+"c": [
+5,
+27
+]
+},
+"py|5,30|y[(": {
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"m": "n",
+"c": [
+5,
+23
+],
+"v": [
+5,
+23
+]
+},
+"py|5,30|vjy": {
+"c": [
+5,
+30
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"v": [
+5,
+30
+],
+"m": "n"
+},
+"py|5,30|vky": {
+"v": [
+4,
+24
+],
+"c": [
+4,
+24
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"m": "n"
+},
+"py|2,15|}": {
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"c": [
+6,
+15
+],
+"m": "n",
+"v": [
+6,
+15
+]
+},
+"py|2,15|{": {
+"m": "n",
+"c": [
+0,
+0
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"v": [
+0,
+0
+]
+},
+"py|2,15|v}": {
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"c": [
+6,
+15
+],
+"m": "v",
+"v": [
+2,
+15
+]
+},
+"py|2,15|v{": {
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"c": [
+0,
+0
+],
+"v": [
+2,
+15
+],
+"m": "v"
+},
+"py|2,15|V}": {
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"v": [
+2,
+15
+],
+"m": "V",
+"c": [
+6,
+15
+]
+},
+"py|2,15|]]": {
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"c": [
+6,
+8
+],
+"m": "n",
+"v": [
+6,
+8
+]
+},
+"py|2,15|[[": {
+"c": [
+0,
+0
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"m": "n",
+"v": [
+0,
+0
+]
+},
+"py|2,15|v]]": {
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"m": "v",
+"c": [
+6,
+8
+],
+"v": [
+2,
+15
+]
+},
+"py|2,15|v[[": {
+"v": [
+2,
+15
+],
+"c": [
+0,
+0
+],
+"m": "v",
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n"
+},
+"py|2,15|][": {
+"c": [
+6,
+8
+],
+"v": [
+6,
+8
+],
+"m": "n",
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n"
+},
+"py|2,15|[]": {
+"m": "n",
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"v": [
+0,
+0
+],
+"c": [
+0,
+0
+]
+},
+"py|2,15|]}": {
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"c": [
+2,
+21
+],
+"m": "n",
+"v": [
+2,
+21
+]
+},
+"py|2,15|[{": {
+"m": "n",
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"v": [
+2,
+15
+],
+"c": [
+2,
+15
+]
+},
+"py|2,15|])": {
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"m": "n",
+"v": [
+2,
+15
+],
+"c": [
+2,
+15
+]
+},
+"py|2,15|[(": {
+"v": [
+2,
+15
+],
+"c": [
+2,
+15
+],
+"m": "n",
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n"
+},
+"py|2,15|v]}": {
+"v": [
+2,
+15
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"c": [
+2,
+21
+],
+"m": "v"
+},
+"py|2,15|v[{": {
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"c": [
+2,
+15
+],
+"v": [
+2,
+15
+],
+"m": "v"
+},
+"py|2,15|v])": {
+"m": "v",
+"c": [
+2,
+15
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"v": [
+2,
+15
+]
+},
+"py|2,15|v[(": {
+"c": [
+2,
+15
+],
+"v": [
+2,
+15
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"m": "v"
+},
+"py|2,15|%": {
+"c": [
+2,
+21
+],
+"m": "n",
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"v": [
+2,
+21
+]
+},
+"py|2,15|v%": {
+"v": [
+2,
+15
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"c": [
+2,
+21
+],
+"m": "v"
+},
+"py|2,15|vi[": {
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"c": [
+5,
+33
+],
+"m": "v",
+"v": [
+5,
+33
+]
+},
+"py|2,15|va(": {
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"c": [
+3,
+34
+],
+"m": "v",
+"v": [
+3,
+29
+]
+},
+"py|2,15|vi{": {
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"v": [
+2,
+16
+],
+"c": [
+2,
+20
+],
+"m": "v"
+},
+"py|2,15|v2}": {
+"m": "v",
+"v": [
+2,
+15
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"c": [
+2,
+15
+]
+},
+"py|2,15|d}": {
+"c": [
+2,
+14
+],
+"v": [
+2,
+14
+],
+"m": "n",
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = \n"
+},
+"py|2,15|y]}": {
+"v": [
+2,
+15
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"c": [
+2,
+15
+],
+"m": "n"
+},
+"py|2,15|di{": {
+"m": "n",
+"v": [
+2,
+16
+],
+"c": [
+2,
+16
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n"
+},
+"py|2,15|ci(": {
+"c": [
+3,
+29
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate():\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"v": [
+3,
+29
+],
+"m": "n"
+},
+"py|2,15|da[": {
+"m": "n",
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best)\n        return 0\n",
+"v": [
+5,
+32
+],
+"c": [
+5,
+32
+]
+},
+"py|2,15|yi{": {
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"c": [
+2,
+16
+],
+"m": "n",
+"v": [
+2,
+16
+]
+},
+"py|2,15|vi{i{": {
+"m": "v",
+"c": [
+2,
+20
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"v": [
+2,
+16
+]
+},
+"py|2,15|va(a(": {
+"m": "v",
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"v": [
+3,
+29
+],
+"c": [
+3,
+34
+]
+},
+"py|2,15|vi(": {
+"v": [
+3,
+30
+],
+"c": [
+3,
+33
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"m": "v"
+},
+"py|2,15|d]}": {
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = }\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"c": [
+2,
+15
+],
+"m": "n",
+"v": [
+2,
+15
+]
+},
+"py|2,15|c]}": {
+"m": "n",
+"c": [
+2,
+14
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = }\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"v": [
+2,
+14
+]
+},
+"py|2,15|2}": {
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"m": "n",
+"c": [
+2,
+15
+],
+"v": [
+2,
+15
+]
+},
+"py|2,15|2{": {
+"c": [
+2,
+15
+],
+"v": [
+2,
+15
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"m": "n"
+},
+"py|2,15|v2{": {
+"v": [
+2,
+15
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"c": [
+2,
+15
+],
+"m": "v"
+},
+"py|2,15|d{": {
+"c": [
+0,
+0
+],
+"t": "{0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"m": "n",
+"v": [
+0,
+0
+]
+},
+"py|2,15|dap": {
+"v": [
+0,
+0
+],
+"c": [
+0,
+0
+],
+"m": "n",
+"t": "\n"
+},
+"py|2,15|vip": {
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"c": [
+6,
+0
+],
+"m": "V",
+"v": [
+0,
+0
+]
+},
+"py|2,15|di(": {
+"v": [
+3,
+30
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate():\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"m": "n",
+"c": [
+3,
+30
+]
+},
+"py|2,15|di[": {
+"c": [
+5,
+33
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[])\n        return 0\n",
+"v": [
+5,
+33
+],
+"m": "n"
+},
+"py|2,15|va{": {
+"c": [
+2,
+21
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"v": [
+2,
+15
+],
+"m": "v"
+},
+"py|2,15|dib": {
+"m": "n",
+"v": [
+3,
+30
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate():\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"c": [
+3,
+30
+]
+},
+"py|2,15|diB": {
+"m": "n",
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"c": [
+2,
+16
+],
+"v": [
+2,
+16
+]
+},
+"py|2,15|v]}]}": {
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"m": "v",
+"v": [
+2,
+15
+],
+"c": [
+2,
+21
+]
+},
+"py|2,15|3]]": {
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"v": [
+2,
+15
+],
+"m": "n",
+"c": [
+2,
+15
+]
+},
+"py|2,15|yk": {
+"m": "n",
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"c": [
+1,
+15
+],
+"v": [
+1,
+15
+]
+},
+"py|2,15|yj": {
+"v": [
+2,
+15
+],
+"m": "n",
+"c": [
+2,
+15
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n"
+},
+"py|2,15|yip": {
+"m": "n",
+"v": [
+0,
+0
+],
+"c": [
+0,
+0
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n"
+},
+"py|2,15|yy": {
+"c": [
+2,
+15
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"m": "n",
+"v": [
+2,
+15
+]
+},
+"py|2,15|yiw": {
+"m": "n",
+"c": [
+2,
+15
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"v": [
+2,
+15
+]
+},
+"py|2,15|yb": {
+"m": "n",
+"v": [
+2,
+13
+],
+"c": [
+2,
+13
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n"
+},
+"py|2,15|y{": {
+"c": [
+0,
+0
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"v": [
+0,
+0
+],
+"m": "n"
+},
+"py|2,15|y}": {
+"m": "n",
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"v": [
+2,
+15
+],
+"c": [
+2,
+15
+]
+},
+"py|2,15|ya(": {
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"c": [
+3,
+29
+],
+"m": "n",
+"v": [
+3,
+29
+]
+},
+"py|2,15|2yy": {
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"v": [
+2,
+15
+],
+"c": [
+2,
+15
+],
+"m": "n"
+},
+"py|2,15|yaw": {
+"v": [
+2,
+14
+],
+"m": "n",
+"c": [
+2,
+14
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n"
+},
+"py|2,15|y[(": {
+"v": [
+2,
+15
+],
+"c": [
+2,
+15
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"m": "n"
+},
+"py|2,15|vjy": {
+"v": [
+2,
+15
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"m": "n",
+"c": [
+2,
+15
+]
+},
+"py|2,15|vky": {
+"c": [
+1,
+15
+],
+"t": "class Solution:\n    def f(self, nums: list[int]) -> int:\n        best = {0: -1}\n        for i, x in enumerate(nums):\n            if x in best:\n                return (i - best[x])\n        return 0\n",
+"m": "n",
+"v": [
+1,
+15
+]
+},
+"cpp|4,17|}": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"v": [
+7,
+0
+],
+"m": "n",
+"c": [
+7,
+0
+]
+},
+"cpp|4,17|{": {
+"c": [
+0,
+0
+],
+"v": [
+0,
+0
+],
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"m": "n"
+},
+"cpp|4,17|v}": {
+"c": [
+7,
+0
+],
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"v": [
+4,
+17
+],
+"m": "v"
+},
+"cpp|4,17|v{": {
+"c": [
+0,
+0
+],
+"v": [
+4,
+17
+],
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"m": "v"
+},
+"cpp|4,17|V}": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"v": [
+4,
+17
+],
+"c": [
+7,
+0
+],
+"m": "V"
+},
+"cpp|4,17|]]": {
+"m": "n",
+"c": [
+9,
+0
+],
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"v": [
+9,
+0
+]
+},
+"cpp|4,17|[[": {
+"m": "n",
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"c": [
+0,
+0
+],
+"v": [
+0,
+0
+]
+},
+"cpp|4,17|v]]": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"c": [
+9,
+0
+],
+"v": [
+4,
+17
+],
+"m": "v"
+},
+"cpp|4,17|v[[": {
+"m": "v",
+"v": [
+4,
+17
+],
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"c": [
+0,
+0
+]
+},
+"cpp|4,17|][": {
+"v": [
+9,
+0
+],
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"m": "n",
+"c": [
+9,
+0
+]
+},
+"cpp|4,17|[]": {
+"v": [
+0,
+0
+],
+"c": [
+0,
+0
+],
+"m": "n",
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n"
+},
+"cpp|4,17|]}": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"m": "n",
+"c": [
+5,
+8
+],
+"v": [
+5,
+8
+]
+},
+"cpp|4,17|[{": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"c": [
+3,
+22
+],
+"m": "n",
+"v": [
+3,
+22
+]
+},
+"cpp|4,17|])": {
+"c": [
+4,
+17
+],
+"m": "n",
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"v": [
+4,
+17
+]
+},
+"cpp|4,17|[(": {
+"m": "n",
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"c": [
+4,
+17
+],
+"v": [
+4,
+17
+]
+},
+"cpp|4,17|v]}": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"m": "v",
+"v": [
+4,
+17
+],
+"c": [
+5,
+8
+]
+},
+"cpp|4,17|v[{": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"v": [
+4,
+17
+],
+"c": [
+3,
+22
+],
+"m": "v"
+},
+"cpp|4,17|v])": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"v": [
+4,
+17
+],
+"m": "v",
+"c": [
+4,
+17
+]
+},
+"cpp|4,17|v[(": {
+"v": [
+4,
+17
+],
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"c": [
+4,
+17
+],
+"m": "v"
+},
+"cpp|4,17|%": {
+"v": [
+4,
+20
+],
+"m": "n",
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"c": [
+4,
+20
+]
+},
+"cpp|4,17|v%": {
+"c": [
+4,
+20
+],
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"m": "v",
+"v": [
+4,
+17
+]
+},
+"cpp|4,17|vi[": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"v": [
+4,
+19
+],
+"m": "v",
+"c": [
+4,
+19
+]
+},
+"cpp|4,17|va(": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"m": "v",
+"v": [
+4,
+17
+],
+"c": [
+4,
+17
+]
+},
+"cpp|4,17|vi{": {
+"c": [
+4,
+22
+],
+"m": "v",
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"v": [
+4,
+0
+]
+},
+"cpp|4,17|v2}": {
+"c": [
+9,
+0
+],
+"v": [
+4,
+17
+],
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"m": "v"
+},
+"cpp|4,17|d}": {
+"c": [
+4,
+16
+],
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += \n\n    return n;\n}\n",
+"m": "n",
+"v": [
+4,
+16
+]
+},
+"cpp|4,17|y]}": {
+"v": [
+4,
+17
+],
+"c": [
+4,
+17
+],
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"m": "n"
+},
+"cpp|4,17|di{": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n        }\n    }\n\n    return n;\n}\n",
+"m": "n",
+"c": [
+4,
+8
+],
+"v": [
+4,
+8
+]
+},
+"cpp|4,17|ci(": {
+"m": "n",
+"c": [
+4,
+17
+],
+"v": [
+4,
+17
+],
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n"
+},
+"cpp|4,17|da[": {
+"m": "n",
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a;\n        }\n    }\n\n    return n;\n}\n",
+"c": [
+4,
+18
+],
+"v": [
+4,
+18
+]
+},
+"cpp|4,17|yi{": {
+"c": [
+4,
+0
+],
+"v": [
+4,
+0
+],
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"m": "n"
+},
+"cpp|4,17|vi{i{": {
+"v": [
+3,
+0
+],
+"m": "v",
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"c": [
+5,
+9
+]
+},
+"cpp|4,17|va(a(": {
+"c": [
+4,
+17
+],
+"v": [
+4,
+17
+],
+"m": "v",
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n"
+},
+"cpp|4,17|vi(": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"v": [
+4,
+17
+],
+"m": "v",
+"c": [
+4,
+17
+]
+},
+"cpp|4,17|d]}": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += }\n    }\n\n    return n;\n}\n",
+"c": [
+4,
+17
+],
+"m": "n",
+"v": [
+4,
+17
+]
+},
+"cpp|4,17|c]}": {
+"c": [
+4,
+16
+],
+"v": [
+4,
+16
+],
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += }\n    }\n\n    return n;\n}\n",
+"m": "n"
+},
+"cpp|4,17|2}": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"m": "n",
+"c": [
+9,
+0
+],
+"v": [
+9,
+0
+]
+},
+"cpp|4,17|2{": {
+"c": [
+4,
+17
+],
+"v": [
+4,
+17
+],
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"m": "n"
+},
+"cpp|4,17|v2{": {
+"m": "v",
+"c": [
+4,
+17
+],
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"v": [
+4,
+17
+]
+},
+"cpp|4,17|d{": {
+"m": "n",
+"t": "a[i];\n        }\n    }\n\n    return n;\n}\n",
+"c": [
+0,
+0
+],
+"v": [
+0,
+0
+]
+},
+"cpp|4,17|dap": {
+"m": "n",
+"t": "    return n;\n}\n",
+"c": [
+0,
+12
+],
+"v": [
+0,
+12
+]
+},
+"cpp|4,17|vip": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"c": [
+6,
+0
+],
+"m": "V",
+"v": [
+0,
+0
+]
+},
+"cpp|4,17|di(": {
+"v": [
+4,
+17
+],
+"c": [
+4,
+17
+],
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"m": "n"
+},
+"cpp|4,17|di[": {
+"m": "n",
+"v": [
+4,
+19
+],
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[];\n        }\n    }\n\n    return n;\n}\n",
+"c": [
+4,
+19
+]
+},
+"cpp|4,17|va{": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"v": [
+3,
+22
+],
+"m": "v",
+"c": [
+5,
+8
+]
+},
+"cpp|4,17|dib": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"m": "n",
+"c": [
+4,
+17
+],
+"v": [
+4,
+17
+]
+},
+"cpp|4,17|diB": {
+"v": [
+4,
+8
+],
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n        }\n    }\n\n    return n;\n}\n",
+"c": [
+4,
+8
+],
+"m": "n"
+},
+"cpp|4,17|v]}]}": {
+"m": "v",
+"c": [
+6,
+4
+],
+"v": [
+4,
+17
+],
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n"
+},
+"cpp|4,17|3]]": {
+"v": [
+4,
+17
+],
+"m": "n",
+"c": [
+4,
+17
+],
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n"
+},
+"cpp|4,17|yk": {
+"m": "n",
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"v": [
+3,
+17
+],
+"c": [
+3,
+17
+]
+},
+"cpp|4,17|yj": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"m": "n",
+"c": [
+4,
+17
+],
+"v": [
+4,
+17
+]
+},
+"cpp|4,17|yip": {
+"m": "n",
+"c": [
+0,
+0
+],
+"v": [
+0,
+0
+],
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n"
+},
+"cpp|4,17|yy": {
+"c": [
+4,
+17
+],
+"m": "n",
+"v": [
+4,
+17
+],
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n"
+},
+"cpp|4,17|yiw": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"m": "n",
+"v": [
+4,
+17
+],
+"c": [
+4,
+17
+]
+},
+"cpp|4,17|yb": {
+"m": "n",
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"c": [
+4,
+14
+],
+"v": [
+4,
+14
+]
+},
+"cpp|4,17|y{": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"c": [
+0,
+0
+],
+"v": [
+0,
+0
+],
+"m": "n"
+},
+"cpp|4,17|y}": {
+"v": [
+4,
+17
+],
+"m": "n",
+"c": [
+4,
+17
+],
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n"
+},
+"cpp|4,17|ya(": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"v": [
+4,
+17
+],
+"m": "n",
+"c": [
+4,
+17
+]
+},
+"cpp|4,17|2yy": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"c": [
+4,
+17
+],
+"m": "n",
+"v": [
+4,
+17
+]
+},
+"cpp|4,17|yaw": {
+"m": "n",
+"v": [
+4,
+16
+],
+"c": [
+4,
+16
+],
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n"
+},
+"cpp|4,17|y[(": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"m": "n",
+"v": [
+4,
+17
+],
+"c": [
+4,
+17
+]
+},
+"cpp|4,17|vjy": {
+"c": [
+4,
+17
+],
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"m": "n",
+"v": [
+4,
+17
+]
+},
+"cpp|4,17|vky": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"m": "n",
+"c": [
+3,
+17
+],
+"v": [
+3,
+17
+]
+},
+"cpp|3,14|}": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"m": "n",
+"c": [
+7,
+0
+],
+"v": [
+7,
+0
+]
+},
+"cpp|3,14|{": {
+"c": [
+0,
+0
+],
+"v": [
+0,
+0
+],
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"m": "n"
+},
+"cpp|3,14|v}": {
+"v": [
+3,
+14
+],
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"c": [
+7,
+0
+],
+"m": "v"
+},
+"cpp|3,14|v{": {
+"v": [
+3,
+14
+],
+"m": "v",
+"c": [
+0,
+0
+],
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n"
+},
+"cpp|3,14|V}": {
+"v": [
+3,
+14
+],
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"c": [
+7,
+0
+],
+"m": "V"
+},
+"cpp|3,14|]]": {
+"v": [
+9,
+0
+],
+"c": [
+9,
+0
+],
+"m": "n",
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n"
+},
+"cpp|3,14|[[": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"v": [
+0,
+0
+],
+"c": [
+0,
+0
+],
+"m": "n"
+},
+"cpp|3,14|v]]": {
+"m": "v",
+"v": [
+3,
+14
+],
+"c": [
+9,
+0
+],
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n"
+},
+"cpp|3,14|v[[": {
+"m": "v",
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"v": [
+3,
+14
+],
+"c": [
+0,
+0
+]
+},
+"cpp|3,14|][": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"m": "n",
+"c": [
+9,
+0
+],
+"v": [
+9,
+0
+]
+},
+"cpp|3,14|[]": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"v": [
+0,
+0
+],
+"m": "n",
+"c": [
+0,
+0
+]
+},
+"cpp|3,14|]}": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"m": "n",
+"v": [
+6,
+4
+],
+"c": [
+6,
+4
+]
+},
+"cpp|3,14|[{": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"c": [
+2,
+32
+],
+"m": "n",
+"v": [
+2,
+32
+]
+},
+"cpp|3,14|])": {
+"m": "n",
+"v": [
+3,
+20
+],
+"c": [
+3,
+20
+],
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n"
+},
+"cpp|3,14|[(": {
+"c": [
+3,
+11
+],
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"v": [
+3,
+11
+],
+"m": "n"
+},
+"cpp|3,14|v]}": {
+"c": [
+6,
+4
+],
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"m": "v",
+"v": [
+3,
+14
+]
+},
+"cpp|3,14|v[{": {
+"m": "v",
+"v": [
+3,
+14
+],
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"c": [
+2,
+32
+]
+},
+"cpp|3,14|v])": {
+"m": "v",
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"c": [
+3,
+20
+],
+"v": [
+3,
+14
+]
+},
+"cpp|3,14|v[(": {
+"m": "v",
+"v": [
+3,
+14
+],
+"c": [
+3,
+11
+],
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n"
+},
+"cpp|3,14|%": {
+"c": [
+3,
+13
+],
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"v": [
+3,
+13
+],
+"m": "n"
+},
+"cpp|3,14|v%": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"c": [
+3,
+13
+],
+"v": [
+3,
+14
+],
+"m": "v"
+},
+"cpp|3,14|vi[": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"v": [
+3,
+14
+],
+"c": [
+3,
+14
+],
+"m": "v"
+},
+"cpp|3,14|va(": {
+"c": [
+3,
+20
+],
+"v": [
+3,
+11
+],
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"m": "v"
+},
+"cpp|3,14|vi{": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"c": [
+5,
+9
+],
+"m": "v",
+"v": [
+3,
+0
+]
+},
+"cpp|3,14|v2}": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"m": "v",
+"c": [
+9,
+0
+],
+"v": [
+3,
+14
+]
+},
+"cpp|3,14|d}": {
+"m": "n",
+"v": [
+3,
+13
+],
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[\n\n    return n;\n}\n",
+"c": [
+3,
+13
+]
+},
+"cpp|3,14|y]}": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"v": [
+3,
+14
+],
+"m": "n",
+"c": [
+3,
+14
+]
+},
+"cpp|3,14|di{": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n    }\n\n    return n;\n}\n",
+"v": [
+3,
+4
+],
+"m": "n",
+"c": [
+3,
+4
+]
+},
+"cpp|3,14|ci(": {
+"c": [
+3,
+11
+],
+"v": [
+3,
+11
+],
+"m": "n",
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if () {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n"
+},
+"cpp|3,14|da[": {
+"c": [
+3,
+13
+],
+"m": "n",
+"v": [
+3,
+13
+],
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n"
+},
+"cpp|3,14|yi{": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"c": [
+3,
+0
+],
+"m": "n",
+"v": [
+3,
+0
+]
+},
+"cpp|3,14|vi{i{": {
+"c": [
+8,
+13
+],
+"m": "v",
+"v": [
+1,
+0
+],
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n"
+},
+"cpp|3,14|va(a(": {
+"m": "v",
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"c": [
+3,
+20
+],
+"v": [
+3,
+11
+]
+},
+"cpp|3,14|vi(": {
+"c": [
+3,
+19
+],
+"m": "v",
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"v": [
+3,
+12
+]
+},
+"cpp|3,14|d]}": {
+"c": [
+3,
+14
+],
+"v": [
+3,
+14
+],
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[}\n\n    return n;\n}\n",
+"m": "n"
+},
+"cpp|3,14|c]}": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[}\n\n    return n;\n}\n",
+"c": [
+3,
+13
+],
+"m": "n",
+"v": [
+3,
+13
+]
+},
+"cpp|3,14|2}": {
+"v": [
+9,
+0
+],
+"m": "n",
+"c": [
+9,
+0
+],
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n"
+},
+"cpp|3,14|2{": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"v": [
+3,
+14
+],
+"m": "n",
+"c": [
+3,
+14
+]
+},
+"cpp|3,14|v2{": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"v": [
+3,
+14
+],
+"c": [
+3,
+14
+],
+"m": "v"
+},
+"cpp|3,14|d{": {
+"m": "n",
+"t": "i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"c": [
+0,
+0
+],
+"v": [
+0,
+0
+]
+},
+"cpp|3,14|dap": {
+"c": [
+0,
+12
+],
+"m": "n",
+"v": [
+0,
+12
+],
+"t": "    return n;\n}\n"
+},
+"cpp|3,14|vip": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"v": [
+0,
+0
+],
+"c": [
+6,
+0
+],
+"m": "V"
+},
+"cpp|3,14|di(": {
+"c": [
+3,
+12
+],
+"v": [
+3,
+12
+],
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if () {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"m": "n"
+},
+"cpp|3,14|di[": {
+"m": "n",
+"c": [
+3,
+14
+],
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"v": [
+3,
+14
+]
+},
+"cpp|3,14|va{": {
+"m": "v",
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"v": [
+2,
+32
+],
+"c": [
+6,
+4
+]
+},
+"cpp|3,14|dib": {
+"m": "n",
+"c": [
+3,
+12
+],
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if () {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"v": [
+3,
+12
+]
+},
+"cpp|3,14|diB": {
+"m": "n",
+"c": [
+3,
+4
+],
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n    }\n\n    return n;\n}\n",
+"v": [
+3,
+4
+]
+},
+"cpp|3,14|v]}]}": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"m": "v",
+"v": [
+3,
+14
+],
+"c": [
+9,
+0
+]
+},
+"cpp|3,14|3]]": {
+"m": "n",
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"c": [
+3,
+14
+],
+"v": [
+3,
+14
+]
+},
+"cpp|3,14|yk": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"v": [
+2,
+14
+],
+"m": "n",
+"c": [
+2,
+14
+]
+},
+"cpp|3,14|yj": {
+"v": [
+3,
+14
+],
+"c": [
+3,
+14
+],
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"m": "n"
+},
+"cpp|3,14|yip": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"v": [
+0,
+0
+],
+"m": "n",
+"c": [
+0,
+0
+]
+},
+"cpp|3,14|yy": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"v": [
+3,
+14
+],
+"m": "n",
+"c": [
+3,
+14
+]
+},
+"cpp|3,14|yiw": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"v": [
+3,
+14
+],
+"m": "n",
+"c": [
+3,
+14
+]
+},
+"cpp|3,14|yb": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"v": [
+3,
+13
+],
+"m": "n",
+"c": [
+3,
+13
+]
+},
+"cpp|3,14|y{": {
+"m": "n",
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"v": [
+0,
+0
+],
+"c": [
+0,
+0
+]
+},
+"cpp|3,14|y}": {
+"m": "n",
+"c": [
+3,
+14
+],
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"v": [
+3,
+14
+]
+},
+"cpp|3,14|ya(": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"c": [
+3,
+11
+],
+"m": "n",
+"v": [
+3,
+11
+]
+},
+"cpp|3,14|2yy": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"v": [
+3,
+14
+],
+"m": "n",
+"c": [
+3,
+14
+]
+},
+"cpp|3,14|yaw": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"m": "n",
+"c": [
+3,
+14
+],
+"v": [
+3,
+14
+]
+},
+"cpp|3,14|y[(": {
+"v": [
+3,
+11
+],
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"c": [
+3,
+11
+],
+"m": "n"
+},
+"cpp|3,14|vjy": {
+"v": [
+3,
+14
+],
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"c": [
+3,
+14
+],
+"m": "n"
+},
+"cpp|3,14|vky": {
+"c": [
+2,
+14
+],
+"m": "n",
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"v": [
+2,
+14
+]
+},
+"cpp|1,8|}": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"c": [
+7,
+0
+],
+"m": "n",
+"v": [
+7,
+0
+]
+},
+"cpp|1,8|{": {
+"v": [
+0,
+0
+],
+"c": [
+0,
+0
+],
+"m": "n",
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n"
+},
+"cpp|1,8|v}": {
+"c": [
+7,
+0
+],
+"m": "v",
+"v": [
+1,
+8
+],
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n"
+},
+"cpp|1,8|v{": {
+"m": "v",
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"v": [
+1,
+8
+],
+"c": [
+0,
+0
+]
+},
+"cpp|1,8|V}": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"c": [
+7,
+0
+],
+"m": "V",
+"v": [
+1,
+8
+]
+},
+"cpp|1,8|]]": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"m": "n",
+"c": [
+9,
+0
+],
+"v": [
+9,
+0
+]
+},
+"cpp|1,8|[[": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"c": [
+0,
+0
+],
+"m": "n",
+"v": [
+0,
+0
+]
+},
+"cpp|1,8|v]]": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"v": [
+1,
+8
+],
+"m": "v",
+"c": [
+9,
+0
+]
+},
+"cpp|1,8|v[[": {
+"m": "v",
+"v": [
+1,
+8
+],
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"c": [
+0,
+0
+]
+},
+"cpp|1,8|][": {
+"v": [
+9,
+0
+],
+"m": "n",
+"c": [
+9,
+0
+],
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n"
+},
+"cpp|1,8|[]": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"c": [
+0,
+0
+],
+"m": "n",
+"v": [
+0,
+0
+]
+},
+"cpp|1,8|]}": {
+"c": [
+9,
+0
+],
+"m": "n",
+"v": [
+9,
+0
+],
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n"
+},
+"cpp|1,8|[{": {
+"v": [
+0,
+22
+],
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"m": "n",
+"c": [
+0,
+22
+]
+},
+"cpp|1,8|])": {
+"m": "n",
+"v": [
+1,
+8
+],
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"c": [
+1,
+8
+]
+},
+"cpp|1,8|[(": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"m": "n",
+"c": [
+1,
+8
+],
+"v": [
+1,
+8
+]
+},
+"cpp|1,8|v]}": {
+"v": [
+1,
+8
+],
+"m": "v",
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"c": [
+9,
+0
+]
+},
+"cpp|1,8|v[{": {
+"c": [
+0,
+22
+],
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"v": [
+1,
+8
+],
+"m": "v"
+},
+"cpp|1,8|v])": {
+"v": [
+1,
+8
+],
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"c": [
+1,
+8
+],
+"m": "v"
+},
+"cpp|1,8|v[(": {
+"v": [
+1,
+8
+],
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"m": "v",
+"c": [
+1,
+8
+]
+},
+"cpp|1,8|%": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"c": [
+1,
+19
+],
+"v": [
+1,
+19
+],
+"m": "n"
+},
+"cpp|1,8|v%": {
+"v": [
+1,
+8
+],
+"m": "v",
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"c": [
+1,
+19
+]
+},
+"cpp|1,8|vi[": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"m": "v",
+"v": [
+3,
+14
+],
+"c": [
+3,
+14
+]
+},
+"cpp|1,8|va(": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"c": [
+1,
+19
+],
+"v": [
+1,
+18
+],
+"m": "v"
+},
+"cpp|1,8|vi{": {
+"c": [
+8,
+13
+],
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"m": "v",
+"v": [
+1,
+0
+]
+},
+"cpp|1,8|v2}": {
+"v": [
+1,
+8
+],
+"m": "v",
+"c": [
+9,
+0
+],
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n"
+},
+"cpp|1,8|d}": {
+"m": "n",
+"t": "int f(vector<int>& a) {\n    int \n\n    return n;\n}\n",
+"v": [
+1,
+7
+],
+"c": [
+1,
+7
+]
+},
+"cpp|1,8|y]}": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"c": [
+1,
+8
+],
+"m": "n",
+"v": [
+1,
+8
+]
+},
+"cpp|1,8|di{": {
+"v": [
+1,
+0
+],
+"c": [
+1,
+0
+],
+"m": "n",
+"t": "int f(vector<int>& a) {\n}\n"
+},
+"cpp|1,8|ci(": {
+"m": "n",
+"c": [
+1,
+18
+],
+"v": [
+1,
+18
+],
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n"
+},
+"cpp|1,8|da[": {
+"v": [
+3,
+13
+],
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"c": [
+3,
+13
+],
+"m": "n"
+},
+"cpp|1,8|yi{": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"c": [
+1,
+0
+],
+"m": "n",
+"v": [
+1,
+0
+]
+},
+"cpp|1,8|vi{i{": {
+"m": "v",
+"v": [
+1,
+0
+],
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"c": [
+8,
+13
+]
+},
+"cpp|1,8|va(a(": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"v": [
+1,
+18
+],
+"m": "v",
+"c": [
+1,
+19
+]
+},
+"cpp|1,8|vi(": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"v": [
+1,
+8
+],
+"c": [
+1,
+8
+],
+"m": "v"
+},
+"cpp|1,8|d]}": {
+"t": "int f(vector<int>& a) {\n    int \n}\n",
+"v": [
+1,
+7
+],
+"m": "n",
+"c": [
+1,
+7
+]
+},
+"cpp|1,8|c]}": {
+"t": "int f(vector<int>& a) {\n    int \n}\n",
+"v": [
+1,
+7
+],
+"c": [
+1,
+7
+],
+"m": "n"
+},
+"cpp|1,8|2}": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"v": [
+9,
+0
+],
+"c": [
+9,
+0
+],
+"m": "n"
+},
+"cpp|1,8|2{": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"c": [
+1,
+8
+],
+"m": "n",
+"v": [
+1,
+8
+]
+},
+"cpp|1,8|v2{": {
+"v": [
+1,
+8
+],
+"m": "v",
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"c": [
+1,
+8
+]
+},
+"cpp|1,8|d{": {
+"c": [
+0,
+0
+],
+"v": [
+0,
+0
+],
+"m": "n",
+"t": "n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n"
+},
+"cpp|1,8|dap": {
+"m": "n",
+"c": [
+0,
+8
+],
+"t": "    return n;\n}\n",
+"v": [
+0,
+8
+]
+},
+"cpp|1,8|vip": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"c": [
+6,
+0
+],
+"m": "V",
+"v": [
+0,
+0
+]
+},
+"cpp|1,8|di(": {
+"m": "n",
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"v": [
+1,
+19
+],
+"c": [
+1,
+19
+]
+},
+"cpp|1,8|di[": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"v": [
+3,
+14
+],
+"m": "n",
+"c": [
+3,
+14
+]
+},
+"cpp|1,8|va{": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"c": [
+9,
+0
+],
+"m": "v",
+"v": [
+0,
+22
+]
+},
+"cpp|1,8|dib": {
+"m": "n",
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"v": [
+1,
+19
+],
+"c": [
+1,
+19
+]
+},
+"cpp|1,8|diB": {
+"v": [
+1,
+0
+],
+"m": "n",
+"t": "int f(vector<int>& a) {\n}\n",
+"c": [
+1,
+0
+]
+},
+"cpp|1,8|v]}]}": {
+"c": [
+9,
+0
+],
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"m": "v",
+"v": [
+1,
+8
+]
+},
+"cpp|1,8|3]]": {
+"m": "n",
+"c": [
+1,
+8
+],
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"v": [
+1,
+8
+]
+},
+"cpp|1,8|yk": {
+"m": "n",
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"v": [
+0,
+8
+],
+"c": [
+0,
+8
+]
+},
+"cpp|1,8|yj": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"c": [
+1,
+8
+],
+"m": "n",
+"v": [
+1,
+8
+]
+},
+"cpp|1,8|yip": {
+"m": "n",
+"c": [
+0,
+0
+],
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"v": [
+0,
+0
+]
+},
+"cpp|1,8|yy": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"c": [
+1,
+8
+],
+"m": "n",
+"v": [
+1,
+8
+]
+},
+"cpp|1,8|yiw": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"c": [
+1,
+8
+],
+"m": "n",
+"v": [
+1,
+8
+]
+},
+"cpp|1,8|yb": {
+"m": "n",
+"c": [
+1,
+4
+],
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"v": [
+1,
+4
+]
+},
+"cpp|1,8|y{": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"v": [
+0,
+0
+],
+"m": "n",
+"c": [
+0,
+0
+]
+},
+"cpp|1,8|y}": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"c": [
+1,
+8
+],
+"m": "n",
+"v": [
+1,
+8
+]
+},
+"cpp|1,8|ya(": {
+"v": [
+1,
+18
+],
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"m": "n",
+"c": [
+1,
+18
+]
+},
+"cpp|1,8|2yy": {
+"m": "n",
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"v": [
+1,
+8
+],
+"c": [
+1,
+8
+]
+},
+"cpp|1,8|yaw": {
+"v": [
+1,
+8
+],
+"m": "n",
+"c": [
+1,
+8
+],
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n"
+},
+"cpp|1,8|y[(": {
+"v": [
+1,
+8
+],
+"m": "n",
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"c": [
+1,
+8
+]
+},
+"cpp|1,8|vjy": {
+"m": "n",
+"c": [
+1,
+8
+],
+"v": [
+1,
+8
+],
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n"
+},
+"cpp|1,8|vky": {
+"t": "int f(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if (a[i] > 0) {\n            n += a[i];\n        }\n    }\n\n    return n;\n}\n",
+"v": [
+0,
+8
+],
+"c": [
+0,
+8
+],
+"m": "n"
+},
+"para|0,2|}": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"m": "n",
+"v": [
+4,
+0
+],
+"c": [
+4,
+0
+]
+},
+"para|0,2|{": {
+"v": [
+0,
+0
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"m": "n",
+"c": [
+0,
+0
+]
+},
+"para|0,2|v}": {
+"v": [
+0,
+2
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+4,
+0
+],
+"m": "v"
+},
+"para|0,2|v{": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+0,
+0
+],
+"m": "v",
+"v": [
+0,
+2
+]
+},
+"para|0,2|V}": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+4,
+0
+],
+"v": [
+0,
+2
+],
+"m": "V"
+},
+"para|0,2|]]": {
+"v": [
+10,
+0
+],
+"m": "n",
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+10,
+0
+]
+},
+"para|0,2|[[": {
+"m": "n",
+"v": [
+0,
+0
+],
+"c": [
+0,
+0
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n"
+},
+"para|0,2|v]]": {
+"c": [
+10,
+0
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"m": "v",
+"v": [
+0,
+2
+]
+},
+"para|0,2|v[[": {
+"c": [
+0,
+0
+],
+"m": "v",
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+0,
+2
+]
+},
+"para|0,2|][": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+10,
+0
+],
+"m": "n",
+"c": [
+10,
+0
+]
+},
+"para|0,2|[]": {
+"v": [
+0,
+0
+],
+"c": [
+0,
+0
+],
+"m": "n",
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n"
+},
+"para|0,2|]}": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+0,
+2
+],
+"m": "n",
+"v": [
+0,
+2
+]
+},
+"para|0,2|[{": {
+"c": [
+0,
+2
+],
+"v": [
+0,
+2
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"m": "n"
+},
+"para|0,2|])": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"m": "n",
+"c": [
+0,
+2
+],
+"v": [
+0,
+2
+]
+},
+"para|0,2|[(": {
+"v": [
+0,
+2
+],
+"m": "n",
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+0,
+2
+]
+},
+"para|0,2|v]}": {
+"v": [
+0,
+2
+],
+"m": "v",
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+0,
+2
+]
+},
+"para|0,2|v[{": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+0,
+2
+],
+"m": "v",
+"c": [
+0,
+2
+]
+},
+"para|0,2|v])": {
+"c": [
+0,
+2
+],
+"m": "v",
+"v": [
+0,
+2
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n"
+},
+"para|0,2|v[(": {
+"m": "v",
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+0,
+2
+],
+"v": [
+0,
+2
+]
+},
+"para|0,2|%": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+0,
+7
+],
+"m": "n",
+"v": [
+0,
+7
+]
+},
+"para|0,2|v%": {
+"m": "v",
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+0,
+2
+],
+"c": [
+0,
+7
+]
+},
+"para|0,2|vi[": {
+"m": "v",
+"v": [
+1,
+9
+],
+"c": [
+1,
+12
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n"
+},
+"para|0,2|va(": {
+"m": "v",
+"c": [
+0,
+7
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+0,
+5
+]
+},
+"para|0,2|vi{": {
+"v": [
+3,
+13
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+3,
+18
+],
+"m": "v"
+},
+"para|0,2|v2}": {
+"m": "v",
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+6,
+0
+],
+"v": [
+0,
+2
+]
+},
+"para|0,2|d}": {
+"t": "de\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+0,
+1
+],
+"v": [
+0,
+1
+],
+"m": "n"
+},
+"para|0,2|y]}": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+0,
+2
+],
+"m": "n",
+"v": [
+0,
+2
+]
+},
+"para|0,2|di{": {
+"c": [
+3,
+13
+],
+"m": "n",
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+3,
+13
+]
+},
+"para|0,2|ci(": {
+"t": "def f():\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"m": "n",
+"v": [
+0,
+5
+],
+"c": [
+0,
+5
+]
+},
+"para|0,2|da[": {
+"t": "def f(a):\n    x = \n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+1,
+7
+],
+"m": "n",
+"v": [
+1,
+7
+]
+},
+"para|0,2|yi{": {
+"c": [
+3,
+13
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+3,
+13
+],
+"m": "n"
+},
+"para|0,2|vi{i{": {
+"c": [
+3,
+18
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+3,
+13
+],
+"m": "v"
+},
+"para|0,2|va(a(": {
+"v": [
+0,
+5
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"m": "v",
+"c": [
+0,
+7
+]
+},
+"para|0,2|vi(": {
+"m": "v",
+"v": [
+0,
+6
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+0,
+6
+]
+},
+"para|0,2|d]}": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+0,
+2
+],
+"m": "n",
+"v": [
+0,
+2
+]
+},
+"para|0,2|c]}": {
+"c": [
+0,
+2
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"m": "n",
+"v": [
+0,
+2
+]
+},
+"para|0,2|2}": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"m": "n",
+"c": [
+6,
+0
+],
+"v": [
+6,
+0
+]
+},
+"para|0,2|2{": {
+"v": [
+0,
+2
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"m": "n",
+"c": [
+0,
+2
+]
+},
+"para|0,2|v2{": {
+"v": [
+0,
+2
+],
+"m": "v",
+"c": [
+0,
+2
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n"
+},
+"para|0,2|d{": {
+"v": [
+0,
+0
+],
+"c": [
+0,
+0
+],
+"m": "n",
+"t": "f f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n"
+},
+"para|0,2|dap": {
+"v": [
+0,
+2
+],
+"t": "    return y\n\n\nz = 1\n  \nw = 2\n",
+"m": "n",
+"c": [
+0,
+2
+]
+},
+"para|0,2|vip": {
+"m": "V",
+"v": [
+0,
+2
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+3,
+0
+]
+},
+"para|0,2|di(": {
+"v": [
+0,
+6
+],
+"c": [
+0,
+6
+],
+"m": "n",
+"t": "def f():\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n"
+},
+"para|0,2|di[": {
+"m": "n",
+"c": [
+1,
+9
+],
+"t": "def f(a):\n    x = []\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+1,
+9
+]
+},
+"para|0,2|va{": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+3,
+19
+],
+"m": "v",
+"v": [
+3,
+12
+]
+},
+"para|0,2|dib": {
+"t": "def f():\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+0,
+6
+],
+"m": "n",
+"c": [
+0,
+6
+]
+},
+"para|0,2|diB": {
+"v": [
+3,
+13
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+3,
+13
+],
+"m": "n"
+},
+"para|0,2|v]}]}": {
+"v": [
+0,
+2
+],
+"c": [
+0,
+2
+],
+"m": "v",
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n"
+},
+"para|0,2|3]]": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+0,
+2
+],
+"c": [
+0,
+2
+],
+"m": "n"
+},
+"para|0,2|yk": {
+"m": "n",
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+0,
+2
+],
+"c": [
+0,
+2
+]
+},
+"para|0,2|yj": {
+"v": [
+0,
+2
+],
+"c": [
+0,
+2
+],
+"m": "n",
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n"
+},
+"para|0,2|yip": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+0,
+0
+],
+"c": [
+0,
+0
+],
+"m": "n"
+},
+"para|0,2|yy": {
+"m": "n",
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+0,
+2
+],
+"v": [
+0,
+2
+]
+},
+"para|0,2|yiw": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"m": "n",
+"c": [
+0,
+0
+],
+"v": [
+0,
+0
+]
+},
+"para|0,2|yb": {
+"m": "n",
+"c": [
+0,
+0
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+0,
+0
+]
+},
+"para|0,2|y{": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+0,
+0
+],
+"c": [
+0,
+0
+],
+"m": "n"
+},
+"para|0,2|y}": {
+"c": [
+0,
+2
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"m": "n",
+"v": [
+0,
+2
+]
+},
+"para|0,2|ya(": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+0,
+5
+],
+"c": [
+0,
+5
+],
+"m": "n"
+},
+"para|0,2|2yy": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+0,
+2
+],
+"c": [
+0,
+2
+],
+"m": "n"
+},
+"para|0,2|yaw": {
+"v": [
+0,
+0
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+0,
+0
+],
+"m": "n"
+},
+"para|0,2|y[(": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+0,
+2
+],
+"v": [
+0,
+2
+],
+"m": "n"
+},
+"para|0,2|vjy": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"m": "n",
+"c": [
+0,
+2
+],
+"v": [
+0,
+2
+]
+},
+"para|0,2|vky": {
+"c": [
+0,
+2
+],
+"m": "v",
+"v": [
+0,
+2
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n"
+},
+"para|3,17|}": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+4,
+0
+],
+"m": "n",
+"c": [
+4,
+0
+]
+},
+"para|3,17|{": {
+"m": "n",
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+0,
+0
+],
+"v": [
+0,
+0
+]
+},
+"para|3,17|v}": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+4,
+0
+],
+"m": "v",
+"v": [
+3,
+17
+]
+},
+"para|3,17|v{": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+0,
+0
+],
+"m": "v",
+"v": [
+3,
+17
+]
+},
+"para|3,17|V}": {
+"m": "V",
+"v": [
+3,
+17
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+4,
+0
+]
+},
+"para|3,17|]]": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+10,
+0
+],
+"v": [
+10,
+0
+],
+"m": "n"
+},
+"para|3,17|[[": {
+"m": "n",
+"v": [
+0,
+0
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+0,
+0
+]
+},
+"para|3,17|v]]": {
+"c": [
+10,
+0
+],
+"m": "v",
+"v": [
+3,
+17
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n"
+},
+"para|3,17|v[[": {
+"c": [
+0,
+0
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"m": "v",
+"v": [
+3,
+17
+]
+},
+"para|3,17|][": {
+"c": [
+10,
+0
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"m": "n",
+"v": [
+10,
+0
+]
+},
+"para|3,17|[]": {
+"c": [
+0,
+0
+],
+"m": "n",
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+0,
+0
+]
+},
+"para|3,17|]}": {
+"m": "n",
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+3,
+19
+],
+"v": [
+3,
+19
+]
+},
+"para|3,17|[{": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+3,
+12
+],
+"m": "n",
+"v": [
+3,
+12
+]
+},
+"para|3,17|])": {
+"m": "n",
+"c": [
+3,
+18
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+3,
+18
+]
+},
+"para|3,17|[(": {
+"m": "n",
+"c": [
+3,
+16
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+3,
+16
+]
+},
+"para|3,17|v]}": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+3,
+19
+],
+"v": [
+3,
+17
+],
+"m": "v"
+},
+"para|3,17|v[{": {
+"m": "v",
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+3,
+17
+],
+"c": [
+3,
+12
+]
+},
+"para|3,17|v])": {
+"v": [
+3,
+17
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"m": "v",
+"c": [
+3,
+18
+]
+},
+"para|3,17|v[(": {
+"v": [
+3,
+17
+],
+"c": [
+3,
+16
+],
+"m": "v",
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n"
+},
+"para|3,17|%": {
+"c": [
+3,
+16
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"m": "n",
+"v": [
+3,
+16
+]
+},
+"para|3,17|v%": {
+"v": [
+3,
+17
+],
+"m": "v",
+"c": [
+3,
+16
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n"
+},
+"para|3,17|vi[": {
+"v": [
+3,
+17
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"m": "v",
+"c": [
+3,
+17
+]
+},
+"para|3,17|va(": {
+"v": [
+3,
+16
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+3,
+18
+],
+"m": "v"
+},
+"para|3,17|vi{": {
+"v": [
+3,
+13
+],
+"c": [
+3,
+18
+],
+"m": "v",
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n"
+},
+"para|3,17|v2}": {
+"m": "v",
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+6,
+0
+],
+"v": [
+3,
+17
+]
+},
+"para|3,17|d}": {
+"v": [
+3,
+16
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+3,
+16
+],
+"m": "n"
+},
+"para|3,17|y]}": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+3,
+17
+],
+"c": [
+3,
+17
+],
+"m": "n"
+},
+"para|3,17|di{": {
+"m": "n",
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+3,
+13
+],
+"v": [
+3,
+13
+]
+},
+"para|3,17|ci(": {
+"m": "n",
+"v": [
+3,
+16
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: ()}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+3,
+16
+]
+},
+"para|3,17|da[": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+3,
+17
+],
+"m": "n",
+"c": [
+3,
+17
+]
+},
+"para|3,17|yi{": {
+"m": "n",
+"c": [
+3,
+13
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+3,
+13
+]
+},
+"para|3,17|vi{i{": {
+"m": "v",
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+3,
+18
+],
+"v": [
+3,
+13
+]
+},
+"para|3,17|va(a(": {
+"m": "v",
+"v": [
+3,
+16
+],
+"c": [
+3,
+18
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n"
+},
+"para|3,17|vi(": {
+"c": [
+3,
+17
+],
+"v": [
+3,
+17
+],
+"m": "v",
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n"
+},
+"para|3,17|d]}": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"m": "n",
+"c": [
+3,
+17
+],
+"v": [
+3,
+17
+]
+},
+"para|3,17|c]}": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+3,
+16
+],
+"c": [
+3,
+16
+],
+"m": "n"
+},
+"para|3,17|2}": {
+"v": [
+6,
+0
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"m": "n",
+"c": [
+6,
+0
+]
+},
+"para|3,17|2{": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+3,
+17
+],
+"m": "n",
+"c": [
+3,
+17
+]
+},
+"para|3,17|v2{": {
+"m": "v",
+"c": [
+3,
+17
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+3,
+17
+]
+},
+"para|3,17|d{": {
+"v": [
+0,
+0
+],
+"m": "n",
+"t": "4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+0,
+0
+]
+},
+"para|3,17|dap": {
+"m": "n",
+"c": [
+0,
+11
+],
+"v": [
+0,
+11
+],
+"t": "    return y\n\n\nz = 1\n  \nw = 2\n"
+},
+"para|3,17|vip": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"m": "V",
+"c": [
+3,
+0
+],
+"v": [
+0,
+0
+]
+},
+"para|3,17|di(": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: ()}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+3,
+17
+],
+"m": "n",
+"v": [
+3,
+17
+]
+},
+"para|3,17|di[": {
+"m": "n",
+"c": [
+3,
+17
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+3,
+17
+]
+},
+"para|3,17|va{": {
+"v": [
+3,
+12
+],
+"c": [
+3,
+19
+],
+"m": "v",
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n"
+},
+"para|3,17|dib": {
+"c": [
+3,
+17
+],
+"m": "n",
+"v": [
+3,
+17
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: ()}\n\n    return y\n\n\nz = 1\n  \nw = 2\n"
+},
+"para|3,17|diB": {
+"m": "n",
+"c": [
+3,
+13
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+3,
+13
+]
+},
+"para|3,17|v]}]}": {
+"m": "v",
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+3,
+17
+],
+"c": [
+3,
+19
+]
+},
+"para|3,17|3]]": {
+"v": [
+3,
+17
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"m": "n",
+"c": [
+3,
+17
+]
+},
+"para|3,17|yk": {
+"m": "n",
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+2,
+8
+],
+"c": [
+2,
+8
+]
+},
+"para|3,17|yj": {
+"m": "n",
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+3,
+17
+],
+"c": [
+3,
+17
+]
+},
+"para|3,17|yip": {
+"m": "n",
+"c": [
+0,
+0
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+0,
+0
+]
+},
+"para|3,17|yy": {
+"m": "n",
+"v": [
+3,
+17
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+3,
+17
+]
+},
+"para|3,17|yiw": {
+"c": [
+3,
+17
+],
+"v": [
+3,
+17
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"m": "n"
+},
+"para|3,17|yb": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+3,
+16
+],
+"m": "n",
+"v": [
+3,
+16
+]
+},
+"para|3,17|y{": {
+"m": "n",
+"v": [
+0,
+0
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+0,
+0
+]
+},
+"para|3,17|y}": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+3,
+17
+],
+"m": "n",
+"v": [
+3,
+17
+]
+},
+"para|3,17|ya(": {
+"v": [
+3,
+16
+],
+"c": [
+3,
+16
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"m": "n"
+},
+"para|3,17|2yy": {
+"m": "n",
+"c": [
+3,
+17
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+3,
+17
+]
+},
+"para|3,17|yaw": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"m": "n",
+"c": [
+3,
+17
+],
+"v": [
+3,
+17
+]
+},
+"para|3,17|y[(": {
+"v": [
+3,
+16
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+3,
+16
+],
+"m": "n"
+},
+"para|3,17|vjy": {
+"c": [
+3,
+17
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"m": "n",
+"v": [
+3,
+17
+]
+},
+"para|3,17|vky": {
+"c": [
+2,
+8
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+2,
+8
+],
+"m": "n"
+},
+"para|5,4|}": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"m": "n",
+"v": [
+6,
+0
+],
+"c": [
+6,
+0
+]
+},
+"para|5,4|{": {
+"m": "n",
+"v": [
+4,
+0
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+4,
+0
+]
+},
+"para|5,4|v}": {
+"m": "v",
+"c": [
+6,
+0
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+5,
+4
+]
+},
+"para|5,4|v{": {
+"v": [
+5,
+4
+],
+"c": [
+4,
+0
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"m": "v"
+},
+"para|5,4|V}": {
+"v": [
+5,
+4
+],
+"m": "V",
+"c": [
+6,
+0
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n"
+},
+"para|5,4|]]": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+10,
+0
+],
+"m": "n",
+"c": [
+10,
+0
+]
+},
+"para|5,4|[[": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"m": "n",
+"c": [
+0,
+0
+],
+"v": [
+0,
+0
+]
+},
+"para|5,4|v]]": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+10,
+0
+],
+"m": "v",
+"v": [
+5,
+4
+]
+},
+"para|5,4|v[[": {
+"c": [
+0,
+0
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"m": "v",
+"v": [
+5,
+4
+]
+},
+"para|5,4|][": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+10,
+0
+],
+"c": [
+10,
+0
+],
+"m": "n"
+},
+"para|5,4|[]": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+0,
+0
+],
+"m": "n",
+"c": [
+0,
+0
+]
+},
+"para|5,4|]}": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+5,
+4
+],
+"m": "n",
+"c": [
+5,
+4
+]
+},
+"para|5,4|[{": {
+"v": [
+5,
+4
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+5,
+4
+],
+"m": "n"
+},
+"para|5,4|])": {
+"m": "n",
+"c": [
+5,
+4
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+5,
+4
+]
+},
+"para|5,4|[(": {
+"m": "n",
+"c": [
+5,
+4
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+5,
+4
+]
+},
+"para|5,4|v]}": {
+"c": [
+5,
+4
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"m": "v",
+"v": [
+5,
+4
+]
+},
+"para|5,4|v[{": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+5,
+4
+],
+"m": "v",
+"c": [
+5,
+4
+]
+},
+"para|5,4|v])": {
+"m": "v",
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+5,
+4
+],
+"c": [
+5,
+4
+]
+},
+"para|5,4|v[(": {
+"m": "v",
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+5,
+4
+],
+"c": [
+5,
+4
+]
+},
+"para|5,4|%": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+5,
+4
+],
+"m": "n",
+"c": [
+5,
+4
+]
+},
+"para|5,4|v%": {
+"v": [
+5,
+4
+],
+"c": [
+5,
+4
+],
+"m": "v",
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n"
+},
+"para|5,4|vi[": {
+"v": [
+5,
+4
+],
+"m": "v",
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+5,
+4
+]
+},
+"para|5,4|va(": {
+"m": "v",
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+5,
+4
+],
+"v": [
+5,
+4
+]
+},
+"para|5,4|vi{": {
+"m": "v",
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+5,
+4
+],
+"v": [
+5,
+4
+]
+},
+"para|5,4|v2}": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+10,
+4
+],
+"m": "v",
+"v": [
+5,
+4
+]
+},
+"para|5,4|d}": {
+"v": [
+5,
+0
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n\n\nz = 1\n  \nw = 2\n",
+"m": "n",
+"c": [
+5,
+0
+]
+},
+"para|5,4|y]}": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+5,
+4
+],
+"m": "n",
+"c": [
+5,
+4
+]
+},
+"para|5,4|di{": {
+"c": [
+5,
+4
+],
+"m": "n",
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+5,
+4
+]
+},
+"para|5,4|ci(": {
+"m": "n",
+"c": [
+5,
+4
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+5,
+4
+]
+},
+"para|5,4|da[": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+5,
+4
+],
+"m": "n",
+"c": [
+5,
+4
+]
+},
+"para|5,4|yi{": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+5,
+4
+],
+"m": "n",
+"c": [
+5,
+4
+]
+},
+"para|5,4|vi{i{": {
+"c": [
+5,
+4
+],
+"v": [
+5,
+4
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"m": "v"
+},
+"para|5,4|va(a(": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"m": "v",
+"c": [
+5,
+4
+],
+"v": [
+5,
+4
+]
+},
+"para|5,4|vi(": {
+"c": [
+5,
+4
+],
+"v": [
+5,
+4
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"m": "v"
+},
+"para|5,4|d]}": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+5,
+4
+],
+"m": "n",
+"v": [
+5,
+4
+]
+},
+"para|5,4|c]}": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+5,
+4
+],
+"m": "n",
+"v": [
+5,
+4
+]
+},
+"para|5,4|2}": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+10,
+4
+],
+"c": [
+10,
+4
+],
+"m": "n"
+},
+"para|5,4|2{": {
+"c": [
+0,
+0
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"m": "n",
+"v": [
+0,
+0
+]
+},
+"para|5,4|v2{": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+0,
+0
+],
+"m": "v",
+"v": [
+5,
+4
+]
+},
+"para|5,4|d{": {
+"c": [
+4,
+0
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\nreturn y\n\n\nz = 1\n  \nw = 2\n",
+"m": "n",
+"v": [
+4,
+0
+]
+},
+"para|5,4|dap": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\nz = 1\n  \nw = 2\n",
+"m": "n",
+"c": [
+5,
+4
+],
+"v": [
+5,
+4
+]
+},
+"para|5,4|vip": {
+"v": [
+5,
+4
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"m": "V",
+"c": [
+5,
+0
+]
+},
+"para|5,4|di(": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+5,
+4
+],
+"m": "n",
+"c": [
+5,
+4
+]
+},
+"para|5,4|di[": {
+"m": "n",
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+5,
+4
+],
+"c": [
+5,
+4
+]
+},
+"para|5,4|va{": {
+"c": [
+5,
+4
+],
+"m": "v",
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+5,
+4
+]
+},
+"para|5,4|dib": {
+"m": "n",
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+5,
+4
+],
+"v": [
+5,
+4
+]
+},
+"para|5,4|diB": {
+"v": [
+5,
+4
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"m": "n",
+"c": [
+5,
+4
+]
+},
+"para|5,4|v]}]}": {
+"v": [
+5,
+4
+],
+"m": "v",
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+5,
+4
+]
+},
+"para|5,4|3]]": {
+"v": [
+5,
+4
+],
+"m": "n",
+"c": [
+5,
+4
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n"
+},
+"para|5,4|yk": {
+"m": "n",
+"c": [
+4,
+0
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+4,
+0
+]
+},
+"para|5,4|yj": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+5,
+4
+],
+"m": "n",
+"v": [
+5,
+4
+]
+},
+"para|5,4|yip": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"m": "n",
+"c": [
+5,
+0
+],
+"v": [
+5,
+0
+]
+},
+"para|5,4|yy": {
+"c": [
+5,
+4
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+5,
+4
+],
+"m": "n"
+},
+"para|5,4|yiw": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+5,
+4
+],
+"m": "n",
+"v": [
+5,
+4
+]
+},
+"para|5,4|yb": {
+"c": [
+4,
+0
+],
+"m": "n",
+"v": [
+4,
+0
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n"
+},
+"para|5,4|y{": {
+"v": [
+4,
+0
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"m": "n",
+"c": [
+4,
+0
+]
+},
+"para|5,4|y}": {
+"m": "n",
+"v": [
+5,
+4
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+5,
+4
+]
+},
+"para|5,4|ya(": {
+"c": [
+5,
+4
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"m": "n",
+"v": [
+5,
+4
+]
+},
+"para|5,4|2yy": {
+"m": "n",
+"v": [
+5,
+4
+],
+"c": [
+5,
+4
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n"
+},
+"para|5,4|yaw": {
+"v": [
+5,
+4
+],
+"c": [
+5,
+4
+],
+"m": "n",
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n"
+},
+"para|5,4|y[(": {
+"m": "n",
+"v": [
+5,
+4
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+5,
+4
+]
+},
+"para|5,4|vjy": {
+"c": [
+5,
+4
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+5,
+4
+],
+"m": "n"
+},
+"para|5,4|vky": {
+"m": "n",
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+4,
+0
+],
+"c": [
+4,
+0
+]
+},
+"para|8,0|}": {
+"m": "n",
+"v": [
+10,
+4
+],
+"c": [
+10,
+4
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n"
+},
+"para|8,0|{": {
+"v": [
+7,
+0
+],
+"c": [
+7,
+0
+],
+"m": "n",
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n"
+},
+"para|8,0|v}": {
+"v": [
+8,
+0
+],
+"m": "v",
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+10,
+4
+]
+},
+"para|8,0|v{": {
+"m": "v",
+"v": [
+8,
+0
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+7,
+0
+]
+},
+"para|8,0|V}": {
+"m": "V",
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+8,
+0
+],
+"c": [
+10,
+4
+]
+},
+"para|8,0|]]": {
+"m": "n",
+"c": [
+10,
+0
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+10,
+0
+]
+},
+"para|8,0|[[": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+0,
+0
+],
+"m": "n",
+"v": [
+0,
+0
+]
+},
+"para|8,0|v]]": {
+"m": "v",
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+8,
+0
+],
+"c": [
+10,
+0
+]
+},
+"para|8,0|v[[": {
+"v": [
+8,
+0
+],
+"m": "v",
+"c": [
+0,
+0
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n"
+},
+"para|8,0|][": {
+"m": "n",
+"c": [
+10,
+0
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+10,
+0
+]
+},
+"para|8,0|[]": {
+"c": [
+0,
+0
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"m": "n",
+"v": [
+0,
+0
+]
+},
+"para|8,0|]}": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+8,
+0
+],
+"c": [
+8,
+0
+],
+"m": "n"
+},
+"para|8,0|[{": {
+"v": [
+8,
+0
+],
+"m": "n",
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+8,
+0
+]
+},
+"para|8,0|])": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"m": "n",
+"c": [
+8,
+0
+],
+"v": [
+8,
+0
+]
+},
+"para|8,0|[(": {
+"m": "n",
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+8,
+0
+],
+"v": [
+8,
+0
+]
+},
+"para|8,0|v]}": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+8,
+0
+],
+"c": [
+8,
+0
+],
+"m": "v"
+},
+"para|8,0|v[{": {
+"c": [
+8,
+0
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"m": "v",
+"v": [
+8,
+0
+]
+},
+"para|8,0|v])": {
+"v": [
+8,
+0
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+8,
+0
+],
+"m": "v"
+},
+"para|8,0|v[(": {
+"v": [
+8,
+0
+],
+"m": "v",
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+8,
+0
+]
+},
+"para|8,0|%": {
+"c": [
+8,
+0
+],
+"m": "n",
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+8,
+0
+]
+},
+"para|8,0|v%": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+8,
+0
+],
+"c": [
+8,
+0
+],
+"m": "v"
+},
+"para|8,0|vi[": {
+"c": [
+8,
+0
+],
+"m": "v",
+"v": [
+8,
+0
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n"
+},
+"para|8,0|va(": {
+"v": [
+8,
+0
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+8,
+0
+],
+"m": "v"
+},
+"para|8,0|vi{": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+8,
+0
+],
+"m": "v",
+"v": [
+8,
+0
+]
+},
+"para|8,0|v2}": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+8,
+0
+],
+"m": "v",
+"c": [
+8,
+0
+]
+},
+"para|8,0|d}": {
+"c": [
+7,
+0
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\n",
+"m": "n",
+"v": [
+7,
+0
+]
+},
+"para|8,0|y]}": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+8,
+0
+],
+"m": "n",
+"v": [
+8,
+0
+]
+},
+"para|8,0|di{": {
+"m": "n",
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+8,
+0
+],
+"c": [
+8,
+0
+]
+},
+"para|8,0|ci(": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+8,
+0
+],
+"m": "n",
+"v": [
+8,
+0
+]
+},
+"para|8,0|da[": {
+"v": [
+8,
+0
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"m": "n",
+"c": [
+8,
+0
+]
+},
+"para|8,0|yi{": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+8,
+0
+],
+"m": "n",
+"c": [
+8,
+0
+]
+},
+"para|8,0|vi{i{": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+8,
+0
+],
+"m": "v",
+"c": [
+8,
+0
+]
+},
+"para|8,0|va(a(": {
+"m": "v",
+"v": [
+8,
+0
+],
+"c": [
+8,
+0
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n"
+},
+"para|8,0|vi(": {
+"m": "v",
+"v": [
+8,
+0
+],
+"c": [
+8,
+0
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n"
+},
+"para|8,0|d]}": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+8,
+0
+],
+"m": "n",
+"c": [
+8,
+0
+]
+},
+"para|8,0|c]}": {
+"v": [
+8,
+0
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"m": "n",
+"c": [
+8,
+0
+]
+},
+"para|8,0|2}": {
+"c": [
+8,
+0
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+8,
+0
+],
+"m": "n"
+},
+"para|8,0|2{": {
+"m": "n",
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+4,
+0
+],
+"c": [
+4,
+0
+]
+},
+"para|8,0|v2{": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+4,
+0
+],
+"m": "v",
+"v": [
+8,
+0
+]
+},
+"para|8,0|d{": {
+"c": [
+7,
+0
+],
+"v": [
+7,
+0
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\nz = 1\n  \nw = 2\n",
+"m": "n"
+},
+"para|8,0|dap": {
+"c": [
+8,
+0
+],
+"m": "n",
+"v": [
+8,
+0
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nw = 2\n"
+},
+"para|8,0|vip": {
+"m": "V",
+"c": [
+8,
+0
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+8,
+0
+]
+},
+"para|8,0|di(": {
+"c": [
+8,
+0
+],
+"m": "n",
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+8,
+0
+]
+},
+"para|8,0|di[": {
+"m": "n",
+"c": [
+8,
+0
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+8,
+0
+]
+},
+"para|8,0|va{": {
+"c": [
+8,
+0
+],
+"v": [
+8,
+0
+],
+"m": "v",
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n"
+},
+"para|8,0|dib": {
+"m": "n",
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+8,
+0
+],
+"v": [
+8,
+0
+]
+},
+"para|8,0|diB": {
+"m": "n",
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+8,
+0
+],
+"v": [
+8,
+0
+]
+},
+"para|8,0|v]}]}": {
+"m": "v",
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+8,
+0
+],
+"c": [
+8,
+0
+]
+},
+"para|8,0|3]]": {
+"m": "n",
+"v": [
+8,
+0
+],
+"c": [
+8,
+0
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n"
+},
+"para|8,0|yk": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"v": [
+7,
+0
+],
+"m": "n",
+"c": [
+7,
+0
+]
+},
+"para|8,0|yj": {
+"m": "n",
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+8,
+0
+],
+"v": [
+8,
+0
+]
+},
+"para|8,0|yip": {
+"v": [
+8,
+0
+],
+"c": [
+8,
+0
+],
+"m": "n",
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n"
+},
+"para|8,0|yy": {
+"c": [
+8,
+0
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"m": "n",
+"v": [
+8,
+0
+]
+},
+"para|8,0|yiw": {
+"m": "n",
+"c": [
+8,
+0
+],
+"v": [
+8,
+0
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n"
+},
+"para|8,0|yb": {
+"c": [
+7,
+0
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"m": "n",
+"v": [
+7,
+0
+]
+},
+"para|8,0|y{": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"m": "n",
+"c": [
+7,
+0
+],
+"v": [
+7,
+0
+]
+},
+"para|8,0|y}": {
+"c": [
+8,
+0
+],
+"v": [
+8,
+0
+],
+"m": "n",
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n"
+},
+"para|8,0|ya(": {
+"c": [
+8,
+0
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"m": "n",
+"v": [
+8,
+0
+]
+},
+"para|8,0|2yy": {
+"m": "n",
+"v": [
+8,
+0
+],
+"c": [
+8,
+0
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n"
+},
+"para|8,0|yaw": {
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+8,
+0
+],
+"m": "n",
+"v": [
+8,
+0
+]
+},
+"para|8,0|y[(": {
+"c": [
+8,
+0
+],
+"v": [
+8,
+0
+],
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"m": "n"
+},
+"para|8,0|vjy": {
+"v": [
+8,
+0
+],
+"c": [
+8,
+0
+],
+"m": "n",
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n"
+},
+"para|8,0|vky": {
+"m": "n",
+"t": "def f(a):\n    x = [1, 2]\n    if x:\n        y = {3: (4)}\n\n    return y\n\n\nz = 1\n  \nw = 2\n",
+"c": [
+7,
+0
+],
+"v": [
+7,
+0
+]
+}
+},
+"known": [
+"cpp|1,8|dap",
+"cpp|1,8|vip",
+"cpp|3,14|dap",
+"cpp|3,14|vip",
+"cpp|4,17|dap",
+"cpp|4,17|vip",
+"para|0,2|dap",
+"para|0,2|vip",
+"para|0,2|vky",
+"para|3,17|dap",
+"para|3,17|vip",
+"para|5,4|dap",
+"para|5,4|vip",
+"para|8,0|dap",
+"para|8,0|d}",
+"para|8,0|vip",
+"py|2,15|vip",
+"py|4,16|vip",
+"py|4,16|yaw",
+"py|4,16|yiw",
+"py|5,30|vip"
+]
+}
