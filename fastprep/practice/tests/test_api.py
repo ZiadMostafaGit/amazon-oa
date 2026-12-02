@@ -456,6 +456,51 @@ class TestCustomCases(ServerCase):
         self.assertTrue(blank[0]["got"])               # but it shows what you returned
         self.assertNotIn(None, [r.get("ok") for r in out["results"] if r.get("expected")])
 
+    def test_add_many_is_all_or_nothing(self):
+        d = self.get("/api/problems/" + self.PID)
+        param = d["cases"][0]["inputs"][0]
+        before = len(d["customCases"])
+        one = lambda raw, exp: {"inputs": [{"name": param["name"], "type": param["type"], "rawValue": raw}],
+                                "expected": exp}
+        out, code = self.post("/api/cases/" + self.PID, {"action": "add-many", "cases": [
+            one("[3,2,1]", "[1,1,1]"), one("[1,2]", ""), {"inputs": [{"name": param["name"], "rawValue": [7, 7]}]}]})
+        self.assertEqual(code, 200, out)
+        self.assertEqual(len(out["customCases"]), before + 3)
+        self.assertEqual(out["customCases"][-1]["inputs"][0]["rawValue"], "[7, 7]")   # a JSON value is accepted too
+        # one bad case refuses the whole batch, and says which one
+        out, code = self.post("/api/cases/" + self.PID, {"action": "add-many", "cases": [
+            one("[1]", "[1]"), one("[1,", "")]})
+        self.assertEqual(code, 400)
+        self.assertIn("case 2", out["error"])
+        out, code = self.post("/api/cases/" + self.PID, {"action": "add-many", "cases": [
+            {"inputs": [{"name": "nope", "rawValue": "1"}]}]})
+        self.assertEqual(code, 400)
+        self.assertIn("missing input", out["error"])
+        self.assertEqual(len(self.get("/api/problems/" + self.PID)["customCases"]), before + 3)
+        out, _ = self.post("/api/cases/" + self.PID, {"action": "delete-all"})
+        self.assertEqual(out["customCases"], [])
+
+    def test_examples_and_generated_cases_can_be_removed_and_restored(self):
+        d = self.get("/api/problems/" + self.PID)
+        ex = d["cases"][0]
+        self.assertFalse(ex["hidden"])
+        out, code = self.post("/api/cases/" + self.PID, {"action": "hide", "key": ex["key"]})
+        self.assertEqual(code, 200)
+        self.assertTrue(out["cases"][0]["hidden"])
+        self.assertTrue(self.get("/api/problems/" + self.PID)["cases"][0]["hidden"])
+        code_ = open(os.path.join(HERE, "solutions", "amazon-stock-span.py")).read()
+        run, _ = self.post("/api/run", {"problemId": self.PID, "language": "python",
+                                        "code": code_, "include": "all"})
+        self.assertNotIn(str(ex["id"]), [str(r["id"]) for r in run["results"]])   # it no longer runs
+        gen = d.get("generatedCases") or []
+        if gen:
+            self.post("/api/cases/" + self.PID, {"action": "hide", "keys": [g["key"] for g in gen]})
+            run, _ = self.post("/api/run", {"problemId": self.PID, "language": "python",
+                                            "code": code_, "include": "all"})
+            self.assertFalse(any(r.get("generated") for r in run["results"]))
+        out, _ = self.post("/api/cases/" + self.PID, {"action": "unhide", "all": True})
+        self.assertFalse(any(c["hidden"] for c in out["cases"] + out["generatedCases"]))
+
     def test_cases_for_an_unknown_problem_are_refused(self):
         out, code = self.post("/api/cases/not-a-problem", {"action": "add", "inputs": []})
         self.assertEqual(code, 404)

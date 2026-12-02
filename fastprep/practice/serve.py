@@ -127,6 +127,52 @@ def _filters_from_query(q: dict) -> tuple[dict, str, int, int, str]:
     return f, sort, limit, offset, direction
 
 
+def _mark_hidden(pid: str, *lists) -> None:
+    """Give every bank case its key, and say which ones you removed."""
+    hidden = PROGRESS.hidden_keys(pid)
+    for cases in lists:
+        for c in cases:
+            c["key"] = PROGRESS.case_key(c)
+            c["hidden"] = c["key"] in hidden
+
+
+def _visible(pid: str, cases: list) -> list:
+    hidden = PROGRESS.hidden_keys(pid)
+    return [c for c in cases if PROGRESS.case_key(c) not in hidden] if hidden else cases
+
+
+def _clean_case(body: dict, params: list) -> dict:
+    """One custom case from the client, checked against the problem's inputs.
+
+    Every bank value is JSON (arrays, numbers, quoted strings, null in trees),
+    so a value that doesn't parse would only fail later, inside the runner,
+    with a far worse message.
+    """
+    inputs = body.get("inputs")
+    if not isinstance(inputs, list):
+        raise ValueError("inputs must be a list")
+    by_name = {i.get("name"): i for i in inputs if isinstance(i, dict)}
+    out = []
+    for p in params:
+        i = by_name.get(p["name"])
+        if i is None:
+            raise ValueError("missing input %r" % p["name"])
+        raw = i.get("rawValue")
+        raw = raw if isinstance(raw, str) else json.dumps(raw)
+        try:
+            json.loads(raw)
+        except ValueError:
+            raise ValueError("%s: %s is not valid JSON" % (p["name"], raw[:80]))
+        out.append({"name": p["name"], "type": p["type"], "rawValue": raw})
+    extra = set(by_name) - {p["name"] for p in params}
+    if extra:
+        raise ValueError("unknown input %s (this problem takes %s)" % (
+            ", ".join(sorted(map(str, extra))), ", ".join(p["name"] for p in params)))
+    exp = body.get("expected")
+    exp = "" if exp is None else exp if isinstance(exp, str) else json.dumps(exp)
+    return {"inputs": out, "expected": exp.strip(), "note": str(body.get("note") or "").strip()[:300]}
+
+
 def _problem_payload(detail: dict) -> dict:
     """Everything the problem view needs, in one place.
 
@@ -139,6 +185,7 @@ def _problem_payload(detail: dict) -> dict:
     detail["cases"] = BANK.runnable_cases(detail)
     detail["customCases"] = PROGRESS.cases(pid)
     detail["generatedCases"] = solutions_mod.generated_cases(pid)
+    _mark_hidden(pid, detail["cases"], detail["generatedCases"])
     detail["progress"] = PROGRESS.get(pid)
     detail["solution"] = solutions_mod.get(pid, detail.get("practiceFormat") or "algorithm",
                                            detail.get("functionName"))
@@ -440,21 +487,52 @@ class Handler(BaseHTTPRequestHandler):
         if not detail:
             return self._error(404, "no problem with id %r" % pid)
         action = (body.get("action") or "add").lower()
-        if action == "delete":
-            PROGRESS.delete_case(int(body["caseId"]))
-        elif action == "update":
-            PROGRESS.update_case(int(body["caseId"]), body.get("inputs"),
-                                 body.get("expected"), body.get("note"))
-        elif action == "add":
-            inputs = body.get("inputs") or []
-            if not isinstance(inputs, list):
-                return self._error(400, "inputs must be a list")
-            # a case with no expected value is still useful: it runs and shows
-            # what your code returns, which is how you explore an edge case
-            PROGRESS.add_case(pid, inputs, body.get("expected") or "", body.get("note") or "")
-        else:
-            return self._error(400, "unknown action %r" % action)
-        return self._json({"customCases": PROGRESS.cases(pid)})
+        params = [{"name": i["name"], "type": i["type"]}
+                  for i in (BANK.runnable_cases(detail) or [{}])[0].get("inputs") or []]
+        try:
+            if action == "delete":
+                PROGRESS.delete_case(int(body["caseId"]))
+            elif action == "delete-all":
+                PROGRESS.delete_all_cases(pid)
+            elif action == "update":
+                PROGRESS.update_case(int(body["caseId"]), body.get("inputs"),
+                                     body.get("expected"), body.get("note"))
+            elif action == "add":
+                # a case with no expected value is still useful: it runs and shows
+                # what your code returns, which is how you explore an edge case
+                c = _clean_case(body, params) if params else {
+                    "inputs": body.get("inputs") or [], "expected": body.get("expected") or "",
+                    "note": body.get("note") or ""}
+                PROGRESS.add_case(pid, c["inputs"], c["expected"], c["note"])
+            elif action == "add-many":
+                items = body.get("cases")
+                if not isinstance(items, list) or not items:
+                    return self._error(400, "cases must be a non-empty list")
+                if len(items) > 500:
+                    return self._error(400, "at most 500 cases at once")
+                clean = []
+                for n, c in enumerate(items, 1):
+                    try:
+                        clean.append(_clean_case(c if isinstance(c, dict) else {}, params))
+                    except ValueError as e:
+                        return self._error(400, "case %d: %s" % (n, e))
+                PROGRESS.add_cases(pid, clean)
+            elif action in ("hide", "unhide"):
+                keys = body.get("keys") or ([body["key"]] if body.get("key") else None)
+                if action == "hide":
+                    if not keys:
+                        return self._error(400, "no case keys")
+                    PROGRESS.hide_cases(pid, [str(k) for k in keys])
+                else:
+                    PROGRESS.unhide_cases(pid, None if body.get("all") else [str(k) for k in keys or []])
+            else:
+                return self._error(400, "unknown action %r" % action)
+        except ValueError as e:
+            return self._error(400, str(e))
+        cases, generated = BANK.runnable_cases(detail), solutions_mod.generated_cases(pid)
+        _mark_hidden(pid, cases, generated)
+        return self._json({"customCases": PROGRESS.cases(pid), "cases": cases,
+                           "generatedCases": generated})
 
     def _fuzz(self, body: dict):
         """Your code against the stored reference, on generated inputs.
@@ -554,10 +632,12 @@ class Handler(BaseHTTPRequestHandler):
             submit = include == "submit"
             if submit:
                 include = "all"
-            cases = [] if include == "custom" else BANK.runnable_cases(detail)
+            # cases you removed (a wrong example, a generated case you disagree
+            # with) don't run
+            cases = [] if include == "custom" else _visible(pid, BANK.runnable_cases(detail))
             if include == "all":
                 out_t = ((detail.get("examples") or [{}])[0] or {}).get("outputType") or "int"
-                for g in solutions_mod.generated_cases(pid):
+                for g in _visible(pid, solutions_mod.generated_cases(pid)):
                     cases.append({"id": g["id"], "inputs": g["inputs"],
                                   "outputType": out_t, "expectedRaw": g["expectedRaw"],
                                   "generated": True})
@@ -570,7 +650,7 @@ class Handler(BaseHTTPRequestHandler):
                                   "custom": True, "note": c["note"]})
             if not cases:
                 return self._error(400, "nothing to run: this problem has no visible "
-                                        "examples and you have added no cases")
+                                        "examples left and you have added no cases")
             validator = detail.get("algorithmOutputValidator")
             if validator:
                 for c in cases:

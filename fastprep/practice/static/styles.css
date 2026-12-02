@@ -1900,3 +1900,22 @@ body.mocking .stuck, body.mocking .linkbtn.reveal, body.mocking .fixwhy, body.mo
 :root.is-light .CodeMirror .fp-find{box-shadow:0 8px 24px rgba(140,149,159,.3)}
 :root.is-light .CodeMirror .fp-find-hit{background:rgba(255,190,60,.35)}
 :root.is-light .CodeMirror .fp-find-cur{background:rgba(255,150,30,.6)}
+
+/* --- test cases: remove/restore, bulk add -------------------------------- */
+.casebar{margin:8px 0 12px;flex-wrap:wrap}
+.casehead{display:flex;align-items:center;justify-content:space-between;gap:8px;
+  margin:14px 0 6px;font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-dim)}
+.casecard.removed{opacity:.5}
+.casecard.removed .kv{text-decoration:line-through;text-decoration-color:var(--ink-faint)}
+.btn.small{padding:2px 8px;font-size:11.5px;text-transform:none;letter-spacing:0}
+.caseform textarea.bulkcases{display:block;width:100%;box-sizing:border-box;min-height:180px;max-height:420px;resize:vertical;
+  margin-top:6px;padding:10px 12px;background:var(--pane);color:var(--ink-strong);border:1px solid var(--line);
+  border-radius:var(--radius-sm);font:12.5px/1.5 var(--mono);tab-size:2;outline:none}
+.caseform textarea.bulkcases:focus{border-color:var(--accent)}
+.bulkstatus{margin-top:8px;font:12px var(--mono);color:var(--ink-dim)}
+.bulkstatus.good{color:var(--good)}
+.bulkstatus.bad{color:var(--bad);white-space:pre-wrap}
+.bulkhelp{margin-top:10px;font-size:12px;color:var(--ink-dim)}
+.bulkhelp summary{cursor:pointer}
+.bulkhelp pre{margin:8px 0 0;padding:10px 12px;background:var(--pane);border:1px solid var(--line);border-radius:var(--radius-sm);
+  font:11.5px/1.55 var(--mono);color:var(--ink);white-space:pre-wrap;overflow-x:auto}

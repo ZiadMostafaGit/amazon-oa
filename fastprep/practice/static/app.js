@@ -28,7 +28,8 @@ const state = {
   vim: localStorage.getItem('fp:vim') === '1',
   relno: localStorage.getItem('fp:relno') !== '0',
   fontSize: parseInt(localStorage.getItem('fp:fs') || '14', 10),
-  showCaseForm: false,
+  caseForm: null,        // null | "one" | "many"
+  bulkText: null,
   topic: '', studyOpen: false, topics: null, finderOpen: false, pathOpen: false, todayOpen: false, mock: null,
 };
 
@@ -220,99 +221,169 @@ function renderChips() {
 }
 
 
-/* ------------------------------------------------------------ custom cases */
+/* ------------------------------------------------------------ test cases */
+/* Every case this problem runs: the published examples and generated cases
+   (which you can remove - hidden for you, restorable, never deleted from the
+   bank), your own cases (deleted for real), one form for a single case and a
+   box for many at once (JSON, one value per line, or Input:/Output: text -
+   see casesio.js). */
+async function casesAction(payload) {
+  const d = state.current;
+  const fresh = await api('api/cases/' + encodeURIComponent(d.id), {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  state.current.customCases = fresh.customCases;
+  if (fresh.cases) state.current.cases = fresh.cases;
+  if (fresh.generatedCases) state.current.generatedCases = fresh.generatedCases;
+  renderCases(); paintMyCases();
+  return fresh;
+}
+
+function caseCard(c, opts) {
+  const row = el('div', 'casecard' + (c.hidden ? ' removed' : ''));
+  const grow = el('div', 'grow');
+  const kv = el('div', 'kv');
+  (c.inputs || []).forEach(i => {
+    kv.append(el('div', 'k', (i.name || '?') + (opts.types ? ' (' + (i.type || '?') + ')' : '')),
+              el('div', 'v', i.rawValue));
+  });
+  kv.append(el('div', 'k', '→ expected'),
+            el('div', 'v', c.expectedRaw || '(none — just show what my code returns)'));
+  grow.append(kv);
+  if (c.note) grow.append(el('div', 'hint', c.note));
+  if (c.hidden) grow.append(el('div', 'hint', 'Removed — it does not run.'));
+  row.append(grow);
+  if (opts.button) row.append(opts.button);
+  return row;
+}
+
 function renderCases() {
   const d = state.current;
   const host = $('#casesHost');
   if (!host) return;
   host.textContent = '';
   const params = ((d.cases && d.cases[0] ? d.cases[0].inputs : []) || []);
+  const outType = (d.cases && d.cases[0] && d.cases[0].outputType) || '';
+  const examples = d.cases || [];
   const generated = d.generatedCases || [];
+  const mine = d.customCases || [];
+  const live = (list) => list.filter(c => !c.hidden);
+  const removed = examples.filter(c => c.hidden).length + generated.filter(c => c.hidden).length;
+  const fail = (e) => alert(e.message || String(e));
 
   /* what this problem actually has to test against */
   const tally = el('div', 'hint');
   tally.innerHTML =
-    '<b>' + (d.cases || []).length + '</b> published example' +
-    ((d.cases || []).length === 1 ? '' : 's') +
-    (generated.length ? ' · <b>' + generated.length + '</b> generated' : '') +
-    ((d.customCases || []).length ? ' · <b>' + (d.customCases || []).length + '</b> of yours' : '') +
+    '<b>' + live(examples).length + '</b> published example' + (live(examples).length === 1 ? '' : 's') +
+    (generated.length ? ' · <b>' + live(generated).length + '</b> generated' : '') +
+    (mine.length ? ' · <b>' + mine.length + '</b> of yours' : '') +
+    (removed ? ' · ' + removed + ' removed' : '') +
     '. ▶ Run tests runs all of them.';
   host.append(tally);
 
+  const tabular = d.practiceFormat === 'tabular';
+  const hideBtn = (c) => {
+    const b = el('button', 'btn ghost', c.hidden ? 'Restore' : 'Remove');
+    b.title = c.hidden ? 'Run this case again' : 'Stop running this case (you can restore it)';
+    b.onclick = () => casesAction({ action: c.hidden ? 'unhide' : 'hide', key: c.key }).catch(fail);
+    return b;
+  };
+
+  /* toolbar */
+  if (!tabular) {
+    const bar = el('div', 'rowbtns casebar');
+    const add = el('button', 'btn', '＋ Add a test case');
+    add.disabled = !params.length;
+    add.title = params.length ? '' : 'This problem declares no inputs to vary';
+    add.onclick = () => { state.caseForm = state.caseForm === 'one' ? null : 'one'; renderCases(); };
+    const many = el('button', 'btn', '⇧ Add many');
+    many.disabled = !params.length;
+    many.title = 'Paste several cases at once: JSON, one value per line, or Input:/Output: text';
+    many.onclick = () => { state.caseForm = state.caseForm === 'many' ? null : 'many'; renderCases(); };
+    const copy = el('button', 'btn ghost', '⧉ Copy all as JSON');
+    copy.title = 'Every case that runs, in the format Add many reads — edit it and paste it back';
+    copy.onclick = async () => {
+      const text = CasesIO.dump(live(examples).concat(live(generated), mine));
+      try { await navigator.clipboard.writeText(text); copy.textContent = '✓ Copied'; }
+      catch (e) { state.caseForm = 'many'; state.bulkText = text; renderCases(); return; }
+      setTimeout(() => { copy.textContent = '⧉ Copy all as JSON'; }, 1500);
+    };
+    bar.append(add, many, copy);
+    if (removed) {
+      const restore = el('button', 'btn ghost', 'Restore ' + removed + ' removed');
+      restore.onclick = () => casesAction({ action: 'unhide', all: true }).catch(fail);
+      bar.append(restore);
+    }
+    host.append(bar);
+  }
+
+  if (state.caseForm === 'one' && params.length) host.append(oneCaseForm(d, params));
+  if (state.caseForm === 'many' && params.length) host.append(manyCasesForm(d, params, outType));
+
+  /* the published examples */
+  if (examples.length && !tabular) {
+    host.append(el('div', 'casehead', 'Published examples'));
+    examples.forEach(c => host.append(caseCard(c, { button: hideBtn(c) })));
+  }
+
   if (generated.length) {
     const box = el('details', 'disclosure');
+    if (state.genOpen) box.open = true;
+    box.addEventListener('toggle', () => { state.genOpen = box.open; });
     const sum = el('summary');
     sum.append(el('span', 'stamp pending', 'generated'),
-               el('span', null, generated.length + ' extra cases'),
-               el('span', 'hint', 'mutations of this problem\u2019s own examples, ' +
+               el('span', null, live(generated).length + ' extra cases'),
+               el('span', 'hint', 'mutations of this problem’s own examples, ' +
                   'answered by the verified reference solution'));
     box.append(sum);
     const inner = el('div', 'inner');
     inner.append(el('div', 'hint',
-      'These encode the reference solution\u2019s behaviour, not a judge\u2019s. They are useful ' +
-      'for catching off-by-one errors the single published example cannot.'));
-    generated.slice(0, 12).forEach(c => {
-      const row = el('div', 'casecard');
-      const kv = el('div', 'kv');
-      (c.inputs || []).forEach(i => {
-        kv.append(el('div', 'k', (i.name || '?')), el('div', 'v', i.rawValue));
-      });
-      kv.append(el('div', 'k', '→ expected'), el('div', 'v', c.expectedRaw));
-      row.append(kv);
-      inner.append(row);
-    });
-    if (generated.length > 12) {
-      inner.append(el('div', 'hint', '…and ' + (generated.length - 12) + ' more.'));
-    }
+      'These encode the reference solution’s behaviour, not a judge’s. Remove any you ' +
+      'disagree with; they stay restorable.'));
+    const allBar = el('div', 'rowbtns');
+    const anyLive = live(generated).length;
+    const all = el('button', 'btn ghost', anyLive ? 'Remove all generated' : 'Restore all generated');
+    all.onclick = () => casesAction({ action: anyLive ? 'hide' : 'unhide',
+                                      keys: generated.map(c => c.key) }).catch(fail);
+    allBar.append(all);
+    inner.append(allBar);
+    generated.forEach(c => inner.append(caseCard(c, { button: hideBtn(c) })));
     box.append(inner);
     host.append(box);
   }
 
-  if (d.practiceFormat === 'tabular') {
+  if (tabular) {
     host.append(el('div', 'hint',
       'Custom cases are for algorithm problems; a tabular problem runs against its own visible cases.'));
     return;
   }
 
-  (d.customCases || []).forEach(c => {
-    const row = el('div', 'casecard');
-    const grow = el('div', 'grow');
-    const kv = el('div', 'kv');
-    (c.inputs || []).forEach(i => {
-      kv.append(el('div', 'k', (i.name || '?') + ' (' + (i.type || '?') + ')'),
-                el('div', 'v', i.rawValue));
-    });
-    kv.append(el('div', 'k', '→ expected'),
-              el('div', 'v', c.expectedRaw || '(none — just show what my code returns)'));
-    grow.append(kv);
-    if (c.note) grow.append(el('div', 'hint', c.note));
-    const del = el('button', 'btn ghost', 'Delete');
-    del.onclick = async () => {
-      await api('api/cases/' + encodeURIComponent(d.id), {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'delete', caseId: c.caseId }),
-      });
-      const fresh = await api('api/problems/' + encodeURIComponent(d.id));
-      state.current.customCases = fresh.customCases;
-      renderCases(); paintMyCases();
-    };
-    row.append(grow, del);
-    host.append(row);
-  });
-
-  if (!state.showCaseForm) {
-    const add = el('button', 'btn', '＋ Add a test case');
-    add.disabled = !params.length;
-    add.title = params.length ? '' : 'This problem declares no inputs to vary';
-    add.onclick = () => { state.showCaseForm = true; renderCases(); };
-    host.append(add);
-    if (!(d.customCases || []).length) {
-      host.append(el('div', 'hint',
-        'Your own cases run alongside the published examples and are kept in progress.db.'));
+  /* yours */
+  if (mine.length) {
+    const head = el('div', 'casehead', 'Your cases');
+    if (mine.length > 1) {
+      const clear = el('button', 'btn ghost small', 'Delete all ' + mine.length);
+      clear.onclick = () => {
+        if (!confirm('Delete all ' + mine.length + ' of your cases for this problem?')) return;
+        casesAction({ action: 'delete-all' }).catch(fail);
+      };
+      head.append(clear);
     }
-    return;
+    host.append(head);
   }
+  mine.forEach(c => {
+    const del = el('button', 'btn ghost', 'Delete');
+    del.onclick = () => casesAction({ action: 'delete', caseId: c.caseId }).catch(fail);
+    host.append(caseCard(c, { types: true, button: del }));
+  });
+  if (!mine.length && !state.caseForm) {
+    host.append(el('div', 'hint',
+      'Your own cases run alongside the published examples and are kept in progress.db.'));
+  }
+}
 
+function oneCaseForm(d, params) {
   const form = el('div', 'caseform');
   const fields = params.map(p => {
     const lab = el('label', null, p.name + '  (' + p.type + ')');
@@ -329,31 +400,91 @@ function renderCases() {
   const note = el('input');
   form.append(expLab, exp, noteLab, note);
   form.append(el('div', 'hint',
-    'Values use the same notation as the examples above: JSON for arrays, quotes for strings.'));
+    'Values use the same notation as the examples: JSON for arrays, quotes for strings.'));
   const bar = el('div', 'rowbtns');
   const save = el('button', 'btn primary', 'Add case');
   save.onclick = async () => {
-    const payload = {
-      action: 'add',
-      inputs: fields.map(f => ({ name: f.name, type: f.type, rawValue: f.input.value })),
-      expected: exp.value.trim(), note: note.value.trim(),
-    };
     try {
-      await api('api/cases/' + encodeURIComponent(d.id), {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
+      await casesAction({
+        action: 'add',
+        inputs: fields.map(f => ({ name: f.name, type: f.type, rawValue: f.input.value })),
+        expected: exp.value.trim(), note: note.value.trim(),
       });
     } catch (e) { alert(e.message); return; }
-    const fresh = await api('api/problems/' + encodeURIComponent(d.id));
-    state.current.customCases = fresh.customCases;
-    state.showCaseForm = false;
-    renderCases(); paintMyCases();
+    state.caseForm = null; renderCases();
   };
   const cancel = el('button', 'btn', 'Cancel');
-  cancel.onclick = () => { state.showCaseForm = false; renderCases(); };
+  cancel.onclick = () => { state.caseForm = null; renderCases(); };
   bar.append(save, cancel);
   form.append(bar);
-  host.append(form);
+  return form;
+}
+
+function manyCasesForm(d, params, outType) {
+  const form = el('div', 'caseform');
+  form.append(el('label', null, 'Paste cases — ' + params.map(p => p.name + ': ' + p.type).join(', ') +
+                                ' → ' + (outType || '?')));
+  const ta = el('textarea', 'bulkcases');
+  ta.spellcheck = false;
+  ta.value = state.bulkText != null ? state.bulkText : CasesIO.template(d.cases && d.cases[0]);
+  const status = el('div', 'bulkstatus');
+  const help = el('details', 'bulkhelp');
+  help.append(el('summary', null, 'Formats it reads'));
+  const names = params.map(p => p.name);
+  const ex = (d.cases && d.cases[0]) || null;
+  const v = (i) => (ex && ex.inputs[i] ? ex.inputs[i].rawValue : '…');
+  help.append(el('pre', null,
+    'JSON objects (expected and note are optional):\n' +
+    '  [ {' + names.map((n, i) => '"' + n + '": ' + v(i)).join(', ') + ', "expected": ' + ((ex && ex.expectedRaw) || '…') + '} ]\n\n' +
+    'JSON arrays, inputs in order then the expected output (optional):\n' +
+    '  [ [' + names.map((n, i) => v(i)).join(', ') + ', ' + ((ex && ex.expectedRaw) || '…') + '] ]\n\n' +
+    'One value per line, a blank line between cases (an extra line is the expected output):\n' +
+    names.map((n, i) => '  ' + v(i)).join('\n') + '\n  ' + ((ex && ex.expectedRaw) || '…') + '\n\n' +
+    'Copied from a statement:\n' +
+    '  Input: ' + names.map((n, i) => n + ' = ' + v(i)).join(', ') + '\n' +
+    '  Output: ' + ((ex && ex.expectedRaw) || '…')));
+  const bar = el('div', 'rowbtns');
+  const save = el('button', 'btn primary', 'Add');
+  const cancel = el('button', 'btn', 'Cancel');
+  let parsed = { cases: [], error: null };
+  const check = () => {
+    state.bulkText = ta.value;
+    parsed = CasesIO.parse(ta.value, params, outType);
+    status.className = 'bulkstatus' + (parsed.error ? ' bad' : parsed.cases.length ? ' good' : '');
+    status.textContent = parsed.error ? parsed.error
+      : parsed.cases.length ? '✓ ' + parsed.cases.length + ' case' + (parsed.cases.length === 1 ? '' : 's') + ' ready'
+      : 'Nothing to add yet';
+    save.disabled = !!parsed.error || !parsed.cases.length;
+    save.textContent = parsed.cases.length ? 'Add ' + parsed.cases.length + ' case' + (parsed.cases.length === 1 ? '' : 's') : 'Add';
+  };
+  ta.addEventListener('input', check);
+  ta.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); save.click(); }
+    if (e.key === 'Tab') {                     /* indent instead of leaving the box */
+      e.preventDefault();
+      const a = ta.selectionStart;
+      ta.setRangeText('  ', a, ta.selectionEnd, 'end');
+      check();
+    }
+    e.stopPropagation();
+  });
+  save.onclick = async () => {
+    check();
+    if (save.disabled) return;
+    try {
+      const n = parsed.cases.length;
+      await casesAction({ action: 'add-many', cases: parsed.cases });
+      state.caseForm = null; state.bulkText = null;
+      renderCases();
+      const t = $('#casesHost .hint');
+      if (t) t.insertAdjacentText('afterbegin', '✓ Added ' + n + '. ');
+    } catch (e) { status.className = 'bulkstatus bad'; status.textContent = e.message; }
+  };
+  cancel.onclick = () => { state.caseForm = null; state.bulkText = null; renderCases(); };
+  bar.append(save, cancel, el('span', 'hint', 'Ctrl+Enter adds'));
+  form.append(ta, status, bar, help);
+  setTimeout(() => { check(); ta.focus(); }, 0);
+  return form;
 }
 
 /* Adding or deleting a case changes exactly one thing in the workbench: whether
@@ -1689,6 +1820,7 @@ async function openProblem(id) {
   state.buffers = {};                // ...and never carry the buffers either
   const d = await api('api/problems/' + encodeURIComponent(id));
   state.current = d;
+  state.caseForm = null; state.bulkText = null;   // forms belong to one problem
   state.lang = pickLang(d.languages);
   document.querySelectorAll('.result').forEach(c =>
     c.classList.toggle('active', c.dataset.id === id));

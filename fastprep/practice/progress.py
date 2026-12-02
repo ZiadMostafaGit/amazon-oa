@@ -7,7 +7,7 @@ that file is opened read-only everywhere else in this app.
 
 from __future__ import annotations
 
-import json
+import hashlib, json
 import os
 import sqlite3
 import time
@@ -42,6 +42,12 @@ CREATE TABLE IF NOT EXISTS custom_cases (
     expected    TEXT,              -- the expected output, as the bank writes it
     note        TEXT,
     created_at  TEXT
+);
+CREATE TABLE IF NOT EXISTS hidden_cases (
+    problem_id  TEXT NOT NULL,     -- a published example or generated case you removed
+    case_key    TEXT NOT NULL,     -- case_key(): a hash of its inputs and expected output
+    created_at  TEXT,
+    PRIMARY KEY (problem_id, case_key)
 );
 CREATE TABLE IF NOT EXISTS topic_progress (
     slug        TEXT PRIMARY KEY,
@@ -403,6 +409,51 @@ class Progress:
         self.conn.execute("DELETE FROM custom_cases WHERE id=?", (case_id,))
         self.conn.commit()
 
+    def add_cases(self, pid: str, cases: list) -> int:
+        """Several custom cases in one transaction: all of them or none."""
+        now = self._now()
+        with self.conn:
+            self.conn.executemany(
+                "INSERT INTO custom_cases(problem_id, inputs, expected, note, created_at) "
+                "VALUES (?,?,?,?,?)",
+                [(pid, json.dumps(c["inputs"]), c.get("expected") or "", c.get("note") or "", now)
+                 for c in cases])
+        return len(cases)
+
+    def delete_all_cases(self, pid: str) -> None:
+        with self.conn:
+            self.conn.execute("DELETE FROM custom_cases WHERE problem_id=?", (pid,))
+
+    # ------------------------------------- removed examples / generated cases
+    # Published examples and generated cases belong to the bank, so "remove"
+    # hides them for you instead: keyed by content, a case that changes
+    # upstream comes back, and restoring is always possible.
+    @staticmethod
+    def case_key(case: dict) -> str:
+        blob = json.dumps([[i.get("name"), (i.get("rawValue") or "").strip()]
+                           for i in case.get("inputs") or []] +
+                          [(case.get("expectedRaw") or "").strip()])
+        return hashlib.sha1(blob.encode("utf-8")).hexdigest()[:12]
+
+    def hidden_keys(self, pid: str) -> set:
+        return {r[0] for r in self.conn.execute(
+            "SELECT case_key FROM hidden_cases WHERE problem_id=?", (pid,))}
+
+    def hide_cases(self, pid: str, keys: list) -> None:
+        now = self._now()
+        with self.conn:
+            self.conn.executemany(
+                "INSERT OR IGNORE INTO hidden_cases(problem_id, case_key, created_at) VALUES (?,?,?)",
+                [(pid, k, now) for k in keys])
+
+    def unhide_cases(self, pid: str, keys=None) -> None:
+        with self.conn:
+            if keys is None:
+                self.conn.execute("DELETE FROM hidden_cases WHERE problem_id=?", (pid,))
+            else:
+                self.conn.executemany("DELETE FROM hidden_cases WHERE problem_id=? AND case_key=?",
+                                      [(pid, k) for k in keys])
+
     def export(self) -> dict:
         return {
             "version": 2,
@@ -411,6 +462,7 @@ class Progress:
             "progress": [dict(r) for r in self.conn.execute("SELECT * FROM progress")],
             "submissions": [dict(r) for r in self.conn.execute("SELECT * FROM submissions")],
             "customCases": [dict(r) for r in self.conn.execute("SELECT * FROM custom_cases")],
+            "hiddenCases": [dict(r) for r in self.conn.execute("SELECT * FROM hidden_cases")],
             "topics": [dict(r) for r in self.conn.execute("SELECT * FROM topic_progress")],
             "solves": [dict(r) for r in self.conn.execute("SELECT * FROM solves")],
         }
