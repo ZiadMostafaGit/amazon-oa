@@ -1,5 +1,5 @@
 """C++: the type mapping, the starter, and the sandboxed compile-and-run."""
-import os, shutil, sys, unittest
+import os, shutil, sys, time, unittest
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, HERE)
@@ -74,10 +74,16 @@ class TestCppRunner(unittest.TestCase):
                            [case(1, [("a", "int[]", "[1]"), ("s", "String", '"a"')], "long", "1")], self.D)
         self.assertIn("solution.cpp:2", r["compileError"])
 
-    def test_the_program_cannot_fork(self):
-        code = '#include <unistd.h>\nlong long f(vector<int>& a, string& s){ return fork() < 0 ? 1 : 2; }'
+    def test_a_fork_bomb_stops_at_the_process_cap(self):
+        # threads count as processes, so concurrency problems need RLIMIT_NPROC > 0;
+        # what must still hold is that forking forever hits the cap and fails
+        code = ('#include <unistd.h>\nlong long f(vector<int>& a, string& s){\n'
+                '  int n = 0;\n  for (; n < 100000; n++) { pid_t p = fork(); if (p < 0) break;\n'
+                '    if (p == 0) { close(1); close(2); usleep(300000); _exit(0); } }\n'
+                '  return n < 100000 ? 1 : 2; }')
         r = runner.run_cpp(code, [case(1, [("a", "int[]", "[]"), ("s", "String", '""')], "long", "1")], self.D)
         self.assertTrue(r["results"][0]["ok"], r)
+        time.sleep(0.5)                       # let the children exit before the next test
 
     def test_check_underlines_typos_and_wrong_members(self):
         code = "long long f(vector<int>& a, string& s) {\n  dequ<int> q;\n  stack<int> st; st.push_front(1);\n  return 0;\n}"
