@@ -50,6 +50,16 @@ RUN apk add --no-cache go \
  && chmod -R a+rX,go-w /usr/local/share/fp-gostd
 ENV FP_GOROOT=/usr/lib/go FP_GO_IMPORTCFG=/usr/local/share/fp-gostd/importcfg
 
+# The Rust editor: Clippy checks your code as you type, and rust-analyzer
+# (reading the standard library's sources) does completion, hover and quick
+# fixes. std's HashMap/HashSet are built on hashbrown, which rust-src leaves
+# out; it is fetched at the exact version and checksum in std's Cargo.lock.
+COPY docker/fetch-std-deps.py /usr/local/lib/fp-fetch-std-deps.py
+RUN apk add --no-cache rust-clippy rust-src rust-analyzer \
+ && python3 /usr/local/lib/fp-fetch-std-deps.py "$(readlink -f /usr/lib/rustlib/src/rust/library)" \
+        /usr/local/share/fp-ra hashbrown \
+ && chmod -R a+rX,go-w /usr/local/share/fp-ra
+
 WORKDIR /app
 COPY fastprep/practice/ /app/practice/
 COPY fastprep/fastprep.py /app/fastprep.py

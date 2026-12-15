@@ -643,6 +643,26 @@ li.CodeMirror-hint-active{background:var(--accent-soft);color:var(--x-d6e6ff)}
    the name and every entry reads like `getdict`. */
 .CodeMirror-hint .hk{float:right;margin-left:18px;font-size:10.5px;color:var(--ink-faint)}
 li.CodeMirror-hint-active .hk{color:var(--x-9dc4ee)}
+/* Rust (rust-analyzer): a two-letter kind badge, the type on the right, docs
+   beside the list, hover / signature tooltips */
+.CodeMirror-hint .lsp-kind{display:inline-block;min-width:18px;margin-right:7px;font-size:9.5px;
+  text-align:center;border-radius:3px;padding:0 3px;color:var(--ink-dim);background:var(--raised)}
+.lsp-k-method,.lsp-k-fn{color:#c3a6ff}.lsp-k-field,.lsp-k-var{color:#7fd4ff}
+.lsp-k-struct,.lsp-k-enum,.lsp-k-trait,.lsp-k-type{color:#ffcf6b}.lsp-k-keyword{color:#ff9bb0}
+.lsp-k-mod{color:#9fe3a8}.lsp-k-snippet{color:var(--ink-faint)}
+.lsp-k-fix{color:var(--good)}.lsp-k-assist{color:var(--accent)}
+.CodeMirror-hint .lsp-detail{max-width:320px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.CodeMirror-hint.lsp-deprecated{text-decoration:line-through;opacity:.7}
+.lsp-doc,.lsp-tip{position:absolute;z-index:90;max-width:520px;max-height:320px;overflow:auto;
+  background:var(--raised-2);border:1px solid var(--line);border-radius:var(--radius-sm);
+  box-shadow:var(--shadow);color:var(--ink);font-size:12.5px;line-height:1.5;padding:7px 10px}
+.lsp-doc{width:360px}
+.lsp-doc pre,.lsp-tip pre{margin:0 0 6px;font:12px/1.45 var(--mono);color:var(--ink-strong);
+  white-space:pre-wrap;word-break:break-word}
+.lsp-doc p,.lsp-tip p{margin:0 0 6px}
+.lsp-doc code,.lsp-tip code{font:12px var(--mono);color:var(--ink-strong)}
+.lsp-tip.lsp-sig pre b{color:var(--accent);font-weight:700}
+.lsp-muted{color:var(--ink-dim)}
 .CodeMirror-dialog{background:var(--raised-2);border-bottom:1px solid var(--line);
   color:var(--ink);font-family:var(--mono);font-size:12.5px;padding:6px 10px}
 .CodeMirror-dialog input{background:transparent;border:none;color:var(--ink-strong);font-family:var(--mono)}

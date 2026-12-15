@@ -1573,6 +1573,11 @@ function renderWorkbench() {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ problemId: d.id, code: code, language: spec.mode }),
     }).then((r) => r.diagnostics || []) : null,
+    /* Rust: completion, hover, signatures and quick fixes from rust-analyzer */
+    rustIde: spec.mode === 'rust' && spec.runnable ? (what, payload) => api('/api/rust/' + what, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    }) : null,
     vim: state.vim, relative: state.relno, fontSize: state.fontSize,
     onRun: () => runCode('all'), onSubmit: () => runCode('submit'), onScratch: () => { toggleScratch(true); runScratch(); },
     onRunPlain: () => runPlain(),

@@ -469,11 +469,17 @@ window.PyEditor = (function () {
             done((diags || []).map((d) => {
               const ln = Math.max(0, d.line - 1), lineText = cm.getLine(ln) || '';
               const ch = Math.max(0, Math.min(d.col - 1, lineText.length));
-              let end = ch;
-              while (end < lineText.length && /[\w]/.test(lineText.charAt(end))) end++;
-              if (end === ch) end = Math.min(lineText.length, ch + 1);
-              return { from: CodeMirror.Pos(ln, ch), to: CodeMirror.Pos(ln, end),
-                       severity: d.severity, message: d.message };
+              let end = ch, endLn = ln;
+              if (d.endLine && d.endCol && (d.endLine > d.line || d.endCol > d.col) && d.endLine - d.line <= 2) {
+                /* the compiler's own span (a short one; a whole block would bury the code) */
+                endLn = Math.min(cm.lineCount() - 1, d.endLine - 1);
+                end = Math.max(0, Math.min(d.endCol - 1, (cm.getLine(endLn) || '').length));
+              } else {
+                while (end < lineText.length && /[\w]/.test(lineText.charAt(end))) end++;
+                if (end === ch) end = Math.min(lineText.length, ch + 1);
+              }
+              return { from: CodeMirror.Pos(ln, ch), to: CodeMirror.Pos(endLn, end),
+                       severity: d.severity, message: d.message, fixes: d.fixes || null };
             }));
           }).catch(() => done([]));
         },
@@ -503,9 +509,15 @@ window.PyEditor = (function () {
 
     /* Completion keys: Enter or Tab takes the highlighted suggestion, Esc
        closes the list. */
+    /* Rust: rust-analyzer on the server (rustlsp.js), the local completer
+       while it isn't there */
+    const lsp = lang === 'rust' && opts.rustIde && window.RustLSP
+      ? window.RustLSP.attach(cm, opts.rustIde, { fallback: rustHint }) : null;
+    if (lsp) window.RustLSP.vimKeys();
+
     function complete(c) {
       c.showHint({
-        hint: isPy ? pythonHint : lang === 'java' ? javaHint : lang === 'rust' ? rustHint : lang === 'go' ? goHint : cppHint,
+        hint: isPy ? pythonHint : lang === 'java' ? javaHint : lang === 'rust' ? (lsp ? lsp.hint : rustHint) : lang === 'go' ? goHint : cppHint,
         completeSingle: false, closeOnUnfocus: true,
         extraKeys: {
           Tab: (cm2, h) => h.pick(),

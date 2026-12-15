@@ -156,6 +156,41 @@ class _Run:
 @unittest.skipUnless(compiled.runnable("rust"), "no rustc here")
 class TestRust(_Run, unittest.TestCase):
     LANG = "rust"
+    D = det("f", [("a", "int[]")], "int")
+
+    def test_overflow_stops_on_its_line(self):
+        code = "impl Solution {\n    pub fn f(a: Vec<i32>) -> i32 {\n        a.iter().fold(0, |s, x| s + x)\n    }\n}\n"
+        r = compiled.run("rust", code, [{"id": 1, "inputs": [{"name": "a", "type": "int[]",
+                                                               "rawValue": "[2000000000, 2000000000]"}],
+                                          "outputType": "int", "expectedRaw": "0"}], self.D)
+        err = r["results"][0]["error"]
+        self.assertIn("panic on line 3: attempt to add with overflow", err)
+        self.assertIn("i64", err)
+
+    def test_diagnostics_have_spans_notes_and_fixes(self):
+        code = ("impl Solution {\n    pub fn f(a: Vec<i32>) -> i32 {\n        let v = a;\n"
+                "        let w = v;\n        v.len() as i32 + w.len() as i32\n    }\n}\n")
+        d = compiled.check("rust", code, self.D)["diagnostics"]
+        moved = [x for x in d if "borrow of moved value" in x["message"]]
+        self.assertEqual(len(moved), 1, d)
+        m = moved[0]
+        self.assertEqual((m["line"], m["col"], m["endLine"], m["endCol"]), (5, 9, 5, 10))
+        self.assertIn("line 4: value moved here", m["message"])
+        self.assertEqual(m["fixes"][0]["edits"], [{"from": [3, 17], "to": [3, 17], "text": ".clone()"}])
+
+    def test_untouched_starter_is_quiet(self):
+        d = compiled.check("rust", rust.starter(self.D), self.D)["diagnostics"]
+        self.assertEqual(d, [])
+
+    @unittest.skipUnless(compiled.CLIPPY, "no clippy-driver here")
+    def test_clippy_finds_bugs_and_offers_fixes(self):
+        code = ("impl Solution {\n    pub fn f(a: Vec<i32>) -> i32 {\n        if a.len() == 0 { return 0; }\n"
+                "        if a[0] == a[0] { return 1; }\n        return 2;\n    }\n}\n")
+        d = compiled.check("rust", code, self.D)["diagnostics"]
+        by = {x.get("lint"): x for x in d}
+        self.assertEqual(by["clippy::eq_op"]["severity"], "error")
+        self.assertEqual(by["clippy::len_zero"]["fixes"][0]["edits"][0]["text"], "a.is_empty()")
+        self.assertIn("clippy::needless_return", by)
 
 
 @unittest.skipUnless(compiled.runnable("java"), "no JDK here")

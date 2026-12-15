@@ -36,6 +36,14 @@ def _which(*names):
 JAVAC = _which("javac")
 JAVA = os.path.join(os.path.dirname(JAVAC), "java") if JAVAC else _which("java")
 RUSTC = _which("rustc")
+CLIPPY = _which("clippy-driver")
+
+# Clippy lints that only nag at code written the usual way for these problems
+# (index loops over a grid, `if a < b {} else if a > b {}`, bounds checks).
+CLIPPY_ALLOW = ["clippy::needless_range_loop", "clippy::comparison_chain",
+                "clippy::manual_range_contains", "clippy::new_without_default",
+                "clippy::too_many_arguments", "clippy::type_complexity",
+                "clippy::upper_case_acronyms", "clippy::module_inception"]
 
 
 def _go_tools():
@@ -92,12 +100,19 @@ def _java_cfg():
 
 def _rust_cfg():
     base = [RUSTC or "rustc", "--edition", "2021"]
+    # the check runs Clippy where it is installed: rustc's own errors and
+    # warnings, plus Clippy's (bugs it can prove, and simpler ways to write it)
+    lint = [CLIPPY, "--edition", "2021"] if CLIPPY else base
+    allow = sum((["-A", l] for l in CLIPPY_ALLOW), []) if CLIPPY else []
     return {
         "label": "Rust", "runnable": bool(RUSTC),
-        "compile": lambda names: [base + ["-O", "-C", "debuginfo=0", "-A", "warnings",
-                                          "--crate-name", "main", "-o", "main", "main.rs"]],
-        "check": lambda names: base + ["--error-format=json", "--emit=metadata", "-A", "unused",
-                                       "-A", "dead_code", "--crate-name", "main",
+        # overflow checks on: an i32 that overflows stops with its line, as in
+        # a debug build, instead of wrapping into a wrong answer
+        "compile": lambda names: [base + ["-O", "-C", "debuginfo=0", "-C", "overflow-checks=on",
+                                          "-A", "warnings", "--crate-name", "main", "-o", "main",
+                                          "main.rs"]],
+        "check": lambda names: lint + ["--error-format=json", "--emit=metadata", "-A", "dead_code",
+                                       "-W", "unused"] + allow + ["--crate-name", "main",
                                        "-o", "chk.rmeta", "main.rs"],
         "run": lambda main=None: ["./main"],
         "mem": 2 << 30, "nproc": 256, "stackMB": 256, "runMemMB": runner.MEMORY_BYTES >> 20,
@@ -280,6 +295,38 @@ def _crash_reason(lang: str, run_: dict) -> str | None:
     return why
 
 
+_PANIC_HINT = [
+    (r"with overflow", "an integer went past its type's range; use i64, or checked_/wrapping_/"
+                       "saturating_ arithmetic where wrapping is what you mean"),
+    (r"index out of bounds", "an index past the end; check the loop bounds and empty inputs"),
+    (r"called `Option::unwrap\(\)` on a `None` value", "an unwrap() on None; match on it, or use "
+                                                       "if let / unwrap_or"),
+    (r"called `Result::unwrap\(\)` on an `Err` value", "an unwrap() on an Err"),
+    (r"attempt to (divide|calculate the remainder) .*zero", "a division or % by zero"),
+    (r"already (mutably )?borrowed", "a RefCell borrowed twice at once (borrow_mut while another "
+                                     "borrow is alive)"),
+    (r"byte index \d+ is not a char boundary", "a string sliced inside a multi-byte character"),
+]
+
+
+def _panic_text(lang: str, err: str) -> str:
+    """`panicked at solution.rs:5:13:\nattempt to add with overflow` ->
+    `panic on line 5: attempt to add with overflow` plus what usually causes it."""
+    if lang != "rust" or not isinstance(err, str):
+        return err
+    m = re.match(r"panicked at solution\.rs:(\d+):(\d+):\s*([\s\S]*)", err)
+    if not m:
+        m2 = re.match(r"panicked at [^:]+:\d+:\d+:\s*([\s\S]*)", err)
+        return "panic: " + (m2.group(1) if m2 else err)
+    what = m.group(3).strip()
+    out = "panic on line %s: %s" % (m.group(1), what)
+    for pat, hint in _PANIC_HINT:
+        if re.search(pat, what):
+            out += "\n(%s)" % hint
+            break
+    return out
+
+
 def judge(lang: str, runs: list, nonce: str, good: list) -> list:
     found, loose, crash_at = {}, {}, {}
     for r in runs:
@@ -307,7 +354,7 @@ def judge(lang: str, runs: list, nonce: str, good: list) -> list:
         entry["stdout"] = got_raw.get("stdout") or ""
         entry["ms"] = round(got_raw.get("ms") or 0, 2)
         if "error" in got_raw:
-            entry.update(ok=False, error=got_raw["error"])
+            entry.update(ok=False, error=_panic_text(lang, got_raw["error"]))
             results.append(entry)
             continue
         try:
@@ -401,32 +448,110 @@ def check(lang: str, code: str, detail: dict) -> dict:
             elif where == "Main":
                 add(1, 1, "error", "the runner calls new Solution().%s(...): %s" % (fname, msg))
     else:
-        for line in text.splitlines():
-            try:
-                d = json.loads(line)
-            except ValueError:
-                continue
-            if d.get("$message_type", "diagnostic") != "diagnostic":
-                continue
-            level = d.get("level")
-            if level not in ("error", "warning"):
-                continue
-            spans = d.get("spans") or []
-            prim = next((s for s in spans if s.get("is_primary")), spans[0] if spans else None)
-            if not prim:
-                continue
-            msg = d.get("message") or ""
-            if prim.get("label"):
-                msg += ": " + prim["label"]
-            helps = [c.get("message") for c in d.get("children") or []
-                     if c.get("level") == "help" and c.get("message")]
-            if helps:
-                msg += " (help: " + helps[0] + ")"
-            if prim.get("file_name", "").endswith("solution.rs"):
-                add(prim["line_start"], prim["column_start"], level, msg)
-            elif level == "error":
-                add(1, 1, "error", "the runner calls Solution::%s(...): %s" % (fname, msg))
+        return {"diagnostics": rust_diagnostics(text, code, fname)}
     return {"diagnostics": out[:60]}
+
+
+def _rust_fix(child: dict, code_lines: list) -> dict | None:
+    """A rustc/Clippy suggestion with exact replacements in your file -> a fix."""
+    edits = []
+    for sp in child.get("spans") or []:
+        if sp.get("suggested_replacement") is None:
+            continue
+        if not (sp.get("file_name") or "").endswith("solution.rs"):
+            return None
+        if sp.get("suggestion_applicability") not in ("MachineApplicable", "MaybeIncorrect", None):
+            return None
+        edits.append({"from": [sp["line_start"] - 1, sp["column_start"] - 1],
+                      "to": [sp["line_end"] - 1, sp["column_end"] - 1],
+                      "text": sp["suggested_replacement"]})
+    if not edits:
+        return None
+    title = (child.get("message") or "apply the suggestion").strip()
+    if len(edits) == 1 and 0 < len(edits[0]["text"]) <= 60 and "\n" not in edits[0]["text"]:
+        title += ": `%s`" % edits[0]["text"]
+    elif len(edits) == 1 and not edits[0]["text"]:
+        a, b = edits[0]["from"], edits[0]["to"]
+        if a[0] == b[0] and a[0] < len(code_lines):
+            gone = code_lines[a[0]][a[1]:b[1]].strip()
+            if gone and len(gone) <= 60:
+                title += " (remove `%s`)" % gone
+    return {"title": title, "edits": edits}
+
+
+def rust_diagnostics(text: str, code: str, fname: str) -> list:
+    """rustc/Clippy JSON -> the editor's diagnostics: the whole span, the
+    other places rustc points at, its help, and the fixes it spells out."""
+    out, seen = [], set()
+    code_lines = code.split("\n")
+    for line in text.splitlines():
+        try:
+            d = json.loads(line)
+        except ValueError:
+            continue
+        if d.get("$message_type", "diagnostic") != "diagnostic":
+            continue
+        level = d.get("level")
+        if level not in ("error", "warning"):
+            continue
+        spans = d.get("spans") or []
+        prim = next((s for s in spans if s.get("is_primary")), spans[0] if spans else None)
+        msg = d.get("message") or ""
+        if msg.startswith("aborting due to") or re.match(r"\d+ warnings? emitted", msg):
+            continue
+        lint = ((d.get("code") or {}).get("code") or "")
+        mine = bool(prim) and (prim.get("file_name") or "").endswith("solution.rs")
+        if not mine:
+            if level == "error":
+                key = (1, 1, msg)
+                if key not in seen:
+                    seen.add(key)
+                    out.append({"line": 1, "col": 1, "severity": "error",
+                                "message": "the runner calls Solution::%s(...): %s" % (fname, msg)})
+            continue
+        # the problem's own parameters, before you have used them: not news
+        if lint == "unused_variables" and 0 < prim["line_start"] <= len(code_lines) and \
+                re.search(r"\bfn\s+%s\s*[(<]" % re.escape(fname), code_lines[prim["line_start"] - 1]):
+            continue
+        if prim.get("label"):
+            msg += ": " + prim["label"]
+        others = []
+        for s in spans:
+            if s is prim or not s.get("label") or not (s.get("file_name") or "").endswith("solution.rs"):
+                continue
+            others.append("line %d: %s" % (s["line_start"], s["label"]))
+        notes, fixes = [], []
+        for c in d.get("children") or []:
+            m = (c.get("message") or "").strip()
+            fix = _rust_fix(c, code_lines)
+            if fix:
+                fixes.append(fix)
+                continue
+            if not m or m.startswith("`#[") or "for further information visit" in m \
+                    or m.startswith("requested on the command line") or "implied by `-W" in m \
+                    or m.startswith("to override `-W"):
+                continue
+            notes.append("%s: %s" % (c.get("level") or "note", m))
+        if others:
+            msg += "\n" + "\n".join(others[:4])
+        if notes:
+            msg += "\n" + "\n".join(notes[:3])
+        if fixes:
+            msg += "\nCtrl+. to fix: " + fixes[0]["title"]
+        if lint.startswith("clippy::"):
+            msg = "[%s] %s" % (lint[8:], msg)
+        ln, col = prim["line_start"], prim["column_start"]
+        key = (ln, col, msg)
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append({"line": max(1, ln), "col": max(1, col),
+                    "endLine": max(1, prim["line_end"]), "endCol": max(1, prim["column_end"]),
+                    "severity": level, "message": msg, "fixes": fixes[:4],
+                    "lint": lint})
+    # errors first; then the order they appear in
+    out.sort(key=lambda x: (x["severity"] != "error", x["line"], x["col"]))
+    return out[:60]
 
 
 def script(lang: str, code: str) -> dict:

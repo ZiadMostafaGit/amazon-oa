@@ -820,11 +820,11 @@ class TestPersistence(ServerCase):
         self.post("/api/progress/" + pid,
                   {"notes": "reopened", "language": "python", "code": "# kept\n"})
         d = self.get("/api/problems/" + pid)
-        param = d["cases"][0]["inputs"][0]
+        # every input: a case missing one is refused (it could never run)
         self.post("/api/cases/" + pid, {
             "action": "add",
-            "inputs": [{"name": param["name"], "type": param["type"],
-                        "rawValue": param["rawValue"]}],
+            "inputs": [{"name": i["name"], "type": i["type"], "rawValue": i["rawValue"]}
+                       for i in d["cases"][0]["inputs"]],
             "expected": d["cases"][0]["expectedRaw"]})
 
         fresh = progress_mod.Progress(os.path.join(self.tmp, "progress.db"))
