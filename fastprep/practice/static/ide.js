@@ -1,23 +1,25 @@
-/* rustlsp.js — the Rust editor's language server features (rust-analyzer on
- * the server, see rustide.py):
+/* ide.js — the editor's language server features for Rust (rust-analyzer),
+ * Go (gopls), Java (jdtls) and Python (pyright), each kept running on the
+ * server (rustide.py, lsp.py, idespecs.py):
  *
  *   completion   typed, from the real types: methods of what `.` is on,
- *                fields, paths, and names not imported yet (with their `use`
- *                line added for you). Filtered as you type, refreshed behind.
+ *                fields, paths, and names not imported yet (with their import
+ *                added for you). Filtered as you type, refreshed behind.
  *   signature    the parameter list of the call you are typing, the current
  *                argument in bold.
  *   hover        the type and docs of the name under the mouse (after a
  *                pause), or under the cursor with K in Vim.
- *   quick fix    Ctrl+. : the compiler's and Clippy's exact fixes for the
- *                diagnostic on this line, then rust-analyzer's assists here.
+ *   quick fix    Ctrl+. : the exact fixes for the diagnostics on this line
+ *                (compiler, Clippy, ruff...), then the server's own fixes and
+ *                refactorings here.
  *   definition   gd in Vim (F12 otherwise) jumps to where a name is defined.
  *
- * Every request is best-effort: when the server's analyzer is starting or
- * slow, completion falls back to the local completer (rustcomplete.js).
+ * Every request is best-effort: when a server is starting or slow,
+ * completion falls back to the editor's own completer.
  */
 'use strict';
 
-window.RustLSP = (function () {
+window.IDE = (function () {
   const MATCH_OK = /[A-Za-z_0-9]/;
 
   function wordStart(line, ch) {
@@ -42,7 +44,7 @@ window.RustLSP = (function () {
     return String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   }
 
-  /* rust-analyzer's markdown, the parts that matter: code blocks, `code`,
+  /* the servers' markdown, the parts that matter: code blocks, `code`,
      paragraphs. Links keep their text. */
   function md(text) {
     const out = [];
@@ -91,8 +93,8 @@ window.RustLSP = (function () {
 
   function attach(cm, call, opts) {
     opts = opts || {};
-    const st = { cache: null, seq: 0, hoverTimer: null, tip: null, sig: null, sigTimer: null, docEl: null };
-    cm.state.rustLsp = st;
+    const st = { cache: null, seq: 0, hoverTimer: null, tip: null, sig: null, sigTimer: null, docEl: null, docGen: 0 };
+    cm.state.lsp = st;
 
     /* ------------------------------------------------------------ completion */
     function build(res, cur, prefix, from) {
@@ -129,7 +131,7 @@ window.RustLSP = (function () {
         },
       }));
       const data = { list: hints, from: fromPos, to: cur };
-      CodeMirror.on(data, 'select', (h, node) => showDoc(h && h.item, node));
+      CodeMirror.on(data, 'select', (h, node) => showDoc(h && h.item, node, res));
       CodeMirror.on(data, 'close', () => hideDoc());
       return data;
     }
@@ -159,8 +161,8 @@ window.RustLSP = (function () {
         call('resolve', { code: res.code, item: it.resolve }).then((r) => {
           const edits = (r && r.edits || []).filter((e) => e.from[0] < cur.line);
           if (edits.length) applyEdits(cm2, edits);
-          else if (it.import) insertUse(cm2, it.import);
-        }).catch(() => { if (it.import) insertUse(cm2, it.import); });
+          else if (it.import && opts.lang === 'rust') insertUse(cm2, it.import);
+        }).catch(() => { if (it.import && opts.lang === 'rust') insertUse(cm2, it.import); });
       }
       if (cursorAt != null && /\($/.test(text.slice(0, cursorAt))) setTimeout(() => signature(cm2), 0);
     }
@@ -198,9 +200,21 @@ window.RustLSP = (function () {
     }
     lspHint.async = true;
 
-    function showDoc(it, node) {
+    function showDoc(it, node, res) {
       hideDoc();
-      if (!it || (!it.doc && !it.detail) || !node) return;
+      if (!it || !node) return;
+      /* some servers (pyright) only give the signature and docs on request */
+      if (!it.doc && it.resolve && !it.resolved && res) {
+        it.resolved = true;
+        const gen = ++st.docGen;
+        call('resolve', { code: res.code, item: it.resolve, docOnly: true }).then((r) => {
+          if (!r) return;
+          if (r.detail && !it.detail) it.detail = r.detail;
+          if (r.doc) it.doc = r.doc;
+          if (gen === st.docGen && node.isConnected && node.classList.contains('CodeMirror-hint-active')) showDoc(it, node, null);
+        }).catch(() => {});
+      }
+      if (!it.doc && !it.detail) return;
       const list = node.parentNode;
       if (!list) return;
       const box = document.createElement('div');
@@ -363,7 +377,7 @@ window.RustLSP = (function () {
           c.setCursor(CodeMirror.Pos(r.at[0], r.at[1]));
           c.scrollIntoView(null, 80);
         } else {
-          tooltip('<p class="lsp-muted">' + (r && r.external ? 'defined outside your code (standard library or the runner) - K shows its docs'
+          tooltip('<p class="lsp-muted">' + (r && r.external ? 'defined outside your code (the standard library or the runner) - K shows its docs'
                                                               : 'no definition found') + '</p>', cur, 'lsp-hover');
         }
       }).catch(() => {});
@@ -388,9 +402,9 @@ window.RustLSP = (function () {
     const Vim = window.CodeMirror && CodeMirror.Vim;
     if (!Vim || vimKeys.done) return;
     vimKeys.done = true;
-    Vim.defineAction('fpLspHover', (cm) => { if (cm.state.rustLsp) cm.state.rustLsp.hover(); });
-    Vim.defineAction('fpLspDef', (cm) => { if (cm.state.rustLsp) cm.state.rustLsp.gotoDef(); });
-    Vim.defineAction('fpLspFix', (cm) => { if (cm.state.rustLsp) cm.state.rustLsp.quickFix(); });
+    Vim.defineAction('fpLspHover', (cm) => { if (cm.state.lsp) cm.state.lsp.hover(); });
+    Vim.defineAction('fpLspDef', (cm) => { if (cm.state.lsp) cm.state.lsp.gotoDef(); });
+    Vim.defineAction('fpLspFix', (cm) => { if (cm.state.lsp) cm.state.lsp.quickFix(); });
     Vim.mapCommand('K', 'action', 'fpLspHover', {}, { context: 'normal' });
     Vim.mapCommand('gd', 'action', 'fpLspDef', {}, { context: 'normal' });
     Vim.mapCommand('gra', 'action', 'fpLspFix', {}, { context: 'normal' });
@@ -398,3 +412,4 @@ window.RustLSP = (function () {
 
   return { attach, vimKeys, _md: md, _score: score };
 })();
+window.RustLSP = window.IDE;

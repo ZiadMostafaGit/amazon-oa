@@ -509,15 +509,17 @@ window.PyEditor = (function () {
 
     /* Completion keys: Enter or Tab takes the highlighted suggestion, Esc
        closes the list. */
-    /* Rust: rust-analyzer on the server (rustlsp.js), the local completer
-       while it isn't there */
-    const lsp = lang === 'rust' && opts.rustIde && window.RustLSP
-      ? window.RustLSP.attach(cm, opts.rustIde, { fallback: rustHint }) : null;
-    if (lsp) window.RustLSP.vimKeys();
+    /* Rust, Go, Java, Python: a language server on the server (ide.js), the
+       local completer while it isn't there */
+    const localHint = isPy ? pythonHint : lang === 'java' ? javaHint : lang === 'rust' ? rustHint : lang === 'go' ? goHint : cppHint;
+    const ide = opts.ide || opts.rustIde;
+    const lsp = ide && window.IDE && ['rust', 'go', 'java', 'python'].includes(lang)
+      ? window.IDE.attach(cm, ide, { fallback: localHint, lang }) : null;
+    if (lsp) window.IDE.vimKeys();
 
     function complete(c) {
       c.showHint({
-        hint: isPy ? pythonHint : lang === 'java' ? javaHint : lang === 'rust' ? (lsp ? lsp.hint : rustHint) : lang === 'go' ? goHint : cppHint,
+        hint: lsp ? lsp.hint : localHint,
         completeSingle: false, closeOnUnfocus: true,
         extraKeys: {
           Tab: (cm2, h) => h.pick(),

@@ -8,7 +8,8 @@ numbers are the editor's), then what the runner provides (TreeNode, ListNode,
 
 rust-analyzer only reads that file and the standard library's sources; with
 proc macros, build scripts and cargo check all off it never runs anything,
-and it runs as `nobody` when the server is root. A request that takes too
+and it runs as the language servers' own user (lsp.IDE_UID) when the server
+is root. A request that takes too
 long gets an empty answer, and a process that hangs, dies or grows past
 MAX_RSS_MB is replaced - the editor then uses its own completer meanwhile.
 """
@@ -24,6 +25,7 @@ import tempfile
 import threading
 import time
 
+import lsp
 import rust
 
 MAX_RSS_MB = 3072
@@ -156,16 +158,7 @@ class Analyzer:
         threading.Thread(target=self._start, name="rust-analyzer", daemon=True).start()
 
     def _demote(self):
-        if os.getuid() == 0:
-            try:
-                import pwd
-                pw = pwd.getpwnam("nobody")
-                os.setgroups([])
-                os.setgid(pw.pw_gid)
-                os.setuid(pw.pw_uid)
-            except Exception:
-                pass
-        os.setsid()
+        lsp.demote()
 
     def _start(self):
         try:
@@ -179,11 +172,7 @@ class Analyzer:
             proj = project(main, src, sysroot)
             with open(os.path.join(self.dir, "rust-project.json"), "w") as f:
                 json.dump(proj, f)
-            if os.getuid() == 0:
-                import pwd
-                pw = pwd.getpwnam("nobody")
-                for p in (self.dir, main, os.path.join(self.dir, "rust-project.json")):
-                    os.chown(p, pw.pw_uid, pw.pw_gid)
+            lsp.give_away(self.dir)
             env = {"PATH": "/usr/bin:/bin:/usr/local/bin", "HOME": self.dir,
                    "XDG_CACHE_HOME": self.dir, "RA_LOG": "error"}
             self.proc = subprocess.Popen([RA], stdin=subprocess.PIPE, stdout=subprocess.PIPE,

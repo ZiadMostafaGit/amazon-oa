@@ -1569,12 +1569,13 @@ function renderWorkbench() {
     lang: COMPILED.includes(spec.mode) ? spec.mode : 'python',
     /* C++: the compiler reads what you type (after a short pause) and its
        errors and warnings are underlined where they are, before you run. */
-    lint: COMPILED.includes(spec.mode) && spec.runnable ? (code) => api('/api/check', {
+    lint: (COMPILED.includes(spec.mode) || spec.mode === 'python') && spec.runnable ? (code) => api('/api/check', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ problemId: d.id, code: code, language: spec.mode }),
     }).then((r) => r.diagnostics || []) : null,
-    /* Rust: completion, hover, signatures and quick fixes from rust-analyzer */
-    rustIde: spec.mode === 'rust' && spec.runnable ? (what, payload) => api('/api/rust/' + what, {
+    /* completion, hover, signatures, definitions and quick fixes from the
+       language's server: rust-analyzer, gopls, jdtls, pyright */
+    ide: ['rust', 'go', 'java', 'python'].includes(spec.mode) && spec.runnable ? (what, payload) => api('/api/ide/' + spec.mode + '/' + what, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
     }) : null,

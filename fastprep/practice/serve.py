@@ -40,6 +40,9 @@ import bigcases
 import today as today_mod
 import languages
 import rustide
+import lsp
+import idespecs  # noqa: F401  (registers the Go, Java and Python servers)
+import pycheck
 import progress as progress_mod
 import runner
 import solutions as solutions_mod
@@ -425,13 +428,20 @@ class Handler(BaseHTTPRequestHandler):
                 started = SYNC.trigger()
                 return self._json(dict(SYNC.status(), started=started), 202)
             if url.path.startswith("/api/rust/"):
-                return self._rust_ide(url.path[len("/api/rust/"):], body)
+                return self._ide("rust", url.path[len("/api/rust/"):], body)
+            if url.path.startswith("/api/ide/"):
+                lang, _, what = url.path[len("/api/ide/"):].partition("/")
+                return self._ide(lang, what, body)
             if url.path == "/api/check":
                 detail = BANK.detail(body.get("problemId") or "")
                 lang = body.get("language") or "cpp"
-                if not detail or lang not in ("cpp", "java", "rust", "go") \
+                if not detail or lang not in ("cpp", "java", "rust", "go", "python") \
                         or not languages.catalogue_has(detail, lang):
                     return self._json({"diagnostics": []})
+                if lang == "python":
+                    code = body.get("code") or ""
+                    return self._json(pycheck.check(code) if len(code) <= runner.MAX_CODE
+                                      else {"diagnostics": []})
                 if lang == "cpp":
                     return self._json(runner.check_cpp(body.get("code") or "", detail))
                 return self._json(compiled.check(lang, body.get("code") or "", detail))
@@ -585,35 +595,41 @@ class Handler(BaseHTTPRequestHandler):
                             "skipped rather than counted.")
         return self._json(result)
 
-    def _rust_ide(self, what: str, body: dict):
-        """rust-analyzer for the Rust editor (rustide.py). Every answer is
-        best-effort: an empty one tells the editor to use its own completer."""
+    def _ide(self, lang: str, what: str, body: dict):
+        """The editor's language server (rust-analyzer: rustide.py; gopls,
+        jdtls, pyright: lsp.py). Every answer is best-effort: an empty one
+        tells the editor to use its own completer."""
         code = body.get("code")
         if not isinstance(code, str) or len(code) > runner.MAX_CODE:
             return self._json({"error": "no code"})
-        an = rustide.ANALYZER
+        if lang == "rust":
+            mod, srv = rustide, rustide.ANALYZER
+        elif lsp.get(lang):
+            mod, srv = lsp, lsp.get(lang)
+        else:
+            return self._error(404, "no language server for %r" % lang)
         try:
             line, ch = int(body.get("line") or 0), int(body.get("ch") or 0)
         except (TypeError, ValueError):
             return self._error(400, "line and ch must be numbers")
         if what == "complete":
-            return self._json(rustide.completions(an, code, line, ch))
+            return self._json(mod.completions(srv, code, line, ch))
         if what == "resolve":
-            return self._json(rustide.resolve(an, code, body.get("item")))
+            return self._json(mod.resolve(srv, code, body.get("item")))
         if what == "hover":
-            return self._json(rustide.hover(an, code, line, ch))
+            return self._json(mod.hover(srv, code, line, ch))
         if what == "signature":
-            return self._json(rustide.signature(an, code, line, ch))
+            return self._json(mod.signature(srv, code, line, ch))
         if what == "definition":
-            return self._json(rustide.definition(an, code, line, ch))
+            return self._json(mod.definition(srv, code, line, ch))
         if what == "actions":
             el, ec = body.get("endLine"), body.get("endCh")
-            return self._json(rustide.actions(an, code, line, ch,
-                                              int(el) if el is not None else None,
-                                              int(ec) if ec is not None else None))
+            return self._json(mod.actions(srv, code, line, ch,
+                                          int(el) if el is not None else None,
+                                          int(ec) if ec is not None else None))
         if what == "status":
-            return self._json(an.status())
-        return self._error(404, "no such Rust editor request")
+            return self._json(srv.status())
+        return self._error(404, "no such editor request")
 
     def _script(self, body: dict):
         """Run the editor's code as a program, for its prints. No cases."""
@@ -1045,6 +1061,7 @@ def main() -> int:
     # now so the first Rust completion doesn't wait for that
     if compiled.runnable("rust") and rustide.RA and os.environ.get("FP_RUST_IDE", "1") != "0":
         rustide.ANALYZER.start_async()
+    lsp.start_all()                 # gopls, jdtls, pyright (FP_IDE=0: none)
     httpd = ThreadingHTTPServer((args.host, args.port), Handler)
     httpd.daemon_threads = True
     if args.open:

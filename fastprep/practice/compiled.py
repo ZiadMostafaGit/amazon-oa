@@ -388,13 +388,42 @@ _JAVA_DIAG = re.compile(r"^(\w+)\.java:(\d+): (error|warning): (.*)$")
 _GO_DIAG = re.compile(r"^(\w+)\.go:(\d+):(\d+): (.*)$")
 
 
+def _server_findings(lang: str, code: str, box: list):
+    """What the language server (gopls, jdtls) finds beyond the compiler: Go's
+    analyzers (nil dereferences, Printf args, unused writes...), Java's
+    warnings (identical operands, dead code, unused locals...). Its fixes are
+    offered by Ctrl+. (lsp.actions)."""
+    try:
+        import lsp
+        srv = lsp.get(lang)
+        found = lsp.diagnostics(srv, code, timeout=4) if srv else None
+    except Exception:
+        found = None
+    for d in found or []:
+        if lang == "go" and d.get("source") in ("compiler", "go list", "gopls", ""):
+            continue                       # the compiler's own errors: `go build` says them
+        if lang == "java" and d["severity"] == "error":
+            continue                       # javac's errors are the judge's
+        if lang == "go" and d.get("source"):
+            d["message"] = "[%s] %s" % (d["source"], d["message"])
+        box.append(d)
+
+
 def check(lang: str, code: str, detail: dict) -> dict:
     mod = module(lang)
     if len(code) > runner.MAX_CODE:
         return {"diagnostics": []}
+    server_found: list = []
+    worker = None
+    if lang in ("go", "java"):
+        import threading
+        worker = threading.Thread(target=_server_findings, args=(lang, code, server_found), daemon=True)
+        worker.start()
     raw = _child(lang, mod.files(code, detail, "check"), "check", compile_timeout=20, run_timeout=1)
+    if worker:
+        worker.join(6)
     if "diagnostics" not in raw:
-        return {"diagnostics": [], "error": raw.get("error")}
+        return {"diagnostics": list(server_found), "error": raw.get("error")}
     text = raw["diagnostics"]
     out, seen = [], set()
     fname = mod.signature(detail)[0]
@@ -423,7 +452,7 @@ def check(lang: str, code: str, detail: dict) -> dict:
                 add(1, 1, "error", "the runner calls %s(...): %s" % (fname, msg))
             else:
                 add(1, 1, "error", msg)
-        return {"diagnostics": out[:60]}
+        return {"diagnostics": _merge(out, server_found)}
     if lang == "java":
         import java
         lines = text.split("\n")
@@ -449,7 +478,18 @@ def check(lang: str, code: str, detail: dict) -> dict:
                 add(1, 1, "error", "the runner calls new Solution().%s(...): %s" % (fname, msg))
     else:
         return {"diagnostics": rust_diagnostics(text, code, fname)}
-    return {"diagnostics": out[:60]}
+    return {"diagnostics": _merge(out, server_found)}
+
+
+def _merge(out: list, extra: list) -> list:
+    have = {(d["line"], d["message"].split("\n")[0]) for d in out}
+    for d in extra:
+        key = (d["line"], d["message"].split("\n")[0])
+        if key not in have:
+            have.add(key)
+            out.append(d)
+    out.sort(key=lambda d: (d["severity"] != "error", d["line"], d.get("col", 1)))
+    return out[:60]
 
 
 def _rust_fix(child: dict, code_lines: list) -> dict | None:

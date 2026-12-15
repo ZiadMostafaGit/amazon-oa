@@ -60,6 +60,16 @@ RUN apk add --no-cache rust-clippy rust-src rust-analyzer \
         /usr/local/share/fp-ra hashbrown \
  && chmod -R a+rX,go-w /usr/local/share/fp-ra
 
+# The other editors get the same: gopls (Go), jdtls (Java), pyright (Python)
+# for completion, hover, signatures and fixes, and ruff for Python's
+# likely-bug checks. All read code only, as their own user (fp-ide): not
+# nobody, whose process cap the sandbox needs for your threads. See lsp.py.
+RUN apk add --no-cache gopls jdtls ruff nodejs \
+ && apk add --no-cache --virtual .npm npm \
+ && npm install -g --omit=dev --no-audit --no-fund pyright@1.1.414 \
+ && npm cache clean --force && rm -rf /root/.npm && apk del .npm \
+ && adduser -S -D -H -h /nonexistent -s /sbin/nologin -u 65532 fp-ide
+
 WORKDIR /app
 COPY fastprep/practice/ /app/practice/
 COPY fastprep/fastprep.py /app/fastprep.py
