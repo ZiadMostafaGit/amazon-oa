@@ -16,7 +16,11 @@ import json
 import os
 import re
 import shutil
+import subprocess
+import time
 
+import golang
+import java
 import lsp
 
 
@@ -49,7 +53,6 @@ class GoSpec(lsp.Spec):
                     GO111MODULE="on", CGO_ENABLED="0")
 
     def setup(self, workdir):
-        import subprocess
         ver = "1.22"
         try:
             out = subprocess.run(["go", "env", "GOVERSION"], capture_output=True, text=True, timeout=10).stdout
@@ -62,7 +65,6 @@ class GoSpec(lsp.Spec):
             f.write("module fp\n\ngo %s\n" % ver)
 
     def text(self, code):
-        import golang
         if not code.strip():
             return "package main\n", 0
         src, shift, _ = golang.prepare(code, judge=False)
@@ -114,14 +116,17 @@ class JavaSpec(lsp.Spec):
         """Completion answers before the project is imported; type errors only
         come after. Wait for a check that no longer calls the file loose."""
         super().warm(srv)
-        import time
         deadline = time.time() + self.start_timeout
         k = 0
         while time.time() < deadline:
             k += 1
-            with srv.lock:
+            if not srv.lock.acquire(timeout=30):
+                continue
+            try:
                 srv._sync(self.probe[0] + "\n" * k)
                 v, since = srv.version, srv.synced_at
+            finally:
+                srv.lock.release()
             d = srv.wait_diagnostics(v, since, 10)
             if d is not None and not any("non-project file" in (x.get("message") or "") for x in d):
                 return
@@ -170,7 +175,6 @@ class JavaSpec(lsp.Spec):
                     "<classpathentry kind=\"output\" path=\"bin\"/></classpath>\n")
 
     def text(self, code):
-        import java
         return java.IMPORTS + code + "\n// ---- provided by the runner ----\n" + java.nodes_for(code), \
             len(java.IMPORTS)
 

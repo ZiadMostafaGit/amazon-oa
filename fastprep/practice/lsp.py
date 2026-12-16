@@ -36,13 +36,15 @@ IDE_UID = int(os.environ.get("FP_IDE_UID", "65532"))
 SEND = 120                  # completion items sent to the editor, best first
 
 
-def demote():
-    """In the server's child before exec: become IDE_UID (when root), own session."""
+def popen_args() -> dict:
+    """Popen's own options for a server process: IDE_UID (when root), its own
+    session. Not preexec_fn: running Python between fork and exec in a
+    process with threads can deadlock (Python's docs say so), and this one
+    always has threads."""
+    args = {"start_new_session": True}
     if os.getuid() == 0:
-        os.setgroups([])
-        os.setgid(IDE_UID)
-        os.setuid(IDE_UID)
-    os.setsid()
+        args.update(user=IDE_UID, group=IDE_UID, extra_groups=[])
+    return args
 
 
 def give_away(path: str):
@@ -153,6 +155,7 @@ class Server:
         self.text = None
         self.shift = 0
         self.next_id = 0
+        self.timeouts = 0
         self.pending: dict[int, dict] = {}
         self.ready = False
         self.failed = None
@@ -163,14 +166,12 @@ class Server:
 
     # ------------------------------------------------------------ process
     def start_async(self):
-        if not self.spec.available() or self.starting or (self.proc and self.proc.poll() is None):
+        if not self.spec.available() or self.starting:
+            return
+        if self.proc and self.proc.poll() is None and self.timeouts < 3:
             return
         self.starting = True
         threading.Thread(target=self._start, name="lsp-" + self.spec.name, daemon=True).start()
-
-    @staticmethod
-    def _demote():
-        demote()
 
     def _start(self):
         try:
@@ -185,7 +186,7 @@ class Server:
             self.proc = subprocess.Popen(self.spec.argv(self.dir), stdin=subprocess.PIPE,
                                          stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
                                          cwd=self.dir, env=self.spec.env(self.dir),
-                                         preexec_fn=self._demote)
+                                         **popen_args())
             self.pending = {}
             self.ready = False
             self.text = None
@@ -284,7 +285,12 @@ class Server:
                 self._notify("$/cancelRequest", {"id": rid})
             except Exception:
                 pass
+            self.timeouts += 1
+            if self.timeouts >= 3 and self.ready:
+                self.failed = "stopped answering"
+                self.start_async()
             raise TimeoutError(method)
+        self.timeouts = 0
         self.pending.pop(rid, None)
         if req["error"]:
             raise RuntimeError(req["error"].get("message") or str(req["error"]))
@@ -704,9 +710,15 @@ def actions(srv: Server, code: str, line: int, ch: int, end_line=None, end_ch=No
     if srv._gate():
         return {"actions": [], "error": srv._gate()}
     # the server's own diagnostics for this text: its quick fixes hang off them
-    with srv.lock:
+    if not srv.lock.acquire(timeout=4):
+        return {"actions": [], "error": "busy"}
+    try:
         srv.sync_code(code)
         target, since = srv.version, srv.synced_at
+    except Exception as e:                              # noqa: BLE001
+        return {"actions": [], "error": str(e)}
+    finally:
+        srv.lock.release()
     diags = srv.wait_diagnostics(target, since, 1.5) or []
     a = srv.to_srv(line, ch)
     b = srv.to_srv(end_line if end_line is not None else line, end_ch if end_ch is not None else ch)

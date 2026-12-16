@@ -18,9 +18,11 @@ import re
 import secrets
 import shutil
 import signal
+import threading
 import time
 
 import cpp
+import lsp
 import parsing
 import runner
 
@@ -394,7 +396,6 @@ def _server_findings(lang: str, code: str, box: list):
     warnings (identical operands, dead code, unused locals...). Its fixes are
     offered by Ctrl+. (lsp.actions)."""
     try:
-        import lsp
         srv = lsp.get(lang)
         found = lsp.diagnostics(srv, code, timeout=4) if srv else None
     except Exception:
@@ -416,7 +417,6 @@ def check(lang: str, code: str, detail: dict) -> dict:
     server_found: list = []
     worker = None
     if lang in ("go", "java"):
-        import threading
         worker = threading.Thread(target=_server_findings, args=(lang, code, server_found), daemon=True)
         worker.start()
     raw = _child(lang, mod.files(code, detail, "check"), "check", compile_timeout=20, run_timeout=1)

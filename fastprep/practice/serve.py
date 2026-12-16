@@ -21,6 +21,7 @@ import os
 import re
 import sys
 import threading
+import time
 import traceback
 import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -1064,6 +1065,7 @@ def main() -> int:
     lsp.start_all()                 # gopls, jdtls, pyright (FP_IDE=0: none)
     httpd = ThreadingHTTPServer((args.host, args.port), Handler)
     httpd.daemon_threads = True
+    threading.Thread(target=_watchdog, args=(args.port,), name="watchdog", daemon=True).start()
     if args.open:
         threading.Timer(0.5, lambda: webbrowser.open(url)).start()
     try:
@@ -1074,6 +1076,31 @@ def main() -> int:
         SYNC.stop()
         httpd.server_close()
     return 0
+
+
+def _watchdog(port: int):
+    """A server that stops answering ends itself, so Docker starts a new one,
+    after printing where every thread was stuck to the log (docker logs).
+
+    It asks /api/health every 15 s; each answer re-arms faulthandler's timer
+    (FP_WATCHDOG seconds, 180 by default; 0 = off). That timer runs in C, so it
+    still fires when no Python thread can run at all. `docker kill -s USR1`
+    prints the same stacks on demand, without stopping anything."""
+    import faulthandler
+    import signal
+    import urllib.request
+    faulthandler.register(signal.SIGUSR1, all_threads=True)
+    limit = int(os.environ.get("FP_WATCHDOG", "180") or 0)
+    if limit <= 0:
+        return
+    while True:
+        try:
+            with urllib.request.urlopen("http://127.0.0.1:%d/api/health" % port, timeout=20) as r:
+                if r.status == 200:
+                    faulthandler.dump_traceback_later(limit, exit=True)
+        except Exception:                               # noqa: BLE001
+            pass                                        # the timer keeps running
+        time.sleep(15)
 
 
 if __name__ == "__main__":

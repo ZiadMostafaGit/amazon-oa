@@ -88,6 +88,11 @@ HEALTHCHECK --interval=30s --timeout=5s --start-period=10s \
 
 COPY docker/entrypoint.sh /usr/local/bin/fp-entrypoint
 WORKDIR /app/practice
-ENTRYPOINT ["/usr/local/bin/fp-entrypoint"]
+# tini as PID 1 reaps orphaned processes (a server's helpers, timed-out health
+# checks) that python would leave as zombies; unbuffered output reaches
+# `docker logs` as it happens (and the watchdog's stack dump with it)
+RUN apk add --no-cache tini
+ENV PYTHONUNBUFFERED=1
+ENTRYPOINT ["/sbin/tini", "--", "/usr/local/bin/fp-entrypoint"]
 CMD ["python", "serve.py", "--host", "0.0.0.0", "--port", "8900", \
      "--progress-db", "/data/progress.db", "--image-cache", "/data/images"]

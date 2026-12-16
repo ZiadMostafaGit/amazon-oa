@@ -157,9 +157,6 @@ class Analyzer:
         self.starting = True
         threading.Thread(target=self._start, name="rust-analyzer", daemon=True).start()
 
-    def _demote(self):
-        lsp.demote()
-
     def _start(self):
         try:
             self._stop()
@@ -177,7 +174,7 @@ class Analyzer:
                    "XDG_CACHE_HOME": self.dir, "RA_LOG": "error"}
             self.proc = subprocess.Popen([RA], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                                          stderr=subprocess.DEVNULL, cwd=self.dir, env=env,
-                                         preexec_fn=self._demote)
+                                         **lsp.popen_args())
             self.pending = {}
             self.ready = False
             self.text = None
