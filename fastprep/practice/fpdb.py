@@ -116,10 +116,8 @@ class Bank:
         self.path = os.path.abspath(path)
         if not os.path.exists(self.path):
             raise FileNotFoundError(self.path)
-        self.conn = sqlite3.connect("file:%s?mode=ro" % self.path, uri=True,
-                                    check_same_thread=False)
-        self.conn.row_factory = sqlite3.Row
-        self.conn.execute("PRAGMA query_only=ON")
+        self._local = threading.local()
+        self.conn.execute("SELECT 1")                # fail now if the file isn't a bank
         self._search = None
         self._search_lock = threading.Lock()
         # a bank built before delisting was tracked has no such column
@@ -127,8 +125,25 @@ class Bank:
         self._delisted = "p.delisted_at" if "delisted_at" in cols else "NULL"
         self.columns = LIST_COLUMNS % self._delisted
         self._prio = None
-        self.conn.create_function("fp_priority", 1, lambda pid: self.priority(pid)[0],
-                                  deterministic=True)
+
+    @property
+    def conn(self) -> sqlite3.Connection:
+        """This thread's own connection to the bank (read-only).
+
+        Never one shared by threads: SQL here calls back into Python
+        (fp_priority), and a query running that callback holds its connection
+        while it waits for the GIL. Another thread using the same connection
+        holds the GIL while it waits for that connection - a deadlock that
+        froze the whole site (2026-12-16; tests/test_fpdb_threads.py)."""
+        c = getattr(self._local, "conn", None)
+        if c is None:
+            c = sqlite3.connect("file:%s?mode=ro" % self.path, uri=True)
+            c.row_factory = sqlite3.Row
+            c.execute("PRAGMA query_only=ON")
+            c.create_function("fp_priority", 1, lambda pid: self.priority(pid)[0],
+                              deterministic=True)
+            self._local.conn = c
+        return c
 
     def priority(self, pid: str) -> tuple[int, list]:
         """(0-100 interview priority, reasons) - see priority.py."""
