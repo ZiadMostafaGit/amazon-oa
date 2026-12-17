@@ -885,29 +885,41 @@ function fmtDate(iso) {
   return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 }
 
-let COMPANY_LOGOS = (window.__COMPANY_LOGOS__ && window.__COMPANY_LOGOS__.byName) || null;
+let COMPANY_LOGOS = null; // map: company name -> filename
+function _setCompanyLogos(manifest) {
+  if (!manifest) return;
+  window.__COMPANY_LOGOS__ = manifest;
+  COMPANY_LOGOS = manifest.byName || manifest;
+}
+_setCompanyLogos(window.__COMPANY_LOGOS__);
 async function loadCompanyLogos() {
-  if (COMPANY_LOGOS) return COMPANY_LOGOS;
+  if (COMPANY_LOGOS && Object.keys(COMPANY_LOGOS).length) return COMPANY_LOGOS;
   try {
     const r = await fetch(url('logos/manifest.json'), { cache: 'force-cache' });
     if (r.ok) {
       const j = await r.json();
-      COMPANY_LOGOS = j.byName || j || {};
-      window.__COMPANY_LOGOS__ = j;
+      _setCompanyLogos(j);
     } else {
-      COMPANY_LOGOS = {};
+      COMPANY_LOGOS = COMPANY_LOGOS || {};
     }
-  } catch (e) { COMPANY_LOGOS = {}; }
+  } catch (e) { COMPANY_LOGOS = COMPANY_LOGOS || {}; }
   return COMPANY_LOGOS;
 }
 function _logoSlug(name){
   return String(name||'').toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'') || 'company';
 }
 function logoUrl(name) {
-  const map = COMPANY_LOGOS || (window.__COMPANY_LOGOS__ && window.__COMPANY_LOGOS__.byName) || null;
+  const full = window.__COMPANY_LOGOS__ || null;
+  const map = COMPANY_LOGOS || (full && full.byName) || null;
   if (map && map[name]) return url('logos/' + map[name]);
   const slug = _logoSlug(name);
-  if (map && map.__files && map.__files[slug]) return url('logos/' + map.__files[slug]);
+  const files = (full && full.__files) || null;
+  if (files && files[slug]) return url('logos/' + files[slug]);
+  // case-insensitive fallback
+  if (map) {
+    const lower = String(name||'').toLowerCase();
+    for (const k in map) { if (k.toLowerCase() === lower) return url('logos/' + map[k]); }
+  }
   return '';
 }
 function companyAvatar(name, sizeClass) {
@@ -2766,7 +2778,7 @@ async function boot() {
 
   state.facets = boot ? boot.facets : await api('api/facets');
   Sync.baseline = state.facets.meta.firstAdded || null;
-  if (boot && boot.logos) { COMPANY_LOGOS = boot.logos.byName || boot.logos; window.__COMPANY_LOGOS__ = boot.logos; }
+  if (boot && boot.logos) { _setCompanyLogos(boot.logos); }
   else { await loadCompanyLogos(); }
   renderSortControl();
   renderFilters();
@@ -2820,6 +2832,9 @@ async function boot() {
   const navPractice = $('#navPractice'); if (navPractice) navPractice.onclick = (e) => { if (e.metaKey||e.ctrlKey||e.shiftKey||e.button===1) return; e.preventDefault(); if (state.pathOpen) Path.close(); if (state.studyOpen) Study.close(); if (state.todayOpen) Today.close(); showBrowse(); state.current=null; pushUrl(); window.scrollTo({top:0}); };
   const navLearn = $('#navLearn'); if (navLearn) { navLearn.href='?view=path'; navLearn.target='_blank'; navLearn.rel='noopener'; navLearn.onclick = (e)=>{ if(e.altKey){ e.preventDefault(); Path.toggle(); } }; }
   const navExp = $('#navExperiences'); if (navExp) { navExp.href='?study=all'; navExp.target='_blank'; navExp.rel='noopener'; navExp.onclick = (e)=>{ if(e.altKey){ e.preventDefault(); Study.openIndex(); } }; }
+
+  const navApply = $('#navApply'); if (navApply) navApply.onclick = (e) => { e.preventDefault(); const q=$('#q'); if(q){ showBrowse(); q.focus(); q.scrollIntoView({block:'center',behavior:'smooth'}); } };
+  const sbSearchBtn = $('#sbSearchBtn'); if (sbSearchBtn) sbSearchBtn.onclick = () => { const q=$('#q'); if(q){ showBrowse(); q.focus(); q.scrollIntoView({block:'center',behavior:'smooth'}); } };
   $('#menuBtn').onclick = () => { showBrowse(); const q=$('#q'); if(q) q.focus(); };
   $('#pathBtn').onclick = () => { window.open('?view=path','_blank','noopener'); };
   $('#todayBtn').onclick = () => { window.open('?view=today','_blank','noopener'); };
