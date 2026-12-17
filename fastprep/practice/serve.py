@@ -858,8 +858,17 @@ class Handler(BaseHTTPRequestHandler):
                 item["progress"] = marks.get(item["id"])
             facets = BANK.facets()
             facets["progress"] = self._progress_counts(facets["meta"]["total"])
+            logos_manifest = {}
+            try:
+                mpath = os.path.join(STATIC, "logos", "manifest.json")
+                if os.path.exists(mpath):
+                    with open(mpath, "r", encoding="utf-8") as mf:
+                        logos_manifest = json.load(mf)
+            except Exception:
+                logos_manifest = {}
             boot = {"facets": facets, "list": listing,
                     "environment": languages.environment(),
+                    "logos": logos_manifest,
                     # named in the page so a badge that says "saved" can say
                     # WHERE - the one thing that tells you at a glance whether
                     # the tab is talking to the server you are watching

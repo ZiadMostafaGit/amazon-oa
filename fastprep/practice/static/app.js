@@ -923,7 +923,7 @@ function companyAvatar(name, sizeClass) {
     const img = document.createElement('img');
     img.className = 'co-logo' + (sizeClass ? ' ' + sizeClass : '');
     img.alt = '';
-    img.loading = 'lazy';
+    img.loading = 'eager';
     img.decoding = 'async';
     img.src = src;
     img.onload = () => { av.style.display = 'none'; img.style.display = 'inline-block'; };
@@ -2766,7 +2766,8 @@ async function boot() {
 
   state.facets = boot ? boot.facets : await api('api/facets');
   Sync.baseline = state.facets.meta.firstAdded || null;
-  await loadCompanyLogos();
+  if (boot && boot.logos) { COMPANY_LOGOS = boot.logos.byName || boot.logos; window.__COMPANY_LOGOS__ = boot.logos; }
+  else { await loadCompanyLogos(); }
   renderSortControl();
   renderFilters();
   if (boot && boot.list) {
