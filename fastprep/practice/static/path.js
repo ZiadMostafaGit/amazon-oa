@@ -19,6 +19,7 @@ const Path = {
     state.pathOpen = true;
     $('#pathView').hidden = false;
     $('#workspace').hidden = true;
+    const bv=$('#browseView'); if(bv) bv.hidden=true;
     $('#pathBtn').setAttribute('aria-pressed', 'true');
     document.body.classList.add('pathing');
     if (typeof closeDrawer === 'function') closeDrawer();
@@ -30,7 +31,9 @@ const Path = {
   close() {
     state.pathOpen = false;
     $('#pathView').hidden = true;
-    $('#workspace').hidden = state.studyOpen || state.finderOpen;
+    const showWs = !!state.current;
+    $('#workspace').hidden = state.studyOpen || state.finderOpen || !showWs;
+    const bv=$('#browseView'); if(bv) bv.hidden = showWs || state.studyOpen || state.finderOpen || state.todayOpen;
     $('#pathBtn').setAttribute('aria-pressed', 'false');
     document.body.classList.remove('pathing');
     pushUrl();

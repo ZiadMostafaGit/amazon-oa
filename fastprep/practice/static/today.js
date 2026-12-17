@@ -47,7 +47,11 @@ const Today = {
 
   toggle() { state.todayOpen ? this.close() : this.show(); },
 
-  async go(id) { this.close(); await openProblem(id); },
+  async go(id, e) {
+    if (e && (e.metaKey||e.ctrlKey||e.shiftKey||e.button===1)) return;
+    if (e) e.preventDefault();
+    this.close(); await openProblem(id);
+  },
 
   row(p, extra) {
     const r = el('div', 'trow');

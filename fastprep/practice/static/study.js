@@ -333,7 +333,7 @@ const Study = {
       ' · ' + done + ' solved'));
     const list = el('div', 'qlist');
     d.queue.forEach(q => {
-      const row = el('button', 'qrow' + (q.status ? ' ' + q.status : ''));
+      const row = el('a', 'qrow' + (q.status ? ' ' + q.status : ''));
       row.append(el('span', 'qmark', q.status === 'solved' ? '✓' : q.status ? '·' : ''));
       row.append(el('span', 'qtitle', q.title));
       const tags = el('span', 'qtags');
@@ -342,7 +342,8 @@ const Study = {
       if (q.chapters > 1) tags.append(el('span', 'tag plain', q.chapters + ' chapters'));
       if (q.hasSolution) tags.append(el('span', 'tag count', 'solution'));
       row.append(tags);
-      row.onclick = async () => { Study.close(); await openProblem(q.id); };
+      row.href = problemHref(q.id); row.target='_blank'; row.rel='noopener';
+      row.onclick = (e) => { if (e.altKey) { e.preventDefault(); Study.close(); openProblem(q.id); } };
       list.append(row);
     });
     box.append(list);
@@ -559,8 +560,9 @@ const Study = {
         verdict.textContent = ok ? '✓ right' : ('✗ it is ' + (x.isTopic ? '' : 'not ') + d.title);
         verdict.className = 'drill-verdict ' + (ok ? 'good' : 'bad');
         c.classList.add(ok ? 'right' : 'wrong');
-        const open = el('button', 'btn ghost', 'open it');
-        open.onclick = async () => { Study.close(); await openProblem(x.id); };
+        const open = el('a', 'btn ghost', 'open it');
+        open.href = problemHref(x.id); open.target='_blank'; open.rel='noopener';
+        open.onclick = (e) => { if (e.altKey) { e.preventDefault(); Study.close(); openProblem(x.id); } };
         btns.append(open);
         if (Object.keys(answers).length === d.drill.length) finish();
       };
@@ -601,7 +603,7 @@ const Study = {
       ' · ' + done + ' solved'));
     const list = el('div', 'qlist');
     d.queue.forEach(q => {
-      const row = el('button', 'qrow' + (q.status ? ' ' + q.status : ''));
+      const row = el('a', 'qrow' + (q.status ? ' ' + q.status : ''));
       row.append(el('span', 'qmark', q.status === 'solved' ? '✓' : q.status ? '·' : ''));
       row.append(el('span', 'qtitle', q.title));
       const tags = el('span', 'qtags');
@@ -609,7 +611,8 @@ const Study = {
       if (q.company) tags.append(el('span', 'tag company', q.company));
       if (q.hasSolution) tags.append(el('span', 'tag count', 'solution'));
       row.append(tags);
-      row.onclick = async () => { Study.close(); await openProblem(q.id); };
+      row.href = problemHref(q.id); row.target='_blank'; row.rel='noopener';
+      row.onclick = (e) => { if (e.altKey) { e.preventDefault(); Study.close(); openProblem(q.id); } };
       list.append(row);
     });
     box.append(list);

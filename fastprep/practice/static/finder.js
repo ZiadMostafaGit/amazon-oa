@@ -79,8 +79,9 @@ const Finder = {
       score.append(bar);
       top.append(score);
       const mid = el('div', 'find-mid');
-      const title = el('button', 'find-title', r.title);
-      title.onclick = async () => { Finder.close(); await openProblem(r.id); };
+      const title = el('a', 'find-title', r.title);
+      title.href = problemHref(r.id); title.target='_blank'; title.rel='noopener';
+      title.onclick = (e) => { if (e.altKey) { e.preventDefault(); Finder.close(); openProblem(r.id); } };
       mid.append(title);
       const tags = el('div', 'find-tags');
       tags.append(el('span', 'tag ' + labelClass(r.label), r.label));
@@ -97,8 +98,9 @@ const Finder = {
         const also = el('div', 'find-also');
         also.append(el('span', 'hint', 'also at: '));
         r.also.forEach(a => {
-          const b = el('button', 'chip', (a.company || a.id) + ' · ' + a.score);
-          b.onclick = async () => { Finder.close(); await openProblem(a.id); };
+          const b = el('a', 'chip', (a.company || a.id) + ' · ' + a.score);
+          b.href = problemHref(a.id); b.target='_blank'; b.rel='noopener';
+          b.onclick = (e) => { if (e.altKey) { e.preventDefault(); Finder.close(); openProblem(a.id); } };
           also.append(b);
         });
         mid.append(also);
