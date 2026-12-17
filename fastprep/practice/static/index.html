@@ -168,6 +168,7 @@
         <div class="results-left"><span id="count" class="count"></span></div>
         <div class="results-right">
           <label class="sortwrap">
+            <span class="sort-label">Sort</span>
             <select id="sort"></select>
             <button id="dir" class="iconbtn small sortdir" title="Reverse the order">↓</button>
           </label>
@@ -288,37 +289,6 @@
   </div>
 </main>
 
-<!-- ============ drawer: search, filters, results ============ -->
-<div id="scrim" hidden></div>
-<aside id="drawer" hidden aria-label="Browse problems">
-  <header class="drawer-head">
-    <input id="q" type="search" placeholder="Search titles and statements…" autocomplete="off" spellcheck="false">
-    <button id="drawerClose" class="iconbtn" title="Close  (Esc)">
-      <svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
-    </button>
-  </header>
-
-  <div class="drawer-bar">
-    <label class="sortwrap">
-      <span>Sort</span>
-      <select id="sort"></select>
-      <button id="dir" class="iconbtn small" title="Reverse the order  (r)">↓</button>
-    </label>
-    <span id="count" class="count"></span>
-    <button id="clearAll" class="linkbtn">Clear filters</button>
-  </div>
-  <div id="syncbar" class="syncbar" hidden></div>
-
-  <div id="activeChips" class="chips"></div>
-
-  <div class="drawer-body">
-    <div id="facets" class="facets"></div>
-    <div id="results" class="results-list">
-      <div id="list"></div>
-      <div id="more"></div>
-    </div>
-  </div>
-</aside>
 
 <!-- ============ the alarm ============ -->
 <div id="timeup" hidden role="alertdialog" aria-label="Time is up">

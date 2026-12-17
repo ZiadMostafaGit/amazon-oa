@@ -1957,10 +1957,11 @@ body.mocking .stuck, body.mocking .linkbtn.reveal, body.mocking .fixwhy, body.mo
   --fp-blue:#3b82f6;
   --fp-shadow:0 1px 2px rgba(16,24,40,.04);
 }
-body{background:var(--bg);}
-
 /* app shell */
-#appShell{display:flex;min-height:100vh;background:var(--fp-bg);color:var(--fp-text);}
+html,body{background:#f7f8fa !important;color:#1f2937;}
+#appShell{display:flex;min-height:100vh;background:#f7f8fa;color:#1f2937;}
+body.problem-open, body.problem-open #appShell{background:#0c0e13;}
+body.problem-open #mainCol{background:#0c0e13;}
 #sidebar{
   width:220px;flex:0 0 220px;background:#fbfbfc;border-right:1px solid var(--fp-line);
   display:flex;flex-direction:column;padding:18px 14px 16px;position:sticky;top:0;height:100vh;
@@ -1986,8 +1987,8 @@ body{background:var(--bg);}
   height:52px;display:flex;align-items:center;gap:10px;padding:0 20px;border-bottom:1px solid var(--fp-line);
   background:#fff;position:sticky;top:0;z-index:20;
 }
-body.problem-open .top-minimal{display:flex}
-body:not(.problem-open) .top-minimal{display:none}
+body.problem-open .top-minimal{display:flex !important}
+body:not(.problem-open) .top-minimal{display:none !important}
 
 /* browse page */
 #browseView{flex:1;overflow:auto;background:var(--fp-bg);}
@@ -2151,3 +2152,103 @@ body.problem-open #workspace{display:flex !important}
   .sg-row{grid-template-columns:32px 1fr 90px;}
   .sg-co,.sg-seen{display:none}
 }
+
+/* Light-scope overrides for browse/catalog */
+#browseView,#browseView input,#browseView select,#browseView button{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+#browseView .btn{background:#fff;color:#374151;border:1px solid #d7dbe2;box-shadow:none}
+#browseView .btn:hover{background:#f8f9fb}
+#browseView .btn.primary{background:#2f9e63;border-color:#2f9e63;color:#fff}
+#browseView .iconbtn{background:#fff;color:#5f6b7a;border:1px solid #d7dbe2}
+#browseView .iconbtn:hover{background:#f8f9fb;color:#1f2937}
+#browseView .linkbtn{color:#2f7a57;background:transparent;border:none}
+#browseView .linkbtn:hover{text-decoration:underline}
+#browseView .tag{background:#f7f8fa;color:#5f6b7a;border:1px solid #e3e6ea}
+#browseView .count{color:#374151}
+#browseView .hint{color:#7b8492}
+#browseView .empty-state h2,#browseView .empty-state p{color:#6b7280}
+
+/* company logos */
+.co-avatar-wrap{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;flex:0 0 22px;position:relative}
+.co-avatar-wrap .co-logo{width:22px;height:22px;border-radius:6px;object-fit:contain;background:#fff;display:none}
+.co-avatar-wrap .co-avatar{width:22px;height:22px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700}
+.co-logo.lg,.co-avatar.lg{width:24px;height:24px;flex-basis:24px}
+.company-cell-btn .co-avatar-wrap,.co-pill .co-avatar-wrap,.sg-co .co-avatar-wrap{margin-right:0}
+.sg-co .co-avatar-wrap{width:22px;height:22px}
+
+
+/* Make top bar usable in light mode when shown */
+.top-minimal{background:#fff;color:#1f2937;border-bottom:1px solid #e6e8ec}
+.top-minimal .iconbtn{background:#fff;color:#4b5563;border:1px solid #d7dbe2}
+.top-minimal .iconbtn:hover{background:#f8f9fb}
+.top-minimal .crumb,.top-minimal .position{color:#4b5563}
+.top-minimal .btn{background:#fff;color:#374151;border:1px solid #d7dbe2}
+
+/* Problem workspace should keep readable styling */
+#workspace{background:#0c0e13}
+#problemPane{background:#0c0e13}
+#editorPane{background:#11141b}
+
+/* modal/lightbox above shell */
+#modal,#lightbox,#timeup{z-index:200}
+
+/* Ensure browse table rows look clickable */
+.prow .pname-link{cursor:pointer}
+.prow:hover .pname-link{color:#1f7a55}
+
+/* Sidebar responsive */
+@media (max-width: 1100px){
+  #sidebar{width:76px;flex-basis:76px;padding:18px 10px}
+  .sb-name,.sb-search-ico,.sb-item span:last-child,.sb-username,.sb-credits span:last-child{display:none}
+  .sb-brand{justify-content:center}
+  .sb-item{justify-content:center}
+  .sb-user{justify-content:center}
+  .sb-credits{justify-content:center}
+}
+@media (max-width: 900px){
+  #sidebar{display:none}
+  .browse-page{padding:20px 14px 40px}
+  .browse-title{font-size:32px}
+  .sg-row{grid-template-columns:32px 1fr 90px}
+  .sg-co,.sg-seen,.sg-stage,.sg-topics{display:none}
+  .ptable th.col-topics,.ptable td.col-topics,.ptable th.col-stage,.ptable td.col-stage,.ptable th.col-company,.ptable td.col-company{display:none}
+  .filter-bar{gap:8px}
+  .search-wrap{max-width:none;flex-basis:100%}
+}
+
+/* suggested block polish */
+.suggested-head{user-select:none}
+.suggested-head:hover{background:#fcfcfd}
+.sg-row{min-width:0}
+.sg-title{overflow-wrap:anywhere}
+
+/* company pill logo alignment */
+.co-pill{gap:8px}
+.co-pill .co-logo,.co-pill .co-avatar{width:22px;height:22px;flex:0 0 22px}
+.company-cell-btn{gap:10px}
+
+/* better table on medium screens */
+@media (max-width: 1300px){
+  .sg-row{grid-template-columns:42px minmax(220px,2fr) 100px minmax(150px,1fr) minmax(120px,1fr) 120px}
+  .sg-topics{display:none}
+}
+
+#browseView select{background:#fff;color:#374151;border:1px solid #d7dbe2}
+#browseView select option{background:#fff;color:#374151}
+#browseView .search-wrap input{background:#fff;color:#1f2937}
+#browseView .dd-panel{background:#fff;color:#374151}
+#browseView .dd-opt{color:#374151}
+#browseView .dd-search{background:#fff;color:#1f2937}
+#browseView .chip{background:#f3f4f6;color:#374151}
+#browseView .chip b{color:#374151}
+#browseView .cat-tab{background:transparent}
+#browseView .co-pill{background:#fff}
+#browseView .company-cell-btn{background:transparent}
+#browseView .sg-row{background:#fff}
+#browseView .sg-row:hover{background:#fafbfc}
+.ptable{background:#fff}
+.ptable th,.ptable td{background:transparent}
+.ptable tbody tr:hover td{background:#fafbfc}
+#browseView .stage-pill,#browseView .topic-pill,#browseView .more-pill{background:#f7f8fa;color:#5f6b7a;border:1px solid #e3e6ea}
+#browseView .stage-pill.oa{background:#f3faf7;border-color:#d7ece2;color:#4b6b5d}
+/* keep workspace dark */
+#workspace,#workspace .btn,#workspace .iconbtn,#workspace input,#workspace select,#workspace textarea{font-family:var(--sans)}
