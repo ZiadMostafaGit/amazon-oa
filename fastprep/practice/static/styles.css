@@ -1959,11 +1959,35 @@ body.mocking .stuck, body.mocking .linkbtn.reveal, body.mocking .fixwhy, body.mo
   --fp-shadow:0 1px 2px rgba(16,24,40,.04);
 }
 /* app shell */
-html{min-height:100%;background:#f7f8fa !important;}
-body{min-height:100%;margin:0;background:#f7f8fa !important;color:#1f2937;overflow-x:hidden !important;overflow-y:auto !important;height:auto !important;}
-body.problem-open{overflow:hidden !important;height:100% !important;background:#0c0e13 !important;color:var(--ink);}
+html{min-height:100%;background:#f7f8fa;}
+body{min-height:100%;margin:0;background:#f7f8fa;color:#1f2937;overflow-x:hidden;overflow-y:auto;height:auto;}
+body.problem-open{
+  overflow:hidden !important;height:100% !important;background:#0c0e13 !important;color:#dbe1ec !important;
+  /* force dark workspace vars even when OS prefers light */
+  --bg:#0c0e13; --pane:#11141b; --raised:#161a23; --raised-2:#1b2029;
+  --line:#242a36; --line-soft:#1c212b;
+  --ink:#dbe1ec; --ink-strong:#f4f7fb; --ink-dim:#8791a5; --ink-faint:#5d6779;
+  --accent:#5b9cff; --accent-soft:#1b2d4d;
+  --good:#3ddc97; --good-soft:#123527; --bad:#ff6b6b; --bad-soft:#3a1c1e;
+  --warn:#ffcc66; --warn-soft:#332a14;
+  --shadow:0 18px 50px rgba(0,0,0,.55);
+  --x-000:#000; --x-08111f:#08111f; --x-0a0c11:#0a0c11; --x-0c0e14:#0c0e14; --x-0e1524:#0e1524;
+  --x-10192c:#10192c; --x-111822:#111822; --x-12141a:#12141a; --x-12161d:#12161d; --x-141922:#141922;
+  --x-151920:#151920; --x-151b24:#151b24; --x-171d25:#171d25; --x-182033:#182033; --x-18243a:#18243a;
+  --x-1a1f29:#1a1f29; --x-1a2230:#1a2230; --x-1a2a42:#1a2a42; --x-1b335f:#1b335f; --x-1c2a22:#1c2a22;
+  --x-1c3a30:#1c3a30; --x-1e4737:#1e4737; --x-202634:#202634; --x-202735:#202735; --x-20283a:#20283a;
+  --x-213a5e:#213a5e; --x-221f18:#221f18; --x-242a36:#242a36; --x-25314a:#25314a; --x-262c38:#262c38;
+  --x-28344a:#28344a; --x-2a313e:#2a313e; --x-2b1d1f:#2b1d1f; --x-2e3848:#2e3848; --x-2f3644:#2f3644;
+  --x-30384a:#30384a; --x-30405a:#30405a; --x-333b4a:#333b4a; --x-333c4c:#333c4c; --x-33484b:#33484b;
+  --x-37415a:#37415a; --x-3a2a10:#3a2a10; --x-3a455c:#3a455c; --x-3b5f9a:#3b5f9a; --x-3f2a2c:#3f2a2c;
+  --x-4a3c1c:#4a3c1c; --x-5b2a2d:#5b2a2d; --x-7b8fb5:#7b8fb5; --x-94a0b6:#94a0b6; --x-c5d0e2:#c5d0e2;
+  --x-c8d6ee:#c8d6ee; --x-d29d6a:#d29d6a; --x-d8e1f0:#d8e1f0; --x-dbe3f2:#dbe3f2; --x-e0e8f5:#e0e8f5;
+  --x-e7b0b0:#e7b0b0; --x-eccf9a:#eccf9a; --x-f5d68c:#f5d68c; --x-f7c8c8:#f7c8c8; --x-faf7f0:#faf7f0;
+  --x-ffd7d7:#ffd7d7;
+}
 #appShell{display:flex;min-height:100vh;background:#f7f8fa;color:#1f2937;}
-body.problem-open #appShell, body.problem-open #mainCol{background:#0c0e13;}
+body.problem-open #appShell{background:#0c0e13 !important;color:#dbe1ec !important;}
+body.problem-open #mainCol{background:#0c0e13 !important;color:#dbe1ec !important;}
 #sidebar{
   width:220px;flex:0 0 220px;background:#fbfbfc;border-right:1px solid #e6e8ec;
   display:flex;flex-direction:column;padding:18px 14px 16px;position:sticky;top:0;align-self:flex-start;height:100vh;overflow-y:auto;
@@ -2134,7 +2158,7 @@ button.stage-pill:hover,button.topic-pill:hover{background:#f0f2f5;color:#1f2937
 .load-more-btn:hover{background:#f8f9fb}
 
 /* workspace overrides when inside new shell */
-#workspace{height:calc(100vh - 52px);background:#fff}
+#workspace{height:calc(100vh - 52px);background:#0c0e13 !important;color:#dbe1ec !important}
 body:not(.problem-open) #workspace{display:none !important}
 body.problem-open #browseView{display:none !important}
 body.problem-open #workspace{display:flex !important}
@@ -2179,16 +2203,37 @@ body.problem-open #workspace{display:flex !important}
 
 
 /* Make top bar usable in light mode when shown */
-.top-minimal{background:#fff;color:#1f2937;border-bottom:1px solid #e6e8ec}
-.top-minimal .iconbtn{background:#fff;color:#4b5563;border:1px solid #d7dbe2}
-.top-minimal .iconbtn:hover{background:#f8f9fb}
-.top-minimal .crumb,.top-minimal .position{color:#4b5563}
-.top-minimal .btn{background:#fff;color:#374151;border:1px solid #d7dbe2}
+body:not(.problem-open) .top-minimal{background:#fff;color:#1f2937;border-bottom:1px solid #e6e8ec}
+body:not(.problem-open) .top-minimal .iconbtn{background:#fff;color:#4b5563;border:1px solid #d7dbe2}
+body:not(.problem-open) .top-minimal .iconbtn:hover{background:#f8f9fb}
+body:not(.problem-open) .top-minimal .crumb,
+body:not(.problem-open) .top-minimal .position{color:#4b5563}
+body:not(.problem-open) .top-minimal .btn{background:#fff;color:#374151;border:1px solid #d7dbe2}
 
 /* Problem workspace should keep readable styling */
-#workspace{background:#0c0e13}
-#problemPane{background:#0c0e13}
-#editorPane{background:#11141b}
+body.problem-open .top-minimal{background:var(--pane) !important;color:var(--ink) !important;border-bottom:1px solid var(--line) !important;}
+body.problem-open .top-minimal .iconbtn{background:transparent !important;color:var(--ink-dim) !important;border-color:transparent !important;}
+body.problem-open .top-minimal .iconbtn:hover{background:var(--raised) !important;color:var(--ink-strong) !important;}
+body.problem-open .top-minimal .crumb,
+body.problem-open .top-minimal .position,
+body.problem-open .top-minimal .env,
+body.problem-open .top-minimal .savestate{color:var(--ink-dim) !important;}
+#workspace{background:#0c0e13 !important;color:#dbe1ec !important}
+#problemPane{background:#0c0e13 !important;color:#dbe1ec !important}
+#editorPane{background:#11141b !important;color:#dbe1ec !important}
+#workspace,#workspace *{--bg:#0c0e13;--pane:#11141b;--raised:#161a23;--raised-2:#1b2029;--line:#242a36;--line-soft:#1c212b;--ink:#dbe1ec;--ink-strong:#f4f7fb;--ink-dim:#8791a5;--ink-faint:#5d6779;--accent:#5b9cff;--accent-soft:#1b2d4d;--good:#3ddc97;--good-soft:#123527;--bad:#ff6b6b;--bad-soft:#3a1c1e;--warn:#ffcc66;--warn-soft:#332a14;--shadow:0 18px 50px rgba(0,0,0,.55);--x-000:#000;--x-08111f:#08111f;--x-0a0c11:#0a0c11;--x-0c0e14:#0c0e14;--x-0e1524:#0e1524;--x-10192c:#10192c;--x-111822:#111822;--x-12141a:#12141a;--x-12161d:#12161d;--x-141922:#141922;--x-151920:#151920;--x-151b24:#151b24;--x-171d25:#171d25;--x-182033:#182033;--x-18243a:#18243a;--x-1a1f29:#1a1f29;--x-1a2230:#1a2230;--x-1a2a42:#1a2a42;--x-1b335f:#1b335f;--x-1c2a22:#1c2a22;--x-1c3a30:#1c3a30;--x-1e4737:#1e4737;--x-202634:#202634;--x-202735:#202735;--x-20283a:#20283a;--x-213a5e:#213a5e;--x-221f18:#221f18;--x-242a36:#242a36;--x-25314a:#25314a;--x-262c38:#262c38;--x-28344a:#28344a;--x-2a313e:#2a313e;--x-2b1d1f:#2b1d1f;--x-2e3848:#2e3848;--x-2f3644:#2f3644;--x-30384a:#30384a;--x-30405a:#30405a;--x-333b4a:#333b4a;--x-333c4c:#333c4c;--x-33484b:#33484b;--x-37415a:#37415a;--x-3a2a10:#3a2a10;--x-3a455c:#3a455c;--x-3b5f9a:#3b5f9a;--x-3f2a2c:#3f2a2c;--x-4a3c1c:#4a3c1c;--x-5b2a2d:#5b2a2d;--x-7b8fb5:#7b8fb5;--x-94a0b6:#94a0b6;--x-c5d0e2:#c5d0e2;--x-c8d6ee:#c8d6ee;--x-d29d6a:#d29d6a;--x-d8e1f0:#d8e1f0;--x-dbe3f2:#dbe3f2;--x-e0e8f5:#e0e8f5;--x-e7b0b0:#e7b0b0;--x-eccf9a:#eccf9a;--x-f5d68c:#f5d68c;--x-f7c8c8:#f7c8c8;--x-faf7f0:#faf7f0;--x-ffd7d7:#ffd7d7;}
+body.problem-open .top-minimal, body.problem-open .top-minimal *{--bg:#0c0e13;--pane:#11141b;--raised:#161a23;--raised-2:#1b2029;--line:#242a36;--line-soft:#1c212b;--ink:#dbe1ec;--ink-strong:#f4f7fb;--ink-dim:#8791a5;--ink-faint:#5d6779;--accent:#5b9cff;--x-333c4c:#333c4c;}
+body.problem-open #workspace a{color:var(--accent)}
+#problemPane .problem-body, #problemPane .problem-body p, #problemPane .problem-body li, #problemPane .problem-body h1, #problemPane .problem-body h2, #problemPane .problem-body h3, #problemPane .problem-body h4 { color: inherit; }
+body.problem-open{color-scheme:dark;}
+body.problem-open #workspace .cm-s-material-darker.CodeMirror,
+body.problem-open #workspace .cm-s-material-darker .CodeMirror-gutters{background:#0e1116 !important;color:#dbe1ec !important;border-color:#1e2430 !important;}
+body.problem-open #workspace .cm-s-material-darker .CodeMirror-linenumber{color:#5d6779 !important;}
+body.problem-open #workspace .cm-s-material-darker .CodeMirror-cursor{border-left-color:#dbe1ec !important;}
+body.problem-open #workspace .cm-s-material-darker div.CodeMirror-selected,
+body.problem-open #workspace .cm-s-material-darker.CodeMirror-focused div.CodeMirror-selected{background:#264f78 !important;}
+body.problem-open #workspace .CodeMirror{background:#0e1116 !important;color:#dbe1ec !important;}
+body.problem-open #workspace .CodeMirror-gutters{background:#0e1116 !important;border-right:1px solid #1e2430 !important;}
 
 /* modal/lightbox above shell */
 #modal,#lightbox,#timeup{z-index:200}
