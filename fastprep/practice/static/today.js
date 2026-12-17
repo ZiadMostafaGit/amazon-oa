@@ -20,6 +20,7 @@ const Today = {
     state.todayOpen = true;
     $('#todayView').hidden = false;
     $('#workspace').hidden = true;
+    const bv=$('#browseView'); if (bv) bv.hidden = true;
     $('#todayBtn').setAttribute('aria-pressed', 'true');
     document.body.classList.add('pathing');
     if (typeof closeDrawer === 'function') closeDrawer();
@@ -39,9 +40,12 @@ const Today = {
   close() {
     state.todayOpen = false;
     $('#todayView').hidden = true;
-    $('#workspace').hidden = state.studyOpen || state.finderOpen || state.pathOpen;
+    const hasProblem = !!state.current;
+    $('#workspace').hidden = state.studyOpen || state.finderOpen || state.pathOpen || !hasProblem;
+    const bv=$('#browseView'); if (bv) bv.hidden = state.studyOpen || state.finderOpen || state.pathOpen || hasProblem;
     $('#todayBtn').setAttribute('aria-pressed', 'false');
     if (!state.pathOpen) document.body.classList.remove('pathing');
+    document.body.classList.toggle('problem-open', hasProblem && !state.studyOpen && !state.finderOpen && !state.pathOpen);
     pushUrl();
   },
 

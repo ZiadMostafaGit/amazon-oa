@@ -768,9 +768,12 @@ function show(on) {
   if (on && state.pathOpen) Path.close();
   if (on && state.todayOpen) Today.close();
   $('#study').hidden = !on;
-  $('#workspace').hidden = on;
+  const hasProblem = !!state.current;
+  $('#workspace').hidden = on ? true : !hasProblem;
+  const bv = $('#browseView'); if (bv) bv.hidden = on ? true : hasProblem;
   $('#studyBtn').setAttribute('aria-pressed', on ? 'true' : 'false');
   document.body.classList.toggle('studying', on);
+  document.body.classList.toggle('problem-open', !on && hasProblem);
 }
 
 function nProblems(n) {

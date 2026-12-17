@@ -885,119 +885,30 @@ function fmtDate(iso) {
   return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 }
 
-const COMPANY_DOMAINS = {
-  'Google':'google.com','Amazon':'amazon.com','Meta':'meta.com','Facebook':'meta.com','Apple':'apple.com','Microsoft':'microsoft.com','Netflix':'netflix.com',
-  'Bloomberg':'bloomberg.com','Bloomberg LP':'bloomberg.com','Uber':'uber.com','Airbnb':'airbnb.com','LinkedIn':'linkedin.com','Salesforce':'salesforce.com',
-  'Adobe':'adobe.com','Oracle':'oracle.com','IBM':'ibm.com','Intel':'intel.com','Nvidia':'nvidia.com','NVIDIA':'nvidia.com','AMD':'amd.com','Stripe':'stripe.com','PayPal':'paypal.com',
-  'Visa':'visa.com','Mastercard':'mastercard.com','Goldman Sachs':'goldmansachs.com','JPMorgan':'jpmorganchase.com','JPMorgan Chase':'jpmorganchase.com','J.P. Morgan':'jpmorganchase.com',
-  'Morgan Stanley':'morganstanley.com','Capital One':'capitalone.com','Citadel':'citadel.com','Two Sigma':'twosigma.com','Jane Street':'janestreet.com',
-  'Databricks':'databricks.com','Snowflake':'snowflake.com','Palantir':'palantir.com','Roblox':'roblox.com','TikTok':'tiktok.com','ByteDance':'bytedance.com',
-  'DoorDash':'doordash.com','Instacart':'instacart.com','Shopify':'shopify.com','Spotify':'spotify.com','Snap':'snap.com','Snapchat':'snap.com',
-  'Pinterest':'pinterest.com','Reddit':'reddit.com','X':'x.com','Twitter':'x.com','Tesla':'tesla.com','SpaceX':'spacex.com','Lyft':'lyft.com',
-  'Dropbox':'dropbox.com','Box':'box.com','Slack':'slack.com','Atlassian':'atlassian.com','ServiceNow':'servicenow.com','Workday':'workday.com',
-  'Zoom':'zoom.us','Cisco':'cisco.com','Qualcomm':'qualcomm.com','Samsung':'samsung.com','Walmart':'walmart.com','Target':'target.com',
-  'Expedia':'expedia.com','Expedia Group':'expediagroup.com','Booking.com':'booking.com','Yahoo':'yahoo.com','Yelp':'yelp.com','Zillow':'zillow.com',
-  'Coinbase':'coinbase.com','Robinhood':'robinhood.com','Block':'block.xyz','Square':'squareup.com','Intuit':'intuit.com','HubSpot':'hubspot.com',
-  'Cloudflare':'cloudflare.com','Datadog':'datadoghq.com','MongoDB':'mongodb.com','Elastic':'elastic.co','Confluent':'confluent.io',
-  'Figma':'figma.com','Notion':'notion.so','Asana':'asana.com','Airtable':'airtable.com','Rippling':'rippling.com','Plaid':'plaid.com',
-  'Brex':'brex.com','Ramp':'ramp.com','Chime':'chime.com','SoFi':'sofi.com','Affirm':'affirm.com','eBay':'ebay.com','Etsy':'etsy.com',
-  'Wayfair':'wayfair.com','Chewy':'chewy.com','Grubhub':'grubhub.com','Twilio':'twilio.com','Okta':'okta.com',
-  'Splunk':'splunk.com','CrowdStrike':'crowdstrike.com','Palo Alto Networks':'paloaltonetworks.com','Fortinet':'fortinet.com',
-  'Dell':'dell.com','HP':'hp.com','HPE':'hpe.com','VMware':'vmware.com','Broadcom':'broadcom.com','Texas Instruments':'ti.com',
-  'PhonePe':'phonepe.com','Flipkart':'flipkart.com','Swiggy':'swiggy.com','Zomato':'zomato.com','Meesho':'meesho.com','Paytm':'paytm.com',
-  'OpenAI':'openai.com','Anthropic':'anthropic.com','Scale AI':'scale.com','Hugging Face':'huggingface.co',
-  'Anduril':'anduril.com','Rivian':'rivian.com','Cruise':'getcruise.com','Waymo':'waymo.com',
-  'Indeed':'indeed.com','Glassdoor':'glassdoor.com','American Express':'americanexpress.com','Amex':'americanexpress.com','Barclays':'barclays.com','BlackRock':'blackrock.com',
-  'Citi':'citi.com','Citigroup':'citi.com','Wells Fargo':'wellsfargo.com','Bank of America':'bankofamerica.com','Deutsche Bank':'db.com',
-  'UBS':'ubs.com','HSBC':'hsbc.com','BNY Mellon':'bnymellon.com','BNY':'bnymellon.com','Charles Schwab':'schwab.com','Fidelity':'fidelity.com','Fidelity Investments':'fidelity.com',
-  'McKinsey':'mckinsey.com','McKinsey & Company':'mckinsey.com','BCG':'bcg.com','Bain':'bain.com','Bain & Company':'bain.com','Deloitte':'deloitte.com','Accenture':'accenture.com','PwC':'pwc.com',
-  'EY':'ey.com','KPMG':'kpmg.com','Capgemini':'capgemini.com','Infosys':'infosys.com','TCS':'tcs.com','Tata Consultancy Services':'tcs.com','Wipro':'wipro.com',
-  'Cognizant':'cognizant.com','HCL':'hcltech.com','HCLTech':'hcltech.com','Thoughtworks':'thoughtworks.com','EPAM':'epam.com',
-  'Nutanix':'nutanix.com','Pure Storage':'purestorage.com','NetApp':'netapp.com','Autodesk':'autodesk.com','Unity':'unity.com',
-  'Epic Games':'epicgames.com','Electronic Arts':'ea.com','EA':'ea.com','Riot Games':'riotgames.com','Activision':'activision.com','Activision Blizzard':'activisionblizzard.com',
-  'Sony':'sony.com','Nintendo':'nintendo.com','Garmin':'garmin.com','Peloton':'onepeloton.com','Duolingo':'duolingo.com',
-  'Coursera':'coursera.org','Udemy':'udemy.com',
-  'Red Hat':'redhat.com','Canonical':'canonical.com','GitLab':'gitlab.com','GitHub':'github.com',
-  'Vercel':'vercel.com','Netlify':'netlify.com','HashiCorp':'hashicorp.com','DigitalOcean':'digitalocean.com','Akamai':'akamai.com',
-  'SAP':'sap.com','Siemens':'siemens.com','GE':'ge.com','Honeywell':'honeywell.com',
-  'MathWorks':'mathworks.com','Cadence':'cadence.com','Synopsys':'synopsys.com',
-  'Qualtrics':'qualtrics.com','Zendesk':'zendesk.com','Freshworks':'freshworks.com',
-  'The Trade Desk':'thetradedesk.com','Criteo':'criteo.com',
-  'Discord':'discord.com','Twitch':'twitch.tv',
-  'Samsara':'samsara.com','Toast':'toasttab.com','ADP':'adp.com','Epic Systems':'epic.com',
-  'Veeva':'veeva.com','Moderna':'modernatx.com','Pfizer':'pfizer.com',
-  'Johnson & Johnson':'jnj.com','UnitedHealth Group':'uhg.com','Optum':'optum.com',
-  'CVS':'cvshealth.com','CVS Health':'cvshealth.com',
-  'FedEx':'fedex.com','UPS':'ups.com','DHL':'dhl.com',
-  'Delta':'delta.com','Delta Air Lines':'delta.com','United Airlines':'united.com','American Airlines':'aa.com','Southwest':'southwest.com','Southwest Airlines':'southwest.com',
-  'Marriott':'marriott.com','Hilton':'hilton.com',
-  'Nike':'nike.com','Adidas':'adidas.com','Lululemon':'lululemon.com',
-  'Starbucks':'starbucks.com',"McDonald's":'mcdonalds.com','Chipotle':'chipotle.com',
-  'Costco':'costco.com',"Lowe's":'lowes.com','Home Depot':'homedepot.com',"The Home Depot":'homedepot.com',
-  'Best Buy':'bestbuy.com',
-  'Ford':'ford.com','GM':'gm.com','General Motors':'gm.com','Toyota':'toyota.com','BMW':'bmw.com',
-  'Alibaba':'alibaba.com','Tencent':'tencent.com','Baidu':'baidu.com','Huawei':'huawei.com','Xiaomi':'mi.com',
-  'Grab':'grab.com','Gojek':'gojek.com','Sea':'sea.com','Shopee':'shopee.com',
-  'Revolut':'revolut.com','Wise':'wise.com','Monzo':'monzo.com','Klarna':'klarna.com',
-  'Zalando':'zalando.com','Adyen':'adyen.com','ASML':'asml.com',
-  'Yandex':'yandex.com','Bolt':'bolt.eu','Spotify':'spotify.com','Nokia':'nokia.com',
-  'Atlassian':'atlassian.com','Canva':'canva.com','REA Group':'rea-group.com',
-  'Jio':'jio.com','Reliance':'ril.com','Infosys':'infosys.com',
-  'MakeMyTrip':'makemytrip.com','Ola':'olacabs.com','Dream11':'dream11.com',
-  'Coupang':'coupang.com','Kakao':'kakaocorp.com','Naver':'navercorp.com','Line':'line.me',
-  'Rakuten':'rakuten.com','Sony':'sony.com',
-  'Mercado Libre':'mercadolibre.com','Nubank':'nubank.com.br','Rappi':'rappi.com',
-  'Shopify':'shopify.com','DoorDash':'doordash.com','Instacart':'instacart.com','Roblox':'roblox.com',
-  'Zoom':'zoom.us','Slack':'slack.com','DocuSign':'docusign.com','Dropbox':'dropbox.com',
-  'Pinterest':'pinterest.com','Reddit':'reddit.com','Tinder':'gotinder.com',
-  'Cloudflare':'cloudflare.com','Datadog':'datadoghq.com','Snowflake':'snowflake.com',
-  'Coinbase':'coinbase.com','Robinhood':'robinhood.com','Plaid':'plaid.com','Stripe':'stripe.com',
-  'Rippling':'rippling.com','Brex':'brex.com','Scale AI':'scale.com',
-  'Waymo':'waymo.com','Aurora':'aurora.tech','Nuro':'nuro.ai',
-  'Epic':'epic.com','Oracle':'oracle.com','Cerner':'cerner.com',
-  'HubSpot':'hubspot.com','Okta':'okta.com','Twilio':'twilio.com','Zendesk':'zendesk.com',
-  'Sentry':'sentry.io','LaunchDarkly':'launchdarkly.com','Postman':'postman.com',
-  'Miro':'miro.com','Airtable':'airtable.com','Webflow':'webflow.com',
-  'Grammarly':'grammarly.com','Quora':'quora.com','Duolingo':'duolingo.com',
-  'Hulu':'hulu.com','Disney':'disney.com','Warner Bros':'warnerbros.com','Netflix':'netflix.com',
-  'Comcast':'comcast.com','Verizon':'verizon.com','AT&T':'att.com','T-Mobile':'t-mobile.com',
-  'Qualtrics':'qualtrics.com','ServiceNow':'servicenow.com','Workday':'workday.com','Splunk':'splunk.com',
-  'Zscaler':'zscaler.com','CrowdStrike':'crowdstrike.com','Fortinet':'fortinet.com','Palo Alto Networks':'paloaltonetworks.com',
-  'Samsara':'samsara.com','Dataminr':'dataminr.com','Palantir':'palantir.com',
-  'Lucid':'lucid.co','Lucid Motors':'lucidmotors.com','Rivian':'rivian.com','Tesla':'tesla.com',
-  'TikTok':'tiktok.com','ByteDance':'bytedance.com','Snap':'snap.com','Pinterest':'pinterest.com','Reddit':'reddit.com',
-  'Agoda':'agoda.com','Booking Holdings':'bookingholdings.com','Expedia Group':'expediagroup.com',
-  'Deutsche Bank':'db.com','Credit Suisse':'credit-suisse.com','Societe Generale':'societegenerale.com',
-  'Citadel Securities':'citadelsecurities.com','Hudson River Trading':'hudsonrivertrading.com','IMC':'imc.com','Optiver':'optiver.com','Jump Trading':'jumptrading.com','DRW':'drw.com',
-  'SIG':'sig.com','Susquehanna':'sig.com','Akuna Capital':'akunacapital.com',
-  'Virtu':'virtu.com','Point72':'point72.com','Bridgewater':'bridgewater.com',
-  'Robinhood':'robinhood.com','Coinbase':'coinbase.com','Kraken':'kraken.com','Gemini':'gemini.com',
-  'Plaid':'plaid.com','Chime':'chime.com','Affirm':'affirm.com','SoFi':'sofi.com',
-  'Flexport':'flexport.com','Confluent':'confluent.io','Fivetran':'fivetran.com','dbt Labs':'getdbt.com',
-  'Retool':'retool.com','Vercel':'vercel.com','Supabase':'supabase.com',
-};
-function companyDomain(name) {
-  if (!name) return '';
-  if (COMPANY_DOMAINS[name]) return COMPANY_DOMAINS[name];
-  const lower = name.toLowerCase().trim();
-  for (const k of Object.keys(COMPANY_DOMAINS)) {
-    if (k.toLowerCase() === lower) return COMPANY_DOMAINS[k];
-  }
-  // heuristic: clean name to a plausible domain
-  const clean = lower.replace(/&/g,'and').replace(/['’]/g,'').replace(/[^a-z0-9. ]+/g,' ').trim();
-  const parts = clean.split(/\s+/).filter(Boolean);
-  const stop = new Set(['inc','llc','ltd','corp','corporation','company','co','the','group','technologies','technology','tech','systems','software','solutions','services','labs','ai','global','international','holdings','platform','platforms','incorporated','limited']);
-  const main = parts.filter(p => !stop.has(p));
-  const slug = (main.join('') || parts.join('') || '').replace(/\./g,'');
-  if (!slug || slug.length < 2) return '';
-  return slug + '.com';
+let COMPANY_LOGOS = (window.__COMPANY_LOGOS__ && window.__COMPANY_LOGOS__.byName) || null;
+async function loadCompanyLogos() {
+  if (COMPANY_LOGOS) return COMPANY_LOGOS;
+  try {
+    const r = await fetch(url('logos/manifest.json'), { cache: 'force-cache' });
+    if (r.ok) {
+      const j = await r.json();
+      COMPANY_LOGOS = j.byName || j || {};
+      window.__COMPANY_LOGOS__ = j;
+    } else {
+      COMPANY_LOGOS = {};
+    }
+  } catch (e) { COMPANY_LOGOS = {}; }
+  return COMPANY_LOGOS;
+}
+function _logoSlug(name){
+  return String(name||'').toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'') || 'company';
 }
 function logoUrl(name) {
-  const d = companyDomain(name);
-  if (!d) return '';
-  // Google S2 favicons: simple, widely available, good "all companies" coverage.
-  // Falls back to monogram on error.
-  return 'https://www.google.com/s2/favicons?domain=' + encodeURIComponent(d) + '&sz=64';
+  const map = COMPANY_LOGOS || (window.__COMPANY_LOGOS__ && window.__COMPANY_LOGOS__.byName) || null;
+  if (map && map[name]) return url('logos/' + map[name]);
+  const slug = _logoSlug(name);
+  if (map && map.__files && map.__files[slug]) return url('logos/' + map.__files[slug]);
+  return '';
 }
 function companyAvatar(name, sizeClass) {
   const wrap = el('span', 'co-avatar-wrap');
@@ -1007,21 +918,33 @@ function companyAvatar(name, sizeClass) {
   av.style.background = c;
   av.textContent = (name || '?').trim().charAt(0).toUpperCase();
   av.title = name || '';
-  const url = logoUrl(name);
-  if (url) {
+  const src = logoUrl(name);
+  if (src) {
     const img = document.createElement('img');
     img.className = 'co-logo' + (sizeClass ? ' ' + sizeClass : '');
     img.alt = '';
     img.loading = 'lazy';
     img.decoding = 'async';
-    img.referrerPolicy = 'no-referrer';
-    img.src = url;
+    img.src = src;
     img.onload = () => { av.style.display = 'none'; img.style.display = 'inline-block'; };
     img.onerror = () => { img.remove(); av.style.display = ''; };
     img.style.display = 'none';
     wrap.append(av, img);
   } else {
     wrap.append(av);
+    // if logos manifest not loaded yet, try once later
+    if (!COMPANY_LOGOS) {
+      loadCompanyLogos().then(() => {
+        const late = logoUrl(name);
+        if (!late || wrap.querySelector('img')) return;
+        const img = document.createElement('img');
+        img.className = 'co-logo' + (sizeClass ? ' ' + sizeClass : '');
+        img.alt=''; img.loading='lazy'; img.decoding='async'; img.src=late; img.style.display='none';
+        img.onload=()=>{ av.style.display='none'; img.style.display='inline-block'; };
+        img.onerror=()=>{ img.remove(); av.style.display=''; };
+        wrap.append(img);
+      });
+    }
   }
   return wrap;
 }
@@ -1166,6 +1089,10 @@ function wireBrowseUI() {
       renderSuggested();
     }
   });
+
+  const roleBtn=$('#roleBtn'); if(roleBtn) roleBtn.onclick = () => { alert('Role filter is not configured in this local build.'); };
+  const reportsBtn=$('#reportsBtn'); if(reportsBtn) reportsBtn.onclick = () => { window.open('?study=all','_blank','noopener'); };
+  const saveCompanyBtn=$('#saveCompanyBtn'); if(saveCompanyBtn) saveCompanyBtn.onclick = () => { const q=$('#q'); if(q){ q.focus(); q.placeholder='Type a company name to filter...'; } };
 
   // status segmented control
   document.querySelectorAll('#statusSeg .seg').forEach(btn => {
@@ -2839,6 +2766,7 @@ async function boot() {
 
   state.facets = boot ? boot.facets : await api('api/facets');
   Sync.baseline = state.facets.meta.firstAdded || null;
+  await loadCompanyLogos();
   renderSortControl();
   renderFilters();
   if (boot && boot.list) {
