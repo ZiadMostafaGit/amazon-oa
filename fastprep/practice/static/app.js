@@ -2226,6 +2226,8 @@ const Look = {
     else document.documentElement.dataset.theme = nxt;
     try { localStorage.setItem('fp:theme', nxt); } catch (e) { /* private mode */ }
     this.paintTheme();
+    try { window.dispatchEvent(new Event('fp:theme-change')); } catch(e){}
+    if (state.editor && state.editor.syncTheme) state.editor.syncTheme();
   },
   paintTheme() {
     const cur = document.documentElement.dataset.theme || 'system';
