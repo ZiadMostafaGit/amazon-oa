@@ -2262,3 +2262,20 @@ body.problem-open #workspace a{color:var(--accent)}
 #browseView .stage-pill.oa{background:#f3faf7;border-color:#d7ece2;color:#4b6b5d}
 /* keep workspace dark */
 #workspace,#workspace .btn,#workspace .iconbtn,#workspace input,#workspace select,#workspace textarea{font-family:var(--sans)}
+
+/* Problem-page sidebar hide (maximize workspace) */
+#sidebarToggleBtn{display:none}
+body.problem-open #sidebarToggleBtn{display:inline-flex}
+body.problem-open.hide-sidebar #sidebar{display:none !important}
+body.problem-open.hide-sidebar #mainCol{width:100%}
+
+/* subtle hover reveal when sidebar is hidden on desktop */
+#sidebarHoverZone{
+  display:none; position:fixed; left:0; top:52px; bottom:0; width:14px; z-index:40;
+}
+body.problem-open.hide-sidebar #sidebarHoverZone{display:block}
+body.problem-open.hide-sidebar.sidebar-peek #sidebar{
+  display:flex !important; position:fixed !important; left:0; top:0; bottom:0; height:100vh;
+  z-index:50; box-shadow:0 8px 30px rgba(0,0,0,.18);
+}
+body.problem-open.hide-sidebar.sidebar-peek #sidebarHoverZone{width:240px;}

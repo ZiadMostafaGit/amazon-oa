@@ -2211,6 +2211,44 @@ const Look = {
     $('#focusBtn').onclick = () => this.setFocus(!this.focus);
     $('#themeBtn').onclick = () => this.cycleTheme();
     this.paintTheme();
+
+    // problem-page sidebar toggle (maximize workspace like LeetCode)
+    const saved = localStorage.getItem('fp:hideSidebarProblem');
+    this.sidebarHidden = saved == null ? true : saved === '1'; // default hidden on problem page
+    this.applySidebarMode();
+    const btn = $('#sidebarToggleBtn');
+    if (btn) btn.onclick = () => this.toggleSidebar();
+
+    const zone = $('#sidebarHoverZone');
+    const sidebar = $('#sidebar');
+    const enter = () => { if (document.body.classList.contains('problem-open') && this.sidebarHidden) document.body.classList.add('sidebar-peek'); };
+    const leave = (e) => {
+      if (!document.body.classList.contains('problem-open') || !this.sidebarHidden) return;
+      const to = e && e.relatedTarget;
+      if (to && (sidebar.contains(to) || (zone && zone.contains(to)))) return;
+      document.body.classList.remove('sidebar-peek');
+    };
+    if (zone) { zone.addEventListener('mouseenter', enter); zone.addEventListener('mouseleave', leave); }
+    if (sidebar) { sidebar.addEventListener('mouseenter', enter); sidebar.addEventListener('mouseleave', leave); }
+  },
+  applySidebarMode() {
+    const onProblem = document.body.classList.contains('problem-open');
+    document.body.classList.toggle('hide-sidebar', !!(onProblem && this.sidebarHidden));
+    if (!(onProblem && this.sidebarHidden)) document.body.classList.remove('sidebar-peek');
+    const btn = $('#sidebarToggleBtn');
+    if (btn) {
+      btn.setAttribute('aria-pressed', this.sidebarHidden ? 'true' : 'false');
+      btn.title = (this.sidebarHidden ? 'Show sidebar' : 'Hide sidebar') + ' (press b)';
+      btn.innerHTML = this.sidebarHidden
+        ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="M9 5v14"/><path d="m10 10 2 2-2 2"/></svg><span>Sidebar</span>'
+        : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="M9 5v14"/><path d="m14 10-2 2 2 2"/></svg><span>Sidebar</span>';
+    }
+  },
+  toggleSidebar() {
+    this.sidebarHidden = !this.sidebarHidden;
+    try { localStorage.setItem('fp:hideSidebarProblem', this.sidebarHidden ? '1' : '0'); } catch(e) {}
+    this.applySidebarMode();
+    if (state.editor && state.editor.refresh) setTimeout(() => state.editor.refresh(), 60);
   },
   setFocus(on) {
     this.focus = on;
@@ -2257,11 +2295,13 @@ function showWorkspace() {
   const bv = $('#browseView'); if (bv) bv.hidden = true;
   const ws = $('#workspace'); if (ws) ws.hidden = false;
   document.body.classList.add('problem-open');
+  if (window.Look && Look.applySidebarMode) Look.applySidebarMode();
 }
 function showBrowse() {
   const bv = $('#browseView'); if (bv) bv.hidden = false;
   const ws = $('#workspace'); if (ws) ws.hidden = true;
   document.body.classList.remove('problem-open');
+  document.body.classList.remove('hide-sidebar');
   // keep list visible; don't nuke current unless explicitly asked
 }
 
@@ -2901,6 +2941,7 @@ async function boot() {
     if (e.key === 'p') { Path.toggle(); return; }
     if (e.key === 'h') { Today.toggle(); return; }
     if (e.key === 'z') { Look.setFocus(!Look.focus); return; }
+    if (e.key === 'b' && document.body.classList.contains('problem-open')) { e.preventDefault(); Look.toggleSidebar(); return; }
     if (e.key === 'f') { e.preventDefault(); Finder.toggle(); return; }
     if (e.key === 't') { Timer.toggle(); return; }
     if (e.key === 'j') step(1);
