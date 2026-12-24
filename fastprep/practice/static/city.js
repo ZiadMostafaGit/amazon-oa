@@ -58,7 +58,7 @@ const DAY = Paint.DAY;
 const NIGHT = Paint.NIGHT;
 const DUSK = { lo: '#c8602f', hi: '#ffb866', board: '#e8924c', road: '#ffd9a6', white: '#ffe9cf', plinth: '#ffdcb4', tree: '#ffd0a0' };
 const HUE = Object.fromEntries(Object.entries(Paint.hues).map(([k, v]) => [k, lin(v)])), DARKHUE = Object.fromEntries(Object.entries(Paint.night).map(([k, v]) => [k, lin(v)])), hue = b => { const k = Paint.NAMES[b.t.i % Paint.NAMES.length]; return mix(HUE[k], DARKHUE[k], P3.n); },
-  softOf = b => SOFT[Paint.NAMES[b.t.i % Paint.NAMES.length]], SOFT = Object.fromEntries(Object.entries(Paint.hues).map(([k, v]) => [k, Paint.mix('#ffffff', v, .34)]));      /* a topic's own colour, the same as its machine: soft, then full once solved */
+  softOf = b => SOFT[Paint.NAMES[b.t.i % Paint.NAMES.length]], SOFT = Object.fromEntries(Object.entries(Paint.hues).map(([k, v]) => [k, k === 'blue' && v === Paint.C.blue ? '#a9cbff' : Paint.mix('#ffffff', v, .34)]));      /* a topic's own colour, the same as its machine: soft, then full once solved */
 function paints(t) {
   const n = smooth((t - .3) / .6), dusk = Math.pow(Math.max(0, 1 - Math.abs(t - .4) / .34), 1.2) * .8; P3 = { n };
   for (const k in DAY) { P3[k] = mix(lin(DAY[k]), lin(NIGHT[k]), n); if (DUSK[k]) P3[k] = mix(P3[k], lin(DUSK[k]), dusk); }
