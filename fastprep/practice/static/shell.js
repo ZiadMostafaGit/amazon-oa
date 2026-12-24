@@ -343,7 +343,7 @@ const Help = {
     ['Editor', 'solve', [['F1', 'Every action, by name'], ['F2', 'Rename a variable'], ['Ctrl Space', 'Suggest'], ['Ctrl .', 'Quick fix'], ['Ctrl Shift Space', 'Show the arguments'], ['Ctrl F', 'Find'], ['Ctrl H', 'Find and replace'],
       ['Ctrl G', 'Next match'], ['Ctrl /', 'Comment the line'], ['Alt ↑ ↓', 'Move the line'], ['Ctrl Shift K', 'Delete the line'],
       ['Ctrl Alt V', 'Vim on or off'], ['Ctrl Alt R', 'Relative line numbers']]],
-    ['Vim', 'solve', [['gcc', 'Comment, also gc and a motion'], ['ysiw"', 'Surround a word'], ["ds(  cs'\"", 'Remove or change what surrounds it'], ['] d  [ d', 'Next and previous error'],
+    ['Vim', 'solve', [[':w', 'Save. Settings can make it run the tests too'], ['gcc', 'Comment, also gc and a motion'], ['ysiw"', 'Surround a word'], ["ds(  cs'\"", 'Remove or change what surrounds it'], ['] d  [ d', 'Next and previous error'],
       ['y  d  p', 'Use the system clipboard'], [':%s/a/b/g', 'Replace everywhere']]],
     ['Learn', 'learn', [['←  →', 'Step through the picture'], ['Space', 'Play or pause it'], ['1 to 4', 'How well you know it'], ['n', 'Next topic'], ['Esc', 'Back to all topics']]],
     ['Study', 'study', [['j  k', 'Next and previous section'], ['n', 'Next chapter'], ['/', 'Filter the chapters']]],

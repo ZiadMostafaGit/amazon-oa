@@ -399,6 +399,7 @@ const Bench = {
     const pref = (label, k, key) => row(label, Power.prefs[k], (v) => Power.set(k, v), key);
     row('Vim keys', state.vim, (v) => { this.setVim(v); this.setBtn.focus(); }, 'Ctrl+Alt+V');
     row('With Vim, count lines from the cursor', state.relno, (v) => this.setRel(v), 'Ctrl+Alt+R');
+    pref('With Vim, :w also runs the tests', 'writeRuns');
     pref('Suggest as I type', 'autocomplete'); pref('Wrap long lines', 'wrap', 'Alt+Z'); pref('Lines at each indent', 'guides');
     pref('Brackets coloured in pairs', 'brackets'); pref('Keep the function name in view', 'sticky'); pref('Line counts in a replay', 'counts');
     row('Play the replay of a failing test by itself', Replay.auto(), (v) => { remember('autoplay', v ? '1' : '0'); if (!v) Replay.pause(); });
@@ -422,7 +423,7 @@ const Bench = {
     const can = () => (Bench.spec().runnable ? '' : 'This language is for reading only here'), own = () => (Tests.canAdd() ? '' : 'Not for this problem');
     C.clear();
     C.add('Run', [
-      { label: 'Run tests', key: 'Ctrl+Enter', also: ':w write save', off: can, run: () => runCode('all') },
+      { label: 'Run tests', key: 'Ctrl+Enter', off: can, run: () => runCode('all') },
       { label: 'Submit', key: 'Ctrl+Shift+S', also: ':submit', off: () => can() || (tab() ? 'Not for this problem' : ''), run: () => runCode('submit') },
       { label: 'Run code and show what it prints', key: 'Alt+Enter', also: 'script main print stdout', off: () => (this.canPlain() ? '' : 'Not for this language'), run: () => runPlain() },
       { label: 'Random inputs against the stored solution', also: 'fuzz stress', off: () => (this.canFuzz() ? '' : 'Needs a stored, checked solution'), run: () => runFuzz() },
@@ -465,6 +466,7 @@ const Bench = {
     C.add('View', [
       { label: 'Vim keys', key: 'Ctrl+Alt+V', on: () => state.vim, run: () => this.setVim(!state.vim) },
       { label: 'With Vim, count lines from the cursor', key: 'Ctrl+Alt+R', also: 'relative', on: () => state.relno, run: () => this.setRel(!state.relno) },
+      { label: 'With Vim, :w also runs the tests', also: 'write save', on: () => Power.prefs.writeRuns, run: () => Power.set('writeRuns', !Power.prefs.writeRuns) },
       { label: 'Wrap long lines', key: 'Alt+Z', on: () => Power.prefs.wrap, run: () => Power.set('wrap', !Power.prefs.wrap) },
       { label: 'Suggest as I type', also: 'autocomplete', on: () => Power.prefs.autocomplete, run: () => Power.set('autocomplete', !Power.prefs.autocomplete) },
       { label: 'Lines at each indent', also: 'guides', on: () => Power.prefs.guides, run: () => Power.set('guides', !Power.prefs.guides) },

@@ -594,6 +594,7 @@ window.PyEditor = (function () {
 
     if (window.Power) Power.attach(cm, { lang: lang, say: opts.say });
     cm.state.fpRun = () => opts.onRun && opts.onRun();
+    cm.state.fpSave = () => opts.onSave && opts.onSave();
     cm.state.fpSubmit = () => opts.onSubmit && opts.onSubmit();
     if (opts.onKeys && CodeMirror.Vim) {      /* the keys of an unfinished command */
       let keys = '';

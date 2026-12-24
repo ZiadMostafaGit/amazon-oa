@@ -17,7 +17,7 @@ const Power = (function () {
   const inCommandMode = (cm) => !!(cm.state.vim && !cm.state.vim.insertMode && /^vim/.test(cm.getOption('keyMap')));
 
   /* ------------------------------------------------------------- settings */
-  const DEFAULTS = { wrap: false, guides: true, counts: true, autocomplete: true, brackets: true, sticky: true };
+  const DEFAULTS = { wrap: false, guides: true, counts: true, autocomplete: true, brackets: true, sticky: true, writeRuns: false };
   const prefs = {}, listeners = [];
   Object.keys(DEFAULTS).forEach((k) => {
     let v = null;
@@ -417,8 +417,8 @@ const Power = (function () {
     [['za', 'fpFoldToggle', foldToggle], ['zc', 'fpFold', fold], ['zo', 'fpUnfold', unfold],
      ['zM', 'fpFoldAll', foldAll], ['zR', 'fpUnfoldAll', unfoldAll], ['grn', 'fpRename', (cm) => setTimeout(() => rename(cm), 0)]]
       .forEach(([keys, name, f]) => { V.defineAction(name, (cm) => f(cm)); V.mapCommand(keys, 'action', name, {}, { context: 'normal' }); });
-    /* :w runs the tests, :submit submits */
-    V.defineEx('write', 'w', (cm) => { if (cm.state.fpRun) cm.state.fpRun(); });
+    /* :w saves, and runs the tests too for whoever asks for it in the settings; :submit submits */
+    V.defineEx('write', 'w', (cm) => { const f = prefs.writeRuns ? cm.state.fpRun : cm.state.fpSave; if (f) f(); });
     V.defineEx('submit', 'sub', (cm) => { if (cm.state.fpSubmit) cm.state.fpSubmit(); });
   }
 

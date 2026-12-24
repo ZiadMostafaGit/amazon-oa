@@ -569,6 +569,13 @@ function scheduleSave() {
               { language: state.lang, code: code });
 }
 
+/* asked for by hand: store it at once, and say whether it got there */
+async function saveNow() {
+  if (state.editor && state.current) scheduleSave();
+  const ok = await saver.flush();
+  Bench.hint(ok ? 'Saved' : 'Not saved yet, trying again. It is kept in this browser.');
+}
+
 function scheduleNotes(text) {
   const d = state.current;
   if (!d) return;
@@ -1185,7 +1192,7 @@ function makeEditor(d, spec) {
     ide: ['rust', 'go', 'java', 'python'].includes(spec.mode) && spec.runnable
       ? (what, payload) => api('/api/ide/' + spec.mode + '/' + what, post(payload)) : null,
     vim: state.vim, relative: Bench.relative(), fontSize: state.fontSize,
-    onRun: () => runCode('all'), onSubmit: () => runCode('submit'),
+    onRun: () => runCode('all'), onSubmit: () => runCode('submit'), onSave: () => saveNow(),
     onScratch: () => { Bench.dock('output'); $('#scratchIn').focus(); runScratch(); },
     onRunPlain: () => runPlain(),
     onChange: () => { scheduleSave(); Tests.old(); Bench.edited(); },
@@ -1791,8 +1798,7 @@ async function boot() {
   document.addEventListener('keydown', (e) => {
     if ((e.ctrlKey || e.metaKey) && (e.key === 's' || e.key === 'S')) {
       e.preventDefault();
-      if (state.editor && state.current) scheduleSave();
-      saver.flush();
+      saveNow();
       return;
     }
   });
