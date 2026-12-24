@@ -12,62 +12,92 @@
 <link rel="stylesheet" href="vendor/fonts/jetbrains-mono.css">
 <link rel="stylesheet" href="vendor/fonts/text.css">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="shell.css">
 <script>try{var t=localStorage.getItem('fp:theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;window.fpPaintLight=function(){var r=document.documentElement,d=r.dataset.theme;r.classList.toggle('is-light',d==='light'||(!d&&matchMedia('(prefers-color-scheme: light)').matches))};fpPaintLight();matchMedia('(prefers-color-scheme: light)').addEventListener('change',fpPaintLight);if(localStorage.getItem('fp:focus')==='1')document.documentElement.classList.add('focus')}catch(e){}</script>
 </head>
 <body>
 
-<div id="appShell">
-  <aside id="sidebar">
-    <a class="sb-brand" href="?" id="homeLink" title="FastPrep home">
-      <span class="sb-logo" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none"><path d="M13 2 4 14h7l-1 8 10-12h-7z" fill="#2f9e63" stroke="#2f9e63" stroke-width="1.2" stroke-linejoin="round"/></svg>
-      </span>
-      <span class="sb-name">FastPrep</span>
-      <button class="sb-search-ico" id="sbSearchBtn" aria-label="Search" type="button" style="background:none;border:none;padding:0;cursor:pointer"><svg viewBox="0 0 24 24" width="18" height="18"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.7" fill="none"/><path d="m16.2 16.2 3.3 3.3" stroke="currentColor" stroke-width="1.7"/></svg></button>
-    </a>
-    <nav class="sb-nav" aria-label="Primary">
-      <a class="sb-item" href="?" id="navApply"><span class="sb-ico"><svg viewBox="0 0 24 24"><path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M14 2v5h5M9 13h6M9 17h4" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span><span>Apply</span></a>
-      <a class="sb-item active" href="?" id="navPractice"><span class="sb-ico"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="3.5" cy="6" r="1" fill="currentColor"/><circle cx="3.5" cy="12" r="1" fill="currentColor"/><circle cx="3.5" cy="18" r="1" fill="currentColor"/></svg></span><span>Practice</span></a>
-      <a class="sb-item" href="?view=path" id="navLearn"><span class="sb-ico"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span><span>Learn</span></a>
-      <a class="sb-item" href="?study=all" id="navExperiences"><span class="sb-ico"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="9" cy="7" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span><span>Experiences</span></a>
-    </nav>
-    <div class="sb-spacer"></div>
-    <div class="sb-credits"><span class="sb-credits-dot"></span><span id="creditsCount">10</span> credits</div>
-    <div class="sb-user">
-      <span class="sb-avatar">Z</span>
-      <span class="sb-username">Ziad-Mostafa</span>
-    </div>
-  </aside>
+<!-- ============ top bar: where you can go, then what you can do here ============ -->
+<header id="top">
+  <a id="homeBtn" class="brand" href="?view=today" title="Today">FastPrep</a>
 
-  <div id="sidebarHoverZone" aria-hidden="true"></div>
-  <div id="mainCol">
-<header id="top" class="top-minimal">
-  <div id="crumb" class="crumb"></div>
-  <div class="spacer"></div>
-  <nav class="stepper">
-    <button id="prevBtn" class="iconbtn" title="Previous problem  (k)"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
-    <span id="position" class="position"></span>
-    <button id="nextBtn" class="iconbtn" title="Next problem  (j)"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+  <nav id="nav" aria-label="Pages">
+    <button id="todayBtn" class="navbtn" title="What to solve, read and re-solve now  (h)" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>
+      <span>Today</span>
+    </button>
+    <button id="pathBtn" class="navbtn" title="Your DSA path: topics and problems in order  (p)" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c4 0 3-7 7-7s3-7 7-7"/><circle cx="5" cy="19" r="1.6"/><circle cx="19" cy="5" r="1.6"/></svg>
+      <span>Path</span>
+    </button>
+    <button id="menuBtn" class="navbtn" title="Every reported problem, with filters  (b)" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+      <span>Problems</span>
+    </button>
+    <button id="studyBtn" class="navbtn" title="Study space: 150 chapters  (s)" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-7a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h7z"/></svg>
+      <span>Study</span>
+    </button>
+    <button id="findBtn" class="navbtn" title="Find a problem by pasting its text  (f)" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5M8 4h6v3H8zM18 11V6a2 2 0 0 0-2-2h-2"/><circle cx="16" cy="16" r="3"/><path d="M18.5 18.5 21 21"/></svg>
+      <span>Find</span>
+    </button>
   </nav>
+
+  <div id="crumb" class="crumb"></div>
+
+  <div class="spacer"></div>
+
+  <nav class="stepper">
+    <button id="prevBtn" class="iconbtn" title="Previous problem  (k)">
+      <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <span id="position" class="position"></span>
+    <button id="nextBtn" class="iconbtn" title="Next problem  (j)">
+      <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
+  </nav>
+
+  <button id="searchBtn" class="iconbtn" title="Jump to a problem, a topic or a page  (Ctrl+K)">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+    <span>Search</span><kbd>Ctrl K</kbd>
+  </button>
+
+  <!-- challenge timer: the face counts down, the panel sets it -->
   <div id="timerWrap" class="timerwrap">
-    <button id="timerBtn" class="iconbtn timerbtn" aria-expanded="false" title="Challenge timer — pick a length and race it  (press t)">
+    <button id="timerBtn" class="iconbtn timerbtn" aria-expanded="false"
+            title="Challenge timer — pick a length and race it  (press t)">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M9 2.5h6"/></svg>
       <span id="timerFace">Timer</span>
     </button>
+
     <div id="timerPanel" class="timerpanel" hidden role="dialog" aria-label="Challenge timer">
-      <div class="tp-head"><b>Challenge timer</b><span class="hint">Real assessments are timed. Pick a length, race it, and get told — out loud — the moment it is over.</span></div>
+      <div class="tp-head">
+        <b>Challenge timer</b>
+        <span class="hint">Real assessments are timed. Pick a length, race it, and get
+          told — out loud — the moment it is over.</span>
+      </div>
+
       <div id="timerPresets" class="tp-presets chips"></div>
+
       <div class="tp-custom">
-        <input id="timerCustom" type="text" placeholder="45   ·   12:30   ·   1:30:00" autocomplete="off" spellcheck="false" aria-label="Timer length">
+        <input id="timerCustom" type="text" placeholder="45   ·   12:30   ·   1:30:00"
+               autocomplete="off" spellcheck="false" aria-label="Timer length">
         <button id="timerSet" class="btn">Start</button>
       </div>
       <div id="timerErr" class="tp-err" hidden></div>
-      <div class="tp-readout"><span id="timerBig" class="tp-big">--:--</span><span id="timerOf" class="hint"></span></div>
+
+      <div class="tp-readout">
+        <span id="timerBig" class="tp-big">--:--</span>
+        <span id="timerOf" class="hint"></span>
+      </div>
+
       <div class="tp-controls">
         <button id="timerToggle" class="btn primary">Start</button>
         <button id="timerPlus" class="btn">+5 min</button>
         <button id="timerReset" class="btn ghost">Reset</button>
       </div>
+
       <div class="tp-opts">
         <label class="opt"><input id="timerSound" type="checkbox"><span>Sound an alarm when time is up</span></label>
         <label class="opt"><input id="timerNotify" type="checkbox"><span>Desktop notification as well</span></label>
@@ -75,22 +105,20 @@
       </div>
     </div>
   </div>
-  <button id="sidebarToggleBtn" class="iconbtn sidebar-toggle-btn" title="Hide sidebar (press b)" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="M9 5v14"/><path d="m14 9 2 2-2 2"/></svg><span>Sidebar</span></button>
-  <button id="focusBtn" class="iconbtn" title="Focus mode  (press z)" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Focus</span></button>
-  <button id="themeBtn" class="iconbtn" title="Theme: system, light or dark"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg></button>
+
+  <button id="focusBtn" class="iconbtn" title="Focus mode: hide everything but the problem and the editor  (press z)" aria-pressed="false">
+    <svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+    <span>Focus</span>
+  </button>
+  <button id="themeBtn" class="iconbtn" title="Theme: system, light or dark">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg>
+  </button>
+
   <span id="savestate" class="savestate saved" hidden title="Your code, notes and cases are stored server-side">saved</span>
   <span id="env" class="env" title="Execution environment"></span>
+
   <div id="timerBar" hidden><i></i></div>
 </header>
-<!-- hidden buttons kept for JS wiring compatibility -->
-<div style="display:none">
-  <button id="todayBtn"></button>
-  <button id="pathBtn"></button>
-  <button id="menuBtn"></button>
-  <button id="studyBtn"></button>
-  <button id="findBtn"></button>
-  <button id="drawerClose"></button>
-</div>
 
 <!-- ============ mock OA: the clock and the two problems ============ -->
 <div id="mockBar" hidden>
@@ -100,122 +128,13 @@
   <button id="mockFinish" class="btn ghost">Finish</button>
 </div>
 
-<!-- ============ browse (FastPrep-style catalog) ============ -->
-<main id="browseView">
-  <div class="browse-page">
-    <div class="browse-head">
-      <div>
-        <h1 class="browse-title">Interview problems</h1>
-        <p class="browse-sub" id="browseSub"><span id="browseTotal">0</span> problems</p>
-      </div>
-      <div class="browse-head-actions">
-        <button class="btn ghost" id="roleBtn">Preparing for: <b>All roles</b> <span class="caret">▾</span></button>
-        <button class="btn ghost" id="reportsBtn">Interview reports</button>
-      </div>
-    </div>
-
-    <div class="cat-tabs" id="catTabs" aria-label="Categories">
-      <button class="cat-tab" data-cat="mine"><span class="cat-label">My lists</span><span class="cat-count">0</span><span class="cat-badge">New</span></button>
-      <button class="cat-tab active" data-cat="all"><span class="cat-label">All</span><span class="cat-count" id="catAll">0</span></button>
-      <button class="cat-tab" data-cat="algorithms"><span class="cat-label">Algorithms</span><span class="cat-count" id="catAlgo">0</span></button>
-      <button class="cat-tab" data-cat="system"><span class="cat-label">System design</span><span class="cat-count">809</span></button>
-      <button class="cat-tab" data-cat="lld"><span class="cat-label">Low-level design</span><span class="cat-count">267</span></button>
-      <button class="cat-tab" data-cat="ml"><span class="cat-label">ML Modeling</span><span class="cat-count">64</span></button>
-      <button class="cat-tab" data-cat="aicoding"><span class="cat-label">AI coding</span><span class="cat-count">248</span></button>
-      <button class="cat-tab" data-cat="sql"><span class="cat-label">SQL &amp; Pandas</span><span class="cat-count" id="catSql">0</span></button>
-      <button class="cat-tab" data-cat="behavioral"><span class="cat-label">Behavioral</span><span class="cat-count">1,429</span><span class="cat-badge">New</span></button>
-      <button class="cat-tab" data-cat="work"><span class="cat-label">Work assessments</span><span class="cat-count">12</span></button>
-    </div>
-
-    <div class="filter-bar">
-      <div class="search-wrap">
-        <svg class="search-ico" viewBox="0 0 24 24" width="18" height="18"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.7" fill="none"/><path d="m16.2 16.2 3.3 3.3" stroke="currentColor" stroke-width="1.7"/></svg>
-        <input id="q" type="search" placeholder="Search problems or company" autocomplete="off" spellcheck="false">
-      </div>
-      <div class="filter-dd" id="ddCompany"><button class="dd-btn" data-dd="company"><span class="dd-label">Company</span> <span class="caret">▾</span></button><div class="dd-panel" id="panelCompany"></div></div>
-      <div class="filter-dd" id="ddStage"><button class="dd-btn" data-dd="stage"><span class="dd-label">Stage</span> <span class="caret">▾</span></button><div class="dd-panel" id="panelStage"></div></div>
-      <div class="filter-dd" id="ddDifficulty"><button class="dd-btn" data-dd="difficulty"><span class="dd-label">Difficulty</span> <span class="caret">▾</span></button><div class="dd-panel" id="panelDifficulty"></div></div>
-      <div class="filter-dd" id="ddTopic"><button class="dd-btn" data-dd="topic"><span class="dd-label">Topic</span> <span class="caret">▾</span></button><div class="dd-panel" id="panelTopic"></div></div>
-      <div class="filter-dd" id="ddMore"><button class="dd-btn" data-dd="more"><span class="dd-label">More</span> <span class="caret">▾</span></button><div class="dd-panel dd-panel-wide" id="panelMore"></div></div>
-    </div>
-
-    <div class="active-filters-row" id="activeFiltersRow">
-      <span class="af-label">Filtering by</span>
-      <div id="activeChips" class="chips"></div>
-      <button id="clearAll" class="linkbtn clear-all">Clear all</button>
-    </div>
-
-    <div class="company-strip-wrap">
-      <button class="strip-arrow" id="stripLeft" aria-label="Scroll left"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
-      <div class="company-strip" id="companyStrip">
-        <button class="co-pill save-pill" id="saveCompanyBtn"><span class="plus">+</span> Save company</button>
-        <div id="companyPills" class="company-pills"></div>
-      </div>
-      <button class="strip-arrow" id="stripRight" aria-label="Scroll right"><svg viewBox="0 0 24 24" width="18" height="18"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
-    </div>
-
-    <section class="suggested-block" id="suggestedBlock">
-      <button class="suggested-head" id="suggestedToggle" aria-expanded="true">
-        <span class="suggested-chev" id="suggestedChev">▾</span>
-        <span class="suggested-title">Suggested based on your applications</span>
-        <span class="suggested-count" id="suggestedCount">5</span>
-        <span class="spacer"></span>
-        <span class="suggested-meta"><button class="shuffle-btn" id="shuffleBtn" type="button"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg> Shuffle</button><span class="suggested-note">Ranked by application timeline and problem frequency</span></span>
-      </button>
-      <div class="suggested-list" id="suggestedList"></div>
-    </section>
-
-    <section class="results-block">
-      <div class="results-head">
-        <div class="results-left"><span id="count" class="count"></span></div>
-        <div class="results-right">
-          <label class="sortwrap">
-            <span class="sort-label">Sort</span>
-            <select id="sort"></select>
-            <button id="dir" class="iconbtn small sortdir" title="Reverse the order">↓</button>
-          </label>
-          <div class="segmented" id="statusSeg">
-            <button class="seg active" data-status="">All</button>
-            <button class="seg" data-status="solved">Solved</button>
-            <button class="seg" data-status="attempted">Attempted</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="table-wrap">
-        <table class="ptable">
-          <thead>
-            <tr>
-              <th class="col-problem">Problem</th>
-              <th class="col-company">Company</th>
-              <th class="col-stage">Stage</th>
-              <th class="col-topics">Topics</th>
-              <th class="col-sightings">Sightings</th>
-            </tr>
-          </thead>
-          <tbody id="list"></tbody>
-        </table>
-        <div id="more" class="more-row"></div>
-      </div>
-      <div id="syncbar" class="syncbar" hidden></div>
-    </section>
-  </div>
-</main>
-
-<!-- keep drawer/facets containers for JS compatibility (hidden) -->
-<div id="scrim" hidden style="display:none"></div>
-<aside id="drawer" hidden style="display:none">
-  <div id="facets"></div>
-  <div id="results"></div>
-</aside>
-
 <!-- ============ workspace: problem | editor ============ -->
-<main id="workspace" hidden>
+<main id="workspace">
   <section id="problemPane">
     <div id="problem" class="pane-scroll">
       <div class="empty-state">
         <h2>Pick a problem</h2>
-        <p>Select a problem from the list. Links open in a new tab by default so you never lose your place.</p>
+        <p>Open <b>Path</b> for the next one in order, or <b>Problems</b> to browse them all.</p>
       </div>
     </div>
   </section>
@@ -235,9 +154,6 @@
 <main id="todayView" hidden>
   <div id="todayPane" class="pane-scroll"></div>
 </main>
-
-  </div><!-- /mainCol -->
-</div><!-- /appShell -->
 
 <div id="modal" hidden></div>
 
@@ -291,6 +207,44 @@
   </div>
 </main>
 
+<!-- ============ problems: a page of its own, or a drawer over the editor ============ -->
+<div id="scrim" hidden></div>
+<aside id="drawer" hidden aria-label="Browse problems">
+  <header class="browse-head">
+    <h1>Problems</h1>
+    <span id="count" class="count"></span>
+    <div class="browse-search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="q" type="search" placeholder="Search titles and statements" aria-label="Search titles and statements" autocomplete="off" spellcheck="false">
+    </div>
+    <label class="sortwrap">
+      <span>Sort</span>
+      <select id="sort"></select>
+      <button id="dir" class="iconbtn small" title="Reverse the order  (r)">↓</button>
+    </label>
+    <button id="filtersBtn" class="btn" aria-expanded="false">Filters</button>
+    <button id="drawerClose" class="iconbtn" title="Close  (Esc)" aria-label="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+  </header>
+
+  <div id="companyRow" role="group" aria-label="Filter by company"></div>
+
+  <div id="chipRow" hidden>
+    <div id="activeChips" class="chips"></div>
+    <button id="clearAll" class="linkbtn">Clear filters</button>
+  </div>
+
+  <div class="browse-body">
+    <div id="facets" class="facets"></div>
+    <div id="results" class="results-list">
+      <div id="listHead" class="result-head"></div>
+      <div id="list"></div>
+      <div id="more"></div>
+    </div>
+  </div>
+  <div id="syncbar" class="syncbar" hidden></div>
+</aside>
 
 <!-- ============ the alarm ============ -->
 <div id="timeup" hidden role="alertdialog" aria-label="Time is up">
@@ -336,6 +290,8 @@
 <script src="casesio.js"></script>
 <script src="editkit.js"></script>
 <script src="editor.js"></script>
+<script src="views.js"></script>
+<script src="browse.js"></script>
 <script src="study.js"></script>
 <script src="finder.js"></script>
 <script src="timer.js"></script>

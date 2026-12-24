@@ -456,14 +456,8 @@ window.PyEditor = (function () {
     const isPy = lang === 'python';
     const cmMode = { cpp: 'text/x-c++src', java: 'text/x-java', rust: 'rust', go: 'text/x-go' }[lang] || 'python';
     if (lang === 'go' && window.GoComplete) window.GoComplete.preload();   /* std API, once */
-    function isLightTheme() {
-      const t = document.documentElement.dataset.theme;
-      if (t === 'light') return true;
-      if (t === 'dark') return false;
-      return window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
-    }
     const cm = CodeMirror.fromTextArea(textarea, {
-      theme: isLightTheme() ? 'default' : 'material-darker', mode: cmMode, lineNumbers: true,
+      theme: 'material-darker', mode: cmMode, lineNumbers: true,
       indentUnit: 4, tabSize: 4, indentWithTabs: false, smartIndent: true,
       electricChars: true, autoCloseBrackets: true, matchBrackets: true,
       styleActiveLine: true, lineWrapping: false, showCursorWhenSelecting: true,
@@ -607,14 +601,6 @@ window.PyEditor = (function () {
       });
     }
 
-    function syncTheme() {
-      cm.setOption('theme', isLightTheme() ? 'default' : 'material-darker');
-      setTimeout(() => cm.refresh(), 0);
-    }
-    const mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
-    if (mq && mq.addEventListener) mq.addEventListener('change', syncTheme);
-    window.addEventListener('fp:theme-change', syncTheme);
-
     const handle = {
       cm: cm,
       getValue: () => cm.getValue(),
@@ -630,12 +616,10 @@ window.PyEditor = (function () {
         cm.getWrapperElement().style.fontSize = px + 'px';
         setTimeout(() => cm.refresh(), 0);
       },
-      syncTheme,
     };
     if (opts.vim) handle.setVim(true);
     handle.setRelative(relative);
     handle.setFontSize(opts.fontSize || 14);
-    syncTheme();
     return handle;
   }
 

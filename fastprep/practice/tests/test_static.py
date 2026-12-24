@@ -48,7 +48,8 @@ class TestNoDanglingSelectors(unittest.TestCase):
     the new page does not have. Nothing complained until it ran.
     """
 
-    SCRIPTS = ("app.js", "study.js", "timer.js")
+    SCRIPTS = ("app.js", "study.js", "timer.js", "views.js", "browse.js", "today.js",
+               "path.js", "finder.js")
 
     def known_ids(self):
         ids = set(re.findall(r'id="([\w-]+)"', read("index.html")))
@@ -196,6 +197,45 @@ class TestPageWiring(unittest.TestCase):
         self.assertIn("extra.study = state.topic", js)
         self.assertNotIn("extra.topic = state.topic", js)
 
+
+
+class TestEveryPageIsReachable(unittest.TestCase):
+    """A redesign once moved the page buttons into a display:none box, put a
+    mock catalogue with invented numbers in front, and left Find rendering
+    underneath it. Each page must have a visible button and be known to View."""
+
+    PAGES = {"today": "todayBtn", "path": "pathBtn", "problems": "menuBtn",
+             "study": "studyBtn", "find": "findBtn"}
+
+    def test_every_page_has_its_button_in_the_nav(self):
+        html = read("index.html")
+        nav = html[html.index('<nav id="nav"'):]
+        nav = nav[:nav.index("</nav>")]
+        for page, btn in self.PAGES.items():
+            self.assertIn('id="%s"' % btn, nav, "no nav button for " + page)
+        self.assertNotIn("display:none", html.replace(" ", ""),
+                         "hide things with [hidden], never by parking them in a hidden box")
+
+    def test_only_view_shows_and_hides_pages(self):
+        views = read("views.js")
+        for page, btn in self.PAGES.items():
+            self.assertRegex(views, r"%s:\s+\{ flag: '\w+',\s+pane: .*btn: '#%s'" % (page, btn))
+        for name in ("app.js", "today.js", "path.js", "study.js", "finder.js", "browse.js"):
+            self.assertNotRegex(read(name), r"\$\('#(workspace|todayView|pathView|study|finder|drawer)'\)\.hidden",
+                                name + " toggles a page itself; use View.open()")
+
+    def test_scripts_and_styles_are_routed_under_a_mount_prefix(self):
+        with open(os.path.join(HERE, "serve.py"), encoding="utf-8") as fh:
+            routes = re.search(r"ROUTES = \{(.*?)\}", fh.read(), re.S).group(1)
+        for f in sorted(os.listdir(STATIC)):
+            self.assertIn('"%s"' % f, routes, "%s is a 404 behind a mount prefix" % f)
+
+    def test_every_logo_in_the_manifest_exists(self):
+        import json
+        by_name = json.loads(read("logos/manifest.json"))["byName"]
+        self.assertGreater(len(by_name), 100)
+        for name, f in by_name.items():
+            self.assertTrue(os.path.isfile(os.path.join(STATIC, "logos", f)), name + " -> " + f)
 
 
 class TestSyncBar(unittest.TestCase):

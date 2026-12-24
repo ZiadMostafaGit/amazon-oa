@@ -122,9 +122,10 @@ its output. Both remember where you left them, and double-click resets either.
 The editor pane is a flex column that never scrolls as a whole, so the toolbar
 is pinned above the code and **Run, Random, Scratch and the verdict are always
 on screen** — no scrolling past the statement to reach them. Drag the divider
-to change the split; it is remembered. Browsing lives in a drawer (`/` or the
-Problems button), which gives the filters real room instead of a cramped third
-column.
+to change the split; it is remembered. **Problems** (`b`) is a page
+of its own with every filter; while solving, `/` opens the same browser as a
+drawer over the editor. Every problem is a real link, so middle-click opens it
+in a new tab, and the Back button works.
 
 **Solve.** A real editor, not a textarea: CodeMirror with Python highlighting,
 **Vim keybindings** (`Ctrl-Alt-V`, with the mode shown next to the button),
@@ -455,8 +456,10 @@ progress.py    your status/notes/bookmarks/submissions (separate db)
 images.py      lazy, rate-limited screenshot cache
 topics.py      the study space: the canon, its articles, and each topic's queue
 mdlite.py      the small strict Markdown dialect the chapters are written in
-static/        the page: index.html, app.js, study.js, timer.js, styles.css,
-               editor.js, pyenv.js
+static/        the page: index.html; views.js (which page shows, links, Back),
+               browse.js (Problems page and drawer), today.js, path.js, study.js,
+               finder.js, timer.js, app.js; styles.css (tokens, workspace, study),
+               shell.css (top bar, Problems, Today, phones); logos/
 tests/         197 tests: parsing, corpus sweep, sandbox and its fallbacks,
                API, filters/sorts,
                custom cases, scratch, running as a script, solutions, random

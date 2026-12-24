@@ -6,23 +6,12 @@
 
 const Finder = {
   open() {
-    if (state.studyOpen) Study.close();
-    if (state.pathOpen) Path.close();
-    state.finderOpen = true;
-    $('#finder').hidden = false;
-    $('#workspace').hidden = true;
-    $('#findBtn').setAttribute('aria-pressed', 'true');
-    document.body.classList.add('finding');
+    View.open('find');
+    pushUrl();
     setTimeout(() => $('#findText').focus(), 0);
   },
 
-  close() {
-    state.finderOpen = false;
-    $('#finder').hidden = true;
-    $('#workspace').hidden = state.studyOpen;
-    $('#findBtn').setAttribute('aria-pressed', 'false');
-    document.body.classList.remove('finding');
-  },
+  close() { View.leave(); },
 
   toggle() { state.finderOpen ? this.close() : this.open(); },
 
@@ -79,9 +68,7 @@ const Finder = {
       score.append(bar);
       top.append(score);
       const mid = el('div', 'find-mid');
-      const title = el('a', 'find-title', r.title);
-      title.href = problemHref(r.id); title.target='_blank'; title.rel='noopener';
-      title.onclick = (e) => { if (e.altKey) { e.preventDefault(); Finder.close(); openProblem(r.id); } };
+      const title = problemLink(r.id, 'find-title', r.title);
       mid.append(title);
       const tags = el('div', 'find-tags');
       tags.append(el('span', 'tag ' + labelClass(r.label), r.label));
@@ -98,9 +85,7 @@ const Finder = {
         const also = el('div', 'find-also');
         also.append(el('span', 'hint', 'also at: '));
         r.also.forEach(a => {
-          const b = el('a', 'chip', (a.company || a.id) + ' · ' + a.score);
-          b.href = problemHref(a.id); b.target='_blank'; b.rel='noopener';
-          b.onclick = (e) => { if (e.altKey) { e.preventDefault(); Finder.close(); openProblem(a.id); } };
+          const b = problemLink(a.id, 'chip', (a.company || a.id) + ' · ' + a.score);
           also.append(b);
         });
         mid.append(also);

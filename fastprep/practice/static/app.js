@@ -19,7 +19,7 @@ const FLAGS = ['hasImages', 'bookmarked', 'hasNotes', 'hasSolution'];
 
 const state = {
   filters: Object.fromEntries(MULTI.map(k => [k, new Set()])),
-  q: '', sort: 'recent', dir: '', seenFrom: '', seenTo: '', seenOnFrom: '', seenOnTo: '',
+  q: '', sort: 'priority', dir: '', seenFrom: '', seenTo: '', seenOnFrom: '', seenOnTo: '',
   minSeen: '', maxSeen: '', status: '', hasImages: false, bookmarked: false, hasNotes: false,
   hasSolution: false, solutionStats: null,
   offset: 0, limit: 50, total: 0, items: [], current: null, facets: null,
@@ -30,7 +30,8 @@ const state = {
   fontSize: parseInt(localStorage.getItem('fp:fs') || '14', 10),
   caseForm: null,        // null | "one" | "many"
   bulkText: null,
-  topic: '', studyOpen: false, topics: null, finderOpen: false, pathOpen: false, todayOpen: false, mock: null,
+  topic: '', studyOpen: false, topics: null, finderOpen: false, pathOpen: false, todayOpen: false,
+  browseOpen: false, drawerOpen: false, mock: null,
 };
 
 const remember = (k, v) => { try { localStorage.setItem('fp:' + k, v); } catch (e) {} };
@@ -60,15 +61,21 @@ async function api(path, opts) {
 }
 
 /* ------------------------------------------------------------- url syncing */
+/* The address always says where you are. Moving to another page or problem is a
+   new history entry, so Back works; changing a filter only updates this one. */
 function pushUrl() {
   const extra = state.current ? { id: state.current.id } : {};
   /* 'topic' is already a bank-tag filter, so the study space uses its own key */
   if (state.topic) extra.study = state.topic;
   else if (state.studyOpen) extra.study = 'all';
-  else if (state.pathOpen) extra.view = 'path';
-  else if (state.todayOpen) extra.view = 'today';
-  const qs = queryString(extra);
-  history.replaceState(null, '', qs ? '?' + qs : location.pathname);
+  else if (View.current() !== 'solve') extra.view = View.current();
+  const p = new URLSearchParams(queryString(extra));
+  if (p.get('sort') === 'priority') p.delete('sort');      // the default needs no saying
+  const qs = p.toString();
+  const key = View.key();
+  const fresh = View.lastKey !== null && View.lastKey !== key;
+  View.lastKey = key;
+  history[fresh ? 'pushState' : 'replaceState'](null, '', qs ? '?' + qs : location.pathname);
 }
 function readUrl() {
   const p = new URLSearchParams(location.search);
@@ -79,10 +86,16 @@ function readUrl() {
   const study = p.get('study') || '';
   state.wantTopic = study && study !== 'all' ? study : '';
   state.wantTopicList = study === 'all';
-  state.wantPath = p.get('view') === 'path';
-  state.wantToday = p.get('view') === 'today';
+  state.wantView = View.PAGES[p.get('view')] ? p.get('view') : '';
   return p.get('id');
 }
+function clearFilters() {
+  MULTI.forEach(k => state.filters[k].clear());
+  SINGLE.forEach(k => { if (k !== 'sort' && k !== 'dir') state[k] = ''; });
+  FLAGS.forEach(k => { state[k] = false; });
+}
+const hasFilters = () => MULTI.some(k => state.filters[k].size) || FLAGS.some(k => state[k]) ||
+  SINGLE.some(k => k !== 'sort' && k !== 'dir' && state[k]);
 
 /* ----------------------------------------------------------------- filters */
 const FACET_TITLES = {
@@ -93,7 +106,7 @@ const FACET_TITLES = {
 const FACET_ORDER = ['stage', 'difficulty', 'company', 'topic', 'employment',
                      'role', 'platform', 'format'];
 const UNSET = '__unset__';
-const optLabel = (v) => v.value === UNSET ? '(not set)' : String(v.value);
+const optLabel = (v, key) => v.value === UNSET ? '(not set)' : key === 'company' ? String(v.value) : pretty(v.value);
 
 function facetBlock(key, values) {
   const open = state.filters[key].size > 0 || ['stage', 'difficulty'].includes(key);
@@ -116,7 +129,7 @@ function facetBlock(key, values) {
   const render = (needle) => {
     box.textContent = '';
     const n = (needle || '').toLowerCase();
-    values.filter(v => !n || optLabel(v).toLowerCase().includes(n))
+    values.filter(v => !n || optLabel(v, key).toLowerCase().includes(n))
           .slice(0, 400)
           .forEach(v => {
       const lab = el('label', 'opt');
@@ -126,8 +139,8 @@ function facetBlock(key, values) {
         badge.textContent = state.filters[key].size ? String(state.filters[key].size) : '';
         reload();
       };
-      lab.append(cb, el('span', v.unset ? 'unset' : null, optLabel(v)),
-                 el('span', 'n', String(v.count)));
+      lab.append(cb, el('span', v.unset ? 'unset' : null, optLabel(v, key)),
+                 el('span', 'n', v.count.toLocaleString()));
       box.append(lab);
     });
   };
@@ -139,10 +152,8 @@ function facetBlock(key, values) {
 
 function renderFilters() {
   const host = $('#facets');
-  if (!host) return;
   host.textContent = '';
   const f = state.facets;
-  if (!f) return;
 
   FACET_ORDER.forEach(k => { if (f[k] && f[k].length) host.append(facetBlock(k, f[k])); });
 
@@ -211,7 +222,7 @@ function renderChips() {
     c.append(x); host.append(c);
   };
   MULTI.forEach(k => state.filters[k].forEach(v =>
-    add(FACET_TITLES[k] || k, v === UNSET ? '(not set)' : v,
+    add(FACET_TITLES[k] || k, v === UNSET ? '(not set)' : k === 'company' ? v : pretty(v),
         () => state.filters[k].delete(v))));
   [['q', 'search'], ['seenFrom', 'seen ≥'], ['seenTo', 'seen ≤'],
    ['seenOnFrom', 'any sighting ≥'], ['seenOnTo', 'any sighting ≤'],
@@ -219,7 +230,10 @@ function renderChips() {
    ['status', 'status']].forEach(([k, label]) => {
     if (state[k]) add(label, state[k], () => { state[k] = ''; if (k === 'q') $('#q').value = ''; });
   });
-  FLAGS.forEach(k => { if (state[k]) add(k, 'yes', () => { state[k] = false; }); });
+  const FLAG_TEXT = { hasImages: 'screenshots', bookmarked: 'bookmarked', hasNotes: 'notes', hasSolution: 'solution' };
+  FLAGS.forEach(k => { if (state[k]) add(FLAG_TEXT[k], 'yes', () => { state[k] = false; }); });
+  $('#chipRow').hidden = !hasFilters();
+  Browse.paintCompanies();
 }
 
 
@@ -770,479 +784,7 @@ function scheduleNotes(text) {
   saver.queue('notes:' + d.id, d.id, { notes: text });
 }
 
-/* ------------------------------------------------------- results (drawer) */
-function problemHref(id) {
-  const p = new URLSearchParams(location.search);
-  p.set('id', id);
-  // keep current filters in URL? no - problem link should be clean/shareable
-  return '?' + new URLSearchParams({ id: id }).toString();
-}
-function openProblemLink(id, e) {
-  // allow native new-tab / modified clicks
-  if (e && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button === 1)) return;
-  if (e) e.preventDefault();
-  openProblem(id);
-  closeDrawer();
-}
-
-function resultRow(p, index) {
-  const tr = el('tr', 'prow' + (state.current && state.current.id === p.id ? ' active' : ''));
-  tr.dataset.id = p.id;
-
-  // Problem cell
-  const tdP = el('td', 'col-problem');
-  const wrap = el('div', 'pname-wrap');
-  const statusDot = el('span', 'status-circle' + ((p.progress && p.progress.status) ? ' ' + p.progress.status : ''));
-  statusDot.title = (p.progress && p.progress.status) || 'Not started';
-  statusDot.onclick = (e) => { e.preventDefault(); e.stopPropagation(); cycleStatus(p); };
-  wrap.append(statusDot);
-  const main = el('div', 'pname-main');
-  const a = el('a', 'pname-link', cleanTitle(p.title) || p.id);
-  a.href = problemHref(p.id);
-  a.target = '_blank';
-  a.rel = 'noopener';
-  // Default is new tab. Alt-click opens in place.
-  a.addEventListener('click', (e) => { if (e.altKey) openProblemLink(p.id, e); });
-  main.append(a);
-  const meta = el('div', 'pmeta-line');
-  if (p.difficulty) {
-    const d = el('span', 'diff-text ' + p.difficulty, p.difficulty.charAt(0).toUpperCase() + p.difficulty.slice(1));
-    meta.append(d);
-  }
-  const last = p.lastSeenMax || (p.lastSeen && p.lastSeen[0]) || '';
-  if (last) {
-    meta.append(el('span', 'pmeta-sep', '·'));
-    meta.append(el('span', 'pmeta-last', 'Last seen ' + fmtDate(last)));
-  }
-  if (Sync.isFresh(p)) {
-    meta.append(el('span', 'pmeta-sep', '·'));
-    meta.append(el('span', 'fresh-pill', 'New'));
-  }
-  if (p.format === 'tabular') { meta.append(el('span', 'pmeta-sep', '·')); meta.append(el('span', 'pmeta-muted', 'SQL')); }
-  if (p.hasReferenceSolution) { meta.append(el('span', 'pmeta-sep', '·')); meta.append(el('span', 'pmeta-muted', 'solution')); }
-  main.append(meta);
-  wrap.append(main);
-  tdP.append(wrap);
-  tr.append(tdP);
-
-  // Company
-  const tdC = el('td', 'col-company');
-  if (p.company) {
-    const co = el('button', 'company-cell-btn');
-    co.append(companyAvatar(p.company), el('span', 'company-name', p.company));
-    co.title = 'Filter by ' + p.company;
-    co.onclick = (e) => { e.preventDefault(); toggleFilter('company', p.company); };
-    tdC.append(co);
-  } else {
-    tdC.append(el('span', 'muted', '—'));
-  }
-  tr.append(tdC);
-
-  // Stage
-  const tdS = el('td', 'col-stage');
-  const stages = stageFull(p.stages);
-  if (stages.length) {
-    stages.slice(0,2).forEach((sname, i) => {
-      const b = el('button', 'stage-pill' + (/online/i.test(sname) ? ' oa' : ''), /online/i.test(sname) ? 'OA' : sname);
-      b.title = sname;
-      b.onclick = (e) => { e.preventDefault(); const raw = (p.stages||[])[i]; if (raw) toggleFilter('stage', raw); };
-      tdS.append(b);
-    });
-  } else {
-    tdS.append(el('span', 'muted', '—'));
-  }
-  tr.append(tdS);
-
-  // Topics
-  const tdT = el('td', 'col-topics');
-  const topics = (p.topics || []);
-  topics.slice(0,2).forEach(t => {
-    const b = el('button', 'topic-pill', t);
-    b.onclick = (e) => { e.preventDefault(); toggleFilter('topic', t); };
-    tdT.append(b);
-  });
-  if (topics.length > 2) tdT.append(el('span', 'more-pill', '+' + (topics.length - 2)));
-  if (!topics.length) tdT.append(el('span', 'muted', '—'));
-  tr.append(tdT);
-
-  // Sightings
-  const tdN = el('td', 'col-sightings');
-  const seen = p.seenCount || 0;
-  const sig = el('span', 'sightings');
-  sig.innerHTML = '<svg class="sig-ico" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="1" y="9" width="2.5" height="5" rx=".7" fill="currentColor" opacity=".35"/><rect x="5" y="6" width="2.5" height="8" rx=".7" fill="currentColor" opacity=".6"/><rect x="9" y="3" width="2.5" height="11" rx=".7" fill="currentColor"/><path d="M13 2l.7 1.4 1.5.2-1.1 1 .3 1.5L13 5.4 11.6 6.1l.3-1.5-1.1-1 1.5-.2z" fill="#2f9e63"/></svg><span>' + seen + '</span>';
-  sig.title = seen + ' sightings';
-  tdN.append(sig);
-  tr.append(tdN);
-
-  return tr;
-}
-
-
-function fmtDate(iso) {
-  if (!iso) return '';
-  const d = new Date(iso + 'T00:00:00');
-  if (isNaN(d)) return iso;
-  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-}
-
-let COMPANY_LOGOS = null; // map: company name -> filename
-function _setCompanyLogos(manifest) {
-  if (!manifest) return;
-  window.__COMPANY_LOGOS__ = manifest;
-  COMPANY_LOGOS = manifest.byName || manifest;
-}
-_setCompanyLogos(window.__COMPANY_LOGOS__);
-async function loadCompanyLogos() {
-  if (COMPANY_LOGOS && Object.keys(COMPANY_LOGOS).length) return COMPANY_LOGOS;
-  try {
-    const r = await fetch(url('logos/manifest.json'), { cache: 'force-cache' });
-    if (r.ok) {
-      const j = await r.json();
-      _setCompanyLogos(j);
-    } else {
-      COMPANY_LOGOS = COMPANY_LOGOS || {};
-    }
-  } catch (e) { COMPANY_LOGOS = COMPANY_LOGOS || {}; }
-  return COMPANY_LOGOS;
-}
-function _logoSlug(name){
-  return String(name||'').toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'') || 'company';
-}
-function logoUrl(name) {
-  const full = window.__COMPANY_LOGOS__ || null;
-  const map = COMPANY_LOGOS || (full && full.byName) || null;
-  if (map && map[name]) return url('logos/' + map[name]);
-  const slug = _logoSlug(name);
-  const files = (full && full.__files) || null;
-  if (files && files[slug]) return url('logos/' + files[slug]);
-  // case-insensitive fallback
-  if (map) {
-    const lower = String(name||'').toLowerCase();
-    for (const k in map) { if (k.toLowerCase() === lower) return url('logos/' + map[k]); }
-  }
-  return '';
-}
-function companyAvatar(name, sizeClass) {
-  const wrap = el('span', 'co-avatar-wrap');
-  const av = el('span', 'co-avatar' + (sizeClass ? ' ' + sizeClass : ''));
-  const colors = { Google:'#4285f4', Amazon:'#ff9900', Meta:'#0866ff', Microsoft:'#737373', Apple:'#555', Bloomberg:'#1a1a1a', Stripe:'#635bff', OpenAI:'#10a37f', Adobe:'#ff0000', Salesforce:'#00a1e0', Netflix:'#e50914', Uber:'#111', Nvidia:'#76b900', NVIDIA:'#76b900' };
-  const c = colors[name] || pickColor(name);
-  av.style.background = c;
-  av.textContent = (name || '?').trim().charAt(0).toUpperCase();
-  av.title = name || '';
-  const src = logoUrl(name);
-  if (src) {
-    const img = document.createElement('img');
-    img.className = 'co-logo' + (sizeClass ? ' ' + sizeClass : '');
-    img.alt = '';
-    img.loading = 'eager';
-    img.decoding = 'async';
-    img.src = src;
-    img.onload = () => { av.style.display = 'none'; img.style.display = 'inline-block'; };
-    img.onerror = () => { img.remove(); av.style.display = ''; };
-    img.style.display = 'none';
-    wrap.append(av, img);
-  } else {
-    wrap.append(av);
-    // if logos manifest not loaded yet, try once later
-    if (!COMPANY_LOGOS) {
-      loadCompanyLogos().then(() => {
-        const late = logoUrl(name);
-        if (!late || wrap.querySelector('img')) return;
-        const img = document.createElement('img');
-        img.className = 'co-logo' + (sizeClass ? ' ' + sizeClass : '');
-        img.alt=''; img.loading='lazy'; img.decoding='async'; img.src=late; img.style.display='none';
-        img.onload=()=>{ av.style.display='none'; img.style.display='inline-block'; };
-        img.onerror=()=>{ img.remove(); av.style.display=''; };
-        wrap.append(img);
-      });
-    }
-  }
-  return wrap;
-}
-function pickColor(str) {
-  let h = 0; for (let i=0;i<(str||'').length;i++) h = str.charCodeAt(i) + ((h<<5)-h);
-  const hue = Math.abs(h) % 360;
-  return `hsl(${hue} 45% 46%)`;
-}
-function toggleFilter(key, value) {
-  if (!state.filters[key]) return;
-  if (state.filters[key].has(value)) state.filters[key].delete(value);
-  else state.filters[key].add(value);
-  renderFilters(); reload();
-}
-async function cycleStatus(p) {
-  const order = [null, 'attempted', 'solved', 'review'];
-  const cur = (p.progress && p.progress.status) || null;
-  const next = order[(order.indexOf(cur) + 1) % order.length];
-  try {
-    const body = { status: next || 'none' };
-    await api('api/progress/' + encodeURIComponent(p.id), { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)});
-    p.progress = Object.assign({}, p.progress, { status: next });
-    // rerender just that row
-    const row = document.querySelector('.prow[data-id="'+CSS.escape(p.id)+'"]');
-    if (row) row.replaceWith(resultRow(p, 0));
-  } catch (e) { console.error(e); }
-}
-function syncFilterButtons() {
-  document.querySelectorAll('.dd-btn[data-dd]').forEach(btn => {
-    const k = btn.dataset.dd;
-    const count = (state.filters[k] && state.filters[k].size) ? state.filters[k].size : 0;
-    btn.classList.toggle('active', count > 0);
-    const label = btn.querySelector('.dd-label');
-    if (!label) return;
-    const base = {company:'Company', stage:'Stage', difficulty:'Difficulty', topic:'Topic', more:'More'}[k] || k;
-    if (count === 1) {
-      const val = [...state.filters[k]][0];
-      label.textContent = (k === 'stage' ? (/online/i.test(val)?'Stage · Online assessment': val) : val);
-    } else if (count > 1) {
-      label.textContent = base + ' · ' + count;
-    } else {
-      label.textContent = base;
-    }
-  });
-  const row = $('#activeFiltersRow');
-  if (row) row.style.display = hasAnyFilter() ? 'flex' : 'none';
-  // reflect in sidebar active state
-  document.querySelectorAll('.sb-item').forEach(a => a.classList.toggle('active', a.id === 'navPractice' && !state.pathOpen && !state.studyOpen && !state.todayOpen));
-}
-function hasAnyFilter() {
-  return MULTI.some(k => state.filters[k].size) || SINGLE.some(k => state[k] && k !== 'sort' && k !== 'dir') || FLAGS.some(k => state[k]);
-}
-
-function renderCompanyStrip() {
-  const host = $('#companyPills');
-  if (!host || !state.facets) return;
-  host.textContent = '';
-  const companies = (state.facets.company || []).slice(0, 18);
-  companies.forEach(c => {
-    const b = el('button', 'co-pill' + (state.filters.company.has(c.value) ? ' active' : ''));
-    b.append(companyAvatar(c.value), el('span', 'co-pill-name', c.value), el('span', 'co-pill-count', String(c.count)));
-    b.onclick = () => toggleFilter('company', c.value);
-    host.append(b);
-  });
-}
-
-function renderSuggested() {
-  const host = $('#suggestedList');
-  const block = $('#suggestedBlock');
-  if (!host) return;
-  // Show suggestions based on current filtered results (top 5 by priority/frequency), only when browsing (no current problem focus needed)
-  const items = state.items.slice(0, 5);
-  const countEl = $('#suggestedCount'); if (countEl) countEl.textContent = String(items.length);
-  host.textContent = '';
-  if (!items.length) { if (block) block.style.display = 'none'; return; }
-  if (block) block.style.display = '';
-  items.forEach(p => {
-    const row = el('div', 'sg-row');
-    const dot = el('span', 'status-circle' + ((p.progress && p.progress.status) ? ' ' + p.progress.status : ''));
-    dot.onclick = (e) => { e.preventDefault(); e.stopPropagation(); cycleStatus(p); };
-    row.append(dot);
-
-    const main = el('div', 'sg-main');
-    const a = el('a', 'sg-title', cleanTitle(p.title) || p.id);
-    a.href = problemHref(p.id); a.target = '_blank'; a.rel = 'noopener';
-    a.addEventListener('click', (e) => { if (e.altKey) openProblemLink(p.id, e); });
-    main.append(a);
-    const sub = el('div', 'sg-sub');
-    if (p.company) sub.append(document.createTextNode(p.company + ' is in your application pipeline'));
-    const last = p.lastSeenMax || (p.lastSeen && p.lastSeen[0]) || '';
-    if (last) sub.append(el('span', 'sg-dotsep', '•'), document.createTextNode(' activity ' + fmtDate(last)));
-    main.append(sub);
-    row.append(main);
-
-    const diff = el('div', 'sg-cell sg-diff');
-    if (p.difficulty) diff.append(el('span', 'diff-text ' + p.difficulty, p.difficulty.charAt(0).toUpperCase() + p.difficulty.slice(1)));
-    row.append(diff);
-
-    const co = el('div', 'sg-cell sg-co');
-    if (p.company) { co.append(companyAvatar(p.company), el('span', null, p.company)); }
-    row.append(co);
-
-    const st = el('div', 'sg-cell sg-stage');
-    stageFull(p.stages).slice(0,2).forEach(s => st.append(el('span', 'stage-pill' + (/online/i.test(s)?' oa':''), /online/i.test(s)?'OA':s)));
-    row.append(st);
-
-    const tp = el('div', 'sg-cell sg-topics');
-    (p.topics||[]).slice(0,1).forEach(t => tp.append(el('span', 'topic-pill', t)));
-    if ((p.topics||[]).length > 1) tp.append(el('span', 'more-pill', '+' + ((p.topics||[]).length - 1)));
-    row.append(tp);
-
-    const seen = el('div', 'sg-cell sg-seen');
-    seen.innerHTML = '<svg class="sig-ico" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="1" y="9" width="2.5" height="5" rx=".7" fill="currentColor" opacity=".35"/><rect x="5" y="6" width="2.5" height="8" rx=".7" fill="currentColor" opacity=".6"/><rect x="9" y="3" width="2.5" height="11" rx=".7" fill="currentColor"/><path d="M13 2l.7 1.4 1.5.2-1.1 1 .3 1.5L13 5.4 11.6 6.1l.3-1.5-1.1-1 1.5-.2z" fill="#2f9e63"/></svg><span>' + (p.seenCount||0) + ' sightings</span>';
-    row.append(seen);
-
-    host.append(row);
-  });
-}
-
-function wireBrowseUI() {
-  // company strip scroll
-  const strip = $('#companyStrip');
-  $('#stripLeft') && ($('#stripLeft').onclick = () => strip.scrollBy({left:-300, behavior:'smooth'}));
-  $('#stripRight') && ($('#stripRight').onclick = () => strip.scrollBy({left:300, behavior:'smooth'}));
-
-  // suggested toggle
-  const toggle = $('#suggestedToggle');
-  if (toggle) toggle.onclick = (e) => {
-    if (e.target.closest('#shuffleBtn')) return;
-    const list = $('#suggestedList');
-    const open = toggle.getAttribute('aria-expanded') !== 'false';
-    toggle.setAttribute('aria-expanded', open ? 'false' : 'true');
-    list.style.display = open ? 'none' : '';
-    $('#suggestedChev').textContent = open ? '▸' : '▾';
-  };
-  $('#shuffleBtn') && ($('#shuffleBtn').onclick = (e) => {
-    e.preventDefault(); e.stopPropagation();
-    // shuffle by reloading with random sort offset: just rotate current items
-    if (state.items.length > 5) {
-      const shuffled = state.items.slice().sort(() => Math.random() - 0.5);
-      state.items = shuffled.concat(state.items.filter(x => !shuffled.includes(x)));
-      renderSuggested();
-    }
-  });
-
-  const roleBtn=$('#roleBtn'); if(roleBtn) roleBtn.onclick = () => { alert('Role filter is not configured in this local build.'); };
-  const reportsBtn=$('#reportsBtn'); if(reportsBtn) reportsBtn.onclick = () => { window.open('?study=all','_blank','noopener'); };
-  const saveCompanyBtn=$('#saveCompanyBtn'); if(saveCompanyBtn) saveCompanyBtn.onclick = () => { const q=$('#q'); if(q){ q.focus(); q.placeholder='Type a company name to filter...'; } };
-
-  // status segmented control
-  document.querySelectorAll('#statusSeg .seg').forEach(btn => {
-    btn.onclick = () => {
-      document.querySelectorAll('#statusSeg .seg').forEach(b => b.classList.toggle('active', b === btn));
-      state.status = btn.dataset.status || '';
-      reload();
-    };
-    btn.classList.toggle('active', (btn.dataset.status || '') === (state.status || ''));
-  });
-
-  // category tabs (map to format/filter shortcuts)
-  document.querySelectorAll('.cat-tab').forEach(tab => {
-    tab.onclick = () => {
-      document.querySelectorAll('.cat-tab').forEach(t => t.classList.toggle('active', t === tab));
-      const cat = tab.dataset.cat;
-      // reset format/stage filters for category switch
-      state.filters.format.clear();
-      if (cat === 'sql') state.filters.format.add('tabular');
-      else if (cat === 'algorithms') { /* show non-tabular by excluding via query not supported; just clear */ }
-      else if (cat === 'all' || cat === 'mine') { /* no-op */ }
-      renderFilters(); reload();
-    };
-  });
-
-  // filter dropdowns
-  document.querySelectorAll('.dd-btn[data-dd]').forEach(btn => {
-    btn.onclick = (e) => {
-      e.stopPropagation();
-      const key = btn.dataset.dd;
-      const panel = $('#panel' + key.charAt(0).toUpperCase() + key.slice(1));
-      const wasOpen = panel && panel.classList.contains('open');
-      closeAllPanels();
-      if (panel && !wasOpen) { panel.classList.add('open'); renderDdPanel(key); }
-    };
-  });
-  document.addEventListener('click', () => closeAllPanels());
-}
-function closeAllPanels() { document.querySelectorAll('.dd-panel.open').forEach(p => p.classList.remove('open')); }
-function renderDdPanel(key) {
-  const panel = $('#panel' + key.charAt(0).toUpperCase() + key.slice(1));
-  if (!panel || !state.facets) return;
-  panel.textContent = '';
-  panel.onclick = (e) => e.stopPropagation();
-  if (key === 'more') {
-    // show employment/role/platform/format/has
-    ['platform','format','employment','role'].forEach(k => {
-      const vals = state.facets[k] || [];
-      if (!vals.length) return;
-      panel.append(el('div','dd-group-title', (FACET_TITLES[k]||k)));
-      vals.slice(0,30).forEach(v => panel.append(ddOption(k, v)));
-    });
-    return;
-  }
-  const vals = state.facets[key] || [];
-  if (key === 'company' || key === 'topic') {
-    const inp = el('input','dd-search'); inp.placeholder = 'Filter ' + key + '...';
-    panel.append(inp);
-    const list = el('div','dd-list');
-    panel.append(list);
-    const draw = (needle='') => {
-      list.textContent = '';
-      const n = needle.toLowerCase();
-      vals.filter(v => !n || optLabel(v).toLowerCase().includes(n)).slice(0,300).forEach(v => list.append(ddOption(key,v)));
-    };
-    inp.oninput = () => draw(inp.value);
-    draw('');
-  } else {
-    const list = el('div','dd-list');
-    vals.forEach(v => list.append(ddOption(key,v)));
-    panel.append(list);
-  }
-}
-function ddOption(key, v) {
-  const row = el('label','dd-opt');
-  const cb = el('input'); cb.type='checkbox'; cb.checked = state.filters[key] && state.filters[key].has(v.value);
-  cb.onchange = () => { toggleFilter(key, v.value); renderDdPanel(key); };
-  row.append(cb, el('span','dd-opt-label', optLabel(v)), el('span','dd-opt-count', String(v.count)));
-  return row;
-}
-function stageLabel(stages) {
-  const s = (stages && stages[0]) || '';
-  const map = { 'online-assessment': 'OA', 'phone-screen': 'Phone Screen', 'on-site': 'Onsite', 'onsite': 'Onsite' };
-  if (!s) return '';
-  if (/online/i.test(s)) return 'OA';
-  if (/phone/i.test(s)) return 'Phone Screen';
-  if (/onsite|on-site/i.test(s)) return 'Onsite';
-  return s;
-}
-function stageFull(stages) {
-  return (stages || []).map(s => {
-    if (/online/i.test(s)) return 'Online Assessment';
-    if (/phone/i.test(s)) return 'Phone Screen';
-    if (/onsite|on-site/i.test(s)) return 'Onsite';
-    return s;
-  });
-}
-
-function renderList(append) {
-  const host = $('#list');
-  if (!append) host.textContent = '';
-  if (!state.items.length && !append) {
-    const tr = document.createElement('tr');
-    const td = document.createElement('td'); td.colSpan = 5; td.className = 'nothing-cell';
-    td.textContent = 'Nothing matches those filters.';
-    tr.append(td); host.append(tr);
-  }
-  const from = append ? host.querySelectorAll('.prow').length : 0;
-  state.items.slice(from).forEach((p, i) => host.append(resultRow(p, from + i)));
-
-  const label = state.total.toLocaleString() + ' matching problem' + (state.total === 1 ? '' : 's');
-  const count = $('#count');
-  if (count) count.innerHTML = '<b>' + esc(label) + '</b>';
-  const bt = $('#browseTotal'); if (bt) bt.textContent = state.total.toLocaleString();
-  const catAll = $('#catAll'); if (catAll && state.facets) catAll.textContent = (state.facets.meta.total || 0).toLocaleString();
-  const catSql = $('#catSql'); if (catSql && state.facets) {
-    const f = (state.facets.format || []).find(x => x.value === 'tabular'); catSql.textContent = f ? f.count : '0';
-  }
-  const catAlgo = $('#catAlgo'); if (catAlgo && state.facets) {
-    const tab = (state.facets.format || []).find(x => x.value === 'tabular'); const t = state.facets.meta.total || 0;
-    catAlgo.textContent = Math.max(0, t - (tab ? tab.count : 0)).toLocaleString();
-  }
-
-  const more = $('#more');
-  more.textContent = '';
-  if (state.items.length < state.total) {
-    const b = el('button', 'btn load-more-btn', 'Load ' +
-      Math.min(state.limit, state.total - state.items.length) + ' more');
-    b.onclick = loadMore;
-    more.append(b, el('div', 'hint', state.items.length + ' of ' + state.total.toLocaleString() + ' shown'));
-  } else if (state.total > 0) {
-    more.append(el('div', 'hint', 'All ' + state.total.toLocaleString() + ' shown.'));
-  }
-  renderSuggested();
-  renderCompanyStrip();
-  syncFilterButtons();
-}
-
+/* ---------------------------------------------------------------- results */
 async function reload() {
   state.offset = 0;
   renderChips(); pushUrl();
@@ -1260,13 +802,6 @@ async function loadMore() {
   state.total = data.total;
   renderList(true);
 }
-
-/* --------------------------------------------------------------- the drawer */
-function openDrawer() {
-  const q = $('#q'); if (q) { q.focus(); q.scrollIntoView({block:'center', behavior:'smooth'}); }
-}
-function closeDrawer() { /* no-op: browse is the main page now */ }
-const drawerOpen = () => false;
 
 /* ------------------------------------------------------------ problem pane */
 function kvLine(k, v, cls) {
@@ -1347,8 +882,8 @@ function pathBar(p) {
   where.onclick = () => Path.show();
   bar.append(where);
   const nav = el('span', 'pb-nav');
-  if (p.prev) { const b = el('a', 'pb-btn', '‹ Prev'); b.href = problemHref(p.prev.id); b.target='_blank'; b.rel='noopener'; b.title = p.prev.title; b.onclick = (e) => { if (e.altKey) { e.preventDefault(); openProblem(p.prev.id); } }; nav.append(b); }
-  if (p.next) { const b = el('a', 'pb-btn next', 'Next ›'); b.href = problemHref(p.next.id); b.target='_blank'; b.rel='noopener'; b.title = p.next.title; b.onclick = (e) => { if (e.altKey) { e.preventDefault(); openProblem(p.next.id); } }; nav.append(b); }
+  if (p.prev) { const b = el('button', 'pb-btn', '‹ Prev'); b.title = p.prev.title; b.onclick = () => openProblem(p.prev.id); nav.append(b); }
+  if (p.next) { const b = el('button', 'pb-btn next', 'Next ›'); b.title = p.next.title; b.onclick = () => openProblem(p.next.id); nav.append(b); }
   bar.append(nav);
   return bar;
 }
@@ -1426,8 +961,12 @@ function renderProblem() {
   head.append(h1);
   const meta = el('div', 'meta-row');
   if (d.difficulty) meta.append(el('span', 'tag ' + d.difficulty, d.difficulty));
-  if (d.company) meta.append(el('span', 'tag company', d.company));
-  (d.problemTypes || []).slice(0, 1).forEach(s => meta.append(el('span', 'tag stage', s)));
+  if (d.company) {
+    const co = el('span', 'tag company');
+    co.append(companyMark(d.company), document.createTextNode(d.company));
+    meta.append(co);
+  }
+  (d.problemTypes || []).slice(0, 1).forEach(s => meta.append(el('span', 'tag stage', stageLabel(s))));
   if (d.practiceFormat === 'tabular') meta.append(el('span', 'tag plain', 'SQL / tabular'));
   if (d.khatt) {
     const k = el('span', 'tag khatt', 'KHATT W' + String(d.khatt.week).padStart(2, '0') + ' · ' + d.khatt.day);
@@ -1436,7 +975,7 @@ function renderProblem() {
   }
   if (d.priority) meta.append(Object.assign(el('span', 'tag prio ' + prioClass(d.priority), 'priority ' + d.priority),
     { title: 'Why: ' + (d.priorityWhy || []).join(' · ') }));
-  if (d.seenCount > 1) meta.append(el('span', 'tag faint', 'seen ' + d.seenCount + '×'));
+  if (d.seenCount > 1) meta.append(el('span', 'tag faint', 'seen ' + d.seenCount + '×'), reportStrip(d.lastSeen));
   head.append(meta);
 
   /* the topics name the pattern, which is the very thing an assessment tests:
@@ -2211,44 +1750,6 @@ const Look = {
     $('#focusBtn').onclick = () => this.setFocus(!this.focus);
     $('#themeBtn').onclick = () => this.cycleTheme();
     this.paintTheme();
-
-    // problem-page sidebar toggle (maximize workspace like LeetCode)
-    const saved = localStorage.getItem('fp:hideSidebarProblem');
-    this.sidebarHidden = saved == null ? true : saved === '1'; // default hidden on problem page
-    this.applySidebarMode();
-    const btn = $('#sidebarToggleBtn');
-    if (btn) btn.onclick = () => this.toggleSidebar();
-
-    const zone = $('#sidebarHoverZone');
-    const sidebar = $('#sidebar');
-    const enter = () => { if (document.body.classList.contains('problem-open') && this.sidebarHidden) document.body.classList.add('sidebar-peek'); };
-    const leave = (e) => {
-      if (!document.body.classList.contains('problem-open') || !this.sidebarHidden) return;
-      const to = e && e.relatedTarget;
-      if (to && (sidebar.contains(to) || (zone && zone.contains(to)))) return;
-      document.body.classList.remove('sidebar-peek');
-    };
-    if (zone) { zone.addEventListener('mouseenter', enter); zone.addEventListener('mouseleave', leave); }
-    if (sidebar) { sidebar.addEventListener('mouseenter', enter); sidebar.addEventListener('mouseleave', leave); }
-  },
-  applySidebarMode() {
-    const onProblem = document.body.classList.contains('problem-open');
-    document.body.classList.toggle('hide-sidebar', !!(onProblem && this.sidebarHidden));
-    if (!(onProblem && this.sidebarHidden)) document.body.classList.remove('sidebar-peek');
-    const btn = $('#sidebarToggleBtn');
-    if (btn) {
-      btn.setAttribute('aria-pressed', this.sidebarHidden ? 'true' : 'false');
-      btn.title = (this.sidebarHidden ? 'Show sidebar' : 'Hide sidebar') + ' (press b)';
-      btn.innerHTML = this.sidebarHidden
-        ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="M9 5v14"/><path d="m10 10 2 2-2 2"/></svg><span>Sidebar</span>'
-        : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="M9 5v14"/><path d="m14 10-2 2 2 2"/></svg><span>Sidebar</span>';
-    }
-  },
-  toggleSidebar() {
-    this.sidebarHidden = !this.sidebarHidden;
-    try { localStorage.setItem('fp:hideSidebarProblem', this.sidebarHidden ? '1' : '0'); } catch(e) {}
-    this.applySidebarMode();
-    if (state.editor && state.editor.refresh) setTimeout(() => state.editor.refresh(), 60);
   },
   setFocus(on) {
     this.focus = on;
@@ -2264,8 +1765,6 @@ const Look = {
     else document.documentElement.dataset.theme = nxt;
     try { localStorage.setItem('fp:theme', nxt); } catch (e) { /* private mode */ }
     this.paintTheme();
-    try { window.dispatchEvent(new Event('fp:theme-change')); } catch(e){}
-    if (state.editor && state.editor.syncTheme) state.editor.syncTheme();
   },
   paintTheme() {
     const cur = document.documentElement.dataset.theme || 'system';
@@ -2274,40 +1773,30 @@ const Look = {
   },
 };
 
+let openTicket = 0;
 async function openProblem(id) {
-  if (state.pathOpen) Path.close();
-  if (state.todayOpen) Today.close();
+  const ticket = ++openTicket;
   await saver.flush();               // never carry pending edits onto the next problem
+  let d;
+  try { d = await api('api/problems/' + encodeURIComponent(id)); }
+  catch (e) { alert('Could not open that problem: ' + e.message); return; }
+  if (ticket !== openTicket) return; // another problem was asked for meanwhile
   state.buffers = {};                // ...and never carry the buffers either
-  const d = await api('api/problems/' + encodeURIComponent(id));
   state.current = d;
   state.caseForm = null; state.bulkText = null;   // forms belong to one problem
   state.lang = pickLang(d.languages);
-  document.querySelectorAll('.prow').forEach(c =>
+  document.querySelectorAll('.result').forEach(c =>
     c.classList.toggle('active', c.dataset.id === id));
-  showWorkspace();
+  View.open('solve');                // visible first: the editor measures itself
   paintProblem();
   pushUrl();
   Timer.onProblemOpened();
 }
 
-function showWorkspace() {
-  const bv = $('#browseView'); if (bv) bv.hidden = true;
-  const ws = $('#workspace'); if (ws) ws.hidden = false;
-  document.body.classList.add('problem-open');
-  if (window.Look && Look.applySidebarMode) Look.applySidebarMode();
-}
-function showBrowse() {
-  const bv = $('#browseView'); if (bv) bv.hidden = false;
-  const ws = $('#workspace'); if (ws) ws.hidden = true;
-  document.body.classList.remove('problem-open');
-  document.body.classList.remove('hide-sidebar');
-  // keep list visible; don't nuke current unless explicitly asked
-}
-
 function paintProblem() {
   if (state.mock && state.mock.active) setTimeout(() => Mock.paintBar(), 0);
   const d = state.current;
+  document.title = (cleanTitle(d.title) || d.id) + ' · FastPrep';
   $('#crumb').innerHTML = '<b>' + esc(cleanTitle(d.title) || d.id) + '</b>';
   renderProblem();
   renderWorkbench();
@@ -2659,22 +2148,13 @@ function flipDirection() {
 
 function renderSortControl() {
   const sel = $('#sort');
-  if (!sel) return;
   sel.textContent = '';
-  const fields = (typeof sortFields === 'function' ? sortFields() : [
-    {key:'priority', label:'Interview priority'},
-    {key:'recent', label:'Latest seen'},
-    {key:'frequent', label:'Most seen'},
-    {key:'difficulty', label:'Difficulty'},
-    {key:'title', label:'Title'},
-    {key:'company', label:'Company'},
-  ]);
-  fields.forEach(f => {
-    const o = el('option', null, f.label || f.key);
+  sortFields().forEach(f => {
+    const o = el('option', null, f.label);
     o.value = f.key;
     sel.append(o);
   });
-  if (![...sel.options].some(o => o.value === state.sort)) state.sort = 'recent';
+  if (!sortFields().some(f => f.key === state.sort)) state.sort = 'priority';
   sel.value = state.sort;
   paintDirButton();
 }
@@ -2820,8 +2300,6 @@ async function boot() {
 
   state.facets = boot ? boot.facets : await api('api/facets');
   Sync.baseline = state.facets.meta.firstAdded || null;
-  if (boot && boot.logos) { _setCompanyLogos(boot.logos); }
-  else { await loadCompanyLogos(); }
   renderSortControl();
   renderFilters();
   if (boot && boot.list) {
@@ -2831,17 +2309,14 @@ async function boot() {
     await reload();
   }
 
-  wireBrowseUI();
   if (boot && boot.detail) {
     state.current = boot.detail;
     state.lang = pickLang(boot.detail.languages);
-    showWorkspace();
+    View.open('solve');
     paintProblem();
-  } else if (wanted) {
-    openProblem(wanted).catch(() => { showBrowse(); });
   } else {
-    showBrowse();
     renderPosition();
+    if (!state.wantView && !wanted) state.wantView = hasFilters() ? 'problems' : 'today';
   }
 
   Sync.poll();
@@ -2850,45 +2325,40 @@ async function boot() {
   Finder.wire();
   Timer.wire();
   Look.wire();
+  Browse.wire();
   if (state.wantTopic) Study.open(state.wantTopic);
   else if (state.wantTopicList) Study.openIndex();
-  else if (state.wantPath) Path.show();
-  else if (state.wantToday) Today.show();
+  else if (state.wantFind || state.wantView === 'find') Finder.open();
+  else if (state.wantView === 'path') Path.show();
+  else if (state.wantView === 'problems') Browse.show();
+  else if (state.wantView === 'today') Today.show();
+  else if (wanted && !state.current) { Today.show(); openProblem(wanted); }
+  else pushUrl();
+  window.addEventListener('popstate', () => View.route());
   Mock.wire();
   $('#mockFinish').onclick = () => { if (confirm('Finish the mock OA now?')) Mock.finish(false); };
-  if (state.wantFind) { closeDrawer(); Finder.open(); $('#findText').value = state.wantFind; Finder.find(); }
-  // if landing on browse with no problem, keep browse shown
-  if (!state.current && !state.pathOpen && !state.studyOpen && !state.todayOpen && !state.finderOpen) showBrowse();
+  if (state.wantFind) { $('#findText').value = state.wantFind; Finder.find(); }
 
   let t = null;
   $('#q').oninput = (e) => {
     state.q = e.target.value;
-    if (state.q && state.sort !== 'relevance') { state._sortBeforeSearch = state._sortBeforeSearch || state.sort; state.sort = 'relevance'; $('#sort').value = 'relevance'; }
-    if (!state.q && state.sort === 'relevance') { state.sort = state._sortBeforeSearch || 'recent'; state._sortBeforeSearch = ''; $('#sort').value = state.sort; }
+    if (state.q && state.sort === 'priority') { state.sort = 'relevance'; $('#sort').value = 'relevance'; }
+    if (!state.q && state.sort === 'relevance') { state.sort = 'priority'; $('#sort').value = 'priority'; }
     paintDirButton();
     clearTimeout(t); t = setTimeout(reload, 180);
   };
   $('#sort').onchange = (e) => { state.sort = e.target.value; state.dir = ''; paintDirButton(); reload(); };
   $('#dir').onclick = () => { flipDirection(); reload(); };
-  const home = $('#homeLink'); if (home) home.onclick = (e) => { if (e.metaKey||e.ctrlKey||e.shiftKey||e.button===1) return; e.preventDefault(); if (state.pathOpen) Path.close(); if (state.studyOpen) Study.close(); if (state.todayOpen) Today.close(); showBrowse(); state.current=null; pushUrl(); };
-  const navPractice = $('#navPractice'); if (navPractice) navPractice.onclick = (e) => { if (e.metaKey||e.ctrlKey||e.shiftKey||e.button===1) return; e.preventDefault(); if (state.pathOpen) Path.close(); if (state.studyOpen) Study.close(); if (state.todayOpen) Today.close(); showBrowse(); state.current=null; pushUrl(); window.scrollTo({top:0}); };
-  const navLearn = $('#navLearn'); if (navLearn) { navLearn.href='?view=path'; navLearn.target='_blank'; navLearn.rel='noopener'; navLearn.onclick = (e)=>{ if(e.altKey){ e.preventDefault(); Path.toggle(); } }; }
-  const navExp = $('#navExperiences'); if (navExp) { navExp.href='?study=all'; navExp.target='_blank'; navExp.rel='noopener'; navExp.onclick = (e)=>{ if(e.altKey){ e.preventDefault(); Study.openIndex(); } }; }
-
-  const navApply = $('#navApply'); if (navApply) navApply.onclick = (e) => { e.preventDefault(); const q=$('#q'); if(q){ showBrowse(); q.focus(); q.scrollIntoView({block:'center',behavior:'smooth'}); } };
-  const sbSearchBtn = $('#sbSearchBtn'); if (sbSearchBtn) sbSearchBtn.onclick = () => { const q=$('#q'); if(q){ showBrowse(); q.focus(); q.scrollIntoView({block:'center',behavior:'smooth'}); } };
-  $('#menuBtn').onclick = () => { showBrowse(); const q=$('#q'); if(q) q.focus(); };
-  $('#pathBtn').onclick = () => { window.open('?view=path','_blank','noopener'); };
-  $('#todayBtn').onclick = () => { window.open('?view=today','_blank','noopener'); };
-  $('#studyBtn').onclick = () => { window.open('?study=all','_blank','noopener'); };
-  $('#drawerClose').onclick = closeDrawer;
-  $('#scrim').onclick = closeDrawer;
+  $('#homeBtn').onclick = (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); Today.show(); };
+  $('#searchBtn').onclick = () => Palette.open();
+  $('#pathBtn').onclick = () => Path.toggle();
+  $('#todayBtn').onclick = () => Today.toggle();
+  $('#studyBtn').onclick = () => (state.studyOpen ? Study.close() : Study.openIndex());
   $('#prevBtn').onclick = () => step(-1);
   $('#nextBtn').onclick = () => step(1);
   $('#clearAll').onclick = () => {
-    MULTI.forEach(k => state.filters[k].clear());
-    SINGLE.forEach(k => { if (k !== 'sort') state[k] = ''; });
-    FLAGS.forEach(k => { state[k] = false; });
+    clearFilters();
+    if (state.sort === 'relevance') { state.sort = 'priority'; $('#sort').value = 'priority'; paintDirButton(); }
     $('#q').value = '';
     renderFilters(); reload();
   };
@@ -2925,28 +2395,29 @@ async function boot() {
       if (Timer.onEscape()) return;
       if (!$('#lightbox').hidden) { $('#lightbox').hidden = true; return; }
       if (drawerOpen()) { closeDrawer(); return; }
-      if (state.finderOpen) { Finder.close(); return; }
-      if (state.studyOpen) { Study.close(); return; }
-      if (state.pathOpen && state.current) { Path.close(); return; }
-      if (state.todayOpen && state.current) { Today.close(); return; }
+      if (View.current() !== 'solve') { if (state.current || !state.todayOpen) View.leave(); return; }
       if (Look.focus) Look.setFocus(false);
       return;
     }
     if (!$('#modal').hidden) return;          // a drill or the palette has the keys
     const typing = e.target.matches('input,textarea,select') ||
                    e.target.closest('.CodeMirror');
+    if (e.ctrlKey || e.metaKey || e.altKey) return;      // the browser's own shortcuts
     if (e.key === '/' && !typing) { e.preventDefault(); openDrawer(); return; }
     if (typing) return;
     if (e.key === 's') { state.studyOpen ? Study.close() : Study.openIndex(); return; }
+    if (e.key === 'b') { Browse.toggle(); return; }
     if (e.key === 'p') { Path.toggle(); return; }
     if (e.key === 'h') { Today.toggle(); return; }
     if (e.key === 'z') { Look.setFocus(!Look.focus); return; }
-    if (e.key === 'b' && document.body.classList.contains('problem-open')) { e.preventDefault(); Look.toggleSidebar(); return; }
     if (e.key === 'f') { e.preventDefault(); Finder.toggle(); return; }
     if (e.key === 't') { Timer.toggle(); return; }
-    if (e.key === 'j') step(1);
-    if (e.key === 'k') step(-1);
-    if (e.key === 'r' && drawerOpen()) { flipDirection(); reload(); }
+    const browsing = state.browseOpen || drawerOpen();
+    if (e.key === 'j' || e.key === 'k') {
+      const by = e.key === 'j' ? 1 : -1;
+      if (browsing) Browse.move(by); else if (View.current() === 'solve') step(by);
+    }
+    if (e.key === 'r' && browsing) { flipDirection(); reload(); }
   });
 }
 

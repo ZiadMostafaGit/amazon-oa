@@ -73,6 +73,18 @@ def _static_version() -> str:
 
 
 VERSION = _static_version()
+
+
+def _logos() -> dict:
+    """Company name -> file in static/logos. A page without logos still works,
+    so a missing or broken manifest just means initials instead."""
+    try:
+        with open(os.path.join(STATIC, "logos", "manifest.json"), encoding="utf-8") as f:
+            return json.load(f).get("byName") or {}
+    except (OSError, ValueError):
+        return {}
+
+
 mimetypes.add_type("application/javascript", ".js")
 
 BANK: fpdb.Bank
@@ -246,8 +258,12 @@ class Handler(BaseHTTPRequestHandler):
     # ------------------------------------------------------------------ GET
     # Everything this app answers at its own root. Anything else in the first
     # segment can only be a mount prefix a proxy added.
-    ROUTES = {"api", "login", "app.js", "editor.js", "study.js", "timer.js", "pyenv.js", "finder.js",
-              "styles.css", "index.html", "vendor", "favicon.ico"}
+    ROUTES = {"api", "login", "index.html", "favicon.ico", "vendor", "logos",
+              "styles.css", "shell.css", "app.js", "views.js", "browse.js",
+              "today.js", "path.js", "study.js", "finder.js", "timer.js", "share.js",
+              "editor.js", "editkit.js", "casesio.js", "pyenv.js", "ide.js",
+              "cppcomplete.js", "javacomplete.js", "rustcomplete.js",
+              "gocomplete.js", "go-std.json"}
 
     @staticmethod
     def _prefix(original: str, stripped: str) -> str:
@@ -858,17 +874,9 @@ class Handler(BaseHTTPRequestHandler):
                 item["progress"] = marks.get(item["id"])
             facets = BANK.facets()
             facets["progress"] = self._progress_counts(facets["meta"]["total"])
-            logos_manifest = {}
-            try:
-                mpath = os.path.join(STATIC, "logos", "manifest.json")
-                if os.path.exists(mpath):
-                    with open(mpath, "r", encoding="utf-8") as mf:
-                        logos_manifest = json.load(mf)
-            except Exception:
-                logos_manifest = {}
             boot = {"facets": facets, "list": listing,
                     "environment": languages.environment(),
-                    "logos": logos_manifest,
+                    "logos": _logos(),
                     # named in the page so a badge that says "saved" can say
                     # WHERE - the one thing that tells you at a glance whether
                     # the tab is talking to the server you are watching

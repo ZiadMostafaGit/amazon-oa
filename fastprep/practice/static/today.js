@@ -14,16 +14,7 @@ const Today = {
   data: null,
 
   async show() {
-    if (state.studyOpen) Study.close();
-    if (state.finderOpen) Finder.close();
-    if (state.pathOpen) Path.close();
-    state.todayOpen = true;
-    $('#todayView').hidden = false;
-    $('#workspace').hidden = true;
-    const bv=$('#browseView'); if (bv) bv.hidden = true;
-    $('#todayBtn').setAttribute('aria-pressed', 'true');
-    document.body.classList.add('pathing');
-    if (typeof closeDrawer === 'function') closeDrawer();
+    View.open('today');
     pushUrl();
     const host = $('#todayPane');
     if (!this.data) host.innerHTML = '<div class="hint pad">Loading…</div>';
@@ -37,36 +28,18 @@ const Today = {
     this.paint();
   },
 
-  close() {
-    state.todayOpen = false;
-    $('#todayView').hidden = true;
-    const hasProblem = !!state.current;
-    $('#workspace').hidden = state.studyOpen || state.finderOpen || state.pathOpen || !hasProblem;
-    const bv=$('#browseView'); if (bv) bv.hidden = state.studyOpen || state.finderOpen || state.pathOpen || hasProblem;
-    $('#todayBtn').setAttribute('aria-pressed', 'false');
-    if (!state.pathOpen) document.body.classList.remove('pathing');
-    document.body.classList.toggle('problem-open', hasProblem && !state.studyOpen && !state.finderOpen && !state.pathOpen);
-    pushUrl();
-  },
+  close() { View.leave(); },
 
   toggle() { state.todayOpen ? this.close() : this.show(); },
 
-  async go(id, e) {
-    if (e && (e.metaKey||e.ctrlKey||e.shiftKey||e.button===1)) return;
-    if (e) e.preventDefault();
-    this.close(); await openProblem(id);
-  },
-
+  /* the title is the link and covers the row, so buttons beside it still work */
   row(p, extra) {
     const r = el('div', 'trow');
-    r.tabIndex = 0; r.setAttribute('role', 'button');
-    r.onkeydown = (e) => { if (e.key === 'Enter' && e.target === r) this.go(p.id); };
-    const t = el('span', 'trow-title', cleanTitle(p.title));
     const meta = el('span', 'trow-meta');
-    if (p.difficulty) meta.append(el('span', 'diff ' + p.difficulty, p.difficulty));
-    if (extra) meta.append(el('span', null, extra));
-    r.append(t, meta);
-    r.onclick = () => this.go(p.id);
+    if (p.difficulty) meta.append(el('span', 'diff ' + p.difficulty, pretty(p.difficulty)));
+    if (extra) meta.append(el('span', 'trow-extra', extra));
+    r.append(companyMark(p.company), problemLink(p.id, 'trow-title', cleanTitle(p.title)), meta);
+    if (p.company) r.firstChild.title = p.company;
     return r;
   },
 
@@ -77,24 +50,27 @@ const Today = {
 
     const head = el('header', 'today-head');
     head.append(el('h1', null, 'Today'));
-    const facts = el('p', 'today-facts');
-    facts.textContent = [
-      d.streak ? d.streak + '-day streak' : 'No streak yet: solve one today',
-      d.solved + ' solved',
-      'KHATT ' + d.planDone + ' / ' + d.planTotal,
-    ].join(' · ');
+    const facts = el('dl', 'today-facts');
+    [[d.streak ? d.streak + (d.streak === 1 ? ' day' : ' days') : 'Solve one to start', 'Streak'],
+     [d.solved.toLocaleString(), 'Solved'],
+     [d.planDone + ' of ' + d.planTotal, 'KHATT plan']].forEach(([v, k]) => {
+      const f = el('div'); f.append(el('dt', null, k), el('dd', null, v)); facts.append(f);
+    });
     head.append(facts);
     page.append(head);
+    const cols = el('div', 'today-cols'), main = el('div', 'today-main'), side = el('aside', 'today-side');
+    cols.append(main, side);
+    page.append(cols);
 
     /* 1. do this */
     const plan = el('section', 'tsec');
-    plan.append(el('h2', null, d.planWeek ? 'Your plan · week ' + d.planWeek : 'Your plan'));
+    plan.append(el('h2', null, d.planWeek ? 'Your plan, week ' + d.planWeek : 'Your plan'));
     if (d.read) {
       const card = el('button', 'tread');
       card.append(el('span', 'tread-k', d.read.status === 'reading' ? 'Keep reading' : 'Read first'),
                   el('span', 'tread-t', d.read.title),
                   el('span', 'tread-m', d.read.node + ' chapter, then its problems'));
-      card.onclick = () => { this.close(); Study.open(d.read.slug); };
+      card.onclick = () => Study.open(d.read.slug);
       plan.append(card);
     }
     if (d.plan.length) {
@@ -104,23 +80,23 @@ const Today = {
     } else {
       plan.append(el('p', 'hint', 'Every problem in the plan is solved.'));
     }
-    page.append(plan);
+    main.append(plan);
 
     /* 1b. the questions companies actually ask, most likely first */
     if (d.top && d.top.length) {
       const top = el('section', 'tsec');
       top.append(el('h2', null, 'Most likely to be asked'));
-      top.append(el('p', 'hint', 'Unsolved, ranked by company, how often and how recently each question is reported.'));
+      top.append(el('p', 'hint', 'Ones you have not solved, ranked by company and by how often and how recently they were reported.'));
       const list = el('div', 'tlist');
       d.top.forEach(p => {
-        const r = this.row(p, (p.company || '') + (p.tried ? ' · tried' : ''));
+        const r = this.row(p, p.tried ? 'tried' : '');
         const b = el('span', 'tag prio ' + (p.priority >= 85 ? 'p-top' : p.priority >= 70 ? 'p-high' : 'p-mid'), String(p.priority));
         b.title = (p.why || []).join(' · ');
-        r.querySelector('.trow-meta').prepend(b);
+        r.querySelector('.trow-meta').append(b);
         list.append(r);
       });
       top.append(list);
-      page.append(top);
+      main.append(top);
     }
 
     /* 2. re-solves */
@@ -136,7 +112,7 @@ const Today = {
         ? 'Nothing due today. ' + d.reviews.later + ' scheduled for later.'
         : 'When you mark a problem Solved it comes back after 3, 10, 30 and 90 days, so you keep it.'));
     }
-    page.append(rs);
+    side.append(rs);
 
     /* 2b. what you have solved, newest first, with the code that did it */
     const rec = el('section', 'tsec');
@@ -152,7 +128,6 @@ const Today = {
           const code = el('button', 'linkbtn tcode', 'code');
           code.title = 'The code that solved it, as it was then';
           code.onclick = async (e) => {
-            e.stopPropagation();
             const s0 = await api('api/solves/' + p.solveId);
             const card = el('div', 'modal-card');
             card.append(el('h2', null, cleanTitle(p.title)), el('p', 'hint', when + ' · ' + (s0.language || '')));
@@ -174,7 +149,7 @@ const Today = {
       rec.append(el('p', 'hint', 'An accepted Submit lands here with the code that passed, and the problem ' +
         'is marked Solved and scheduled for a re-solve.'));
     }
-    page.append(rec);
+    main.append(rec);
 
     /* 3. practise like the real thing */
     const modes = el('section', 'tsec');
@@ -191,7 +166,8 @@ const Today = {
          () => Mock.active() ? Mock.goTo(0) : Mock.start());
     mode('Pattern drill', 'Read a statement, name the technique in 30 seconds. ' + Drill.scoreText(),
          () => Drill.open());
-    page.append(modes.appendChild(grid) && modes);
+    modes.append(grid);
+    side.prepend(modes);
 
     /* 4. weak spots */
     const weak = el('section', 'tsec');
@@ -217,7 +193,7 @@ const Today = {
       weak.append(el('p', 'hint', 'This fills in as you work: failed runs per topic, and the mistake you name ' +
         'in a problem’s post-mortem after solving it.'));
     }
-    page.append(weak);
+    side.append(weak);
 
     /* 5. the map */
     const map = el('section', 'tsec');
@@ -228,13 +204,13 @@ const Today = {
       b.append(el('span', null, t.title), el('span', 'ttopic-n', t.solved + '/' + t.total));
       const bar = el('i'); bar.style.width = Math.round(100 * t.solved / Math.max(1, t.total)) + '%';
       b.append(bar);
-      b.onclick = () => { this.close(); Path.show(); };
+      b.onclick = () => Path.show();
       tg.append(b);
     });
     map.append(tg);
-    page.append(map);
+    side.append(map);
 
-    page.append(el('p', 'hint tkeys', 'Keys: h today · p path · s study · Ctrl+K jump anywhere · Ctrl+Enter run · Ctrl+Shift+S submit'));
+    page.append(el('p', 'hint tkeys', 'Keys: h today, p path, b problems, s study, f find, / search, Ctrl+K jump anywhere, Ctrl+Enter run, Ctrl+Shift+S submit'));
     host.append(page);
   },
 };
@@ -266,7 +242,6 @@ const Mock = {
 
   async goTo(i) {
     const m = this.get(); if (!m) return;
-    if (state.todayOpen) Today.close();
     await openProblem(m.problems[i].id);
   },
 
@@ -391,7 +366,7 @@ const Drill = {
       after.append(el('p', null, q.why));
       const bar = el('div', 'rowbtns');
       const next = el('button', 'btn primary', 'Next (Enter)'); next.onclick = () => { closeModal(); this.open(); };
-      const solve = el('button', 'btn', 'Solve this one'); solve.onclick = async () => { closeModal(); if (state.todayOpen) Today.close(); await openProblem(q.id); };
+      const solve = el('button', 'btn', 'Solve this one'); solve.onclick = async () => { closeModal(); await openProblem(q.id); };
       const done = el('button', 'btn ghost', 'Stop'); done.onclick = () => { closeModal(); if (state.todayOpen) Today.paint(); };
       bar.append(next, solve, done);
       after.append(bar);
@@ -424,7 +399,9 @@ const Palette = {
       ['Today', 'h', () => Today.show()],
       ['Roadmap', 'p', () => Path.show()],
       ['Study chapters', 's', () => Study.openIndex()],
-      ['Problem list', '/', () => openDrawer()],
+      ['Problems', 'b', () => Browse.show()],
+      ['Find a problem from its text', 'f', () => Finder.open()],
+      ['Challenge timer', 't', () => Timer.openPanel()],
       [Mock.active() ? 'Back to the mock OA' : 'Start a mock OA', '', () => Mock.active() ? Mock.goTo(0) : Mock.start()],
       ['Pattern drill', '', () => Drill.open()],
       ['Toggle focus mode', 'z', () => Look.setFocus(!Look.focus)],
@@ -460,7 +437,7 @@ const Palette = {
         try {
           const r = await api('api/problems?q=' + encodeURIComponent(q) + '&limit=8');
           const probs = (r.items || []).map(p => ({ kind: p.company || 'problem', title: cleanTitle(p.title),
-            run: async () => { if (state.todayOpen) Today.close(); if (state.studyOpen) Study.close(); await openProblem(p.id); } }));
+            run: () => openProblem(p.id) }));
           if (input.value.trim().toLowerCase() !== q) return;
           this.items = cmds.concat(tops, probs); paint();
         } catch (e) { /* keep the commands */ }

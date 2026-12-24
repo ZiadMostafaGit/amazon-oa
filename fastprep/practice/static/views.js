@@ -1,0 +1,96 @@
+/* views.js — which page is showing, and how links and the Back button move
+ * between them.
+ *
+ * There are five pages (Today, Path, Problems, Study, Find) and the workspace
+ * ("solve"). Exactly one shows at a time. Every page opens through View.open(),
+ * so no page has to know which others exist or how to hide them.
+ *
+ * Loaded before app.js; borrows $, el, state, openProblem, pushUrl from there
+ * at call time. */
+'use strict';
+
+const View = {
+  PAGES: {
+    today:    { flag: 'todayOpen',  pane: '#todayView', btn: '#todayBtn' },
+    path:     { flag: 'pathOpen',   pane: '#pathView',  btn: '#pathBtn' },
+    problems: { flag: 'browseOpen', pane: null,         btn: '#menuBtn' },   // #drawer, see sync()
+    study:    { flag: 'studyOpen',  pane: '#study',     btn: '#studyBtn' },
+    find:     { flag: 'finderOpen', pane: '#finder',    btn: '#findBtn' },
+  },
+  lastKey: null,         // what the address bar shows; a new key is a new history entry
+
+  current() {
+    const hit = Object.entries(this.PAGES).find(([, p]) => state[p.flag]);
+    return hit ? hit[0] : 'solve';
+  },
+
+  key() {
+    const v = this.current();
+    if (v === 'solve') return 'solve:' + (state.current ? state.current.id : '');
+    return v === 'study' ? 'study:' + (state.topic || 'all') : v;
+  },
+
+  /* show one page (or 'solve', the workspace) and hide the rest */
+  open(name) {
+    Object.entries(this.PAGES).forEach(([k, p]) => { state[p.flag] = k === name; });
+    if (name !== 'study') state.topic = '';
+    state.drawerOpen = false;
+    this.sync();
+  },
+
+  /* close the page you are on: back to the problem, or home when there is none */
+  leave() {
+    if (!state.current) { Today.show(); return; }
+    this.open('solve');
+    pushUrl();
+    if (state.editor) state.editor.refresh();
+  },
+
+  sync() {
+    const now = this.current();
+    Object.entries(this.PAGES).forEach(([k, p]) => {
+      if (p.pane) $(p.pane).hidden = k !== now;
+      $(p.btn).setAttribute('aria-pressed', k === now ? 'true' : 'false');
+    });
+    $('#workspace').hidden = now !== 'solve';
+    document.body.classList.toggle('solving', now === 'solve');
+    /* one problem browser, two places: a full page, or a drawer over the editor */
+    const drawer = $('#drawer');
+    drawer.classList.toggle('page', now === 'problems');
+    drawer.hidden = now !== 'problems' && !state.drawerOpen;
+    $('#scrim').hidden = !state.drawerOpen;
+  },
+
+  /* Back and Forward: read the address and go there */
+  async route() {
+    const before = queryString();
+    clearFilters();
+    state.sort = 'priority'; state.dir = '';
+    const id = readUrl();
+    $('#q').value = state.q;
+    const v = state.wantTopic || state.wantTopicList ? 'study' : state.wantView || (id ? 'solve' : 'today');
+    this.lastKey = v === 'solve' ? 'solve:' + id : v === 'study' ? 'study:' + (state.wantTopic || 'all') : v;
+    if (state.wantTopic) Study.open(state.wantTopic);
+    else if (v === 'study') Study.openIndex();
+    else if (v === 'path') Path.show();
+    else if (v === 'problems') Browse.show();
+    else if (v === 'find') Finder.open();
+    else if (v === 'today') Today.show();
+    else if (state.current && state.current.id === id) this.leave();
+    else openProblem(id);
+    if (queryString() !== before) { renderSortControl(); renderFilters(); reload(); }
+  },
+};
+
+/* A problem is always a real link: a plain click opens it here, and middle
+   click, Ctrl/Cmd-click or "open in new tab" do what they do everywhere. */
+function problemLink(id, cls, text) {
+  const a = el('a', 'row-link' + (cls ? ' ' + cls : ''), text);
+  a.href = '?id=' + encodeURIComponent(id);
+  a.onclick = (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+    e.preventDefault();
+    openProblem(id);
+  };
+  return a;
+}

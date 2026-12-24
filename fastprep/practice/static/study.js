@@ -17,9 +17,9 @@ const Study = {
 
   /* ------------------------------------------------------------- opening */
   async openIndex() {
-    show(true);
-    state.studyOpen = true;
+    View.open('study');
     state.topic = '';
+    pushUrl();
     await this.load();
     this.paintList();
     $('#topic').innerHTML = '';
@@ -29,9 +29,9 @@ const Study = {
 
   async open(slug) {
     if (slug.startsWith('subject:')) return this.openSubject(slug.slice(8));
-    show(true);
-    state.studyOpen = true;
+    View.open('study');
     state.topic = slug;
+    pushUrl();
     await this.load();
     this.unfoldFor(slug);
     this.paintList();
@@ -59,9 +59,9 @@ const Study = {
   /* a subject is everything about one thing - Graphs is BFS, DFS, topological
    * sort and the rest - shown as the path through its chapters */
   async openSubject(slug) {
-    show(true);
-    state.studyOpen = true;
+    View.open('study');
     state.topic = 'subject:' + slug;
+    pushUrl();
     await this.load();
     this.folded.delete(slug); this.rememberFolds();
     this.paintList();
@@ -86,12 +86,7 @@ const Study = {
     pushUrl();
   },
 
-  close() {
-    show(false);
-    state.studyOpen = false;
-    state.topic = '';
-    pushUrl();
-  },
+  close() { View.leave(); },
 
   async load() {
     const boot = window.__BOOT__;
@@ -333,7 +328,7 @@ const Study = {
       ' · ' + done + ' solved'));
     const list = el('div', 'qlist');
     d.queue.forEach(q => {
-      const row = el('a', 'qrow' + (q.status ? ' ' + q.status : ''));
+      const row = problemLink(q.id, 'qrow' + (q.status ? ' ' + q.status : ''));
       row.append(el('span', 'qmark', q.status === 'solved' ? '✓' : q.status ? '·' : ''));
       row.append(el('span', 'qtitle', q.title));
       const tags = el('span', 'qtags');
@@ -342,8 +337,6 @@ const Study = {
       if (q.chapters > 1) tags.append(el('span', 'tag plain', q.chapters + ' chapters'));
       if (q.hasSolution) tags.append(el('span', 'tag count', 'solution'));
       row.append(tags);
-      row.href = problemHref(q.id); row.target='_blank'; row.rel='noopener';
-      row.onclick = (e) => { if (e.altKey) { e.preventDefault(); Study.close(); openProblem(q.id); } };
       list.append(row);
     });
     box.append(list);
@@ -460,7 +453,7 @@ const Study = {
     const tried = ((d.study || {}).extra || {}).tried;
     const box = el('section', 'tryfirst' + (gated ? ' hot' : ''));
     const line = el('div', 'tf-head');
-    line.append(el('span', 'tn-badge', gated ? 'before you read' : 'you tried first'));
+    line.append(el('span', 'tn-badge', gated ? 'Before you read' : 'you tried first'));
     box.append(line);
     const row = el('button', 'qrow');
     row.append(el('span', 'qmark', t.status === 'solved' ? '✓' : t.status ? '·' : ''));
@@ -493,7 +486,6 @@ const Study = {
       this.markTried({ pid: t.id, at: new Date().toISOString() }, true);
     }
     if (window.Timer) Timer.start(15 * 60000);
-    Study.close();
     openProblem(t.id);
   },
 
@@ -560,9 +552,7 @@ const Study = {
         verdict.textContent = ok ? '✓ right' : ('✗ it is ' + (x.isTopic ? '' : 'not ') + d.title);
         verdict.className = 'drill-verdict ' + (ok ? 'good' : 'bad');
         c.classList.add(ok ? 'right' : 'wrong');
-        const open = el('a', 'btn ghost', 'open it');
-        open.href = problemHref(x.id); open.target='_blank'; open.rel='noopener';
-        open.onclick = (e) => { if (e.altKey) { e.preventDefault(); Study.close(); openProblem(x.id); } };
+        const open = problemLink(x.id, 'btn ghost', 'Open it');
         btns.append(open);
         if (Object.keys(answers).length === d.drill.length) finish();
       };
@@ -603,7 +593,7 @@ const Study = {
       ' · ' + done + ' solved'));
     const list = el('div', 'qlist');
     d.queue.forEach(q => {
-      const row = el('a', 'qrow' + (q.status ? ' ' + q.status : ''));
+      const row = problemLink(q.id, 'qrow' + (q.status ? ' ' + q.status : ''));
       row.append(el('span', 'qmark', q.status === 'solved' ? '✓' : q.status ? '·' : ''));
       row.append(el('span', 'qtitle', q.title));
       const tags = el('span', 'qtags');
@@ -611,8 +601,6 @@ const Study = {
       if (q.company) tags.append(el('span', 'tag company', q.company));
       if (q.hasSolution) tags.append(el('span', 'tag count', 'solution'));
       row.append(tags);
-      row.href = problemHref(q.id); row.target='_blank'; row.rel='noopener';
-      row.onclick = (e) => { if (e.altKey) { e.preventDefault(); Study.close(); openProblem(q.id); } };
       list.append(row);
     });
     box.append(list);
@@ -737,10 +725,11 @@ const Study = {
 
     /* [[p:id]] links open the problem in the editor */
     root.querySelectorAll('a.plink').forEach(a => {
-      a.addEventListener('click', async (e) => {
+      a.addEventListener('click', (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey) return;
         e.preventDefault();
         const id = (a.getAttribute('href') || '').replace(/^\?id=/, '');
-        if (id) { Study.close(); await openProblem(id); }
+        if (id) openProblem(id);
       });
     });
 
@@ -763,19 +752,6 @@ const Study = {
 };
 
 /* -------------------------------------------------------------- helpers */
-function show(on) {
-  if (on && state.finderOpen) Finder.close();
-  if (on && state.pathOpen) Path.close();
-  if (on && state.todayOpen) Today.close();
-  $('#study').hidden = !on;
-  const hasProblem = !!state.current;
-  $('#workspace').hidden = on ? true : !hasProblem;
-  const bv = $('#browseView'); if (bv) bv.hidden = on ? true : hasProblem;
-  $('#studyBtn').setAttribute('aria-pressed', on ? 'true' : 'false');
-  document.body.classList.toggle('studying', on);
-  document.body.classList.toggle('problem-open', !on && hasProblem);
-}
-
 function nProblems(n) {
   return n + (n === 1 ? ' problem' : ' problems');
 }
@@ -853,8 +829,7 @@ function reviewList(due, title) {
   const list = el('div', 'qlist');
   due.forEach(r => {
     const row = el('div', 'qrow review-row');
-    const open = el('button', 'qtitle', r.title);
-    open.onclick = async () => { Study.close(); await openProblem(r.id); };
+    const open = problemLink(r.id, 'qtitle', r.title);
     const tags = el('span', 'qtags');
     if (r.difficulty) tags.append(el('span', 'tag ' + r.difficulty, r.difficulty));
     if (r.subject) tags.append(el('span', 'tag plain', r.subject));
@@ -906,7 +881,7 @@ function welcome(index) {
       const r = await api('api/mixed');
       if (!r.problem) { mhint.textContent = 'No mixed drill yet: ' + r.reason + '.'; mbtn.disabled = false; return; }
       if (window.Timer) Timer.start(30 * 60000);
-      Study.close(); await openProblem(r.problem.id);
+      await openProblem(r.problem.id);
     } catch (e) { mhint.textContent = e.message; mbtn.disabled = false; }
   };
   mixed.append(mbtn, mhint);

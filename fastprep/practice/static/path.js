@@ -13,32 +13,13 @@ const Path = {
   loaded: false,
 
   async show() {
-    if (state.studyOpen) Study.close();
-    if (state.finderOpen) Finder.close();
-    if (state.todayOpen) Today.close();
-    state.pathOpen = true;
-    $('#pathView').hidden = false;
-    $('#workspace').hidden = true;
-    const bv=$('#browseView'); if(bv) bv.hidden=true;
-    $('#pathBtn').setAttribute('aria-pressed', 'true');
-    document.body.classList.add('pathing');
-    if (typeof closeDrawer === 'function') closeDrawer();
+    View.open('path');
     pushUrl();
     await this.load();
     this.paint();
   },
 
-  close() {
-    state.pathOpen = false;
-    $('#pathView').hidden = true;
-    const showWs = !!state.current;
-    $('#workspace').hidden = state.studyOpen || state.finderOpen || !showWs;
-    const bv=$('#browseView'); if(bv) bv.hidden = showWs || state.studyOpen || state.finderOpen || state.todayOpen;
-    document.body.classList.toggle('problem-open', showWs && !state.studyOpen && !state.finderOpen && !state.todayOpen);
-    $('#pathBtn').setAttribute('aria-pressed', 'false');
-    document.body.classList.remove('pathing');
-    pushUrl();
-  },
+  close() { View.leave(); },
 
   toggle() { state.pathOpen ? this.close() : this.show(); },
 
@@ -60,11 +41,6 @@ const Path = {
     try { localStorage.setItem('fp:path:open', JSON.stringify([...this.open])); } catch (e) { /* private mode */ }
   },
 
-  async go(id) {
-    this.close();
-    await openProblem(id);
-  },
-
   paint() {
     if (this.map) return this.paintTree();
     const d = this.data;
@@ -75,7 +51,6 @@ const Path = {
 
     /* ---- the one thing to do next ---- */
     const head = el('header', 'path-hero');
-    head.append(el('div', 'eyebrow', 'Your DSA path'));
     head.append(el('h1', null, 'Learn a pattern, then meet it the way companies ask it.'));
     const pct = d.planTotal ? Math.round(100 * d.planSolved / d.planTotal) : 0;
     const next = el('div', 'path-next');
@@ -83,8 +58,7 @@ const Path = {
       const left = el('div', 'pn-left');
       left.append(el('div', 'pn-label', 'Next up · Stage ' + d.next.number + ' · ' + d.next.stageTitle));
       left.append(el('div', 'pn-title', cleanTitle(d.next.title)));
-      const go = el('button', 'btn primary big', 'Continue  →');
-      go.onclick = () => this.go(d.next.id);
+      const go = problemLink(d.next.id, 'btn primary big', 'Solve it');
       next.append(left, go);
     } else {
       next.append(el('div', 'pn-title', 'Every plan problem is solved. The "more practice" lists are next.'));
@@ -97,7 +71,7 @@ const Path = {
     head.append(meter);
     if (Study.reviews && (Study.reviews.due || []).length) {
       const rv = el('button', 'linkbtn due', (Study.reviews.due.length) + ' re-solves due today →');
-      rv.onclick = () => { this.close(); Study.openIndex(); };
+      rv.onclick = () => { Study.openIndex(); };
       head.append(rv);
     }
     page.append(head);
@@ -169,15 +143,13 @@ const Path = {
     const byId = Object.fromEntries(m.nodes.map(n => [n.id, n]));
 
     const head = el('header', 'path-hero');
-    head.append(el('div', 'eyebrow', 'Your DSA roadmap'));
     head.append(el('h1', null, 'Learn a pattern, then meet it the way companies ask it.'));
     const next = el('div', 'path-next');
     if (m.next) {
       const left = el('div', 'pn-left');
       left.append(el('div', 'pn-label', 'Next up · ' + m.next.order + '. ' + m.next.nodeTitle + (m.next.teaches ? ' · teaches ' + m.next.teaches : '')));
       left.append(el('div', 'pn-title', cleanTitle(m.next.title)));
-      const go = el('button', 'btn primary big', 'Continue  →');
-      go.onclick = () => this.go(m.next.id);
+      const go = problemLink(m.next.id, 'btn primary big', 'Solve it');
       next.append(left, go);
     } else {
       next.append(el('div', 'pn-title', 'Every topic is done. Re-solves and the practice sets are what is left.'));
@@ -190,7 +162,7 @@ const Path = {
     head.append(meter);
     if (Study.reviews && (Study.reviews.due || []).length) {
       const rv = el('button', 'linkbtn due', Study.reviews.due.length + ' re-solves due today →');
-      rv.onclick = () => { this.close(); Study.openIndex(); };
+      rv.onclick = () => { Study.openIndex(); };
       head.append(rv);
     }
     page.append(head);
@@ -305,7 +277,7 @@ const Path = {
     n.chapters.forEach((c, i) => {
       const b = el('button', 'chip' + (i === 0 ? ' main' : '') + (c.hasArticle ? '' : ' empty'), c.title);
       b.title = c.hasArticle ? 'Open the chapter' : 'No chapter written yet: the problems still teach it';
-      b.onclick = () => { this.close(); Study.open(c.slug); };
+      b.onclick = () => { Study.open(c.slug); };
       chips.append(b);
     });
     learn.append(chips);
@@ -356,7 +328,7 @@ const Path = {
 
   ladderRow(p, showTech) {
     const li = el('li', 'prow lrow' + (p.status ? ' s-' + p.status : ''));
-    const b = el('button');
+    const b = problemLink(p.id);
     b.append(el('span', 'dot', ''));
     const mid = el('span', 'lmid');
     mid.append(el('span', 'pt', cleanTitle(p.title)));
@@ -365,9 +337,8 @@ const Path = {
     const meta = el('span', 'pm');
     if (p.level === 'stretch') meta.append(el('span', 'kind stretch', 'stretch'));
     meta.append(el('span', 'diff ' + p.difficulty, p.difficulty));
-    if (p.company) meta.append(el('span', 'co', p.company));
+    if (p.company) meta.append(companyLabel(p.company));
     b.append(meta);
-    b.onclick = () => this.go(p.id);
     li.append(b);
     return li;
   },
@@ -401,7 +372,7 @@ const Path = {
       read.append(el('span', 'step', '1'), el('span', 'lab', 'Read first'));
       st.chapters.slice(0, 3).forEach((c) => {
         const b = el('button', 'chip', c.title);
-        b.onclick = () => { this.close(); Study.open(c.slug); };
+        b.onclick = () => { Study.open(c.slug); };
         read.append(b);
       });
       body.append(read);
@@ -426,15 +397,14 @@ const Path = {
 
   row(p, kind) {
     const li = el('li', 'prow' + (p.status ? ' s-' + p.status : ''));
-    const b = el('button');
+    const b = problemLink(p.id);
     b.append(el('span', 'dot', ''), el('span', 'pt', cleanTitle(p.title)));
     const meta = el('span', 'pm');
     if (kind) meta.append(el('span', 'kind ' + kind.toLowerCase(), kind));
     meta.append(el('span', 'diff ' + p.difficulty, p.difficulty));
-    if (p.company) meta.append(el('span', 'co', p.company));
+    if (p.company) meta.append(companyLabel(p.company));
     b.append(meta);
     b.title = p.status ? 'Status: ' + p.status : 'Not started';
-    b.onclick = () => this.go(p.id);
     li.append(b);
     return li;
   },
