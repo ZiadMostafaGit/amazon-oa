@@ -8,7 +8,7 @@
  *
  * Sizing is the point: the code column is as wide as your longest line needs
  * (within limits), fonts shrink only as far as stays readable on a phone, and
- * whatever still does not fit is cut with a clear "… more" rather than shrunk
+ * whatever still does not fit is cut with a plain word about it rather than shrunk
  * into a blur.
  *
  * Loaded before app.js; borrows $, el, state, url, cleanTitle, openModal and
@@ -18,67 +18,58 @@
 const Share = {
   theme: null,
 
-  THEMES: {
-    dark: { bg: '#0d1117', panel: '#161b22', line: '#30363d', ink: '#e6edf3', dim: '#8b949e',
-            accent: '#58a6ff', good: '#3fb950', codeBg: '#0d1117', inlineBg: '#262c36',
-            diff: { easy: '#3fb950', medium: '#d29922', hard: '#f85149' },
-            tok: { keyword: '#ff7b72', string: '#a5d6ff', 'string-2': '#a5d6ff', number: '#79c0ff',
-                   atom: '#79c0ff', comment: '#8b949e', def: '#d2a8ff', type: '#ffa657',
-                   'variable-3': '#ffa657', builtin: '#d2a8ff', meta: '#ff7b72', operator: '#e6edf3',
-                   property: '#e6edf3', 'variable-2': '#ffa657' } },
-    light: { bg: '#ffffff', panel: '#f6f8fa', line: '#d0d7de', ink: '#1f2328', dim: '#59636e',
-             accent: '#0969da', good: '#1a7f37', codeBg: '#ffffff', inlineBg: '#eaeef2',
-             diff: { easy: '#1a7f37', medium: '#9a6700', hard: '#cf222e' },
-             tok: { keyword: '#0000ff', string: '#a31515', 'string-2': '#a31515', number: '#098658',
-                    atom: '#098658', comment: '#008000', def: '#795e26', type: '#267f99',
-                    'variable-3': '#267f99', builtin: '#795e26', meta: '#af00db', operator: '#1f2328',
-                    property: '#001080', 'variable-2': '#001080' } },
+  /* the site's own colours, for either time of day: the page is asked for them, so
+     there is one place where a colour is decided (skin.css) */
+  colours(name) {
+    const root = document.documentElement, was = root.classList.contains('is-light');
+    root.classList.toggle('is-light', name === 'light');
+    const css = getComputedStyle(root), v = (n) => css.getPropertyValue('--' + n).trim();
+    const T = { bg: v('board'), ground: v('ground'), cast: v('cast'), edge: v('edge'), onGround: v('on-ground'), panel: v('raised'), line: v('ink'), ink: v('ink-strong'), dim: v('ink-dim'),
+      off: v('line'), solved: v('solved'), inlineBg: v('raised-2'), press: v('press'), onPress: v('on-press') };
+    const kw = v('code-kw'), str = v('code-str'), num = v('code-num'), com = v('code-com'), def = v('code-def');
+    T.tok = { keyword: kw, meta: kw, string: str, 'string-2': str, number: num, atom: num, comment: com, def: def, builtin: def, type: def, 'variable-3': def };
+    root.classList.toggle('is-light', was);
+    return T;
   },
 
-  SANS: 'Inter, system-ui, sans-serif',
+  SANS: '"Hanken Grotesk", system-ui, sans-serif',
   MONO: '"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace',
 
   /* ---------------------------------------------------------------- open */
   async open() {
     const d = state.current;
     if (!d || !state.editor) return;
-    if (!this.theme) {
-      const t = document.documentElement.dataset.theme;
-      this.theme = t === 'light' ? 'light'
-        : t === 'dark' ? 'dark'
-        : (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-    }
+    if (!this.theme) this.theme = document.documentElement.classList.contains('is-light') ? 'light' : 'dark';
     const card = el('div', 'modal-card share');
-    card.append(el('h2', null, 'Share what you solved'));
-    const status = el('p', 'hint', 'Drawing…');
-    card.append(status);
-    const img = el('img', 'share-img'); img.alt = 'preview of the share image';
-    card.append(img);
+    const top = el('div', 'card-head'), close = el('button', 'btn', 'Close');
+    const status = el('p', 'hint', 'Drawing it'); status.setAttribute('role', 'status');
+    top.append(el('h2', null, 'Share what you solved'), close);
+    const img = el('img', 'share-img'); img.alt = 'The image you would share';
+    card.append(top, status, img);
     const bar = el('div', 'rowbtns');
     const dl = el('button', 'btn primary', 'Download PNG');
     const cp = el('button', 'btn', 'Copy image');
-    const sh = el('button', 'btn', 'Share…');
+    const sh = el('button', 'btn', 'Send it');
     const th = el('button', 'btn ghost', '');
     const src = el('button', 'btn ghost', '');
-    const close = el('button', 'btn ghost', 'Close');
     bar.append(dl, cp);
     if (navigator.canShare) bar.append(sh);
-    bar.append(th, src, close);
+    bar.append(th, src);
     card.append(bar);
     openModal(card);
 
     let blob = null, useShots = (d.images || []).length > 0;
     const draw = async () => {
-      th.textContent = this.theme === 'dark' ? 'Light version' : 'Dark version';
+      th.textContent = this.theme === 'dark' ? 'Make it day' : 'Make it night';
       src.hidden = !(d.images || []).length;
       src.textContent = useShots ? 'Use the text instead' : 'Use the screenshot';
-      status.textContent = 'Drawing…';
+      status.textContent = 'Drawing it';
       try {
         const canvas = await this.render(d, this.theme, useShots);
         blob = await new Promise(r => canvas.toBlob(r, 'image/png'));
         if (img.src) URL.revokeObjectURL(img.src);
         img.src = URL.createObjectURL(blob);
-        status.textContent = canvas.width + ' × ' + canvas.height + ' px';
+        status.textContent = 'A picture of ' + canvas.width + ' by ' + canvas.height + ' points.';
       } catch (e) {
         status.textContent = 'Could not draw the image: ' + e.message;
       }
@@ -94,13 +85,13 @@ const Share = {
       try {
         await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
         cp.textContent = 'Copied'; setTimeout(() => { cp.textContent = 'Copy image'; }, 1500);
-      } catch (e) { cp.textContent = 'Copy not allowed here: use Download'; }
+      } catch (e) { cp.textContent = 'Copying is not allowed here'; }
     };
     sh.onclick = async () => {
       const file = new File([blob], name(), { type: 'image/png' });
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
         try { await navigator.share({ files: [file], title: cleanTitle(d.title) }); } catch (e) { /* cancelled */ }
-      } else { sh.textContent = 'Not supported here: use Download'; }
+      } else { sh.textContent = 'Sending does not work here'; }
     };
     th.onclick = () => { this.theme = this.theme === 'dark' ? 'light' : 'dark'; draw(); };
     src.onclick = () => { useShots = !useShots; draw(); };
@@ -110,13 +101,13 @@ const Share = {
 
   /* ----------------------------------------------------------- the drawing */
   async render(d, themeName, useShots) {
-    const T = this.THEMES[themeName];
+    const T = this.colours(themeName);
     try {
-      await Promise.all([document.fonts.load('600 40px Inter'), document.fonts.load('400 20px Inter'),
+      await Promise.all([document.fonts.load('700 40px "Hanken Grotesk"'), document.fonts.load('400 20px "Hanken Grotesk"'),
                          document.fonts.load('400 20px "JetBrains Mono"')]);
     } catch (e) { /* fall back to system fonts */ }
 
-    const W = 2000, PAD = 56, GAP = 40, CAP = 2600;     // content height cap
+    const W = 2000, PAD = 98, GAP = 44, CAP = 2600;     // content height cap
     const probe = document.createElement('canvas').getContext('2d');
 
     /* 1. the code: tokens with colours, from the live editor */
@@ -150,44 +141,50 @@ const Share = {
     const codeH = Math.min(codeAvail, m.rows * m.lh + 56);
 
     /* 4. the canvas */
-    const HEAD = 176, FOOT = 64;
+    const HEAD = 250, FOOT = 126;
     const bodyH = Math.max(left.h, codeH);
     const H = HEAD + bodyH + FOOT;
     const c = document.createElement('canvas');
     c.width = W; c.height = H;
     const g = c.getContext('2d');
-    g.fillStyle = T.bg; g.fillRect(0, 0, W, H);
+    // the ground, and one board lying on it
+    g.fillStyle = T.ground; g.fillRect(0, 0, W, H);
+    this.round(g, 62, 74, W - 100, H - 134, 8, T.cast, true);
+    this.round(g, 44, 50, W - 100, H - 116, 8, T.edge, true);
+    this.round(g, 44, 44, W - 100, H - 116, 8, T.bg, true);
 
     // header
-    g.fillStyle = T.ink; g.font = '700 40px ' + this.SANS; g.textBaseline = 'alphabetic';
-    const title = this.ellipsize(g, cleanTitle(d.title || d.id), W - 2 * PAD - 420);
-    g.fillText(title, PAD, PAD + 34);
-    g.font = '500 22px ' + this.SANS;
-    let x = PAD; const y2 = PAD + 74;
-    const diff = (d.difficulty || '').toLowerCase();
-    if (diff) { g.fillStyle = T.diff[diff] || T.dim; g.fillText(diff, x, y2); x += g.measureText(diff).width + 14; }
+    g.fillStyle = T.ink; g.font = '700 58px ' + this.SANS; g.textBaseline = 'alphabetic';
+    if ('letterSpacing' in g) g.letterSpacing = '-2.4px';
+    g.fillText(this.ellipsize(g, cleanTitle(d.title || d.id), W - 2 * PAD - 480), PAD, PAD + 42);
+    if ('letterSpacing' in g) g.letterSpacing = '0px';
+    g.font = '500 24px ' + this.SANS;
+    let x = PAD; const y2 = PAD + 88;
+    const diff = (d.difficulty || '').toLowerCase(), steps = { easy: 1, medium: 2, hard: 3 }[diff];
+    if (steps) {                                       // difficulty as a height, as on the site
+      for (let i = 0; i < 3; i++) { g.fillStyle = i < steps ? T.ink : T.off; const h = [7, 12, 18][i]; g.fillRect(x + i * 9, y2 - h, 7, h); }
+      g.fillStyle = T.ink; g.fillText(pretty(diff), x + 36, y2); x += 36 + g.measureText(pretty(diff)).width + 34;
+    }
     g.fillStyle = T.dim;
-    const meta = [d.company, (d.problemTypes || [])[0]].filter(Boolean).join(' · ');
-    if (meta) { g.fillText((diff ? '·  ' : '') + meta, x, y2); }
-    // verdict badge on the right
+    const meta = [d.company, (d.problemTypes || [])[0]].filter(Boolean).join(', ');
+    if (meta) g.fillText(meta, x, y2);
+    // the verdict, on a plate at the right: coral when it is solved
     const lang = (d.languages.find(l => l.id === state.lang) || {}).label || state.lang;
     const sub = ((d.progress || {}).submissions || {})[state.lang];
     const solved = (d.progress || {}).status === 'solved';
-    const badge = (solved ? '✓ Solved' : 'My solution') + ' · ' + lang +
-                  (sub && sub.total ? ' · ' + sub.passed + '/' + sub.total + ' tests' : '');
-    g.font = '600 22px ' + this.SANS;
-    const bw = g.measureText(badge).width + 36;
-    this.round(g, W - PAD - bw, PAD + 6, bw, 46, 23, solved ? T.good : T.accent, true);
-    g.fillStyle = '#ffffff'; g.fillText(badge, W - PAD - bw + 18, PAD + 37);
-    g.fillStyle = T.line; g.fillRect(PAD, HEAD - 26, W - 2 * PAD, 2);
+    const badge = (solved ? 'Solved in ' : 'My solution in ') + lang + (sub && sub.total ? ', ' + sub.passed + ' of ' + sub.total + ' tests' : '');
+    g.font = '680 23px ' + this.SANS;
+    const bw = g.measureText(badge).width + 40;
+    this.round(g, W - PAD - bw, PAD + 2, bw, 52, 5, solved ? T.solved : T.press, true);
+    g.fillStyle = solved ? (themeName === 'light' ? T.ink : T.ground) : T.onPress; g.fillText(badge, W - PAD - bw + 20, PAD + 36);
+    g.fillStyle = T.line; g.fillRect(PAD, HEAD - 36, W - 2 * PAD, 3);
 
     // left: problem
     left.draw(g, PAD, HEAD, T);
 
     // right: code panel
     const cx = PAD + leftW + GAP, cy = HEAD;
-    this.round(g, cx, cy, codeW, codeH, 14, T.panel, true);
-    this.round(g, cx, cy, codeW, codeH, 14, T.line, false);
+    this.round(g, cx, cy, codeW, codeH, 5, T.panel, true);
     g.save();
     g.beginPath(); g.rect(cx, cy, codeW, codeH); g.clip();
     g.font = f + 'px ' + this.MONO; g.textBaseline = 'alphabetic';
@@ -212,13 +209,13 @@ const Share = {
       if (row >= maxRows && li < code.length - 1) { cut = true; break; }
     }
     g.restore();
-    if (cut) this.fade(g, cx + 1, cy + codeH - 70, codeW - 2, 69, T.panel, '… more code', T);
+    if (cut) this.fade(g, cx + 1, cy + codeH - 70, codeW - 2, 69, T.panel, 'There is more code', T);
 
     // footer
-    g.font = '500 18px ' + this.SANS; g.fillStyle = T.dim;
-    g.fillText('FastPrep practice', PAD, H - 26);
-    const when = new Date().toISOString().slice(0, 10);
-    g.fillText(when, W - PAD - g.measureText(when).width, H - 26);
+    g.font = '680 22px ' + this.SANS; g.fillStyle = T.onGround;
+    g.fillText('FastPrep', 44, H - 22);
+    const when = shortDate(new Date().toISOString());
+    g.fillText(when, W - 62 - g.measureText(when).width, H - 22);
     return c;
   },
 
@@ -275,7 +272,7 @@ const Share = {
         });
         g.restore();
         if (cut || dropped) this.fade(g, x, y + h - 70, w, 70, T.bg,
-          dropped ? '… ' + dropped + ' more screenshot' + (dropped > 1 ? 's' : '') + ' in the source' : '… continues in the source', T);
+          dropped ? dropped + ' more screenshot' + (dropped > 1 ? 's' : '') + ' in the source' : 'It goes on in the source', T);
       },
     };
   },
@@ -331,7 +328,7 @@ const Share = {
         g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip();
         laid.ops.forEach(op => op(g, x, y, T2));
         g.restore();
-        if (laid.h > cap) this.fade(g, x, y + h - 70, w, 70, T2.bg, '… the full statement is longer', T2);
+        if (laid.h > cap) this.fade(g, x, y + h - 70, w, 70, T2.bg, 'The full statement is longer', T2);
       },
     };
   },

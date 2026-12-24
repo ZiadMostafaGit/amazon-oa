@@ -2,269 +2,292 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e2a5b5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#23122b" media="(prefers-color-scheme: dark)">
 <title>FastPrep practice</title>
 <link rel="stylesheet" href="vendor/codemirror/codemirror.min.css">
-<link rel="stylesheet" href="vendor/codemirror/theme/material-darker.min.css">
 <link rel="stylesheet" href="vendor/codemirror/addon/hint/show-hint.min.css">
 <link rel="stylesheet" href="vendor/codemirror/addon/dialog/dialog.min.css">
 <link rel="stylesheet" href="vendor/codemirror/addon/lint/lint.min.css">
+<link rel="stylesheet" href="vendor/codemirror/addon/fold/foldgutter.css">
 <link rel="stylesheet" href="vendor/fonts/jetbrains-mono.css">
 <link rel="stylesheet" href="vendor/fonts/text.css">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="shell.css">
 <link rel="stylesheet" href="motion.css">
+<link rel="stylesheet" href="skin.css">
+<link rel="stylesheet" href="city.css">
+<link rel="stylesheet" href="solve.css">
+<link rel="stylesheet" href="pages.css">
 <script>try{var t=localStorage.getItem('fp:theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;window.fpPaintLight=function(){var r=document.documentElement,d=r.dataset.theme;r.classList.toggle('is-light',d==='light'||(!d&&matchMedia('(prefers-color-scheme: light)').matches))};fpPaintLight();matchMedia('(prefers-color-scheme: light)').addEventListener('change',fpPaintLight);if(localStorage.getItem('fp:focus')==='1')document.documentElement.classList.add('focus')}catch(e){}</script>
 </head>
 <body>
 
-<!-- ============ top bar: where you can go, then what you can do here ============ -->
+<!-- ============ top: where you can go, then what you can do here ============ -->
 <header id="top">
-  <a id="homeBtn" class="brand" href="?view=today" title="Today">FastPrep</a>
+  <a id="homeBtn" class="brand" href="?view=today">FastPrep</a>
+  <button id="backBtn" class="iconbtn" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span id="backTo">City</span>
+  </button>
 
   <nav id="nav" aria-label="Pages">
-    <button id="todayBtn" class="navbtn" title="What to solve, read and re-solve now  (h)" aria-pressed="false">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>
-      <span>Today</span>
+    <i id="navMark" aria-hidden="true"></i>
+    <button id="todayBtn" class="navbtn" title="The city, and what to solve next  (h)" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9l6-3v14M10 20V3l9 4v13M2 20h20M14 9.5v.01M14 13.5v.01"/></svg>
+      <span>City</span>
     </button>
-    <button id="pathBtn" class="navbtn" title="Your DSA path: topics and problems in order  (p)" aria-pressed="false">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c4 0 3-7 7-7s3-7 7-7"/><circle cx="5" cy="19" r="1.6"/><circle cx="19" cy="5" r="1.6"/></svg>
-      <span>Path</span>
+    <button id="pathBtn" class="navbtn" title="Back to the whole city  (h)" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9l6-3v14M10 20V3l9 4v13M2 20h20M14 9.5v.01M14 13.5v.01"/></svg>
+      <span>City</span>
     </button>
     <button id="menuBtn" class="navbtn" title="Every reported problem, with filters  (b)" aria-pressed="false">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v4H3zM3 12h18M3 16h18M3 20h12"/></svg>
       <span>Problems</span>
     </button>
-    <button id="studyBtn" class="navbtn" title="Study space: 150 chapters  (s)" aria-pressed="false">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-7a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h7z"/></svg>
+    <button id="studyBtn" class="navbtn" title="150 chapters, by subject  (s)" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H3zM21 5h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"/></svg>
       <span>Study</span>
     </button>
-    <button id="findBtn" class="navbtn" title="Find a problem by pasting its text  (f)" aria-pressed="false">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5M8 4h6v3H8zM18 11V6a2 2 0 0 0-2-2h-2"/><circle cx="16" cy="16" r="3"/><path d="M18.5 18.5 21 21"/></svg>
+    <button id="findBtn" class="navbtn" title="Paste a statement, get the problem it is  (f)" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 21H5V3h10l4 4v4M9 9h4M9 13h2"/><circle cx="16.5" cy="16.5" r="3"/><path d="M19 19l2.5 2.5"/></svg>
       <span>Find</span>
     </button>
-    <i id="navMark" aria-hidden="true"></i>
   </nav>
 
+  <!-- while solving: where this problem stands, and the ones beside it -->
+  <button id="place" class="place" hidden></button>
+  <nav class="stepper" aria-label="Problems beside this one">
+    <button id="prevBtn" class="iconbtn" title="Previous problem  (k)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>Previous</span>
+    </button>
+    <button id="nextBtn" class="iconbtn" title="Next problem  (j)">
+      <span>Next</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
+    <span id="position" class="position"></span>
+  </nav>
   <div id="crumb" class="crumb"></div>
 
   <div class="spacer"></div>
 
-  <nav class="stepper">
-    <button id="prevBtn" class="iconbtn" title="Previous problem  (k)">
-      <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
-    </button>
-    <span id="position" class="position"></span>
-    <button id="nextBtn" class="iconbtn" title="Next problem  (j)">
-      <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
-    </button>
-  </nav>
+  <span id="savestate" class="savestate saved" role="status" hidden title="Your code, notes and cases are stored on the server">Saved</span>
+  <span id="env" class="env" title="Where your code runs"></span>
 
-  <button id="searchBtn" class="iconbtn" title="Jump to a problem, a topic or a page  (Ctrl+K)">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+  <button id="searchBtn" class="iconbtn" title="Go to a problem, a topic, a chapter or an action  (Ctrl+K)">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20.5 20.5l-5-5"/></svg>
     <span>Search</span><kbd>Ctrl K</kbd>
   </button>
 
   <!-- challenge timer: the face counts down, the panel sets it -->
   <div id="timerWrap" class="timerwrap">
-    <button id="timerBtn" class="iconbtn timerbtn" aria-expanded="false"
-            title="Challenge timer — pick a length and race it  (press t)">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M9 2.5h6"/></svg>
+    <button id="timerBtn" class="iconbtn timerbtn" aria-expanded="false" title="Give yourself a time limit  (t)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M9 2.5h6"/></svg>
       <span id="timerFace">Timer</span>
     </button>
 
-    <div id="timerPanel" class="timerpanel" hidden role="dialog" aria-label="Challenge timer">
-      <div class="tp-head">
-        <b>Challenge timer</b>
-        <span class="hint">Real assessments are timed. Pick a length, race it, and get
-          told — out loud — the moment it is over.</span>
-      </div>
-
-      <div id="timerPresets" class="tp-presets chips"></div>
-
-      <div class="tp-custom">
-        <input id="timerCustom" type="text" placeholder="45   ·   12:30   ·   1:30:00"
-               autocomplete="off" spellcheck="false" aria-label="Timer length">
-        <button id="timerSet" class="btn">Start</button>
-      </div>
-      <div id="timerErr" class="tp-err" hidden></div>
-
+    <div id="timerPanel" class="timerpanel" hidden role="dialog" aria-label="Timer">
       <div class="tp-readout">
-        <span id="timerBig" class="tp-big">--:--</span>
+        <span id="timerBig" class="tp-big">Timer</span>
         <span id="timerOf" class="hint"></span>
       </div>
-
+      <div id="timerPresets" class="tp-presets" role="group" aria-label="Start a timer of"></div>
+      <div class="tp-custom">
+        <input id="timerCustom" type="text" inputmode="text" placeholder="Minutes, or 1:30:00"
+               autocomplete="off" spellcheck="false" aria-label="Another length: minutes, or 1:30:00">
+        <button id="timerSet" class="btn">Start this</button>
+      </div>
+      <div id="timerErr" class="tp-err" role="alert" hidden></div>
       <div class="tp-controls">
         <button id="timerToggle" class="btn primary">Start</button>
-        <button id="timerPlus" class="btn">+5 min</button>
+        <button id="timerPlus" class="btn">Add 5 min</button>
         <button id="timerReset" class="btn ghost">Reset</button>
       </div>
-
       <div class="tp-opts">
-        <label class="opt"><input id="timerSound" type="checkbox"><span>Sound an alarm when time is up</span></label>
-        <label class="opt"><input id="timerNotify" type="checkbox"><span>Desktop notification as well</span></label>
-        <label class="opt"><input id="timerAuto" type="checkbox"><span>Start a fresh clock whenever I open a problem</span></label>
+        <label class="opt"><input id="timerSound" type="checkbox"><span>Ring when time is up</span></label>
+        <label class="opt"><input id="timerNotify" type="checkbox"><span>Send a desktop notification too</span></label>
+        <label class="opt"><input id="timerAuto" type="checkbox"><span>Start a new one each time I open a problem</span></label>
       </div>
     </div>
   </div>
 
-  <button id="focusBtn" class="iconbtn" title="Focus mode: hide everything but the problem and the editor  (press z)" aria-pressed="false">
-    <svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+  <button id="focusBtn" class="iconbtn" title="Only the problem and the editor  (z)" aria-pressed="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
     <span>Focus</span>
   </button>
   <button id="themeBtn" class="iconbtn" title="Theme: system, light or dark">
-    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg>
+    <span id="themeFace">Auto</span>
   </button>
-
-  <span id="savestate" class="savestate saved" hidden title="Your code, notes and cases are stored server-side">saved</span>
-  <span id="env" class="env" title="Execution environment"></span>
+  <button id="helpBtn" class="iconbtn" title="Every keyboard shortcut  (?)"><b aria-hidden="true">?</b><span>Keys</span></button>
 
   <div id="timerBar" hidden><i></i></div>
 </header>
 
-<!-- ============ mock OA: the clock and the two problems ============ -->
+<!-- ============ mock OA: the exam's own bar, instead of the one above ============ -->
 <div id="mockBar" hidden>
-  <b>Mock OA</b>
-  <span id="mockClock">1:30:00</span>
-  <span id="mockTabs"></span>
-  <button id="mockFinish" class="btn ghost">Finish</button>
+  <b id="mockName">Mock OA</b>
+  <div id="mockTabs" role="group" aria-label="The two problems"></div>
+  <span class="spacer"></span>
+  <span id="mockClock" role="timer" aria-label="Time left">1:30:00</span>
+  <button id="mockFinish" class="btn">Finish</button>
+  <div id="mockTime" aria-hidden="true"><i></i></div>
 </div>
 
 <!-- ============ workspace: problem | editor ============ -->
 <main id="workspace">
-  <section id="problemPane">
+  <section id="problemPane" aria-label="The problem">
     <div id="problem" class="pane-scroll">
       <div class="empty-state">
         <h2>Pick a problem</h2>
-        <p>Open <b>Path</b> for the next one in order, or <b>Problems</b> to browse them all.</p>
+        <p>Open the city for the next one in order, or Problems to browse them all.</p>
       </div>
     </div>
   </section>
+  <button id="problemOpen" title="Show the problem  (Ctrl+\)"><span>Problem</span></button>
 
-  <div id="splitter" title="Drag to resize"></div>
+  <div id="splitter" role="separator" aria-orientation="vertical" aria-label="Room for the problem" tabindex="0" title="Drag to resize, double-click to reset"></div>
 
   <section id="editorPane">
     <div id="workbench" class="workbench-empty">
       <p>The editor appears when you open a problem.</p>
     </div>
   </section>
+
+  <!-- on a phone the parts take turns -->
+  <nav id="solveTabs" aria-label="Parts of this screen">
+    <button data-tab="problem">Problem</button>
+    <button data-tab="code">Code</button>
+    <button data-tab="tests">Tests</button>
+    <button data-tab="replay">Replay</button>
+  </nav>
 </main>
 
 
 
 <!-- ============ today: what to do now ============ -->
 <main id="todayView" hidden>
-  <div id="todayPane" class="pane-scroll"></div>
+  <div id="cityStage"><canvas id="cityGl" aria-hidden="true"></canvas></div>
+  <ul id="cityNames" aria-label="Names in the city"></ul>
+  <div id="cityTiles"></div>
+  <section id="cityNow" aria-labelledby="cityNext"></section>
+  <div id="cityTools" role="group" aria-label="View">
+    <button id="topicsBtn" aria-expanded="false" aria-controls="cityIndex">Topics</button>
+    <button id="zoomIn" title="Closer  (+)" aria-label="Closer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+    <button id="zoomOut" title="Further away  (-)" aria-label="Further away"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+    <button id="wholeBtn" title="Show the whole city  (0)">Whole city</button>
+  </div>
+  <section id="cityTopic" aria-labelledby="cityTopicTitle" inert>
+    <svg id="cityWires" aria-hidden="true"></svg>
+    <div class="ct-side"><div class="ct-head"></div><div id="cityWhy" aria-live="polite"></div></div>
+    <ol id="cityRows" reversed></ol>
+  </section>
+  <nav id="cityIndex" aria-label="Topics in order">
+    <div class="ix-top"><b>Topics</b>
+      <button id="indexBtn" aria-label="Topic names"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      <button id="indexClose" aria-label="Close the list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div id="indexList"></div>
+  </nav>
+  <div id="cityFind" role="status" hidden></div>
+  <p id="cityWait" role="status" hidden>Setting out the city</p>
+  <div id="todayVeil" hidden></div>
+  <aside id="todayPanel" role="dialog" aria-labelledby="todayTitle" hidden><div id="todayPane"></div></aside>
 </main>
+<div id="cityCover" aria-hidden="true"></div>
 
 <div id="modal" hidden></div>
 
-<!-- ============ the DSA path: topics in order, problems in order ============ -->
-<main id="pathView" hidden>
-  <div id="pathPane" class="pane-scroll"></div>
-</main>
 
-<!-- ============ study space: topics | chapter ============ -->
+<!-- ============ study: what there is on the left, the board on the right ============ -->
 <main id="study" hidden>
-  <aside id="topicNav">
+  <aside id="topicNav" class="rail" aria-label="Chapters">
     <div class="tn-head">
-      <input id="topicQ" type="search" placeholder="Filter topics…" autocomplete="off" spellcheck="false">
-      <button id="studyCloseBtn" class="iconbtn" title="Back to the problem  (Esc)">
-        <svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
-      </button>
+      <h1 id="studyTitle">Study</h1>
+      <button id="studyIndexBtn" class="linkbtn">All chapters</button>
+      <button id="studyCloseBtn" class="linkbtn" title="Back to the problem  (Esc)">Back to the problem</button>
+      <input id="topicQ" type="search" placeholder="Filter chapters" aria-label="Filter chapters" autocomplete="off" spellcheck="false">
     </div>
     <div id="topicCount" class="tn-count"></div>
-    <div id="topicList" class="tn-list"></div>
+    <div id="studySide"></div>
+    <nav id="topicList" class="tn-list" aria-label="Chapters by subject"></nav>
   </aside>
-
-  <div id="studySplit" title="Drag to resize"></div>
-
-  <section id="topicPane">
-    <div id="topic" class="pane-scroll"></div>
+  <div id="studySplit" title="Drag to resize, double-click to reset"></div>
+  <section id="topicPane" class="sheet">
+    <div id="topic" class="pane-scroll" tabindex="-1"></div>
   </section>
 </main>
 
 <!-- ============ find this problem: paste a statement, get the bank's closest ============ -->
 <main id="finder" hidden>
-  <div id="finderPane" class="pane-scroll">
-    <div class="finder-wrap">
-      <header class="topic-head">
-        <h1>Find this problem</h1>
-        <p class="lede">Paste a statement from anywhere — a screenshot you typed up, a friend's
-          message, another site — with its examples and constraints if you have them. The bank is
-          searched on five signals: shared example values, wording with the company story stripped,
-          the title, the function signature, and the constraint magnitudes. Each hit says why.</p>
-      </header>
-      <textarea id="findText" class="find-text" rows="9" spellcheck="false"
-        placeholder="Given a sorted array nums and a target, return how many times target occurs. Must run in O(log n).&#10;&#10;Input: nums = [1,2,2,2,3], target = 2&#10;Output: 3"></textarea>
-      <div class="rowbtns find-bar">
-        <button id="findGo" class="btn primary">Find</button>
-        <button id="findClear" class="btn ghost">Clear</button>
-        <span id="findHint" class="hint">Ctrl-Enter to search</span>
-        <span class="spacer"></span>
-        <button id="finderCloseBtn" class="btn ghost">Close (Esc)</button>
-      </div>
-      <div id="findResults"></div>
+  <div class="rail find-rail">
+    <h1>Find</h1>
+    <p>Paste a problem you saw somewhere, in any words. Examples and constraints help the most.</p>
+    <textarea id="findText" class="find-text" rows="9" spellcheck="false" aria-label="The statement you are looking for"
+      placeholder="Given a sorted array nums and a target, return how many times target occurs. Must run in O(log n).&#10;&#10;Input: nums = [1,2,2,2,3], target = 2&#10;Output: 3"></textarea>
+    <div class="find-bar">
+      <button id="findGo" class="btn primary">Find it</button>
+      <button id="findClear" class="btn ghost">Clear</button>
+      <button id="finderCloseBtn" class="btn ghost" title="Esc">Close</button>
     </div>
+    <p id="findHint" class="find-hint" role="status">Ctrl+Enter searches.</p>
   </div>
+  <div id="finderPane" class="sheet pane-scroll"><div id="findResults"></div></div>
 </main>
 
 <!-- ============ problems: a page of its own, or a drawer over the editor ============ -->
 <div id="scrim" hidden></div>
-<aside id="drawer" hidden aria-label="Browse problems">
-  <header class="browse-head">
-    <h1>Problems</h1>
-    <span id="count" class="count"></span>
+<aside id="drawer" hidden aria-label="Problems">
+  <div class="rail browse-rail">
+    <div class="browse-head">
+      <h1>Problems</h1>
+      <button id="drawerClose" class="iconbtn" title="Close  (Esc)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg><span>Close</span>
+      </button>
+    </div>
     <div class="browse-search">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-      <input id="q" type="search" placeholder="Search titles and statements" aria-label="Search titles and statements" autocomplete="off" spellcheck="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20.5 20.5l-5-5"/></svg>
+      <input id="q" type="search" placeholder="Search problems" aria-label="Search titles and statements" autocomplete="off" spellcheck="false">
     </div>
-    <label class="sortwrap">
-      <span>Sort</span>
-      <select id="sort"></select>
-      <button id="dir" class="iconbtn small" title="Reverse the order  (r)">↓</button>
-    </label>
-    <button id="filtersBtn" class="btn" aria-expanded="false">Filters</button>
-    <button id="drawerClose" class="iconbtn" title="Close  (Esc)" aria-label="Close">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
-    </button>
-  </header>
-
-  <div id="companyRow" role="group" aria-label="Filter by company"></div>
-
-  <div id="chipRow" hidden>
-    <div id="activeChips" class="chips"></div>
-    <button id="clearAll" class="linkbtn">Clear filters</button>
-  </div>
-
-  <div class="browse-body">
+    <button id="filtersBtn" class="btn" aria-expanded="false" aria-controls="facets">Filters</button>
     <div id="facets" class="facets"></div>
-    <div id="results" class="results-list">
-      <div id="listHead" class="result-head"></div>
-      <div id="list"></div>
-      <div id="more"></div>
+    <div id="syncbar" class="syncbar" hidden></div>
+  </div>
+  <div class="browse-board">
+    <div id="companyRow" role="group" aria-label="Filter by company"></div>
+    <div class="sheet">
+      <div class="sheet-top">
+        <span id="count" class="count" role="status"></span>
+        <div id="chipRow" hidden>
+          <div id="activeChips" class="chips"></div>
+          <button id="clearAll" class="linkbtn">Clear all</button>
+        </div>
+        <label class="sortwrap"><span>Sort by</span><select id="sort"></select></label>
+        <button id="dir" class="iconbtn" title="Reverse the order  (r)">↓</button>
+      </div>
+      <div id="results" class="results-list">
+        <div id="listHead" class="result-head"></div>
+        <div id="list"></div>
+        <div id="more"></div>
+      </div>
     </div>
   </div>
-  <div id="syncbar" class="syncbar" hidden></div>
 </aside>
 
 <!-- ============ the alarm ============ -->
-<div id="timeup" hidden role="alertdialog" aria-label="Time is up">
+<div id="timeup" hidden role="alertdialog" aria-modal="true" aria-labelledby="timeupTitle">
   <div class="tu-card">
+    <h2 id="timeupTitle">Time is up</h2>
     <div class="tu-clock" id="timeupClock">00:00</div>
-    <h2>Time is up</h2>
-    <p id="timeupNote" class="hint"></p>
+    <p id="timeupNote"></p>
     <div class="tu-acts">
-      <button id="timeupMore" class="btn">+5 minutes</button>
-      <button id="timeupAgain" class="btn">Run it again</button>
       <button id="timeupOk" class="btn primary">Done</button>
+      <button id="timeupMore" class="btn">5 more minutes</button>
+      <button id="timeupAgain" class="btn">Run it again</button>
     </div>
-    <p class="hint tu-esc">Nothing was submitted and nothing was lost — the clock just stopped.
-      <kbd>Esc</kbd> closes this.</p>
+    <p class="tu-esc">Nothing was submitted and nothing was lost. <kbd>Esc</kbd> closes this.</p>
   </div>
 </div>
 
-<div id="lightbox" hidden><img alt="source screenshot"></div>
+<div id="lightbox" hidden role="dialog" aria-label="Screenshot, enlarged"><img alt="source screenshot"></div>
 
 <script src="vendor/codemirror/codemirror.min.js"></script>
 <script src="vendor/codemirror/mode/python/python.min.js"></script>
@@ -279,6 +302,10 @@
 <script src="vendor/codemirror/addon/hint/show-hint.min.js"></script>
 <script src="vendor/codemirror/addon/dialog/dialog.min.js"></script>
 <script src="vendor/codemirror/addon/lint/lint.min.js"></script>
+<script src="vendor/codemirror/addon/fold/foldcode.js"></script>
+<script src="vendor/codemirror/addon/fold/foldgutter.js"></script>
+<script src="vendor/codemirror/addon/fold/brace-fold.js"></script>
+<script src="vendor/codemirror/addon/fold/indent-fold.js"></script>
 <script src="cppcomplete.js"></script>
 <script src="javacomplete.js"></script>
 <script src="rustcomplete.js"></script>
@@ -291,6 +318,7 @@
 <script src="pyenv.js"></script>
 <script src="casesio.js"></script>
 <script src="editkit.js"></script>
+<script src="power.js"></script>
 <script src="editor.js"></script>
 <script src="motion.js"></script>
 <script src="views.js"></script>
@@ -299,7 +327,17 @@
 <script src="finder.js"></script>
 <script src="timer.js"></script>
 <script src="path.js"></script>
+<script src="machines.js"></script>
+<script src="cityscape.js"></script>
+<script src="citykit.js"></script>
+<script src="city.js"></script>
 <script src="today.js"></script>
+<script src="shell.js"></script>
+<script src="extras.js"></script>
+<script src="replay.js"></script>
+<script src="testcells.js"></script>
+<script src="attempts.js"></script>
+<script src="bench.js"></script>
 <script src="share.js"></script>
 <script src="app.js"></script>
 </body>

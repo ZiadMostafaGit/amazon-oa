@@ -1,0 +1,157 @@
+/* skin.css: the look of the whole site, taken from the city: white model board on
+ * a dusty pink ground by day, a lit city by night. Loaded after the older sheets,
+ * it redefines their tokens and draws every shared control once.
+ *
+ * One job per colour. Coral is what you have solved and nothing else. Ink is what
+ * you press, and the tag on the place you are. Plum is a link and what you picked.
+ * Two surfaces: the ground (the desk) and boards that lie on it with a real edge. */
+
+:root.is-light{
+  --ground:#e2a5b5; --ground-hi:#e7b3c1; --ground-lo:#d18fa3; --board:#ffffff;
+  --on-ground:#2a1030; --on-ground-dim:#552a59; --ground-line:#b97489;
+  --bg:#ffffff; --pane:#ffffff; --raised:#faf3f6; --raised-2:#f3e6eb; --line:#e6d5dc; --line-soft:#f0e4e9; --line-strong:#957890;
+  --ink:#2a1030; --ink-strong:#2a1030; --ink-dim:#5f4a66; --ink-faint:#75627a;
+  --accent:#6b2b78; --accent-soft:#f4e7f3; --press:#2a1030; --press-hi:#4a1f53; --on-press:#ffffff;
+  --solved:#ff4a35; --solved-ink:#b81f0f;
+  --good:#0c7a56; --good-soft:#e4f3ec; --bad:#c4122f; --bad-soft:#fde8ea; --warn:#8a5200; --warn-soft:#fdf0dc;
+  --edge:#f3dce4; --cast:#cb8a9e; --key:#d3bcc6; --key-press:#12041a; --veil:rgba(150,82,104,.62);
+  --code-kw:#8a2a9c; --code-str:#a83510; --code-num:#1f5fae; --code-com:#776880; --code-def:#0f6a74;
+  color-scheme:light;
+}
+:root:not(.is-light){
+  --ground:#23122b; --ground-hi:#2f1a39; --ground-lo:#190c1f; --board:#2f1b39;
+  --on-ground:#f1e4ee; --on-ground-dim:#c9b1c9; --ground-line:#5b3d69;
+  --bg:#1c0f23; --pane:#1c0f23; --raised:#271631; --raised-2:#3c2549; --line:#4b3058; --line-soft:#3b2446; --line-strong:#97779f;
+  --ink:#f1e4ee; --ink-strong:#fff6fb; --ink-dim:#c9b1c9; --ink-faint:#ab93ae;
+  --accent:#f0a9c0; --accent-soft:#4a2b54; --press:#ffd9e2; --press-hi:#ffffff; --on-press:#2a1030;
+  --solved:#ff6a4d; --solved-ink:#ff9a82;
+  --good:#6fd3a6; --good-soft:#17332b; --bad:#ff8d93; --bad-soft:#47192a; --warn:#f0bd74; --warn-soft:#3b2719;
+  --edge:#452b52; --cast:#150a1b; --key:#190c1f; --key-press:#c795a4; --veil:rgba(17,7,22,.74);
+  --code-kw:#f0a9c0; --code-str:#f3c08c; --code-num:#a9c4ff; --code-com:#ab93ae; --code-def:#8fdccf;
+  color-scheme:dark;
+}
+:root{
+  --sans:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --radius:6px; --radius-sm:5px;
+  --in:cubic-bezier(.2,.8,.2,1);
+  --rail:292px;
+  /* a board lies flat: a lit side, then the shadow it throws on the ground */
+  --lie:0 4px 0 var(--edge),0 5px 0 var(--cast),12px 17px 0 -3px var(--cast);
+  --shadow:0 4px 0 var(--edge),0 5px 0 var(--cast),18px 26px 0 -6px color-mix(in srgb,var(--cast) 70%,transparent);
+}
+
+/* the older sheets named their literal colours --x-<hex>, blue and green. Until each rule is
+   rewritten, those names mean the nearest thing in this palette, by day and by night. */
+:root:root:root{
+  --x-cfe0ff:var(--ink);--x-d6e6ff:var(--ink);--x-9dc4ee:var(--ink);--x-9fb8e0:var(--ink);--x-a3aec2:var(--ink);--x-a9b3c6:var(--ink);--x-aeb8ca:var(--ink);--x-b9c3d6:var(--ink);--x-d9e3f5:var(--ink);--x-dbe3f2:var(--ink);--x-e5ecf8:var(--ink);--x-dfe6f3:var(--ink);--x-8ab4ff:var(--ink);--x-b9aaff:var(--ink);--x-fff:var(--ink);
+  --x-000:var(--bg);--x-0a0c11:var(--bg);--x-08111f:var(--bg);
+  --x-0a0d13:var(--raised);--x-0e121a:var(--raised);--x-0f131c:var(--raised);--x-10151f:var(--raised);--x-11151d:var(--raised);
+  --x-182233:var(--accent-soft);--x-1d1a2e:var(--accent-soft);--x-1e2b40:var(--accent-soft);
+  --x-262c38:var(--line-strong);--x-2b3b58:var(--line-strong);--x-32405c:var(--line-strong);--x-333b4a:var(--line-strong);--x-333c4c:var(--line-strong);--x-33405c:var(--line-strong);--x-363154:var(--line-strong);--x-37415a:var(--line-strong);--x-39435a:var(--line-strong);--x-3a455c:var(--line-strong);--x-3c4658:var(--line-strong);
+  --x-414b5e:var(--ink-faint);
+  --x-2e4a78:var(--accent);--x-2f4b7d:var(--accent);--x-42537a:var(--accent);
+  --x-1e4737:var(--good);--x-22553f:var(--good);--x-24402e:var(--good);--x-245a42:var(--good);--x-2a674c:var(--good);--x-2c5a3a:var(--good);--x-2f6f52:var(--good);--x-2f7a58:var(--good);--x-377f5e:var(--good);--x-8fd2bb:var(--good);--x-9fe0b0:var(--good);--x-9ff0c9:var(--good);--x-a9e9c8:var(--good);--x-d6ffe9:var(--good);
+  --x-14271b:var(--good-soft);
+  --x-4a2427:var(--bad);--x-5b2a2d:var(--bad);--x-7a3236:var(--bad);--x-ffb3b3:var(--bad);--x-ffc9c9:var(--bad);
+  --x-48211f:var(--bad-soft);
+  --x-4a3c1c:var(--warn);--x-5b4a1c:var(--warn);--x-1d1600:var(--warn);--x-e2b36b:var(--warn);--x-e2d5ae:var(--warn);--x-f0d9a6:var(--warn);--x-ffdf9e:var(--warn);
+  --x-191509:var(--warn-soft);--x-1d1a12:var(--warn-soft);--x-2a2410:var(--warn-soft);--x-f2b705:var(--warn-soft);
+}
+
+body{background:var(--ground);color:var(--ink);font-feature-settings:normal;letter-spacing:-.005em}
+:root.is-light body{background:var(--ground)}
+:root:has(body.solving) body{background:var(--bg)}
+/* everything drawn on a board uses the board's own colour as its background */
+.sheet,.modal-card,.timerpanel{--bg:var(--board);--pane:var(--board)}
+.sheet{background:var(--board);color:var(--ink);border-radius:var(--radius);box-shadow:var(--lie)}
+
+h1,h2,h3{text-wrap:balance}
+a{color:var(--accent);text-underline-offset:.2em;text-decoration-thickness:1.5px}
+::selection{background:color-mix(in srgb,var(--accent) 26%,transparent)}
+:focus-visible{outline:3px solid var(--on-ground);outline-offset:2px;border-radius:4px}
+
+/* ------------------------------------------------------------- scrollbars */
+*{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ink) 34%,transparent) transparent}
+
+/* ---------------------------------------------------------------- buttons */
+/* a button is a piece of board: it has a side, and pressing it takes the side away */
+.btn,a.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:38px;height:auto;padding:0 16px;
+  font:600 14.5px/1.15 var(--sans);letter-spacing:-.012em;color:var(--ink-strong);background:var(--board);
+  border:1px solid var(--line-strong);border-radius:var(--radius);box-shadow:0 2px 0 var(--key);white-space:nowrap;text-decoration:none;
+  transition:transform .12s var(--in),box-shadow .12s var(--in),background-color .14s,color .14s}
+.btn:hover:not(:disabled){background:var(--raised);border-color:var(--ink-dim);color:var(--ink-strong);text-decoration:none}
+.btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 0 0 var(--key);transition-duration:.03s}
+.btn:disabled{opacity:.5;cursor:default;box-shadow:none}
+:root:root:root .btn.primary,:root:root:root .btn.primary:hover:not(:disabled){background:var(--press);border-color:var(--press);color:var(--on-press);
+  font-weight:660;box-shadow:0 3px 0 var(--key-press);filter:none}
+:root:root:root .btn.primary:hover:not(:disabled){background:var(--press-hi);border-color:var(--press-hi)}
+:root:root:root .btn.primary:active:not(:disabled){transform:translateY(3px);box-shadow:0 0 0 var(--key-press)}
+.btn.big{min-height:52px;height:auto;padding:0 26px;font-size:18px;border-radius:var(--radius)}
+.btn.small{min-height:30px;padding:0 11px;font-size:13px}
+.btn.ghost{background:none;border-color:transparent;box-shadow:none;color:var(--ink);text-decoration:underline;
+  text-decoration-thickness:1.5px;text-underline-offset:4px;padding:0 8px}
+.btn.ghost:hover:not(:disabled){background:none;border-color:transparent;text-decoration:underline;text-decoration-thickness:3px}
+.btn.ghost:active:not(:disabled){transform:none}
+.linkbtn{margin:0;padding:0;font:600 13.5px/1.3 var(--sans);color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
+.linkbtn:hover{text-decoration-thickness:3px}
+.iconbtn{height:36px;border-radius:var(--radius-sm);font-size:14px;font-weight:600;color:var(--ink)}
+.iconbtn:hover{background:var(--raised-2)}
+
+/* ----------------------------------------------------------------- fields */
+input:is([type=text],[type=search],[type=number],[type=date],[type=password],:not([type])),select,textarea{
+  font-family:var(--sans);color:var(--ink-strong);background-color:var(--board);border:1px solid var(--line-strong);border-radius:var(--radius)}
+input::placeholder,textarea::placeholder{color:var(--ink-faint);opacity:1}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--on-ground);outline-offset:-1px;border-color:var(--on-ground);box-shadow:none}
+input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;width:16px;height:16px;cursor:pointer;background:var(--ink-dim);
+  clip-path:polygon(12% 0,50% 38%,88% 0,100% 12%,62% 50%,100% 88%,88% 100%,50% 62%,12% 100%,0 88%,38% 50%,0 12%)}
+select{appearance:none;cursor:pointer;padding-right:30px !important;background-repeat:no-repeat;
+  background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(-45deg,transparent 50%,var(--ink) 50%);
+  background-size:6px 6px;background-position:right 17px top 55%,right 11px top 55%}
+option{background:var(--board);color:var(--ink)}
+
+/* a tick is a square of ink set into the board */
+input[type=checkbox],input[type=radio]{appearance:none;flex:none;width:18px;height:18px;margin:0;border:1.5px solid var(--line-strong);border-radius:3px;
+  background:var(--board);cursor:pointer;display:inline-grid;place-items:center;transition:background-color .1s}
+input[type=radio]{border-radius:50%}
+input[type=checkbox]:hover,input[type=radio]:hover{border-color:var(--ink)}
+input[type=checkbox]:checked,input[type=radio]:checked{background:var(--press);border-color:var(--press)}
+input[type=checkbox]:checked::after{content:"";width:10px;height:8px;background:var(--on-press);clip-path:polygon(0 52%,14% 36%,38% 62%,86% 0,100% 14%,39% 100%)}
+input[type=radio]:checked::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--on-press)}
+
+/* -------------------------------------------------------- chips and labels */
+.chip,.chips .chip{display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:0 11px;font:560 13.5px/1.2 var(--sans);color:var(--ink);
+  background:var(--raised-2);border:1px solid transparent;border-radius:var(--radius-sm)}
+button.chip:hover,a.chip:hover,.chips button.chip:hover{background:var(--accent-soft);border-color:var(--line-strong);text-decoration:none}
+.chip button{color:inherit}
+.tag{font:560 13px/1 var(--sans);letter-spacing:0;border-radius:4px}
+.tag.fresh{color:var(--accent);background:var(--accent-soft);border-color:transparent}
+kbd{display:inline-grid;place-items:center;min-width:23px;height:23px;padding:0 6px;font:600 12px/1 var(--sans);color:var(--ink-strong);background:var(--board);
+  border:1px solid var(--line-strong);border-bottom-width:1px;border-radius:4px;box-shadow:0 2px 0 var(--key)}
+
+/* difficulty is a height, not a traffic light: one, two or three steps */
+.lvl{display:inline-flex;align-items:baseline;gap:8px;white-space:nowrap}
+.lvl::before{content:"";flex:none;width:14px;height:11px;--on:currentColor;--off:color-mix(in srgb,currentColor 24%,transparent);
+  background:linear-gradient(var(--on),var(--on)) 0 100%/4px 4px,linear-gradient(var(--b2,var(--off)),var(--b2,var(--off))) 5px 100%/4px 7.5px,
+    linear-gradient(var(--b3,var(--off)),var(--b3,var(--off))) 10px 100%/4px 11px;background-repeat:no-repeat}
+.lvl.medium,.lvl.hard{--b2:currentColor}
+.lvl.hard{--b3:currentColor}
+
+/* a solved problem is a floor of its building: a coral plate */
+.floor{flex:none;display:inline-block;width:18px;height:7px;border:1.5px solid var(--line-strong);border-radius:1.5px;background:transparent}
+.floor.attempted{background:linear-gradient(90deg,var(--ink) 50%,transparent 50%);border-color:var(--ink)}
+.floor.solved{background:var(--solved);border-color:var(--solved)}
+.floor.review{background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px);border-color:var(--ink)}
+
+/* ----------------------------------------------------------------- tables */
+.sheet table:not(.CodeMirror *){border-collapse:collapse}
+.sheet th{text-align:left}
+
+/* ------------------------------------------------------------ the tooltip */
+#tip{position:fixed;left:0;top:0;z-index:200;max-width:min(340px,calc(100vw - 16px));padding:7px 10px 8px;font:560 13px/1.4 var(--sans);white-space:pre-line;
+  color:var(--on-press);background:var(--press);border-radius:4px;pointer-events:none}
+
+@media (max-width:720px){
+  input:is([type=text],[type=search],[type=number],[type=date],[type=password],:not([type])),select,textarea{font-size:16px !important}
+  .btn{min-height:44px} .btn.small{min-height:44px} .iconbtn{height:44px;min-width:44px}
+  .chip,.chips .chip{min-height:44px}
+}

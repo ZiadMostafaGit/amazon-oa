@@ -35,7 +35,7 @@ const Timer = {
 
     const presets = $('#timerPresets');
     this.PRESETS.forEach(m => {
-      const b = el('button', 'chip', m + ' min');
+      const b = el('button', 'tp-min'); b.append(el('b', null, String(m)), el('span', null, 'min'));
       b.onclick = () => { this.start(m * 60000); this.closePanel(); };
       presets.append(b);
     });
@@ -162,11 +162,9 @@ const Timer = {
     const d = state.current;
     $('#timeupClock').textContent = this.fmt(this.duration);
     $('#timeupNote').textContent =
-      (this.duration ? 'The ' + this.fmt(this.duration) + ' you gave yourself is gone'
-                     : 'Time is up') +
-      (d ? ' on ' + (d.title || d.id) : '') +
-      '. Whatever is in the editor now is what you would have submitted.';
+      (d ? cleanTitle(d.title) + '. ' : '') + 'What is in the editor now is what you would have submitted.';
     $('#timeup').hidden = false;
+    $('#timeupOk').focus();
     if (!silent) this.startAlarm();
     this.paint();
   },
@@ -188,7 +186,7 @@ const Timer = {
     const beat = () => {
       if (!this.fired) { this.stopAlarm(); return; }
       if (this.beats < 20) this.ring();
-      document.title = (this.beats % 2) ? this.prevTitle : '⏰ Time is up';
+      document.title = (this.beats % 2) ? this.prevTitle : 'Time is up';
       this.beats++;
     };
     beat();
@@ -252,7 +250,7 @@ const Timer = {
       if ('Notification' in window && Notification.permission === 'granted') {
         const d = state.current;
         new Notification('Time is up', {
-          body: this.fmt(this.duration) + ' — ' + (d ? (d.title || d.id) : 'FastPrep practice'),
+          body: this.fmt(this.duration) + ', ' + (d ? (d.title || d.id) : 'FastPrep practice'),
           tag: 'fp-timer',
         });
       }
@@ -278,27 +276,20 @@ const Timer = {
     const btn = $('#timerBtn');
     $('#timerFace').textContent = this.fired ? 'Time up' : live ? this.fmt(rem) : 'Timer';
     btn.className = 'iconbtn timerbtn' + (tone ? ' ' + tone : '');
-    btn.title = this.fired ? 'Time is up — click for the timer  (press t)'
-      : tone === 'hold' ? this.fmt(rem) + ' left, paused  (press t)'
-      : this.running() ? this.fmt(rem) + ' left of ' + this.fmt(this.duration) + '  (press t)'
-      : 'Challenge timer — pick a length and race it  (press t)';
-
     const bar = $('#timerBar');
     bar.hidden = !(live && this.duration > 0);
     if (!bar.hidden) {
       bar.className = tone;
-      bar.firstElementChild.style.width =
-        (100 * Math.min(1, rem / this.duration)).toFixed(2) + '%';
+      bar.firstElementChild.style.transform = 'scaleX(' + Math.min(1, rem / this.duration).toFixed(4) + ')';
     }
 
     const big = $('#timerBig');
-    big.textContent = live ? this.fmt(rem) : '--:--';
+    big.textContent = live ? this.fmt(rem) : 'Timer';
     big.className = 'tp-big' + (tone ? ' ' + tone : '');
-    $('#timerOf').textContent = this.fired ? 'time is up'
-      : this.running() ? 'of ' + this.fmt(this.duration) + ' · running'
-      : this.staged() ? 'of ' + this.fmt(this.duration) + ' · paused'
-      : this.duration ? 'nothing running · last length ' + this.fmt(this.duration)
-      : 'nothing running';
+    $('#timerOf').textContent = this.fired ? 'Time is up'
+      : this.running() ? 'left of ' + this.fmt(this.duration)
+      : this.staged() ? 'left of ' + this.fmt(this.duration) + ', paused'
+      : this.duration ? 'The last one was ' + this.fmt(this.duration) : 'Pick a length to start';
     $('#timerToggle').textContent = this.running() ? 'Pause' : this.staged() ? 'Resume' : 'Start';
     $('#timerReset').disabled = !live;
   },
@@ -313,8 +304,7 @@ const Timer = {
     if (!$('#timerCustom').value && this.duration)
       $('#timerCustom').value = String(Math.round(this.duration / 60000));
     this.paint();
-    $('#timerCustom').focus();
-    $('#timerCustom').select();
+    if (matchMedia('(hover:hover)').matches) { $('#timerCustom').focus(); $('#timerCustom').select(); }
   },
 
   closePanel() {
@@ -325,7 +315,7 @@ const Timer = {
   /* Esc walks the timer first: the alarm, then the panel. */
   onEscape() {
     if (!$('#timeup').hidden) { this.dismiss(); return true; }
-    if (!$('#timerPanel').hidden) { this.closePanel(); return true; }
+    if (!$('#timerPanel').hidden) { this.closePanel(); $('#timerBtn').focus({ preventScroll: true }); return true; }
     return false;
   },
 

@@ -12,7 +12,10 @@ const Study = {
   subject: null,         // the open subject's payload (when no chapter is open)
   reviews: null,         // {due, later}: spaced re-solves
   filter: '',
-  folded: null,          // Set of subject slugs folded shut in the sidebar
+  folded: null,          // Set of subject slugs folded shut on the contents page
+  shut: new Set(),       // ...and in the narrow list beside a chapter, which opens on its own subject
+  spread: new Set(),
+  only: '',              // '' | written | reading | read
   ran: {},               // snippet index -> last output element
 
   /* ------------------------------------------------------------- opening */
@@ -20,11 +23,26 @@ const Study = {
     View.open('study');
     state.topic = '';
     pushUrl();
+    this.wait('Getting the chapters');
     await this.load();
+    this.current = this.subject = null;
+    this.frame('index');
     this.paintList();
-    $('#topic').innerHTML = '';
-    $('#topic').append(welcome(this.index));
     pushUrl();
+  },
+
+  /* one page, three uses: the contents, a subject, a chapter */
+  frame(at) {
+    $('#study').dataset.at = at;
+    const c = $('#studyCloseBtn');
+    c.hidden = !state.current;
+    if (state.current) c.textContent = 'Back to ' + cleanTitle(state.current.title);
+    $('#studySide').hidden = at !== 'index';
+  },
+  /* a page that takes a moment says so, but only after a moment */
+  wait(text) {
+    const pane = $('#topic'); pane.textContent = '';
+    pane.append(el('p', 'waiting late', text + '.'));
   },
 
   async open(slug) {
@@ -34,10 +52,10 @@ const Study = {
     pushUrl();
     await this.load();
     this.unfoldFor(slug);
+    this.frame('chapter');
     this.paintList();
     const pane = $('#topic');
-    pane.textContent = '';
-    pane.append(el('div', 'hint pad', 'Loading ' + slug + '…'));
+    this.wait('Opening the chapter');
     try {
       const boot = window.__BOOT__;
       if (boot && boot.topic && boot.topic.slug === slug) {
@@ -51,8 +69,11 @@ const Study = {
       pane.append(el('div', 'callout warn', 'Could not open that topic: ' + e.message));
       return;
     }
+    if (state.topic !== slug) return;       // another one was asked for meanwhile
     this.subject = null;
+    await Sign.load().catch(() => {});
     this.paintTopic();
+    Recent.add({ k: 'chapter', id: slug, title: this.current.title });
     pushUrl();
   },
 
@@ -63,11 +84,10 @@ const Study = {
     state.topic = 'subject:' + slug;
     pushUrl();
     await this.load();
-    this.folded.delete(slug); this.rememberFolds();
+    this.frame('subject');
     this.paintList();
     const pane = $('#topic');
-    pane.textContent = '';
-    pane.append(el('div', 'hint pad', 'Loading ' + slug + '…'));
+    this.wait('Opening the subject');
     try {
       const boot = window.__BOOT__;
       if (boot && boot.subject && boot.subject.slug === slug) {
@@ -114,232 +134,204 @@ const Study = {
 
   unfoldFor(slug) {
     const s = this.subjectOf(slug);
-    if (s && this.folded.has(s.slug)) { this.folded.delete(s.slug); this.rememberFolds(); }
+    if (s) this.shut.delete(s.slug);
   },
 
   /* ----------------------------------------------------------- the list */
+  /* The same list twice: spread over the board as the contents page, and narrow
+     beside whatever you are reading, open on the subject you are in. */
   paintList() {
-    const host = $('#topicList');
+    const index = $('#study').dataset.at === 'index';
+    const host = index ? $('#topic') : $('#topicList');
+    const at = host.scrollTop;
     host.textContent = '';
+    if (index) { $('#topicList').textContent = ''; this.paintSide(); }
     const q = this.filter.trim().toLowerCase();
     const bySlug = {};
     this.index.topics.forEach(t => { bySlug[t.slug] = t; });
-    const openSubject = state.topic.startsWith('subject:') ? state.topic.slice(8) : '';
+    const wants = { written: t => t.hasArticle, reading: t => t.status === 'reading', read: t => t.status === 'done' }[index ? this.only : ''] || (() => true);
+    const here = state.topic.startsWith('subject:') ? state.topic.slice(8) : (this.subjectOf(state.topic) || {}).slug;
+    const box = el('div', index ? 'contents' : 'narrow');
+    if (index && this.reviews && (this.reviews.due || []).length && !q) host.append(reviewList(this.reviews.due, 'Solve these again today'));
     let shown = 0;
     (this.index.subjects || []).forEach(sub => {
       const subHit = !q || sub.name.toLowerCase().indexOf(q) >= 0;
       const rows = sub.chapters.map(c => Object.assign({ depth: c.depth }, bySlug[c.slug]))
-        .filter(t => t.slug && (subHit || !q ||
-          (t.title + ' ' + t.slug + ' ' + (t.covers || []).join(' ')).toLowerCase().indexOf(q) >= 0));
-      if (q && !rows.length) return;
+        .filter(t => t.slug && wants(t) && (subHit || !q || (t.title + ' ' + t.slug + ' ' + (t.covers || []).join(' ')).toLowerCase().indexOf(q) >= 0));
+      if (!rows.length) return;
       shown += rows.length;
       /* a filter opens every group it touches; otherwise the fold is yours */
-      const folded = !q && this.folded.has(sub.slug) && openSubject !== sub.slug;
+      const folded = !q && (index ? this.folded.has(sub.slug) : this.shut.has(sub.slug) || (sub.slug !== here && !this.spread.has(sub.slug)));
 
-      const head = el('div', 'tn-subject' + (openSubject === sub.slug ? ' on' : '') +
-                                            (folded ? ' folded' : ''));
-      const fold = el('button', 'tn-fold', folded ? '▸' : '▾');
-      fold.title = folded ? 'Show its chapters' : 'Hide its chapters';
-      fold.onclick = (e) => {
-        e.stopPropagation();
-        if (this.folded.has(sub.slug)) this.folded.delete(sub.slug); else this.folded.add(sub.slug);
-        this.rememberFolds(); this.paintList();
-      };
-      const name = el('button', 'tn-subject-name');
-      name.append(el('span', 'tn-title', sub.name));
-      const meta = el('span', 'tn-sub');
-      meta.append(el('span', 'tn-count', sub.chapters.length + ' chapters · ' +
-                                         sub.count.toLocaleString() + ' problems'));
-      if (sub.mastered) meta.append(el('span', 'tn-solved', sub.mastered + '/' + sub.chapters.length + ' mastered'));
-      else if (sub.done) meta.append(el('span', 'tn-solved', sub.done + '/' + sub.chapters.length + ' read'));
-      name.append(meta);
-      name.title = 'Open the subject: its chapters in order, and one practice queue';
+      const g = el('section', 'tn-group' + (state.topic === 'subject:' + sub.slug ? ' on' : '') + (folded ? ' folded' : ''));
+      const head = el('h2', 'tn-subject');
+      const name = el('button', 'tn-subject-name', sub.name);
+      name.title = sub.blurb || 'Open the subject';
       name.onclick = () => Study.openSubject(sub.slug);
-      head.append(fold, name);
-      host.append(head);
-      if (folded) return;
-
-      rows.forEach((t, i) => {
-        const row = el('button', 'tn-row d' + Math.min(t.depth || 0, 3) +
-                                 (t.slug === state.topic ? ' on' : ''));
-        row.append(el('span', 'tn-rank', t.kind === 'craft' ? '·' : String(i + 1)));
-        row.title = t.kind === 'craft' ? 'method chapter' : '#' + t.rank + ' in the bank by use';
-        const mid = el('span', 'tn-mid');
-        mid.append(el('span', 'tn-title', t.title));
-        const sub = el('span', 'tn-sub');
-        if (t.rare) sub.append(el('span', 'tn-rare', 'rare — no problem here uses it'));
-        else if (t.kind === 'craft') sub.append(el('span', 'tn-badge', 'method'));
-        else sub.append(el('span', 'tn-count', nProblems(t.count)));
-        if (t.solved) sub.append(el('span', 'tn-solved', t.solved + ' solved'));
-        if (!t.hasArticle) sub.append(el('span', 'tn-todo', 'no chapter yet'));
-        mid.append(sub);
-        row.append(mid);
-          if (t.mastery && t.mastery.of) {
-          row.append(t.mastery.done === t.mastery.of ? el('span', 'tn-done', '✓')
-                                                     : masteryBar(t.mastery, false));
-        }
-        row.onclick = () => Study.open(t.slug);
-        host.append(row);
-      });
+      const fold = el('button', 'tn-fold', sub.done ? sub.done + ' of ' + sub.chapters.length + ' read' : sub.chapters.length + (sub.chapters.length === 1 ? ' chapter' : ' chapters'));
+      fold.setAttribute('aria-expanded', folded ? 'false' : 'true');
+      fold.title = folded ? 'Show its chapters' : 'Hide its chapters';
+      fold.onclick = () => {
+        if (index) { this.folded[folded ? 'delete' : 'add'](sub.slug); this.rememberFolds(); }
+        else { this.shut[folded ? 'delete' : 'add'](sub.slug); this.spread[folded ? 'add' : 'delete'](sub.slug); }
+        this.paintList();
+      };
+      head.append(name, fold);
+      g.append(head);
+      if (!folded) rows.forEach(t => g.append(this.row(t, q)));
+      box.append(g);
     });
-    const count = $('#topicCount');
-    count.textContent = shown + (q ? ' of ' + this.index.topics.length : '') +
-      ' chapters in ' + (this.index.subjects || []).length + ' subjects';
-    if (!q) {
-      const all = (this.index.subjects || []).map(s => s.slug);
-      const allFolded = all.every(x => this.folded.has(x));
-      const btn = el('button', 'tn-foldall', allFolded ? 'unfold all' : 'fold all');
-      btn.onclick = () => {
-        this.folded = new Set(allFolded ? [] : all);
-        this.rememberFolds(); this.paintList();
-      };
-      count.append(btn);
+    if (!shown) {
+      const no = el('div', 'nothing');
+      no.append(el('h2', null, 'No chapter fits'), el('p', null, q ? 'Nothing here is called “' + this.filter.trim() + '”.' : 'Mark a chapter as reading or read and it will be here.'));
+      const b = el('button', 'btn', 'Show all of them'); b.onclick = () => { this.filter = $('#topicQ').value = ''; this.only = ''; this.paintList(); };
+      no.append(b); box.append(no);
     }
-    /* keep what is open in view, under its sticky subject header */
-    const on = host.querySelector('.tn-row.on, .tn-subject.on');
-    if (on && !q) {
-      /* the subject header is sticky, so leave room for it above the row */
-      let head = on.previousElementSibling;
-      while (head && !head.classList.contains('tn-subject')) head = head.previousElementSibling;
-      const place = () => {
-        const lead = on.classList.contains('tn-row') ? (head ? head.offsetHeight + 16 : 64) : 8;
-        const top = on.offsetTop - host.offsetTop - lead;
-        if (top < host.scrollTop || on.offsetTop - host.offsetTop > host.scrollTop + host.clientHeight - 80) {
-          host.scrollTop = Math.max(0, top);
-        }
-      };
-      place();
-      requestAnimationFrame(place);          // again once fonts have settled the heights
+    host.append(box);
+    host.scrollTop = at;
+    this.paintCount(shown, q, index);
+    if (index) return;
+    const on = host.querySelector('.tn-row.on');
+    if (on) {                                              // keep the open chapter in view, under its subject
+      const top = on.offsetTop - host.offsetTop;
+      if (top < host.scrollTop + 60 || top > host.scrollTop + host.clientHeight - 60) host.scrollTop = Math.max(0, top - 90);
     }
+  },
+
+  row(t, q) {
+    const row = el('button', 'tn-row d' + Math.min(t.depth || 0, 3) + (t.slug === state.topic ? ' on' : '') + (t.hasArticle ? '' : ' unwritten'));
+    if (t.slug === state.topic) row.setAttribute('aria-current', 'page');
+    const also = q && t.title.toLowerCase().indexOf(q) < 0 ? (t.covers || []).find(c => c.toLowerCase().indexOf(q) >= 0) : '';
+    const title = el('span', 'tn-title', t.title);
+    if (also) title.append(el('small', null, 'covers ' + also));
+    row.append(stepsMark(t), title,
+      t.status === 'reading' ? el('span', 'tn-n is', 'Reading') : t.solved ? el('span', 'tn-n solved', t.solved + ' solved')
+        : el('span', 'tn-n', t.kind === 'craft' ? 'Method' : t.rare ? 'Rare' : t.count.toLocaleString()));
+    row.title = (t.kind === 'craft' ? 'A chapter about how you work.' : t.rare ? 'No problem in this bank uses it; other interviews do.' : nProblems(t.count) + ' in the bank use it.') +
+      (t.hasArticle ? '' : ' The chapter is not written yet, only its problems.');
+    row.onclick = () => Study.open(t.slug);
+    return row;
+  },
+
+  paintCount(shown, q, index) {
+    const count = $('#topicCount'), all = (this.index.subjects || []).map(s => s.slug);
+    count.textContent = '';
+    if (q) { count.append(el('span', null, shown + ' of ' + this.index.topics.length + ' chapters')); return; }
+    if (!index) return;
+    count.append(el('span', null, this.index.topics.length + ' chapters in ' + all.length + ' subjects.'));
+    const allFolded = all.every(x => this.folded.has(x));
+    const btn = el('button', 'linkbtn', allFolded ? 'Open all' : 'Fold all');
+    btn.onclick = () => { this.folded = new Set(allFolded ? [] : all); this.rememberFolds(); this.paintList(); };
+    count.append(btn);
+  },
+
+  /* beside the contents: what to do now, and which chapters to show */
+  paintSide() {
+    const box = $('#studySide'), T = this.index.topics;
+    box.textContent = '';
+    const pick = el('div', 'pick'); pick.setAttribute('role', 'group'); pick.setAttribute('aria-label', 'Show');
+    [['', 'All', T.length], ['written', 'Written', T.filter(t => t.hasArticle).length], ['reading', 'Reading', T.filter(t => t.status === 'reading').length],
+      ['read', 'Read', T.filter(t => t.status === 'done').length]].forEach(([k, label, n]) => {
+      const b = el('button', 'pick-b'); b.setAttribute('aria-pressed', this.only === k ? 'true' : 'false');
+      b.append(el('span', null, label), el('span', 'n', String(n)));
+      b.onclick = () => { this.only = k; this.paintList(); box.querySelector('[aria-pressed="true"]').focus(); };
+      pick.append(b);
+    });
+    box.append(pick);
+    const going = T.filter(t => t.status === 'reading').slice(0, 3);
+    if (going.length) {
+      const g = el('div', 'side-b'); g.append(el('h2', null, 'Keep reading'));
+      going.forEach(t => { const b = el('button', 'linkbtn', t.title); b.onclick = () => Study.open(t.slug); g.append(b); });
+      box.append(g);
+    }
+    const mixed = el('div', 'side-b');
+    const say = el('p', null, 'One problem from the subjects you have started, without its topic, on a 30 minute clock.');
+    const go = el('button', 'btn primary', 'Give me one');
+    go.onclick = async () => {
+      go.disabled = true;
+      try {
+        const r = await api('api/mixed');
+        if (!r.problem) { say.textContent = 'Not yet: ' + r.reason + '.'; go.disabled = false; return; }
+        Timer.start(30 * 60000);
+        await openProblem(r.problem.id);
+      } catch (e) { say.textContent = e.message; }
+      go.disabled = false;
+    };
+    mixed.append(el('h2', null, 'Mixed drill'), say, go);
+    box.append(mixed);
+    const later = this.reviews && !(this.reviews.due || []).length && this.reviews.later;
+    if (later) box.append(el('p', 'side-n', 'Nothing to solve again today. ' + later + (later === 1 ? ' is' : ' are') + ' planned for later.'));
+    const pale = T.filter(t => !t.hasArticle).length;
+    box.append(el('p', 'side-n', 'The number beside a chapter is how many problems in the bank use it. The small stack fills up as you try, read, recall, tell apart and solve.'));
+    if (pale) box.append(el('p', 'side-n', 'The ' + pale + ' chapters in lighter type are not written yet. They hold only their problems.'));
   },
 
   /* -------------------------------------------------------- one subject */
   paintSubject() {
     const d = this.subject;
     const pane = $('#topic');
-    pane.textContent = '';
-    pane.scrollTop = 0;
-
+    pane.textContent = ''; pane.scrollTop = 0;
+    const page = el('div', 'reading');
     const head = el('header', 'topic-head');
-    const line = el('div', 'meta-row');
-    line.append(el('span', 'tag plain', 'subject'));
-    line.append(el('span', 'tag count', d.chapters.length + ' chapters · ' +
-      d.count.toLocaleString() + ' of ' + d.problems.toLocaleString() + ' problems'));
-    const written = d.chapters.filter(c => c.hasArticle).length;
-    line.append(el('span', 'tag plain', written + ' written'));
-    const read = d.chapters.filter(c => c.status === 'done').length;
-    if (read) line.append(el('span', 'tag easy', read + ' read'));
-    if (d.solved) line.append(el('span', 'tag easy', d.solved + ' solved'));
-    head.append(el('h1', null, d.name), line);
+    const read = d.chapters.filter(c => c.status === 'done').length, written = d.chapters.filter(c => c.hasArticle).length;
+    head.append(el('h1', null, d.name));
     if (d.blurb) head.append(el('p', 'lede', d.blurb));
-    if (state.current) {
-      const bar = el('div', 'statusbar');
-      const back = el('button', 'statusbtn mark', '← back to ' + state.current.title);
-      back.onclick = () => Study.close();
-      bar.append(back);
-      head.append(bar);
-    }
-    pane.append(head);
+    head.append(el('p', 'facts', d.chapters.length + (d.chapters.length === 1 ? ' chapter, ' : ' chapters, ') + written + ' written, ' + read + ' read. ' +
+      d.count.toLocaleString() + ' of the ' + d.problems.toLocaleString() + ' problems use it' + (d.solved ? ', and you have solved ' + d.solved : '') + '.'));
+    page.append(head);
 
-    if (d.before.length) {
-      const box = el('div', 'related');
-      box.append(el('h2', 'section', 'Know these first'));
-      box.append(el('p', 'hint', 'Chapters in other subjects that this one builds on.'));
-      box.append(chipRow(d.before, 'needs'));
-      pane.append(box);
-    }
+    if (d.before.length) page.append(this.linked('Know these first', 'Chapters in other subjects that this one builds on.', d.before));
 
     const path = el('section', 'path');
-    path.append(el('h2', 'section', 'The path through it'));
-    path.append(el('p', 'hint', 'In order: a chapter never comes before one it needs. ' +
-      'Indented chapters build on the one above them.'));
+    path.append(el('h2', 'section', 'In this order'), el('p', 'hint', 'A chapter never comes before one it needs. The ones set in build on the one above.'));
     const list = el('ol', 'path-list');
-    d.chapters.forEach((c, i) => {
-      const li = el('li', 'pcard d' + Math.min(c.depth || 0, 3) +
-                          (c.status === 'done' ? ' done' : ''));
+    d.chapters.forEach((c) => {
+      const li = el('li', 'pcard d' + Math.min(c.depth || 0, 3) + (c.hasArticle ? '' : ' unwritten'));
       const btn = el('button', 'pcard-btn');
-      const top = el('div', 'pcard-top');
-      top.append(el('span', 'pcard-n', c.status === 'done' ? '✓' : String(i + 1)));
-      top.append(el('span', 'pcard-title', c.title));
-      const tags = el('span', 'pcard-tags');
-      if (c.kind === 'craft') tags.append(el('span', 'tag stage', 'method'));
-      else if (c.rare) tags.append(el('span', 'tag warnish', 'rare here'));
-      else tags.append(el('span', 'tag count', nProblems(c.count)));
-      if (c.solved) tags.append(el('span', 'tag easy', c.solved + ' solved'));
-      if (c.status === 'reading') tags.append(el('span', 'tag medium', 'reading'));
-      if (!c.hasArticle) tags.append(el('span', 'tag plain', 'no chapter yet'));
-      else tags.append(el('span', 'tag plain', fmtWords(c.words)));
-      if (c.mastery && c.mastery.of) tags.append(masteryBar(c.mastery, false));
-      top.append(tags);
-      btn.append(top);
-      if (c.summary) btn.append(el('div', 'pcard-sum', c.summary));
-      if (c.covers && c.covers.length) {
-        btn.append(el('div', 'pcard-covers', 'also covers: ' + c.covers.join(' · ')));
-      }
+      const mid = el('span', 'pcard-mid');
+      mid.append(el('span', 'pcard-title', c.title));
+      if (c.summary) mid.append(el('span', 'pcard-sum', c.summary));
+      if (c.covers && c.covers.length) mid.append(el('span', 'pcard-covers', 'Also covers ' + c.covers.join(', ')));
+      btn.append(stepsMark(c), mid, el('span', 'pcard-n', (c.status === 'done' ? 'Read' : c.status === 'reading' ? 'Reading'
+        : c.kind === 'craft' ? 'Method' : c.rare ? 'Rare here' : nProblems(c.count)) + (c.hasArticle ? ', ' + fmtWords(c.words) : ', not written yet')));
       btn.onclick = () => Study.open(c.slug);
       li.append(btn);
       list.append(li);
     });
     path.append(list);
-    pane.append(path);
+    page.append(path);
 
-    if (d.beyond.length) {
-      const box = el('div', 'related');
-      box.append(el('h2', 'section', 'Filed elsewhere, but about this'));
-      box.append(el('p', 'hint', 'Chapters in other subjects that lean on this one — ' +
-        'read them when the path above is done.'));
-      box.append(chipRow(d.beyond, 'next'));
-      pane.append(box);
-    }
-
-    if ((d.reviewsDue || []).length) pane.append(reviewList(d.reviewsDue, 'Owed a re-solve in ' + d.name));
+    if (d.beyond.length) page.append(this.linked('Filed elsewhere, but about this', 'Chapters in other subjects that lean on this one. Read them when these are done.', d.beyond));
+    if ((d.reviewsDue || []).length) page.append(reviewList(d.reviewsDue, 'Solve these again'));
 
     if ((d.mistakes || []).length) {
       const box = el('section', 'mistakes');
-      box.append(el('h2', 'section', 'Where it goes wrong for you'));
-      box.append(el('p', 'hint', 'From the post-mortems you wrote on this subject\u2019s problems.'));
+      box.append(el('h2', 'section', 'Where it goes wrong for you'), el('p', 'hint', 'From what you wrote after solving this subject’s problems.'));
       const most = d.mistakes[0][1];
       d.mistakes.forEach(([kind, n]) => {
-        const row = el('div', 'mrow');
-        row.append(el('span', 'mkind', MISTAKE_LABEL[kind] || kind));
-        const bar = el('span', 'mbar');
-        const fill = el('i'); fill.style.width = Math.round(100 * n / most) + '%';
-        bar.append(fill);
-        row.append(bar, el('span', 'mnum', String(n)));
+        const row = el('div', 'mrow'), bar = el('span', 'mbar'), fill = el('i');
+        fill.style.width = Math.round(100 * n / most) + '%'; bar.append(fill);
+        row.append(el('span', 'mkind', MISTAKE_LABEL[kind] || kind), bar, el('span', 'mnum', String(n)));
         box.append(row);
       });
-      pane.append(box);
+      page.append(box);
     }
+    page.append(this.subjectQueue());
+    pane.append(page);
+  },
 
-    pane.append(this.subjectQueue());
+  linked(title, why, items) {
+    const box = el('section', 'related');
+    box.append(el('h2', 'section', title), el('p', 'hint', why), chipRow(items));
+    return box;
   },
 
   subjectQueue() {
     const d = this.subject;
     const box = el('section', 'queue');
     box.append(el('h2', 'section', 'Practise the whole subject'));
-    if (!d.queue.length) {
-      box.append(el('div', 'hint', 'No problem in the bank uses this subject.'));
-      return box;
-    }
-    const done = d.queue.filter(q => q.status === 'solved').length;
-    box.append(el('div', 'hint', d.queue.length + ' problems, the ones several chapters ' +
-      'claim first' + (d.queueTotal > d.queue.length ? ' (of ' + d.queueTotal + ')' : '') +
-      ' · ' + done + ' solved'));
-    const list = el('div', 'qlist');
-    d.queue.forEach(q => {
-      const row = problemLink(q.id, 'qrow' + (q.status ? ' ' + q.status : ''));
-      row.append(el('span', 'qmark', q.status === 'solved' ? '✓' : q.status ? '·' : ''));
-      row.append(el('span', 'qtitle', q.title));
-      const tags = el('span', 'qtags');
-      if (q.difficulty) tags.append(el('span', 'tag ' + q.difficulty, q.difficulty));
-      if (q.company) tags.append(el('span', 'tag company', q.company));
-      if (q.chapters > 1) tags.append(el('span', 'tag plain', q.chapters + ' chapters'));
-      if (q.hasSolution) tags.append(el('span', 'tag count', 'solution'));
-      row.append(tags);
-      list.append(row);
-    });
-    box.append(list);
+    if (!d.queue.length) { box.append(el('p', 'hint', 'No problem in the bank uses this subject.')); return box; }
+    box.append(el('p', 'hint', queueWords(d, 'the ones that several chapters use come first')), queueList(d.queue));
     return box;
   },
 
@@ -347,104 +339,152 @@ const Study = {
   paintTopic() {
     const d = this.current;
     const pane = $('#topic');
-    pane.textContent = '';
-    pane.scrollTop = 0;
+    pane.textContent = ''; pane.scrollTop = 0;
+    const page = el('div', 'reading');
 
     const head = el('header', 'topic-head');
-    const line = el('div', 'meta-row');
-    const cat = el('button', 'tag topic link', d.category);
+    const say = el('div', 'topic-say');
+    const cat = el('button', 'linkbtn', d.category);
     cat.title = 'Everything in ' + d.category + ', in order';
     cat.onclick = () => Study.openSubject(d.subject);
-    line.append(cat);
-    if (d.kind === 'craft') line.append(el('span', 'tag stage', 'method chapter'));
-    else if (d.rare) line.append(el('span', 'tag warnish', 'rare here — 0 of ' +
-      (Study.index.problems || 0) + ' problems use it'));
-    else line.append(el('span', 'tag count', '#' + d.rank + ' by use · ' + d.count + ' problems'));
-    if (d.article) line.append(el('span', 'tag plain', fmtWords(d.article.words)));
-    head.append(el('h1', null, d.title), line);
-    if (d.covers && d.covers.length) {
-      head.append(el('div', 'hint', 'also covers: ' + d.covers.join(' · ')));
-    }
+    say.append(cat, el('h1', null, d.title));
+    const minutes = d.article ? Math.max(1, Math.round(d.article.words / 230)) : 0;
+    say.append(el('p', 'facts', (d.kind === 'craft' ? 'A chapter about how you work.' : d.rare ? 'No problem in this bank uses it; other interviews do.'
+      : nProblems(d.count) + ' in the bank use it.') + (minutes ? ' About ' + (minutes >= 90 ? Math.round(minutes / 30) / 2 + ' hours' : minutes + ' minutes') + ' to read.' : '') +
+      (d.covers && d.covers.length ? ' It also covers ' + d.covers.join(', ') + '.' : '')));
 
     const bar = el('div', 'statusbar');
     const st = (d.study || {}).status;
-    [['reading', 'Reading'], ['done', 'Read']].forEach(([s, label]) => {
-      const b = el('button', 'statusbtn ' + (s === 'done' ? 'solved' : 'attempted'), label);
+    [['reading', 'I am reading it'], ['done', 'I have read it']].forEach(([s, label]) => {
+      const b = el('button', 'pick-b', label);
       b.setAttribute('aria-pressed', st === s ? 'true' : 'false');
-      b.onclick = () => {
-        const next = st === s ? '' : s;
-        d.study.status = next;
-        const t = Study.index.topics.find(x => x.slug === d.slug);
-        if (t) t.status = next;
-        saver.queueTo('study:' + d.slug, 'api/study/' + encodeURIComponent(d.slug),
-                      { status: next }, 0);
-        Study.paintTopic(); Study.paintList();
-      };
+      b.onclick = () => this.mark(st === s ? '' : s);
       bar.append(b);
     });
-    if (state.current) {
-      const back = el('button', 'statusbtn mark', '← back to ' + state.current.title);
-      back.onclick = () => Study.close();
-      bar.append(back);
+    const left = readAt(d.slug);
+    const stop = left && d.article && (d.article.toc || []).find(x => x.id === left);
+    if (stop && st !== 'done') {
+      const go = el('button', 'linkbtn', 'Go on from “' + stop.text + '”');
+      go.onclick = () => this.jump(stop.id);
+      bar.append(go);
     }
-    head.append(bar);
-    if (d.mastery && d.mastery.of) head.append(masteryBar(d.mastery, true));
-    pane.append(head);
+    say.append(bar);
+    head.append(say);
+    const node = Sign.map && Sign.map[d.slug], fig = node && Sign.figure(node);
+    if (fig) head.append(fig);
+    page.append(head);
+    if (d.mastery && d.mastery.of) page.append(masteryBar(d.mastery, true));
 
     /* attempt before reading: a chapter read as the answer to a question you
      * have already struggled with sticks; one read cold does not */
     const tried = ((d.study || {}).extra || {}).tried;
     const gated = !!(d.article && d.tryFirst && !tried);
-    if (d.tryFirst) pane.append(this.tryFirst(gated));
+    if (d.tryFirst) page.append(this.tryFirst(gated));
 
     if (!d.article) {
-      pane.append(callout('warn', 'This chapter has not been written yet.',
-        'The topic is mapped and its practice queue below is live; the article is pending.'));
+      page.append(callout('warn', 'This chapter is not written yet.', 'Its problems are below, and they work.'));
     } else {
       const wrap = el('div', 'chapter-wrap' + (gated ? ' gated' : ''));
-      if (d.article.toc.length > 3) wrap.append(toc(d.article.toc));
       const body = el('article', 'chapter prose');
       body.innerHTML = d.article.html;
+      if (d.article.toc.length > 3 && !gated) wrap.append(toc(d.article.toc));
       wrap.append(body);
-      pane.append(wrap);
+      page.append(wrap);
       this.wireArticle(body);
       if (gated) {
+        body.inert = true;
         const lift = el('button', 'btn gate-lift', 'Read without trying first');
         lift.onclick = () => this.markTried({ pid: d.tryFirst.id, skipped: true, at: new Date().toISOString() });
         wrap.append(lift);
       }
     }
 
-    if (d.drill && d.drill.length) pane.append(this.drill());
+    if (d.drill && d.drill.length) page.append(this.drill());
+    if (d.related.length) page.append(this.linked('Read around it', 'What it needs, and what it leads to.', d.related));
+    page.append(this.queue());
 
-    if (d.related.length) {
-      const rel = el('div', 'related');
-      rel.append(el('h2', 'section', 'Read around it'));
-      const wrap = el('div', 'chips');
-      d.related.forEach(r => {
-        const b = el('button', 'chip ' + (r.kind === 'prerequisite' ? 'pre' : 'next'));
-        b.append(el('span', 'chip-kind', r.kind === 'prerequisite' ? 'needs' : 'next'),
-                 el('span', null, r.title));
-        if (!r.hasArticle) b.append(el('span', 'chip-kind', 'pending'));
-        b.onclick = () => Study.open(r.slug);
-        wrap.append(b);
-      });
-      rel.append(wrap);
-      pane.append(rel);
-    }
-
-    pane.append(this.queue());
-
-    pane.append(el('h2', 'section', 'Your notes on this topic'));
+    const nb = el('section', 'topic-own'), label = el('h2', 'section', 'Your notes');
     const notes = el('textarea', 'topic-notes');
-    notes.placeholder = 'The version of this you would write for yourself.';
+    notes.setAttribute('aria-label', 'Your notes on ' + d.title);
+    notes.placeholder = 'The version of this you would write for yourself. Saved as you type.';
     notes.value = (d.study || {}).notes || '';
     notes.oninput = () => {
       d.study.notes = notes.value;
       saver.queueTo('studynotes:' + d.slug, 'api/study/' + encodeURIComponent(d.slug),
                     { notes: notes.value });
     };
-    pane.append(notes, el('span', 'saved', 'saved as you type, in progress.db'));
+    nb.append(label, notes);
+    page.append(nb);
+
+    const next = this.nextChapter();
+    if (next) {
+      const n = el('button', 'next-ch'); n.append(el('span', null, 'Next chapter'), el('b', null, next.title));
+      n.onclick = () => Study.open(next.slug);
+      page.append(n);
+    }
+    pane.append(page);
+    this.follow();
+  },
+
+  mark(status) {
+    const d = this.current;
+    d.study.status = status;
+    const t = this.index.topics.find(x => x.slug === d.slug);
+    if (t) t.status = status;
+    (this.index.subjects || []).forEach(s => { if (s.chapters.some(c => c.slug === d.slug)) s.done = s.chapters.filter(c => (this.index.topics.find(x => x.slug === c.slug) || {}).status === 'done').length; });
+    saver.queueTo('study:' + d.slug, 'api/study/' + encodeURIComponent(d.slug), { status: status }, 0);
+    /* the page stays where it is; only the two buttons and the list change */
+    document.querySelectorAll('#topic .statusbar .pick-b').forEach((b, i) => {
+      const s = ['reading', 'done'][i];
+      b.setAttribute('aria-pressed', status === s ? 'true' : 'false');
+      b.onclick = () => this.mark(status === s ? '' : s);
+    });
+    this.paintList();
+  },
+
+  /* the next chapter with something to read, in the order of the subjects */
+  nextChapter() {
+    const all = (this.index.subjects || []).flatMap(s => s.chapters.map(c => this.index.topics.find(t => t.slug === c.slug))).filter(Boolean);
+    const at = all.findIndex(t => t.slug === this.current.slug);
+    return at < 0 ? null : all.slice(at + 1).find(t => t.hasArticle) || null;
+  },
+
+  heads() { return [...document.querySelectorAll('#topic .chapter h2[id]')]; },
+  jump(id) {
+    const t = document.getElementById(id);
+    if (t) $('#topic').scrollTo({ top: t.offsetTop - 28, behavior: Motion.on ? 'smooth' : 'auto' });
+  },
+
+  /* the list of sections follows the page, and the place you stopped is kept */
+  follow() {
+    const pane = $('#topic'), heads = this.heads(), slug = this.current.slug;
+    const links = [...document.querySelectorAll('#topic .toc-link')], line = $('#topic .toc-list');
+    if (!heads.length) { pane.onscroll = null; return; }
+    let queued = false;
+    const look = () => {
+      queued = false;
+      if (!heads[0].isConnected) return;
+      let at = -1;
+      heads.forEach((h, i) => { if (h.offsetTop - 120 <= pane.scrollTop) at = i; });
+      links.forEach((a, i) => { if (i === at) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); a.classList.toggle('past', i < at); });
+      const on = links[at];
+      if (on && line && line.scrollHeight > line.clientHeight) line.scrollTop = on.offsetTop - line.clientHeight / 2;
+      if (at > 0) readAt(slug, heads[at].id);
+    };
+    pane.onscroll = () => { if (!queued) { queued = true; requestAnimationFrame(look); } };
+    look();
+  },
+
+  /* j and k step through the sections, n opens the next chapter, / filters */
+  key(e) {
+    if (e.key === '/') { e.preventDefault(); $('#topicQ').focus(); $('#topicQ').select(); return true; }
+    if (!this.current || !state.topic || state.topic.startsWith('subject:')) return false;
+    if (e.key === 'n') { const n = this.nextChapter(); if (n) this.open(n.slug); return true; }
+    if (e.key !== 'j' && e.key !== 'k') return false;
+    const y = $('#topic').scrollTop, tops = this.heads().map(h => h.offsetTop - 28);
+    const to = e.key === 'j' ? tops.find(t => t > y + 4) : tops.reverse().find(t => t < y - 4);
+    if (to != null || e.key === 'k') $('#topic').scrollTo({ top: to || 0, behavior: Motion.on ? 'smooth' : 'auto' });
+    return true;
   },
 
   tryFirst(gated) {
@@ -452,29 +492,15 @@ const Study = {
     const t = d.tryFirst;
     const tried = ((d.study || {}).extra || {}).tried;
     const box = el('section', 'tryfirst' + (gated ? ' hot' : ''));
-    const line = el('div', 'tf-head');
-    line.append(el('span', 'tn-badge', gated ? 'Before you read' : 'you tried first'));
-    box.append(line);
-    const row = el('button', 'qrow');
-    row.append(el('span', 'qmark', t.status === 'solved' ? '✓' : t.status ? '·' : ''));
-    row.append(el('span', 'qtitle', t.title));
-    const tags = el('span', 'qtags');
-    if (t.difficulty) tags.append(el('span', 'tag ' + t.difficulty, t.difficulty));
-    if (t.company) tags.append(el('span', 'tag company', t.company));
-    if (t.hasSolution) tags.append(el('span', 'tag count', 'solution'));
-    row.append(tags);
-    row.onclick = () => this.goTry(t);
+    box.append(el('h2', null, gated ? 'Try this before you read' : tried && tried.skipped ? 'You skipped this one. It is still worth doing.' : 'You tried this first'));
+    if (gated) box.append(el('p', null, 'Give it fifteen minutes. Struggling first and reading second is how the idea sticks; it does not matter whether you solve it.'));
+    const list = queueList([t]);
+    list.querySelector('a').onclick = (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); this.goTry(t); };
+    box.append(list);
     if (gated) {
-      box.append(el('p', 'hint',
-        'Give this fifteen minutes before the chapter. Struggling first and then reading ' +
-        'is how the idea sticks; it does not matter whether you solve it.'));
-      box.append(row);
-      const go = el('button', 'btn primary', 'Open it with a 15-minute clock');
+      const go = el('button', 'btn primary', 'Open it with a 15 minute clock');
       go.onclick = () => this.goTry(t);
-      const goRow = el('div', 'rowbtns'); goRow.append(go); box.append(goRow);
-    } else {
-      box.append(row);
-      if (tried && tried.skipped) box.append(el('span', 'hint', 'skipped the attempt — it is still worth doing'));
+      const row = el('div', 'rowbtns'); row.append(go); box.append(row);
     }
     return box;
   },
@@ -512,9 +538,8 @@ const Study = {
     box.append(el('h2', 'section', 'Is it this topic?'));
     const prev = ((d.study || {}).extra || {}).drill;
     box.append(el('p', 'hint',
-      'Half of these want ' + d.title + '; half are neighbours that look like it. ' +
-      'Decide from the opening lines, the way you would in the first minute of an interview.' +
-      (prev ? ' Last time: ' + prev.score + ' of ' + prev.total + '.' : '')));
+      'Half of these want ' + d.title + '. The other half only look like it. Decide from the opening lines, as you would in the first minute of an interview.' +
+      (prev ? ' Last time you had ' + prev.score + ' of ' + prev.total + '.' : '')));
     const answers = {};
     const cards = el('div', 'drill-cards');
     const score = el('div', 'drill-score');
@@ -537,8 +562,8 @@ const Study = {
       const top = el('div', 'drill-top');
       top.append(el('span', 'pcard-title', x.title));
       const tags = el('span', 'pcard-tags');
-      if (x.difficulty) tags.append(el('span', 'tag ' + x.difficulty, x.difficulty));
-      if (x.company) tags.append(el('span', 'tag company', x.company));
+      if (x.company) tags.append(companyLabel(x.company));
+      if (x.difficulty) tags.append(el('span', 'lvl ' + x.difficulty, pretty(x.difficulty)));
       top.append(tags);
       c.append(top, el('p', 'drill-text', x.excerpt));
       const btns = el('div', 'rowbtns');
@@ -549,11 +574,11 @@ const Study = {
         if (x.id in answers) return;
         answers[x.id] = v;
         const ok = v === x.isTopic;
-        verdict.textContent = ok ? '✓ right' : ('✗ it is ' + (x.isTopic ? '' : 'not ') + d.title);
+        verdict.textContent = ok ? 'Right.' : 'It is ' + (x.isTopic ? '' : 'not ') + d.title + '.';
         verdict.className = 'drill-verdict ' + (ok ? 'good' : 'bad');
         c.classList.add(ok ? 'right' : 'wrong');
-        const open = problemLink(x.id, 'btn ghost', 'Open it');
-        btns.append(open);
+        yes.disabled = no.disabled = true;
+        btns.append(problemLink(x.id, 'btn ghost', 'Open it'));
         if (Object.keys(answers).length === d.drill.length) finish();
       };
       yes.onclick = () => answer(true);
@@ -581,29 +606,12 @@ const Study = {
     const box = el('section', 'queue');
     box.append(el('h2', 'section', 'Practise it'));
     if (!d.queue.length) {
-      box.append(el('div', 'hint', d.kind === 'craft'
-        ? 'No queue: this chapter is about how you work, so practise it on every problem.'
-        : 'No problem in the bank uses this topic. It is rare here — worth knowing, ' +
-          'but nothing to drill against locally.'));
+      box.append(el('p', 'hint', d.kind === 'craft'
+        ? 'This chapter is about how you work, so every problem practises it.'
+        : 'No problem in the bank uses this topic, so there is nothing to practise on here.'));
       return box;
     }
-    const done = d.queue.filter(q => q.status === 'solved').length;
-    box.append(el('div', 'hint', d.queue.length + ' problems, easiest first' +
-      (d.queueTotal > d.queue.length ? ' (of ' + d.queueTotal + ')' : '') +
-      ' · ' + done + ' solved'));
-    const list = el('div', 'qlist');
-    d.queue.forEach(q => {
-      const row = problemLink(q.id, 'qrow' + (q.status ? ' ' + q.status : ''));
-      row.append(el('span', 'qmark', q.status === 'solved' ? '✓' : q.status ? '·' : ''));
-      row.append(el('span', 'qtitle', q.title));
-      const tags = el('span', 'qtags');
-      if (q.difficulty) tags.append(el('span', 'tag ' + q.difficulty, q.difficulty));
-      if (q.company) tags.append(el('span', 'tag company', q.company));
-      if (q.hasSolution) tags.append(el('span', 'tag count', 'solution'));
-      row.append(tags);
-      list.append(row);
-    });
-    box.append(list);
+    box.append(el('p', 'hint', queueWords(d, 'easiest first')), queueList(d.queue));
     return box;
   },
 
@@ -618,11 +626,14 @@ const Study = {
       const saved = scratch[idx];
       if (saved != null) code.textContent = saved;
       const bar = el('div', 'snippet-bar');
-      bar.append(el('span', 'snippet-lang', box.getAttribute('data-lang') || 'text'));
+      if (!box.classList.contains('runnable') && (box.getAttribute('data-lang') || 'text') === 'text') bar.hidden = true;
+      bar.append(el('span', 'snippet-lang', pretty(box.getAttribute('data-lang') || 'text')));
+      Ink.paint(code);
       if (box.classList.contains('runnable')) {
         code.setAttribute('contenteditable', 'plaintext-only');
         code.spellcheck = false;
         code.addEventListener('input', () => {
+          Ink.paint(code);
           const s = Object.assign({}, (Study.current.study || {}).scratch || {});
           s[idx] = code.textContent;
           Study.current.study.scratch = s;
@@ -635,9 +646,9 @@ const Study = {
         const spec = d.article.snippets[idx] || {};
         const recalled = (((d.study || {}).extra || {}).recall || {})[idx];
         let recalling = false;
-        const memBadge = el('span', 'snippet-recalled', recalled ? '✓ written from memory' : '');
+        const memBadge = el('span', 'snippet-recalled', recalled ? 'Written from memory' : '');
         run.onclick = async () => {
-          run.disabled = true; run.textContent = 'running…';
+          run.disabled = true; run.textContent = 'Running';
           out.hidden = false; out.className = 'snippet-out';
           out.textContent = '';
           try {
@@ -656,7 +667,7 @@ const Study = {
               const recall = Object.assign({}, ((d.study || {}).extra || {}).recall || {});
               recall[idx] = true;
               Study.saveExtra({ recall: recall });
-              memBadge.textContent = '✓ written from memory';
+              memBadge.textContent = 'Written from memory';
               if (d.mastery && !d.mastery.steps.recalled) {
                 d.mastery.steps.recalled = true; d.mastery.done += 1;
                 const bar = $('.mastery', $('#topic'));
@@ -674,7 +685,7 @@ const Study = {
           fromMemory = el('button', 'snippet-reset', 'From memory');
           fromMemory.title = 'Blank the function bodies; the asserts grade what you type';
           fromMemory.onclick = () => {
-            code.textContent = spec.stub;
+            code.textContent = spec.stub; Ink.paint(code);
             recalling = true;
             out.hidden = true;
             code.focus();
@@ -689,12 +700,12 @@ const Study = {
           saver.queueTo('studyscratch:' + d.slug,
                         'api/study/' + encodeURIComponent(d.slug), { scratch: s }, 0);
           const fresh = (d.article.snippets[idx] || {}).code || '';
-          code.textContent = fresh;
+          code.textContent = fresh; Ink.paint(code);
         };
         const toEditor = el('button', 'snippet-reset', 'To editor');
         toEditor.title = 'Copy this into the problem editor';
         toEditor.onclick = () => {
-          if (!state.editor) { toEditor.textContent = 'open a problem first'; return; }
+          if (!state.editor) { toEditor.textContent = 'Open a problem first'; return; }
           state.editor.setValue(code.textContent);
           Study.close();
         };
@@ -746,6 +757,18 @@ const Study = {
   wire() {
     const q = $('#topicQ');
     q.oninput = () => { Study.filter = q.value; Study.paintList(); };
+    q.onkeydown = (e) => {
+      if (e.key === 'Enter') { const f = $('#study .tn-row'); if (f) f.click(); }
+      else if (e.key === 'ArrowDown') { e.preventDefault(); const f = $('#study .tn-row'); if (f) f.focus(); }
+    };
+    $('#study').addEventListener('keydown', (e) => {
+      const row = e.target.closest('.tn-row');
+      if (!row || (e.key !== 'ArrowDown' && e.key !== 'ArrowUp')) return;
+      e.preventDefault();
+      const all = [...document.querySelectorAll('#study .tn-row')], to = all[all.indexOf(row) + (e.key === 'ArrowDown' ? 1 : -1)];
+      (to || q).focus();
+    });
+    $('#studyIndexBtn').onclick = () => Study.openIndex();
     $('#studyCloseBtn').onclick = () => Study.close();
     wireStudySplitter();
   },
@@ -760,63 +783,99 @@ function fmtWords(n) {
   return n >= 1000 ? Math.round(n / 100) / 10 + 'k words' : n + ' words';
 }
 
+/* where you stopped in a chapter: read it, or write it down */
+function readAt(slug, id) {
+  let all = {};
+  try { all = JSON.parse(localStorage.getItem('fp:readat') || '{}'); } catch (e) { /* private mode */ }
+  if (!id) return all[slug] || '';
+  if (all[slug] === id) return id;
+  delete all[slug]; all[slug] = id;
+  const keep = Object.entries(all).slice(-60);
+  try { localStorage.setItem('fp:readat', JSON.stringify(Object.fromEntries(keep))); } catch (e) { /* private mode */ }
+  return id;
+}
+
 function callout(kind, title, text) {
   const c = el('div', 'callout ' + kind);
-  c.innerHTML = '<b>' + esc(title) + '</b> ' + esc(text || '');
+  c.append(el('b', null, title), ' ' + (text || ''));
   return c;
 }
 
+/* the sections of the chapter: beside it when there is room, folded above it when not */
 function toc(items) {
-  const box = el('nav', 'toc');
-  box.append(el('div', 'toc-head', 'In this chapter'));
-  const list = el('div', 'toc-list');
+  const wide = matchMedia('(min-width:1240px)').matches;
+  const box = el('details', 'toc');
+  box.open = wide;
+  box.append(el('summary', 'toc-head', 'In this chapter'));
+  const list = el('nav', 'toc-list'); list.setAttribute('aria-label', 'Sections');
   items.filter(i => i.level === 2).forEach(i => {
     const a = el('button', 'toc-link', i.text);
-    a.onclick = () => {
-      const t = document.getElementById(i.id);
-      if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    };
+    a.onclick = () => { if (!matchMedia('(min-width:1240px)').matches) box.open = false; Study.jump(i.id); };
     list.append(a);
   });
   box.append(list);
   return box;
 }
 
-function chipRow(items, kind) {
+function chipRow(items) {
   const wrap = el('div', 'chips');
   items.forEach(r => {
-    const b = el('button', 'chip ' + (kind === 'needs' ? 'pre' : 'next'));
-    b.append(el('span', 'chip-kind', r.subjectName || kind), el('span', null, r.title));
-    if (!r.hasArticle) b.append(el('span', 'chip-kind', 'pending'));
+    const b = el('button', 'chip');
+    b.append(el('span', null, r.title));
+    const more = [r.kind === 'prerequisite' ? 'needed first' : r.kind ? 'comes next' : r.subjectName, r.hasArticle ? '' : 'not written yet'].filter(Boolean).join(', ');
+    if (more) b.append(el('span', 'chip-kind', more));
     b.onclick = () => Study.open(r.slug);
     wrap.append(b);
   });
   return wrap;
 }
 
+function queueWords(d, order) {
+  const done = d.queue.filter(q => q.status === 'solved').length;
+  return d.queue.length + (d.queueTotal > d.queue.length ? ' of its ' + d.queueTotal.toLocaleString() : '') + ' problems, ' + order + '. ' +
+    (done ? 'You have solved ' + done + '.' : 'None solved yet.');
+}
+function queueList(items) {
+  const list = el('div', 'qlist');
+  items.forEach(q => {
+    const row = problemLink(q.id, 'qrow');
+    row.append(el('span', 'floor' + (q.status ? ' ' + q.status : '')), el('span', 'qtitle r-name', cleanTitle(q.title) || q.title));
+    if (q.chapters > 1) row.append(el('span', 'q-note', 'in ' + q.chapters + ' chapters'));
+    if (q.hasSolution) row.append(el('span', 'q-note', 'has a solution'));
+    row.append(q.company ? companyLabel(q.company, 'q-co') : el('span', 'q-co'), el('span', q.difficulty ? 'q-lvl lvl ' + q.difficulty : 'q-lvl', q.difficulty ? pretty(q.difficulty) : ''));
+    list.append(row);
+  });
+  return list;
+}
+
 const MISTAKE_LABEL = {
-  'misread': 'misread the statement', 'wrong-tool': 'picked the wrong tool',
-  'wrong-state': 'wrong state or invariant', 'off-by-one': 'off by one',
-  'edge-case': 'missed an edge case', 'complexity': 'too slow', 'bug': 'plain bug',
-  'none': 'nothing went wrong',
+  'misread': 'Misread the statement', 'wrong-tool': 'Picked the wrong tool',
+  'wrong-state': 'Wrong state or invariant', 'off-by-one': 'Off by one',
+  'edge-case': 'Missed an edge case', 'complexity': 'Too slow', 'bug': 'Plain bug',
+  'none': 'Nothing went wrong',
 };
 
-/* n of m steps, as a row of pips; the long form names them */
-function masteryBar(m, long) {
-  const names = { tried: 'tried a problem first', read: 'read the chapter',
-                  recalled: 'wrote the code from memory', drilled: 'told it apart from its neighbours',
-                  solved: 'solved ' + m.solvedOf + ' of its problems' };
-  const box = el('span', 'mastery' + (long ? ' long' : ''));
-  box.title = m.done + ' of ' + m.of + ' mastery steps';
+/* a chapter is a small building too: one floor for each step towards knowing it */
+const STEP_WORDS = (m) => ({ tried: 'Try a problem first', read: 'Read the chapter', recalled: 'Write the code from memory',
+  drilled: 'Tell it apart from its neighbours', solved: 'Solve ' + m.solvedOf + ' of its problems' });
+function stepsMark(t) {
+  const box = el('span', 'steps'), m = t.mastery || {}, of = m.of || 1, done = m.of ? m.done : t.status === 'done' ? 1 : 0;
+  if (!done) { box.className = 'steps none'; return box; }       // a mark means you have begun
+  for (let i = of - 1; i >= 0; i--) box.append(el('i', i < done ? 'on' : ''));
+  box.setAttribute('role', 'img');
+  box.setAttribute('aria-label', done + ' of ' + of + ' steps done');
+  box.title = done + ' of ' + of + ' steps done';
+  return box;
+}
+function masteryBar(m) {
+  const words = STEP_WORDS(m), box = el('ol', 'mastery');
+  box.setAttribute('aria-label', m.done + ' of ' + m.of + ' steps to know this topic');
   Object.entries(m.steps).forEach(([k, v]) => {
     if (v === null) return;
-    const pip = el('i', 'pip' + (v ? ' on' : ''));
-    pip.title = names[k] + (k === 'solved' && !v ? ' (' + m.solved + ' so far)' : '');
-    if (long) {
-      const lab = el('span', 'pip-label' + (v ? ' on' : ''));
-      lab.append(pip, document.createTextNode(names[k]));
-      box.append(lab);
-    } else box.append(pip);
+    const li = el('li', v ? 'on' : '');
+    li.append(el('span', null, words[k] + (k === 'solved' && !v && m.solved ? ', ' + m.solved + ' so far' : '')));
+    if (v) li.setAttribute('aria-label', words[k] + ', done');
+    box.append(li);
   });
   return box;
 }
@@ -824,18 +883,12 @@ function masteryBar(m, long) {
 function reviewList(due, title) {
   const box = el('section', 'reviews');
   box.append(el('h2', 'section', title));
-  box.append(el('p', 'hint', 'Solved once is forgotten in two weeks. Re-solve each from a blank editor; ' +
-    'say honestly whether you needed help, and it comes back sooner or later accordingly.'));
+  box.append(el('p', 'hint', 'Start each from an empty editor, then say honestly how it went. It comes back later if you did it alone, and tomorrow if you did not.'));
   const list = el('div', 'qlist');
   due.forEach(r => {
     const row = el('div', 'qrow review-row');
-    const open = problemLink(r.id, 'qtitle', r.title);
-    const tags = el('span', 'qtags');
-    if (r.difficulty) tags.append(el('span', 'tag ' + r.difficulty, r.difficulty));
-    if (r.subject) tags.append(el('span', 'tag plain', r.subject));
-    tags.append(el('span', 'tag count', 'stage ' + (r.stage + 1) + (r.lapses ? ' · ' + r.lapses + ' lapses' : '')));
-    const pass = el('button', 'btn', 'Re-solved it');
-    const fail = el('button', 'btn ghost', 'Needed help');
+    const note = el('span', 'q-note', 'Time ' + (r.stage + 1) + (r.lapses ? ', forgotten ' + r.lapses + (r.lapses === 1 ? ' time' : ' times') : ''));
+    const pass = el('button', 'btn small', 'Solved it alone'), fail = el('button', 'btn small', 'Needed help');
     const mark = async (passed) => {
       pass.disabled = fail.disabled = true;
       try {
@@ -843,96 +896,69 @@ function reviewList(due, title) {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ passed: passed }),
         });
-        row.classList.add(passed ? 'solved' : 'attempted');
-        tags.append(el('span', 'tag ' + (passed ? 'easy' : 'medium'),
-                       passed ? 'next in ' + [10, 30, 90, 90][Math.min(r.stage, 3)] + ' days' : 'back tomorrow'));
-      } catch (e) { pass.disabled = fail.disabled = false; }
+        row.classList.add('done');
+        if (Study.reviews) Study.reviews.due = (Study.reviews.due || []).filter(x => x.id !== r.id);
+        note.textContent = passed ? 'Back in ' + [10, 30, 90, 90][Math.min(r.stage, 3)] + ' days' : 'Back tomorrow';
+        pass.remove(); fail.remove();
+      } catch (e) { pass.disabled = fail.disabled = false; Shell.say('That was not saved: ' + e.message); }
     };
     pass.onclick = () => mark(true); fail.onclick = () => mark(false);
-    row.append(el('span', 'qmark', '↻'), open, tags, pass, fail);
+    row.append(el('span', 'floor review'), problemLink(r.id, 'qtitle r-name', cleanTitle(r.title) || r.title));
+    if (r.difficulty) row.append(el('span', 'q-lvl lvl ' + r.difficulty, pretty(r.difficulty)));
+    row.append(note, pass, fail);
     list.append(row);
   });
   box.append(list);
   return box;
 }
 
-function welcome(index) {
-  const box = el('div', 'welcome');
-  box.append(el('h1', null, 'Study space'));
-  const subs = index.subjects || [];
-  box.append(el('p', 'lede',
-    subs.length + ' subjects, ' + index.topics.length + ' chapters, each filed under ' +
-    'what it builds on. ' + index.withArticles + ' chapters written. Pick a subject to see ' +
-    'everything in it in the order to learn it, or a chapter on the left.'));
+/* Colour for the code in a chapter, laid over the text without touching it, so a
+   snippet you are typing in stays plain text underneath (CSS custom highlights). */
+const Ink = {
+  RULES: [['com', /#[^\n]*|\/\/[^\n]*/y], ['str', /"""[\s\S]*?"""|'''[\s\S]*?'''|[rbf]?"(?:\\.|[^"\\\n])*"|[rbf]?'(?:\\.|[^'\\\n])*'/y],
+    ['num', /\b\d[\d_.]*(?:e[+-]?\d+)?\b/yi],
+    ['kw', /\b(?:def|class|return|if|elif|else|for|while|in|not|and|or|is|import|from|as|with|yield|lambda|pass|break|continue|raise|try|except|finally|assert|None|True|False|int|void|bool|const|auto|new|public|private|static|struct|SELECT|FROM|WHERE|JOIN|GROUP|ORDER|BY|ON|LEFT|HAVING|LIMIT)\b/y],
+    ['def', /\b[A-Za-z_]\w*(?=\()/y], ['', /\w+|\s+|[^\w\s]/y]],
+  marks: new WeakMap(),
+  paint(code) {
+    if (!window.Highlight || !CSS.highlights) return;
+    (this.marks.get(code) || []).forEach(([k, r]) => { const h = CSS.highlights.get('ink-' + k); if (h) h.delete(r); });
+    const mine = [], walk = document.createTreeWalker(code, NodeFilter.SHOW_TEXT);
+    for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+      const s = n.data;
+      for (let i = 0; i < s.length;) {
+        let step = 1;
+        for (const [k, re] of this.RULES) {
+          re.lastIndex = i;
+          const m = re.exec(s);
+          if (!m) continue;
+          step = m[0].length;
+          if (k) {
+            const r = new Range(); r.setStart(n, i); r.setEnd(n, i + step);
+            if (!CSS.highlights.has('ink-' + k)) CSS.highlights.set('ink-' + k, new Highlight());
+            CSS.highlights.get('ink-' + k).add(r); mine.push([k, r]);
+          }
+          break;
+        }
+        i += step;
+      }
+    }
+    this.marks.set(code, mine);
+  },
+};
 
-  /* today's work first: what is owed, then a problem you cannot pre-classify */
-  const reviews = (window.__BOOT__ && window.__BOOT__.reviews) || Study.reviews;
-  if (reviews && reviews.due && reviews.due.length) {
-    box.append(reviewList(reviews.due, reviews.due.length + ' owed a re-solve today'));
-  } else if (reviews && reviews.later) {
-    box.append(el('p', 'hint', 'Nothing owed a re-solve today; ' + reviews.later + ' scheduled.'));
-  }
-  const mixed = el('section', 'mixed');
-  const mbtn = el('button', 'btn primary', 'Mixed drill: one problem, tool unknown');
-  const mhint = el('span', 'hint', 'Drawn from the subjects you have started. Choosing the tool is the interview.');
-  mbtn.onclick = async () => {
-    mbtn.disabled = true;
-    try {
-      const r = await api('api/mixed');
-      if (!r.problem) { mhint.textContent = 'No mixed drill yet: ' + r.reason + '.'; mbtn.disabled = false; return; }
-      if (window.Timer) Timer.start(30 * 60000);
-      await openProblem(r.problem.id);
-    } catch (e) { mhint.textContent = e.message; mbtn.disabled = false; }
-  };
-  mixed.append(mbtn, mhint);
-  box.append(mixed);
-  const grid = el('div', 'welcome-grid');
-  subs.forEach(s => {
-    const card = el('button', 'wcard');
-    card.append(el('div', 'wcard-title', s.name));
-    card.append(el('div', 'wcard-sub', s.chapters.length + ' chapters · ' +
-      s.count.toLocaleString() + ' problems' +
-      (s.done ? ' · ' + s.done + ' read' : '')));
-    if (s.blurb) card.append(el('div', 'wcard-sum', s.blurb));
-    card.onclick = () => Study.openSubject(s.slug);
-    grid.append(card);
-  });
-  box.append(grid);
-  const rare = index.topics.filter(t => t.rare);
-  if (rare.length) {
-    box.append(el('h2', 'section', 'Rare here'));
-    box.append(el('p', 'hint',
-      'Nothing in this bank uses these. They are in the canon because interviews ' +
-      'elsewhere do use them, and the chapters say so plainly.'));
-    const wrap = el('div', 'chips');
-    rare.forEach(t => {
-      const b = el('button', 'chip', t.title);
-      b.onclick = () => Study.open(t.slug);
-      wrap.append(b);
-    });
-    box.append(wrap);
-  }
-  return box;
-}
-
-/* the same drag-to-resize as the workspace, on its own key */
+/* drag the edge between the list and the board; the width is remembered */
 function wireStudySplitter() {
   const bar = $('#studySplit'), main = $('#study');
-  const KEY = 'fp:studysplit';
-  const apply = (px) => main.style.gridTemplateColumns = px + 'px 6px 1fr';
-  const saved = parseInt(localStorage.getItem(KEY) || '0', 10);
-  if (saved > 180) apply(saved);
-  let dragging = false;
-  bar.addEventListener('mousedown', (e) => { dragging = true; e.preventDefault();
-    document.body.classList.add('dragging'); });
-  window.addEventListener('mousemove', (e) => {
-    if (!dragging) return;
-    const px = Math.max(220, Math.min(e.clientX - main.getBoundingClientRect().left,
-                                      window.innerWidth - 420));
-    apply(px); remember('studysplit', String(px));
+  const apply = (px) => main.style.setProperty('--rail', px + 'px');
+  const saved = parseInt(localStorage.getItem('fp:studysplit') || '0', 10);
+  if (saved > 220 && saved < 620) apply(saved);
+  bar.addEventListener('pointerdown', (e) => {
+    e.preventDefault(); bar.setPointerCapture(e.pointerId);
+    document.body.classList.add('dragging');
+    const x0 = main.getBoundingClientRect().left + parseFloat(getComputedStyle(main).paddingLeft);
+    bar.onpointermove = (m) => { const px = Math.round(Math.max(240, Math.min(m.clientX - x0 - 8, 600))); apply(px); remember('studysplit', String(px)); };
   });
-  window.addEventListener('mouseup', () => {
-    dragging = false; document.body.classList.remove('dragging');
-  });
-  bar.addEventListener('dblclick', () => { apply(320); remember('studysplit', '320'); });
+  bar.addEventListener('lostpointercapture', () => { bar.onpointermove = null; document.body.classList.remove('dragging'); });
+  bar.addEventListener('dblclick', () => { main.style.removeProperty('--rail'); try { localStorage.removeItem('fp:studysplit'); } catch (e) { /* private mode */ } });
 }

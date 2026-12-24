@@ -20,6 +20,7 @@ window.PyEditor = (function () {
 
   function tabKey(c) {
     if (vimCommandMode(c)) return CodeMirror.Pass;
+    if (window.Power && Power.tab(c)) return;          /* a pattern's key, or its next stop */
     if (c.somethingSelected()) return c.indentSelection('add');
     const cur = c.getCursor(), n = indentUnit(c);
     const line = c.getLine(cur.line);
@@ -457,11 +458,13 @@ window.PyEditor = (function () {
     const cmMode = { cpp: 'text/x-c++src', java: 'text/x-java', rust: 'rust', go: 'text/x-go' }[lang] || 'python';
     if (lang === 'go' && window.GoComplete) window.GoComplete.preload();   /* std API, once */
     const cm = CodeMirror.fromTextArea(textarea, {
-      theme: 'material-darker', mode: cmMode, lineNumbers: true,
+      theme: 'city', screenReaderLabel: 'Code', mode: window.Power ? Power.modeFor(cmMode) : cmMode, lineNumbers: true,
       indentUnit: 4, tabSize: 4, indentWithTabs: false, smartIndent: true,
       electricChars: true, autoCloseBrackets: true, matchBrackets: true,
       styleActiveLine: true, lineWrapping: false, showCursorWhenSelecting: true,
-      gutters: opts.lint ? ['CodeMirror-linenumbers', 'CodeMirror-lint-markers'] : ['CodeMirror-linenumbers'],
+      gutters: ['CodeMirror-linenumbers'].concat(opts.lint ? ['CodeMirror-lint-markers'] : [], ['CodeMirror-foldgutter']),
+      foldGutter: !!CodeMirror.optionHandlers.foldGutter,
+      foldOptions: { widget: '...' },
       lint: opts.lint && CodeMirror.optionHandlers && CodeMirror.optionHandlers.lint ? {
         async: true, delay: 900, lintOnChange: true,
         getAnnotations: (text, done) => {
@@ -502,8 +505,6 @@ window.PyEditor = (function () {
         'Shift-F3': (c) => (window.EditKit && EditKit.findNext(c, -1)) || c.execCommand('findPrev'),
         'Ctrl-Space': (c) => complete(c),
         'Shift-Ctrl-K': (c) => c.execCommand('deleteLine'),
-        'Alt-Up': (c) => c.execCommand('swapLineUp'),
-        'Alt-Down': (c) => c.execCommand('swapLineDown'),
       },
     });
 
@@ -526,6 +527,8 @@ window.PyEditor = (function () {
           // Enter takes the highlighted suggestion (as in VS Code); Esc closes
           // the list when you really wanted a new line.
           Enter: (cm2, h) => h.pick(),
+          /* with vim one Esc is enough: the list closes and you are in normal mode */
+          Esc: (cm2, h) => { h.close(); if (cm2.state.vim && cm2.state.vim.insertMode) CodeMirror.Vim.handleKey(cm2, '<Esc>'); },
           Home: (cm2, h) => { h.close(); return CodeMirror.Pass; },
           End: (cm2, h) => { h.close(); return CodeMirror.Pass; },
         },
@@ -536,7 +539,7 @@ window.PyEditor = (function () {
        - the first letter matches a few thousand names, so a list on it is one
        long guess that hides the code behind it on every single word typed. */
     cm.on('inputRead', (c, ch) => {
-      if (c.state.completionActive) return;
+      if (c.state.completionActive || (window.Power && !Power.prefs.autocomplete)) return;
       const t = ch.text && ch.text[0];
       if (!t) return;
       if (t === '.') { complete(c); return; }
@@ -553,32 +556,20 @@ window.PyEditor = (function () {
     });
 
     /* --- relative line numbers ---------------------------------------- */
-    /* The gutter is repainted by CodeMirror with absolute numbers; only the
-       visible copy is rewritten. _lastSet detects a fresh repaint so _abs
-       stays correct. */
+    /* CodeMirror paints the real numbers; only the visible copy is rewritten, and
+       again after each of its repaints. */
     let relative = !!opts.relative;
-    const patchRel = () => {
-      if (!relative) return;
-      const cur = cm.getCursor().line + 1;
-      cm.display.lineDiv.querySelectorAll('.CodeMirror-linenumber').forEach(el => {
-        const t = el.textContent;
-        if (el._lastSet !== t) {
-          const n = parseInt(t, 10);
-          if (!isNaN(n) && /^\d+$/.test(t)) el._abs = n;
-        }
-        if (el._abs == null) return;
-        const d = el._abs - cur;
-        const out = d === 0 ? String(el._abs) : String(Math.abs(d));
-        el.textContent = out;
-        el._lastSet = out;
+    const number = (from) => {
+      let n = cm.display.viewFrom;
+      cm.display.view.forEach((v) => {
+        const node = v.lineNumber, out = String(from == null || n === from ? n + 1 : Math.abs(n - from));
+        if (node && node.textContent !== out) node.textContent = out;
+        n += v.size;
       });
     };
-    const restoreRel = () => {
-      cm.display.lineDiv.querySelectorAll('.CodeMirror-linenumber').forEach(el => {
-        if (el._abs != null) el.textContent = String(el._abs);
-        delete el._lastSet; delete el._abs;
-      });
-    };
+    const patchRel = () => { if (relative) number(cm.getCursor().line); };
+    const restoreRel = () => number(null);
+    cm.on('update', patchRel);
     cm.on('cursorActivity', patchRel);
     cm.on('changes', patchRel);
     cm.on('scroll', patchRel);
@@ -601,8 +592,19 @@ window.PyEditor = (function () {
       });
     }
 
+    if (window.Power) Power.attach(cm, { lang: lang, say: opts.say });
+    cm.state.fpRun = () => opts.onRun && opts.onRun();
+    cm.state.fpSubmit = () => opts.onSubmit && opts.onSubmit();
+    if (opts.onKeys && CodeMirror.Vim) {      /* the keys of an unfinished command */
+      let keys = '';
+      const tell = () => opts.onKeys((cm.state.vim || {}).insertMode ? '' : keys);
+      cm.on('vim-keypress', (k) => { keys = k === '<Esc>' ? '' : keys + k; setTimeout(tell, 0); });
+      cm.on('vim-command-done', () => { keys = ''; setTimeout(tell, 0); });
+    }
+
     const handle = {
       cm: cm,
+      complete: () => complete(cm),
       getValue: () => cm.getValue(),
       setValue: (v) => { cm.setValue(v == null ? '' : v); },
       setReadOnly: (ro) => cm.setOption('readOnly', ro ? 'nocursor' : false),

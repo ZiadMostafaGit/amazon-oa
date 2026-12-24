@@ -25,10 +25,11 @@ const state = {
   offset: 0, limit: 50, total: 0, items: [], current: null, facets: null,
   env: null, lang: null, dirty: false,
   editor: null, editorKey: '', buffers: {},
+  editors: {},           // one per language of this problem: each keeps its cursor and undo
   vim: localStorage.getItem('fp:vim') === '1',
   relno: localStorage.getItem('fp:relno') !== '0',
-  fontSize: parseInt(localStorage.getItem('fp:fs') || '14', 10),
-  caseForm: null,        // null | "one" | "many"
+  fontSize: parseInt(localStorage.getItem('fp:fs') || (innerWidth > 860 ? '16' : '14'), 10),
+  paneTab: 'problem',    // which part of the statement pane shows
   bulkText: null,
   topic: '', studyOpen: false, topics: null, finderOpen: false, pathOpen: false, todayOpen: false,
   browseOpen: false, drawerOpen: false, mock: null,
@@ -106,7 +107,7 @@ const FACET_TITLES = {
 const FACET_ORDER = ['stage', 'difficulty', 'company', 'topic', 'employment',
                      'role', 'platform', 'format'];
 const UNSET = '__unset__';
-const optLabel = (v, key) => v.value === UNSET ? '(not set)' : key === 'company' ? String(v.value) : pretty(v.value);
+const optLabel = (v, key) => v.value === UNSET ? 'Not given' : key === 'company' ? String(v.value) : pretty(v.value);
 
 function facetBlock(key, values) {
   const open = state.filters[key].size > 0 || ['stage', 'difficulty'].includes(key);
@@ -123,7 +124,8 @@ function facetBlock(key, values) {
   if (values.length > 12) {
     filterInput = el('input');
     filterInput.type = 'text';
-    filterInput.placeholder = 'filter ' + (FACET_TITLES[key] || key).toLowerCase() + '…';
+    filterInput.placeholder = { company: 'Find a company', topic: 'Find a topic', role: 'Find a role', platform: 'Find a platform' }[key] || 'Find one';
+    filterInput.setAttribute('aria-label', filterInput.placeholder);
     d.append(filterInput);
   }
   const render = (needle) => {
@@ -169,14 +171,14 @@ function renderFilters() {
     wrap.append(i); return wrap;
   };
   const r1 = el('div', 'row2');
-  r1.append(mk('newest sighting from', 'seenFrom', 'date'),
-            mk('to', 'seenTo', 'date'));
+  r1.append(mk('Last seen from', 'seenFrom', 'date'),
+            mk('To', 'seenTo', 'date'));
   const r2 = el('div', 'row2');
-  r2.append(mk('seen on any date from', 'seenOnFrom', 'date'),
-            mk('to', 'seenOnTo', 'date'));
+  r2.append(mk('Seen on any day from', 'seenOnFrom', 'date'),
+            mk('To', 'seenOnTo', 'date'));
   const r3 = el('div', 'row2');
-  r3.append(mk('seen at least N times', 'minSeen', 'number'),
-            mk('and at most', 'maxSeen', 'number'));
+  r3.append(mk('Times seen, at least', 'minSeen', 'number'),
+            mk('At most', 'maxSeen', 'number'));
   d.append(r1, r2, r3);
   d.append(el('div', 'hint', 'The bank spans ' + (f.meta.earliest || '?') + ' to ' +
                              (f.meta.latest || '?') + '.'));
@@ -186,8 +188,8 @@ function renderFilters() {
   const p = el('details', 'facet'); p.open = !!(state.status || state.bookmarked || state.hasNotes);
   const ps = el('summary'); ps.append(el('span', null, 'My progress')); p.append(ps);
   const opts = el('div', 'opts');
-  [['', 'any'], ['none', 'not started'], ['attempted', 'attempted'],
-   ['solved', 'solved'], ['review', 'review']].forEach(([v, label]) => {
+  [['', 'Any'], ['none', 'Not started'], ['attempted', 'Attempted'],
+   ['solved', 'Solved'], ['review', 'Review']].forEach(([v, label]) => {
     const lab = el('label', 'opt');
     const rb = el('input'); rb.type = 'radio'; rb.name = 'status'; rb.checked = state.status === v;
     rb.onchange = () => { state.status = v; reload(); };
@@ -195,9 +197,9 @@ function renderFilters() {
     lab.append(rb, el('span', null, label), el('span', 'n', n != null ? String(n) : ''));
     opts.append(lab);
   });
-  [['bookmarked', 'bookmarked only'], ['hasNotes', 'has notes'],
-   ['hasImages', 'has source screenshots'],
-   ['hasSolution', 'has a reference solution']].forEach(([key, label]) => {
+  [['bookmarked', 'Bookmarked'], ['hasNotes', 'Has notes'],
+   ['hasImages', 'Has screenshots'],
+   ['hasSolution', 'Has a stored solution']].forEach(([key, label]) => {
     const lab = el('label', 'opt');
     const cb = el('input'); cb.type = 'checkbox'; cb.checked = !!state[key];
     cb.onchange = () => { state[key] = cb.checked; reload(); };
@@ -222,7 +224,7 @@ function renderChips() {
     c.append(x); host.append(c);
   };
   MULTI.forEach(k => state.filters[k].forEach(v =>
-    add(FACET_TITLES[k] || k, v === UNSET ? '(not set)' : k === 'company' ? v : pretty(v),
+    add(FACET_TITLES[k] || k, v === UNSET ? 'Not given' : k === 'company' ? v : pretty(v),
         () => state.filters[k].delete(v))));
   [['q', 'search'], ['seenFrom', 'seen ≥'], ['seenTo', 'seen ≤'],
    ['seenOnFrom', 'any sighting ≥'], ['seenOnTo', 'any sighting ≤'],
@@ -238,282 +240,25 @@ function renderChips() {
 
 
 /* ------------------------------------------------------------ test cases */
-/* Every case this problem runs: the published examples and generated cases
-   (which you can remove - hidden for you, restorable, never deleted from the
-   bank), your own cases (deleted for real), one form for a single case and a
-   box for many at once (JSON, one value per line, or Input:/Output: text -
-   see casesio.js). */
+/* The tests themselves are drawn and edited in testcells.js. This sends a change
+   to the server and takes back the lists it answers with. */
 async function casesAction(payload) {
   const d = state.current;
   const fresh = await api('api/cases/' + encodeURIComponent(d.id), {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload),
   });
-  state.current.customCases = fresh.customCases;
-  if (fresh.cases) state.current.cases = fresh.cases;
-  if (fresh.generatedCases) state.current.generatedCases = fresh.generatedCases;
-  renderCases(); paintMyCases();
+  d.customCases = fresh.customCases;
+  if (fresh.cases) d.cases = fresh.cases;
+  if (fresh.generatedCases) d.generatedCases = fresh.generatedCases;
+  if (state.current === d) renderCases();
   return fresh;
 }
 
-function caseCard(c, opts) {
-  const row = el('div', 'casecard' + (c.hidden ? ' removed' : ''));
-  const grow = el('div', 'grow');
-  const kv = el('div', 'kv');
-  (c.inputs || []).forEach(i => {
-    kv.append(el('div', 'k', (i.name || '?') + (opts.types ? ' (' + (i.type || '?') + ')' : '')),
-              el('div', 'v', i.rawValue));
-  });
-  kv.append(el('div', 'k', '→ expected'),
-            el('div', 'v', c.expectedRaw || '(none — just show what my code returns)'));
-  grow.append(kv);
-  if (c.note) grow.append(el('div', 'hint', c.note));
-  if (c.hidden) grow.append(el('div', 'hint', 'Removed — it does not run.'));
-  row.append(grow);
-  if (opts.button) row.append(opts.button);
-  return row;
-}
-
+/* A changed test repaints the row of tests and nothing else: the editor holds
+   what you typed, and nothing incidental may rebuild it. */
 function renderCases() {
-  const d = state.current;
-  const host = $('#casesHost');
-  if (!host) return;
-  host.textContent = '';
-  const params = ((d.cases && d.cases[0] ? d.cases[0].inputs : []) || []);
-  const outType = (d.cases && d.cases[0] && d.cases[0].outputType) || '';
-  const examples = d.cases || [];
-  const generated = d.generatedCases || [];
-  const mine = d.customCases || [];
-  const live = (list) => list.filter(c => !c.hidden);
-  const removed = examples.filter(c => c.hidden).length + generated.filter(c => c.hidden).length;
-  const fail = (e) => alert(e.message || String(e));
-
-  /* what this problem actually has to test against */
-  const tally = el('div', 'hint');
-  tally.innerHTML =
-    '<b>' + live(examples).length + '</b> published example' + (live(examples).length === 1 ? '' : 's') +
-    (generated.length ? ' · <b>' + live(generated).length + '</b> generated' : '') +
-    (mine.length ? ' · <b>' + mine.length + '</b> of yours' : '') +
-    (removed ? ' · ' + removed + ' removed' : '') +
-    '. ▶ Run tests runs all of them.';
-  host.append(tally);
-
-  const tabular = d.practiceFormat === 'tabular';
-  const hideBtn = (c) => {
-    const b = el('button', 'btn ghost', c.hidden ? 'Restore' : 'Remove');
-    b.title = c.hidden ? 'Run this case again' : 'Stop running this case (you can restore it)';
-    b.onclick = () => casesAction({ action: c.hidden ? 'unhide' : 'hide', key: c.key }).catch(fail);
-    return b;
-  };
-
-  /* toolbar */
-  if (!tabular) {
-    const bar = el('div', 'rowbtns casebar');
-    const add = el('button', 'btn', '＋ Add a test case');
-    add.disabled = !params.length;
-    add.title = params.length ? '' : 'This problem declares no inputs to vary';
-    add.onclick = () => { state.caseForm = state.caseForm === 'one' ? null : 'one'; renderCases(); };
-    const many = el('button', 'btn', '⇧ Add many');
-    many.disabled = !params.length;
-    many.title = 'Paste several cases at once: JSON, one value per line, or Input:/Output: text';
-    many.onclick = () => { state.caseForm = state.caseForm === 'many' ? null : 'many'; renderCases(); };
-    const copy = el('button', 'btn ghost', '⧉ Copy all as JSON');
-    copy.title = 'Every case that runs, in the format Add many reads — edit it and paste it back';
-    copy.onclick = async () => {
-      const text = CasesIO.dump(live(examples).concat(live(generated), mine));
-      try { await navigator.clipboard.writeText(text); copy.textContent = '✓ Copied'; }
-      catch (e) { state.caseForm = 'many'; state.bulkText = text; renderCases(); return; }
-      setTimeout(() => { copy.textContent = '⧉ Copy all as JSON'; }, 1500);
-    };
-    bar.append(add, many, copy);
-    if (removed) {
-      const restore = el('button', 'btn ghost', 'Restore ' + removed + ' removed');
-      restore.onclick = () => casesAction({ action: 'unhide', all: true }).catch(fail);
-      bar.append(restore);
-    }
-    host.append(bar);
-  }
-
-  if (state.caseForm === 'one' && params.length) host.append(oneCaseForm(d, params));
-  if (state.caseForm === 'many' && params.length) host.append(manyCasesForm(d, params, outType));
-
-  /* the published examples */
-  if (examples.length && !tabular) {
-    host.append(el('div', 'casehead', 'Published examples'));
-    examples.forEach(c => host.append(caseCard(c, { button: hideBtn(c) })));
-  }
-
-  if (generated.length) {
-    const box = el('details', 'disclosure');
-    if (state.genOpen) box.open = true;
-    box.addEventListener('toggle', () => { state.genOpen = box.open; });
-    const sum = el('summary');
-    sum.append(el('span', 'stamp pending', 'generated'),
-               el('span', null, live(generated).length + ' extra cases'),
-               el('span', 'hint', 'mutations of this problem’s own examples, ' +
-                  'answered by the verified reference solution'));
-    box.append(sum);
-    const inner = el('div', 'inner');
-    inner.append(el('div', 'hint',
-      'These encode the reference solution’s behaviour, not a judge’s. Remove any you ' +
-      'disagree with; they stay restorable.'));
-    const allBar = el('div', 'rowbtns');
-    const anyLive = live(generated).length;
-    const all = el('button', 'btn ghost', anyLive ? 'Remove all generated' : 'Restore all generated');
-    all.onclick = () => casesAction({ action: anyLive ? 'hide' : 'unhide',
-                                      keys: generated.map(c => c.key) }).catch(fail);
-    allBar.append(all);
-    inner.append(allBar);
-    generated.forEach(c => inner.append(caseCard(c, { button: hideBtn(c) })));
-    box.append(inner);
-    host.append(box);
-  }
-
-  if (tabular) {
-    host.append(el('div', 'hint',
-      'Custom cases are for algorithm problems; a tabular problem runs against its own visible cases.'));
-    return;
-  }
-
-  /* yours */
-  if (mine.length) {
-    const head = el('div', 'casehead', 'Your cases');
-    if (mine.length > 1) {
-      const clear = el('button', 'btn ghost small', 'Delete all ' + mine.length);
-      clear.onclick = () => {
-        if (!confirm('Delete all ' + mine.length + ' of your cases for this problem?')) return;
-        casesAction({ action: 'delete-all' }).catch(fail);
-      };
-      head.append(clear);
-    }
-    host.append(head);
-  }
-  mine.forEach(c => {
-    const del = el('button', 'btn ghost', 'Delete');
-    del.onclick = () => casesAction({ action: 'delete', caseId: c.caseId }).catch(fail);
-    host.append(caseCard(c, { types: true, button: del }));
-  });
-  if (!mine.length && !state.caseForm) {
-    host.append(el('div', 'hint',
-      'Your own cases run alongside the published examples and are kept in progress.db.'));
-  }
-}
-
-function oneCaseForm(d, params) {
-  const form = el('div', 'caseform');
-  const fields = params.map(p => {
-    const lab = el('label', null, p.name + '  (' + p.type + ')');
-    const inp = el('input');
-    inp.value = p.rawValue || '';
-    inp.placeholder = p.rawValue || '';
-    form.append(lab, inp);
-    return { name: p.name, type: p.type, input: inp };
-  });
-  const expLab = el('label', null, 'expected output  (leave empty to just see what you return)');
-  const exp = el('input');
-  exp.placeholder = (d.cases && d.cases[0] ? d.cases[0].expectedRaw : '') || '';
-  const noteLab = el('label', null, 'note (optional)');
-  const note = el('input');
-  form.append(expLab, exp, noteLab, note);
-  form.append(el('div', 'hint',
-    'Values use the same notation as the examples: JSON for arrays, quotes for strings.'));
-  const bar = el('div', 'rowbtns');
-  const save = el('button', 'btn primary', 'Add case');
-  save.onclick = async () => {
-    try {
-      await casesAction({
-        action: 'add',
-        inputs: fields.map(f => ({ name: f.name, type: f.type, rawValue: f.input.value })),
-        expected: exp.value.trim(), note: note.value.trim(),
-      });
-    } catch (e) { alert(e.message); return; }
-    state.caseForm = null; renderCases();
-  };
-  const cancel = el('button', 'btn', 'Cancel');
-  cancel.onclick = () => { state.caseForm = null; renderCases(); };
-  bar.append(save, cancel);
-  form.append(bar);
-  return form;
-}
-
-function manyCasesForm(d, params, outType) {
-  const form = el('div', 'caseform');
-  form.append(el('label', null, 'Paste cases — ' + params.map(p => p.name + ': ' + p.type).join(', ') +
-                                ' → ' + (outType || '?')));
-  const ta = el('textarea', 'bulkcases');
-  ta.spellcheck = false;
-  ta.value = state.bulkText != null ? state.bulkText : CasesIO.template(d.cases && d.cases[0]);
-  const status = el('div', 'bulkstatus');
-  const help = el('details', 'bulkhelp');
-  help.append(el('summary', null, 'Formats it reads'));
-  const names = params.map(p => p.name);
-  const ex = (d.cases && d.cases[0]) || null;
-  const v = (i) => (ex && ex.inputs[i] ? ex.inputs[i].rawValue : '…');
-  help.append(el('pre', null,
-    'JSON objects (expected and note are optional):\n' +
-    '  [ {' + names.map((n, i) => '"' + n + '": ' + v(i)).join(', ') + ', "expected": ' + ((ex && ex.expectedRaw) || '…') + '} ]\n\n' +
-    'JSON arrays, inputs in order then the expected output (optional):\n' +
-    '  [ [' + names.map((n, i) => v(i)).join(', ') + ', ' + ((ex && ex.expectedRaw) || '…') + '] ]\n\n' +
-    'One value per line, a blank line between cases (an extra line is the expected output):\n' +
-    names.map((n, i) => '  ' + v(i)).join('\n') + '\n  ' + ((ex && ex.expectedRaw) || '…') + '\n\n' +
-    'Copied from a statement:\n' +
-    '  Input: ' + names.map((n, i) => n + ' = ' + v(i)).join(', ') + '\n' +
-    '  Output: ' + ((ex && ex.expectedRaw) || '…')));
-  const bar = el('div', 'rowbtns');
-  const save = el('button', 'btn primary', 'Add');
-  const cancel = el('button', 'btn', 'Cancel');
-  let parsed = { cases: [], error: null };
-  const check = () => {
-    state.bulkText = ta.value;
-    parsed = CasesIO.parse(ta.value, params, outType);
-    status.className = 'bulkstatus' + (parsed.error ? ' bad' : parsed.cases.length ? ' good' : '');
-    status.textContent = parsed.error ? parsed.error
-      : parsed.cases.length ? '✓ ' + parsed.cases.length + ' case' + (parsed.cases.length === 1 ? '' : 's') + ' ready'
-      : 'Nothing to add yet';
-    save.disabled = !!parsed.error || !parsed.cases.length;
-    save.textContent = parsed.cases.length ? 'Add ' + parsed.cases.length + ' case' + (parsed.cases.length === 1 ? '' : 's') : 'Add';
-  };
-  ta.addEventListener('input', check);
-  ta.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); save.click(); }
-    if (e.key === 'Tab') {                     /* indent instead of leaving the box */
-      e.preventDefault();
-      const a = ta.selectionStart;
-      ta.setRangeText('  ', a, ta.selectionEnd, 'end');
-      check();
-    }
-    e.stopPropagation();
-  });
-  save.onclick = async () => {
-    check();
-    if (save.disabled) return;
-    try {
-      const n = parsed.cases.length;
-      await casesAction({ action: 'add-many', cases: parsed.cases });
-      state.caseForm = null; state.bulkText = null;
-      renderCases();
-      const t = $('#casesHost .hint');
-      if (t) t.insertAdjacentText('afterbegin', '✓ Added ' + n + '. ');
-    } catch (e) { status.className = 'bulkstatus bad'; status.textContent = e.message; }
-  };
-  cancel.onclick = () => { state.caseForm = null; state.bulkText = null; renderCases(); };
-  bar.append(save, cancel, el('span', 'hint', 'Ctrl+Enter adds'));
-  form.append(ta, status, bar, help);
-  setTimeout(() => { check(); ta.focus(); }, 0);
-  return form;
-}
-
-/* Adding or deleting a case changes exactly one thing in the workbench: whether
-   `My cases` has anything to run. Re-rendering the whole workbench for that
-   threw the editor away and built a new one from the last copy the SERVER had
-   - so a paste that had not been saved yet came back as the older version, out
-   of nowhere, because you added a test case. Repaint the button instead. */
-function paintMyCases() {
-  const btn = $('#myCasesBtn');
-  if (!btn) return;
-  const n = ((state.current || {}).customCases || []).length;
-  btn.disabled = !btn.dataset.runnable || !n;
-  btn.title = n ? 'Run only the cases you added' : 'Add a case on the left first';
+  if (Tests.strip) Tests.sync();
 }
 
 /* -------------------------------------------------------- stored solution */
@@ -522,32 +267,81 @@ function renderSolution() {
   const host = $('#solutionHost');
   if (!host) return;
   host.textContent = '';
+  if (state.mock && state.mock.active) { host.append(el('p', 'hint', 'Solutions stay hidden until the mock is finished.')); return; }
   const sol = d.solution;
   if (!sol) {
-    host.append(el('div', 'hint',
-      'No reference solution is stored for this problem yet. The bank ships none — ' +
-      'the ones here were written and checked against each problem\u2019s visible examples.'));
+    const stats = (state.env && state.env.solutions) || state.solutionStats || null;
+    host.append(el('p', null, 'No solution is stored for this problem yet.'),
+      el('p', 'hint', 'The source gives none. The ones here were written for this app and kept only when they passed the examples' +
+        (stats ? '; ' + stats.verified.toLocaleString() + ' problems have one.' : '.')));
+    const find = el('button', 'btn', 'Show problems that have one');
+    find.onclick = () => { state.hasSolution = true; renderFilters(); reload(); openDrawer(); };
+    host.append(find);
     return;
   }
-  const box = el('details', 'disclosure');
-  const sum = el('summary');
-  const badge = el('span', 'stamp' + (sol.verified ? '' : ' pending'),
-                   sol.verified ? 'verified ' + (sol.cases || '') : 'unverified');
-  sum.append(badge, el('span', null, 'Reference solution'),
-             el('span', 'hint', sol.verified
-               ? 'passes every visible example — open only when you want it spoiled'
-               : 'stored but not confirmed against the examples'));
-  box.append(sum);
-  const inner = el('div', 'inner');
-  const pre = el('pre'); pre.textContent = sol.code;
-  const bar = el('div', 'rowbtns');
-  const load = el('button', 'btn ghost', 'Load into the editor');
-  load.onclick = () => { if (state.editor) { state.editor.setValue(sol.code); state.editor.focus(); } };
-  bar.append(load, el('span', 'spacer'),
-             el('span', 'hint', sol.checkedAt ? 'checked ' + sol.checkedAt : ''));
-  inner.append(bar, pre);
-  box.append(inner);
-  host.append(box);
+  /* one press between you and the answer, until you have your own */
+  if ((d.progress || {}).status !== 'solved' && !state.solutionOpen) {
+    host.append(el('p', null, sol.verified ? 'A solution is stored, and it passes every example' + (sol.cases ? ' (' + sol.cases + ').' : '.')
+      : 'A solution is stored, but it was not confirmed against the examples.'));
+    const open = el('button', 'btn', 'Show the solution');
+    open.onclick = () => { state.solutionOpen = true; renderSolution(); };
+    host.append(open);
+    return;
+  }
+  let cpp = (Bench.spec() || {}).mode === 'cpp' && !!sol.cpp;
+  const pre = el('pre', 'code-view'), bar = el('div', 'rowbtns'), tabs = el('div', 'soltabs');
+  const load = el('button', 'btn small', 'Put it in the editor'), copy = el('button', 'btn small', 'Copy'), compare = el('button', 'btn small', 'Compare with mine');
+  const diff = el('div');
+  const paint = () => {
+    paintCode(pre, cpp ? sol.cpp : sol.code, cpp ? 'cpp' : 'python');
+    [...tabs.children].forEach((b) => b.setAttribute('aria-pressed', String((b.textContent === 'C++') === cpp)));
+    diff.textContent = '';
+  };
+  if (sol.cpp) ['Python', 'C++'].forEach((label) => { const b = el('button', 'lb-b', label); b.onclick = () => { cpp = label === 'C++'; paint(); }; tabs.append(b); });
+  load.onclick = () => {
+    const want = d.languages.find(l => l.runnable && l.mode === (cpp ? 'cpp' : 'python'));
+    if (!want || !state.editor) return;
+    if (want.id !== state.lang) Bench.language(want.id);
+    Bench.replace(cpp ? sol.cpp : sol.code);
+    Bench.say('The stored solution is in the editor. Ctrl+Z takes it back.');
+  };
+  copy.onclick = () => { navigator.clipboard.writeText(cpp ? sol.cpp : sol.code); copy.textContent = 'Copied'; setTimeout(() => { copy.textContent = 'Copy'; }, 1200); };
+  /* reading a good solution next to your own, with a question in mind, is how
+     the code gets better; reading it alone is how it gets copied */
+  compare.onclick = () => {
+    if (diff.childNodes.length) { diff.textContent = ''; return; }
+    const qs = el('ul', 'compare-qs');
+    ['Which case does it handle that yours does not, or the other way round?',
+     'What is named or structured better, and what would you keep from yours?',
+     'What did you do that it did not need? That is usually where the time went.',
+     'Is the complexity the same? If not, which line makes the difference?'].forEach(q => qs.append(el('li', null, q)));
+    diff.append(qs, el('p', 'hint', 'Lines with a minus are yours, lines with a plus are the stored solution.'),
+      Lines.view(Lines.diff(Attempts.current(cpp ? 'cpp' : 'python'), cpp ? sol.cpp : sol.code), 99));
+  };
+  bar.append(load, copy, compare);
+  host.append(el('p', 'hint', (sol.verified ? 'Passes every example' + (sol.cases ? ' (' + sol.cases + ')' : '') : 'Not confirmed against the examples') +
+    (sol.checkedAt ? ', checked ' + String(sol.checkedAt).slice(0, 10) : '') + '.'));
+  if (sol.cpp) host.append(tabs);
+  host.append(bar, pre, diff);
+  paint();
+}
+
+/* a block of code in the editor's own colours */
+function paintCode(pre, code, lang) {
+  pre.textContent = '';
+  pre.className = 'code-view cm-s-city';
+  if (!window.CodeMirror) { pre.textContent = code; return; }
+  const mode = CodeMirror.getMode({ indentUnit: 4 }, lang === 'cpp' ? 'text/x-c++src' : lang), st = CodeMirror.startState(mode);
+  code.split('\n').forEach((line, i) => {
+    if (i) pre.append('\n');
+    const s = new CodeMirror.StringStream(line, 4);
+    if (!line && mode.blankLine) mode.blankLine(st);
+    while (!s.eol()) {
+      const style = mode.token(s, st), t = s.current();
+      s.start = s.pos;
+      pre.append(style ? el('span', style.replace(/\S+/g, 'cm-$&'), t) : t);
+    }
+  });
 }
 
 /* ------------------------------------------------------------- persistence */
@@ -699,8 +493,8 @@ const saver = {
     if (!box) return;
     box.hidden = false;
     box.className = 'savestate ' + name;
-    box.textContent = name === 'saving' ? 'saving…'
-      : name === 'failed' ? 'not saved — retrying' : 'saved';
+    box.textContent = name === 'saving' ? 'Saving'
+      : name === 'failed' ? 'Not saved, trying again' : 'Saved';
     /* Say WHERE it went and WHEN. If the badge says saved and the file you are
        looking at never changes, this is the line that tells you the page is
        talking to a different server than the one you are watching. */
@@ -755,16 +549,13 @@ function noteSandbox(out) {
 /* bwrap failing is not your code failing, and must not be dressed up as it. */
 function sandboxFailure(out, results) {
   if (!out || !out.sandboxError) return false;
-  const box = el('div', 'case fail');
-  box.append(el('div', 'case-head', '✗ the sandbox could not start'));
-  box.append(el('div', 'hint',
-    'Your code never ran, and nothing is wrong with it. This machine would not ' +
-    'let the runner build the namespaces it isolates your code with. The server ' +
-    'has re-checked what is allowed here — run it again and it will use the best ' +
-    'sandbox this machine does allow, and the badge in the header will say which.'));
+  const box = el('div', 'tp');
+  box.append(Tests.head('The sandbox could not start', 'fail'), el('p', null,
+    'Your code never ran, and nothing is wrong with it. This machine would not let the runner isolate it. ' +
+    'The server has checked again what is allowed here, so run it once more; the label in the top bar says which sandbox it uses.'));
   const pre = el('pre'); pre.textContent = out.error; box.append(pre);
-  results.append(box);
-  $('#verdict').innerHTML = '<span class="no">sandbox failed</span>';
+  results.textContent = ''; results.append(box);
+  Bench.verdict('The sandbox failed', 'no');
   return true;
 }
 
@@ -785,10 +576,17 @@ function scheduleNotes(text) {
 }
 
 /* ---------------------------------------------------------------- results */
+/* Typing asks again before the last answer is back, so each question has a number
+   and only the newest one may paint. */
+let listTicket = 0;
 async function reload() {
+  const ticket = ++listTicket;
   state.offset = 0;
   renderChips(); pushUrl();
-  const data = await api('api/problems?' + queryString({ limit: state.limit, offset: 0 }));
+  let data;
+  try { data = await api('api/problems?' + queryString({ limit: state.limit, offset: 0 })); }
+  catch (e) { if (ticket === listTicket) listFailed(e, reload); return; }
+  if (ticket !== listTicket) return;
   const was = Motion.rects($('#list'));
   state.total = data.total; state.items = data.items;
   renderList(false);
@@ -797,12 +595,24 @@ async function reload() {
   renderPosition();
 }
 
+/* what is listed stays; say that it is not the answer, and offer to ask again */
+function listFailed(e, again) {
+  Browse.ready();
+  const n = $('#count'), b = el('button', 'linkbtn', 'Try again');
+  n.textContent = 'The list could not be loaded: ' + e.message + '. ';
+  b.onclick = () => { n.textContent = ''; again(); };
+  n.append(b);
+}
+
 async function loadMore() {
-  state.offset += state.limit;
-  const data = await api('api/problems?' + queryString({ limit: state.limit, offset: state.offset }));
+  const ticket = listTicket, offset = state.offset + state.limit;
+  const data = await api('api/problems?' + queryString({ limit: state.limit, offset }));
+  if (ticket !== listTicket) return false;           // the filters changed meanwhile
+  state.offset = offset;
   state.items = state.items.concat(data.items);
   state.total = data.total;
   renderList(true);
+  return true;
 }
 
 /* ------------------------------------------------------------ problem pane */
@@ -862,7 +672,7 @@ const GAP_TEXT = {
   'constraints': 'no constraints were captured',
   'only one example': 'only one worked example',
   'worked explanation': 'no explanation of the example',
-  'starter code': 'no starter code — the Python signature is generated from the example types',
+  'starter code': 'no starter code (the Python signature comes from the example types)',
   'function name': 'no function name',
   'topics': 'no topics',
   'difficulty': 'no difficulty',
@@ -874,34 +684,18 @@ const GAP_TEXT = {
   'examples': 'no examples',
 };
 
-/* one line above the title: where this problem sits in the DSA path */
-function pathBar(p) {
-  const bar = el('div', 'pathbar');
-  const where = el('button', 'pb-where');
-  where.append(el('span', 'pb-stage', 'Stage ' + p.number + ' · ' + p.title),
-               el('span', 'pb-pos', p.inPlan ? (p.index + 1) + ' of ' + p.planSize : 'more practice'));
-  where.title = 'Open the path';
-  where.onclick = () => Path.show();
-  bar.append(where);
-  const nav = el('span', 'pb-nav');
-  if (p.prev) { const b = el('button', 'pb-btn', '‹ Prev'); b.title = p.prev.title; b.onclick = () => { Motion.dir = -1; openProblem(p.prev.id); }; nav.append(b); }
-  if (p.next) { const b = el('button', 'pb-btn next', 'Next ›'); b.title = p.next.title; b.onclick = () => openProblem(p.next.id); nav.append(b); }
-  bar.append(nav);
-  return bar;
-}
-
 /* what the source lacks, and what its author said about it: useful, but not
    before the statement */
 function sourceNotes(d) {
   const gaps = (d.gaps || []).filter(g => GAP_TEXT[g]);
   if (!gaps.length && !d.sourceNote) return null;
   const box = el('details', 'srcnotes');
-  box.append(el('summary', null, 'About the source' + (gaps.length ? ' · ' + gaps.length + ' gap' + (gaps.length > 1 ? 's' : '') : '')));
+  box.append(el('summary', null, 'About the source'));
   if (gaps.length) {
     const n = el('p');
-    n.innerHTML = '<b>Not in the source:</b> ' + gaps.map(g => esc(GAP_TEXT[g])).join(' · ') +
+    n.innerHTML = '<b>Not in the source:</b> ' + gaps.map(g => esc(GAP_TEXT[g])).join(', ') + '.' +
       ((d.generatedCases || []).length && gaps.indexOf('only one example') >= 0
-        ? ' — the ' + d.generatedCases.length + ' generated cases in Test cases make up for it.' : '.');
+        ? ' The ' + d.generatedCases.length + ' extra tests make up for it.' : '');
     box.append(n);
   }
   if (d.sourceNote) { const n = el('p'); n.innerHTML = '<b>Source note.</b> ' + esc(d.sourceNote); box.append(n); }
@@ -918,7 +712,7 @@ function stuckLadder(fx, where) {
   if (fx.why || fx.pattern || (where && where.teaches)) rungs.push(['Which pattern is this?', () => {
     const p = el('div', 'prose');
     if (where && where.teaches) {
-      const t = el('p'); t.append(el('b', null, 'On the roadmap: '), document.createTextNode(where.title + ' — this problem teaches ' + where.teaches + '.'));
+      const t = el('p'); t.append(el('b', null, 'In the city: '), document.createTextNode(where.title + '. This problem teaches ' + where.teaches + '.'));
       p.append(t);
     }
     if (fx.why) p.append(el('p', null, fx.why));
@@ -950,34 +744,78 @@ function stuckLadder(fx, where) {
   return box;
 }
 
+/* The pane has four parts, one at a time: what is asked, your plan and notes, a
+   stored solution, and what you did here before. */
+const PANE_TABS = [['problem', 'Problem'], ['notes', 'Plan and notes'], ['solution', 'Solution'], ['attempts', 'Attempts']];
+
+function problemTab(name) {
+  if ($('#workspace').classList.contains('no-problem')) Bench.statement(true);
+  if (Bench.narrow.matches) Bench.tab('problem');
+  paintTab(name);
+  $('#problem').scrollTop = 0;
+}
+
+function paintTab(name) {
+  state.paneTab = name;
+  document.querySelectorAll('#problem .pp-tab').forEach(b => {
+    b.setAttribute('aria-selected', b.dataset.tab === name ? 'true' : 'false');
+    b.tabIndex = b.dataset.tab === name ? 0 : -1;
+  });
+  document.querySelectorAll('#problem .pp').forEach(p => { p.hidden = p.dataset.tab !== name; });
+  if (name === 'attempts') Attempts.show($('#attemptsHost'));
+  if (name === 'solution') renderSolution();          // it opens by itself once the problem is solved
+}
+
 function renderProblem() {
   const d = state.current;
-  const host = $('#problem');
-  host.textContent = '';
+  const pane = $('#problem'), keep = pane.scrollTop, again = pane.dataset.id === d.id;
+  pane.textContent = ''; pane.dataset.id = d.id;
+  const tabs = el('div', 'pp-tabs'); tabs.setAttribute('role', 'tablist'); tabs.setAttribute('aria-label', 'About this problem');
+  const part = {};
+  PANE_TABS.forEach(([k, label]) => {
+    const b = el('button', 'pp-tab', label), p = part[k] = el('div', 'pp');
+    b.dataset.tab = p.dataset.tab = k; b.setAttribute('role', 'tab'); p.setAttribute('role', 'tabpanel');
+    b.id = 'pp-' + k; p.setAttribute('aria-labelledby', b.id);
+    b.onclick = () => problemTab(k);
+    b.onkeydown = (e) => {
+      const by = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!by) return;
+      const names = PANE_TABS.map(x => x[0]), to = names[(names.indexOf(k) + by + names.length) % names.length];
+      problemTab(to); $('#pp-' + to).focus();
+    };
+    tabs.append(b);
+  });
+  const fold = el('button', 'pp-fold'); fold.title = 'Hide the problem  (Ctrl+\\)'; fold.setAttribute('aria-label', 'Hide the problem');
+  fold.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM10 5v14M17 9.500L14.500 12l2.500 2.500"/></svg>';
+  fold.onclick = () => Bench.statement(false);
+  tabs.append(fold);
+  pane.append(tabs, ...Object.values(part));
+  const host = part.problem;
 
   /* --- sticky head: where it sits, what it is, where you are with it --- */
   const head = el('div', 'problem-head');
-  if (d.path) head.append(pathBar(d.path));
   const h1 = el('h1', null, cleanTitle(d.title) || d.id);
   h1.title = d.id;
   head.append(h1);
   const meta = el('div', 'meta-row');
-  if (d.difficulty) meta.append(el('span', 'tag ' + d.difficulty, d.difficulty));
+  if (d.difficulty) meta.append(el('span', 'lvl ' + d.difficulty, d.difficulty[0].toUpperCase() + d.difficulty.slice(1)));
   if (d.company) {
     const co = el('span', 'tag company');
     co.append(companyMark(d.company), document.createTextNode(d.company));
     meta.append(co);
   }
   (d.problemTypes || []).slice(0, 1).forEach(s => meta.append(el('span', 'tag stage', stageLabel(s))));
-  if (d.practiceFormat === 'tabular') meta.append(el('span', 'tag plain', 'SQL / tabular'));
+  if (d.practiceFormat === 'tabular') meta.append(el('span', 'tag plain', 'SQL'));
   if (d.khatt) {
-    const k = el('span', 'tag khatt', 'KHATT W' + String(d.khatt.week).padStart(2, '0') + ' · ' + d.khatt.day);
+    const k = el('span', 'tag khatt', 'KHATT week ' + d.khatt.week + ', ' + d.khatt.day);
     k.title = 'Scheduled in the KHATT plan: ' + (d.khatt.label || '');
     meta.append(k);
   }
-  if (d.priority) meta.append(Object.assign(el('span', 'tag prio ' + prioClass(d.priority), 'priority ' + d.priority),
-    { title: 'Why: ' + (d.priorityWhy || []).join(' · ') }));
-  if (d.seenCount > 1) meta.append(el('span', 'tag faint', 'seen ' + d.seenCount + '×'), reportStrip(d.lastSeen));
+  if (d.priority) meta.append(Object.assign(el('span', 'tag prio ' + prioClass(d.priority), 'Priority ' + d.priority),
+    { title: 'Why: ' + (d.priorityWhy || []).join(', ') }));
+  if (d.seenCount > 1) {
+    const seen = el('span', 'seen', 'Seen ' + d.seenCount + ' times');
+    seen.append(reportStrip(d.lastSeen)); meta.append(seen);
+  }
   head.append(meta);
 
   /* the topics name the pattern, which is the very thing an assessment tests:
@@ -990,14 +828,15 @@ function renderProblem() {
       row.append(el('span', 'rowlabel', 'Topics'));
       study.forEach(t => {
         const a = el('button', 'tag topic link', t.title);
-        a.title = 'Study ' + t.title + ' — ' + t.count + ' problems here';
+        a.title = 'Study ' + t.title + ', ' + t.count + ' problems here';
         a.onclick = () => Study.open(t.slug);
         row.append(a);
       });
     };
     if ((d.progress || {}).status === 'solved') paintTopics();
     else {
-      const reveal = el('button', 'linkbtn reveal', 'Show topics (names the pattern)');
+      const reveal = el('button', 'linkbtn reveal', 'Show the topics');
+      reveal.title = 'They name the pattern, which is what an interview tests';
       reveal.onclick = paintTopics;
       row.append(reveal);
     }
@@ -1012,10 +851,10 @@ function renderProblem() {
     b.onclick = () => setProgress({ status: pr.status === s ? 'none' : s });
     bar.append(b);
   });
-  const bm = el('button', 'statusbtn mark', pr.bookmarked ? '★ Bookmarked' : '☆ Bookmark');
+  const bm = el('button', 'statusbtn mark', pr.bookmarked ? 'Bookmarked' : 'Bookmark');
   bm.setAttribute('aria-pressed', pr.bookmarked ? 'true' : 'false');
   bm.onclick = () => setProgress({ bookmarked: !pr.bookmarked });
-  bar.append(bm, el('span', 'idchip', d.id));
+  bar.append(bm);
   head.append(bar);
   host.append(head);
 
@@ -1057,28 +896,27 @@ function renderProblem() {
   }
 
   const fx = d.fix || {};
-  const ph = el('h2', 'section', 'Problem');
-  body.append(ph);
   const st = el('div', 'prose');
   const original = d.problemStatement || '<p class="hint">No statement recorded.</p>';
   if (fx.statement) {
     /* the repair reads first; the source is one click away, never replaced */
     let showing = 'fixed';
-    const tog = el('button', 'linkbtn fixtoggle', 'show the original wording');
-    const badge = el('span', 'fixbadge', 'clarified ·');
-    badge.title = 'Rewritten for clarity from the source and its screenshots. The original is kept.';
+    const tog = el('button', 'linkbtn fixtoggle'), line = el('p', 'fixline');
+    const badge = el('span', 'fixbadge', 'Rewritten for clarity.');
+    badge.title = 'Rewritten from the source and its screenshots. The original is kept.';
     const paint = () => {
       st.innerHTML = showing === 'fixed' ? fx.statement : original;
-      tog.textContent = showing === 'fixed' ? 'show the original wording' : 'show the clarified wording';
-      badge.hidden = showing !== 'fixed';
+      tog.textContent = showing === 'fixed' ? 'Show the original wording' : 'Show the clearer wording';
+      badge.textContent = showing === 'fixed' ? 'Rewritten for clarity.' : 'This is the original.';
     };
     tog.onclick = () => { showing = showing === 'fixed' ? 'orig' : 'fixed'; paint(); };
-    ph.append(badge, tog);
+    line.append(badge, ' ', tog);
     paint();
+    body.append(st, line);
   } else {
     st.innerHTML = original;
+    body.append(st);
   }
-  body.append(st);
 
   if (d.practiceFormat === 'tabular') {
     const tab = d.tabular || {};
@@ -1110,8 +948,8 @@ function renderProblem() {
         tr.append(el('td', null, c.name), el('td', 'type', c.type));
         table.append(tr);
       });
-      box.append(table, el('div', 'desc', 'row order: ' + (rc.rowOrder || 'exact') +
-        (rc.numericTolerance ? ' · tolerance ' + rc.numericTolerance : '')));
+      box.append(table, el('div', 'desc', 'Row order: ' + (rc.rowOrder || 'exact') +
+        (rc.numericTolerance ? '. Numbers may differ by ' + rc.numericTolerance : '') + '.'));
       body.append(box);
     }
 
@@ -1147,11 +985,7 @@ function renderProblem() {
   }
 
 
-
-  body.append(planPane(d));
   if ((fx.hints || []).length || fx.why || (d.path && d.path.teaches)) body.append(stuckLadder(fx, d.path));
-  const notesBox = sourceNotes(d);
-  if (notesBox) body.append(notesBox);
 
   if ((d.images || []).length) {
     body.append(el('h2', 'section', 'Source screenshots'));
@@ -1165,7 +999,8 @@ function renderProblem() {
       img.onclick = () => lightbox(img.src);
       img.onerror = () => { fig.textContent = '';
         fig.append(el('div', 'hint', 'screenshot ' + (i + 1) + ' could not be loaded')); };
-      fig.append(img, el('figcaption', null, 'click to enlarge'));
+      img.title = 'Enlarge';
+      fig.append(img);
       shots.append(fig);
     });
     body.append(shots);
@@ -1174,38 +1009,38 @@ function renderProblem() {
 
   if (d.acknowledgementNote) body.append(el('div', 'hint thanks', d.acknowledgementNote));
 
-  body.append(el('h2', 'section', 'Test cases'));
-  const casesHost = el('div'); casesHost.id = 'casesHost';
-  body.append(casesHost);
-
-  body.append(el('h2', 'section', 'Reference solution'));
-  const solHost = el('div'); solHost.id = 'solutionHost';
-  body.append(solHost);
-
-  body.append(el('h2', 'section', 'Sightings'));
+  body.append(el('h2', 'section', 'Seen on'));
   const dates = el('div', 'dates');
   (d.lastSeen || []).forEach((x, i) => dates.append(el('span', 'date' + (i ? '' : ' first'), x)));
-  if (!(d.lastSeen || []).length) dates.append(el('span', 'hint', 'no dates recorded'));
+  if (!(d.lastSeen || []).length) dates.append(el('span', 'hint', 'No dates recorded.'));
   body.append(dates);
-  if (d.seenCount) body.append(el('div', 'hint', 'reported ' + d.seenCount + ' times'));
+  if (d.seenCount) body.append(el('div', 'hint', 'Reported ' + d.seenCount + (d.seenCount === 1 ? ' time.' : ' times.')));
+  const notesBox = sourceNotes(d);
+  if (notesBox) body.append(notesBox);
+  host.append(body);
 
-  body.append(el('h2', 'section', 'Notes'));
-  const notes = el('textarea'); notes.id = 'notes';
-  notes.placeholder = 'What pattern is this? What did you miss? Kept in progress.db.';
+  /* --- plan and notes: yours, saved as you type --- */
+  const mine = el('div', 'problem-body');
+  mine.append(planPane(d), el('h2', 'section', 'Notes'));
+  const notes = el('textarea'); notes.id = 'notes'; notes.rows = 6;
+  notes.setAttribute('aria-label', 'Notes');
+  notes.placeholder = 'What pattern is this? What did you miss?';
   notes.value = pr.notes || '';
-  const saved = el('span', 'saved', '');
   notes.oninput = () => {
     if (state.current && state.current.progress) state.current.progress.notes = notes.value;
     scheduleNotes(notes.value);
   };
-  body.append(notes, el('span', 'saved', 'saved as you type, in progress.db'));
+  mine.append(notes, el('p', 'hint', 'Saved as you type.'), postMortem(d));
+  part.notes.append(mine);
 
-  body.append(postMortem(d));
+  const sol = el('div', 'problem-body'), solHost = el('div'); solHost.id = 'solutionHost';
+  sol.append(solHost); part.solution.append(sol);
+  const past = el('div', 'problem-body'), pastHost = el('div'); pastHost.id = 'attemptsHost';
+  past.append(pastHost); part.attempts.append(past);
 
-  host.append(body);
-  host.scrollTop = 0;
-  renderCases();
   renderSolution();
+  paintTab(state.paneTab);
+  pane.scrollTop = again ? keep : 0;
 }
 
 /* ---------------------------------------------------- plan and post-mortem */
@@ -1216,49 +1051,29 @@ const PLAN_FIELDS = [
   ['approach', 'Approach', 'In one or two sentences, what will the code do and why does that answer the question?'],
   ['invariant', 'Invariant', 'What stays true at every step of the loop or recursion? (the thing a proof would use)'],
   ['complexity', 'Complexity', 'Time and space, with the term that dominates and why.'],
-  ['edges', 'Edge cases', 'Three inputs that would break a careless version: empty, one element, all equal, max size…'],
+  ['edges', 'Edge cases', 'Three inputs that would break a careless version: empty, one element, all equal, the largest size.'],
 ];
 
 const MISTAKE_KINDS = [
-  ['', 'what went wrong?'], ['none', 'nothing — clean solve'],
-  ['misread', 'misread the statement'], ['wrong-tool', 'picked the wrong tool'],
-  ['wrong-state', 'wrong state or invariant'], ['off-by-one', 'off by one'],
-  ['edge-case', 'missed an edge case'], ['complexity', 'too slow'], ['bug', 'plain bug'],
+  ['', 'What went wrong?'], ['none', 'Nothing, a clean solve'],
+  ['misread', 'Misread the statement'], ['wrong-tool', 'Picked the wrong tool'],
+  ['wrong-state', 'Wrong state or invariant'], ['off-by-one', 'Off by one'],
+  ['edge-case', 'Missed an edge case'], ['complexity', 'Too slow'], ['bug', 'A plain bug'],
 ];
 
 function planPane(d) {
-  const pr = d.progress || {};
-  const plan = pr.plan || {};
-  const filled = PLAN_FIELDS.filter(([k]) => (plan[k] || '').trim()).length;
-  const box = el('details', 'disclosure plan');
-  let want = null;
-  try { want = localStorage.getItem('fp:planOpen'); } catch (e) { /* private mode */ }
-  box.open = want === '1';
-  box.addEventListener('toggle', () => { try { localStorage.setItem('fp:planOpen', box.open ? '1' : '0'); } catch (e) { /* private mode */ } });
-  const sum = el('summary');
-  sum.append(el('span', 'stamp' + (filled === PLAN_FIELDS.length ? '' : ' pending'),
-                filled + '/' + PLAN_FIELDS.length),
-             el('span', null, 'Plan before you code'),
-             el('span', 'hint', 'approach, invariant, cost, edge cases — the part the interviewer grades'));
-  box.append(sum);
-  const inner = el('div', 'inner plan-grid');
+  const plan = (d.progress || {}).plan || {}, box = el('section', 'plan-grid');
+  box.append(el('h2', 'section', 'Plan before you code'), el('p', 'hint', 'Say these out loud in an interview. Writing them first is the habit.'));
   PLAN_FIELDS.forEach(([k, label, ph]) => {
-    const f = el('label', 'plan-field');
-    f.append(el('span', 'plan-label', label));
-    const ta = el('textarea', 'plan-input');
+    const f = el('label', 'plan-field'), ta = el('textarea', 'plan-input');
     ta.placeholder = ph; ta.value = plan[k] || ''; ta.rows = 2;
     ta.oninput = () => {
       d.progress.plan = Object.assign({}, d.progress.plan || {}, { [k]: ta.value });
       saver.queue('plan:' + d.id, d.id, { plan: d.progress.plan });
-      const n = PLAN_FIELDS.filter(([kk]) => ((d.progress.plan || {})[kk] || '').trim()).length;
-      const st = sum.querySelector('.stamp');
-      st.textContent = n + '/' + PLAN_FIELDS.length;
-      st.className = 'stamp' + (n === PLAN_FIELDS.length ? '' : ' pending');
     };
-    f.append(ta);
-    inner.append(f);
+    f.append(el('span', 'plan-label', label), ta);
+    box.append(f);
   });
-  box.append(inner);
   return box;
 }
 
@@ -1266,7 +1081,7 @@ function postMortem(d) {
   const pr = d.progress || {};
   const pm = pr.postmortem || {};
   const box = el('section', 'postmortem');
-  box.append(el('h2', 'section', 'Post-mortem'));
+  box.append(el('h2', 'section', 'After you solve it'));
   box.append(el('p', 'hint', 'Two minutes after every solve. Fifty of these tell you what no chapter can: ' +
     'what goes wrong for you.'));
   const grid = el('div', 'pm-grid');
@@ -1295,7 +1110,7 @@ function postMortem(d) {
   kind.append(sel);
   const mins = el('label', 'plan-field narrow');
   mins.append(el('span', 'plan-label', 'Minutes'));
-  const mi = el('input', 'plan-input'); mi.type = 'number'; mi.min = 0; mi.placeholder = '…';
+  const mi = el('input', 'plan-input'); mi.type = 'number'; mi.min = 0; mi.placeholder = '0';
   mi.value = pm.minutes || '';
   mi.oninput = () => put('minutes', mi.value);
   mins.append(mi);
@@ -1309,253 +1124,94 @@ function postMortem(d) {
 function renderWorkbench() {
   const d = state.current;
   const host = $('#workbench');
-  /* Whatever is in the editor has to be read BEFORE the old one is thrown
-     away with the rest of the workbench - see row 2 for why it matters. */
+  /* Whatever is in the editor has to be read BEFORE the old one is thrown away
+     with the rest of the workbench - see makeEditor for why it matters. */
   if (state.editor && state.editorKey) state.buffers[state.editorKey] = state.editor.getValue();
+  Replay.clear();
   host.className = 'workbench';
   host.textContent = '';
-  state.editor = null;
+  state.editor = null; state.editors = {};
+  if (!d.languages.length) { host.append(el('div', 'hint', 'No editor for this problem.')); return; }
+  Bench.build(host, d);
+  showEditor();
+}
 
-  const spec = d.languages.find(l => l.id === state.lang) || d.languages[0];
-  if (!spec) { host.append(el('div', 'hint', 'No editor for this problem.')); return; }
+/* Show the editor of the language you are in. Each language keeps its own, so
+   going to another and back finds the cursor, the undo and the scroll where they
+   were. */
+function showEditor() {
+  const d = state.current, spec = Bench.spec();
+  Bench.editors.querySelectorAll('.wb-editor').forEach(n => { n.hidden = n.dataset.lang !== spec.id; });
+  document.querySelectorAll('.wb-note').forEach(n => n.remove());
+  state.editorKey = d.id + ':' + spec.id;
+  state.editor = state.editors[spec.id] || makeEditor(d, spec);
+  Bench.arm();
+  state.editor.refresh();
+}
 
-  /* --- row 1: language + editor tools, always visible --- */
-  const top = el('div', 'wb-top');
-  const tabs = el('div', 'langtabs');
-  d.languages.forEach(l => {
-    const b = el('button', 'langtab' + (l.runnable ? '' : ' readonly'),
-                 l.label + (l.runnable ? '' : ' · read-only'));
-    b.setAttribute('aria-pressed', l.id === spec.id ? 'true' : 'false');
-    b.title = l.note || '';
-    b.onclick = () => {
-      state.lang = l.id;
-      if (l.runnable) { try { localStorage.setItem('fp:lang', l.id); } catch (e) {} }
-      renderWorkbench();
-    };
-    tabs.append(b);
-  });
-  top.append(tabs);
+const COMPILED = ['cpp', 'java', 'rust', 'go'];
 
-  const tools = el('div', 'toolgroup');
-  const vimBtn = el('button', 'tool', 'Vim');
-  vimBtn.setAttribute('aria-pressed', state.vim ? 'true' : 'false');
-  vimBtn.title = 'Vim keybindings \u2014 Ctrl-Alt-V\n\n' +
-    'gcc / gc{motion} / visual gc   toggle comment\n' +
-    'ysiw" yss) visual S]   add surround \u00b7 ds( remove \u00b7 cs\'" change\n' +
-    ']d [d   next / previous error \u00b7 Y   yank to end of line\n' +
-    'y d c x use the system clipboard; p pastes what you copied anywhere\n' +
-    'Ctrl+C copies a visual selection \u00b7 Ctrl+Shift+V pastes in normal mode\n' +
-    'Ctrl+F find \u00b7 Ctrl+H find & replace \u00b7 :%s/a/b/g \u00b7 / ? n N * #';
-  const mode = el('span', 'vimmode', '');
-  vimBtn.onclick = () => {
-    state.vim = !state.vim; remember('vim', state.vim ? '1' : '0');
-    vimBtn.setAttribute('aria-pressed', state.vim ? 'true' : 'false');
-    if (state.editor) { state.editor.setVim(state.vim); state.editor.focus(); }
-    if (!state.vim) mode.textContent = '';
-  };
-  const relBtn = el('button', 'tool', 'Rel №');
-  relBtn.setAttribute('aria-pressed', state.relno ? 'true' : 'false');
-  relBtn.title = 'Relative line numbers — Ctrl-Alt-R';
-  relBtn.onclick = () => {
-    state.relno = !state.relno; remember('relno', state.relno ? '1' : '0');
-    relBtn.setAttribute('aria-pressed', state.relno ? 'true' : 'false');
-    if (state.editor) { state.editor.setRelative(state.relno); state.editor.focus(); }
-  };
-  const fs = el('span', 'fontsize');
-  const fsVal = el('b', null, String(state.fontSize));
-  const bump = (d2) => {
-    state.fontSize = Math.max(10, Math.min(24, state.fontSize + d2));
-    remember('fs', String(state.fontSize));
-    fsVal.textContent = String(state.fontSize);
-    if (state.editor) state.editor.setFontSize(state.fontSize);
-  };
-  const minus = el('button', 'tool icon', 'A−'); minus.onclick = () => bump(-1); minus.title = 'Smaller';
-  const plus = el('button', 'tool icon', 'A+'); plus.onclick = () => bump(1); plus.title = 'Bigger';
-  fs.append(minus, fsVal, plus);
-  tools.append(vimBtn, relBtn, fs);
-  top.append(tools, mode, el('span', 'spacer'));
-
-  const resetBtn = el('button', 'tool', 'Reset');
-  resetBtn.title = 'Back to the starter code';
-  resetBtn.onclick = () => { if (state.editor) { state.editor.setValue(spec.starter || ''); state.editor.focus(); } };
-  const copyBtn = el('button', 'tool', 'Copy');
-  copyBtn.onclick = () => {
-    navigator.clipboard.writeText(state.editor ? state.editor.getValue() : '');
-    copyBtn.textContent = 'Copied'; setTimeout(() => { copyBtn.textContent = 'Copy'; }, 1200);
-  };
-  const more = el('div', 'toolgroup');
-
-  /* The note is the same sentence on every Python problem, so it does not get
-     to keep a strip of the editor for itself: it hides behind an ⓘ, and stays
-     hidden until you ask for it. A note that explains why Run is disabled is a
-     different animal - that one is a warning and stays on screen. */
-  let noteRow = null;
-  if (spec.note) {
-    noteRow = el('div', 'wb-note' + (spec.runnable ? '' : ' warn'));
-    noteRow.textContent = spec.note;
-    if (spec.runnable) {
-      noteRow.hidden = localStorage.getItem('fp:wbnote') !== '1';
-      const info = el('button', 'tool icon', 'ⓘ');
-      info.title = spec.note;
-      const paintInfo = () => info.setAttribute('aria-pressed', noteRow.hidden ? 'false' : 'true');
-      info.onclick = () => {
-        noteRow.hidden = !noteRow.hidden;
-        remember('wbnote', noteRow.hidden ? '0' : '1');
-        paintInfo();
-        if (state.editor) state.editor.refresh();
-      };
-      paintInfo();
-      more.append(info);
-    }
-  }
-
-  more.append(resetBtn, copyBtn);
-  top.append(more);
-  host.append(top);
-  if (noteRow) host.append(noteRow);
-
-  /* --- row 2: the editor itself, filling the space --- */
-  const edWrap = el('div', 'wb-editor');
-  const ta = el('textarea');
+function makeEditor(d, spec) {
+  const wrap = el('div', 'wb-editor'), ta = el('textarea');
+  wrap.dataset.lang = spec.id;
   const saved = (d.progress && d.progress.submissions && d.progress.submissions[spec.id]) || null;
 
-  /* What was last in the editor for THIS problem and THIS language outranks
-     what the server last stored. Saving is debounced, so the server copy is
-     routinely a few hundred milliseconds behind what you typed, and anything
-     that rebuilds the workbench in that window would otherwise hand you back
-     the older text. Keyed by problem+language, so the Java tab still gets the
-     Java code - and switching to it and back still gets your Python edits,
-     which the stored copy alone would not have. Cleared when you open another
-     problem, by which point the server has flushed and is authoritative. */
-  const key = d.id + ':' + spec.id;
-  const live = state.buffers[key];
-  state.editorKey = key;
-
   /* Three sources, in order of how recent they can be: the buffer this tab is
-     holding, a draft this browser wrote, the copy the server has. */
+     holding for this problem and language, a draft this browser wrote, the copy
+     the server has. Saving is debounced, so the server is routinely behind what
+     you typed. Buffers are cleared when you open another problem, by which point
+     the server has been flushed. */
+  const live = state.buffers[d.id + ':' + spec.id];
   const draft = draftRead(d.id, spec.id);
   const restored = live == null && draftIsNewer(draft, saved);
   ta.value = live != null ? live
            : restored ? draft.code
            : ((saved && saved.code) || spec.starter || '');
-  edWrap.append(ta);
-  host.append(edWrap);
+  wrap.append(ta);
+  Bench.editors.append(wrap);
+  if (restored) Bench.editors.before(draftNotice(d, spec, draft, saved));
 
-  if (restored) host.append(draftNotice(d, spec, draft, saved));
-
-  /* --- row 3: actions, pinned above the output --- */
-  const run = el('div', 'wb-run');
-  const runBtn = el('button', 'btn run play', 'Run tests');
-  runBtn.title = 'Ctrl-Enter';
-  runBtn.disabled = !spec.runnable;
-  runBtn.onclick = () => runCode('all');
-  /* Submit: everything Run does, plus large hidden inputs with a time limit -
-     the O(n^2) answer that passes small examples fails here, as in an OA. */
-  const submitBtn = el('button', 'btn submit', 'Submit');
-  submitBtn.title = 'All tests plus large hidden inputs with a time limit — Ctrl-Shift-S';
-  submitBtn.disabled = !spec.runnable || d.practiceFormat === 'tabular';
-  submitBtn.onclick = () => runCode('submit');
-  /* The one that just runs it. Without this, seeing a print means inventing an
-     expression for Scratch, which is a strange thing to have to do to read a
-     loop you are debugging. */
-  const scriptBtn = el('button', 'btn play', 'Run code');
-  const COMPILED = ['cpp', 'java', 'rust', 'go'];
-  const canScript = spec.runnable && (spec.mode === 'python' || COMPILED.includes(spec.mode));
-  scriptBtn.disabled = !canScript;
-  scriptBtn.title = !canScript ? 'Not available for this language'
-    : COMPILED.includes(spec.mode) ? 'Compile and run your own main() and show what it prints — Alt-Enter'
-    : 'Run your code as a program and show everything it prints — Alt-Enter';
-  scriptBtn.onclick = () => runPlain();
-  const mineBtn = el('button', 'btn', 'My cases');
-  mineBtn.id = 'myCasesBtn';
-  if (spec.runnable) mineBtn.dataset.runnable = '1';
-  mineBtn.onclick = () => runCode('custom');
-  const fuzzBtn = el('button', 'btn', 'Random');
-  const canFuzz = spec.runnable && (spec.mode === 'python' || COMPILED.includes(spec.mode)) &&
-                  d.solution && d.solution.verified && d.practiceFormat !== 'tabular';
-  fuzzBtn.disabled = !canFuzz;
-  fuzzBtn.title = canFuzz ? 'Generated inputs, your code against the verified reference'
-                          : 'Needs a verified reference solution';
-  fuzzBtn.onclick = () => runFuzz();
-  const solBtn = el('button', 'btn ghost', 'Solution');
-  solBtn.title = d.solution ? 'Show the reference solution'
-                            : 'No reference solution is stored for this problem';
-  solBtn.onclick = () => showSolution();
-  const scratchBtn = el('button', 'btn ghost', 'Scratch');
-  scratchBtn.title = 'Evaluate an expression against your code — Shift-Ctrl-Enter';
-  scratchBtn.onclick = () => toggleScratch();
-  const verdict = el('span', 'verdict'); verdict.id = 'verdict';
-  if (saved && saved.total != null) {
-    verdict.innerHTML = '<span class="muted">last run</span> ' + (saved.passed === saved.total
-      ? '<span class="ok">' + saved.passed + '/' + saved.total + '</span>'
-      : '<span class="no">' + saved.passed + '/' + saved.total + '</span>');
-  }
-  if (state.mock && state.mock.active) { solBtn.disabled = true; solBtn.title = 'Hidden during a mock OA'; }
-  const shareBtn = el('button', 'btn ghost', 'Share');
-  shareBtn.title = 'An image of the problem and your code, to send to friends';
-  shareBtn.onclick = () => Share.open();
-  run.append(runBtn, submitBtn, scriptBtn, mineBtn, fuzzBtn, solBtn, scratchBtn, shareBtn, verdict);
-  host.append(run);
-  paintMyCases();
-
-  /* --- row 4: scratch + output --- */
-  const scratch = el('div'); scratch.id = 'scratchBox'; scratch.hidden = true;
-  const sin = el('textarea'); sin.id = 'scratchIn'; sin.spellcheck = false;
-  sin.placeholder = (d.functionName || 'solve') + '(' +
-    ((d.cases && d.cases[0] ? d.cases[0].inputs : []) || []).map(i => i.rawValue).join(', ') + ')';
-  sin.onkeydown = (e) => {
-    if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); runScratch(); }
-  };
-  const sbar = el('div', 'rowbtns');
-  const sgo = el('button', 'btn', 'Evaluate');
-  sgo.onclick = () => runScratch();
-  sbar.append(sgo, el('span', 'hint', 'runs your editor code first, then this'));
-  scratch.append(sin, sbar);
-
-  const hsplit = el('div'); hsplit.id = 'hsplit';
-  hsplit.title = 'Drag to resize the output — double-click to reset';
-  const out = el('div', 'wb-out'); out.id = 'wbOut';
-  const runOut = el('div'); runOut.id = 'runOut';
-  out.append(scratch, runOut);      // scratch stays put; only #runOut is cleared
-  host.append(hsplit, out);
-  wireOutputSplitter(hsplit, out);
-  showOutput(false);                // nothing to read yet, so no room taken
-
-  state.editor = window.PyEditor.create(ta, {
+  const post = (body) => ({ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  let ed = null;                       // the editor calls back while it is being made
+  const here = () => !!ed && state.editor === ed;
+  ed = window.PyEditor.create(ta, {
     lang: COMPILED.includes(spec.mode) ? spec.mode : 'python',
-    /* C++: the compiler reads what you type (after a short pause) and its
-       errors and warnings are underlined where they are, before you run. */
-    lint: (COMPILED.includes(spec.mode) || spec.mode === 'python') && spec.runnable ? (code) => api('/api/check', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ problemId: d.id, code: code, language: spec.mode }),
-    }).then((r) => r.diagnostics || []) : null,
+    /* the compiler reads what you type (after a short pause) and its errors and
+       warnings are underlined where they are, before you run */
+    lint: (COMPILED.includes(spec.mode) || spec.mode === 'python') && spec.runnable
+      ? (code) => api('/api/check', post({ problemId: d.id, code: code, language: spec.mode })).then((r) => r.diagnostics || []) : null,
     /* completion, hover, signatures, definitions and quick fixes from the
        language's server: rust-analyzer, gopls, jdtls, pyright */
-    ide: ['rust', 'go', 'java', 'python'].includes(spec.mode) && spec.runnable ? (what, payload) => api('/api/ide/' + spec.mode + '/' + what, {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    }) : null,
-    vim: state.vim, relative: state.relno, fontSize: state.fontSize,
-    onRun: () => runCode('all'), onSubmit: () => runCode('submit'), onScratch: () => { toggleScratch(true); runScratch(); },
+    ide: ['rust', 'go', 'java', 'python'].includes(spec.mode) && spec.runnable
+      ? (what, payload) => api('/api/ide/' + spec.mode + '/' + what, post(payload)) : null,
+    vim: state.vim, relative: Bench.relative(), fontSize: state.fontSize,
+    onRun: () => runCode('all'), onSubmit: () => runCode('submit'),
+    onScratch: () => { Bench.dock('output'); $('#scratchIn').focus(); runScratch(); },
     onRunPlain: () => runPlain(),
-    onChange: () => scheduleSave(),
-    onModeChange: (m) => { if (state.vim) mode.textContent = '-- ' + m + ' --'; },
+    onChange: () => { scheduleSave(); Tests.old(); Bench.edited(); },
+    onModeChange: (m) => { if (here()) Bench.paintMode(m); },
+    onKeys: (k) => { if (here()) Bench.paintKeys(k); },
+    say: (t) => Bench.hint(t),
   });
-  if (!spec.runnable) state.editor.setReadOnly(true);
-  setTimeout(() => state.editor && state.editor.refresh(), 0);
+  if (!spec.runnable) ed.setReadOnly(true);
+  if (ed.cm) ed.cm.on('cursorActivity', () => { if (here()) Bench.paintPos(); });
+  state.editors[spec.id] = ed;
+  return ed;
 }
 
 /* A draft beat the server's copy. Say so plainly, and offer the other one -
    never quietly show something different from what was stored. */
 function draftNotice(d, spec, draft, saved) {
-  const row = el('div', 'wb-note warn');
+  const row = el('div', 'wb-note');
   const when = new Date(draft.at).toLocaleString();
   row.append(el('span', null,
-    'Restored what you had in this browser at ' + when + '. ' +
+    'This is what you had in this browser at ' + when + '. ' +
     (saved && saved.code
-      ? 'The server\u2019s copy is older (' + (saved.ranAt || 'unknown time') + ').'
-      : 'The server had nothing stored for this problem.')));
-  const keep = el('button', 'tool', 'Use the stored copy');
+      ? 'The copy on the server is older (' + (saved.ranAt || 'time unknown') + ').'
+      : 'The server had nothing for this problem.')));
+  const ok = el('button', 'btn small', 'Keep it');
+  ok.onclick = () => { scheduleSave(); row.remove(); if (state.editor) state.editor.refresh(); };
+  const keep = el('button', 'btn small', 'Use the server copy');
   keep.title = 'Discard the local draft and load what the server has';
   keep.onclick = () => {
     draftDrop(d.id, spec.id);
@@ -1565,181 +1221,18 @@ function draftNotice(d, spec, draft, saved) {
     row.remove();
     if (state.editor) state.editor.refresh();
   };
-  row.append(keep);
+  row.append(ok, keep);
   return row;
 }
 
-/* The reference solution, shown where you are working rather than buried at
-   the bottom of the problem pane - and honest when there is not one. */
-function showSolution() {
-  const d = state.current;
-  const box = outputPanel('Reference solution');
-  const sol = d.solution;
+function showSolution() { problemTab('solution'); }
 
-  if (!sol) {
-    const card = el('div', 'case info');
-    const head = el('div', 'case-head');
-    head.append(el('span', 'badge', 'NONE'),
-                el('span', 'name', 'no reference solution for this problem'));
-    card.append(head);
-    const p = el('pre');
-    const stats = (state.env && state.env.solutions) || state.solutionStats || null;
-    p.textContent =
-      'The bank ships no solutions. Every one here was written for this repo and kept only\n' +
-      'if it passes that problem\u2019s visible examples' +
-      (stats ? ', and ' + stats.verified.toLocaleString() + ' of 3,533 problems have one\n' +
-               '(the most repeated and the most recent were done first).'
-             : '.') +
-      '\n\nTick \u201chas a reference solution\u201d in the Problems drawer to list the ones that do.';
-    card.append(p);
-    const bar = el('div', 'rowbtns');
-    const find = el('button', 'btn', 'Show me problems that have one');
-    find.onclick = () => { state.hasSolution = true; renderFilters(); reload(); openDrawer(); };
-    bar.append(find);
-    card.append(bar);
-    box.append(card);
-    return;
-  }
-
-  const card = el('div', 'case ' + (sol.verified ? 'pass' : 'info'));
-  const head = el('div', 'case-head');
-  head.append(el('span', 'badge', sol.verified ? 'VERIFIED' : 'UNVERIFIED'),
-              el('span', 'name', sol.verified
-                ? 'passes every visible example (' + (sol.cases || '') + ')'
-                : 'stored, but not confirmed against the examples'));
-  card.append(head);
-  const spec0 = d.languages.find(l => l.id === state.lang) || {};
-  let showCpp = spec0.mode === 'cpp' && !!sol.cpp;
-  const pre = el('pre');
-  const paintCode = () => { pre.textContent = showCpp ? sol.cpp : sol.code; };
-  paintCode();
-  if (sol.cpp) {
-    const tabs = el('div', 'soltabs');
-    [['Python', false], ['C++', true]].forEach(([label, v]) => {
-      const b = el('button', 'langtab', label);
-      b.setAttribute('aria-pressed', String(showCpp === v));
-      b.onclick = () => { showCpp = v; paintCode();
-        tabs.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); };
-      tabs.append(b);
-    });
-    card.append(tabs);
-  } else if (spec0.mode === 'cpp') {
-    card.append(el('div', 'hint', 'No C++ reference for this one yet; here is the Python reference.'));
-  }
-  card.append(pre);
-  const bar = el('div', 'rowbtns');
-  const load = el('button', 'btn', 'Load into the editor');
-  load.onclick = () => {
-    if (!state.editor) return;
-    if ((spec0.mode === 'cpp') !== showCpp) {
-      load.textContent = 'Switch the editor to ' + (showCpp ? 'C++' : 'Python') + ' first'; return;
-    }
-    state.editor.setValue(showCpp ? sol.cpp : sol.code);
-    state.editor.focus();
-    scheduleSave();
-  };
-  const copy = el('button', 'btn ghost', 'Copy');
-  copy.onclick = () => {
-    navigator.clipboard.writeText(showCpp ? sol.cpp : sol.code);
-    copy.textContent = 'Copied'; setTimeout(() => { copy.textContent = 'Copy'; }, 1200);
-  };
-  bar.append(load, copy, el('span', 'hint', sol.checkedAt ? 'checked ' + sol.checkedAt : ''));
-  card.append(bar);
-  box.append(card);
-
-  /* reading a good solution next to your own, with a question in mind, is
-     how the code gets better; reading it alone is how it gets copied */
-  const mine = state.editor ? state.editor.getValue() : '';
-  if (mine.trim()) {
-    const cmp = el('div', 'case info compare');
-    const ch = el('div', 'case-head');
-    ch.append(el('span', 'badge', 'COMPARE'), el('span', 'name', 'yours, next to the reference'));
-    cmp.append(ch);
-    const qs = el('ul', 'compare-qs');
-    ['Which case does it handle that yours does not — or the other way round?',
-     'What is named or structured better, and what would you keep from yours?',
-     'What did you do that it did not need? That is usually where the time went.',
-     'Same complexity? If not, which line makes the difference?'].forEach(q => qs.append(el('li', null, q)));
-    const grid = el('div', 'compare-grid');
-    const a = el('div'); a.append(el('div', 'hint', 'yours'), Object.assign(el('pre'), { textContent: mine }));
-    const b = el('div'); b.append(el('div', 'hint', 'reference'), Object.assign(el('pre'), { textContent: sol.code }));
-    grid.append(a, b);
-    cmp.append(qs, grid);
-    box.append(cmp);
-  }
-}
-
-/* Drag the boundary between the editor and its output; double-click resets. */
-function wireOutputSplitter(handle, out) {
-  let on = false, startY = 0, startH = 0;
-  handle.onmousedown = (e) => {
-    on = true; startY = e.clientY; startH = out.getBoundingClientRect().height;
-    e.preventDefault();
-    handle.classList.add('dragging'); document.body.classList.add('dragging-v');
-  };
-  handle.ondblclick = () => {
-    out.style.height = '';
-    remember('outh', '');
-    if (state.editor) state.editor.refresh();
-  };
-  window.addEventListener('mousemove', (e) => {
-    if (!on) return;
-    const pane = document.getElementById('editorPane').getBoundingClientRect();
-    const h = Math.min(pane.height - 170, Math.max(56, startH - (e.clientY - startY)));
-    out.style.height = h + 'px';
-    remember('outh', String(Math.round(h)));
-    if (state.editor) state.editor.refresh();
-  });
-  window.addEventListener('mouseup', () => {
-    if (!on) return;
-    on = false;
-    handle.classList.remove('dragging'); document.body.classList.remove('dragging-v');
-    if (state.editor) state.editor.refresh();
-  });
-  const saved = parseInt(localStorage.getItem('fp:outh') || '0', 10);
-  if (saved > 56) out.style.height = saved + 'px';
-}
-
-function toggleScratch(forceOpen) {
-  const box = $('#scratchBox');
-  if (!box) return;
-  box.hidden = forceOpen ? false : !box.hidden;
-  if (!box.hidden) { showOutput(true); $('#scratchIn').focus(); }
-  else if (!$('#runOut').children.length) showOutput(false);
-}
-
-/* The output takes a third of the pane, so it does not get to take it while it
-   is empty - and it was: #wbOut always holds the scratch pad, so the `:empty`
-   rule that was meant to collapse it never once matched, and a third of the
-   editor was reserved for nothing from the moment a problem opened. */
-function showOutput(on) {
-  const out = $('#wbOut'), split = $('#hsplit');
-  if (!out) return;
-  out.hidden = !on;
-  if (split) split.hidden = !on;
-  if (state.editor) state.editor.refresh();
-}
-
-/* ONE output container for every mode - runs, Random, Scratch, Solution.
-   It is #runOut, a child of #wbOut, so clearing it never destroys the scratch
-   pad that sits beside it. (Two containers is how the Solution card ended up
-   rendering somewhere the results were not.) */
+/* Run code and an expression you try print into the dock's Output. */
 function outputPanel(title) {
+  Bench.dock('output');
   const out = $('#runOut');
-  if (!out) return $('#wbOut');
   out.textContent = '';
-  showOutput(true);
-  const head = el('div', 'outhead');
-  if (title) head.append(el('h3', null, title));
-  head.append(el('span', 'spacer'));
-  const hide = el('button', 'tool icon', '✕');
-  hide.title = 'Hide the output and give the room back to the editor';
-  hide.onclick = () => {
-    out.textContent = '';
-    if ($('#scratchBox').hidden) showOutput(false);
-  };
-  head.append(hide);
-  out.append(head);
+  if (title) out.append(el('p', 'rp-wait', title));
   return out;
 }
 
@@ -1787,7 +1280,7 @@ async function openProblem(id) {
   await Motion.morph(stepping ? {} : Motion.listed(id), () => {
     state.buffers = {};              // ...and never carry the buffers either
     state.current = d;
-    state.caseForm = null; state.bulkText = null;   // forms belong to one problem
+    state.bulkText = null; state.solutionOpen = false; state.paneTab = 'problem';   // these belong to one problem
     state.lang = pickLang(d.languages);
     document.querySelectorAll('.result').forEach(c =>
       c.classList.toggle('active', c.dataset.id === id));
@@ -1817,18 +1310,47 @@ function renderPosition() {
     ? (at + 1) + ' / ' + state.total.toLocaleString()
     : (state.total ? state.total.toLocaleString() + ' listed' : '');
   $('#prevBtn').disabled = at <= 0;
-  $('#nextBtn').disabled = at < 0 || at >= ids.length - 1;
+  $('#nextBtn').disabled = at < 0 || (at >= ids.length - 1 && ids.length >= state.total);
+  if (state.current && at < 0) paintNearby();
+}
+
+/* The problems on either side of one that is not in the list: a mock OA's, or one
+   opened from a link. */
+function nearby() {
+  const d = state.current;
+  if (!d || (state.mock && state.mock.active)) return null;
+  return d.path || (state.near && state.near.of === d.id ? state.near : null);
+}
+async function paintNearby() {
+  const d = state.current;
+  if (!nearby() && !(state.mock && state.mock.active)) {
+    try {
+      const n = await api('api/problems/' + encodeURIComponent(d.id) + '/neighbours');
+      if (state.current !== d) return;
+      state.near = { of: d.id, prev: n.prev, next: n.next };
+    } catch (e) { return; }
+  }
+  const by = nearby();
+  $('#prevBtn').disabled = !(by && by.prev);
+  $('#nextBtn').disabled = !(by && by.next);
 }
 
 async function step(delta) {
   const ids = state.items.map(i => i.id);
   const at = state.current ? ids.indexOf(state.current.id) : -1;
-  if (at < 0) return;
+  if (at < 0) {                        // not in the list: its topic, or the whole bank in order
+    const by = nearby(), to = by && (delta > 0 ? by.next : by.prev);
+    if (!to) return;
+    Motion.dir = delta;
+    await openProblem(to.id || to);
+    return;
+  }
   const next = at + delta;
   if (next < 0) return;
   if (next >= ids.length && state.items.length < state.total) {
-    await loadMore();
-    return step(delta);
+    let more = false;
+    try { more = await loadMore(); } catch (e) { Shell.say('The next problems did not load: ' + e.message); }
+    return more ? step(delta) : undefined;
   }
   if (next >= ids.length) return;
   Motion.dir = delta;
@@ -1837,188 +1359,102 @@ async function step(delta) {
 
 async function runFuzz() {
   const d = state.current;
-  const results = outputPanel('');
-  const verdict = $('#verdict');
-  verdict.textContent = 'generating inputs…';
+  if (!Bench.canFuzz()) return;
+  Bench.verdict('Trying random inputs');
   let out;
   try {
     out = await api('/api/fuzz', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ problemId: d.id, code: state.editor.getValue(), language: state.lang }),
     });
-  } catch (e) {
-    verdict.innerHTML = '<span class="no">could not run</span>';
-    results.append(Object.assign(el('div', 'case fail'), { textContent: e.message }));
-    return;
-  }
-
+  } catch (e) { out = { error: e.message }; }
+  if (state.current !== d) return;
   noteSandbox(out);
-  if (sandboxFailure(out, results)) return;
-
-  if (out.error) {
-    verdict.innerHTML = '<span class="no">did not run</span>';
-    const box = el('div', 'case fail');
-    const pre = el('pre'); pre.textContent = out.error; box.append(pre);
-    results.append(box);
-    return;
-  }
-
-  if (!out.failed) {
-    verdict.innerHTML = '<span class="ok">agreed on ' + out.checked + ' random inputs</span>';
-    const box = el('div', 'case pass');
-    box.append(el('div', 'case-head', '✓ no disagreement found'));
-    box.append(el('div', 'hint',
-      'Your code matched the reference on ' + out.checked + ' generated inputs' +
-      (out.skipped ? ' (' + out.skipped + ' more were rejected by the reference and skipped)' : '') +
-      '. Evidence, not proof — the generator is random, not adversarial.'));
-    box.append(el('div', 'hint', out.caveat));
-    results.append(box);
-    return;
-  }
-
-  verdict.innerHTML = '<span class="no">counterexample found</span>';
-  const box = el('div', 'case fail');
-  box.append(el('div', 'case-head', out.crash ? '✗ your code raised' : '✗ disagreement'));
-  const pre = el('pre');
-  pre.innerHTML = '<span class="lbl">input    </span>' + esc(out.input) +
-    (out.crash ? '\n<span class="lbl">error    </span><span class="got">' + esc(out.got) + '</span>'
-               : '\n<span class="lbl">expected </span><span class="exp">' + esc(out.expected) +
-                 '</span>\n<span class="lbl">you      </span><span class="got">' + esc(out.got) + '</span>');
-  box.append(pre);
-  const bar = el('div', 'rowbtns');
-  const keep = el('button', 'btn ghost', '＋ Keep this as a test case');
-  keep.onclick = async () => {
-    const inputs = (out.inputValues || []).map((v, i) => ({
-      name: (out.inputNames || [])[i], type: (out.inputTypes || [])[i], rawValue: v }));
-    await api('/api/cases/' + encodeURIComponent(d.id), {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action: 'add', inputs: inputs,
-                             expected: out.crash ? '' : out.expected,
-                             note: 'found by Random' }),
-    });
-    const fresh = await api('/api/problems/' + encodeURIComponent(d.id));
-    state.current.customCases = fresh.customCases;
-    keep.textContent = 'kept'; keep.disabled = true;
-    renderCases();
-  };
-  bar.append(keep, el('span', 'spacer'), el('span', 'hint', 'checked ' + out.checked +
-    (out.skipped ? ', skipped ' + out.skipped : '')));
-  box.append(bar);
-  results.append(box);
+  if (out.sandboxError) { Bench.dock('tests'); sandboxFailure(out, Tests.panel); return; }
+  Bench.verdict(out.error ? 'Did not run' : out.failed ? 'Found one that fails' : out.checked + ' random inputs agree', out.error || out.failed ? 'no' : 'ok');
+  Tests.random(out);
 }
 
 /* Just run it: no cases, no expression to invent - the print-debugging button.
    Everything the program printed comes back in order, and a traceback points
    at the reader's own line numbers because the harness drops its own frame. */
 async function runPlain() {
-  const d = state.current;
-  const spec = d.languages.find(l => l.id === state.lang);
-  if (!spec || !spec.runnable || !['python', 'cpp', 'java', 'rust', 'go'].includes(spec.mode)) return;
-  const results = outputPanel('');
-  const verdict = $('#verdict');
-  verdict.textContent = spec.mode !== 'python' ? 'compiling…' : 'running…';
+  const d = state.current, spec = Bench.spec();
+  if (!Bench.canPlain()) return;
+  const results = outputPanel(spec.mode !== 'python' ? 'Compiling...' : 'Running...');
   let out;
   try {
     out = await api('api/script', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ problemId: d.id, code: state.editor.getValue(), language: spec.mode }),
     });
-  } catch (e) {
-    verdict.innerHTML = '<span class="no">could not run</span>';
-    results.append(Object.assign(el('div', 'case fail'), { textContent: e.message }));
-    return;
-  }
-
+  } catch (e) { out = { error: e.message }; }
+  if (state.current !== d) return;
   noteSandbox(out);
   if (sandboxFailure(out, results)) return;
-
-  const bad = !!(out.error || out.timeout);
-  const box = el('div', 'case ' + (bad ? 'fail' : 'info'));
-  box.append(el('div', 'case-head', out.timeout ? '✗ still running when the clock ran out'
-                                  : out.error ? '✗ your code raised'
-                                  : '▶ your code ran'));
-  const pre = (label, text) => {
-    const n = el('pre');
-    n.innerHTML = '<span class="lbl">' + label + '</span>\n' + esc(text);
-    box.append(n);
-  };
-  if (out.printed) pre('stdout', out.printed);
-  if (out.stderr) pre('stderr', out.stderr);
-  if (out.error) { const n = el('pre'); n.textContent = out.error; box.append(n); }
-  if (out.exit) box.append(el('div', 'hint', 'It called sys.exit(' + out.exit + ').'));
+  results.textContent = '';
+  const bad = !!(out.error || out.timeout), box = el('div', 'tp');
+  box.append(Tests.head(out.timeout ? 'It was still running when the time ran out' : out.error ? 'Your code failed' : 'Your code ran', bad ? 'fail' : ''));
+  if (out.printed) box.append(Tests.io('Printed', out.printed));
+  if (out.stderr) box.append(Tests.io('Errors', out.stderr));
+  if (out.error) box.append(Tests.errorBox(out.error));
+  if (out.exit) box.append(el('p', 'hint', 'It called sys.exit(' + out.exit + ').'));
   if (!out.printed && !out.stderr && !out.error) {
-    box.append(el('div', 'hint', (out.defined || []).length
-      ? 'Nothing was printed. You defined ' + out.defined.join(', ') +
-        ' — nothing called it. Add a print, or use Scratch to call it with an argument.'
-      : 'Nothing was printed.'));
+    box.append(el('p', null, 'It printed nothing.' + ((out.defined || []).length
+      ? ' It defines ' + out.defined.join(', ') + ', and nothing calls it. Add a print, or try an expression above.' : '')));
   }
-  verdict.innerHTML = bad ? '<span class="no">raised</span>' : '<span class="muted">ran</span>';
   results.append(box);
 }
 
 async function runScratch() {
-  const d = state.current;
-  const snippet = ($('#scratchIn') || {}).value || '';
+  const d = state.current, snippet = ($('#scratchIn') || {}).value || '';
   if (!snippet.trim()) return;
-  const results = outputPanel('');
-  const verdict = $('#verdict');
-  verdict.textContent = 'evaluating…';
+  const results = outputPanel('Running...');
   let out;
   try {
     out = await api('/api/scratch', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ problemId: d.id, code: state.editor.getValue(), snippet }),
+      body: JSON.stringify({ problemId: d.id, code: state.lang === 'python' ? state.editor.getValue() : '', snippet }),
     });
-  } catch (e) {
-    verdict.innerHTML = '<span class="no">scratch failed</span>';
-    results.append(Object.assign(el('div', 'case fail'), { textContent: e.message }));
-    return;
-  }
+  } catch (e) { out = { error: e.message }; }
+  if (state.current !== d) return;
   noteSandbox(out);
   if (sandboxFailure(out, results)) return;
-  verdict.innerHTML = out.error ? '<span class="no">scratch</span>' : '<span class="ok">scratch</span>';
-  const box = el('div', 'case ' + (out.error ? 'fail' : 'info'));
-  if (out.printed) {
-    const p = el('pre'); p.innerHTML = '<span class="lbl">stdout</span>\n' + esc(out.printed);
-    box.append(p);
-  }
-  if (out.value) {
-    const p = el('pre'); p.innerHTML = '<span class="lbl">value </span>' + esc(out.value);
-    box.append(p);
-  }
-  if (out.error) { const p = el('pre'); p.textContent = out.error; box.append(p); }
-  if (!box.children.length) box.append(el('div', 'hint', '(no output)'));
+  results.textContent = '';
+  const box = el('div', 'tp');
+  if (out.value) box.append(Tests.io('Value', out.value));
+  if (out.printed) box.append(Tests.io('Printed', out.printed));
+  if (out.error) box.append(Tests.errorBox(out.error));
+  if (!box.childNodes.length) box.append(el('p', null, 'It ran and gave nothing back.'));
   results.append(box);
 }
 
+let running = 0;
 async function runCode(include) {
-  const d = state.current;
-  const spec = d.languages.find(l => l.id === state.lang);
+  const d = state.current, spec = Bench.spec(), lang = state.lang;
   if (!spec || !spec.runnable) return;
-  const results = outputPanel('');
-  results.querySelector('.outhead').prepend(Rail.waiting(include));
-  const verdict = $('#verdict');
-  verdict.textContent = 'running…';
-  verdict.classList.remove('still');
+  include = include || 'all';
+  const mine = ++running;
+  Bench.verdict(spec.mode === 'python' || spec.mode === 'sql' ? 'Running' : 'Compiling and running', 'wait');
+  Bench.runBtn.setAttribute('aria-busy', 'true');
+  Tests.running(include);
   let out;
   try {
     out = await api('/api/run', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ problemId: d.id, language: spec.id, include: include || 'all',
+      body: JSON.stringify({ problemId: d.id, language: spec.id, include: include,
                              code: state.editor.getValue() }),
     });
-  } catch (e) {
-    const rail = results.querySelector('.rail'); if (rail) rail.remove();
-    verdict.innerHTML = '<span class="no">could not run</span>';
-    results.append(Object.assign(el('div', 'case fail'), { textContent: e.message }));
-    return;
-  }
-  if (state.current !== d) return;          // another problem was opened meanwhile
+  } catch (e) { out = { error: e.message, results: [] }; }
+  if (state.current !== d || mine !== running) return;       // another problem, or a newer run
+  Bench.runBtn.removeAttribute('aria-busy');
+  if (state.lang !== lang) { Tests.stop(); Bench.verdict(''); return; }
   renderResults(out, include);
-  const fresh = await api('/api/problems/' + encodeURIComponent(d.id));
-  if (state.current !== d) return;
+  const fresh = await api('/api/problems/' + encodeURIComponent(d.id)).catch(() => null);
+  if (!fresh || state.current !== d) return;
   d.progress = fresh.progress;
   paintStatus();
+  Bench.paintLangs();
 }
 
 /* a run can change where you stand: show it on the page and in the list,
@@ -2041,94 +1477,36 @@ function paintStatus() {
 }
 
 function renderResults(out, include) {
-  const results = outputPanel('');
-  const verdict = $('#verdict');
-
+  const d = state.current, res = out.results || [];
   noteSandbox(out);
-  if (sandboxFailure(out, results)) return;
-
-  if (out.error && !(out.results || []).length) {
-    verdict.innerHTML = '<span class="no">' + (out.compileError ? 'did not compile' : 'did not run') + '</span>';
-    const box = el('div', 'case fail');
-    box.append(el('div', 'case-head', out.compileError ? 'Compile error' : out.timeout ? 'Stopped' : 'Error'));
-    const pre = el('pre'); pre.textContent = out.compileError || out.error; box.append(pre);
-    results.append(box);
+  if (out.sandboxError) { Tests.stop(); Bench.dock('tests'); sandboxFailure(out, Tests.panel); return; }
+  if (out.error && !res.length) {
+    Bench.verdict(out.compileError ? 'Did not compile' : out.timeout ? 'Stopped' : 'Did not run', 'no');
+    Tests.results(out, include);
+    Bench.dock('tests');
     return;
   }
-
   const all = out.passed === out.total && out.total > 0;
+  let say = out.passed + ' of ' + out.total + ' passed';
   if (out.submitted) {
-    const res = out.results || [];
     const slow = res.some(r => r.big && r.ok === false && /too slow/.test(r.error || ''));
     const wrong = res.some(r => !r.big && r.ok === false);
     const label = out.accepted ? 'Accepted' : wrong ? 'Wrong answer' : slow ? 'Too slow' : 'Not accepted';
-    verdict.innerHTML = '<span class="' + (label === 'Accepted' ? 'ok' : 'no') + '"><b>' + label + '</b> · ' +
-      out.passed + ' / ' + out.total + ' tests</span>' +
-      '';
-    if (out.accepted && state.current) {
-      state.current.progress = Object.assign({}, state.current.progress, { status: 'solved', review: out.review });
+    say = out.accepted ? 'Accepted, all ' + out.total + ' passed' : label + ', ' + say;
+    if (out.accepted) {
+      d.progress = Object.assign({}, d.progress, { status: 'solved', review: out.review });
+      Bench.solved[state.lang] = true;
       if (Today.data) Today.data = null;          // refresh the history next time
     }
-    if (state.mock && state.mock.active) mockRecord(state.current.id, label, out.passed, out.total);
-  } else {
-    verdict.innerHTML = (all ? '<span class="ok">' : '<span class="no">') +
-      out.passed + ' / ' + out.total + ' tests passed</span>' +
-      ' · sandbox: ' + esc(out.sandbox);
+    if (state.mock && state.mock.active) mockRecord(d.id, label, out.passed, out.total);
   }
-
-  if (out.submitted && out.accepted) results.append(acceptedCard(out));
-  const boxes = [];
-  (out.results || []).forEach((r, i) => {
-    const informational = r.ok === null || r.ok === undefined;
-    const box = el('div', 'case ' + (informational ? 'info' : (r.ok ? 'pass' : 'fail')));
-    const h = el('div', 'case-head');
-    const badge = el('span', 'badge', informational ? (r.big ? 'DIFFERS' : 'RAN') : (r.ok ? 'PASS' : 'FAIL'));
-    h.append(badge, el('span', 'name', r.label || ('case ' + (r.id != null ? r.id : i + 1))));
-    if (r.big && r.ms != null) h.append(el('span', 'hint', ' ' + Math.round(r.ms) + ' ms of ' + r.limitMs + ' ms'));
-    if (r.generated) h.append(el('span', 'hint', ' from the reference solution'));
-    if (r.note && !r.big) h.append(el('span', 'hint', ' ' + r.note));
-    box.append(h);
-    if (informational && r.got !== undefined) {
-      const g = el('pre');
-      g.innerHTML = '<span class="lbl">returned </span>' + esc(r.got);
-      box.append(g);
-    }
-
-    if (r.inputs && r.inputs.length) {
-      const inp = el('pre', 'case-input');
-      inp.innerHTML = '<span class="lbl">input    </span>' +
-        r.inputs.map(([n, v]) => esc(n) + ' = ' + esc(v.length > 160 ? v.slice(0, 160) + '…' : v)).join(', ');
-      box.append(inp);
-    }
-    if (r.error) { const p = el('pre'); p.textContent = r.error; box.append(p); }
-    if (r.expected !== undefined && r.expected !== null) {
-      const g = el('pre'); g.innerHTML = '<span class="lbl">expected </span><span class="exp">' +
-        esc(r.expected) + '</span>\n<span class="lbl">got      </span><span class="got">' +
-        esc(r.got) + '</span>';
-      box.append(g);
-    }
-    if (r.columns) {                       // tabular result
-      const grid = el('div', 'grid2');
-      const a = el('div'); a.append(el('div', 'hint', 'your rows'), dataTable(r.columns, r.rows));
-      const b = el('div'); b.append(el('div', 'hint', 'expected rows'),
-                                    dataTable(r.expectedColumns, r.expectedRows));
-      grid.append(a, b); box.append(grid);
-      if (r.rowOrder) box.append(el('div', 'hint', 'row order: ' + r.rowOrder));
-    }
-    if (r.stdout) {
-      const p = el('pre'); p.innerHTML = '<span class="lbl">stdout</span>\n' + esc(r.stdout);
-      box.append(p);
-    }
-    if (r.explanation) { const e = el('div', 'why'); e.innerHTML = r.explanation; box.append(e); }
-    results.append(box);
-    boxes.push(box);
-  });
-  const rail = Rail.done(out.results || [], boxes, include);
-  results.querySelector('.outhead').prepend(rail);
-  [rail, verdict, results.querySelector('.accepted')].forEach(n => n && Motion.rest(n, 2500));
-  /* the first failure is what you want to read: bring it up if it is further down */
-  const bad = (out.results || []).findIndex(r => r.ok === false);
-  if (bad > 0) setTimeout(() => { if (boxes[bad].isConnected) Rail.goTo(boxes[bad]); }, Motion.on ? 560 : 0);
+  Bench.verdict(say, all ? 'ok' : 'no');
+  Tests.results(out, include);
+  /* when everything passed the row of ticks says it; the panel opens only for
+     something to read */
+  if (!all || out.submitted) Bench.dock('tests');
+  if (typeof City !== 'undefined' && City.progress) City.progress(out.passed, out.total);
+  if (all && include !== 'custom') Growth.ask();
 }
 
 async function setProgress(fields, quiet) {
@@ -2139,7 +1517,7 @@ async function setProgress(fields, quiet) {
     body: JSON.stringify(body),
   });
   d.progress = Object.assign({}, d.progress, updated);
-  if (!quiet) { paintProblem(); reload(); }
+  if (!quiet) { renderProblem(); reload(); }
 }
 
 
@@ -2161,9 +1539,11 @@ const DIR_LABEL = {
 
 function sortFields() {
   const fromServer = (state.facets && state.facets.sorts) || [];
-  const list = fromServer.map(s => ({ key: s.key, label: s.label,
+  /* short enough for the menu on a phone */
+  const short = { priority: 'Priority', recent: 'Last seen', added: 'Date added', default: 'Bank order' };
+  const list = fromServer.map(s => ({ key: s.key, label: short[s.key] || s.label[0].toUpperCase() + s.label.slice(1),
                                       def: s.defaultDirection || 'desc' }));
-  list.push({ key: 'relevance', label: 'relevance (search)', def: 'desc' });
+  list.push({ key: 'relevance', label: 'Best match', def: 'desc' });
   return list;
 }
 
@@ -2209,33 +1589,28 @@ function lightbox(src) {
 
 /* --------------------------------------------------------- splitter drag */
 function wireSplitter() {
-  const sp = $('#splitter'), left = $('#problemPane'), ws = $('#workspace');
-  let on = false;
-  sp.onmousedown = (e) => {
-    on = true; e.preventDefault();
-    sp.classList.add('dragging'); document.body.classList.add('dragging');
-  };
-  sp.ondblclick = () => {
-    left.style.flex = '0 0 46%';
-    remember('split', '46');
-    if (state.editor) state.editor.refresh();
-  };
-  window.addEventListener('mousemove', (e) => {
-    if (!on) return;
-    const r = ws.getBoundingClientRect();
-    const pct = Math.min(72, Math.max(24, (e.clientX - r.left) / r.width * 100));
-    left.style.flex = '0 0 ' + pct + '%';
-    remember('split', String(Math.round(pct)));
+  const sp = $('#splitter'), ws = $('#workspace');
+  const room = (pct) => {
+    if (pct) remember('split', String(Math.round(Math.min(64, Math.max(22, pct)))));
+    const saved = parseInt(localStorage.getItem('fp:split') || '0', 10);
+    ws.style.setProperty('--problem', (saved >= 22 && saved <= 64 ? saved : 36) + '%');
     if (state.editor) state.editor.refresh();      // keep the code laid out while dragging
-  });
-  window.addEventListener('mouseup', () => {
-    if (!on) return;
-    on = false;
-    sp.classList.remove('dragging'); document.body.classList.remove('dragging');
-    if (state.editor) state.editor.refresh();
-  });
-  const saved = parseInt(localStorage.getItem('fp:split') || '0', 10);
-  if (saved >= 24 && saved <= 72) left.style.flex = '0 0 ' + saved + '%';
+  };
+  sp.onpointerdown = (e) => {
+    e.preventDefault(); sp.setPointerCapture(e.pointerId); sp.classList.add('dragging');
+    sp.onpointermove = (m) => {
+      const r = ws.getBoundingClientRect(), css = getComputedStyle(ws), left = parseFloat(css.paddingLeft);
+      room(100 * (m.clientX - r.left - left) / (r.width - left - parseFloat(css.paddingRight)));
+    };
+    sp.onpointerup = sp.onpointercancel = () => { sp.onpointermove = null; sp.classList.remove('dragging'); };
+  };
+  sp.ondblclick = () => { remember('split', ''); room(); };
+  sp.onkeydown = (e) => {
+    const by = { ArrowLeft: -3, ArrowRight: 3 }[e.key];
+    if (by) { e.preventDefault(); room(parseInt(ws.style.getPropertyValue('--problem'), 10) + by); }
+  };
+  room();
+  Bench.wirePhone();
 }
 
 /* --------------------------------------------------------------- bank sync
@@ -2369,7 +1744,7 @@ async function boot() {
   Browse.wire();
   Motion.wire();
   if (state.wantTopic) Study.open(state.wantTopic);
-  else if (state.wantTopicList) Study.openIndex();
+  else if (state.wantTopicList || state.wantView === 'study') Study.openIndex();
   else if (state.wantFind || state.wantView === 'find') Finder.open();
   else if (state.wantView === 'path') Path.show();
   else if (state.wantView === 'problems') Browse.show();
@@ -2418,15 +1793,16 @@ async function boot() {
   });
 
   document.addEventListener('keydown', (e) => {
+    const solving = View.current() === 'solve' && !!state.current && $('#modal').hidden && !drawerOpen();
+    if (solving && Bench.key(e)) return;
     if (e.ctrlKey && e.altKey && (e.key === 'v' || e.key === 'V')) {
       e.preventDefault();
-      const b = document.querySelector('.toolgroup .tool'); if (b) b.click();
+      if (solving) Bench.setVim(!state.vim);
       return;
     }
     if (e.ctrlKey && e.altKey && (e.key === 'r' || e.key === 'R')) {
       e.preventDefault();
-      const bs = document.querySelectorAll('.toolgroup .tool');
-      if (bs[1]) bs[1].click();
+      if (solving) Bench.setRel(!state.relno);
       return;
     }
     if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')) {

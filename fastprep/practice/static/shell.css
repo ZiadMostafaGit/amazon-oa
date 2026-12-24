@@ -1,235 +1,136 @@
-/* shell.css — everything around the problem: the top bar, the Problems page and
- * drawer, Today, and the phone layout. styles.css holds the tokens, the
- * workspace, the editor, the study space and the path; this file loads after it. */
+/* shell.css: what is around every page. The names of the places are lettered
+ * straight on the ground, with no bar behind them; an ink tag slides to the one
+ * you are at. While you solve, only the way back, the problem's place, its
+ * neighbours and the clock are left. On a phone the places sit under the thumb.
+ * Also here: a company's mark and the reported strip, which every page uses. */
 
-/* ---------------------------------------------------------------- shared */
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+:root{--top:66px;--bottom:0px;--side:28px}
+:root:has(body.solving){--top:50px}
+:root:has(body.mocking){--top:62px}
 a.row-link,a.row-link:hover{color:inherit;text-decoration:none}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px}
-.btn.submit{color:#fff}
-:root:not(.is-light) .btn.submit{color:#10142a}
-.diff.easy{color:var(--good)} .diff.medium{color:var(--warn)} .diff.hard{color:var(--bad)}
+.spacer{flex:1 1 auto;min-width:4px}
+#top svg,.browse-search svg,#drawerClose svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
-/* a company: its logo on a white tile, so dark marks survive the dark theme */
+/* a company: its logo on a white tile, so dark marks survive the night */
 .co{display:inline-flex;align-items:center;gap:8px;min-width:0}
 .co-name{padding-right:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.co-mark{flex:none;width:20px;height:20px;border-radius:5px;overflow:hidden;display:inline-grid;place-items:center;
-  background:var(--raised-2);color:var(--ink-dim);font:650 11px/1 var(--sans)}
+.co-mark{flex:none;width:20px;height:20px;border-radius:4px;overflow:hidden;display:inline-grid;place-items:center;background:var(--raised-2);color:var(--ink);font:700 11px/1 var(--sans)}
 .co-mark img{width:100%;height:100%;object-fit:contain;display:block}
 .co-mark.has-logo{background:#fff}
-
-/* when it was reported: one bar per month, oldest first */
+/* when it was reported: one bar for each month, oldest first */
 .strip{display:inline-flex;align-items:flex-end;gap:2px;height:18px;flex:none}
-.strip i{width:5px;height:2px;border-radius:1px;background:var(--line)}
-.strip i.on{background:var(--accent)}
+.strip i{width:5px;height:3px;background:color-mix(in srgb,var(--line-strong) 45%,transparent)}
+.strip i.on{background:var(--ink)}
 .problem-head .strip{margin-left:10px;height:16px;align-self:center}
+.dot{flex:none;display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--line-strong)}
+.dot.solved{background:var(--solved)} .dot.attempted,.dot.review{background:var(--ink)}
 
-/* ---------------------------------------------------------------- top bar */
-#top{height:var(--bar,52px);display:flex;align-items:center;gap:6px;padding:0 14px;position:relative;z-index:30;
-  background:var(--bg);border-bottom:1px solid var(--line-soft)}
-.brand{font-size:16px;font-weight:720;letter-spacing:-.03em;color:var(--ink-strong);padding:4px 6px;margin-right:10px;border-radius:6px}
-.brand:hover{text-decoration:none}
-#nav{display:flex;align-self:stretch;gap:2px}
-.navbtn{position:relative;display:inline-flex;align-items:center;gap:7px;padding:0 11px;font-size:13.5px;font-weight:500;
-  color:var(--ink-dim);white-space:nowrap}
-.navbtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.navbtn:hover{color:var(--ink-strong)}
-.navbtn[aria-pressed="true"]{color:var(--ink-strong);font-weight:600}
-.navbtn:focus-visible{outline-offset:-3px}
-#top .iconbtn{border-color:transparent;color:var(--ink-dim);padding:0 9px}
-#top .iconbtn:hover{background:var(--raised);color:var(--ink-strong)}
-#top .iconbtn[aria-pressed="true"]{background:var(--raised);color:var(--ink-strong)}
+/* ---------------------------------------------------------------- the top */
+#top{position:relative;z-index:30;height:var(--top);display:flex;align-items:center;gap:2px;padding:0 max(var(--side),env(safe-area-inset-right)) 0 max(var(--side),env(safe-area-inset-left));
+  color:var(--on-ground);background:transparent;border:0}
+body.solving #top{background:var(--ground);padding:0 14px}
+#top > *{flex:none} #top > .spacer{flex:1 1 0}
+.brand,.brand:hover{margin-right:26px;font-size:22px;font-weight:760;letter-spacing:-.05em;line-height:1;color:var(--on-ground);text-decoration:none}
+#nav{position:relative;display:flex;align-self:center;gap:2px}
+.navbtn{position:relative;display:inline-flex;align-items:center;height:36px;padding:0 13px;font:620 16px/1 var(--sans);letter-spacing:-.02em;color:var(--on-ground);white-space:nowrap;border-radius:4px;transition:color .14s}
+.navbtn svg{display:none !important}
+.navbtn:hover span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.navbtn[aria-pressed="true"]{color:var(--on-press)}
+.navbtn[aria-pressed="true"]:hover span{text-decoration:none}
+/* two buttons say City: the whole city, or the one building you are in */
+#pathBtn[aria-pressed="false"],#nav:has(#pathBtn[aria-pressed="true"]) #todayBtn{display:none}
+#nav #navMark{top:0;bottom:0;left:0;height:auto;width:var(--w,0px);border-radius:4px;background:var(--press);transform:translateX(var(--x,0px));
+  transition:transform .3s var(--in),width .3s var(--in)}
+
+#top .iconbtn{height:36px;padding:0 10px;gap:8px;border:0;border-radius:4px;background:none;color:var(--on-ground);font:600 14.5px/1 var(--sans);letter-spacing:-.012em}
+#top .iconbtn:hover{background:color-mix(in srgb,var(--on-ground) 11%,transparent);color:var(--on-ground)}
+#top .iconbtn:disabled{opacity:1;color:color-mix(in srgb,var(--on-ground) 42%,var(--ground));background:none;cursor:default}
+#top .iconbtn[aria-pressed="true"]{background:var(--press);color:var(--on-press)}
+#searchBtn kbd{margin-left:2px;background:none;border-color:color-mix(in srgb,var(--on-ground) 60%,transparent);box-shadow:none;color:inherit;font-size:11.5px;height:21px}
+#helpBtn b{font-weight:760}
+#timerFace{font-variant-numeric:tabular-nums}
 #top .timerbtn{min-width:0}
-#top .timerbtn #timerFace{font:500 13px/1 var(--sans);font-variant-numeric:tabular-nums}
-#top .timerbtn.run{background:var(--accent-soft);color:var(--accent)}
-#top .timerbtn.hold{background:var(--raised-2)}
-#top .timerbtn.warn{background:var(--warn-soft);color:var(--warn)}
-#top .timerbtn.crit,#top .timerbtn.up{background:var(--bad-soft);color:var(--bad)}
-#searchBtn kbd{font:500 11px/1 var(--sans);background:none;border:1px solid var(--line);border-radius:4px;padding:3px 5px;color:var(--ink-faint)}
-#top .env{border:0;padding:0 4px;font:400 12px/1 var(--sans)}
-#top .env.warn{padding:6px 9px;border-radius:6px}
-.crumb{min-width:0;flex:0 1 auto;margin-left:6px;padding-left:14px;border-left:1px solid var(--line);font-size:13px;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.crumb b{font-weight:500;color:var(--ink-dim)}
-/* the title, the stepper and the save badge are about a problem: only while on one */
-body:not(.solving) .crumb,body:not(.solving) .stepper,body:not(.solving) #savestate,body:not(.solving) #focusBtn{display:none}
-@media (max-width:1500px){ body.solving .crumb{display:none} }
-@media (max-width:1340px){ body.solving #searchBtn > span,body.solving #searchBtn kbd,body.solving #focusBtn > span{display:none} }
-@media (max-width:1180px){ body.solving .navbtn > span,#top .env:not(.warn){display:none} }
-@media (max-width:1000px){ #searchBtn > span,#searchBtn kbd,.navbtn svg{display:none} body.solving .navbtn svg{display:block} }
+#top .timerbtn.run,#top .timerbtn.hold,#top .timerbtn.warn{background:var(--board);color:var(--ink-strong);box-shadow:0 2px 0 var(--cast);font-weight:680}
+#top .timerbtn.hold{color:var(--ink-dim)}
+#top .timerbtn.warn{color:var(--warn)}
+#top .timerbtn.crit,#top .timerbtn.up{background:var(--bad);color:var(--board);font-weight:700}
+#timerBar{position:absolute;z-index:31;left:0;right:0;bottom:0;height:3px;background:none;pointer-events:none}
+#timerBar > i{display:block;width:100%;height:100%;background:var(--on-ground);transform-origin:0 50%}
+#timerBar.crit > i,#timerBar.up > i{background:var(--bad)}
+#timerBar.hold > i{opacity:.5}
 
-/* --------------------------------------------------- problems: the shared parts */
-#scrim{position:fixed;inset:0;background:rgba(10,12,18,.42);z-index:40}
-#drawer{position:fixed;inset:0 auto 0 0;width:min(620px,94vw);z-index:41;background:var(--bg);display:flex;flex-direction:column;
-  border-right:1px solid var(--line);box-shadow:var(--shadow)}
-.browse-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:14px 16px 10px}
-.browse-head h1{margin:0;font-size:26px;font-weight:700;letter-spacing:-.025em;color:var(--ink-strong)}
-.count{font-size:13.5px;color:var(--ink-dim);font-variant-numeric:tabular-nums}
-.browse-search{position:relative;flex:1 1 260px;min-width:0}
-.browse-search svg{position:absolute;left:12px;top:50%;width:16px;height:16px;margin-top:-8px;pointer-events:none;fill:none;
-  stroke:var(--ink-faint);stroke-width:2;stroke-linecap:round}
-#q{width:100%;height:38px;padding:0 12px 0 37px;font-size:14.5px;background:var(--bg);border:1px solid var(--line);
-  border-radius:8px;outline:none}
-#q::placeholder{color:var(--ink-faint)}
-#q:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
-.sortwrap{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink-dim)}
-#sort{height:34px;padding:0 8px;font-size:13px;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-sm)}
-.sortwrap .iconbtn{height:34px}
-#filtersBtn{display:none}
-#companyRow{display:none}
-#chipRow{display:flex;align-items:center;gap:12px;padding:0 16px 10px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-#chipRow .linkbtn{margin-left:0;white-space:nowrap}
-#chipRow .chip{background:var(--accent-soft);border-color:transparent;color:var(--ink-strong)}
-.browse-body{flex:1;min-height:0;display:flex;border-top:1px solid var(--line-soft)}
-.facets{flex:0 0 206px;overflow-y:auto;padding:4px 0 24px;border-right:1px solid var(--line-soft)}
-.facet>summary{font-size:13.5px;font-weight:600;color:var(--ink)}
-.facet[open]>summary{color:var(--ink-strong)}
-.facet .opt .n{font:12px/1 var(--sans);font-variant-numeric:tabular-nums}
-.results-list{flex:1;min-width:0;overflow-y:auto;container:results / inline-size}
-#more{display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px 16px 32px}
-.syncbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:6px 16px;font-size:12px;color:var(--ink-faint);
-  border:0;border-top:1px solid var(--line-soft);opacity:1}
+.savestate{padding:0 10px;font:560 13.5px/1 var(--sans);color:var(--on-ground-dim);border:0;background:none}
+.savestate.saved,.savestate.saving{color:var(--on-ground-dim)}
+.savestate.failed{padding:7px 10px;color:var(--board);background:var(--bad);border-radius:4px}
+.env{display:none}
+.env.warn{display:inline-block;padding:7px 10px;font:560 13px/1 var(--sans);color:var(--warn);background:var(--warn-soft);border:0;border-radius:4px}
 
-/* one row; narrow by default, a table when there is room for one */
-.result{display:grid;grid-template-columns:14px minmax(0,1fr) auto;grid-template-areas:"dot title prio" ". meta meta";
-  gap:5px 10px;align-items:center;padding:11px 16px;border-bottom:1px solid var(--line-soft);font-size:13px;color:var(--ink-dim)}
-.result:hover{background:var(--raised)}
-.result:focus-visible{outline-offset:-2px}
-.result.active{background:var(--accent-soft)}
-.r-dot{grid-area:dot;width:10px;height:10px;border-radius:50%;border:1.5px solid var(--line)}
-.r-dot.attempted{border-color:var(--warn);background:linear-gradient(90deg,var(--warn) 50%,transparent 50%)}
-.r-dot.solved{border-color:var(--good);background:var(--good)}
-.r-dot.review{border-color:var(--bad);background:var(--bad)}
-.r-title{grid-area:title;display:flex;align-items:center;gap:8px;min-width:0;font-size:14.5px;font-weight:550;color:var(--ink-strong)}
-.r-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.r-title .tag{padding:3px 7px;font-size:11px}
-.r-star{color:var(--warn)}
-.r-prio{grid-area:prio;font-weight:650;font-variant-numeric:tabular-nums;text-align:right;color:var(--ink-faint)}
-.r-prio.p-top{color:var(--good)} .r-prio.p-high{color:var(--ink)} .r-prio.p-mid{color:var(--ink-dim)}
-.r-seen{display:inline-flex;align-items:center;gap:9px}
-.r-times{font-variant-numeric:tabular-nums}
-.r-stage{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.result-head{display:none}
-@container results (max-width:819px){
-  .result{grid-template-columns:14px auto auto minmax(0,1fr) auto;
-    grid-template-areas:"dot title title title prio" ". co diff stage seen"}
-  .r-co{grid-area:co;max-width:150px} .r-diff{grid-area:diff} .r-stage{grid-area:stage} .r-seen{grid-area:seen}
-}
-@container results (max-width:460px){ .r-stage{visibility:hidden} .result .r-co{max-width:120px} }
-@container results (min-width:820px){
-  .result,.result-head{display:grid;grid-template-areas:none;gap:0 18px;padding-left:20px;padding-right:24px;
-    grid-template-columns:12px minmax(0,1fr) minmax(110px,170px) 72px minmax(110px,160px) 128px 58px}
-  .result > *{grid-area:auto}
-  .result{height:48px;padding-top:0;padding-bottom:0}
-  .result-head{position:sticky;top:0;z-index:2;height:38px;align-items:center;background:var(--bg);
-    border-bottom:1px solid var(--line);font-size:12.5px;color:var(--ink-faint)}
-  .result-head button{padding:4px 0;text-align:left;white-space:nowrap}
-  .result-head button:hover{color:var(--ink-strong)}
-  .result-head .on{color:var(--ink-strong);font-weight:600}
-  .result-head .h-prio{text-align:right}
-}
+/* while solving: the way back, the place, the neighbours, the clock */
+#crumb,#top #position{display:none}
+body:not(.solving) :is(.stepper,#savestate,#focusBtn,#place){display:none}
+body.solving :is(#nav,.brand,#helpBtn > span,#themeBtn > span,#searchBtn kbd){display:none}
+.place{min-width:0;flex:0 1 auto !important;display:inline-flex;align-items:baseline;gap:9px;height:36px;margin-left:6px;padding:0 10px;font:640 15.5px/36px var(--sans);letter-spacing:-.018em;color:var(--on-ground);border-radius:4px;white-space:nowrap}
+.place:hover{background:color-mix(in srgb,var(--on-ground) 11%,transparent)}
+.place b{overflow:hidden;text-overflow:ellipsis;font-weight:inherit}
+.place span{font-weight:520;font-variant-numeric:tabular-nums;color:var(--on-ground-dim)}
+.stepper{display:flex;align-items:center;margin-left:4px}
+html.focus body.solving #top > :not(#focusBtn):not(#timerWrap):not(#timerBar):not(.spacer){display:none}
 
-/* ------------------------------------------------------ problems as a page */
-#drawer.page{inset:var(--top) 0 var(--bottom) 0;width:auto;z-index:20;border:0;box-shadow:none}
-#drawer.page #drawerClose{display:none}
-#drawer.page .browse-head{padding:22px 24px 14px}
-#drawer.page .browse-search{flex:1 1 320px;max-width:560px;margin-left:auto}
-#drawer.page #companyRow{display:flex;gap:8px;padding:2px 24px 14px;overflow-x:auto;scrollbar-width:none}
-#drawer.page #chipRow{padding:0 24px 14px}
-#drawer.page .facets{flex-basis:256px;padding-left:10px}
-#drawer:not(.page) .browse-head h1{display:none}
-#drawer:not(.page) .browse-search{order:-2;flex-basis:70%}
-#drawer:not(.page) #drawerClose{order:-1}
-#drawer:not(.page) .count{flex:1}
-.co-pill{flex:none;display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 12px 0 8px;border:1px solid var(--line);
-  border-radius:8px;font-size:13px;font-weight:500;color:var(--ink)}
-.co-pill:hover{background:var(--raised)}
-.co-pill .n{font-weight:400;color:var(--ink-faint);font-variant-numeric:tabular-nums}
-.co-pill[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--ink-strong)}
-.co-pill:focus-visible{outline-offset:-2px}
+@media (max-width:1240px){ body.solving :is(#searchBtn,#focusBtn,.stepper .iconbtn) > span{display:none} }
+@media (max-width:1100px){ body:not(.solving) :is(#helpBtn,#themeBtn) > span{display:none} #searchBtn kbd{display:none} }
+@media (max-width:860px){ .savestate.saved{display:none} #searchBtn > span{display:none} .brand{margin-right:12px} }
 
-/* ------------------------------------------------------------------ today */
-#todayView{height:calc(100dvh - var(--top) - var(--bottom));overflow:auto;background:var(--bg)}
-.today{max-width:1180px;margin:0 auto;padding:34px 28px 64px}
-.today-facts{display:flex;flex-wrap:wrap;gap:10px 32px;margin:0}
-.today-facts dt{font-size:12.5px;color:var(--ink-faint)}
-.today-facts dd{margin:0;font-size:15px;font-weight:600;color:var(--ink-strong);font-variant-numeric:tabular-nums}
-.today-cols{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:0 48px;align-items:start}
-.tsec{margin:0 0 36px}
-.tsec h2{margin:0 0 10px;font-size:16px;font-weight:650;letter-spacing:-.01em;color:var(--ink-strong)}
-.tsec > .hint{margin:-4px 0 12px;max-width:62ch}
-.tlist{border-top:1px solid var(--line-soft)}
-.trow{position:relative;display:flex;align-items:center;gap:12px;min-height:46px;padding:6px 10px;border-bottom:1px solid var(--line-soft)}
-.trow:hover{background:var(--raised)}
-.trow-title{flex:1;min-width:0;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.trow-title::after{content:"";position:absolute;inset:0}
-.trow-title:focus-visible{outline:none}
-.trow-title:focus-visible::after{outline:2px solid var(--accent);outline-offset:-2px}
-.trow-meta{display:flex;align-items:center;gap:14px;font-size:13px;color:var(--ink-faint);white-space:nowrap}
-.trow-meta .tag.prio{background:none;padding:0;min-width:22px;text-align:right;font-size:13px}
-.trow .tcode{position:relative;z-index:1;margin:0}
-.tmodes{display:grid;gap:8px}
-.tmode{display:grid;gap:3px;padding:12px 14px;text-align:left;border:1px solid var(--line);border-radius:10px}
-.tmode:hover{border-color:var(--accent)}
-.tmode-t{font-weight:600;color:var(--ink-strong)}
-.tmode-d{font-size:13px;line-height:1.5;color:var(--ink-dim)}
-.today-side .tbar{grid-template-columns:1fr auto;gap:4px 10px}
-.today-side .tbar-b{grid-column:1/-1;grid-row:2;height:5px}
-.ttopics{display:grid}
-.ttopic{position:relative;display:flex;justify-content:space-between;gap:10px;padding:7px 0 9px;font-size:13.5px;text-align:left;color:var(--ink-dim)}
-.ttopic:hover,.ttopic.started{color:var(--ink-strong)}
-.ttopic::before{content:"";position:absolute;inset:auto 0 0 0;height:2px;border-radius:2px;background:var(--line-soft)}
-.ttopic i{position:absolute;left:0;bottom:0;height:2px;border-radius:2px;background:var(--good)}
-.ttopic-n{color:var(--ink-faint);font-variant-numeric:tabular-nums}
-@media (max-width:960px){ .today-cols{grid-template-columns:minmax(0,1fr)} }
-
-/* -------------------------------------------- small repairs on other pages */
-.path-hero h1{margin-top:0}
-.prow a{width:100%;display:flex;align-items:center;gap:12px;color:inherit}
-.prow .co{max-width:150px}
-.wcard{display:flex;flex-direction:column;justify-content:flex-start}
-#topicList .tn-count,#topicList .tn-todo{padding:0;display:inline;font-size:12px}
-.tn-sub{gap:2px 10px}
-.wb-top .langtab{padding:0 10px}
-.wb-top .tool{padding:0 8px}
-.problem-head .tag.company .co-mark{width:16px;height:16px;border-radius:4px;font-size:9.5px;margin-right:6px;vertical-align:-3px}
-.vimmode:empty{display:none}
-.diff,.problem-head .tag.easy,.problem-head .tag.medium,.problem-head .tag.hard,.qtags .tag,.find-tags .tag.easy,.find-tags .tag.medium,.find-tags .tag.hard{text-transform:capitalize}
-/* "related" is also a section of a chapter, with its own margins */
-.find-card.related,.tag.related{margin:0;max-width:none}
-.find-also .chip{background:none;border:1px solid var(--line)}
-.find-also .chip:hover{border-color:var(--accent)}
-.tn-list .tn-subject{margin-top:0;padding-top:12px}
-.wcard-sub{font:12.5px/1.5 var(--sans)}
-#modal{z-index:100}
+/* -------------------------------------------------------- the exam's own bar */
+body.mocking #top{display:none}
+#mockBar{position:relative;z-index:30;height:var(--top);display:flex;align-items:center;gap:20px;padding:0 20px;background:var(--ground);color:var(--on-ground)}
+#mockName{font-size:20px;font-weight:720;letter-spacing:-.04em;white-space:nowrap}
+#mockTabs{display:flex;gap:10px;min-width:0}
+.mocktab{display:inline-flex;align-items:center;gap:10px;height:40px;padding:0 14px;font:600 15px/1 var(--sans);letter-spacing:-.015em;white-space:nowrap;color:var(--on-ground);
+  border:1.5px solid var(--on-ground);border-radius:5px}
+.mocktab b{font-weight:inherit} .mocktab .mt-r{font-weight:500} .mocktab .mt-r:empty{display:none}
+.mocktab:hover{background:color-mix(in srgb,var(--on-ground) 10%,transparent)}
+.mocktab[aria-pressed="true"]{background:var(--board);color:var(--ink-strong);border-color:var(--board);box-shadow:0 3px 0 var(--cast)}
+#mockClock{font-size:30px;font-weight:700;letter-spacing:-.035em;line-height:1;font-variant-numeric:tabular-nums}
+#mockClock.low{padding:6px 10px;margin:-6px 0;color:var(--board);background:var(--bad);border-radius:4px}
+#mockTime{position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--ground-lo)}
+#mockTime i{display:block;height:100%;background:var(--on-ground);transform-origin:0 50%;transition:transform 1s linear}
+body.mocking :is(.stuck,.linkbtn.reveal,.fixwhy,.pathbar,.postmortem){display:none !important}
 
 /* ------------------------------------------------------------------ phone */
 @media (max-width:720px){
-  :root{--bottom:58px}
-  :root.focus:has(body.solving){--bottom:0px}
-  /* the pages move to the bottom edge, under the thumb */
-  #nav{position:fixed;inset:auto 0 0 0;height:var(--bottom);z-index:35;gap:0;background:var(--bg);border-top:1px solid var(--line)}
-  .navbtn,body.solving .navbtn{flex:1;flex-direction:column;justify-content:center;gap:3px;padding:0;font-size:11px}
-  .navbtn svg{display:block;width:20px;height:20px}
-  body.solving .navbtn > span{display:inline}
-  .navbtn[aria-pressed="true"]{color:var(--accent)}
-  #top{gap:2px;padding:0 8px}
-  #top .iconbtn > span:not(#timerFace),#top .env:not(.warn){display:none}
-  .position{display:none}
-  .wb-top,.wb-run{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
-  .wb-top > *,.wb-run > *{flex:none}
-  #drawer{width:100%;bottom:var(--bottom)}
-  .browse-head,#drawer.page .browse-head{padding:14px 16px 12px;gap:10px}
-  .browse-search,#drawer.page .browse-search{order:1;flex:1 1 100%;max-width:none}
-  #drawer:not(.page) .browse-search{flex:1 1 70%}
-  .sortwrap{order:2;flex:1} .sortwrap > span{display:none} #sort{flex:1;min-width:0}
-  #filtersBtn{display:inline-flex;order:3;height:34px}
-  #drawer.page #companyRow{padding:0 16px 12px} #drawer.page #chipRow{padding:0 16px 12px}
-  .facets{display:none}
-  .show-filters .facets,#drawer.page.show-filters .facets{display:block;flex:1;padding-left:0;border-right:0}
-  .show-filters .results-list{display:none}
-  .today{padding:22px 16px 40px}
-  .trow{padding:6px 2px} .trow-extra{display:none}
+  :root{--top:calc(52px + env(safe-area-inset-top));--bottom:calc(62px + env(safe-area-inset-bottom));--side:16px}
+  :root:has(body.solving){--top:calc(50px + env(safe-area-inset-top));--bottom:0px}
+  :root:has(body.mocking){--top:calc(56px + env(safe-area-inset-top));--bottom:0px}
+  #top,body.solving #top{padding:env(safe-area-inset-top) 8px 0;gap:0}
+  .brand{padding:12px 8px}
+  #top .iconbtn{height:44px;min-width:44px;justify-content:center}
+  #top :is(#helpBtn,#focusBtn,#savestate:not(.failed)){display:none}
+  html.focus body.solving #top #focusBtn{display:inline-flex}
+  body:not(.solving) #themeBtn > span{display:inline}
+  .place{height:44px;line-height:44px;margin-left:0;flex:0 1 auto !important;padding:0 6px;font-size:15px}
+  #backTo,.place b:not(:only-child){display:none}
+  #timerBtn:not(.run,.hold,.warn,.crit,.up) #timerFace{display:none}
+  .stepper{margin:0}
+  #nav{position:fixed;z-index:35;left:0;bottom:0;width:80%;height:var(--bottom);padding:6px 4px calc(6px + env(safe-area-inset-bottom)) 8px;gap:0;background:var(--ground);box-shadow:0 -1px 0 var(--ground-line)}
+  body:not(.solving) #top #searchBtn{position:fixed;z-index:35;right:0;bottom:0;width:20%;height:var(--bottom);padding:6px 8px calc(6px + env(safe-area-inset-bottom)) 4px;border-radius:0;background:var(--ground);gap:5px;box-shadow:0 -1px 0 var(--ground-line)}
+  .navbtn,body:not(.solving) #searchBtn{flex:1 1 0;flex-direction:column;justify-content:center;gap:5px;min-height:50px;padding-left:0;padding-right:0;font:620 12.5px/1 var(--sans);letter-spacing:-.01em}
+  .navbtn{height:auto}
+  .navbtn svg{display:block !important;width:21px !important;height:21px !important}
+  body:not(.solving) #searchBtn > span{display:inline}
+  #nav #navMark{top:6px;bottom:calc(6px + env(safe-area-inset-bottom))}
+  #mockBar{padding:env(safe-area-inset-top) 8px 0;gap:8px}
+  #mockName,.mocktab .mt-r{display:none} #mockTabs{gap:6px} .mocktab{height:44px;padding:0 9px;font-size:14px} #mockClock{font-size:20px}
 }
+@media (max-width:400px){ .mocktab .floor{display:none} }
 @media (prefers-reduced-motion:reduce){ *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important;scroll-behavior:auto !important} }
+
+/* ------------------- rules other pages still lean on, until they bring their own */
+.btn.submit{color:var(--on-press)}
+.diff.easy,.diff.medium,.diff.hard{color:var(--ink)}
+.path-hero h1{margin-top:0}
+.prow a{width:100%;display:flex;align-items:center;gap:12px;color:inherit}
+.prow .co{max-width:150px}
+.problem-head .tag.company .co-mark{width:16px;height:16px;border-radius:4px;font-size:9.5px;margin-right:6px;vertical-align:-3px}
+.vimmode:empty{display:none}
+.diff,.problem-head .tag.easy,.problem-head .tag.medium,.problem-head .tag.hard{text-transform:capitalize}
+#todayView{height:calc(100dvh - var(--top) - var(--bottom));overflow:auto}

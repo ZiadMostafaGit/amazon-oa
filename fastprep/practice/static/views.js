@@ -12,7 +12,7 @@
 const View = {
   PAGES: {
     today:    { flag: 'todayOpen',  pane: '#todayView', btn: '#todayBtn' },
-    path:     { flag: 'pathOpen',   pane: '#pathView',  btn: '#pathBtn' },
+    path:     { flag: 'pathOpen',   pane: '#todayView', btn: '#pathBtn' },      // the same city, with one building open
     problems: { flag: 'browseOpen', pane: null,         btn: '#menuBtn' },   // #drawer, see sync()
     study:    { flag: 'studyOpen',  pane: '#study',     btn: '#studyBtn' },
     find:     { flag: 'finderOpen', pane: '#finder',    btn: '#findBtn' },
@@ -28,6 +28,7 @@ const View = {
   key() {
     const v = this.current();
     if (v === 'solve') return 'solve:' + (state.current ? state.current.id : '');
+    if (v === 'path') return 'path:' + (state.pathNode || '');
     return v === 'study' ? 'study:' + (state.topic || 'all') : v;
   },
 
@@ -35,6 +36,7 @@ const View = {
   open(name) {
     Object.entries(this.PAGES).forEach(([k, p]) => { state[p.flag] = k === name; });
     if (name !== 'study') state.topic = '';
+    if (name !== 'path') state.pathNode = '';
     state.drawerOpen = false;
     this.sync();
   },
@@ -50,9 +52,10 @@ const View = {
   sync() {
     const now = this.current();
     Object.entries(this.PAGES).forEach(([k, p]) => {
-      if (p.pane) $(p.pane).hidden = k !== now;
       $(p.btn).setAttribute('aria-pressed', k === now ? 'true' : 'false');
     });
+    const pane = (this.PAGES[now] || {}).pane;
+    new Set(Object.values(this.PAGES).map(p => p.pane).filter(Boolean)).forEach(q => { $(q).hidden = q !== pane; });
     $('#workspace').hidden = now !== 'solve';
     document.body.classList.toggle('solving', now === 'solve');
     /* one problem browser, two places: a full page, or a drawer over the editor */
@@ -63,7 +66,9 @@ const View = {
     $('#scrim').hidden = !state.drawerOpen;
     Motion.mark();
     if (sliding) Motion.play(drawer, [{ transform: 'translateX(-100%)' }, { transform: 'none' }], { duration: 360 });
-    if (this.shown && this.shown !== now) {
+    const was = this.shown, city = (v) => v === 'today' || v === 'path';
+    City.sync(now, was);                      // the drawing follows: whole, at the edge of the workspace, or asleep
+    if (was && was !== now && !city(now) && !(now === 'solve' && city(was))) {
       const order = Object.keys(this.PAGES);
       if (now === 'solve') Motion.enter($('#workspace'), 0, 10);
       else {
@@ -87,10 +92,11 @@ const View = {
     const id = readUrl();
     $('#q').value = state.q;
     const v = state.wantTopic || state.wantTopicList ? 'study' : state.wantView || (id ? 'solve' : 'today');
-    this.lastKey = v === 'solve' ? 'solve:' + id : v === 'study' ? 'study:' + (state.wantTopic || 'all') : v;
+    const node = new URLSearchParams(location.search).get('node') || '';
+    this.lastKey = v === 'solve' ? 'solve:' + id : v === 'study' ? 'study:' + (state.wantTopic || 'all') : v === 'path' ? 'path:' + node : v;
     if (state.wantTopic) Study.open(state.wantTopic);
     else if (v === 'study') Study.openIndex();
-    else if (v === 'path') Path.show();
+    else if (v === 'path') node ? Path.show(node) : Today.show();
     else if (v === 'problems') Browse.show();
     else if (v === 'find') Finder.open();
     else if (v === 'today') Today.show();

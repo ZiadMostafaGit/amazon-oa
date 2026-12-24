@@ -655,3 +655,77 @@ def fuzz_cpp(code: str, reference: str, detail: dict, cases: list, budget: float
                     "expected": c["expectedRaw"]}
         checked += 1
     return {"checked": checked, "skipped": gen.get("rejected", 0), "failed": False}
+
+
+# --------------------------------------------------------------------------
+# replay and growth (Python only)
+# --------------------------------------------------------------------------
+TRACE_CAPS = {"steps": 4000, "seconds": 4, "bytes": 2_500_000}
+
+
+def run_trace(code: str, case: dict, function_name: str, caps: dict | None = None) -> dict:
+    """One test, recorded step by step: same sandbox and limits as a normal run,
+    plus caps on the recording itself (harness_trace.py)."""
+    if len(code) > MAX_CODE:
+        return {"error": "the editor holds more than %d characters" % MAX_CODE}
+    with open(os.path.join(HERE, "parsing.py"), "r", encoding="utf-8") as f:
+        parsing_src = f.read()
+    payload = {"code": code, "case": case, "function": function_name,
+               "maxOutput": 20_000, "caps": dict(TRACE_CAPS, **(caps or {}))}
+    return _run_child(parsing_src + "\n\n" + _harness("trace"), payload)
+
+
+def _count(v) -> int:
+    """how many values an input holds: a string's characters, a grid's cells"""
+    if isinstance(v, list):
+        return sum(_count(x) for x in v) if v and isinstance(v[0], list) else len(v)
+    return len(v) if isinstance(v, str) else 0
+
+
+def run_growth(code: str, reference: str, detail: dict, cases: list, budget: float = 5.0) -> dict:
+    """Time the reader's code on this problem's own example, scaled up by
+    doubling (bigcases.scale_case). {"points": []} when that cannot be done
+    honestly: small bounds, an input that does not scale, or a wrong answer."""
+    import bigcases
+    import parsing
+    top = bigcases.target_size(detail)
+    if not top or not cases or len(code) > MAX_CODE:
+        return {"points": []}
+    out_type = ((detail.get("examples") or [{}])[0] or {}).get("outputType") or "int"
+    sizes = []
+    for c in cases[:4]:
+        n, sizes = 250, []
+        while n <= min(64_000, max(top, 4000)):
+            try:
+                big = bigcases.scale_case(c["inputs"], n, seed=11)
+            except Exception:
+                big = None
+            if not big:
+                break
+            held = max(_count(parsing.parse_value(i["rawValue"], i["type"])) for i in big)
+            sizes.append({"n": held, "inputs": big})
+            n *= 2
+        if len(sizes) >= 4:
+            break
+    if len(sizes) < 4:
+        return {"points": []}
+    with open(os.path.join(HERE, "parsing.py"), "r", encoding="utf-8") as f:
+        parsing_src = f.read()
+    out = _run_child(parsing_src + "\n\n" + _harness("growth"),
+                     {"code": code, "reference": reference, "outputType": out_type, "budget": budget,
+                      "function": detail.get("functionName") or "solve", "sizes": sizes})
+    # under a third of a millisecond the clock measures itself, not the code
+    pts = [p for p in out.get("points") or [] if p["ms"] >= 0.3]
+    if len(pts) < 4:
+        return {"points": [], "why": out.get("why") or out.get("error") or "too fast or too few sizes to measure"}
+    import math
+    tail = pts[-4:]
+    xs, ys = [math.log2(p["n"]) for p in tail], [math.log2(p["ms"]) for p in tail]
+    mx, my = sum(xs) / 4, sum(ys) / 4
+    slope = sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / (sum((x - mx) ** 2 for x in xs) or 1)
+    big = sizes[0]["inputs"]
+    kinds = [parsing.parse_value(i["rawValue"], i["type"]) for i in big]
+    largest = max(kinds, key=_count)
+    unit = "characters" if isinstance(largest, str) else \
+           "cells" if isinstance(largest, list) and largest and isinstance(largest[0], list) else "values"
+    return {"points": pts, "perDoubling": round(2 ** slope, 2), "fitted": len(tail), "unit": unit}

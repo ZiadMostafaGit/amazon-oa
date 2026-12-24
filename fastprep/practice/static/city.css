@@ -1,0 +1,241 @@
+/* city.css: the city, one open building, and the Today panel that slides over it.
+ * The ground is drawn by city.js; everything here is words lying on it. */
+
+#todayView{position:relative;overflow:hidden;color:var(--on-ground);background:var(--ground);isolation:isolate}
+#cityStage{position:absolute;inset:0;contain:strict}
+#cityGl{display:block;width:100%;height:100%;touch-action:none;outline:0}
+#cityGl.hit{cursor:pointer} #cityGl.drag{cursor:grabbing}
+#cityWait{position:absolute;inset:0;display:grid;place-items:center;margin:0;font:600 17px/1.4 var(--sans);background:var(--ground)}
+#cityCover{position:fixed;inset:var(--top) 0 var(--bottom);z-index:28;background:var(--bg);opacity:0;pointer-events:none;transition:opacity .34s var(--in)}
+#cityCover.on{opacity:1;transition:none}
+
+/* on a wide screen the drawing runs on under the bar at the top */
+@media (min-width:901px){
+  #todayView:not(.flat){--under:1;margin-top:calc(-1*var(--top));height:calc(100dvh - var(--bottom))}
+  :root:has(#todayView:not([hidden],.flat)) #top{background:none;box-shadow:none}
+  :root:has(#todayView:is(.at-land,.near,.close):not([hidden],.flat)) #top{background:var(--ground-hi)}
+  #todayView:not(.flat) :is(.ct-side,#cityTools){top:calc(var(--top) + 14px)} #todayView:not(.flat) #cityIndex{top:0;padding-top:calc(var(--top) + 4px)}
+  #todayView:not(.flat) #cityFind{top:calc(var(--top) + 18px)} #todayView:not(.flat) :is(#todayPanel,#todayVeil){top:var(--top)}
+}
+
+/* ------------------------------------------------------ names on the ground */
+#cityNames{position:absolute;inset:0;margin:0;padding:0;list-style:none;pointer-events:none;overflow:hidden}
+.nm{position:absolute;left:0;top:0;width:max-content;max-width:112px;padding:2px 5px 4px;text-align:center;font:660 13px/1.12 var(--sans);letter-spacing:-.018em;
+  color:var(--on-ground);border-radius:4px;opacity:0;visibility:hidden;transition:opacity .16s;text-wrap:balance}
+.nm.on{opacity:1;visibility:visible;pointer-events:auto}
+.nm-bar{display:block;width:44px;height:4px;margin:4px auto 0;border-radius:1px;background:color-mix(in srgb,var(--on-ground) 22%,transparent)}
+.nm-bar i{display:block;height:100%;border-radius:1px;background:var(--solved)}
+.nm small{display:none}
+.nm.now{max-width:122px} .nm.now .nm-t{display:inline-block;background:var(--press);color:var(--on-press);padding:4px 9px 5px;border-radius:4px}
+.nm-n{display:none} .nm.num:not(.hot){width:24px;height:19px;padding:0;font-size:13px;line-height:19px} .nm.num:not(.hot) .nm-n{display:block} .nm.num:not(.hot) :is(.nm-t,.nm-bar){display:none}
+.nm.hot{z-index:3;max-width:240px !important;padding:9px 13px 11px;text-align:left;background:var(--board);color:var(--ink-strong);font-size:16px;box-shadow:0 3px 0 var(--edge),0 4px 0 var(--cast);border-radius:var(--radius)}
+.nm.hot .nm-t{background:none;color:inherit;padding:0}
+.nm.hot .nm-bar{width:100%;margin:8px 0 7px;background:var(--raised-2)}
+.nm.hot small{display:grid;gap:3px;font:500 13px/1.35 var(--sans);letter-spacing:0;color:var(--ink-dim);text-wrap:pretty}
+
+/* zoomed in, the words need ground of their own */
+:is(.near,.close) #cityIndex{background:var(--ground-hi)}
+.near:not(.at-land) #cityNow{left:14px;bottom:14px;padding:14px 18px 18px 16px;background:var(--ground-hi);border-radius:var(--radius)}
+:is(.near,.close) #cityTools button{background:var(--ground-hi)}
+
+.nm.over:not(.hot,.now){background:var(--ground-hi)}
+:is(.at-land,.close) #cityNow{left:14px;bottom:14px;padding:14px 18px 18px 16px;background:var(--ground-hi);border-radius:var(--radius)}
+.at-land #cityIndex,.diving :is(#cityNow,#cityIndex,#cityTools,#cityTopic){opacity:0;visibility:hidden;transition:opacity .16s,visibility 0s .16s}
+
+/* -------------------------------------------------------------- what is next */
+#cityNow{position:absolute;left:30px;bottom:26px;z-index:2;width:fit-content;max-width:min(370px,calc(100% - 60px));transition:opacity .22s,transform .4s var(--in)}
+.cn-where{margin:0 0 6px;font:600 15px/1.3 var(--sans)}
+#cityNow h1{margin:0;font:740 clamp(28px,2.6vw,40px)/1.02 var(--sans);letter-spacing:-.045em;text-wrap:balance}
+.cn-title,.cn-title:hover{color:inherit;text-decoration:none}
+.cn-title:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+.cn-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;margin:12px 0 0;font:560 14.5px/1.3 var(--sans);color:var(--on-ground)}
+.cn-acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:18px 0 0}
+.cn-acts .btn.ghost{color:var(--on-ground);height:44px}
+.cn-more{display:flex;flex-wrap:wrap;gap:4px 18px;margin:16px 0 0}
+.cn-b{min-height:32px;padding:0;font:600 14.5px/1.25 var(--sans);text-align:left;color:var(--on-ground);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
+.cn-b:hover{text-decoration-thickness:3px}
+.cn-note{margin:8px 0 0;font:500 14px/1.4 var(--sans);color:var(--on-ground)}
+.cn-facts{align-self:center;font:500 14.5px/1.4 var(--sans)}
+.cn-solved{display:flex;align-items:center;gap:10px;margin:0;font:500 16px/1.3 var(--sans)}
+.cn-solved .floor{width:26px;height:10px}
+.cn-solved + .cn-note{margin:4px 0 20px 36px}
+.at-topic #cityNow{opacity:0;visibility:hidden;transform:translateX(-24px)}
+.near:not(.at-land) :is(.cn-more,.cn-facts,.cn-meta){display:none}
+
+/* ----------------------------------------------------------- the index, in order */
+#cityIndex{position:absolute;right:0;top:0;bottom:0;z-index:3;width:248px;display:flex;flex-direction:column;padding:6px 14px 10px 0;transition:opacity .2s}
+.ix-top{display:flex;align-items:center;justify-content:space-between;flex:none;min-height:34px;padding:0 4px 0 10px;font:660 15px/1.2 var(--sans)}
+#indexBtn,#indexClose{display:grid;place-items:center;width:34px;height:32px;border-radius:4px;color:var(--on-ground)}
+#indexBtn:hover{background:color-mix(in srgb,var(--on-ground) 12%,transparent)}
+#cityIndex svg,.ct-go svg,#cityTools svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#indexList{flex:1;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+#indexList ol{margin:0;padding:0;list-style:none}
+.ix-h{display:flex;justify-content:space-between;margin:9px 8px 2px 10px;font:560 13px/1.3 var(--sans);letter-spacing:0;color:var(--on-ground)}
+section:first-child>.ix-h{margin-top:0}
+.ix-hn{font-variant-numeric:tabular-nums}
+.ix{position:relative;display:flex;align-items:center;gap:8px;width:100%;height:clamp(21px,calc((100dvh - var(--top) - 142px)/28),28px);padding:0 8px 0 0;font:600 13.5px/1 var(--sans);letter-spacing:-.012em;text-align:left;color:var(--on-ground);border-radius:3px}
+.ix-n{flex:none;position:relative;width:32px;height:100%;display:grid;place-items:center;font-size:12.5px;font-variant-numeric:tabular-nums}
+.ix-n::after{content:"";position:absolute;right:0;top:3px;bottom:3px;width:4px;background:linear-gradient(to top,var(--solved) calc(var(--p,0)*100%),color-mix(in srgb,var(--on-ground) 20%,transparent) 0)}
+.ix-t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.3}
+.ix-c,.ix-due{flex:none;font-weight:560;font-size:12.5px;font-variant-numeric:tabular-nums}
+.ix:is(:hover,.hot){background:color-mix(in srgb,var(--on-ground) 12%,transparent)}
+.ix:is(.next,.here){background:var(--press);color:var(--on-press)}
+.at-topic .ix.next:not(.here){background:none;color:inherit;box-shadow:inset 0 0 0 2px var(--press)}
+.ix:focus-visible{outline-offset:-3px}
+#cityIndex.slim{width:52px;padding-right:8px}
+/* slim: numbers only, until you point at it or tab into it */
+@media (min-width:901px){
+  #cityIndex.slim:is(:hover,:focus-within){width:248px;padding-right:14px;background:var(--ground-hi)}
+  #cityIndex:not(.slim){background:var(--ground-hi)}
+  .slim:not(:hover,:focus-within) :is(.ix-t,.ix-c,.ix-due,.ix-h span,.ix-top b){display:none}
+  .slim:not(:hover,:focus-within) .ix-n{width:100%} .slim:not(:hover,:focus-within) .ix{padding:0}
+}
+.slim #indexBtn svg{transform:scaleX(-1)}
+.at-topic #indexBtn{visibility:hidden}
+#indexClose,#cityTools #topicsBtn{display:none}
+
+/* ------------------------------------------------------------------- controls */
+#cityTools{position:absolute;left:30px;top:14px;z-index:2;display:flex;gap:4px;transition:opacity .2s}
+#cityTools button{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:34px;padding:0 10px;font:600 14px/1 var(--sans);color:var(--on-ground);background:color-mix(in srgb,var(--on-ground) 9%,transparent);border-radius:4px}
+@media (hover:hover){ #cityTools button:hover{background:color-mix(in srgb,var(--on-ground) 18%,transparent)} }
+:is(.at-topic,.at-land,.flat) #cityTools{opacity:0;visibility:hidden}
+#cityFind{position:absolute;left:50%;top:18px;z-index:6;transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:11px 16px;font:560 17px/1.2 var(--sans);background:var(--press);color:var(--on-press);border-radius:var(--radius)}
+#cityFind[hidden]{display:none}
+#cityFind b{font-weight:720} #cityFind b::after{content:"";display:inline-block;width:2px;height:1em;margin-left:2px;vertical-align:-.14em;background:currentColor}
+
+/* ----------------------------------------------------------- one open building */
+#cityTopic{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .2s}
+.at-topic #cityTopic{opacity:1;visibility:visible;transition:opacity .4s .12s}
+.ct-side{position:absolute;left:30px;top:14px;bottom:22px;width:calc(27.7% - 50px);min-width:236px;max-width:370px;display:flex;flex-direction:column;gap:14px;pointer-events:none}
+.ct-side>*{pointer-events:auto}
+.ct-head{flex:0 1 auto;min-height:0;overflow-y:auto;scrollbar-width:thin}
+.ct-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ct-back{min-height:34px;font-size:14px}
+.ct-step{display:inline-flex;align-items:center;gap:8px;font:560 13.5px/1 var(--sans);white-space:nowrap}
+.iconbtn.ct-go{width:32px;height:34px;padding:0;border:0;background:none;display:inline-grid;place-items:center;color:var(--on-ground)}
+.ct-go:hover:not(:disabled){background:color-mix(in srgb,var(--on-ground) 12%,transparent)} .ct-go:disabled{opacity:.35}
+.ct-top{display:flex;gap:16px;align-items:center;margin:20px 0 0}
+.ct-sign{flex:none;width:92px;height:92px;padding:6px;background:var(--board);border-radius:4px;box-shadow:0 3px 0 var(--edge),0 4px 0 var(--cast);--sign:var(--ground-lo)} :root:not(.is-light) :is(.ct-sign,.tile){--sign:var(--accent)}
+.ct-sign canvas{display:block;width:80px;height:80px}
+#cityTopicTitle{margin:0;font:740 clamp(24px,2.25vw,34px)/1.02 var(--sans);letter-spacing:-.04em;outline:0;text-wrap:balance}
+.ct-count{margin:6px 0 0;font:560 14px/1.35 var(--sans)}
+.ct-how{margin:16px 0 0;font:500 15px/1.45 var(--sans);text-wrap:pretty}
+.ct-kin{margin:10px 0 0;font:500 14px/1.5 var(--sans)} .ct-kin .linkbtn{font-size:14px}
+.ct-rest h2{margin:16px 0 6px;font:660 14px/1.3 var(--sans);letter-spacing:-.005em}
+.ct-read .chip{margin:0 6px 6px 0;background:color-mix(in srgb,var(--on-ground) 10%,transparent);color:var(--on-ground);text-align:left}
+.ct-read .chip.empty{background:none;border-color:color-mix(in srgb,var(--on-ground) 40%,transparent);border-style:dashed}
+.ct-tech ol{margin:0;padding:0;list-style:none}
+.ct-tech button{display:flex;justify-content:space-between;gap:10px;width:100%;padding:4px 6px 4px 0;font:500 14px/1.3 var(--sans);text-align:left;color:var(--on-ground);border-radius:3px}
+.ct-tech button:hover{text-decoration:underline;text-underline-offset:3px}
+.ct-tn{flex:none;font-variant-numeric:tabular-nums}
+.ct-about,.ct-shut{display:none}
+#cityWhy{flex:none;margin-top:auto;padding:14px 16px 16px;color:var(--ink);background:var(--board);border-radius:var(--radius);box-shadow:0 3px 0 var(--edge),0 4px 0 var(--cast)}
+#cityWhy h2{margin:0;font:680 16.5px/1.2 var(--sans);letter-spacing:-.02em;color:var(--ink-strong)}
+#cityWhy p{margin:6px 0 0;font:500 14px/1.45 var(--sans);color:var(--ink-dim)}
+.cw-acts{margin-top:12px}
+#cityWires{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#cityWires path{fill:none;stroke:var(--on-ground);stroke-width:1;stroke-opacity:.42}
+#cityWires .done{stroke:var(--solved);stroke-opacity:1;stroke-width:1.5} #cityWires .next{stroke-opacity:1;stroke-width:1.5}
+#cityRows{position:absolute;inset:0;margin:0;padding:0;list-style:none}
+.cr,.cr:hover{position:absolute;left:0;top:0;display:flex;align-items:center;gap:14px;padding:0 12px 0 11px;color:var(--on-ground);text-decoration:none;border-radius:4px;pointer-events:auto}
+.cr:is(.on,.taught){background:color-mix(in srgb,var(--on-ground) 11%,transparent)}
+.cr.next,.cr.next:hover{background:var(--press);color:var(--on-press)}
+.cr-m{flex:1;min-width:0;display:grid;gap:2px}
+.cr b{font:660 15.5px/1.2 var(--sans);letter-spacing:-.018em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cr-k{font:500 13px/1.25 var(--sans);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cr-s{flex:none;display:grid;justify-items:end;gap:3px;font:560 13px/1.2 var(--sans)}
+.cr-l{display:flex;gap:12px} .cr .lvl{font-size:13px} .cr-state{font-weight:660}
+.cr .co{max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:inherit}
+.tight .cr-k{display:none} .tight .cr-s{grid-auto-flow:column;align-items:center;gap:14px}
+@media (min-width:901px) and (max-width:1199px){ .tight .cr b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:14.5px;line-height:1.14} .tight .cr-s :is(.co-name,.cr-state):not(.next .cr-state,.due .cr-state){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)} }      /* the title comes first; colour and mark still say the rest */
+
+/* the building stands beside you while you solve */
+#workspace{position:relative;padding-left:var(--strip,0px)}
+#strip{position:absolute;left:0;top:0;bottom:0;width:var(--strip,0px);padding:0;border-radius:0;overflow:hidden;background:var(--ground)}
+#strip[hidden]{display:none} #strip:focus-visible{outline-offset:-4px} #strip #cityGl{pointer-events:none}
+
+/* ----------------------------------------------------------------- Today */
+#todayVeil{position:absolute;inset:0;z-index:7;background:color-mix(in srgb,var(--ground-lo) 55%,transparent)}
+#todayPanel{position:absolute;left:0;top:0;bottom:0;z-index:8;width:min(660px,100%);overflow-y:auto;overscroll-behavior:contain;color:var(--ink);background:var(--board);--bg:var(--board);--pane:var(--board);box-shadow:4px 0 0 var(--edge),5px 0 0 var(--cast)}
+#todayVeil[hidden],#todayPanel[hidden]{display:none}
+#todayPane{padding:24px 34px 64px;overflow:visible}
+.tp-top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.tp-top h1{margin:0;font:740 32px/1.05 var(--sans);letter-spacing:-.04em;color:var(--ink-strong);outline:0}
+.tp-facts{display:flex;flex-wrap:wrap;gap:10px 32px;margin:20px 0 0}
+.tp-facts div{display:flex;align-items:baseline;gap:7px} .tp-facts dd{margin:0;font:700 24px/1 var(--sans);letter-spacing:-.03em;color:var(--ink-strong)} .tp-facts dt{font-size:14.5px;color:var(--ink-dim)}
+#todayPane .tsec{margin:34px 0 0;padding:0;border:0;background:none;box-shadow:none}
+#todayPane .tsec h2{margin:0 0 8px;font:700 20px/1.2 var(--sans);letter-spacing:-.028em;color:var(--ink-strong);outline:0;scroll-margin-top:16px}
+#todayPane .hint{margin:0 0 8px;font-size:14.5px;line-height:1.5;color:var(--ink-dim);max-width:62ch}
+#todayPane .trow{position:relative;display:grid;grid-template-columns:20px minmax(0,1fr) auto;align-items:center;gap:12px;min-height:44px;margin:0 -10px;padding:4px 10px;border:0;border-top:1px solid var(--line-soft);background:none}
+#todayPane .trow:first-child{border-top:0} #todayPane .trow:hover{background:var(--raised)}
+#todayPane .trow-title,#todayPane .trow-title:hover{font:600 15.5px/1.25 var(--sans);letter-spacing:-.012em;color:var(--ink-strong);text-decoration:none;text-wrap:pretty}
+#todayPane .trow-title::after{content:"";position:absolute;inset:0}
+#todayPane .trow-meta{display:flex;align-items:center;gap:14px;font-size:13.5px;color:var(--ink-dim);white-space:nowrap} .tcode{position:relative;z-index:1}
+.tp-score{min-width:24px;text-align:right;font-weight:660;font-variant-numeric:tabular-nums;color:var(--ink)}
+.tp-more{margin-top:10px;min-height:32px} .tp-read{margin:0 0 8px;font-size:15px;color:var(--ink-dim)} .tp-read .linkbtn{font-size:15px;color:var(--ink)}
+.tmodes{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#todayPane .tmode{display:grid;align-content:start;gap:5px;padding:14px 16px 16px;text-align:left;background:var(--raised);border:1px solid var(--line-strong);border-radius:var(--radius);box-shadow:0 2px 0 var(--key)}
+#todayPane .tmode:hover{border-color:var(--ink)} .tmode-t{font:680 16.5px/1.2 var(--sans);color:var(--ink-strong)} .tmode-d{font:500 14px/1.4 var(--sans);color:var(--ink-dim)}
+.yr{display:flex;gap:2px;margin:10px 0 0}
+.yr-w{flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;gap:1.5px;height:calc(var(--n)*6.5px + 14px);padding:0 0 8px;border-radius:2px}
+.yr-w i{display:block;height:5px;background:var(--raised-2);border-radius:1px} .yr-w i.on{background:var(--solved)} .yr-w i.rest{height:1px;background:var(--line-strong)}
+.yr-w:hover i:not(.on),.yr-w.sel i:not(.on){background:var(--line-strong)}
+.yr-w.now{box-shadow:inset 0 -4px 0 var(--ink)} .yr-w.sel{background:var(--raised)}
+.yr-note{min-height:22px;margin:0;font-size:14.5px;line-height:1.5;color:var(--ink-dim)} .yr-note b{color:var(--ink-strong)}
+.yr-list{margin-top:8px}
+#todayPane .tbar{display:grid;grid-template-columns:minmax(120px,190px) 1fr auto;gap:12px;align-items:center;font-size:14.5px}
+.tbars{display:grid;gap:9px} .tbar-b{height:8px;border-radius:2px;background:var(--raised-2)} .tbar-b i{display:block;height:100%;border-radius:2px;background:var(--ink)} .tbar-n{font-size:13.5px;color:var(--ink-dim)}
+.tmist{margin:12px 0 0;font-size:14.5px;color:var(--ink-dim)}
+.tp-how{margin:34px 0 0;font-size:14.5px;line-height:1.5;color:var(--ink-dim)} .tp-how summary{cursor:pointer;font-weight:660;color:var(--ink)} .tp-how li{margin-top:6px} .tp-how b{color:var(--ink-strong)}
+
+/* ---------------------------------------------------------- without WebGL */
+.flat{overflow:auto}
+.flat #cityStage,.flat #cityNames,.flat #cityWires,.flat #cityIndex{display:none}
+#cityTiles{display:none}
+.flat.at-home #cityTiles{display:block;padding:26px 30px 60px 470px}
+.flat.at-home{display:block} .flat #cityNow{position:fixed;left:30px;bottom:auto;top:calc(var(--top) + 26px)} .flat.at-topic #cityNow{display:none}
+#cityTiles h2{margin:26px 0 10px;font:660 16px/1.3 var(--sans)} #cityTiles h2:first-child{margin-top:0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+.tile{display:grid;justify-items:start;gap:4px;padding:12px;color:var(--ink);background:var(--board);border-radius:var(--radius);box-shadow:0 3px 0 var(--edge),0 4px 0 var(--cast);text-align:left;--sign:var(--ground-lo)}
+.tile .sign{width:84px;height:84px} .tile-t{font:660 15px/1.15 var(--sans);color:var(--ink-strong)} .tile .nm-bar{width:100%;margin:4px 0 0;background:var(--raised-2)} .tile-c{font:500 13px/1.3 var(--sans);color:var(--ink-dim)}
+.tile.next{outline:3px solid var(--on-ground)}
+.flat.at-topic #cityTopic{position:relative;inset:auto;display:grid;grid-template-columns:330px minmax(0,1fr);gap:40px;padding:20px 30px 60px}
+.flat .ct-side{position:static;width:auto;max-width:none} .flat #cityRows{position:static;pointer-events:auto} .flat .cr{position:relative;min-height:52px;padding:6px 12px;border-top:1px solid color-mix(in srgb,var(--on-ground) 18%,transparent)}
+
+@media (max-width:1199px){ .nm{font-size:12.5px;max-width:104px} }
+/* --------------------------------------------------------- tablets and phones */
+@media (max-width:900px){
+  #cityNow{left:16px;right:16px;bottom:14px;width:auto}
+  #cityNow h1{font-size:28px} .cn-meta{margin-top:8px;gap:4px 14px;font-size:14px} .cn-acts{margin-top:12px} .cn-more{margin-top:6px} .cn-b{min-height:44px} .cn-facts{display:none}
+  .cn-acts .btn.big{flex:1 1 150px}
+  #cityTools{left:auto;right:12px;top:10px;display:grid;grid-template-columns:1fr 1fr} #cityTools :is(#topicsBtn,#wholeBtn){grid-column:1/-1} #cityTools button{min-width:44px;height:44px;background:var(--board);color:var(--ink);box-shadow:0 2px 0 var(--key)}
+  #cityTools #topicsBtn{display:inline-flex}
+  .nm{font-size:12.5px;max-width:104px;padding:4px 5px 6px} .nm::before{content:"";position:absolute;inset:-8px -4px} .cn-title{padding:4px 0}
+  #cityIndex{position:fixed;left:0;right:0;top:auto;bottom:var(--bottom);width:auto !important;height:min(70dvh,620px);z-index:9;padding:8px 14px 0 8px !important;color:var(--ink);background:var(--board);--on-ground:var(--ink);box-shadow:0 -4px 0 var(--edge);visibility:hidden;transform:translateY(103%);transition:transform .32s var(--in),visibility 0s .32s}
+  #cityIndex.open{visibility:visible;transform:none;transition:transform .32s var(--in)}
+  #indexBtn{display:none} #indexClose{display:grid;width:44px;height:44px;color:var(--ink)}
+  .ix{height:46px;font-size:16px} .ix-n{width:40px;font-size:14px} .ix-c,.ix-due{font-size:14px} .ix-top{font-size:18px}
+  #todayView.at-topic:not(.flat){overflow-y:auto;overflow-x:hidden}
+  .at-topic:not(.flat) :is(#cityStage,#cityTopic){bottom:auto;height:max(100%,var(--tall,0px))}
+  .at-topic #cityGl{touch-action:pan-y}
+  .ct-side{left:16px;right:16px;top:8px;bottom:auto;width:auto;max-width:none}
+  .ct-head{overflow:visible} .ct-top{margin-top:10px;gap:12px} .ct-sign{width:60px;height:60px;padding:4px} .ct-sign canvas{width:52px;height:52px} #cityTopicTitle{font-size:25px}
+  .ct-back{min-height:44px} .ct-go{width:44px}
+  .ct-about{display:inline-block;min-height:40px;margin-top:2px;font-size:14px}
+  .ct-rest{display:none} .about .ct-rest{display:block;position:fixed;z-index:12;left:0;right:0;bottom:var(--bottom);max-height:66dvh;overflow-y:auto;padding:4px 18px 22px;color:var(--ink);background:var(--board);--on-ground:var(--ink);box-shadow:0 -4px 0 var(--edge)}
+  .ct-shut{display:block;float:right;margin:10px 0 6px 12px}
+  .ct-tech button{min-height:44px;align-items:center}
+  #cityWhy{position:fixed;z-index:11;left:0;right:0;bottom:var(--bottom);border-radius:0;box-shadow:0 -4px 0 var(--edge);padding:16px 18px 18px;visibility:hidden;transform:translateY(104%);transition:transform .28s var(--in),visibility 0s .28s}
+  .why #cityWhy{visibility:visible;transform:none;transition:transform .28s var(--in)}
+  .cr{padding:0 8px;gap:8px} .cr-s .co{display:none} .cr b{font-size:15px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical} .cr-k{display:none} .cr .lvl{font-size:0;gap:0}
+  .cr-s,.tight .cr-s{display:flex;gap:8px}
+  .flat.at-home #cityTiles{padding:16px} .flat #cityNow{position:static;padding:16px} .tiles{grid-template-columns:1fr 1fr}
+  .flat.at-topic #cityTopic{display:block;padding:12px 16px 40px} .flat #cityRows{margin-top:20px}
+}
+@media (max-width:720px){
+  #todayPane{padding:16px 16px 48px} .tmodes{grid-template-columns:1fr} .tp-top h1{font-size:26px}
+  #todayPane .trow{grid-template-columns:20px minmax(0,1fr);row-gap:0;padding:8px 10px} #todayPane .trow-meta{grid-column:2;flex-wrap:wrap;gap:2px 12px}
+  .yr-w{height:calc(var(--n)*5.5px + 14px)} .yr-w i{height:4px} .yr{gap:1px}
+  #todayPane .tbar{grid-template-columns:1fr;gap:4px}
+}
+@media (prefers-reduced-motion:reduce){ #todayView *,#cityCover{transition:none !important} }

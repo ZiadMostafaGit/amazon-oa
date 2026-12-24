@@ -55,10 +55,10 @@ const Motion = {
   listed(id) {
     const all = [...document.querySelectorAll('a[data-problem="' + CSS.escape(id) + '"]')];
     const a = [this.last, ...all].find(n => n && n.isConnected && n.dataset.problem === id && this.onScreen(n));
-    if (!a) return {};
+    if (!a) return { id };
     const box = a.closest('.hero,.result,.trow,.prow') || a;
     const title = box.querySelector('.hero-title,.r-name,.trow-title,.pt');
-    return { title: this.onScreen(title) ? title : null, logo: box.querySelector('.co-mark') };
+    return { id, title: this.onScreen(title) ? title : null, logo: box.querySelector('.co-mark') };
   },
 
   /* ...and on its own page */
@@ -68,6 +68,7 @@ const Motion = {
 
   /* make the change, with `before` travelling to wherever `after()` finds it */
   morph(before, change, after) {
+    if (before.id && City.where(before.id) && City.live) return City.enter(before.id, change);
     if (!before.title || !this.on || !document.startViewTransition) { change(); return Promise.resolve(); }
     const root = document.documentElement;
     const name = (set, on) => ['title', 'logo'].forEach(k => {
@@ -80,6 +81,7 @@ const Motion = {
       name(before, false);
       this.quiet = true;
       try { change(); } finally { this.quiet = false; }
+      if (City.live) { vt.skipTransition(); return; }          // the city has its own way back
       landed = after();
       name(landed, true);
     });
@@ -135,7 +137,7 @@ const Motion = {
   /* -------------------------------------------------- light and dark */
   /* the new theme opens out from the button that asked for it */
   theme(change, from) {
-    if (!this.on || !document.startViewTransition) { change(); return; }
+    if (!this.on || !document.startViewTransition || City.live) { change(); return; }     // over the city the sun itself goes down
     const r = from.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
     const far = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
     const root = document.documentElement;
@@ -175,6 +177,8 @@ const Rail = {
 
   /* boxes[i] is the card that explains results[i] */
   done(results, boxes, include) {
+    const known = results.filter(t => t.ok != null);
+    City.progress(known.filter(t => t.ok).length, known.length);
     this.sizes[this.key(include)] = results.length;
     const r = el('div', 'rail');
     r.setAttribute('role', 'group');
@@ -202,6 +206,7 @@ const Rail = {
 /* What an accepted submission earns: the facts, and the way on. */
 function acceptedCard(out) {
   const d = state.current, res = out.results || [];
+  City.accepted({ id: d.id, out });                  // the floor is set in the city; this card stays here to come back to
   const card = el('div', 'accepted');
   card.innerHTML = '<svg class="acc-mark" viewBox="0 0 48 48" aria-hidden="true">' +
     '<circle cx="24" cy="24" r="21" pathLength="1"/><path d="M15 24.5l6.2 6.2L33.5 18" pathLength="1"/></svg>';

@@ -48,8 +48,8 @@ class TestNoDanglingSelectors(unittest.TestCase):
     the new page does not have. Nothing complained until it ran.
     """
 
-    SCRIPTS = ("app.js", "study.js", "timer.js", "motion.js", "views.js", "browse.js", "today.js",
-               "path.js", "finder.js")
+    SCRIPTS = ("app.js", "study.js", "timer.js", "motion.js", "views.js", "browse.js", "today.js", "extras.js", "shell.js", "city.js", "cityscape.js", "citykit.js", "replay.js",
+               "path.js", "finder.js", "power.js", "testcells.js", "attempts.js", "bench.js")
 
     def known_ids(self):
         ids = set(re.findall(r'id="([\w-]+)"', read("index.html")))
@@ -257,6 +257,79 @@ class TestSyncBar(unittest.TestCase):
 
     def test_the_sync_request_is_relative_to_the_mount_point(self):
         self.assertNotIn("'/api/sync'", read("app.js"))
+
+
+class TestEveryPairOfColoursCanBeRead(unittest.TestCase):
+    """The tokens in skin.css, by day and by night, measured rather than judged.
+
+    WCAG AA: 4.5 for text, 3 for the edges and marks that carry meaning.
+    """
+    TEXT = [(ink, on) for on in ("board", "bg", "raised", "raised-2", "accent-soft")
+            for ink in ("ink", "ink-strong", "ink-dim")]
+    TEXT += [("ink-faint", "board"), ("ink-faint", "bg"), ("ink-faint", "raised"),
+             ("accent", "board"), ("accent", "bg"), ("accent", "raised"), ("accent", "accent-soft"),
+             ("on-ground", "ground"), ("on-ground", "ground-hi"), ("on-ground-dim", "ground"), ("on-ground-dim", "ground-hi"),
+             ("on-press", "press"), ("on-press", "press-hi"), ("solved-ink", "board"), ("solved-ink", "bg"),
+             ("board", "bad"),
+             ("good", "good-soft"), ("bad", "bad-soft"), ("warn", "warn-soft"), ("good", "board"), ("bad", "board"), ("warn", "board")]
+    TEXT += [("code-" + k, on) for k in ("kw", "str", "num", "com", "def") for on in ("board", "bg", "raised")]
+    MARKS = [("line-strong", "board"), ("line-strong", "bg"), ("solved", "board"), ("solved", "bg"),
+             ("on-ground", "ground"), ("press", "ground")]
+
+    @staticmethod
+    def light(colour):
+        parts = [int(colour[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+        r, g, b = [c / 12.92 if c <= .03928 else ((c + .055) / 1.055) ** 2.4 for c in parts]
+        return .2126 * r + .7152 * g + .0722 * b
+
+    def contrast(self, a, b):
+        hi, lo = sorted((self.light(a), self.light(b)), reverse=True)
+        return (hi + .05) / (lo + .05)
+
+    def tokens(self, selector):
+        block = re.search(re.escape(selector) + r"\{(.*?)\n\}", read("skin.css"), re.S)
+        self.assertTrue(block, "skin.css has no block for " + selector)
+        return dict(re.findall(r"--([\w-]+):(#[0-9a-f]{6})\b", block.group(1)))
+
+    def test_both_times_of_day(self):
+        for name, selector in (("day", ":root.is-light"), ("night", ":root:not(.is-light)")):
+            t = self.tokens(selector)
+            for pairs, least in ((self.TEXT, 4.5), (self.MARKS, 3)):
+                for ink, on in pairs:
+                    with self.subTest(time=name, ink=ink, on=on):
+                        self.assertGreaterEqual(round(self.contrast(t[ink], t[on]), 2), least)
+
+    def test_day_and_night_define_the_same_tokens(self):
+        self.assertEqual(set(self.tokens(":root.is-light")), set(self.tokens(":root:not(.is-light)")))
+
+
+class TestTheShell(unittest.TestCase):
+    SHEETS = ("shell.css", "pages.css")
+
+    def test_colours_come_from_the_tokens(self):
+        """A literal colour in a page's stylesheet is right by day and wrong by night.
+        White under a logo or a screenshot is the exception: those are pictures of white paper."""
+        for name in self.SHEETS:
+            css = re.sub(r"/\*.*?\*/", "", read(name), flags=re.S)
+            for rule in re.findall(r"[^{}]+\{[^{}]*\}", css):
+                if ".co-mark.has-logo" in rule or "#lightbox img" in rule or "mask-image" in rule:
+                    continue
+                self.assertNotRegex(rule, r"#[0-9a-fA-F]{3,8}(?=[;,)\s}])|rgba?\(", name + ": " + rule.strip()[:120])
+
+    def test_coral_only_ever_means_solved(self):
+        for name in self.SHEETS + ("skin.css",):
+            css = re.sub(r"/\*.*?\*/", "", read(name), flags=re.S)
+            for selector, body in re.findall(r"([^{}]+)\{([^{}]*)\}", css):
+                if "var(--solved" in body:
+                    self.assertIn("solved", selector, name + " uses coral on " + selector.strip())
+
+    def test_every_control_in_the_top_bar_has_words(self):
+        page = read("index.html")
+        top = page[page.index('<header id="top">'):page.index("</header>")]
+        for button in re.findall(r"<button.*?</button>", top, re.S):
+            words = re.sub(r"<svg.*?</svg>|<[^>]+>", "", button, flags=re.S).strip()
+            if 'id="place"' not in button:                 # shell.js writes the topic into it
+                self.assertTrue(words, "only a picture: " + button[:80])
 
 
 if __name__ == "__main__":

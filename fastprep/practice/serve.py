@@ -260,7 +260,8 @@ class Handler(BaseHTTPRequestHandler):
     # segment can only be a mount prefix a proxy added.
     ROUTES = {"api", "login", "index.html", "favicon.ico", "vendor", "logos",
               "styles.css", "shell.css", "motion.css", "motion.js", "app.js", "views.js", "browse.js",
-              "today.js", "path.js", "study.js", "finder.js", "timer.js", "share.js",
+              "today.js", "extras.js", "shell.js", "skin.css", "city.css", "city.js", "cityscape.js", "citykit.js", "solve.css", "pages.css",
+              "machines.js", "replay.js", "power.js", "testcells.js", "attempts.js", "bench.js", "path.js", "study.js", "finder.js", "timer.js", "share.js",
               "editor.js", "editkit.js", "casesio.js", "pyenv.js", "ide.js",
               "cppcomplete.js", "javacomplete.js", "rustcomplete.js",
               "gocomplete.js", "go-std.json"}
@@ -466,6 +467,14 @@ class Handler(BaseHTTPRequestHandler):
                 return self._run(body)
             if url.path == "/api/fuzz":
                 return self._fuzz(body)
+            if url.path == "/api/trace":
+                return self._trace(body)
+            if url.path == "/api/growth":
+                return self._growth(body)
+            if url.path == "/api/answer":
+                return self._answer(body)
+            if url.path == "/api/attempts":
+                return self._attempts(body)
             if url.path == "/api/match":
                 text = str(body.get("text") or "")
                 if len(text.strip()) < 8:
@@ -525,7 +534,9 @@ class Handler(BaseHTTPRequestHandler):
             elif action == "delete-all":
                 PROGRESS.delete_all_cases(pid)
             elif action == "update":
-                PROGRESS.update_case(int(body["caseId"]), body.get("inputs"),
+                inputs = _clean_case(body, params)["inputs"] if params and "inputs" in body \
+                    else body.get("inputs")
+                PROGRESS.update_case(int(body["caseId"]), inputs,
                                      body.get("expected"), body.get("note"))
             elif action == "add":
                 # a case with no expected value is still useful: it runs and shows
@@ -675,6 +686,113 @@ class Handler(BaseHTTPRequestHandler):
         result["sandboxNote"] = runner.sandbox_note()
         return self._json(result)
 
+    @staticmethod
+    def _cases_of(pid: str, detail: dict, include: str) -> list:
+        """The tests a run uses: the examples, the generated ones and your own,
+        without those you removed (a wrong example, a generated case you
+        disagree with). A test of yours takes the problem's output type."""
+        out_t = ((detail.get("examples") or [{}])[0] or {}).get("outputType") or "int"
+        cases = [] if include == "custom" else _visible(pid, BANK.runnable_cases(detail))
+        if include == "all":
+            for g in _visible(pid, solutions_mod.generated_cases(pid)):
+                cases.append({"id": g["id"], "inputs": g["inputs"], "outputType": out_t,
+                              "expectedRaw": g["expectedRaw"], "generated": True})
+        if include in ("all", "custom"):
+            for c in PROGRESS.cases(pid):
+                cases.append({"id": "custom-%d" % c["caseId"], "inputs": c["inputs"],
+                              "outputType": out_t, "expectedRaw": c["expectedRaw"],
+                              "custom": True, "note": c["note"]})
+        validator = detail.get("algorithmOutputValidator")
+        if validator:
+            for c in cases:
+                c["validator"] = validator
+        return cases
+
+    def _algorithm(self, body: dict):
+        """(id, detail) of the algorithm problem a request names, or an error sent."""
+        pid = body.get("problemId")
+        detail = BANK.detail(pid) if pid else None
+        if not detail:
+            self._error(404, "no problem with id %r" % pid)
+            return pid, None
+        if detail.get("practiceFormat") == "tabular":
+            self._error(400, "this is a SQL problem: it has no Python function to follow")
+            return pid, None
+        return pid, detail
+
+    def _trace(self, body: dict):
+        """One test of your Python, recorded step by step in the same sandbox.
+        The test is one the problem has (caseId) or inputs sent with the request."""
+        if (body.get("language") or "python") != "python":
+            return self._error(400, "Replay works for Python only.")
+        pid, detail = self._algorithm(body)
+        if not detail:
+            return
+        known = self._cases_of(pid, detail, "all")
+        wanted = body.get("caseId")
+        if wanted is not None:
+            if str(wanted).startswith("big-"):
+                return self._error(400, "The large hidden tests are too big to replay. "
+                                        "Random can find a small input that fails.")
+            case = next((c for c in known if str(c["id"]) == str(wanted)), None)
+            if case is None:
+                return self._error(404, "no test %r for this problem" % wanted)
+        else:
+            params = [{"name": i["name"], "type": i["type"]}
+                      for i in (BANK.runnable_cases(detail) or [{}])[0].get("inputs") or []]
+            c = _clean_case(body, params)
+            case = {"id": None, "inputs": c["inputs"], "expectedRaw": c["expected"],
+                    "outputType": ((detail.get("examples") or [{}])[0] or {}).get("outputType") or "int"}
+            if detail.get("algorithmOutputValidator"):
+                case["validator"] = detail["algorithmOutputValidator"]
+        result = runner.run_trace(body.get("code") or "", case, detail.get("functionName") or "solve")
+        result["inputs"] = [[i["name"], i["type"], i["rawValue"][:300]] for i in case["inputs"]]
+        result["sandbox"] = runner.sandbox_kind()
+        result["sandboxNote"] = runner.sandbox_note()
+        return self._json(result)
+
+    def _reference(self, pid: str, detail: dict):
+        sol = solutions_mod.get(pid, "algorithm", detail.get("functionName"))
+        return sol if sol and sol.get("verified") else None
+
+    def _growth(self, body: dict):
+        """How your Python slows down as this problem's own input grows. An empty
+        list of points means it could not be measured honestly."""
+        pid, detail = self._algorithm(body)
+        if not detail:
+            return
+        sol = self._reference(pid, detail)
+        if (body.get("language") or "python") != "python" or not sol:
+            return self._json({"points": []})
+        return self._json(runner.run_growth(body.get("code") or "", sol["code"], detail,
+                                            BANK.runnable_cases(detail)))
+
+    def _answer(self, body: dict):
+        """What the verified solution returns for inputs you typed."""
+        pid, detail = self._algorithm(body)
+        if not detail:
+            return
+        sol = self._reference(pid, detail)
+        if not sol:
+            return self._error(400, "no verified solution is stored for this problem")
+        params = [{"name": i["name"], "type": i["type"]}
+                  for i in (BANK.runnable_cases(detail) or [{}])[0].get("inputs") or []]
+        case = {"id": "answer", "inputs": _clean_case(body, params)["inputs"], "expectedRaw": None,
+                "outputType": ((detail.get("examples") or [{}])[0] or {}).get("outputType") or "int"}
+        out = runner.run_python(sol["code"], [case], detail.get("functionName") or "solve")
+        r = (out.get("results") or [{}])[0]
+        if out.get("error") or r.get("got") is None:
+            return self._json({"error": "The stored solution could not answer this input, so it may "
+                                        "break a rule of the problem."})
+        return self._json({"expected": r["got"]})
+
+    def _attempts(self, body: dict):
+        """Every earlier run and accepted submission of a problem that is stored."""
+        pid = body.get("problemId")
+        if not pid or not BANK.detail(pid):
+            return self._error(404, "no problem with id %r" % pid)
+        return self._json(PROGRESS.attempts(pid))
+
     def _run(self, body: dict):
         pid = body.get("problemId")
         code = body.get("code") or ""
@@ -698,29 +816,11 @@ class Handler(BaseHTTPRequestHandler):
             submit = include == "submit"
             if submit:
                 include = "all"
-            # cases you removed (a wrong example, a generated case you disagree
-            # with) don't run
-            cases = [] if include == "custom" else _visible(pid, BANK.runnable_cases(detail))
-            if include == "all":
-                out_t = ((detail.get("examples") or [{}])[0] or {}).get("outputType") or "int"
-                for g in _visible(pid, solutions_mod.generated_cases(pid)):
-                    cases.append({"id": g["id"], "inputs": g["inputs"],
-                                  "outputType": out_t, "expectedRaw": g["expectedRaw"],
-                                  "generated": True})
-            if include in ("all", "custom"):
-                # a custom case inherits the problem's declared output type
-                out_type = ((detail.get("examples") or [{}])[0] or {}).get("outputType") or "int"
-                for c in PROGRESS.cases(pid):
-                    cases.append({"id": "custom-%d" % c["caseId"], "inputs": c["inputs"],
-                                  "outputType": out_type, "expectedRaw": c["expectedRaw"],
-                                  "custom": True, "note": c["note"]})
+            cases = self._cases_of(pid, detail, include)
             if not cases:
                 return self._error(400, "nothing to run: this problem has no visible "
                                         "examples left and you have added no cases")
             validator = detail.get("algorithmOutputValidator")
-            if validator:
-                for c in cases:
-                    c["validator"] = validator
             if spec["mode"] == "cpp":
                 result = runner.run_cpp(code, cases, detail)
             elif spec["mode"] in ("java", "rust", "go"):

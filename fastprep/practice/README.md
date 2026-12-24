@@ -22,7 +22,7 @@ python3 serve.py --host 0.0.0.0      # reachable from elsewhere (no auth: see be
 python3 serve.py --base-path /site   # behind a proxy that forwards its mount prefix
 python3 serve.py --prefetch-images   # cache all 2 025 screenshots, then exit
 python3 serve.py --image-cache DIR   # keep screenshots somewhere else (a Docker volume)
-python3 serve.py --selftest          # run the 115 tests
+python3 serve.py --selftest          # run every test
 ```
 
 ## What it does
@@ -456,12 +456,22 @@ progress.py    your status/notes/bookmarks/submissions (separate db)
 images.py      lazy, rate-limited screenshot cache
 topics.py      the study space: the canon, its articles, and each topic's queue
 mdlite.py      the small strict Markdown dialect the chapters are written in
-static/        the page: index.html; motion.js + motion.css (every animation, all
-               off under "reduce motion"); views.js (which page shows, links, Back),
-               browse.js (Problems page and drawer), today.js, path.js, study.js,
-               finder.js, timer.js, app.js; styles.css (tokens, workspace, study),
-               shell.css (top bar, Problems, Today, phones); logos/
-tests/         197 tests: parsing, corpus sweep, sandbox and its fallbacks,
+static/        the page: index.html, and what it is made of, in the order it loads
+  styles.css      the base sheet: resets, the problem text, the workspace
+  shell.css       around every page: the places, the clock, the exam's bar, phones
+  motion.css/.js  every animation, all off under "reduce motion"
+  skin.css        the colours by day and by night, and every shared control
+  city.css, solve.css, pages.css   the city; the solving screen; Problems, Study,
+                  Find and everything that opens over a page
+  views.js        which page shows, links, Back
+  shell.js        the way back, the problem's place, dialogs, tooltips, the keys
+  browse.js, study.js, finder.js, timer.js, extras.js, share.js   Problems; Study;
+                  Find; the timer; mock OA, drill and Ctrl+K; the share picture
+  city*.js, today.js, path.js, machines.js   the city, its buildings, the 28
+                  moving machines
+  app.js          state, the problem page, saving; editor.js, ide.js and the
+                  *complete.js files are the editor; logos/ the company marks
+tests/         parsing, corpus sweep, sandbox and its fallbacks,
                API, filters/sorts,
                custom cases, scratch, running as a script, solutions, random
                mode, generated cases, the canon, the topic mapping, the
