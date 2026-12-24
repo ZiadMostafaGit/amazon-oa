@@ -15,6 +15,7 @@ const View = {
     path:     { flag: 'pathOpen',   pane: '#todayView', btn: '#pathBtn' },      // the same city, with one building open
     machines: { flag: 'wallOpen',   pane: '#wallView',  btn: '#wallBtn' },      // the same topics as a wall of machines
     problems: { flag: 'browseOpen', pane: null,         btn: '#menuBtn' },   // #drawer, see sync()
+    learn:    { flag: 'learnOpen',  pane: '#learn',     btn: '#studyBtn' },      // the topics in order; the chapters are behind it
     study:    { flag: 'studyOpen',  pane: '#study',     btn: '#studyBtn' },
     find:     { flag: 'finderOpen', pane: '#finder',    btn: '#findBtn' },
   },
@@ -31,6 +32,7 @@ const View = {
     if (v === 'solve') return 'solve:' + (state.current ? state.current.id : '');
     if (v === 'path') return 'path:' + (state.pathNode || '');
     if (v === 'machines') return 'machines:' + (state.wallNode || '');
+    if (v === 'learn') return 'learn:' + (state.learnNode || '');
     return v === 'study' ? 'study:' + (state.topic || 'all') : v;
   },
 
@@ -40,6 +42,7 @@ const View = {
     if (name !== 'study') state.topic = '';
     if (name !== 'path') state.pathNode = '';
     if (name !== 'machines') state.wallNode = '';
+    if (name !== 'learn') { state.learnNode = ''; Learn.stop(); }
     state.drawerOpen = false;
     this.sync();
   },
@@ -54,14 +57,16 @@ const View = {
 
   sync() {
     const now = this.current();
-    Object.entries(this.PAGES).forEach(([k, p]) => {
-      $(p.btn).setAttribute('aria-pressed', k === now ? 'true' : 'false');
+    const at = (this.PAGES[now] || {}).btn;
+    Object.values(this.PAGES).forEach((p) => {
+      $(p.btn).setAttribute('aria-pressed', p.btn === at ? 'true' : 'false');
     });
     const pane = (this.PAGES[now] || {}).pane;
     new Set(Object.values(this.PAGES).map(p => p.pane).filter(Boolean)).forEach(q => { $(q).hidden = q !== pane; });
     $('#workspace').hidden = now !== 'solve';
     document.body.classList.toggle('solving', now === 'solve');
     document.body.classList.toggle('walling', now === 'machines');
+    document.body.classList.toggle('learning', now === 'learn');
     /* one problem browser, two places: a full page, or a drawer over the editor */
     const drawer = $('#drawer');
     const sliding = state.drawerOpen && drawer.hidden;
@@ -98,10 +103,11 @@ const View = {
     $('#q').value = state.q;
     const v = state.wantTopic || state.wantTopicList ? 'study' : state.wantView || (id ? 'solve' : 'today');
     const node = new URLSearchParams(location.search).get('node') || '';
-    this.lastKey = v === 'solve' ? 'solve:' + id : v === 'study' ? 'study:' + (state.wantTopic || 'all') : v === 'path' || v === 'machines' ? v + ':' + node : v;
+    this.lastKey = v === 'solve' ? 'solve:' + id : v === 'study' ? 'study:' + (state.wantTopic || 'all') : v === 'path' || v === 'machines' || v === 'learn' ? v + ':' + node : v;
     if (state.wantTopic) Study.open(state.wantTopic);
     else if (v === 'study') Study.openIndex();
     else if (v === 'machines') Wall.show(node);
+    else if (v === 'learn') Learn.show(node);
     else if (v === 'path') node ? Path.show(node) : Today.show();
     else if (v === 'problems') Browse.show();
     else if (v === 'find') Finder.open();

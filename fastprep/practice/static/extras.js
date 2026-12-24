@@ -226,7 +226,7 @@ const Palette = {
 
   pages() {
     return [['City', 'h', 'home today next map', () => Today.show()], ['Machines', 'm', 'home wall topics animation', () => Wall.show()], ['Problems', 'b', 'browse list all', () => Browse.show()],
-      ['Study', 's', 'chapters read learn', () => Study.openIndex()], ['Find a problem from its text', 'f', 'paste match search', () => Finder.open()]]
+      ['Learn in order', 's', 'study topics contest cards roadmap', () => Learn.show()], ['All chapters', '', 'study read lessons', () => Study.openIndex()], ['Find a problem from its text', 'f', 'paste match search', () => Finder.open()]]
       .map(([title, key, also, run]) => ({ kind: 'page', title, key, also, run }));
   },
   actions() {

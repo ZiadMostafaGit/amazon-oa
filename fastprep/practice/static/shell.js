@@ -11,7 +11,7 @@ const Shell = {
   last: null,            // the last page that was showing
   pressed: null,         // where the last press was, for things that open out of it
 
-  NAMES: { today: 'City', path: 'City', machines: 'Machines', problems: 'Problems', study: 'Study', find: 'Find' },
+  NAMES: { today: 'City', path: 'City', machines: 'Machines', problems: 'Problems', learn: 'Study', study: 'Study', find: 'Find' },
 
   wire() {
     document.addEventListener('pointerdown', (e) => { this.pressed = { x: e.clientX, y: e.clientY, at: Date.now() }; }, true);
@@ -50,7 +50,7 @@ const Shell = {
     if (now === 'solve') {
       if (this.last) this.from = this.last;
     } else {
-      this.last = { view: now, topic: state.topic || '', node: state.pathNode || state.wallNode || '' };
+      this.last = { view: now, topic: state.topic || '', node: state.pathNode || state.wallNode || state.learnNode || '' };
       if (now === 'study' && Study.current && Study.current.slug === state.topic) this.last.title = Study.current.title;
     }
     const from = this.from || this.home();
@@ -69,6 +69,7 @@ const Shell = {
     else if (f.view === 'study') f.topic ? Study.open(f.topic) : Study.openIndex();
     else if (f.view === 'find') Finder.open();
     else if (f.view === 'machines') Wall.show(f.node || '');
+    else if (f.view === 'learn') Learn.show(f.node || '');
     else if (f.view === 'path') Motion.back(() => Path.show(f.node || undefined));
     else Motion.back(() => Today.show());
   },
@@ -344,6 +345,7 @@ const Help = {
       ['Ctrl Alt V', 'Vim on or off'], ['Ctrl Alt R', 'Relative line numbers']]],
     ['Vim', 'solve', [['gcc', 'Comment, also gc and a motion'], ['ysiw"', 'Surround a word'], ["ds(  cs'\"", 'Remove or change what surrounds it'], ['] d  [ d', 'Next and previous error'],
       ['y  d  p', 'Use the system clipboard'], [':%s/a/b/g', 'Replace everywhere']]],
+    ['Learn', 'learn', [['←  →', 'Step through the picture'], ['Space', 'Play or pause it'], ['1 to 4', 'How well you know it'], ['n', 'Next topic'], ['Esc', 'Back to all topics']]],
     ['Study', 'study', [['j  k', 'Next and previous section'], ['n', 'Next chapter'], ['/', 'Filter the chapters']]],
     ['Drill', '', [['1 to 4', 'Pick an answer'], ['Enter', 'Next one']]],
   ],

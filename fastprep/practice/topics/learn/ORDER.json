@@ -1,0 +1,387 @@
+{
+ "levels": [
+  {
+   "name": "First",
+   "why": "These carry the first problems of every contest, and most online assessments.",
+   "topics": [
+    {
+     "slug": "complexity-analysis",
+     "title": "Reading the limits",
+     "needs": []
+    },
+    {
+     "slug": "hash-tables",
+     "title": "Hash maps and sets",
+     "needs": []
+    },
+    {
+     "slug": "sorting",
+     "title": "Sorting with your own order",
+     "needs": []
+    },
+    {
+     "slug": "greedy",
+     "title": "Greedy",
+     "needs": ["sorting"]
+    },
+    {
+     "slug": "two-pointers",
+     "title": "Two pointers",
+     "needs": ["sorting"]
+    },
+    {
+     "slug": "prefix-sums",
+     "title": "Prefix sums and differences",
+     "needs": []
+    },
+    {
+     "slug": "constructive",
+     "title": "Constructive problems",
+     "needs": ["greedy"]
+    },
+    {
+     "slug": "binary-search",
+     "title": "Binary search",
+     "needs": ["sorting"]
+    },
+    {
+     "slug": "bit-manipulation",
+     "title": "Bits and XOR",
+     "needs": []
+    },
+    {
+     "slug": "number-theory",
+     "title": "GCD and divisors",
+     "needs": []
+    },
+    {
+     "slug": "primes",
+     "title": "Primes and the sieve",
+     "needs": ["number-theory"]
+    },
+    {
+     "slug": "stack",
+     "title": "Stacks",
+     "needs": []
+    },
+    {
+     "slug": "sliding-window",
+     "title": "Sliding window",
+     "needs": ["two-pointers"]
+    },
+    {
+     "slug": "backtracking",
+     "title": "Trying everything",
+     "needs": ["bit-manipulation"]
+    },
+    {
+     "slug": "binary-search-on-answer",
+     "title": "Binary search on the answer",
+     "needs": ["binary-search", "greedy"]
+    },
+    {
+     "slug": "dfs",
+     "title": "Graphs and DFS",
+     "needs": ["stack"]
+    },
+    {
+     "slug": "bfs",
+     "title": "BFS: fewest steps",
+     "needs": ["dfs"]
+    },
+    {
+     "slug": "trees",
+     "title": "Trees: depth and subtree size",
+     "needs": ["dfs"]
+    },
+    {
+     "slug": "dynamic-programming",
+     "title": "DP: the method",
+     "needs": ["backtracking"]
+    },
+    {
+     "slug": "heap",
+     "title": "Heaps",
+     "needs": ["sorting"]
+    },
+    {
+     "slug": "modular-arithmetic",
+     "title": "Working modulo a prime",
+     "needs": ["number-theory"]
+    },
+    {
+     "slug": "combinatorics",
+     "title": "Counting choices",
+     "needs": ["modular-arithmetic"]
+    },
+    {
+     "slug": "union-find",
+     "title": "Union-find",
+     "needs": ["dfs"]
+    },
+    {
+     "slug": "knapsack",
+     "title": "Knapsack",
+     "needs": ["dynamic-programming"]
+    },
+    {
+     "slug": "dp-2d",
+     "title": "DP on a grid",
+     "needs": ["dynamic-programming"]
+    },
+    {
+     "slug": "dijkstra",
+     "title": "Dijkstra",
+     "needs": ["bfs", "heap"]
+    },
+    {
+     "slug": "topological-sort",
+     "title": "Topological order",
+     "needs": ["dfs"]
+    },
+    {
+     "slug": "intervals",
+     "title": "Intervals and sweeping",
+     "needs": ["sorting", "heap"]
+    }
+   ]
+  },
+  {
+   "name": "Next",
+   "why": "These decide the middle of a contest.",
+   "topics": [
+    {
+     "slug": "monotonic-stack",
+     "title": "Monotonic stack",
+     "needs": ["stack"]
+    },
+    {
+     "slug": "fenwick-tree",
+     "title": "Fenwick tree",
+     "needs": ["prefix-sums", "bit-manipulation"]
+    },
+    {
+     "slug": "segment-tree",
+     "title": "Segment tree",
+     "needs": ["prefix-sums"]
+    },
+    {
+     "slug": "tree-dp",
+     "title": "DP on a tree",
+     "needs": ["trees", "dynamic-programming"]
+    },
+    {
+     "slug": "game-dp",
+     "title": "Games: who wins",
+     "needs": ["dynamic-programming", "bit-manipulation"]
+    },
+    {
+     "slug": "interactive",
+     "title": "Interactive problems",
+     "needs": ["binary-search"]
+    },
+    {
+     "slug": "lis",
+     "title": "Longest increasing subsequence",
+     "needs": ["dynamic-programming", "binary-search"]
+    },
+    {
+     "slug": "dp-strings",
+     "title": "DP on two strings",
+     "needs": ["dp-2d"]
+    },
+    {
+     "slug": "dp-bitmask",
+     "title": "DP over subsets",
+     "needs": ["dynamic-programming", "bit-manipulation"]
+    },
+    {
+     "slug": "minimum-spanning-tree",
+     "title": "Minimum spanning tree",
+     "needs": ["union-find", "sorting"]
+    },
+    {
+     "slug": "lca",
+     "title": "Binary lifting and LCA",
+     "needs": ["trees"]
+    },
+    {
+     "slug": "ordered-set",
+     "title": "Ordered sets",
+     "needs": ["binary-search"]
+    },
+    {
+     "slug": "rolling-hash",
+     "title": "String hashing",
+     "needs": ["prefix-sums", "modular-arithmetic"]
+    },
+    {
+     "slug": "string-matching",
+     "title": "KMP and the Z array",
+     "needs": ["two-pointers"]
+    },
+    {
+     "slug": "trie",
+     "title": "Tries",
+     "needs": ["trees", "bit-manipulation"]
+    },
+    {
+     "slug": "bipartite",
+     "title": "Two-colouring a graph",
+     "needs": ["bfs"]
+    },
+    {
+     "slug": "floyd-warshall",
+     "title": "All pairs and negative edges",
+     "needs": ["dijkstra", "dynamic-programming"]
+    },
+    {
+     "slug": "partition-dp",
+     "title": "DP over intervals",
+     "needs": ["dp-2d"]
+    },
+    {
+     "slug": "euler-tour",
+     "title": "Flattening a tree",
+     "needs": ["trees", "fenwick-tree"]
+    },
+    {
+     "slug": "lazy-propagation",
+     "title": "Lazy segment tree",
+     "needs": ["segment-tree"]
+    }
+   ]
+  },
+  {
+   "name": "Strong",
+   "why": "These open the hard problems. Come here when the first two levels feel easy.",
+   "topics": [
+    {
+     "slug": "expected-value",
+     "title": "Probability and expected value",
+     "needs": ["dynamic-programming", "modular-arithmetic"]
+    },
+    {
+     "slug": "inclusion-exclusion",
+     "title": "Inclusion-exclusion",
+     "needs": ["combinatorics", "backtracking"]
+    },
+    {
+     "slug": "small-to-large",
+     "title": "Small to large",
+     "needs": ["union-find", "trees", "ordered-set"]
+    },
+    {
+     "slug": "strongly-connected",
+     "title": "Strongly connected components",
+     "needs": ["topological-sort"]
+    },
+    {
+     "slug": "bridges-articulation",
+     "title": "Bridges and cut points",
+     "needs": ["dfs"]
+    },
+    {
+     "slug": "digit-dp",
+     "title": "Digit DP",
+     "needs": ["dynamic-programming"]
+    },
+    {
+     "slug": "sparse-table",
+     "title": "Sparse table",
+     "needs": ["prefix-sums"]
+    },
+    {
+     "slug": "monotonic-deque",
+     "title": "Monotonic deque",
+     "needs": ["sliding-window", "monotonic-stack"]
+    },
+    {
+     "slug": "matrix-exponentiation",
+     "title": "Matrix power",
+     "needs": ["modular-arithmetic", "dynamic-programming"]
+    },
+    {
+     "slug": "geometry",
+     "title": "Geometry with integers",
+     "needs": ["sorting"]
+    },
+    {
+     "slug": "max-flow",
+     "title": "Matching and max flow",
+     "needs": ["bfs", "bipartite"]
+    }
+   ]
+  }
+ ],
+ "rare": [
+  {
+   "name": "Meet in the middle",
+   "say": "Split about 40 items into two halves, list each half’s sums, then combine."
+  },
+  {
+   "name": "Sqrt decomposition and Mo’s algorithm",
+   "say": "Cut the array into blocks of √n, or sort the questions so neighbours share work."
+  },
+  {
+   "name": "Heavy-light decomposition",
+   "say": "Cuts a tree into chains so a segment tree can answer questions about any path."
+  },
+  {
+   "name": "Centroid decomposition",
+   "say": "Splits a tree at its balance point again and again, to count paths."
+  },
+  {
+   "name": "Convex hull trick",
+   "say": "Speeds up a DP whose choices are straight lines, by keeping only the lowest ones."
+  },
+  {
+   "name": "Knuth and divide-and-conquer DP",
+   "say": "Speed up interval DP when the best cut only moves one way."
+  },
+  {
+   "name": "Sum over subsets (SOS)",
+   "say": "For every bitmask, adds up a value over all its submasks, one bit at a time."
+  },
+  {
+   "name": "XOR basis",
+   "say": "At most 30 numbers that can make every XOR the whole array can make."
+  },
+  {
+   "name": "2-SAT",
+   "say": "Many rules of the form “this or that”, solved with strongly connected components."
+  },
+  {
+   "name": "Min-cost flow",
+   "say": "Max flow where every edge also has a price."
+  },
+  {
+   "name": "Aho-Corasick",
+   "say": "KMP for many words at once, built on a trie."
+  },
+  {
+   "name": "Suffix array and suffix automaton",
+   "say": "Every ending of a string in sorted or compressed form."
+  },
+  {
+   "name": "Manacher",
+   "say": "Every palindrome in a string in linear time; hashing with binary search does the same job."
+  },
+  {
+   "name": "Treap",
+   "say": "A sorted sequence you can cut and join anywhere."
+  },
+  {
+   "name": "Persistent segment tree",
+   "say": "Keeps every old version of the tree, so you can ask about the past."
+  },
+  {
+   "name": "FFT and NTT",
+   "say": "Multiplies two long polynomials fast, to count sums of pairs."
+  },
+  {
+   "name": "Möbius function",
+   "say": "Inclusion-exclusion over divisors."
+  }
+ ]
+}

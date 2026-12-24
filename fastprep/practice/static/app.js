@@ -31,7 +31,7 @@ const state = {
   fontSize: parseInt(localStorage.getItem('fp:fs') || (innerWidth > 860 ? '17' : '14'), 10),
   paneTab: 'problem',    // which part of the statement pane shows
   bulkText: null,
-  topic: '', studyOpen: false, topics: null, finderOpen: false, pathOpen: false, todayOpen: false, wallOpen: false,
+  topic: '', studyOpen: false, topics: null, finderOpen: false, pathOpen: false, todayOpen: false, wallOpen: false, learnOpen: false,
   browseOpen: false, drawerOpen: false, mock: null,
 };
 
@@ -1749,6 +1749,7 @@ async function boot() {
   else if (state.wantFind || state.wantView === 'find') Finder.open();
   else if (state.wantView === 'path') Path.show();
   else if (state.wantView === 'machines' || (state.wantView === 'today' && Wall.on() && !/[?&]view=/.test(location.search))) Wall.show(new URLSearchParams(location.search).get('node') || '');
+  else if (state.wantView === 'learn') Learn.show(new URLSearchParams(location.search).get('node') || '');
   else if (state.wantView === 'problems') Browse.show();
   else if (state.wantView === 'today') Today.show();
   else if (wanted && !state.current) { Today.show(); openProblem(wanted); }
@@ -1773,7 +1774,8 @@ async function boot() {
   $('#pathBtn').onclick = () => Path.toggle();
   $('#todayBtn').onclick = () => Today.toggle();
   $('#wallBtn').onclick = () => Wall.toggle();
-  $('#studyBtn').onclick = () => (state.studyOpen ? Study.close() : Study.openIndex());
+  $('#studyBtn').onclick = () => Learn.toggle();
+  $('#studyLearnBtn').onclick = () => Learn.show();
   $('#prevBtn').onclick = () => step(-1);
   $('#nextBtn').onclick = () => step(1);
   $('#clearAll').onclick = () => {
@@ -1826,7 +1828,7 @@ async function boot() {
     if (e.ctrlKey || e.metaKey || e.altKey) return;      // the browser's own shortcuts
     if (e.key === '/' && !typing) { e.preventDefault(); openDrawer(); return; }
     if (typing) return;
-    if (e.key === 's') { state.studyOpen ? Study.close() : Study.openIndex(); return; }
+    if (e.key === 's') { state.studyOpen || state.learnOpen ? View.leave() : Learn.show(); return; }
     if (e.key === 'b') { Browse.toggle(); return; }
     if (e.key === 'p') { Path.toggle(); return; }
     if (e.key === 'h') { Today.toggle(); return; }

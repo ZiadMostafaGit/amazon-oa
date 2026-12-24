@@ -47,6 +47,7 @@ import pycheck
 import progress as progress_mod
 import runner
 import solutions as solutions_mod
+import learn as learn_mod
 import topics as topics_mod
 import match as match_mod
 import path as path_mod
@@ -260,7 +261,7 @@ class Handler(BaseHTTPRequestHandler):
     # segment can only be a mount prefix a proxy added.
     ROUTES = {"api", "login", "index.html", "favicon.ico", "vendor", "logos",
               "styles.css", "shell.css", "motion.css", "motion.js", "app.js", "views.js", "browse.js",
-              "today.js", "extras.js", "shell.js", "skin.css", "city.css", "city.js", "wall.js", "wall.css", "solve-machines.css", "cityscape.js", "citykit.js", "solve.css", "pages.css",
+              "today.js", "extras.js", "shell.js", "skin.css", "city.css", "city.js", "wall.js", "wall.css", "learn.js", "learn.css", "solve-machines.css", "cityscape.js", "citykit.js", "solve.css", "pages.css",
               "machines.js", "replay.js", "power.js", "testcells.js", "attempts.js", "bench.js", "path.js", "study.js", "finder.js", "timer.js", "share.js",
               "editor.js", "editkit.js", "casesio.js", "pyenv.js", "ide.js",
               "cppcomplete.js", "javacomplete.js", "rustcomplete.js",
@@ -386,6 +387,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._json(roadmap_mod.listing(BANK, PROGRESS, topics_mod))
         if path == "/api/path":
             return self._json(path_mod.listing(BANK, PROGRESS, fixes_mod, solutions_mod))
+        if path == "/api/learn":
+            return self._json(learn_mod.listing(topics_mod, PROGRESS))
         if path == "/api/topics":
             return self._json(topics_mod.listing(PROGRESS, BANK))
         if path.startswith("/api/solves/"):
@@ -493,7 +496,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self._cases(url.path[len("/api/cases/"):], body)
             if url.path.startswith("/api/study/"):
                 slug = url.path[len("/api/study/"):].strip("/")
-                if not topics_mod.index()["bySlug"].get(slug):
+                if not topics_mod.index()["bySlug"].get(slug) and slug not in learn_mod.slugs():
                     return self._error(404, "no topic %r" % slug)
                 fields = {k: body[k] for k in ("status", "notes", "checked", "scratch", "extra")
                           if k in body}

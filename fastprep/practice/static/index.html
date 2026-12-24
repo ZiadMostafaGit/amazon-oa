@@ -21,6 +21,7 @@
 <link rel="stylesheet" href="solve.css">
 <link rel="stylesheet" href="pages.css">
 <link rel="stylesheet" href="wall.css">
+<link rel="stylesheet" href="learn.css">
 <link rel="stylesheet" href="solve-machines.css">
 <script>try{var t=localStorage.getItem('fp:theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;window.fpPaintLight=function(){var r=document.documentElement,d=r.dataset.theme;r.classList.toggle('is-light',d==='light'||(!d&&matchMedia('(prefers-color-scheme: light)').matches))};fpPaintLight();matchMedia('(prefers-color-scheme: light)').addEventListener('change',fpPaintLight);if(localStorage.getItem('fp:focus')==='1')document.documentElement.classList.add('focus')}catch(e){}</script>
 </head>
@@ -51,7 +52,7 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v4H3zM3 12h18M3 16h18M3 20h12"/></svg>
       <span>Problems</span>
     </button>
-    <button id="studyBtn" class="navbtn" title="150 chapters, by subject  (s)" aria-pressed="false">
+    <button id="studyBtn" class="navbtn" title="What to learn, in order  (s)" aria-pressed="false">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H3zM21 5h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"/></svg>
       <span>Study</span>
     </button>
@@ -226,10 +227,13 @@
 
 
 <!-- ============ study: what there is on the left, the board on the right ============ -->
+<main id="learn" hidden tabindex="-1" aria-label="Learn in order"></main>
+
 <main id="study" hidden>
   <aside id="topicNav" class="rail" aria-label="Chapters">
     <div class="tn-head">
       <h1 id="studyTitle">Study</h1>
+      <button id="studyLearnBtn" class="linkbtn">Learn in order</button>
       <button id="studyIndexBtn" class="linkbtn">All chapters</button>
       <button id="studyCloseBtn" class="linkbtn" title="Back to the problem  (Esc)">Back to the problem</button>
       <input id="topicQ" type="search" placeholder="Filter chapters" aria-label="Filter chapters" autocomplete="off" spellcheck="false">
@@ -360,6 +364,7 @@
 <script src="citykit.js"></script>
 <script src="city.js"></script>
 <script src="wall.js"></script>
+<script src="learn.js"></script>
 <script src="today.js"></script>
 <script src="shell.js"></script>
 <script src="extras.js"></script>

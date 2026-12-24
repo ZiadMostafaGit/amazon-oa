@@ -1,0 +1,197 @@
+{
+ "slug": "binary-search",
+ "say": "Find where a sorted list changes from “no” to “yes” by checking the middle and throwing away half.",
+ "how": "Keep two ends, with “no” on the left and “yes” on the right. Look at the middle. If it is a yes, the first yes is there or earlier, so move the right end to it. If it is a no, move the left end past it. The gap halves every time, so a million items need 20 checks.",
+ "clues": [
+  "The array is sorted, or you may sort it.",
+  "Every item after some point passes a test, and none before it does.",
+  "There are many questions, each asking “how many are smaller than x?”"
+ ],
+ "cost": "O(log n) per question",
+ "picture": {
+  "kind": "row",
+  "frames": [
+   {
+    "rows": [
+     {
+      "cells": [
+       1,
+       3,
+       4,
+       7,
+       9,
+       12,
+       15
+      ],
+      "win": [
+       0,
+       6
+      ],
+      "ptr": {
+       "lo": 0,
+       "hi": 6
+      }
+     }
+    ],
+    "say": "Find the first number that is at least 8."
+   },
+   {
+    "rows": [
+     {
+      "cells": [
+       1,
+       3,
+       4,
+       7,
+       9,
+       12,
+       15
+      ],
+      "win": [
+       0,
+       6
+      ],
+      "on": [
+       3
+      ],
+      "ptr": {
+       "lo": 0,
+       "mid": 3,
+       "hi": 6
+      }
+     }
+    ],
+    "say": "The middle is 7, too small. The answer is to its right."
+   },
+   {
+    "rows": [
+     {
+      "cells": [
+       1,
+       3,
+       4,
+       7,
+       9,
+       12,
+       15
+      ],
+      "win": [
+       4,
+       6
+      ],
+      "off": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "on": [
+       5
+      ],
+      "ptr": {
+       "lo": 4,
+       "mid": 5,
+       "hi": 6
+      }
+     }
+    ],
+    "say": "Now the middle is 12, big enough. The answer is here or to its left."
+   },
+   {
+    "rows": [
+     {
+      "cells": [
+       1,
+       3,
+       4,
+       7,
+       9,
+       12,
+       15
+      ],
+      "win": [
+       4,
+       5
+      ],
+      "off": [
+       0,
+       1,
+       2,
+       3,
+       6
+      ],
+      "on": [
+       4
+      ],
+      "ptr": {
+       "lo": 4,
+       "mid": 4,
+       "hi": 5
+      }
+     }
+    ],
+    "say": "The middle is 9, big enough again."
+   },
+   {
+    "rows": [
+     {
+      "cells": [
+       1,
+       3,
+       4,
+       7,
+       9,
+       12,
+       15
+      ],
+      "off": [
+       0,
+       1,
+       2,
+       3,
+       5,
+       6
+      ],
+      "done": [
+       4
+      ],
+      "ptr": {
+       "lo": 4
+      }
+     }
+    ],
+    "say": "The ends met at 9. That took 3 checks, not 7."
+   }
+  ]
+ },
+ "trap": "Pick one meaning for lo and hi and never change it. Most endless loops come from writing lo = mid when hi − lo is 1.",
+ "code": "// index of the first a[i] >= x, or a.size() if there is none\nint firstAtLeast(const vector<int>& a, int x) {\n    int lo = 0, hi = a.size();          // the answer is always in [lo, hi]\n    while (lo < hi) {\n        int mid = lo + (hi - lo) / 2;\n        if (a[mid] >= x) hi = mid;      // mid may be the answer\n        else lo = mid + 1;              // mid is not\n    }\n    return lo;\n}\n// the same thing, built in: lower_bound(a.begin(), a.end(), x) - a.begin()",
+ "proof": "mt19937 r(1);\nfor (int t = 0; t < 500; t++) {\n    vector<int> a(r() % 12);\n    for (int& v : a) v = r() % 20;\n    sort(a.begin(), a.end());\n    for (int x = -1; x <= 21; x++) assert(firstAtLeast(a, x) == lower_bound(a.begin(), a.end(), x) - a.begin());\n}",
+ "practice": [
+  {
+   "at": "Codeforces",
+   "id": "706B",
+   "name": "Interesting drink"
+  },
+  {
+   "at": "CSES",
+   "id": "1091",
+   "name": "Concert Tickets"
+  },
+  {
+   "at": "CSES",
+   "id": "1144",
+   "name": "Salary Queries"
+  }
+ ],
+ "ask": {
+  "q": "You have 200,000 sorted prices and 200,000 customers, each asking for the cheapest price of at least x. What do you use?",
+  "options": [
+   "Binary search for each customer",
+   "Check every price for each customer",
+   "A DP over the prices"
+  ],
+  "a": 0,
+  "why": "Binary search does about 18 checks per customer. Checking every price would take 40 billion steps."
+ }
+}
