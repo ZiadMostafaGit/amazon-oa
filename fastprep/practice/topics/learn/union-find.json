@@ -1,0 +1,237 @@
+{
+ "slug": "union-find",
+ "say": "Join groups one by one, and ask at any moment whether two things are in the same group.",
+ "how": "Every group has a leader, and each item points to an item above it. To find the leader, follow the pointers up. To join two groups, let one leader point to the other, the smaller group under the larger. While you climb, make the pointers skip ahead, so the next climb is shorter. Then a find takes only a few steps, even with a million items.",
+ "clues": [
+  "Connections are added one at a time, with questions in between.",
+  "“Are these two in the same group?” or “How large is the group?”",
+  "You must know whether a new road joins two parts that were apart."
+ ],
+ "cost": "Almost O(1) per join or question",
+ "picture": {
+  "kind": "row",
+  "frames": [
+   {
+    "rows": [
+     {
+      "name": "person",
+      "cells": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     },
+     {
+      "name": "up",
+      "cells": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "on": []
+     }
+    ],
+    "say": "Five people. “up” says who each one points to. At first everyone is their own leader."
+   },
+   {
+    "rows": [
+     {
+      "name": "person",
+      "cells": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "on": [
+       0,
+       1
+      ]
+     },
+     {
+      "name": "up",
+      "cells": [
+       1,
+       1,
+       3,
+       4,
+       5
+      ],
+      "on": [
+       1
+      ]
+     }
+    ],
+    "say": "Join 1 and 2: 2 now points to 1."
+   },
+   {
+    "rows": [
+     {
+      "name": "person",
+      "cells": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "on": [
+       2,
+       3
+      ]
+     },
+     {
+      "name": "up",
+      "cells": [
+       1,
+       1,
+       3,
+       3,
+       5
+      ],
+      "on": [
+       3
+      ]
+     }
+    ],
+    "say": "Join 3 and 4: 4 now points to 3."
+   },
+   {
+    "rows": [
+     {
+      "name": "person",
+      "cells": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "on": [
+       1,
+       3
+      ]
+     },
+     {
+      "name": "up",
+      "cells": [
+       1,
+       1,
+       1,
+       3,
+       5
+      ],
+      "on": [
+       2
+      ]
+     }
+    ],
+    "say": "Join 2 and 4. Their leaders are 1 and 3, so the leader 3 points to 1."
+   },
+   {
+    "rows": [
+     {
+      "name": "person",
+      "cells": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "on": [
+       1,
+       3
+      ]
+     },
+     {
+      "name": "up",
+      "cells": [
+       1,
+       1,
+       1,
+       3,
+       5
+      ],
+      "on": [
+       1,
+       2,
+       3
+      ]
+     }
+    ],
+    "say": "Are 2 and 4 together? 2 leads to 1. 4 leads to 3, and 3 to 1. Yes, the same leader."
+   },
+   {
+    "rows": [
+     {
+      "name": "person",
+      "cells": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "done": [
+       0,
+       1,
+       2,
+       3
+      ]
+     },
+     {
+      "name": "up",
+      "cells": [
+       1,
+       1,
+       1,
+       1,
+       5
+      ],
+      "on": [],
+      "done": [
+       3
+      ]
+     }
+    ],
+    "say": "After that climb, 4 points straight to 1. Next time it is one step."
+   }
+  ]
+ },
+ "trap": "Pointing the item itself at the other item: up[a] = b tears a away from its old group. Always join the leaders: up[find(a)] = find(b).",
+ "code": "struct Groups {\n    vector<int> up, count;                       // count is right only for a leader\n    int groups;\n\n    Groups(int n) : up(n), count(n, 1), groups(n) {\n        iota(up.begin(), up.end(), 0);           // everyone is their own leader\n    }\n    int find(int v) {\n        while (up[v] != v) {\n            up[v] = up[up[v]];                   // skip one level: shorter next time\n            v = up[v];\n        }\n        return v;\n    }\n    bool join(int a, int b) {\n        a = find(a);\n        b = find(b);\n        if (a == b) return false;                // already in the same group\n        if (count[a] < count[b]) swap(a, b);\n        up[b] = a;                               // the smaller group goes under\n        count[a] += count[b];\n        groups--;\n        return true;\n    }\n};",
+ "proof": "mt19937 r(1);\nfor (int t = 0; t < 500; t++) {\n    int n = 1 + r() % 10;\n    Groups g(n);\n    vector<int> label(n);\n    iota(label.begin(), label.end(), 0);\n    for (int step = 0; step < 15; step++) {\n        int a = r() % n, b = r() % n, from = label[b], to = label[a];\n        assert(g.join(a, b) == (from != to));\n        for (int& x : label) if (x == from) x = to;\n        for (int i = 0; i < n; i++) {\n            for (int j = 0; j < n; j++) assert((g.find(i) == g.find(j)) == (label[i] == label[j]));\n            assert(g.count[g.find(i)] == count(label.begin(), label.end(), label[i]));\n        }\n        assert(g.groups == set<int>(label.begin(), label.end()).size());\n    }\n}",
+ "practice": [
+  {
+   "at": "Codeforces",
+   "id": "1167C",
+   "name": "News Distribution"
+  },
+  {
+   "at": "CSES",
+   "id": "1676",
+   "name": "Road Construction"
+  },
+  {
+   "at": "Codeforces",
+   "id": "25D",
+   "name": "Roads not only in Berland"
+  }
+ ],
+ "ask": {
+  "q": "200,000 cables are added one at a time between computers. After each cable, print how many separate networks there are.",
+  "options": [
+   "Walk through the whole network again after each cable",
+   "Print the number of computers minus the number of cables so far",
+   "Keep a leader for each network; a cable between two different leaders makes one network less"
+  ],
+  "a": 2,
+  "why": "Each cable needs two short climbs. Computers minus cables is tempting, but a cable between two computers of the same network changes nothing."
+ }
+}

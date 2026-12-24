@@ -1,0 +1,209 @@
+{
+ "slug": "trie",
+ "say": "Store many words in a tree of letters, so that words with the same start share the same path.",
+ "how": "Each step down the tree adds one letter. To add or find a word, start at the top and follow its letters, and make the nodes that are missing. The number of words does not matter: a word of 10 letters takes 10 steps among a million words. Numbers work too, as words of bits. To find the number with the biggest XOR with x, go from the highest bit down, and take the opposite bit of x when it is there.",
+ "clues": [
+  "There are many words, and the questions are about how they start.",
+  "Cut a long string into words from a given list.",
+  "Find the number in a list that gives the biggest XOR with x."
+ ],
+ "cost": "O(length) per word or question",
+ "picture": {
+  "kind": "graph",
+  "nodes": {
+   "*": [
+    52,
+    9
+   ],
+   "c": [
+    32,
+    21
+   ],
+   "d": [
+    74,
+    21
+   ],
+   "ca": [
+    24,
+    37
+   ],
+   "do": [
+    82,
+    37
+   ],
+   "cat": [
+    12,
+    52
+   ],
+   "car": [
+    40,
+    52
+   ]
+  },
+  "edges": [
+   [
+    "*",
+    "c"
+   ],
+   [
+    "*",
+    "d"
+   ],
+   [
+    "c",
+    "ca"
+   ],
+   [
+    "d",
+    "do"
+   ],
+   [
+    "ca",
+    "cat"
+   ],
+   [
+    "ca",
+    "car"
+   ]
+  ],
+  "frames": [
+   {
+    "say": "Each node is the start of a word. We add car, cat and do. How many words start with ca?"
+   },
+   {
+    "label": {
+     "c": "1",
+     "ca": "1",
+     "car": "1"
+    },
+    "on": [
+     "c",
+     "ca",
+     "car"
+    ],
+    "walk": [
+     [
+      "*",
+      "c"
+     ],
+     [
+      "c",
+      "ca"
+     ],
+     [
+      "ca",
+      "car"
+     ]
+    ],
+    "say": "Add car: go through c, ca and car, and add 1 to the count of each."
+   },
+   {
+    "label": {
+     "c": "2",
+     "ca": "2",
+     "car": "1",
+     "cat": "1"
+    },
+    "on": [
+     "c",
+     "ca",
+     "cat"
+    ],
+    "walk": [
+     [
+      "*",
+      "c"
+     ],
+     [
+      "c",
+      "ca"
+     ],
+     [
+      "ca",
+      "cat"
+     ]
+    ],
+    "say": "Add cat: it shares c and ca with car, so their counts become 2."
+   },
+   {
+    "label": {
+     "c": "2",
+     "ca": "2",
+     "car": "1",
+     "cat": "1",
+     "d": "1",
+     "do": "1"
+    },
+    "on": [
+     "d",
+     "do"
+    ],
+    "walk": [
+     [
+      "*",
+      "d"
+     ],
+     [
+      "d",
+      "do"
+     ]
+    ],
+    "say": "Add do: it shares nothing, so it goes down its own path."
+   },
+   {
+    "label": {
+     "c": "2",
+     "ca": "2",
+     "car": "1",
+     "cat": "1",
+     "d": "1",
+     "do": "1"
+    },
+    "done": [
+     "ca"
+    ],
+    "walk": [
+     [
+      "*",
+      "c"
+     ],
+     [
+      "c",
+      "ca"
+     ]
+    ],
+    "say": "Now ask for ca: go to c, then to ca. The count is 2, so two words start with ca."
+   }
+  ]
+ },
+ "trap": "Memory. There can be one node per letter of the whole input, each with 26 links. A million letters need about 104 MB with int links. Use the total length for the size, not the number of words.",
+ "code": "struct Trie {                               // use one for words, or one for numbers\n    vector<array<int, 26>> next = vector<array<int, 26>>(1);    // 0 = no such node\n    vector<int> count = {0};                // how many words go through each node\n    int child(int v, int c) {               // makes the node if it is missing\n        if (!next[v][c]) {\n            next[v][c] = next.size();\n            next.push_back({}), count.push_back(0);\n        }\n        return next[v][c];\n    }\n    void add(const string& word) {\n        int v = 0;\n        for (char c : word) count[v = child(v, c - 'a')]++;\n    }\n    int startingWith(const string& start) { // start is not empty\n        int v = 0;\n        for (char c : start) if (!(v = next[v][c - 'a'])) return 0;\n        return count[v];\n    }\n    void addNumber(int x, int times) {      // 0 <= x < 2^30, times = -1 removes it\n        int v = 0;\n        for (int b = 29; b >= 0; b--) count[v = child(v, x >> b & 1)] += times;\n    }\n    int biggestXor(int x) {                 // at least one number must be there\n        int v = 0, result = 0;\n        for (int b = 29; b >= 0; b--) {\n            int bit = !(x >> b & 1);        // we would like the opposite bit\n            if (count[next[v][bit]]) result |= 1 << b;\n            else bit = !bit;\n            v = next[v][bit];\n        }\n        return result;\n    }\n};",
+ "proof": "mt19937 r(1);\nfor (int t = 0; t < 300; t++) {\n    Trie a;\n    vector<string> words;\n    for (int i = r() % 12; i >= 0; i--) {\n        string s(r() % 5 + 1, 'a');\n        for (char& c : s) c += r() % 3;\n        words.push_back(s);\n        a.add(s);\n    }\n    for (int q = 0; q < 20; q++) {\n        string s(r() % 4 + 1, 'a');\n        for (char& c : s) c += r() % 3;\n        int want = 0;\n        for (auto& w : words) want += w.substr(0, s.size()) == s;\n        assert(a.startingWith(s) == want);\n    }\n    Trie b;\n    vector<int> nums;\n    int top = t % 2 ? 1 << 30 : 32;\n    for (int i = r() % 10; i >= 0; i--) nums.push_back(r() % top), b.addNumber(nums.back(), 1);\n    for (int q = 0; q < 20; q++) {\n        if (nums.size() > 1 && r() % 3 == 0) b.addNumber(nums.back(), -1), nums.pop_back();\n        int x = r() % top, want = 0;\n        for (int v : nums) want = max(want, x ^ v);\n        assert(b.biggestXor(x) == want);\n    }\n}",
+ "practice": [
+  {
+   "at": "CSES",
+   "id": "1731",
+   "name": "Word Combinations"
+  },
+  {
+   "at": "Codeforces",
+   "id": "706D",
+   "name": "Vasiliy's Multiset"
+  },
+  {
+   "at": "CSES",
+   "id": "1655",
+   "name": "Maximum Xor Subarray"
+  }
+ ],
+ "ask": {
+  "q": "A phone holds 100,000 names. After each letter that you type, it shows how many names begin with what you typed so far. What do you store?",
+  "options": [
+   "A tree where each step is a letter and each node has a count",
+   "A hash set with all the names",
+   "A plain list of names, and you check all of them after each letter"
+  ],
+  "a": 0,
+  "why": "Each new letter is one step down, and the count is already there. A hash set finds whole names only: it cannot say how many names begin with “Al”."
+ }
+}

@@ -1,0 +1,197 @@
+{
+ "slug": "small-to-large",
+ "say": "Join many sets into one quickly, by always moving the smaller set into the bigger one.",
+ "how": "When two sets must become one, keep the bigger set and insert the items of the smaller one into it. An item moves only when its set is the smaller one, so it lands in a set at least twice as big. With 100,000 items that can happen at most 16 times to one item, because 2¹⁷ is more than 100,000. So all the joins together cost little, in any order. On a tree, each node joins the sets of its children this way.",
+ "clues": [
+  "For every node of a tree, a question about all the values in its subtree.",
+  "Groups are joined again and again, and each group keeps a set or a map of its items.",
+  "n is about 200,000, and copying whole sets at every join is too slow."
+ ],
+ "cost": "O(n log² n) with std::set",
+ "picture": {
+  "kind": "row",
+  "frames": [
+   {
+    "rows": [
+     {
+      "name": "A",
+      "cells": [
+       1,
+       4,
+       6,
+       8
+      ]
+     },
+     {
+      "name": "B",
+      "cells": [
+       2,
+       5
+      ]
+     },
+     {
+      "name": "C",
+      "cells": [
+       7
+      ]
+     }
+    ],
+    "say": "Join these three sets into one, and move as few items as you can."
+   },
+   {
+    "rows": [
+     {
+      "name": "A",
+      "cells": [
+       1,
+       4,
+       6,
+       8
+      ]
+     },
+     {
+      "name": "B",
+      "cells": [
+       2,
+       5
+      ]
+     },
+     {
+      "name": "C",
+      "cells": [
+       7
+      ],
+      "on": [
+       0
+      ]
+     }
+    ],
+    "say": "First join B and C. C is smaller, so its one item will move."
+   },
+   {
+    "rows": [
+     {
+      "name": "A",
+      "cells": [
+       1,
+       4,
+       6,
+       8
+      ]
+     },
+     {
+      "name": "B",
+      "cells": [
+       2,
+       5,
+       7
+      ],
+      "on": [
+       2
+      ]
+     }
+    ],
+    "say": "7 is in B now. That was 1 move."
+   },
+   {
+    "rows": [
+     {
+      "name": "A",
+      "cells": [
+       1,
+       4,
+       6,
+       8
+      ]
+     },
+     {
+      "name": "B",
+      "cells": [
+       2,
+       5,
+       7
+      ],
+      "on": [
+       0,
+       1,
+       2
+      ]
+     }
+    ],
+    "say": "Next join A and B. A has 4 items and B has 3, so the items of B will move."
+   },
+   {
+    "rows": [
+     {
+      "name": "A",
+      "cells": [
+       1,
+       4,
+       6,
+       8,
+       2,
+       5,
+       7
+      ],
+      "on": [
+       4,
+       5,
+       6
+      ]
+     }
+    ],
+    "say": "That was 3 moves, so 4 in total. Moving A into B would have made it 5."
+   },
+   {
+    "rows": [
+     {
+      "name": "A",
+      "cells": [
+       1,
+       4,
+       6,
+       8,
+       2,
+       5,
+       7
+      ],
+      "done": [
+       6
+      ]
+     }
+    ],
+    "say": "7 moved most, 2 times. Its set grew from 1 to 3 to 7: at least double at each move."
+   }
+  ]
+ },
+ "trap": "Copying a set by accident. Writing auto s = have[c] copies everything, and the method is slow again. Use a reference, and swap the two sets, which takes O(1). Read the answer of a node before its parent takes the set.",
+ "code": "// children[v] = the children of v, colour[v] = its colour\n// answer[v] = how many different colours are in the subtree of v\nstruct SubtreeColours {\n    vector<vector<int>> children;\n    vector<int> colour, answer;\n    vector<set<int>> have;                      // the colours below each node\n\n    SubtreeColours(vector<vector<int>> c, vector<int> col)\n        : children(c), colour(col), answer(c.size()), have(c.size()) {}\n\n    void visit(int v) {\n        have[v].insert(colour[v]);\n        for (int c : children[v]) {\n            visit(c);\n            if (have[c].size() > have[v].size()) swap(have[c], have[v]);\n            for (int x : have[c]) have[v].insert(x);    // have[c] is the smaller one now\n            have[c].clear();\n        }\n        answer[v] = have[v].size();             // read it now, the parent takes the set\n    }\n};",
+ "proof": "mt19937 r(1);\nfor (int t = 0; t < 500; t++) {\n    int n = r() % 12 + 1;\n    vector<vector<int>> children(n);\n    vector<int> parent(n, -1), colour(n);\n    for (int v = 0; v < n; v++) {\n        colour[v] = r() % 6;\n        if (v) { parent[v] = r() % v; children[parent[v]].push_back(v); }\n    }\n    vector<set<int>> slow(n);\n    for (int v = 0; v < n; v++)\n        for (int up = v; up != -1; up = parent[up]) slow[up].insert(colour[v]);\n    SubtreeColours s(children, colour);\n    s.visit(0);\n    for (int v = 0; v < n; v++) assert(s.answer[v] == (int)slow[v].size());\n}",
+ "practice": [
+  {
+   "at": "CSES",
+   "id": "1139",
+   "name": "Distinct Colors"
+  },
+  {
+   "at": "Codeforces",
+   "id": "600E",
+   "name": "Lomsat gelral"
+  },
+  {
+   "at": "Codeforces",
+   "id": "1709E",
+   "name": "XOR Tree"
+  }
+ ],
+ "ask": {
+  "q": "A chat app joins two groups into one, again and again, until all 100,000 people are in one group. At each join, everyone who moves gets a new group name written. Which rule keeps the total writing small?",
+  "options": [
+   "Move the group that was made last",
+   "Move the group with fewer people",
+   "Move the group with more people"
+  ],
+  "a": 1,
+  "why": "A person who moves lands in a group at least twice as big, so nobody moves more than 16 times. The group made last can be the big one at every join, and then there are about 5 billion writes."
+ }
+}

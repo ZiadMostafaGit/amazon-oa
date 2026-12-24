@@ -1,0 +1,214 @@
+{
+ "slug": "bipartite",
+ "say": "Split the nodes into two teams so that every edge joins different teams, or show that it is impossible.",
+ "how": "Put the first node in team 0. Its neighbours must be in team 1, their neighbours in team 0, and so on. After the first node there is no choice left, so one BFS is enough. If an edge joins two nodes of the same team, there is a loop with an odd number of edges, and no split exists. A graph with 200,000 edges needs about 400,000 steps, not 2ⁿ tries.",
+ "clues": [
+  "Split people into two groups so that no two enemies are together.",
+  "Each edge must join two different kinds, like black and white.",
+  "Something is possible only if the graph has no loop of odd length."
+ ],
+ "cost": "O(n + m)",
+ "picture": {
+  "kind": "graph",
+  "nodes": {
+   "A": [
+    12,
+    32
+   ],
+   "B": [
+    36,
+    14
+   ],
+   "C": [
+    36,
+    50
+   ],
+   "D": [
+    62,
+    38
+   ],
+   "E": [
+    88,
+    18
+   ]
+  },
+  "edges": [
+   [
+    "A",
+    "B"
+   ],
+   [
+    "A",
+    "C"
+   ],
+   [
+    "B",
+    "D"
+   ],
+   [
+    "C",
+    "D"
+   ],
+   [
+    "D",
+    "E"
+   ],
+   [
+    "B",
+    "E"
+   ]
+  ],
+  "frames": [
+   {
+    "say": "A line joins two people who do not get along. Can we make two teams with no line inside a team?"
+   },
+   {
+    "label": {
+     "A": "0"
+    },
+    "on": [
+     "A"
+    ],
+    "say": "Put A in team 0. We could also start with team 1, it changes nothing."
+   },
+   {
+    "label": {
+     "A": "0",
+     "B": "1",
+     "C": "1"
+    },
+    "on": [
+     "B",
+     "C"
+    ],
+    "done": [
+     "A"
+    ],
+    "walk": [
+     [
+      "A",
+      "B"
+     ],
+     [
+      "A",
+      "C"
+     ]
+    ],
+    "say": "B and C are joined to A, so both must be in team 1."
+   },
+   {
+    "label": {
+     "A": "0",
+     "B": "1",
+     "C": "1",
+     "D": "0",
+     "E": "0"
+    },
+    "on": [
+     "D",
+     "E"
+    ],
+    "done": [
+     "A",
+     "B",
+     "C"
+    ],
+    "walk": [
+     [
+      "B",
+      "D"
+     ],
+     [
+      "B",
+      "E"
+     ]
+    ],
+    "say": "D and E are joined to B, so both must be in team 0."
+   },
+   {
+    "label": {
+     "A": "0",
+     "B": "1",
+     "C": "1",
+     "D": "0",
+     "E": "0"
+    },
+    "on": [
+     "D",
+     "E"
+    ],
+    "done": [
+     "A",
+     "B",
+     "C"
+    ],
+    "walk": [
+     [
+      "D",
+      "E"
+     ]
+    ],
+    "say": "But D and E are joined to each other, and both are in team 0."
+   },
+   {
+    "label": {
+     "A": "0",
+     "B": "1",
+     "C": "1",
+     "D": "0",
+     "E": "0"
+    },
+    "off": [
+     "B",
+     "D",
+     "E"
+    ],
+    "walk": [
+     [
+      "B",
+      "D"
+     ],
+     [
+      "D",
+      "E"
+     ],
+     [
+      "B",
+      "E"
+     ]
+    ],
+    "say": "B, D, E is a loop of 3 edges, an odd number. So two teams are impossible."
+   }
+  ]
+ },
+ "trap": "The graph can have several separate parts. Start a BFS from each node that has no team yet, not only from node 1, or you miss a bad loop in another part.",
+ "code": "// team of each node (0 or 1), or an empty list if two teams are impossible\nvector<int> twoTeams(const vector<vector<int>>& adj) {\n    int n = adj.size();\n    vector<int> team(n, -1);\n    for (int start = 0; start < n; start++) {\n        if (team[start] != -1) continue;\n        team[start] = 0;                            // a new separate part\n        queue<int> q;\n        q.push(start);\n        while (!q.empty()) {\n            int v = q.front();\n            q.pop();\n            for (int u : adj[v]) {\n                if (team[u] == -1) {\n                    team[u] = 1 - team[v];\n                    q.push(u);\n                } else if (team[u] == team[v]) {\n                    return {};                      // a loop of odd length\n                }\n            }\n        }\n    }\n    return team;\n}",
+ "proof": "mt19937 r(1);\nint yes = 0, no = 0;\nfor (int t = 0; t < 600; t++) {\n    int n = r() % 8 + 1, m = r() % 10;\n    vector<vector<int>> adj(n);\n    vector<pair<int, int>> e;\n    for (int i = 0; i < m; i++) {\n        int a = r() % n, b = r() % n;\n        if (a == b) continue;\n        e.push_back({a, b});\n        adj[a].push_back(b);\n        adj[b].push_back(a);\n    }\n    bool possible = false;\n    for (int s = 0; s < 1 << n; s++) {\n        bool ok = true;\n        for (auto [a, b] : e) if ((s >> a & 1) == (s >> b & 1)) ok = false;\n        if (ok) possible = true;\n    }\n    vector<int> got = twoTeams(adj);\n    assert(got.empty() == !possible);\n    if (possible) {\n        yes++;\n        for (int x : got) assert(x == 0 || x == 1);\n        for (auto [a, b] : e) assert(got[a] != got[b]);\n    } else no++;\n}\nassert(yes > 50 && no > 50);",
+ "practice": [
+  {
+   "at": "CSES",
+   "id": "1668",
+   "name": "Building Teams"
+  },
+  {
+   "at": "Codeforces",
+   "id": "862B",
+   "name": "Mahmoud and Ehab and the bipartiteness"
+  },
+  {
+   "at": "Codeforces",
+   "id": "1093D",
+   "name": "Beautiful Graph"
+  }
+ ],
+ "ask": {
+  "q": "1,000 guests sleep in two houses. You have a list of 5,000 pairs who must not be in the same house. Is there a way to place everyone? What do you do?",
+  "options": [
+   "Put each guest in the house where they have fewer enemies so far",
+   "Place one guest, all their enemies in the other house, and go on until a conflict or the end",
+   "Try each way to choose a house for each guest"
+  ],
+  "a": 1,
+  "why": "After one guest, each next place is forced, so a conflict proves that there is no way. “Fewer enemies so far” can place someone too early, and then fail although a way exists."
+ }
+}

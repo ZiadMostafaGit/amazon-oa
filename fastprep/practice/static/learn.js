@@ -148,10 +148,11 @@ const inList = (l, i) => l.includes(i), inPairs = (l, [a, b]) => l.some(([x, y])
 const put = (e, v) => { const s = String(v); if (e.textContent !== s) { const old = e.textContent; e.textContent = s; if (old !== '' && Motion.on) e.animate([{ transform: 'scale(1.25)' }, { transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' }); } };
 function many(box, n, make) { while (box.children.length > n) box.lastChild.remove(); while (box.children.length < n) box.append(make(box.children.length)); return [...box.children]; }
 
-function row(box) {
+function row(box, p) {
+  const most = Math.max(...p.frames.flatMap(f => f.rows.map(r => r.cells.length)));      // cells of one picture are all one size
   return (f) => many(box, f.rows.length, () => { const w = el('div', 'pr'); w.append(el('span', 'pn'), el('div', 'pw')); const c = w.lastChild; c.append(el('i', 'win'), el('div', 'cs'), el('div', 'ps')); return w; }).forEach((w, k) => {
     const r = f.rows[k], n = r.cells.length; w.firstChild.textContent = r.name || ''; w.firstChild.hidden = !f.rows.some(x => x.name);
-    const [win, cs, ps] = w.lastChild.children; w.lastChild.style.setProperty('--n', n);
+    const [win, cs, ps] = w.lastChild.children; w.lastChild.style.setProperty('--n', n); w.lastChild.style.setProperty('--m', most);
     many(cs, n, () => el('span', 'c')).forEach((c, i) => { put(c, r.cells[i] === null ? '' : r.cells[i]); marks(c, r, i, inList); });
     win.classList.toggle('show', !!r.win); if (r.win) { win.style.left = r.win[0] / n * 100 + '%'; win.style.width = (r.win[1] - r.win[0] + 1) / n * 100 + '%'; }
     const names = Object.entries(r.ptr || {}), used = {}; [...ps.children].forEach(p => { if (!names.some(([a]) => a === p.dataset.p)) p.remove(); });
@@ -160,8 +161,9 @@ function row(box) {
   });
 }
 function grid(box) {
-  const g = el('div', 'pg'); box.append(g);
-  return (f) => { const w = f.cells[0].length; g.style.setProperty('--n', w); many(g, w * f.cells.length, () => el('span', 'c')).forEach((c, i) => { const p = [Math.floor(i / w), i % w], v = f.cells[p[0]][p[1]]; put(c, v === null ? '' : v); marks(c, f, p, inPairs); }); };
+  const g = el('div', 'pg'); box.append(g);                // an empty corner means the first row and column name the others
+
+  return (f) => { const w = f.cells[0].length; g.style.setProperty('--n', w); many(g, w * f.cells.length, () => el('span', 'c')).forEach((c, i) => { const p = [Math.floor(i / w), i % w], v = f.cells[p[0]][p[1]]; put(c, v === null ? '' : v); marks(c, f, p, inPairs); c.classList.toggle('h', f.cells[0][0] === '' && (!p[0] || !p[1])); }); };
 }
 function bars(box, p) {
   const g = el('div', 'pb'), top = Math.max(1, ...p.frames.flatMap(f => f.bars)); box.append(g);
@@ -171,12 +173,22 @@ function graph(box, p) {
   const s = (n, a, txt) => { const e = document.createElementNS(NS, n); Object.entries(a || {}).forEach(([k, v]) => e.setAttribute(k, v)); if (txt !== undefined) e.textContent = txt; return e; };
   const xs = Object.values(p.nodes).map(n => n[0]), ys = Object.values(p.nodes).map(n => n[1]), x0 = Math.min(...xs) - 8, y0 = Math.min(...ys) - 11;
   const svg = s('svg', { viewBox: [x0, y0, Math.max(...xs) - x0 + 8, Math.max(...ys) - y0 + 7].join(' '), class: 'pgraph', 'aria-hidden': 'true' }), R = 4.6; box.append(svg);
-  const E = p.edges.map(([a, b, w]) => {
+  const top = [], E = p.edges.map(([a, b, w]) => {
     const [ax, ay] = p.nodes[a], [bx, by] = p.nodes[b], d = Math.hypot(bx - ax, by - ay) || 1, ux = (bx - ax) / d, uy = (by - ay) / d, both = p.directed && p.edges.some(e => e[0] === b && e[1] === a), o = both ? 1.5 : 0, q = p.directed ? R + 1.9 : R;
     const g = s('g', { class: 'e' }), X = bx - ux * q - uy * o, Y = by - uy * q + ux * o; g.append(s('line', { x1: ax + ux * R - uy * o, y1: ay + uy * R + ux * o, x2: X, y2: Y }));
     if (p.directed) g.append(s('path', { d: 'M' + (X + ux * 1.9) + ' ' + (Y + uy * 1.9) + 'L' + (X - ux - uy * 1.5) + ' ' + (Y - uy + ux * 1.5) + 'L' + (X - ux + uy * 1.5) + ' ' + (Y - uy - ux * 1.5) + 'Z' }));
-    if (w !== undefined) g.append(s('text', { x: (ax + bx) / 2 - uy * (o + 2.6) * (ux < 0 ? -1 : 1), y: (ay + by) / 2 + ux * (o + 2.6) * (ux < 0 ? -1 : 1) - (Math.abs(ux) > .3 ? 5.2 * Math.abs(ux) : 0), class: 'w' }, w)); svg.append(g); return [g, a, b]; });
-  const N = Object.entries(p.nodes).map(([k, [x, y]]) => { const g = s('g', { class: 'v' }), l = s('text', { x, y: y - R - 2.7, class: 'l' }); g.append(s('circle', { cx: x, cy: y, r: R }), s('text', { x, y }, k), l); svg.append(g); return [k, g, l]; });
+    if (w !== undefined) { const up = Math.abs(ux) < .2 ? (uy > 0 ? 1 : -1) : ux < 0 ? 1 : -1, far = 3.4 + 1.1 * (String(w).length - 1) * Math.abs(uy) + o;      // beside its line, on the upper side
+      top.push(s('text', { x: (ax + bx) / 2 - uy * up * far, y: (ay + by) / 2 + ux * up * far, class: 'w' }, w)); }
+    svg.append(g); return [g, a, b]; });
+  /* a node's value stands above it, or on the first side no edge comes in from */
+  const wide = (k) => Math.max(1, ...p.frames.map(f => String((f.label || {})[k] ?? '').length));
+  const beside = (k, x, y) => {
+    const ways = p.edges.filter(e => e[0] === k || e[1] === k).map(e => { const [u, v] = p.nodes[e[0] === k ? e[1] : e[0]], d = Math.hypot(u - x, v - y) || 1; return [(u - x) / d, (v - y) / d]; });
+    const side = [[0, -1], [0, 1], [-1, 0], [1, 0]].find(([a, b]) => ways.every(([u, v]) => u * a + v * b < .85)) || [0, -1];
+    return { x: x + side[0] * (R + 1.4 + wide(k) * 1.15), y: y + side[1] * (R + 2.7) };
+  };
+  const N = Object.entries(p.nodes).map(([k, [x, y]]) => { const g = s('g', { class: 'v' }), l = s('text', { ...beside(k, x, y), class: 'l' }); g.append(s('circle', { cx: x, cy: y, r: R }), s('text', { x, y }, k), l); svg.append(g); return [k, g, l]; });
+  svg.append(...top);
   return (f) => {
     const has = (l, a, b) => (l || []).some(([x, y]) => (x === a && y === b) || (!p.directed && x === b && y === a));
     E.forEach(([g, a, b]) => { g.classList.toggle('walk', has(f.walk, a, b)); g.classList.toggle('cut', has(f.cut, a, b)); });

@@ -1,0 +1,204 @@
+{
+ "slug": "segment-tree",
+ "say": "Ask for the minimum, maximum or sum of any range while the items keep changing.",
+ "how": "Build a tree over the array. Each leaf holds one item, and each node above holds the answer for its two children together. A range is made of a few whole nodes, and you combine their values. After a change, you fix only the nodes from that leaf up to the top. With 200,000 items, a change fixes about 18 nodes, and a question uses at most about 36.",
+ "clues": [
+  "Questions ask for the minimum or maximum of a range, and items change between them.",
+  "The answer for a range can be made from the answers of its two halves.",
+  "Find the first item that is at least x, while the items keep changing."
+ ],
+ "cost": "O(n) to build, O(log n) per change or question",
+ "picture": {
+  "kind": "graph",
+  "nodes": {
+   "0": [
+    16,
+    52
+   ],
+   "1": [
+    40,
+    52
+   ],
+   "2": [
+    60,
+    52
+   ],
+   "3": [
+    84,
+    52
+   ],
+   "0-3": [
+    50,
+    12
+   ],
+   "0-1": [
+    28,
+    32
+   ],
+   "2-3": [
+    72,
+    32
+   ]
+  },
+  "edges": [
+   [
+    "0-3",
+    "0-1"
+   ],
+   [
+    "0-3",
+    "2-3"
+   ],
+   [
+    "0-1",
+    "0"
+   ],
+   [
+    "0-1",
+    "1"
+   ],
+   [
+    "2-3",
+    "2"
+   ],
+   [
+    "2-3",
+    "3"
+   ]
+  ],
+  "frames": [
+   {
+    "label": {
+     "0": "5",
+     "1": "2",
+     "2": "6",
+     "3": "3",
+     "0-3": "2",
+     "0-1": "2",
+     "2-3": "3"
+    },
+    "say": "The items are 5, 2, 6, 3. A node is a range of positions, and the small number is its minimum."
+   },
+   {
+    "label": {
+     "0": "5",
+     "1": "2",
+     "2": "6",
+     "3": "3",
+     "0-3": "2",
+     "0-1": "2",
+     "2-3": "3"
+    },
+    "on": [
+     "1",
+     "2",
+     "3"
+    ],
+    "say": "Question: what is the minimum of positions 1 to 3?"
+   },
+   {
+    "label": {
+     "0": "5",
+     "1": "2",
+     "2": "6",
+     "3": "3",
+     "0-3": "2",
+     "0-1": "2",
+     "2-3": "3"
+    },
+    "done": [
+     "1",
+     "2-3"
+    ],
+    "say": "Node 2-3 covers two of them, and node 1 covers the other. min(2, 3) = 2."
+   },
+   {
+    "label": {
+     "0": "5",
+     "1": "8",
+     "2": "6",
+     "3": "3",
+     "0-3": "2",
+     "0-1": "2",
+     "2-3": "3"
+    },
+    "on": [
+     "1"
+    ],
+    "say": "Now the item at position 1 changes from 2 to 8. The nodes above it are not right yet."
+   },
+   {
+    "label": {
+     "0": "5",
+     "1": "8",
+     "2": "6",
+     "3": "3",
+     "0-3": "3",
+     "0-1": "5",
+     "2-3": "3"
+    },
+    "on": [
+     "0-1",
+     "0-3"
+    ],
+    "walk": [
+     [
+      "0-1",
+      "1"
+     ],
+     [
+      "0-3",
+      "0-1"
+     ]
+    ],
+    "say": "Go up and fix them: node 0-1 is min(5, 8) = 5, and the top is min(5, 3) = 3."
+   },
+   {
+    "label": {
+     "0": "5",
+     "1": "8",
+     "2": "6",
+     "3": "3",
+     "0-3": "3",
+     "0-1": "5",
+     "2-3": "3"
+    },
+    "done": [
+     "1",
+     "2-3"
+    ],
+    "say": "Ask for positions 1 to 3 again: min(8, 3) = 3. The same two nodes are enough."
+   }
+  ]
+ },
+ "trap": "Start with the right empty value: a very big number for a minimum, a very small one for a maximum, 0 for a sum. If you start a minimum with 0, the answer is never more than 0.",
+ "code": "struct SegmentTree {\n    int n;\n    vector<int> t;                          // leaves are t[n] to t[2n - 1]\n    SegmentTree(const vector<int>& a) : n(a.size()), t(2 * n) {\n        for (int i = 0; i < n; i++) t[n + i] = a[i];\n        for (int v = n - 1; v > 0; v--) t[v] = min(t[2 * v], t[2 * v + 1]);\n    }\n    void change(int i, int value) {\n        int v = n + i;\n        t[v] = value;\n        for (v /= 2; v > 0; v /= 2) t[v] = min(t[2 * v], t[2 * v + 1]);\n    }\n    int smallest(int l, int r) {            // positions l to r, both included\n        int best = INT_MAX;\n        for (l += n, r += n + 1; l < r; l /= 2, r /= 2) {\n            if (l & 1) best = min(best, t[l++]);    // l is a right child: use it, move on\n            if (r & 1) best = min(best, t[--r]);\n        }\n        return best;\n    }\n};",
+ "proof": "mt19937 r(1);\nfor (int t = 0; t < 300; t++) {\n    int n = r() % 20 + 1;\n    vector<int> a(n);\n    for (int& v : a) v = (int)(r() % 101) - 50;\n    SegmentTree s(a);\n    for (int q = 0; q < 40; q++) {\n        int i = r() % n, v = (int)(r() % 101) - 50;\n        a[i] = v;\n        s.change(i, v);\n        int x = r() % n, y = r() % n;\n        if (x > y) swap(x, y);\n        assert(s.smallest(x, y) == *min_element(a.begin() + x, a.begin() + y + 1));\n    }\n}",
+ "practice": [
+  {
+   "at": "CSES",
+   "id": "1649",
+   "name": "Dynamic Range Minimum Queries"
+  },
+  {
+   "at": "Codeforces",
+   "id": "339D",
+   "name": "Xenia and Bit Operations"
+  },
+  {
+   "at": "CSES",
+   "id": "1143",
+   "name": "Hotel Queries"
+  }
+ ],
+ "ask": {
+  "q": "100,000 players stand in a line. Their scores change one at a time. Between the changes, you must say the highest score among players l to r. What do you use?",
+  "options": [
+   "Prefix maximums, like prefix sums but with max",
+   "Sort the players by score after each change",
+   "A tree where each node keeps the maximum of its two halves"
+  ],
+  "a": 2,
+  "why": "A change or a question touches at most about 34 nodes. Prefix maximums fail because you cannot subtract the part before l, as you can with sums."
+ }
+}

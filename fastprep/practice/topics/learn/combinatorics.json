@@ -1,0 +1,288 @@
+{
+ "slug": "combinatorics",
+ "say": "Count the ways to choose or to arrange things, without listing them.",
+ "how": "n things can stand in n! orders. When you choose k of them and the order does not matter, divide the extra orders away: C(n, k) = n! / (k! · (n − k)!). Compute all factorials and their inverses modulo p once. Then each question costs two multiplications, even for n = 10⁶, where the full number can have 300,000 digits.",
+ "clues": [
+  "“In how many ways”, with the answer modulo a prime.",
+  "You choose k things out of n, and their order does not matter.",
+  "A path in a grid that goes only right and down."
+ ],
+ "cost": "O(n) to prepare, O(1) per question",
+ "picture": {
+  "kind": "row",
+  "frames": [
+   {
+    "rows": [
+     {
+      "name": "people",
+      "cells": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ]
+     },
+     {
+      "name": "picks",
+      "cells": [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     }
+    ],
+    "say": "In how many ways can you choose 2 of these 4 people?"
+   },
+   {
+    "rows": [
+     {
+      "name": "people",
+      "cells": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "on": [
+       0
+      ]
+     },
+     {
+      "name": "picks",
+      "cells": [
+       "AB",
+       "AC",
+       "AD",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      "on": [
+       0,
+       1,
+       2
+      ]
+     }
+    ],
+    "say": "If A is first, there are 3 ways to choose the second."
+   },
+   {
+    "rows": [
+     {
+      "name": "people",
+      "cells": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "on": [
+       1,
+       2,
+       3
+      ]
+     },
+     {
+      "name": "picks",
+      "cells": [
+       "AB",
+       "AC",
+       "AD",
+       "BA",
+       "BC",
+       "BD",
+       "CA",
+       "CB",
+       "CD",
+       "DA",
+       "DB",
+       "DC"
+      ],
+      "on": [
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11
+      ]
+     }
+    ],
+    "say": "The same is true for B, C and D. That is 4 · 3 = 12 picks."
+   },
+   {
+    "rows": [
+     {
+      "name": "people",
+      "cells": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "on": [
+       0,
+       1
+      ]
+     },
+     {
+      "name": "picks",
+      "cells": [
+       "AB",
+       "AC",
+       "AD",
+       "BA",
+       "BC",
+       "BD",
+       "CA",
+       "CB",
+       "CD",
+       "DA",
+       "DB",
+       "DC"
+      ],
+      "on": [
+       0,
+       3
+      ]
+     }
+    ],
+    "say": "But AB and BA are the same two people."
+   },
+   {
+    "rows": [
+     {
+      "name": "people",
+      "cells": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ]
+     },
+     {
+      "name": "picks",
+      "cells": [
+       "AB",
+       "AC",
+       "AD",
+       "BA",
+       "BC",
+       "BD",
+       "CA",
+       "CB",
+       "CD",
+       "DA",
+       "DB",
+       "DC"
+      ],
+      "off": [
+       3,
+       6,
+       7,
+       9,
+       10,
+       11
+      ]
+     }
+    ],
+    "say": "Every pair is there 2! = 2 times. Cross out one of each."
+   },
+   {
+    "rows": [
+     {
+      "name": "people",
+      "cells": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ]
+     },
+     {
+      "name": "picks",
+      "cells": [
+       "AB",
+       "AC",
+       "AD",
+       "BA",
+       "BC",
+       "BD",
+       "CA",
+       "CB",
+       "CD",
+       "DA",
+       "DB",
+       "DC"
+      ],
+      "off": [
+       3,
+       6,
+       7,
+       9,
+       10,
+       11
+      ],
+      "done": [
+       0,
+       1,
+       2,
+       4,
+       5,
+       8
+      ]
+     }
+    ],
+    "say": "12 / 2 = 6 ways. The formula says the same: 4! / (2! · 2!) = 24 / 4 = 6."
+   }
+  ]
+ },
+ "trap": "Counting the same choice more than once. Ask: if I swap two of the chosen things, is it a new way? If not, divide by k!. In code, return 0 when k is below 0 or above n.",
+ "code": "const long long MOD = 1'000'000'007;\nvector<long long> fact, inv;                     // fact[i] = i!, inv[i] = 1 / i!\n\nlong long power(long long a, long long b) {\n    long long result = 1;\n    for (; b > 0; b >>= 1, a = a * a % MOD)\n        if (b & 1) result = result * a % MOD;\n    return result;\n}\n\nvoid prepare(int n) {                            // call it once, with the largest n\n    fact.assign(n + 1, 1);\n    inv.assign(n + 1, 1);\n    for (int i = 1; i <= n; i++) fact[i] = fact[i - 1] * i % MOD;\n    inv[n] = power(fact[n], MOD - 2);            // one slow inverse\n    for (int i = n; i > 0; i--) inv[i - 1] = inv[i] * i % MOD;\n}\n\n// the ways to choose k of n things\nlong long choose(int n, int k) {\n    if (k < 0 || k > n) return 0;\n    return fact[n] * inv[k] % MOD * inv[n - k] % MOD;\n}",
+ "proof": "prepare(200);\nvector<vector<long long>> c(201, vector<long long>(202, 0));\nfor (int n = 0; n <= 200; n++) {\n    c[n][0] = 1;\n    for (int k = 1; k <= n; k++) c[n][k] = (c[n - 1][k - 1] + c[n - 1][k]) % MOD;\n    for (int k = -1; k <= 201; k++) assert(choose(n, k) == (k < 0 ? 0 : c[n][k]));\n}\nfor (int n = 0; n <= 12; n++) {\n    vector<int> count(n + 1, 0);\n    for (int mask = 0; mask < 1 << n; mask++) count[__builtin_popcount(mask)]++;\n    for (int k = 0; k <= n; k++) assert(choose(n, k) == count[k]);\n}",
+ "practice": [
+  {
+   "at": "CSES",
+   "id": "1079",
+   "name": "Binomial Coefficients"
+  },
+  {
+   "at": "CSES",
+   "id": "1715",
+   "name": "Creating Strings II"
+  },
+  {
+   "at": "CSES",
+   "id": "1716",
+   "name": "Distributing Apples"
+  }
+ ],
+ "ask": {
+  "q": "A robot goes from the top left corner of a grid to the bottom right. It needs 10 moves right and 10 moves down, in any order. How many different walks are there?",
+  "options": [
+   "As many as there are ways to pick which 10 of the 20 moves go right",
+   "2²⁰, because each of the 20 moves is right or down",
+   "10 · 10 = 100"
+  ],
+  "a": 0,
+  "why": "Once you know which moves go right, the walk is fixed: 184,756 walks. 2²⁰ is tempting, but it also counts walks with 12 moves right, which leave the grid."
+ }
+}

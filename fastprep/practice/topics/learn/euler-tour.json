@@ -1,0 +1,203 @@
+{
+ "slug": "euler-tour",
+ "say": "Turn a tree into an array where each subtree is one range, so range tools work on subtrees.",
+ "how": "Walk the tree with DFS and number the nodes in the order you enter them. DFS finishes a whole subtree before it leaves, so the subtree of v gets numbers in a row: from in[v] to in[v] + size[v] − 1. Put the values of the nodes in an array in this order. Now a question about a subtree is a range sum, and a Fenwick tree answers it in at most about 36 steps for 200,000 nodes.",
+ "clues": [
+  "Questions ask for the sum of a whole subtree, and values change between them.",
+  "Add x to a node and to everything below it.",
+  "Many questions ask if node a is above node b."
+ ],
+ "cost": "O(n) to number, O(log n) per question",
+ "picture": {
+  "kind": "graph",
+  "nodes": {
+   "A": [
+    50,
+    11
+   ],
+   "B": [
+    30,
+    31
+   ],
+   "C": [
+    74,
+    31
+   ],
+   "D": [
+    14,
+    51
+   ],
+   "E": [
+    42,
+    51
+   ],
+   "F": [
+    82,
+    51
+   ]
+  },
+  "edges": [
+   [
+    "A",
+    "B"
+   ],
+   [
+    "A",
+    "C"
+   ],
+   [
+    "B",
+    "D"
+   ],
+   [
+    "B",
+    "E"
+   ],
+   [
+    "C",
+    "F"
+   ]
+  ],
+  "frames": [
+   {
+    "on": [
+     "B"
+    ],
+    "say": "We want the sum of everything in the subtree of B, as one range. Number the nodes with DFS."
+   },
+   {
+    "label": {
+     "A": "1",
+     "B": "2"
+    },
+    "on": [
+     "B"
+    ],
+    "done": [
+     "A"
+    ],
+    "walk": [
+     [
+      "A",
+      "B"
+     ]
+    ],
+    "say": "Enter A, then B. They get the numbers 1 and 2."
+   },
+   {
+    "label": {
+     "A": "1",
+     "B": "2",
+     "D": "3",
+     "E": "4"
+    },
+    "on": [
+     "D",
+     "E"
+    ],
+    "done": [
+     "A",
+     "B"
+    ],
+    "walk": [
+     [
+      "B",
+      "D"
+     ],
+     [
+      "B",
+      "E"
+     ]
+    ],
+    "say": "Enter D and E: 3 and 4. Now everything below B has a number."
+   },
+   {
+    "label": {
+     "A": "1",
+     "B": "2",
+     "D": "3",
+     "E": "4",
+     "C": "5",
+     "F": "6"
+    },
+    "on": [
+     "C",
+     "F"
+    ],
+    "done": [
+     "A",
+     "B",
+     "D",
+     "E"
+    ],
+    "walk": [
+     [
+      "A",
+      "C"
+     ],
+     [
+      "C",
+      "F"
+     ]
+    ],
+    "say": "Only then go to C and F: 5 and 6. The array is now A, B, D, E, C, F."
+   },
+   {
+    "label": {
+     "A": "1",
+     "B": "2",
+     "D": "3",
+     "E": "4",
+     "C": "5",
+     "F": "6"
+    },
+    "done": [
+     "B",
+     "D",
+     "E"
+    ],
+    "walk": [
+     [
+      "B",
+      "D"
+     ],
+     [
+      "B",
+      "E"
+     ]
+    ],
+    "say": "B has number 2 and its subtree has 3 nodes, so it is the range 2 to 4: B, D, E."
+   }
+  ]
+ },
+ "trap": "The value of node v is at position in[v], not at position v. Use in[v] in each change and each question. Also, a tree that is one long line makes the DFS very deep, and it can crash.",
+ "code": "struct SubtreeSums {\n    vector<int> in, size;                   // in[v] = number of v in DFS order, from 1\n    vector<long long> t;                    // a Fenwick tree over that order\n    int timer = 0;\n    SubtreeSums(const vector<vector<int>>& adj, int root)\n        : in(adj.size()), size(adj.size(), 1), t(adj.size() + 1) { dfs(adj, root, -1); }\n    void dfs(const vector<vector<int>>& adj, int v, int parent) {\n        in[v] = ++timer;\n        for (int u : adj[v]) if (u != parent) {\n            dfs(adj, u, v);\n            size[v] += size[u];\n        }\n    }\n    void add(int v, long long delta) {      // the value of node v changes by delta\n        for (int i = in[v]; i < t.size(); i += i & -i) t[i] += delta;\n    }\n    long long prefix(int i) {\n        long long total = 0;\n        for (; i > 0; i -= i & -i) total += t[i];\n        return total;\n    }\n    long long subtree(int v) {              // the range in[v] to in[v] + size[v] - 1\n        return prefix(in[v] + size[v] - 1) - prefix(in[v] - 1);\n    }\n    bool isAbove(int a, int b) {            // is b in the subtree of a?\n        return in[a] <= in[b] && in[b] < in[a] + size[a];\n    }\n};",
+ "proof": "mt19937 r(1);\nfor (int t = 0; t < 200; t++) {\n    int n = r() % 15 + 1;\n    vector<vector<int>> adj(n);\n    vector<int> par(n, -1);\n    for (int v = 1; v < n; v++) {\n        par[v] = r() % v;\n        adj[v].push_back(par[v]);\n        adj[par[v]].push_back(v);\n    }\n    SubtreeSums s(adj, 0);\n    vector<long long> value(n);\n    auto below = [&](int a, int b) {\n        while (b != -1 && b != a) b = par[b];\n        return b == a;\n    };\n    for (int q = 0; q < 30; q++) {\n        int v = r() % n, d = (int)(r() % 100) - 50, a = r() % n;\n        value[v] += d;\n        s.add(v, d);\n        long long want = 0;\n        for (int b = 0; b < n; b++) {\n            if (below(a, b)) want += value[b];\n            assert(s.isAbove(a, b) == below(a, b));\n        }\n        assert(s.subtree(a) == want);\n    }\n}",
+ "practice": [
+  {
+   "at": "Codeforces",
+   "id": "1006E",
+   "name": "Military Problem"
+  },
+  {
+   "at": "CSES",
+   "id": "1137",
+   "name": "Subtree Queries"
+  },
+  {
+   "at": "CSES",
+   "id": "1138",
+   "name": "Path Queries"
+  }
+ ],
+ "ask": {
+  "q": "A company has 200,000 workers, each with one boss. All day long, the salary of one worker changes, or someone asks for the total salary of a boss and everyone below. What do you do?",
+  "options": [
+   "Keep the total at each boss, and after a change fix all the bosses above",
+   "Number the workers so that each boss and everyone below are one range, and keep range sums",
+   "Walk through everyone below the boss for each question"
+  ],
+  "a": 1,
+  "why": "With the numbers, a change and a question both take at most about 36 steps. Fixing all the bosses above is slow when the company is one long line: up to 200,000 steps per change."
+ }
+}

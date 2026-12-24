@@ -1,0 +1,296 @@
+{
+ "slug": "floyd-warshall",
+ "say": "Find the shortest way between every two nodes, or from one node when some edges are negative.",
+ "how": "Floyd-Warshall allows one more middle stop k at a time: if i to k to j is shorter than the best way from i to j so far, keep it. It is three loops, so 500 nodes need 125 million steps. Bellman-Ford starts from one node and tries to shorten with every edge, n − 1 times, because a shortest way has at most n − 1 edges. If round n still makes something shorter, there is a loop with a negative total.",
+ "clues": [
+  "n is at most about 500, and you need the distance between many pairs.",
+  "Some edges have a negative cost, so Dijkstra is not safe.",
+  "You must find a loop that makes the total smaller each time you go around."
+ ],
+ "cost": "O(n³) for all pairs, O(n × m) from one node",
+ "picture": {
+  "kind": "grid",
+  "frames": [
+   {
+    "cells": [
+     [
+      "",
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     [
+      "A",
+      0,
+      3,
+      9,
+      "∞"
+     ],
+     [
+      "B",
+      3,
+      0,
+      4,
+      "∞"
+     ],
+     [
+      "C",
+      9,
+      4,
+      0,
+      2
+     ],
+     [
+      "D",
+      "∞",
+      "∞",
+      2,
+      0
+     ]
+    ],
+    "on": [
+     [
+      1,
+      4
+     ]
+    ],
+    "say": "The direct roads between 4 towns. ∞ means no direct road. How far is it from A to D?"
+   },
+   {
+    "cells": [
+     [
+      "",
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     [
+      "A",
+      0,
+      3,
+      9,
+      "∞"
+     ],
+     [
+      "B",
+      3,
+      0,
+      4,
+      "∞"
+     ],
+     [
+      "C",
+      9,
+      4,
+      0,
+      2
+     ],
+     [
+      "D",
+      "∞",
+      "∞",
+      2,
+      0
+     ]
+    ],
+    "on": [
+     [
+      2,
+      3
+     ],
+     [
+      3,
+      2
+     ]
+    ],
+    "say": "Allow a stop at A. B to C through A is 3 + 9 = 12, which is worse than 4. Nothing changes."
+   },
+   {
+    "cells": [
+     [
+      "",
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     [
+      "A",
+      0,
+      3,
+      7,
+      "∞"
+     ],
+     [
+      "B",
+      3,
+      0,
+      4,
+      "∞"
+     ],
+     [
+      "C",
+      7,
+      4,
+      0,
+      2
+     ],
+     [
+      "D",
+      "∞",
+      "∞",
+      2,
+      0
+     ]
+    ],
+    "on": [
+     [
+      1,
+      3
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    "say": "Allow a stop at B too. A to C through B is 3 + 4 = 7, better than 9."
+   },
+   {
+    "cells": [
+     [
+      "",
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     [
+      "A",
+      0,
+      3,
+      7,
+      9
+     ],
+     [
+      "B",
+      3,
+      0,
+      4,
+      6
+     ],
+     [
+      "C",
+      7,
+      4,
+      0,
+      2
+     ],
+     [
+      "D",
+      9,
+      6,
+      2,
+      0
+     ]
+    ],
+    "on": [
+     [
+      1,
+      4
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      4,
+      2
+     ]
+    ],
+    "say": "Allow C too. A to D through C is 7 + 2 = 9. B to D through C is 4 + 2 = 6."
+   },
+   {
+    "cells": [
+     [
+      "",
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     [
+      "A",
+      0,
+      3,
+      7,
+      9
+     ],
+     [
+      "B",
+      3,
+      0,
+      4,
+      6
+     ],
+     [
+      "C",
+      7,
+      4,
+      0,
+      2
+     ],
+     [
+      "D",
+      9,
+      6,
+      2,
+      0
+     ]
+    ],
+    "done": [
+     [
+      1,
+      4
+     ]
+    ],
+    "say": "Allow D too: nothing gets shorter. A to D is 9, by the way A, B, C, D."
+   }
+  ]
+ },
+ "trap": "The middle stop k must be the outer loop. If k is inside, you miss ways with several stops. Also, do not add to infinity: check that the first part of the way exists.",
+ "code": "const long long INF = 1e18;\n// d[i][j] = the edge from i to j, or INF if there is none. d[i][i] = 0.\nvoid allPairs(vector<vector<long long>>& d) {\n    int n = d.size();\n    for (int k = 0; k < n; k++)                     // the middle stop comes first\n        for (int i = 0; i < n; i++)\n            for (int j = 0; j < n; j++)\n                if (d[i][k] < INF && d[k][j] < INF)\n                    d[i][j] = min(d[i][j], d[i][k] + d[k][j]);\n}\nstruct Edge {\n    int from, to;\n    long long cost;                                 // may be negative\n};\n// Bellman-Ford. Fills d, or returns false if start can reach a negative loop.\nbool fromOne(int n, const vector<Edge>& edges, int start, vector<long long>& d) {\n    d.assign(n, INF);\n    d[start] = 0;\n    for (int round = 1; round <= n; round++) {\n        bool changed = false;\n        for (const Edge& e : edges)\n            if (d[e.from] < INF && d[e.from] + e.cost < d[e.to]) {\n                d[e.to] = d[e.from] + e.cost;\n                changed = true;\n            }\n        if (!changed) return true;                  // nothing can get shorter\n    }\n    return false;                                   // still shorter in round n\n}",
+ "proof": "mt19937 r(1);\nint good = 0, bad = 0;\nfor (int t = 0; t < 800; t++) {\n    int n = r() % 5 + 1, m = r() % 11, low = t % 2 ? 0 : -3;\n    vector<Edge> e(m);\n    vector<vector<long long>> d(n, vector<long long>(n, INF));\n    for (int i = 0; i < n; i++) d[i][i] = 0;\n    for (auto& x : e) {\n        x = {(int)(r() % n), (int)(r() % n), (long long)(r() % 10) + low};\n        if (x.from != x.to) d[x.from][x.to] = min(d[x.from][x.to], x.cost);\n    }\n    bool anyLoop = false;\n    vector<vector<long long>> want(n, vector<long long>(n, INF));\n    for (int s = 0; s < n; s++) {                   // walk every simple path from s\n        bool loop = false;\n        vector<long long> at(n, INF);               // cost so far of the nodes on the path\n        function<void(int, long long)> go = [&](int v, long long c) {\n            at[v] = c;\n            want[s][v] = min(want[s][v], c);\n            for (auto& x : e) if (x.from == v) {\n                if (at[x.to] < INF) loop |= c + x.cost < at[x.to];\n                else go(x.to, c + x.cost);\n            }\n            at[v] = INF;\n        };\n        go(s, 0);\n        vector<long long> got;\n        assert(fromOne(n, e, s, got) == !loop);\n        if (!loop) assert(got == want[s]), good++;\n        else bad++;\n        anyLoop |= loop;\n    }\n    allPairs(d);\n    if (!anyLoop) assert(d == want);\n}\nassert(good > 100 && bad > 100);",
+ "practice": [
+  {
+   "at": "CSES",
+   "id": "1672",
+   "name": "Shortest Routes II"
+  },
+  {
+   "at": "Codeforces",
+   "id": "295B",
+   "name": "Greg and Graph"
+  },
+  {
+   "at": "CSES",
+   "id": "1673",
+   "name": "High Score"
+  }
+ ],
+ "ask": {
+  "q": "There are 300 airports and 40,000 flights, each with a price above 0. Then come 1,000,000 questions: what is the cheapest way from one airport to another? What do you do?",
+  "options": [
+   "Run Dijkstra for each question",
+   "Run BFS for each question",
+   "Fill one table for all pairs first, and allow one more airport as a stop each time"
+  ],
+  "a": 2,
+  "why": "The table takes 27 million steps, and then a question reads one cell. Dijkstra for each question repeats its work a million times. BFS counts the flights, not the money."
+ }
+}

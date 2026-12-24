@@ -1,0 +1,237 @@
+{
+ "slug": "strongly-connected",
+ "say": "Group the nodes of a one-way graph so that inside a group, every node can reach every other.",
+ "how": "Run DFS on the whole graph and write each node in a list when its DFS ends. Then read that list from last to first, and run DFS on the reversed edges. All the new nodes you reach form one group. Two passes are enough, even for 200,000 edges. If each group becomes one node, the new graph has no cycles, so topological order works on it. Many rules like “a or b must be true” (called 2-SAT) are also solved with these groups.",
+ "clues": [
+  "The edges are one-way, and you must go from a to b and also back.",
+  "Some things depend on each other in a circle, and must be treated as one.",
+  "Many rules of the form “this or that must be true” (2-SAT)."
+ ],
+ "cost": "O(n + m)",
+ "picture": {
+  "kind": "graph",
+  "directed": true,
+  "nodes": {
+   "1": [
+    14,
+    14
+   ],
+   "2": [
+    14,
+    46
+   ],
+   "3": [
+    38,
+    30
+   ],
+   "4": [
+    62,
+    30
+   ],
+   "5": [
+    86,
+    14
+   ],
+   "6": [
+    86,
+    46
+   ]
+  },
+  "edges": [
+   [
+    "1",
+    "2"
+   ],
+   [
+    "2",
+    "3"
+   ],
+   [
+    "3",
+    "1"
+   ],
+   [
+    "3",
+    "4"
+   ],
+   [
+    "4",
+    "5"
+   ],
+   [
+    "5",
+    "6"
+   ],
+   [
+    "6",
+    "4"
+   ]
+  ],
+  "frames": [
+   {
+    "say": "Which nodes can go to each other and come back?"
+   },
+   {
+    "on": [
+     "6"
+    ],
+    "walk": [
+     [
+      "1",
+      "2"
+     ],
+     [
+      "2",
+      "3"
+     ],
+     [
+      "3",
+      "4"
+     ],
+     [
+      "4",
+      "5"
+     ],
+     [
+      "5",
+      "6"
+     ]
+    ],
+    "say": "First pass: DFS from 1 goes 1, 2, 3, 4, 5, 6. After 6 there is nothing new."
+   },
+   {
+    "label": {
+     "1": "6",
+     "2": "5",
+     "3": "4",
+     "4": "3",
+     "5": "2",
+     "6": "1"
+    },
+    "say": "Number the nodes in the order their DFS ends. 6 ends first, and 1 ends last."
+   },
+   {
+    "on": [
+     "1",
+     "2",
+     "3"
+    ],
+    "walk": [
+     [
+      "3",
+      "1"
+     ],
+     [
+      "2",
+      "3"
+     ]
+    ],
+    "label": {
+     "1": "6",
+     "2": "5",
+     "3": "4",
+     "4": "3",
+     "5": "2",
+     "6": "1"
+    },
+    "say": "Second pass: start at 1, which ended last. Walk the edges backwards: to 3, then to 2."
+   },
+   {
+    "done": [
+     "1",
+     "2",
+     "3"
+    ],
+    "label": {
+     "1": "A",
+     "2": "A",
+     "3": "A",
+     "4": "3",
+     "5": "2",
+     "6": "1"
+    },
+    "say": "Walking backwards, no edge leads to 4. So 1, 2 and 3 are group A."
+   },
+   {
+    "done": [
+     "1",
+     "2",
+     "3"
+    ],
+    "on": [
+     "4",
+     "5",
+     "6"
+    ],
+    "walk": [
+     [
+      "6",
+      "4"
+     ],
+     [
+      "5",
+      "6"
+     ]
+    ],
+    "label": {
+     "1": "A",
+     "2": "A",
+     "3": "A",
+     "4": "3",
+     "5": "2",
+     "6": "1"
+    },
+    "say": "The next free node that ended last is 4. Backwards we reach 6, then 5."
+   },
+   {
+    "done": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6"
+    ],
+    "label": {
+     "1": "A",
+     "2": "A",
+     "3": "A",
+     "4": "B",
+     "5": "B",
+     "6": "B"
+    },
+    "say": "4, 5 and 6 are group B. You can go from A to B, but never back."
+   }
+  ]
+ },
+ "trap": "Using union-find on one-way edges. It puts a and b in one group even when b has no way back to a. Direction matters here, so use the two DFS passes, and walk the reversed edges in the second one.",
+ "code": "struct Components {\n    vector<vector<int>> out, in;\n    vector<int> order, group;               // group[v] = the number of its component\n    vector<char> seen;\n    int groups = 0;\n\n    Components(int n) : out(n), in(n), group(n, -1), seen(n) {}\n    void addEdge(int a, int b) { out[a].push_back(b); in[b].push_back(a); }\n\n    void first(int v) {\n        seen[v] = true;\n        for (int to : out[v]) if (!seen[to]) first(to);\n        order.push_back(v);                 // v has ended\n    }\n    void second(int v) {\n        group[v] = groups;\n        for (int to : in[v]) if (group[to] == -1) second(to);\n    }\n    void run() {\n        int n = out.size();\n        for (int v = 0; v < n; v++) if (!seen[v]) first(v);\n        for (int i = n - 1; i >= 0; i--)\n            if (group[order[i]] == -1) { second(order[i]); groups++; }\n    }\n};\n// an edge between two groups always goes from the smaller number to the bigger one",
+ "proof": "mt19937 r(1);\nfor (int t = 0; t < 600; t++) {\n    int n = r() % 8 + 1, m = r() % 16;\n    Components c(n);\n    vector<vector<char>> reach(n, vector<char>(n));\n    vector<pair<int, int>> edges;\n    for (int i = 0; i < n; i++) reach[i][i] = true;\n    for (int i = 0; i < m; i++) {\n        int a = r() % n, b = r() % n;\n        c.addEdge(a, b);\n        reach[a][b] = true;\n        edges.push_back({a, b});\n    }\n    for (int k = 0; k < n; k++) for (int i = 0; i < n; i++) for (int j = 0; j < n; j++)\n        if (reach[i][k] && reach[k][j]) reach[i][j] = true;\n    c.run();\n    for (int i = 0; i < n; i++) for (int j = 0; j < n; j++)\n        assert((c.group[i] == c.group[j]) == (reach[i][j] && reach[j][i]));\n    for (auto [a, b] : edges) assert(c.group[a] <= c.group[b]);\n    assert(c.groups == (int)set<int>(c.group.begin(), c.group.end()).size());\n}",
+ "practice": [
+  {
+   "at": "CSES",
+   "id": "1683",
+   "name": "Planets and Kingdoms"
+  },
+  {
+   "at": "CSES",
+   "id": "1686",
+   "name": "Coin Collector"
+  },
+  {
+   "at": "CSES",
+   "id": "1684",
+   "name": "Giant Pizza"
+  }
+ ],
+ "ask": {
+  "q": "A game has 100,000 rooms joined by one-way doors. You want as few starting rooms as possible, so that every room can be reached from one of them. How do you count them?",
+  "options": [
+   "Count the rooms that have no door leading in",
+   "Ignore the directions and count the separate parts",
+   "Put rooms that can reach each other in one group, then count the groups with no door leading in"
+  ],
+  "a": 2,
+  "why": "Each group with no door leading in needs one start, and the other groups are reached from those. Counting single rooms fails on a circle: every room in it has a door leading in, but you must still start in one of them."
+ }
+}

@@ -1,0 +1,380 @@
+{
+ "slug": "partition-dp",
+ "say": "Find the best order to join or cut the items of a row, when the order changes the cost.",
+ "how": "Let best[l][r] be the answer for the items from l to r alone. Look at the last join of this part: it puts together a left piece and a right piece, and both are already solved. Try each place between them and keep the best. Fill the short parts first, then the longer ones. There are about n²/2 parts with at most n places each, so 500 items need about 21 million steps.",
+ "clues": [
+  "Join neighbours until one is left, and each join has a cost.",
+  "After one cut, the left side and the right side do not change each other.",
+  "n is at most about 500, and a part from l to r is a smaller problem of the same kind."
+ ],
+ "cost": "O(n³) time, O(n²) memory",
+ "picture": {
+  "kind": "grid",
+  "frames": [
+   {
+    "cells": [
+     [
+      "",
+      "A:3",
+      "B:1",
+      "C:4",
+      "D:2"
+     ],
+     [
+      "A:3",
+      0,
+      "",
+      "",
+      ""
+     ],
+     [
+      "B:1",
+      "",
+      0,
+      "",
+      ""
+     ],
+     [
+      "C:4",
+      "",
+      "",
+      0,
+      ""
+     ],
+     [
+      "D:2",
+      "",
+      "",
+      "",
+      0
+     ]
+    ],
+    "on": [
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      3,
+      3
+     ],
+     [
+      4,
+      4
+     ]
+    ],
+    "say": "Join neighbour piles until one is left. A join costs the size of the new pile. One pile costs 0."
+   },
+   {
+    "cells": [
+     [
+      "",
+      "A:3",
+      "B:1",
+      "C:4",
+      "D:2"
+     ],
+     [
+      "A:3",
+      0,
+      4,
+      "",
+      ""
+     ],
+     [
+      "B:1",
+      "",
+      0,
+      5,
+      ""
+     ],
+     [
+      "C:4",
+      "",
+      "",
+      0,
+      6
+     ],
+     [
+      "D:2",
+      "",
+      "",
+      "",
+      0
+     ]
+    ],
+    "on": [
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      3,
+      4
+     ]
+    ],
+    "say": "Row = first pile, column = last pile. Two piles: AB costs 3 + 1 = 4, BC costs 5, CD costs 6."
+   },
+   {
+    "cells": [
+     [
+      "",
+      "A:3",
+      "B:1",
+      "C:4",
+      "D:2"
+     ],
+     [
+      "A:3",
+      0,
+      4,
+      12,
+      ""
+     ],
+     [
+      "B:1",
+      "",
+      0,
+      5,
+      ""
+     ],
+     [
+      "C:4",
+      "",
+      "",
+      0,
+      6
+     ],
+     [
+      "D:2",
+      "",
+      "",
+      "",
+      0
+     ]
+    ],
+    "on": [
+     [
+      1,
+      3
+     ]
+    ],
+    "done": [
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "say": "A to C has size 8. Before the last join: AB and C cost 4, A and BC cost 5. So 8 + 4 = 12."
+   },
+   {
+    "cells": [
+     [
+      "",
+      "A:3",
+      "B:1",
+      "C:4",
+      "D:2"
+     ],
+     [
+      "A:3",
+      0,
+      4,
+      12,
+      ""
+     ],
+     [
+      "B:1",
+      "",
+      0,
+      5,
+      12
+     ],
+     [
+      "C:4",
+      "",
+      "",
+      0,
+      6
+     ],
+     [
+      "D:2",
+      "",
+      "",
+      "",
+      0
+     ]
+    ],
+    "on": [
+     [
+      2,
+      4
+     ]
+    ],
+    "done": [
+     [
+      2,
+      3
+     ],
+     [
+      3,
+      4
+     ]
+    ],
+    "say": "B to D has size 7. Before the last join: BC and D cost 5, B and CD cost 6. So 7 + 5 = 12."
+   },
+   {
+    "cells": [
+     [
+      "",
+      "A:3",
+      "B:1",
+      "C:4",
+      "D:2"
+     ],
+     [
+      "A:3",
+      0,
+      4,
+      12,
+      "?"
+     ],
+     [
+      "B:1",
+      "",
+      0,
+      5,
+      12
+     ],
+     [
+      "C:4",
+      "",
+      "",
+      0,
+      6
+     ],
+     [
+      "D:2",
+      "",
+      "",
+      "",
+      0
+     ]
+    ],
+    "on": [
+     [
+      1,
+      4
+     ]
+    ],
+    "done": [
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      1,
+      3
+     ]
+    ],
+    "say": "A to D has size 10. Before: A and BCD cost 12, AB and CD cost 4 + 6 = 10, ABC and D cost 12."
+   },
+   {
+    "cells": [
+     [
+      "",
+      "A:3",
+      "B:1",
+      "C:4",
+      "D:2"
+     ],
+     [
+      "A:3",
+      0,
+      4,
+      12,
+      20
+     ],
+     [
+      "B:1",
+      "",
+      0,
+      5,
+      12
+     ],
+     [
+      "C:4",
+      "",
+      "",
+      0,
+      6
+     ],
+     [
+      "D:2",
+      "",
+      "",
+      "",
+      0
+     ]
+    ],
+    "done": [
+     [
+      1,
+      4
+     ]
+    ],
+    "say": "The best is AB and CD: 10 + 10 = 20. That is the answer for all four piles."
+   }
+  ]
+ },
+ "trap": "Fill by length, shortest first. If the outer loop is l going up, the parts that start after l are not ready, and you read empty cells. l going down also works.",
+ "code": "// join neighbour piles until one is left. Each join costs the size of the new pile.\nlong long cheapestJoin(const vector<long long>& size) {\n    int n = size.size();\n    vector<long long> sum(n + 1, 0);                // prefix sums\n    for (int i = 0; i < n; i++) sum[i + 1] = sum[i] + size[i];\n    vector<vector<long long>> best(n, vector<long long>(n, 0));\n    for (int length = 2; length <= n; length++)     // short parts first\n        for (int l = 0; l + length <= n; l++) {\n            int r = l + length - 1;\n            best[l][r] = LLONG_MAX;\n            for (int k = l; k < r; k++)             // the last join: [l..k] with [k+1..r]\n                best[l][r] = min(best[l][r], best[l][k] + best[k + 1][r]);\n            best[l][r] += sum[r + 1] - sum[l];\n        }\n    return n ? best[0][n - 1] : 0;\n}",
+ "proof": "mt19937 r(1);\nfunction<long long(vector<long long>)> slow = [&](vector<long long> p) {\n    if (p.size() <= 1) return 0LL;\n    long long best = LLONG_MAX;\n    for (int i = 0; i + 1 < p.size(); i++) {        // really do each possible join\n        vector<long long> q = p;\n        q[i] += q[i + 1];\n        q.erase(q.begin() + i + 1);\n        best = min(best, p[i] + p[i + 1] + slow(q));\n    }\n    return best;\n};\nassert(cheapestJoin({3, 1, 4, 2}) == 20);\nfor (int t = 0; t < 300; t++) {\n    vector<long long> p(r() % 7 + 1);\n    for (auto& v : p) v = r() % 20 + 1;\n    assert(cheapestJoin(p) == slow(p));\n}",
+ "practice": [
+  {
+   "at": "CSES",
+   "id": "1097",
+   "name": "Removal Game"
+  },
+  {
+   "at": "Codeforces",
+   "id": "1509C",
+   "name": "The Sports Festival"
+  },
+  {
+   "at": "Codeforces",
+   "id": "607B",
+   "name": "Zuma"
+  }
+ ],
+ "ask": {
+  "q": "A stick has 100 marks, and you must cut it at each mark. A cut costs the length of the piece that you cut. In which order do you cut to pay the least?",
+  "options": [
+   "For each piece between two marks, try each mark inside it as the first cut",
+   "Always cut at the mark nearest to the middle of the piece",
+   "Cut from the left end to the right end"
+  ],
+  "a": 0,
+  "why": "After the first cut, the two sides are separate, and there are only about 5,000 pieces. The middle is not always best: a stick of 8 with marks at 3, 4 and 5 costs 16 that way, but 15 if you cut at 3 first."
+ }
+}

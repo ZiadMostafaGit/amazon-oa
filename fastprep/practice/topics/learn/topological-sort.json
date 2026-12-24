@@ -1,0 +1,251 @@
+{
+ "slug": "topological-sort",
+ "say": "Put tasks in an order in which everything a task needs comes before it.",
+ "how": "For each task, count how many tasks it still waits for. Take any task that waits for nothing, put it next in the order, and lower the count of each task that waited for it. Repeat. If tasks are left and all of them wait, they wait for each other in a circle, and no order exists. Each arrow is used once, so 200,000 arrows take 200,000 steps.",
+ "clues": [
+  "“A must be done before B”: courses, build steps, recipes.",
+  "Arrows without a circle, and you need the longest path or the number of paths.",
+  "You must say whether a valid order exists at all."
+ ],
+ "cost": "O(n + m): n tasks, m arrows",
+ "picture": {
+  "kind": "graph",
+  "nodes": {
+   "A": [
+    12,
+    16
+   ],
+   "B": [
+    12,
+    48
+   ],
+   "C": [
+    38,
+    20
+   ],
+   "D": [
+    64,
+    20
+   ],
+   "E": [
+    88,
+    46
+   ]
+  },
+  "edges": [
+   [
+    "A",
+    "C"
+   ],
+   [
+    "B",
+    "C"
+   ],
+   [
+    "C",
+    "D"
+   ],
+   [
+    "D",
+    "E"
+   ],
+   [
+    "B",
+    "E"
+   ]
+  ],
+  "directed": true,
+  "frames": [
+   {
+    "label": {
+     "A": "0",
+     "B": "0",
+     "C": "2",
+     "D": "1",
+     "E": "2"
+    },
+    "say": "An arrow from A to C means A comes first. The numbers say how many each one waits for."
+   },
+   {
+    "on": [
+     "A"
+    ],
+    "cut": [
+     [
+      "A",
+      "C"
+     ]
+    ],
+    "label": {
+     "A": "0",
+     "B": "0",
+     "C": "1",
+     "D": "1",
+     "E": "2"
+    },
+    "say": "A waits for nothing. Do it. C now waits for only 1."
+   },
+   {
+    "on": [
+     "B"
+    ],
+    "done": [
+     "A"
+    ],
+    "cut": [
+     [
+      "A",
+      "C"
+     ],
+     [
+      "B",
+      "C"
+     ],
+     [
+      "B",
+      "E"
+     ]
+    ],
+    "label": {
+     "B": "0",
+     "C": "0",
+     "D": "1",
+     "E": "1"
+    },
+    "say": "B waits for nothing. Do it. C goes down to 0, and E to 1."
+   },
+   {
+    "on": [
+     "C"
+    ],
+    "done": [
+     "A",
+     "B"
+    ],
+    "cut": [
+     [
+      "A",
+      "C"
+     ],
+     [
+      "B",
+      "C"
+     ],
+     [
+      "B",
+      "E"
+     ],
+     [
+      "C",
+      "D"
+     ]
+    ],
+    "label": {
+     "C": "0",
+     "D": "0",
+     "E": "1"
+    },
+    "say": "C is free now. Do it. D goes down to 0."
+   },
+   {
+    "on": [
+     "D"
+    ],
+    "done": [
+     "A",
+     "B",
+     "C"
+    ],
+    "cut": [
+     [
+      "A",
+      "C"
+     ],
+     [
+      "B",
+      "C"
+     ],
+     [
+      "B",
+      "E"
+     ],
+     [
+      "C",
+      "D"
+     ],
+     [
+      "D",
+      "E"
+     ]
+    ],
+    "label": {
+     "D": "0",
+     "E": "0"
+    },
+    "say": "Do D. E goes down to 0."
+   },
+   {
+    "done": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E"
+    ],
+    "cut": [
+     [
+      "A",
+      "C"
+     ],
+     [
+      "B",
+      "C"
+     ],
+     [
+      "B",
+      "E"
+     ],
+     [
+      "C",
+      "D"
+     ],
+     [
+      "D",
+      "E"
+     ]
+    ],
+    "say": "Do E. The order A, B, C, D, E breaks no arrow."
+   }
+  ]
+ },
+ "trap": "Not checking for a circle. If the order has fewer than n tasks at the end, the others wait for each other, and the answer is “impossible”.",
+ "code": "// before = pairs {a, b}: a must come before b; tasks are 0..n-1\n// returns an order, or an empty list if there is none\nvector<int> orderTasks(int n, const vector<pair<int, int>>& before) {\n    vector<vector<int>> next(n);\n    vector<int> waits(n, 0);                     // how many tasks it still waits for\n    for (auto [a, b] : before) {\n        next[a].push_back(b);\n        waits[b]++;\n    }\n    queue<int> free;\n    for (int v = 0; v < n; v++)\n        if (waits[v] == 0) free.push(v);\n    vector<int> order;\n    while (!free.empty()) {\n        int v = free.front();\n        free.pop();\n        order.push_back(v);\n        for (int u : next[v])\n            if (--waits[u] == 0) free.push(u);   // v was the last one it needed\n    }\n    if (order.size() < n) return {};             // the rest wait in a circle\n    return order;\n}",
+ "proof": "mt19937 r(1);\nint possible = 0, impossible = 0;\nfor (int t = 0; t < 1000; t++) {\n    int n = 1 + r() % 6;\n    vector<pair<int, int>> e(r() % 9);\n    for (auto& [a, b] : e) { a = r() % n; b = r() % n; }\n    if (n > 1) for (auto& [a, b] : e) if (a == b) b = (a + 1) % n;\n    vector<int> p(n);\n    iota(p.begin(), p.end(), 0);\n    auto fits = [&](const vector<int>& o) {\n        vector<int> at(n, -1);\n        for (int i = 0; i < n; i++) at[o[i]] = i;\n        if (count(at.begin(), at.end(), -1)) return false;\n        for (auto [a, b] : e) if (at[a] >= at[b]) return false;\n        return true;\n    };\n    bool exists = false;\n    do exists |= fits(p); while (next_permutation(p.begin(), p.end()));\n    auto o = orderTasks(n, e);\n    if (exists) { possible++; assert(o.size() == n && fits(o)); }\n    else { impossible++; assert(o.empty()); }\n}\nassert(possible > 50 && impossible > 50);",
+ "practice": [
+  {
+   "at": "CSES",
+   "id": "1679",
+   "name": "Course Schedule"
+  },
+  {
+   "at": "CSES",
+   "id": "1680",
+   "name": "Longest Flight Route"
+  },
+  {
+   "at": "CSES",
+   "id": "1681",
+   "name": "Game Routes"
+  }
+ ],
+ "ask": {
+  "q": "A house has 500 building jobs. Each takes some days, and some jobs can start only after others are finished. There are enough workers for everything else. On which day is the house ready?",
+  "options": [
+   "Go through the jobs so that needed ones come first; each starts when the last job it needs is done",
+   "Add up the days of all the jobs",
+   "Take the days of the longest job"
+  ],
+  "a": 0,
+  "why": "In that order, the start of every job is known when you reach it. Adding up all the days is tempting, but jobs that do not need each other run at the same time."
+ }
+}

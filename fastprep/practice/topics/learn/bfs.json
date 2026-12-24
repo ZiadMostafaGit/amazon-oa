@@ -1,0 +1,289 @@
+{
+ "slug": "bfs",
+ "say": "Find the fewest steps from one place to every other place, when each step costs the same.",
+ "how": "Keep a queue: new points join at the back, and you take from the front. Put the start in with distance 0. Take a point, and give each neighbour without a distance its own distance plus 1. So all points at distance 1 come first, then all at 2, and the first distance a point gets is the shortest. Each point enters once, even in a grid of a million cells.",
+ "clues": [
+  "“The fewest moves”, and every move costs the same.",
+  "A maze or a grid where you walk up, down, left and right.",
+  "A state turns into another state in one move, like a knight on a board."
+ ],
+ "cost": "O(n + m): n points, m lines",
+ "picture": {
+  "kind": "grid",
+  "frames": [
+   {
+    "cells": [
+     [
+      "S",
+      "",
+      ""
+     ],
+     [
+      "",
+      "#",
+      ""
+     ],
+     [
+      "",
+      "#",
+      "E"
+     ]
+    ],
+    "on": [],
+    "done": [],
+    "off": [
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      1
+     ]
+    ],
+    "say": "What is the fewest steps from S to E? You cannot enter #."
+   },
+   {
+    "cells": [
+     [
+      0,
+      1,
+      ""
+     ],
+     [
+      1,
+      "#",
+      ""
+     ],
+     [
+      "",
+      "#",
+      "E"
+     ]
+    ],
+    "on": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    "done": [
+     [
+      0,
+      0
+     ]
+    ],
+    "off": [
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      1
+     ]
+    ],
+    "say": "S has distance 0. Its free neighbours get 1."
+   },
+   {
+    "cells": [
+     [
+      0,
+      1,
+      2
+     ],
+     [
+      1,
+      "#",
+      ""
+     ],
+     [
+      2,
+      "#",
+      "E"
+     ]
+    ],
+    "on": [
+     [
+      0,
+      2
+     ],
+     [
+      2,
+      0
+     ]
+    ],
+    "done": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    "off": [
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      1
+     ]
+    ],
+    "say": "Each cell with 1 gives 2 to its neighbours that have no number."
+   },
+   {
+    "cells": [
+     [
+      0,
+      1,
+      2
+     ],
+     [
+      1,
+      "#",
+      3
+     ],
+     [
+      2,
+      "#",
+      "E"
+     ]
+    ],
+    "on": [
+     [
+      1,
+      2
+     ]
+    ],
+    "done": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      2,
+      0
+     ]
+    ],
+    "off": [
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      1
+     ]
+    ],
+    "say": "Only one new cell gets 3. The left side has nowhere to go."
+   },
+   {
+    "cells": [
+     [
+      0,
+      1,
+      2
+     ],
+     [
+      1,
+      "#",
+      3
+     ],
+     [
+      2,
+      "#",
+      4
+     ]
+    ],
+    "on": [],
+    "done": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      2
+     ]
+    ],
+    "off": [
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      1
+     ]
+    ],
+    "say": "E gets 4. The numbers grow like a wave, so no shorter way exists."
+   }
+  ]
+ },
+ "trap": "Marking a point when you take it out of the queue. By then it can be in the queue many times. Give it its distance when you put it in. And BFS is wrong when steps have different costs.",
+ "code": "// fewest steps from (sr, sc) to (er, ec); '#' is a wall; -1 if there is no way\nint fewestSteps(const vector<string>& maze, int sr, int sc, int er, int ec) {\n    int h = maze.size(), w = maze[0].size();\n    vector<vector<int>> dist(h, vector<int>(w, -1));         // -1: not reached yet\n    queue<pair<int, int>> q;\n    dist[sr][sc] = 0;\n    q.push({sr, sc});\n    const int dr[] = {1, -1, 0, 0}, dc[] = {0, 0, 1, -1};\n    while (!q.empty()) {\n        auto [r, c] = q.front();\n        q.pop();\n        for (int k = 0; k < 4; k++) {\n            int nr = r + dr[k], nc = c + dc[k];\n            if (nr < 0 || nr >= h || nc < 0 || nc >= w) continue;\n            if (maze[nr][nc] == '#' || dist[nr][nc] != -1) continue;\n            dist[nr][nc] = dist[r][c] + 1;                   // mark it when it goes in\n            q.push({nr, nc});\n        }\n    }\n    return dist[er][ec];\n}",
+ "proof": "mt19937 rnd(1);\nfor (int t = 0; t < 600; t++) {\n    int h = 1 + rnd() % 5, w = 1 + rnd() % 5;\n    vector<string> g(h, string(w, '.'));\n    for (auto& s : g) for (char& c : s) if (rnd() % 3 == 0) c = '#';\n    int sr = rnd() % h, sc = rnd() % w, er = rnd() % h, ec = rnd() % w;\n    g[sr][sc] = g[er][ec] = '.';\n    vector<vector<int>> d(h, vector<int>(w, 1000));\n    d[sr][sc] = 0;\n    for (int round = 0; round < h * w; round++)\n        for (int r = 0; r < h; r++) for (int c = 0; c < w; c++) for (int a = 0; a < h; a++) for (int b = 0; b < w; b++)\n            if (abs(a - r) + abs(b - c) == 1 && g[r][c] == '.' && g[a][b] == '.') d[r][c] = min(d[r][c], d[a][b] + 1);\n    int slow = d[er][ec] == 1000 ? -1 : d[er][ec];\n    assert(fewestSteps(g, sr, sc, er, ec) == slow);\n}",
+ "practice": [
+  {
+   "at": "CSES",
+   "id": "1667",
+   "name": "Message Route"
+  },
+  {
+   "at": "CSES",
+   "id": "1193",
+   "name": "Labyrinth"
+  },
+  {
+   "at": "CSES",
+   "id": "1194",
+   "name": "Monsters"
+  }
+ ],
+ "ask": {
+  "q": "A lock has four wheels and shows 0000. One press turns one wheel by one digit. Some codes jam the lock. What is the fewest presses to reach a given code?",
+  "options": [
+   "Add up how far each wheel must turn",
+   "Follow one path of codes as far as it goes, and step back when it is stuck",
+   "Look at all codes one press away, then all codes two presses away, and so on"
+  ],
+  "a": 2,
+  "why": "In this order, the first time you reach the code is the fewest presses, and there are only 10,000 codes. Adding up the wheels ignores the codes that jam, which can force a longer way."
+ }
+}

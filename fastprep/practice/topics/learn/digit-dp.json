@@ -1,0 +1,234 @@
+{
+ "slug": "digit-dp",
+ "say": "Count the numbers up to n whose digits follow a rule, without visiting them one by one.",
+ "how": "Build the number from left to right, one digit at a time. While it is equal to the start of n, the next digit cannot be bigger than the one in n. After one smaller digit, the rest is free. The count for a free rest depends only on how many digits are left and on a small state, like the digit sum so far, so save it. A number up to 10¹⁸ has only 19 digits, so the table is tiny. For a range a to b, take count(b) − count(a − 1).",
+ "clues": [
+  "Count the numbers from a to b with some property, where b is up to 10¹⁸.",
+  "The rule is about digits: their sum, a forbidden digit, two equal neighbours.",
+  "The limit n is given as a string, because it has too many digits for a number."
+ ],
+ "cost": "O(digits × states × 10)",
+ "picture": {
+  "kind": "row",
+  "frames": [
+   {
+    "rows": [
+     {
+      "name": "n",
+      "cells": [
+       2,
+       5,
+       3
+      ]
+     },
+     {
+      "name": "x",
+      "cells": [
+       "?",
+       "?",
+       "?"
+      ]
+     }
+    ],
+    "say": "How many numbers x from 0 to 253 have an even digit sum?"
+   },
+   {
+    "rows": [
+     {
+      "name": "n",
+      "cells": [
+       2,
+       5,
+       3
+      ]
+     },
+     {
+      "name": "x",
+      "cells": [
+       "0-1",
+       "any",
+       "any"
+      ],
+      "on": [
+       0
+      ]
+     },
+     {
+      "name": "found",
+      "cells": [
+       100
+      ]
+     }
+    ],
+    "say": "Start with 0 or 1. x is already smaller, so the rest is free: 50 ways each, 100 in total."
+   },
+   {
+    "rows": [
+     {
+      "name": "n",
+      "cells": [
+       2,
+       5,
+       3
+      ],
+      "done": [
+       0
+      ]
+     },
+     {
+      "name": "x",
+      "cells": [
+       2,
+       "0-4",
+       "any"
+      ],
+      "done": [
+       0
+      ],
+      "on": [
+       1
+      ]
+     },
+     {
+      "name": "found",
+      "cells": [
+       100,
+       25
+      ]
+     }
+    ],
+    "say": "Start with 2, then 0 to 4. The last digit is free: 5 ways each, 25 in total."
+   },
+   {
+    "rows": [
+     {
+      "name": "n",
+      "cells": [
+       2,
+       5,
+       3
+      ],
+      "done": [
+       0,
+       1
+      ]
+     },
+     {
+      "name": "x",
+      "cells": [
+       2,
+       5,
+       "0-2"
+      ],
+      "done": [
+       0,
+       1
+      ],
+      "on": [
+       2
+      ]
+     },
+     {
+      "name": "found",
+      "cells": [
+       100,
+       25,
+       1
+      ]
+     }
+    ],
+    "say": "Start with 2 and 5, then 0 to 2. Only 251 has an even sum, so that is 1."
+   },
+   {
+    "rows": [
+     {
+      "name": "n",
+      "cells": [
+       2,
+       5,
+       3
+      ],
+      "done": [
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "name": "x",
+      "cells": [
+       2,
+       5,
+       3
+      ],
+      "done": [
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "name": "found",
+      "cells": [
+       100,
+       25,
+       1,
+       1
+      ]
+     }
+    ],
+    "say": "Last, 253 itself: 2 + 5 + 3 = 10 is even, so that is 1 more."
+   },
+   {
+    "rows": [
+     {
+      "name": "found",
+      "cells": [
+       100,
+       25,
+       1,
+       1
+      ],
+      "done": [
+       0,
+       1,
+       2,
+       3
+      ]
+     }
+    ],
+    "say": "100 + 25 + 1 + 1 = 127. We looked at 4 cases, not at 254 numbers."
+   }
+  ]
+ },
+ "trap": "Saving a count while x is still equal to the start of n. That count is true only for this n, so save only the free ones. If zeros matter in the rule, the zeros in front are not real digits: add a state “not started yet”.",
+ "code": "struct DigitCount {\n    string n;\n    int k;\n    vector<vector<long long>> memo;     // [position][digit sum % k], free rest only\n\n    long long go(int pos, int sum, bool equal) {\n        if (pos == (int)n.size()) return sum == 0;\n        if (!equal && memo[pos][sum] != -1) return memo[pos][sum];\n        int top = equal ? n[pos] - '0' : 9;\n        long long total = 0;\n        for (int d = 0; d <= top; d++)\n            total += go(pos + 1, (sum + d) % k, equal && d == top);\n        if (!equal) memo[pos][sum] = total;\n        return total;\n    }\n};\n// how many x in 0..n have a digit sum that k divides\nlong long countUpTo(long long n, int k) {\n    if (n < 0) return 0;\n    string s = to_string(n);\n    DigitCount c{s, k, vector(s.size(), vector<long long>(k, -1))};\n    return c.go(0, 0, true);\n}\n// for a range: countUpTo(b, k) - countUpTo(a - 1, k)",
+ "proof": "assert(countUpTo(253, 2) == 127);\nmt19937 r(1);\nfor (int t = 0; t < 400; t++) {\n    int a = r() % 3000, b = a + r() % 3000, k = r() % 12 + 1;\n    long long slow = 0;\n    for (int x = a; x <= b; x++) {\n        int sum = 0;\n        for (int y = x; y > 0; y /= 10) sum += y % 10;\n        slow += sum % k == 0;\n    }\n    assert(countUpTo(b, k) - countUpTo(a - 1, k) == slow);\n}",
+ "practice": [
+  {
+   "at": "Codeforces",
+   "id": "1036C",
+   "name": "Classy Numbers"
+  },
+  {
+   "at": "CSES",
+   "id": "2220",
+   "name": "Counting Numbers"
+  },
+  {
+   "at": "Codeforces",
+   "id": "628D",
+   "name": "Magic Numbers"
+  }
+ ],
+ "ask": {
+  "q": "How many numbers up to 10¹⁵ never have a 7 directly after a 7? You build each number from the left. What must you remember about the part already built?",
+  "options": [
+   "Only how many digits it has",
+   "How many digits it has, whether its last digit is 7, and whether it still equals the start of the limit",
+   "All of its digits"
+  ],
+  "a": 1,
+  "why": "The next digit depends only on the last digit and on the limit. With the length alone you cannot see a second 7 coming. Remembering all the digits is correct, but it is as slow as listing every number."
+ }
+}

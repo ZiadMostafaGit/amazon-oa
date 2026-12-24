@@ -1,0 +1,242 @@
+{
+ "slug": "lca",
+ "say": "Jump far up a tree in a few steps, and find where the ways up from two nodes meet.",
+ "how": "For each node, store the node 1, 2, 4, 8 and more steps above it. A jump of 8 is a jump of 4 and then 4 again, so the table is easy to fill. To go up k steps, use the bits of k. To find where two nodes meet (their lowest common ancestor, LCA), lift the deeper one to the same depth. Then lift both together while they stay different, and take one more step. With 200,000 nodes, a lift needs at most 18 jumps.",
+ "clues": [
+  "Many questions ask for the distance or the path between two nodes of a tree.",
+  "Many questions ask for the k-th boss above a worker.",
+  "Each place leads to one next place, and you take k steps with k up to 10⁹."
+ ],
+ "cost": "O(n log n) to build, O(log n) per question",
+ "picture": {
+  "kind": "graph",
+  "nodes": {
+   "1": [
+    62,
+    9
+   ],
+   "2": [
+    46,
+    20
+   ],
+   "3": [
+    82,
+    20
+   ],
+   "4": [
+    30,
+    31
+   ],
+   "5": [
+    64,
+    34
+   ],
+   "6": [
+    14,
+    42
+   ],
+   "7": [
+    34,
+    53
+   ]
+  },
+  "edges": [
+   [
+    "1",
+    "2"
+   ],
+   [
+    "1",
+    "3"
+   ],
+   [
+    "2",
+    "4"
+   ],
+   [
+    "2",
+    "5"
+   ],
+   [
+    "4",
+    "6"
+   ],
+   [
+    "6",
+    "7"
+   ]
+  ],
+  "frames": [
+   {
+    "label": {
+     "1": "0",
+     "2": "1",
+     "3": "1",
+     "4": "2",
+     "5": "2",
+     "6": "3",
+     "7": "4"
+    },
+    "on": [
+     "7",
+     "5"
+    ],
+    "say": "How many steps are between 7 and 5? The small numbers are the depths."
+   },
+   {
+    "label": {
+     "1": "0",
+     "2": "1",
+     "3": "1",
+     "4": "2",
+     "5": "2",
+     "6": "3",
+     "7": "4"
+    },
+    "on": [
+     "4",
+     "5"
+    ],
+    "walk": [
+     [
+      "6",
+      "7"
+     ],
+     [
+      "4",
+      "6"
+     ]
+    ],
+    "say": "7 is 2 levels deeper than 5. One stored jump of 2 goes from 7 to 4."
+   },
+   {
+    "label": {
+     "1": "0",
+     "2": "1",
+     "3": "1",
+     "4": "2",
+     "5": "2",
+     "6": "3",
+     "7": "4"
+    },
+    "on": [
+     "4",
+     "5"
+    ],
+    "off": [
+     "1"
+    ],
+    "say": "Both have depth 2 now. A jump of 2 takes both to 1, the same node. Too far, so do not jump."
+   },
+   {
+    "label": {
+     "1": "0",
+     "2": "1",
+     "3": "1",
+     "4": "2",
+     "5": "2",
+     "6": "3",
+     "7": "4"
+    },
+    "on": [
+     "4",
+     "5"
+    ],
+    "off": [
+     "2"
+    ],
+    "say": "A jump of 1 takes both to 2, the same node again. Do not jump."
+   },
+   {
+    "label": {
+     "1": "0",
+     "2": "1",
+     "3": "1",
+     "4": "2",
+     "5": "2",
+     "6": "3",
+     "7": "4"
+    },
+    "done": [
+     "2"
+    ],
+    "walk": [
+     [
+      "2",
+      "4"
+     ],
+     [
+      "2",
+      "5"
+     ]
+    ],
+    "say": "No jump keeps them apart, so the node one step above both is where they meet: 2."
+   },
+   {
+    "label": {
+     "1": "0",
+     "2": "1",
+     "3": "1",
+     "4": "2",
+     "5": "2",
+     "6": "3",
+     "7": "4"
+    },
+    "done": [
+     "7",
+     "2",
+     "5"
+    ],
+    "walk": [
+     [
+      "6",
+      "7"
+     ],
+     [
+      "4",
+      "6"
+     ],
+     [
+      "2",
+      "4"
+     ],
+     [
+      "2",
+      "5"
+     ]
+    ],
+    "say": "Distance = depth of 7 + depth of 5 − 2 × depth of 2 = 4 + 2 − 2 = 4 steps."
+   }
+  ]
+ },
+ "trap": "Try the jumps from big to small, and jump only if the two nodes stay different. If you jump when they become equal, you can land above the meeting point. Also let the root be its own parent.",
+ "code": "struct Lifting {\n    static const int LOG = 18;                      // 2^18 is more than 200,000\n    vector<array<int, LOG>> up;                     // up[v][j] = the node 2^j steps above v\n    vector<int> depth;\n    Lifting(const vector<vector<int>>& adj, int root) : up(adj.size()), depth(adj.size()) {\n        up[root][0] = root;\n        vector<int> order = {root};                 // parents come before their children\n        for (int i = 0; i < order.size(); i++) {\n            int v = order[i];\n            for (int j = 1; j < LOG; j++) up[v][j] = up[up[v][j - 1]][j - 1];\n            for (int u : adj[v]) if (u != up[v][0]) {\n                up[u][0] = v;\n                depth[u] = depth[v] + 1;\n                order.push_back(u);\n            }\n        }\n    }\n    int lift(int v, int k) {                        // k steps up, k < 2^18\n        for (int j = 0; j < LOG; j++) if (k >> j & 1) v = up[v][j];\n        return v;\n    }\n    int meet(int a, int b) {\n        if (depth[a] < depth[b]) swap(a, b);\n        a = lift(a, depth[a] - depth[b]);\n        if (a == b) return a;\n        for (int j = LOG - 1; j >= 0; j--)\n            if (up[a][j] != up[b][j]) a = up[a][j], b = up[b][j];\n        return up[a][0];\n    }\n    int distance(int a, int b) { return depth[a] + depth[b] - 2 * depth[meet(a, b)]; }\n};",
+ "proof": "mt19937 r(1);\nfor (int t = 0; t < 200; t++) {\n    int n = r() % 25 + 1;\n    vector<vector<int>> adj(n);\n    vector<int> par(n, 0);\n    for (int v = 1; v < n; v++) {\n        par[v] = max(0, v - 1 - (int)(r() % 4));\n        adj[v].push_back(par[v]);\n        adj[par[v]].push_back(v);\n    }\n    Lifting l(adj, 0);\n    for (int a = 0; a < n; a++) {\n        vector<int> way = {a};\n        while (way.back()) way.push_back(par[way.back()]);\n        for (int k = 0; k < 30; k++) assert(l.lift(a, k) == (k < way.size() ? way[k] : 0));\n        for (int b = 0; b < n; b++) {\n            int c = b, steps = 0;\n            while (find(way.begin(), way.end(), c) == way.end()) c = par[c], steps++;\n            steps += find(way.begin(), way.end(), c) - way.begin();\n            assert(l.meet(a, b) == c);\n            assert(l.distance(a, b) == steps);\n        }\n    }\n}",
+ "practice": [
+  {
+   "at": "CSES",
+   "id": "1687",
+   "name": "Company Queries I"
+  },
+  {
+   "at": "CSES",
+   "id": "1688",
+   "name": "Company Queries II"
+  },
+  {
+   "at": "CSES",
+   "id": "1135",
+   "name": "Distance Queries"
+  }
+ ],
+ "ask": {
+  "q": "A company has 200,000 workers, and a line of bosses can be very long. 200,000 questions each give a worker and a number k: who is k levels above this worker? What do you store?",
+  "options": [
+   "The direct boss of each worker, and you walk up k times",
+   "The full list of bosses above each worker",
+   "The boss 1, 2, 4, 8 and more levels above each worker"
+  ],
+  "a": 2,
+  "why": "Every k is a sum of powers of two, so at most 18 jumps are enough. In one long line, the full lists need about 20 billion numbers, and walking can take 200,000 steps per question."
+ }
+}

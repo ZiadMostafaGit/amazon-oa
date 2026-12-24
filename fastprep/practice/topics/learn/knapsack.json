@@ -1,0 +1,231 @@
+{
+ "slug": "knapsack",
+ "say": "Choose items with a weight and a value, so that the value is largest and the weight stays within a limit.",
+ "how": "Let best[w] be the largest value with a total weight of at most w. Take the items one by one. For each w, either leave the item, or take it and get best[w − weight] plus its value. Go from large w to small, so each item is used once. With 100 items and a limit of 100,000 that is 10 million steps, not 2¹⁰⁰ sets.",
+ "clues": [
+  "A budget or a bag with a limit, each item at most once, and the best total.",
+  "The limit is small enough to be an array size, up to about 10⁶.",
+  "“Which sums can you make with these numbers?”"
+ ],
+ "cost": "O(n · W), W is the limit",
+ "picture": {
+  "kind": "row",
+  "frames": [
+   {
+    "rows": [
+     {
+      "name": "limit",
+      "cells": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     },
+     {
+      "name": "best",
+      "cells": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "on": []
+     }
+    ],
+    "say": "The limit is 5. Weights 2, 3, 4 have values 3, 4, 6. What is the best total value?"
+   },
+   {
+    "rows": [
+     {
+      "name": "limit",
+      "cells": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     },
+     {
+      "name": "best",
+      "cells": [
+       0,
+       0,
+       3,
+       3,
+       3,
+       3
+      ],
+      "on": [
+       2,
+       3,
+       4,
+       5
+      ]
+     }
+    ],
+    "say": "Item one, weight 2, value 3. From limit 2 on, it fits."
+   },
+   {
+    "rows": [
+     {
+      "name": "limit",
+      "cells": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     },
+     {
+      "name": "best",
+      "cells": [
+       0,
+       0,
+       3,
+       3,
+       3,
+       7
+      ],
+      "on": [
+       2,
+       5
+      ]
+     }
+    ],
+    "say": "Item two, weight 3, value 4. At limit 5: leave it, 3, or take it, 4 + best[2] = 7."
+   },
+   {
+    "rows": [
+     {
+      "name": "limit",
+      "cells": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     },
+     {
+      "name": "best",
+      "cells": [
+       0,
+       0,
+       3,
+       4,
+       4,
+       7
+      ],
+      "on": [
+       3,
+       4
+      ]
+     }
+    ],
+    "say": "At limits 4 and 3, taking it gives 4 instead of 3."
+   },
+   {
+    "rows": [
+     {
+      "name": "limit",
+      "cells": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     },
+     {
+      "name": "best",
+      "cells": [
+       0,
+       0,
+       3,
+       4,
+       6,
+       7
+      ],
+      "on": [
+       4,
+       5
+      ]
+     }
+    ],
+    "say": "Item three, weight 4, value 6. Limit 5 keeps 7, limit 4 becomes 6."
+   },
+   {
+    "rows": [
+     {
+      "name": "limit",
+      "cells": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     },
+     {
+      "name": "best",
+      "cells": [
+       0,
+       0,
+       3,
+       4,
+       6,
+       7
+      ],
+      "on": [],
+      "done": [
+       5
+      ]
+     }
+    ],
+    "say": "The best is 7: items one and two. The most valuable item alone gives only 6."
+   }
+  ]
+ },
+ "trap": "Going from small w to large when each item may be used once. Then best[w − weight] can already hold this item, and you take it twice. Go from large to small.",
+ "code": "// items are {weight, value}, each used at most once, total weight at most limit\nlong long bestValue(const vector<pair<int, int>>& items, int limit) {\n    vector<long long> best(limit + 1, 0);        // best[w] = largest value with weight <= w\n    for (auto [weight, value] : items)\n        for (int w = limit; w >= weight; w--)    // large to small: the item is used once\n            best[w] = max(best[w], best[w - weight] + value);\n    return best[limit];\n}\n\n// the same, but you may take each item as many times as you like\nlong long bestValueRepeat(const vector<pair<int, int>>& items, int limit) {\n    vector<long long> best(limit + 1, 0);\n    for (auto [weight, value] : items)\n        for (int w = weight; w <= limit; w++)    // small to large: it may come again\n            best[w] = max(best[w], best[w - weight] + value);\n    return best[limit];\n}",
+ "proof": "mt19937 r(1);\nfor (int t = 0; t < 500; t++) {\n    int n = r() % 7, limit = r() % 16;\n    vector<pair<int, int>> it(n);\n    for (auto& [w, v] : it) { w = 1 + r() % 8; v = r() % 20; }\n    long long once = 0, repeat = 0;\n    for (int mask = 0; mask < 1 << n; mask++) {\n        int w = 0, v = 0;\n        for (int i = 0; i < n; i++) if (mask >> i & 1) { w += it[i].first; v += it[i].second; }\n        if (w <= limit) once = max(once, (long long)v);\n    }\n    function<void(int, int, long long)> go = [&](int i, int left, long long v) {\n        repeat = max(repeat, v);\n        if (i == n) return;\n        for (int k = 0; k * it[i].first <= left; k++) go(i + 1, left - k * it[i].first, v + k * it[i].second);\n    };\n    go(0, limit, 0);\n    assert(bestValue(it, limit) == once);\n    assert(bestValueRepeat(it, limit) == repeat);\n}",
+ "practice": [
+  {
+   "at": "CSES",
+   "id": "1158",
+   "name": "Book Shop"
+  },
+  {
+   "at": "CSES",
+   "id": "1745",
+   "name": "Money Sums"
+  },
+  {
+   "at": "CSES",
+   "id": "1636",
+   "name": "Coin Combinations II"
+  }
+ ],
+ "ask": {
+  "q": "An exam lasts 90 minutes and has 40 tasks. Each task takes some whole minutes and gives some points, all or nothing. Get as many points as possible.",
+  "options": [
+   "For each number of minutes up to 90, store the most points, and add the tasks one by one",
+   "Do the tasks with the most points per minute first, as long as they fit",
+   "Try all 2⁴⁰ sets of tasks"
+  ],
+  "a": 0,
+  "why": "That is only 90 · 40 = 3,600 steps. Points per minute is tempting, but with tasks of 50, 45 and 45 minutes for 60, 50 and 50 points it takes the first and stops at 60. The other two give 100."
+ }
+}

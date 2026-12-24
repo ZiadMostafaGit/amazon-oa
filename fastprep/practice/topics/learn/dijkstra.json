@@ -1,0 +1,208 @@
+{
+ "slug": "dijkstra",
+ "say": "Find the cheapest way from one place to every other place, when the roads have different lengths.",
+ "how": "Keep the best distance known so far for each point. Always take the unfinished point with the smallest distance. It is final: any other way to it goes through a point that is at least as far, and no length is negative. Then see if its roads make a neighbour cheaper. A heap finds the smallest, so 200,000 roads take about 4 million steps.",
+ "clues": [
+  "Roads with lengths, times or prices, and none of them is negative.",
+  "“The cheapest” or “the fastest” way, where steps have different costs.",
+  "One start point, with n and m up to 200,000."
+ ],
+ "cost": "O((n + m) log n)",
+ "picture": {
+  "kind": "graph",
+  "nodes": {
+   "A": [
+    12,
+    32
+   ],
+   "B": [
+    50,
+    14
+   ],
+   "C": [
+    50,
+    50
+   ],
+   "D": [
+    88,
+    32
+   ]
+  },
+  "edges": [
+   [
+    "A",
+    "B",
+    4
+   ],
+   [
+    "A",
+    "C",
+    1
+   ],
+   [
+    "B",
+    "C",
+    2
+   ],
+   [
+    "B",
+    "D",
+    1
+   ],
+   [
+    "C",
+    "D",
+    5
+   ]
+  ],
+  "frames": [
+   {
+    "on": [
+     "A"
+    ],
+    "label": {
+     "A": "0",
+     "B": "∞",
+     "C": "∞",
+     "D": "∞"
+    },
+    "say": "What is the cheapest way from A to D? A has distance 0, the others are not known."
+   },
+   {
+    "on": [
+     "B",
+     "C"
+    ],
+    "done": [
+     "A"
+    ],
+    "walk": [
+     [
+      "A",
+      "B"
+     ],
+     [
+      "A",
+      "C"
+     ]
+    ],
+    "label": {
+     "A": "0",
+     "B": "4",
+     "C": "1",
+     "D": "∞"
+    },
+    "say": "A is finished. Its roads give B the distance 4 and C the distance 1."
+   },
+   {
+    "on": [
+     "B",
+     "D"
+    ],
+    "done": [
+     "A",
+     "C"
+    ],
+    "walk": [
+     [
+      "B",
+      "C"
+     ],
+     [
+      "C",
+      "D"
+     ]
+    ],
+    "label": {
+     "A": "0",
+     "B": "3",
+     "C": "1",
+     "D": "6"
+    },
+    "say": "C is the smallest, so 1 is final. Through C, B costs 1 + 2 = 3, not 4. D costs 6."
+   },
+   {
+    "on": [
+     "D"
+    ],
+    "done": [
+     "A",
+     "C",
+     "B"
+    ],
+    "walk": [
+     [
+      "B",
+      "D"
+     ]
+    ],
+    "label": {
+     "A": "0",
+     "B": "3",
+     "C": "1",
+     "D": "4"
+    },
+    "say": "B is next, with 3. Through B, D costs 3 + 1 = 4, not 6."
+   },
+   {
+    "done": [
+     "A",
+     "C",
+     "B",
+     "D"
+    ],
+    "walk": [
+     [
+      "A",
+      "C"
+     ],
+     [
+      "B",
+      "C"
+     ],
+     [
+      "B",
+      "D"
+     ]
+    ],
+    "label": {
+     "A": "0",
+     "B": "3",
+     "C": "1",
+     "D": "4"
+    },
+    "say": "D is finished with 4. The way is A, C, B, D: three roads, but the cheapest."
+   }
+  ]
+ },
+ "trap": "Working with old entries. A point can be in the heap many times: skip an entry when its distance is larger than dist[v]. And with a negative length, Dijkstra gives wrong answers.",
+ "code": "const long long INF = 4e18;\n\n// adj[v] = pairs {neighbour, length}; returns the distance from start to every point\nvector<long long> cheapest(const vector<vector<pair<int, int>>>& adj, int start) {\n    vector<long long> dist(adj.size(), INF);\n    using Entry = pair<long long, int>;                  // {distance, point}\n    priority_queue<Entry, vector<Entry>, greater<Entry>> heap;\n    dist[start] = 0;\n    heap.push({0, start});\n    while (!heap.empty()) {\n        auto [d, v] = heap.top();\n        heap.pop();\n        if (d > dist[v]) continue;                       // old entry: v got cheaper later\n        for (auto [u, length] : adj[v])\n            if (d + length < dist[u]) {\n                dist[u] = d + length;\n                heap.push({dist[u], u});\n            }\n    }\n    return dist;                                         // INF: cannot be reached\n}",
+ "proof": "mt19937 r(1);\nfor (int t = 0; t < 800; t++) {\n    int n = 1 + r() % 8, m = r() % 18;\n    vector<vector<pair<int, int>>> adj(n);\n    vector<vector<long long>> d(n, vector<long long>(n, INF));\n    for (int i = 0; i < n; i++) d[i][i] = 0;\n    for (int i = 0; i < m; i++) {\n        int a = r() % n, b = r() % n, w = r() % 12;\n        adj[a].push_back({b, w});\n        d[a][b] = min(d[a][b], (long long)w);\n    }\n    for (int k = 0; k < n; k++) for (int i = 0; i < n; i++) for (int j = 0; j < n; j++)\n        if (d[i][k] < INF && d[k][j] < INF) d[i][j] = min(d[i][j], d[i][k] + d[k][j]);\n    for (int s = 0; s < n; s++) assert(cheapest(adj, s) == d[s]);\n}",
+ "practice": [
+  {
+   "at": "CSES",
+   "id": "1671",
+   "name": "Shortest Routes I"
+  },
+  {
+   "at": "Codeforces",
+   "id": "20C",
+   "name": "Dijkstra?"
+  },
+  {
+   "at": "CSES",
+   "id": "1195",
+   "name": "Flight Discount"
+  }
+ ],
+ "ask": {
+  "q": "A city has 100,000 crossings and 200,000 streets, and each street takes between 1 and 100 minutes. What is the fastest drive from home to work?",
+  "options": [
+   "The drive that uses the fewest streets",
+   "Always go on from the crossing you can reach earliest, and update the crossings next to it",
+   "At each crossing, take the street that needs the least time"
+  ],
+  "a": 1,
+  "why": "The crossing with the earliest time can never be reached earlier, so its time is final. The fewest streets is tempting, but one street of 100 minutes is worse than three of 10."
+ }
+}

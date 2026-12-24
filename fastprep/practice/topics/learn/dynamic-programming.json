@@ -1,0 +1,254 @@
+{
+ "slug": "dynamic-programming",
+ "say": "Solve the small versions of a problem first, store their answers, and build the big answer from them.",
+ "how": "First say in words what dp[x] means. Then ask what the last step can be. Each possible last step leaves a smaller x, and its answer is already stored. Combine those answers, and fill the table from small to large. To pay 1,000 with 3 kinds of coins takes 3,000 small steps, while the number of ways to pay is far too large to list.",
+ "clues": [
+  "“How many ways” or “the least cost”, and each choice leaves the same problem, only smaller.",
+  "Trying everything would solve the same small problem again and again.",
+  "Greedy fails on a small example."
+ ],
+ "cost": "O(number of states × choices for each)",
+ "picture": {
+  "kind": "row",
+  "frames": [
+   {
+    "rows": [
+     {
+      "name": "pay",
+      "cells": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "on": [
+       6
+      ]
+     },
+     {
+      "name": "coins",
+      "cells": [
+       0,
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      "on": [
+       0
+      ]
+     }
+    ],
+    "say": "Coins 1, 3 and 4. What is the fewest coins to pay 6? To pay 0 you need none."
+   },
+   {
+    "rows": [
+     {
+      "name": "pay",
+      "cells": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ]
+     },
+     {
+      "name": "coins",
+      "cells": [
+       0,
+       1,
+       2,
+       "",
+       "",
+       "",
+       ""
+      ],
+      "on": [
+       1,
+       2
+      ]
+     }
+    ],
+    "say": "For 1 and 2, only coin 1 fits. Each needs one coin more than the amount before."
+   },
+   {
+    "rows": [
+     {
+      "name": "pay",
+      "cells": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ]
+     },
+     {
+      "name": "coins",
+      "cells": [
+       0,
+       1,
+       2,
+       1,
+       1,
+       "",
+       ""
+      ],
+      "on": [
+       3,
+       4
+      ]
+     }
+    ],
+    "say": "3 and 4 are coins themselves: 1 coin each."
+   },
+   {
+    "rows": [
+     {
+      "name": "pay",
+      "cells": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "on": [
+       5
+      ]
+     },
+     {
+      "name": "coins",
+      "cells": [
+       0,
+       1,
+       2,
+       1,
+       1,
+       2,
+       ""
+      ],
+      "on": [
+       1,
+       2,
+       4
+      ]
+     }
+    ],
+    "say": "Pay 5: the last coin is 1, 3 or 4, which leaves 4, 2 or 1. The best is 1 + 1 = 2."
+   },
+   {
+    "rows": [
+     {
+      "name": "pay",
+      "cells": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "on": [
+       6
+      ]
+     },
+     {
+      "name": "coins",
+      "cells": [
+       0,
+       1,
+       2,
+       1,
+       1,
+       2,
+       2
+      ],
+      "on": [
+       2,
+       3,
+       5
+      ]
+     }
+    ],
+    "say": "Pay 6: the last coin leaves 5, 3 or 2. They need 2, 1 and 2. The best is 1 + 1 = 2."
+   },
+   {
+    "rows": [
+     {
+      "name": "pay",
+      "cells": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ]
+     },
+     {
+      "name": "coins",
+      "cells": [
+       0,
+       1,
+       2,
+       1,
+       1,
+       2,
+       2
+      ],
+      "on": [],
+      "done": [
+       6
+      ]
+     }
+    ],
+    "say": "The answer is 2 coins: 3 + 3. Taking the 4 first would need three: 4 + 1 + 1."
+   }
+  ]
+ },
+ "trap": "Writing a formula before you know what dp[x] means. First write that sentence, then the answer for the smallest x, then the order to fill. Most wrong DPs have a wrong start value.",
+ "code": "// the fewest coins that add up to amount, or -1 if it cannot be done\nint fewestCoins(const vector<int>& coins, int amount) {\n    const int INF = 1e9;\n    vector<int> dp(amount + 1, INF);             // dp[x] = the fewest coins to pay x\n    dp[0] = 0;                                   // the start: nothing to pay\n    for (int x = 1; x <= amount; x++)            // small to large\n        for (int c : coins)                      // c = the last coin\n            if (c <= x) dp[x] = min(dp[x], dp[x - c] + 1);\n    return dp[amount] >= INF ? -1 : dp[amount];\n}",
+ "proof": "mt19937 r(1);\nfor (int t = 0; t < 400; t++) {\n    vector<int> coins(1 + r() % 3);\n    for (int& c : coins) c = 1 + r() % 7;\n    for (int amount = 0; amount <= 14; amount++) {\n        int best = 1000;\n        function<void(int, int, int)> pay = [&](int i, int left, int used) {\n            if (left == 0) { best = min(best, used); return; }\n            if (i == coins.size()) return;\n            for (int k = 0; k * coins[i] <= left; k++) pay(i + 1, left - k * coins[i], used + k);\n        };\n        pay(0, amount, 0);\n        assert(fewestCoins(coins, amount) == (best == 1000 ? -1 : best));\n    }\n}",
+ "practice": [
+  {
+   "at": "CSES",
+   "id": "1633",
+   "name": "Dice Combinations"
+  },
+  {
+   "at": "CSES",
+   "id": "1637",
+   "name": "Removing Digits"
+  },
+  {
+   "at": "Codeforces",
+   "id": "455A",
+   "name": "Boredom"
+  }
+ ],
+ "ask": {
+  "q": "You climb 50 stairs, 1 or 2 at a time. Some stairs are broken, and you may not step on them. In how many ways can you reach the top?",
+  "options": [
+   "Walk through every way, one by one, and count",
+   "For each stair, add the ways to reach the two stairs before it; a broken stair has 0 ways",
+   "Take 2⁵⁰, and subtract the number of broken stairs"
+  ],
+  "a": 1,
+  "why": "The last move came from one of the two stairs before, so 50 small additions are enough. Without broken stairs there are already 20 billion ways, too many to walk through one by one."
+ }
+}

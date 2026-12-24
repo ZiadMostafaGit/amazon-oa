@@ -1,0 +1,227 @@
+{
+ "slug": "hash-tables",
+ "say": "Ask “have I seen this before?” or “how many times?” and get the answer in one step.",
+ "how": "A hash map stores pairs: a key and its value. It turns the key into a number, and that number says which box to look in, so it does not search the other boxes. One look takes about one step, even with a million keys stored. A set is the same thing with keys only.",
+ "clues": [
+  "You need to know whether a value came before, or how often.",
+  "You look for a partner: two items with a given sum or difference.",
+  "The keys are words or huge numbers, so they cannot be array positions."
+ ],
+ "cost": "O(1) per look, on average",
+ "picture": {
+  "kind": "row",
+  "frames": [
+   {
+    "rows": [
+     {
+      "name": "list",
+      "cells": [
+       8,
+       1,
+       5,
+       9,
+       6
+      ]
+     },
+     {
+      "name": "seen",
+      "cells": [
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     }
+    ],
+    "say": "Which two numbers add up to 14?"
+   },
+   {
+    "rows": [
+     {
+      "name": "list",
+      "cells": [
+       8,
+       1,
+       5,
+       9,
+       6
+      ],
+      "on": [
+       0
+      ]
+     },
+     {
+      "name": "seen",
+      "cells": [
+       8,
+       "",
+       "",
+       "",
+       ""
+      ],
+      "on": [
+       0
+      ]
+     }
+    ],
+    "say": "8 needs a 6. Nothing is stored yet, so store the 8."
+   },
+   {
+    "rows": [
+     {
+      "name": "list",
+      "cells": [
+       8,
+       1,
+       5,
+       9,
+       6
+      ],
+      "on": [
+       1
+      ]
+     },
+     {
+      "name": "seen",
+      "cells": [
+       8,
+       1,
+       "",
+       "",
+       ""
+      ],
+      "on": [
+       1
+      ]
+     }
+    ],
+    "say": "1 needs a 13. It is not stored, so store the 1."
+   },
+   {
+    "rows": [
+     {
+      "name": "list",
+      "cells": [
+       8,
+       1,
+       5,
+       9,
+       6
+      ],
+      "on": [
+       2
+      ]
+     },
+     {
+      "name": "seen",
+      "cells": [
+       8,
+       1,
+       5,
+       "",
+       ""
+      ],
+      "on": [
+       2
+      ]
+     }
+    ],
+    "say": "5 needs a 9. Not stored yet, so store the 5."
+   },
+   {
+    "rows": [
+     {
+      "name": "list",
+      "cells": [
+       8,
+       1,
+       5,
+       9,
+       6
+      ],
+      "on": [
+       3
+      ]
+     },
+     {
+      "name": "seen",
+      "cells": [
+       8,
+       1,
+       5,
+       "",
+       ""
+      ],
+      "on": [
+       2
+      ]
+     }
+    ],
+    "say": "9 needs a 5. One look, and the 5 is there."
+   },
+   {
+    "rows": [
+     {
+      "name": "list",
+      "cells": [
+       8,
+       1,
+       5,
+       9,
+       6
+      ],
+      "done": [
+       2,
+       3
+      ]
+     },
+     {
+      "name": "seen",
+      "cells": [
+       8,
+       1,
+       5,
+       "",
+       ""
+      ],
+      "done": [
+       2
+      ]
+     }
+    ],
+    "say": "5 + 9 = 14. One pass over the list, without trying every pair."
+   }
+  ]
+ },
+ "trap": "On Codeforces, people send inputs that make unordered_map very slow. Use map there: it costs O(log n) and is always safe. Also, m[x] adds x to the map, so use m.count(x) when you only ask.",
+ "code": "// positions of two numbers that add up to target, or {-1, -1}\npair<int, int> twoSum(const vector<int>& a, int target) {\n    unordered_map<int, int> where;               // value -> its position\n    for (int i = 0; i < a.size(); i++) {\n        auto it = where.find(target - a[i]);     // find never adds a key\n        if (it != where.end()) return {it->second, i};\n        where[a[i]] = i;                         // after looking: i cannot pair with itself\n    }\n    return {-1, -1};\n}\n\n// how many times each word appears\nmap<string, int> countWords(const vector<string>& words) {\n    map<string, int> times;                      // same calls, sorted keys, O(log n)\n    for (const string& w : words) times[w]++;    // a new key starts at 0\n    return times;\n}",
+ "proof": "mt19937 r(1);\nfor (int t = 0; t < 1000; t++) {\n    vector<int> a(r() % 9);\n    for (int& v : a) v = (int)(r() % 21) - 10;\n    int target = (int)(r() % 31) - 15;\n    bool exists = false;\n    for (int i = 0; i < a.size(); i++) for (int j = 0; j < i; j++) exists |= a[i] + a[j] == target;\n    auto [x, y] = twoSum(a, target);\n    assert((x != -1) == exists);\n    if (exists) assert(x < y && y < a.size() && a[x] + a[y] == target);\n    vector<string> w(r() % 9);\n    for (string& s : w) s = string(1 + r() % 2, 'a' + r() % 2);\n    auto times = countWords(w);\n    int total = 0;\n    for (auto& [s, c] : times) { assert(c == count(w.begin(), w.end(), s)); total += c; }\n    assert(total == w.size());\n}",
+ "practice": [
+  {
+   "at": "CSES",
+   "id": "1621",
+   "name": "Distinct Numbers"
+  },
+  {
+   "at": "Codeforces",
+   "id": "4C",
+   "name": "Registration System"
+  },
+  {
+   "at": "Codeforces",
+   "id": "1520D",
+   "name": "Same Differences"
+  }
+ ],
+ "ask": {
+  "q": "You read 200,000 user names one by one. For each name you must print, right away, how many times it came earlier.",
+  "options": [
+   "Compare it with every earlier name",
+   "Keep a count for each name, and look it up",
+   "Sort all the names first, then count"
+  ],
+  "a": 1,
+  "why": "One look gives the count. Comparing with every earlier name is about 20 billion steps, and sorting first is not possible when you must answer right away."
+ }
+}

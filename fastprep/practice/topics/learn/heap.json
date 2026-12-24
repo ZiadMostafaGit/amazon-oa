@@ -1,0 +1,258 @@
+{
+ "slug": "heap",
+ "say": "Get the smallest (or the largest) item at any moment, while new items keep coming.",
+ "how": "A heap keeps its best item on top. Looking at the top takes one step. Adding or removing repairs one path through the heap, about log n steps: 20 for a million items. Sorting everything again after each change would take 20 million. In C++ it is priority_queue: it gives the largest, or the smallest if you add greater.",
+ "clues": [
+  "Again and again: take the best item, change it, put it back.",
+  "New items arrive while you need the best one so far.",
+  "You need the k largest items of a long list."
+ ],
+ "cost": "O(log n) to add or remove, O(1) to look",
+ "picture": {
+  "kind": "row",
+  "frames": [
+   {
+    "rows": [
+     {
+      "name": "list",
+      "cells": [
+       5,
+       1,
+       8,
+       3,
+       9,
+       6
+      ]
+     },
+     {
+      "name": "heap",
+      "cells": [
+       "",
+       "",
+       ""
+      ]
+     }
+    ],
+    "say": "Which are the 3 largest numbers? Keep only 3, with the smallest of them on top."
+   },
+   {
+    "rows": [
+     {
+      "name": "list",
+      "cells": [
+       5,
+       1,
+       8,
+       3,
+       9,
+       6
+      ],
+      "on": [
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "name": "heap",
+      "cells": [
+       1,
+       5,
+       8
+      ],
+      "ptr": {
+       "top": 0
+      },
+      "on": [
+       0
+      ]
+     }
+    ],
+    "say": "The first three go in: 5, 1 and 8. The smallest, 1, is on top."
+   },
+   {
+    "rows": [
+     {
+      "name": "list",
+      "cells": [
+       5,
+       1,
+       8,
+       3,
+       9,
+       6
+      ],
+      "on": [
+       3
+      ],
+      "off": [
+       1
+      ]
+     },
+     {
+      "name": "heap",
+      "cells": [
+       3,
+       5,
+       8
+      ],
+      "ptr": {
+       "top": 0
+      },
+      "on": [
+       0
+      ]
+     }
+    ],
+    "say": "3 comes. It is larger than the top, so the 1 leaves. Now 3 is on top."
+   },
+   {
+    "rows": [
+     {
+      "name": "list",
+      "cells": [
+       5,
+       1,
+       8,
+       3,
+       9,
+       6
+      ],
+      "on": [
+       4
+      ],
+      "off": [
+       1,
+       3
+      ]
+     },
+     {
+      "name": "heap",
+      "cells": [
+       5,
+       8,
+       9
+      ],
+      "ptr": {
+       "top": 0
+      },
+      "on": [
+       0
+      ]
+     }
+    ],
+    "say": "9 comes. The top, 3, is the smallest of the four, so it leaves."
+   },
+   {
+    "rows": [
+     {
+      "name": "list",
+      "cells": [
+       5,
+       1,
+       8,
+       3,
+       9,
+       6
+      ],
+      "on": [
+       5
+      ],
+      "off": [
+       0,
+       1,
+       3
+      ]
+     },
+     {
+      "name": "heap",
+      "cells": [
+       6,
+       8,
+       9
+      ],
+      "ptr": {
+       "top": 0
+      },
+      "on": [
+       0
+      ]
+     }
+    ],
+    "say": "6 comes. It is larger than 5, so the 5 leaves."
+   },
+   {
+    "rows": [
+     {
+      "name": "list",
+      "cells": [
+       5,
+       1,
+       8,
+       3,
+       9,
+       6
+      ],
+      "done": [
+       2,
+       4,
+       5
+      ],
+      "off": [
+       0,
+       1,
+       3
+      ]
+     },
+     {
+      "name": "heap",
+      "cells": [
+       6,
+       8,
+       9
+      ],
+      "ptr": {
+       "top": 0
+      },
+      "done": [
+       0,
+       1,
+       2
+      ]
+     }
+    ],
+    "say": "6, 8 and 9 are the three largest. Each step only looked at the top."
+   }
+  ]
+ },
+ "trap": "Forgetting that priority_queue puts the largest on top. For the smallest, write priority_queue<int, vector<int>, greater<int>>. And never call top() or pop() on an empty one.",
+ "code": "// the k largest numbers, from small to large\nvector<int> kLargest(const vector<int>& a, int k) {\n    priority_queue<int, vector<int>, greater<int>> kept;     // the smallest is on top\n    for (int x : a) {\n        kept.push(x);\n        if (kept.size() > k) kept.pop();                     // the smallest of k + 1 is out\n    }\n    vector<int> result;\n    while (!kept.empty()) {\n        result.push_back(kept.top());\n        kept.pop();\n    }\n    return result;\n}\n\n// the largest on top: priority_queue<int> q;",
+ "proof": "mt19937 r(1);\nfor (int t = 0; t < 1000; t++) {\n    vector<int> a(r() % 12);\n    for (int& v : a) v = (int)(r() % 20) - 5;\n    auto s = a;\n    sort(s.begin(), s.end());\n    for (int k = 0; k <= a.size() + 1; k++) {\n        vector<int> slow(s.end() - min(k, (int)s.size()), s.end());\n        assert(kLargest(a, k) == slow);\n    }\n}",
+ "practice": [
+  {
+   "at": "Codeforces",
+   "id": "1800C2",
+   "name": "Powering the Hero (hard version)"
+  },
+  {
+   "at": "Codeforces",
+   "id": "1526C2",
+   "name": "Potions (Hard Version)"
+  },
+  {
+   "at": "CSES",
+   "id": "1161",
+   "name": "Stick Divisions"
+  }
+ ],
+ "ask": {
+  "q": "In a hospital, patients arrive all day, each with a number that says how urgent they are. Whenever a doctor is free, the most urgent waiting patient goes in. There are 200,000 events.",
+  "options": [
+   "Sort the waiting patients again after every arrival",
+   "Call the patients in the order they arrived",
+   "Keep the waiting patients so that the most urgent is always on top, and repair the order after each change"
+  ],
+  "a": 2,
+  "why": "Each arrival and each call costs about 18 steps. Sorting again every time also gives the right patient, but with many people waiting it takes billions of steps."
+ }
+}

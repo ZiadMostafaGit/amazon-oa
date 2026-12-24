@@ -1,0 +1,297 @@
+{
+ "slug": "sparse-table",
+ "say": "Find the smallest value between two positions in one step, on an array that never changes.",
+ "how": "First save the minimum of every block of length 1, 2, 4, 8 and so on. Each block is two saved blocks of half the length, so it takes one step to fill. Any range is covered by two saved blocks: one starts at its left end, and one stops at its right end. They may overlap, and that is fine, because using a value twice does not change a minimum. For a million items there are 20 lengths, and each question reads only 2 values.",
+ "clues": [
+  "Many questions about the min, the max or the GCD of a range.",
+  "The array never changes between the questions.",
+  "There are millions of questions, so each one must be answered in O(1)."
+ ],
+ "cost": "O(n log n) to build, O(1) per question",
+ "picture": {
+  "kind": "row",
+  "frames": [
+   {
+    "rows": [
+     {
+      "name": "array",
+      "cells": [
+       5,
+       2,
+       7,
+       3,
+       6,
+       1,
+       8,
+       4
+      ],
+      "win": [
+       0,
+       5
+      ]
+     }
+    ],
+    "say": "What is the smallest value from position 0 to position 5?"
+   },
+   {
+    "rows": [
+     {
+      "name": "array",
+      "cells": [
+       5,
+       2,
+       7,
+       3,
+       6,
+       1,
+       8,
+       4
+      ],
+      "on": [
+       0,
+       1
+      ]
+     },
+     {
+      "name": "len 2",
+      "cells": [
+       2,
+       2,
+       3,
+       3,
+       1,
+       1,
+       4
+      ],
+      "on": [
+       0
+      ]
+     }
+    ],
+    "say": "Before any question, save the minimum of every block of 2. The first is min(5, 2) = 2."
+   },
+   {
+    "rows": [
+     {
+      "name": "array",
+      "cells": [
+       5,
+       2,
+       7,
+       3,
+       6,
+       1,
+       8,
+       4
+      ]
+     },
+     {
+      "name": "len 2",
+      "cells": [
+       2,
+       2,
+       3,
+       3,
+       1,
+       1,
+       4
+      ],
+      "on": [
+       0,
+       2
+      ]
+     },
+     {
+      "name": "len 4",
+      "cells": [
+       2,
+       2,
+       1,
+       1,
+       1
+      ],
+      "on": [
+       0
+      ]
+     }
+    ],
+    "say": "A block of 4 is two blocks of 2. The first is min(2, 3) = 2."
+   },
+   {
+    "rows": [
+     {
+      "name": "array",
+      "cells": [
+       5,
+       2,
+       7,
+       3,
+       6,
+       1,
+       8,
+       4
+      ],
+      "win": [
+       0,
+       3
+      ]
+     },
+     {
+      "name": "len 2",
+      "cells": [
+       2,
+       2,
+       3,
+       3,
+       1,
+       1,
+       4
+      ]
+     },
+     {
+      "name": "len 4",
+      "cells": [
+       2,
+       2,
+       1,
+       1,
+       1
+      ],
+      "on": [
+       0
+      ]
+     }
+    ],
+    "say": "Now the question. It has 6 values, so use blocks of 4. One starts at position 0: its minimum is 2."
+   },
+   {
+    "rows": [
+     {
+      "name": "array",
+      "cells": [
+       5,
+       2,
+       7,
+       3,
+       6,
+       1,
+       8,
+       4
+      ],
+      "win": [
+       2,
+       5
+      ]
+     },
+     {
+      "name": "len 2",
+      "cells": [
+       2,
+       2,
+       3,
+       3,
+       1,
+       1,
+       4
+      ]
+     },
+     {
+      "name": "len 4",
+      "cells": [
+       2,
+       2,
+       1,
+       1,
+       1
+      ],
+      "on": [
+       2
+      ]
+     }
+    ],
+    "say": "The other must stop at position 5, so it starts at position 2: its minimum is 1."
+   },
+   {
+    "rows": [
+     {
+      "name": "array",
+      "cells": [
+       5,
+       2,
+       7,
+       3,
+       6,
+       1,
+       8,
+       4
+      ],
+      "win": [
+       0,
+       5
+      ],
+      "done": [
+       5
+      ]
+     },
+     {
+      "name": "len 2",
+      "cells": [
+       2,
+       2,
+       3,
+       3,
+       1,
+       1,
+       4
+      ]
+     },
+     {
+      "name": "len 4",
+      "cells": [
+       2,
+       2,
+       1,
+       1,
+       1
+      ],
+      "on": [
+       0,
+       2
+      ]
+     }
+    ],
+    "say": "min(2, 1) = 1. Positions 2 and 3 were in both blocks, and that did no harm."
+   }
+  ]
+ },
+ "trap": "Using it for sums. The two blocks overlap, so the middle would be added twice. It works for min, max and GCD, where using a value twice changes nothing. For sums use prefix sums, and if values change use a segment tree.",
+ "code": "struct SparseTable {\n    vector<vector<int>> best;       // best[j][i] = the minimum of the 2^j values from i\n\n    SparseTable(const vector<int>& a) : best(1, a) {\n        int n = a.size();\n        for (int j = 1; (1 << j) <= n; j++) {\n            int half = 1 << (j - 1);\n            best.push_back(vector<int>(n - 2 * half + 1));\n            for (int i = 0; i + 2 * half <= n; i++)\n                best[j][i] = min(best[j - 1][i], best[j - 1][i + half]);\n        }\n    }\n    int query(int l, int r) const {             // both ends are included\n        int j = __lg(r - l + 1);                // the longest block that fits\n        return min(best[j][l], best[j][r - (1 << j) + 1]);\n    }\n};",
+ "proof": "mt19937 r(1);\nfor (int t = 0; t < 400; t++) {\n    int n = r() % 20 + 1;\n    vector<int> a(n);\n    for (int& v : a) v = r() % 50;\n    SparseTable s(a);\n    for (int i = 0; i < n; i++)\n        for (int j = i; j < n; j++)\n            assert(s.query(i, j) == *min_element(a.begin() + i, a.begin() + j + 1));\n}",
+ "practice": [
+  {
+   "at": "CSES",
+   "id": "1647",
+   "name": "Static Range Minimum Queries"
+  },
+  {
+   "at": "Codeforces",
+   "id": "1548B",
+   "name": "Integers Have Friends"
+  },
+  {
+   "at": "Codeforces",
+   "id": "474F",
+   "name": "Ant colony"
+  }
+ ],
+ "ask": {
+  "q": "You have the temperatures of 500,000 past days, and 5 million questions: what was the highest temperature from day l to day r? What do you save?",
+  "options": [
+   "The highest temperature of the first k days, for every k",
+   "All temperatures in one heap",
+   "The highest temperature of every block of 1, 2, 4, 8, … days"
+  ],
+  "a": 2,
+  "why": "Two saved blocks cover any range, so each question takes 2 lookups. The best of the first k days works only when l is the first day: you can subtract sums, but you cannot subtract a maximum."
+ }
+}

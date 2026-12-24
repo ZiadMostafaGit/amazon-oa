@@ -1,0 +1,280 @@
+{
+ "slug": "prefix-sums",
+ "say": "Get the sum of any stretch of an array with one subtraction, after one pass to prepare.",
+ "how": "Let p[i] be the sum of the first i numbers. The sum from l to r is everything up to r minus everything before l: p[r + 1] − p[l]. So 200,000 questions cost 200,000 subtractions. It also works backwards: to add x to a whole range, write +x at l and −x after r, and add up once at the end.",
+ "clues": [
+  "Many questions ask for the sum from l to r, and the array does not change.",
+  "Many updates add x to a whole range, and you read the array only at the end.",
+  "You count the subarrays with a given sum."
+ ],
+ "cost": "O(n) to prepare, O(1) per question",
+ "picture": {
+  "kind": "row",
+  "frames": [
+   {
+    "rows": [
+     {
+      "name": "a",
+      "cells": [
+       3,
+       1,
+       4,
+       1,
+       5,
+       9
+      ],
+      "win": [
+       2,
+       4
+      ]
+     },
+     {
+      "name": "p",
+      "cells": [
+       0,
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     }
+    ],
+    "say": "What is 4 + 1 + 5? Many more stretches will be asked, so prepare first."
+   },
+   {
+    "rows": [
+     {
+      "name": "a",
+      "cells": [
+       3,
+       1,
+       4,
+       1,
+       5,
+       9
+      ],
+      "win": [
+       2,
+       4
+      ]
+     },
+     {
+      "name": "p",
+      "cells": [
+       0,
+       3,
+       4,
+       "",
+       "",
+       "",
+       ""
+      ],
+      "on": [
+       1,
+       2
+      ]
+     }
+    ],
+    "say": "p[i] is the sum of the first i numbers: 0, then 3, then 3 + 1 = 4."
+   },
+   {
+    "rows": [
+     {
+      "name": "a",
+      "cells": [
+       3,
+       1,
+       4,
+       1,
+       5,
+       9
+      ],
+      "win": [
+       2,
+       4
+      ]
+     },
+     {
+      "name": "p",
+      "cells": [
+       0,
+       3,
+       4,
+       8,
+       9,
+       14,
+       23
+      ],
+      "on": [
+       3,
+       4,
+       5,
+       6
+      ]
+     }
+    ],
+    "say": "One pass fills the rest. Each sum is the one before it plus one number."
+   },
+   {
+    "rows": [
+     {
+      "name": "a",
+      "cells": [
+       3,
+       1,
+       4,
+       1,
+       5,
+       9
+      ],
+      "win": [
+       2,
+       4
+      ],
+      "on": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ]
+     },
+     {
+      "name": "p",
+      "cells": [
+       0,
+       3,
+       4,
+       8,
+       9,
+       14,
+       23
+      ],
+      "on": [
+       5
+      ]
+     }
+    ],
+    "say": "Everything up to the 5 adds up to 14. That is a bit too much."
+   },
+   {
+    "rows": [
+     {
+      "name": "a",
+      "cells": [
+       3,
+       1,
+       4,
+       1,
+       5,
+       9
+      ],
+      "win": [
+       2,
+       4
+      ],
+      "off": [
+       0,
+       1
+      ],
+      "on": [
+       2,
+       3,
+       4
+      ]
+     },
+     {
+      "name": "p",
+      "cells": [
+       0,
+       3,
+       4,
+       8,
+       9,
+       14,
+       23
+      ],
+      "on": [
+       2,
+       5
+      ]
+     }
+    ],
+    "say": "The part before the stretch, 3 + 1 = 4, must go."
+   },
+   {
+    "rows": [
+     {
+      "name": "a",
+      "cells": [
+       3,
+       1,
+       4,
+       1,
+       5,
+       9
+      ],
+      "win": [
+       2,
+       4
+      ],
+      "done": [
+       2,
+       3,
+       4
+      ]
+     },
+     {
+      "name": "p",
+      "cells": [
+       0,
+       3,
+       4,
+       8,
+       9,
+       14,
+       23
+      ],
+      "done": [
+       2,
+       5
+      ]
+     }
+    ],
+    "say": "14 − 4 = 10. Any other stretch also takes two looks at p."
+   }
+  ]
+ },
+ "trap": "Keeping the sums in int. 200,000 numbers of a billion each add up to 2 · 10¹⁴, so use long long. Keep p[0] = 0 too: then l = 0 is not a special case.",
+ "code": "vector<long long> prefixSums(const vector<int>& a) {\n    vector<long long> p(a.size() + 1, 0);        // p[i] = the sum of the first i numbers\n    for (int i = 0; i < a.size(); i++) p[i + 1] = p[i] + a[i];\n    return p;\n}\n\n// the sum of a[l..r], both ends included\nlong long rangeSum(const vector<long long>& p, int l, int r) {\n    return p[r + 1] - p[l];\n}\n\n// n zeros, then many times \"add x to every position from l to r\"\nvector<long long> addRanges(int n, const vector<array<int, 3>>& updates) {\n    vector<long long> d(n + 1, 0);\n    for (auto [l, r, x] : updates) {\n        d[l] += x;                               // starts here\n        d[r + 1] -= x;                           // stops after r\n    }\n    for (int i = 1; i <= n; i++) d[i] += d[i - 1];\n    d.pop_back();\n    return d;\n}",
+ "proof": "mt19937 rnd(1);\nfor (int t = 0; t < 500; t++) {\n    int n = 1 + rnd() % 9;\n    vector<int> a(n);\n    for (int& v : a) v = (int)(rnd() % 41) - 20;\n    auto p = prefixSums(a);\n    for (int l = 0; l < n; l++) for (int r = l; r < n; r++) {\n        long long s = 0;\n        for (int i = l; i <= r; i++) s += a[i];\n        assert(rangeSum(p, l, r) == s);\n    }\n    vector<array<int, 3>> u(rnd() % 6);\n    vector<long long> slow(n, 0);\n    for (auto& q : u) {\n        int l = rnd() % n, r = l + rnd() % (n - l), x = (int)(rnd() % 21) - 10;\n        q = {l, r, x};\n        for (int i = l; i <= r; i++) slow[i] += x;\n    }\n    assert(addRanges(n, u) == slow);\n}",
+ "practice": [
+  {
+   "at": "CSES",
+   "id": "1646",
+   "name": "Static Range Sum Queries"
+  },
+  {
+   "at": "Codeforces",
+   "id": "816B",
+   "name": "Karen and Coffee"
+  },
+  {
+   "at": "CSES",
+   "id": "1661",
+   "name": "Subarray Sums II"
+  }
+ ],
+ "ask": {
+  "q": "A road has 100,000 lamps. Each of 100,000 workers makes all lamps from l to r brighter by 1. At the end, print the brightness of every lamp.",
+  "options": [
+   "For each worker, walk over the lamps from l to r",
+   "Write +1 at l and −1 after r for each worker, then add up once from left to right",
+   "Sort the workers by l, and give each lamp the number of workers with l at or before it"
+  ],
+  "a": 1,
+  "why": "Two writes per worker and one pass at the end are enough. Walking over every range can take 10 billion steps, and counting only the starts forgets the workers whose range has ended."
+ }
+}

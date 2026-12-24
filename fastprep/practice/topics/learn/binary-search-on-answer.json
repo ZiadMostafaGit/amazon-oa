@@ -1,0 +1,315 @@
+{
+ "slug": "binary-search-on-answer",
+ "say": "Guess the answer, check whether the guess is enough, and halve the range of guesses.",
+ "how": "Finding the best value can be hard while checking one value is easy. If a value is enough, every larger one is enough too, so the checks go “no, no, yes, yes”. Binary search finds the first yes. Even for a range of 10¹⁸ that is 60 checks, and one check is often a single greedy pass.",
+ "clues": [
+  "“The smallest possible maximum”, “the largest possible minimum”, “the least time”.",
+  "If x is enough, then x + 1 is enough too.",
+  "Checking one given answer is one easy loop."
+ ],
+ "cost": "O(n log R), R is the range of the answer",
+ "picture": {
+  "kind": "row",
+  "frames": [
+   {
+    "rows": [
+     {
+      "name": "boxes",
+      "cells": [
+       3,
+       2,
+       2,
+       4,
+       1
+      ]
+     },
+     {
+      "name": "size",
+      "cells": [
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12
+      ],
+      "win": [
+       0,
+       8
+      ],
+      "ptr": {
+       "lo": 0,
+       "hi": 8
+      }
+     }
+    ],
+    "say": "Five boxes go in this order, in at most 3 trips. How small can the truck be?"
+   },
+   {
+    "rows": [
+     {
+      "name": "boxes",
+      "cells": [
+       3,
+       2,
+       2,
+       4,
+       1
+      ]
+     },
+     {
+      "name": "size",
+      "cells": [
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12
+      ],
+      "win": [
+       0,
+       8
+      ],
+      "on": [
+       4
+      ],
+      "ptr": {
+       "lo": 0,
+       "mid": 4,
+       "hi": 8
+      }
+     }
+    ],
+    "say": "Try size 8: trips 3 2 2 and 4 1. Two trips, enough. Every larger size works too."
+   },
+   {
+    "rows": [
+     {
+      "name": "boxes",
+      "cells": [
+       3,
+       2,
+       2,
+       4,
+       1
+      ]
+     },
+     {
+      "name": "size",
+      "cells": [
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12
+      ],
+      "win": [
+       0,
+       4
+      ],
+      "on": [
+       2
+      ],
+      "off": [
+       5,
+       6,
+       7,
+       8
+      ],
+      "ptr": {
+       "lo": 0,
+       "mid": 2,
+       "hi": 4
+      }
+     }
+    ],
+    "say": "Try size 6: trips 3 2, then 2 4, then 1. Three trips, enough."
+   },
+   {
+    "rows": [
+     {
+      "name": "boxes",
+      "cells": [
+       3,
+       2,
+       2,
+       4,
+       1
+      ]
+     },
+     {
+      "name": "size",
+      "cells": [
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12
+      ],
+      "win": [
+       0,
+       2
+      ],
+      "on": [
+       1
+      ],
+      "off": [
+       3,
+       4,
+       5,
+       6,
+       7,
+       8
+      ],
+      "ptr": {
+       "lo": 0,
+       "mid": 1,
+       "hi": 2
+      }
+     }
+    ],
+    "say": "Try size 5: trips 3 2, then 2, then 4 1. Three trips, still enough."
+   },
+   {
+    "rows": [
+     {
+      "name": "boxes",
+      "cells": [
+       3,
+       2,
+       2,
+       4,
+       1
+      ]
+     },
+     {
+      "name": "size",
+      "cells": [
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12
+      ],
+      "win": [
+       0,
+       1
+      ],
+      "on": [
+       0
+      ],
+      "off": [
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8
+      ],
+      "ptr": {
+       "lo": 0,
+       "mid": 0,
+       "hi": 1
+      }
+     }
+    ],
+    "say": "Try size 4: trips 3, 2 2, 4, 1. Four trips, too many."
+   },
+   {
+    "rows": [
+     {
+      "name": "boxes",
+      "cells": [
+       3,
+       2,
+       2,
+       4,
+       1
+      ]
+     },
+     {
+      "name": "size",
+      "cells": [
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12
+      ],
+      "done": [
+       1
+      ],
+      "off": [
+       0,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8
+      ],
+      "ptr": {
+       "lo": 1
+      }
+     }
+    ],
+    "say": "5 is the first size that is enough. That took 4 checks, not 9."
+   }
+  ]
+ },
+ "trap": "Using it when the checks do not go from no to yes only once. Ask: if 10 is enough, is 11 surely enough? Also start hi at a value that is always enough, in long long.",
+ "code": "// how many trips does a truck of this size need? boxes stay in order\nint tripsNeeded(const vector<int>& boxes, long long truck) {\n    int trips = 1;\n    long long load = 0;\n    for (int b : boxes) {\n        if (load + b > truck) { trips++; load = 0; }     // full: start a new trip\n        load += b;\n    }\n    return trips;\n}\n\nlong long smallestTruck(const vector<int>& boxes, int maxTrips) {\n    long long lo = *max_element(boxes.begin(), boxes.end());       // each box must fit\n    long long hi = accumulate(boxes.begin(), boxes.end(), 0LL);    // surely enough\n    while (lo < hi) {\n        long long mid = lo + (hi - lo) / 2;\n        if (tripsNeeded(boxes, mid) <= maxTrips) hi = mid;         // enough: try smaller\n        else lo = mid + 1;\n    }\n    return lo;\n}",
+ "proof": "mt19937 r(1);\nfor (int t = 0; t < 500; t++) {\n    int n = 1 + r() % 8;\n    vector<int> b(n);\n    for (int& v : b) v = 1 + r() % 15;\n    for (int k = 1; k <= n; k++) {\n        long long best = LLONG_MAX;\n        for (int cut = 0; cut < 1 << (n - 1); cut++) {\n            if (__builtin_popcount(cut) + 1 > k) continue;\n            long long worst = 0, load = 0;\n            for (int i = 0; i < n; i++) {\n                load += b[i];\n                worst = max(worst, load);\n                if (cut >> i & 1) load = 0;\n            }\n            best = min(best, worst);\n        }\n        assert(smallestTruck(b, k) == best);\n    }\n}",
+ "practice": [
+  {
+   "at": "CSES",
+   "id": "1620",
+   "name": "Factory Machines"
+  },
+  {
+   "at": "CSES",
+   "id": "1085",
+   "name": "Array Division"
+  },
+  {
+   "at": "Codeforces",
+   "id": "371C",
+   "name": "Hamburgers"
+  }
+ ],
+ "ask": {
+  "q": "A road has 100,000 free places at known positions. Put 1,000 shops there, so that the two closest shops are as far apart as possible.",
+  "options": [
+   "Use every 100th free place",
+   "Pick a distance, see in one walk whether 1,000 shops fit, and halve the range of distances",
+   "Try every set of 1,000 places"
+  ],
+  "a": 1,
+  "why": "If the shops fit with distance d, they also fit with any smaller distance, so halving works. Every 100th place is only good when the places are evenly spread."
+ }
+}

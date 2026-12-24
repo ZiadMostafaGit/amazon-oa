@@ -1,0 +1,147 @@
+{
+ "slug": "number-theory",
+ "say": "Find the largest number that divides two others, and list all divisors of a number, fast.",
+ "how": "A number that divides a and b also divides the remainder a mod b. So replace (a, b) by (b, a mod b) until the second is 0; the first is the answer, the gcd. Numbers near 10¹⁸ need fewer than 100 steps. Divisors come in pairs, d and n / d, and the smaller one is at most √n. So for n = 10⁹ you test about 31,600 numbers.",
+ "clues": [
+  "Something must be split into equal parts with nothing left over.",
+  "Two things repeat every a and every b days: when do they meet again?",
+  "You need the divisors of a number up to about 10¹²."
+ ],
+ "cost": "gcd O(log n), all divisors O(√n)",
+ "picture": {
+  "kind": "row",
+  "frames": [
+   {
+    "rows": [
+     {
+      "cells": [
+       48,
+       18,
+       "",
+       "",
+       ""
+      ]
+     }
+    ],
+    "say": "Which is the largest number that divides both 48 and 18?"
+   },
+   {
+    "rows": [
+     {
+      "cells": [
+       48,
+       18,
+       12,
+       "",
+       ""
+      ],
+      "on": [
+       0,
+       1,
+       2
+      ]
+     }
+    ],
+    "say": "48 = 2 · 18 + 12. What divides 48 and 18 also divides the remainder, 12."
+   },
+   {
+    "rows": [
+     {
+      "cells": [
+       48,
+       18,
+       12,
+       6,
+       ""
+      ],
+      "off": [
+       0
+      ],
+      "on": [
+       1,
+       2,
+       3
+      ]
+     }
+    ],
+    "say": "So 18 and 12 have the same answer. 18 = 1 · 12 + 6, remainder 6."
+   },
+   {
+    "rows": [
+     {
+      "cells": [
+       48,
+       18,
+       12,
+       6,
+       0
+      ],
+      "off": [
+       0,
+       1
+      ],
+      "on": [
+       2,
+       3,
+       4
+      ]
+     }
+    ],
+    "say": "Now 12 and 6. 12 = 2 · 6, and nothing is left over."
+   },
+   {
+    "rows": [
+     {
+      "cells": [
+       48,
+       18,
+       12,
+       6,
+       0
+      ],
+      "off": [
+       0,
+       1,
+       2,
+       4
+      ],
+      "done": [
+       3
+      ]
+     }
+    ],
+    "say": "The last number before 0 is 6. Check: 48 = 8 · 6 and 18 = 3 · 6."
+   }
+  ]
+ },
+ "trap": "a * b / gcd can overflow before the division, so write a / gcd * b. And when d · d = n, the pair is one number: add d only once.",
+ "code": "// the largest number that divides both; built in as gcd(a, b)\nlong long gcdOf(long long a, long long b) {\n    while (b != 0) {\n        a %= b;\n        swap(a, b);\n    }\n    return a;\n}\n\n// the smallest number that both divide; built in as lcm(a, b)\nlong long lcmOf(long long a, long long b) {\n    return a / gcdOf(a, b) * b;                          // divide first\n}\n\nvector<long long> divisors(long long n) {\n    vector<long long> small, large;\n    for (long long d = 1; d * d <= n; d++) {\n        if (n % d != 0) continue;\n        small.push_back(d);\n        if (d != n / d) large.push_back(n / d);          // the partner of d\n    }\n    small.insert(small.end(), large.rbegin(), large.rend());\n    return small;                                        // from small to large\n}",
+ "proof": "for (int a = 1; a <= 60; a++) for (int b = 1; b <= 60; b++) {\n    int g = min(a, b);\n    while (a % g || b % g) g--;\n    assert(gcdOf(a, b) == g);\n    int m = max(a, b);\n    while (m % a || m % b) m++;\n    assert(lcmOf(a, b) == m);\n}\nassert(gcdOf(7, 0) == 7 && gcdOf(0, 7) == 7);\nassert(lcmOf(1000000000000000000LL, 1000000000000000000LL) == 1000000000000000000LL);\nfor (int n = 1; n <= 700; n++) {\n    vector<long long> slow;\n    for (int d = 1; d <= n; d++) if (n % d == 0) slow.push_back(d);\n    assert(divisors(n) == slow);\n}",
+ "practice": [
+  {
+   "at": "Codeforces",
+   "id": "1370A",
+   "name": "Maximum GCD"
+  },
+  {
+   "at": "CSES",
+   "id": "1713",
+   "name": "Counting Divisors"
+  },
+  {
+   "at": "CSES",
+   "id": "1081",
+   "name": "Common Divisors"
+  }
+ ],
+ "ask": {
+  "q": "A floor of a by b centimetres must be covered with equal square tiles, without cutting any tile. a and b are up to 10¹⁸. How large can the tiles be?",
+  "options": [
+   "Replace the pair by the smaller side and the remainder, until the remainder is 0",
+   "Try every tile size, from the smaller side down to 1",
+   "Take the difference of the two sides"
+  ],
+  "a": 0,
+  "why": "The tile must divide both sides, and this finds the largest such number in under 100 steps. The difference can be wrong: for 10 and 4 it is 6, but the largest tile is 2."
+ }
+}

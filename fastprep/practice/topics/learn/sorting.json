@@ -1,0 +1,223 @@
+{
+ "slug": "sorting",
+ "say": "Put items in the order you choose, so that what belongs together ends up side by side.",
+ "how": "You give sort a small function that answers one question: must x come before y? The sort asks it again and again until everything is in order. For a million items that is about 20 million questions, while comparing all pairs would be 500 billion. To break a tie, compare a second thing when the first is equal.",
+ "clues": [
+  "The order of the input does not matter for the answer.",
+  "You need the closest two, the equal ones, or the k largest.",
+  "Items have two properties, and one of them decides first."
+ ],
+ "cost": "O(n log n)",
+ "picture": {
+  "kind": "row",
+  "frames": [
+   {
+    "rows": [
+     {
+      "name": "name",
+      "cells": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ]
+     },
+     {
+      "name": "points",
+      "cells": [
+       5,
+       8,
+       5,
+       9
+      ]
+     },
+     {
+      "name": "time",
+      "cells": [
+       3,
+       4,
+       1,
+       6
+      ]
+     }
+    ],
+    "say": "Order by points, highest first. If two are equal, the smaller time goes first."
+   },
+   {
+    "rows": [
+     {
+      "name": "name",
+      "cells": [
+       "B",
+       "A",
+       "C",
+       "D"
+      ],
+      "on": [
+       0,
+       1
+      ]
+     },
+     {
+      "name": "points",
+      "cells": [
+       8,
+       5,
+       5,
+       9
+      ]
+     },
+     {
+      "name": "time",
+      "cells": [
+       4,
+       3,
+       1,
+       6
+      ]
+     }
+    ],
+    "say": "B has 8 points and A has 5. B goes before A."
+   },
+   {
+    "rows": [
+     {
+      "name": "name",
+      "cells": [
+       "B",
+       "C",
+       "A",
+       "D"
+      ],
+      "on": [
+       1,
+       2
+      ]
+     },
+     {
+      "name": "points",
+      "cells": [
+       8,
+       5,
+       5,
+       9
+      ]
+     },
+     {
+      "name": "time",
+      "cells": [
+       4,
+       1,
+       3,
+       6
+      ]
+     }
+    ],
+    "say": "A and C both have 5 points. C has the smaller time, so C goes before A."
+   },
+   {
+    "rows": [
+     {
+      "name": "name",
+      "cells": [
+       "D",
+       "B",
+       "C",
+       "A"
+      ],
+      "on": [
+       0
+      ]
+     },
+     {
+      "name": "points",
+      "cells": [
+       9,
+       8,
+       5,
+       5
+      ]
+     },
+     {
+      "name": "time",
+      "cells": [
+       6,
+       4,
+       1,
+       3
+      ]
+     }
+    ],
+    "say": "D has 9 points, more than all the others. D goes to the front."
+   },
+   {
+    "rows": [
+     {
+      "name": "name",
+      "cells": [
+       "D",
+       "B",
+       "C",
+       "A"
+      ],
+      "done": [
+       0,
+       1,
+       2,
+       3
+      ]
+     },
+     {
+      "name": "points",
+      "cells": [
+       9,
+       8,
+       5,
+       5
+      ]
+     },
+     {
+      "name": "time",
+      "cells": [
+       6,
+       4,
+       1,
+       3
+      ]
+     }
+    ],
+    "say": "The order is D, B, C, A. Your function made every one of these choices."
+   }
+  ]
+ },
+ "trap": "Writing <= or >= in your function. Then two equal items would each come before the other, and sort can crash. Use only < or >.",
+ "code": "struct Player { string name; int points, time; };\n\n// must x come before y? more points first, then less time, then the name\nbool before(const Player& x, const Player& y) {\n    if (x.points != y.points) return x.points > y.points;\n    if (x.time != y.time) return x.time < y.time;\n    return x.name < y.name;                  // two equal items must give false\n}\n\nvoid rankPlayers(vector<Player>& p) {\n    sort(p.begin(), p.end(), before);\n}\n\n// pairs are sorted by first, then by second, with no function at all\n// largest first: sort(a.rbegin(), a.rend());",
+ "proof": "mt19937 r(1);\nfor (int t = 0; t < 600; t++) {\n    vector<Player> p(r() % 9);\n    for (Player& x : p) x = {string(1, 'a' + r() % 3), (int)(r() % 4), (int)(r() % 4)};\n    vector<tuple<int, int, string>> left, got;\n    for (Player& x : p) left.push_back({-x.points, x.time, x.name});\n    rankPlayers(p);\n    for (Player& x : p) got.push_back({-x.points, x.time, x.name});\n    assert(got.size() == left.size());\n    for (auto& g : got) {\n        int best = 0;\n        for (int i = 0; i < left.size(); i++) if (left[i] < left[best]) best = i;\n        assert(g == left[best]);\n        left.erase(left.begin() + best);\n    }\n}",
+ "practice": [
+  {
+   "at": "Codeforces",
+   "id": "405A",
+   "name": "Gravity Flip"
+  },
+  {
+   "at": "Codeforces",
+   "id": "456A",
+   "name": "Laptops"
+  },
+  {
+   "at": "CSES",
+   "id": "2168",
+   "name": "Nested Ranges Check"
+  }
+ ],
+ "ask": {
+  "q": "You have the heights of 200,000 students. Find the smallest difference in height between any two of them.",
+  "options": [
+   "Compare every pair of students",
+   "Store the heights in a hash set and look each one up",
+   "Order the heights and compare only neighbours"
+  ],
+  "a": 2,
+  "why": "In sorted order the closest two stand side by side, so one pass finds them. A hash set finds equal heights, but it cannot tell you which height is nearest."
+ }
+}

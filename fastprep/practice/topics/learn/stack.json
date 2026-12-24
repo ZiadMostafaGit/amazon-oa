@@ -1,0 +1,258 @@
+{
+ "slug": "stack",
+ "say": "Keep the newest open thing on top, so you can close things in the right order.",
+ "how": "A stack is a pile: you add on the top and remove from the top, each in one step. To check brackets, push every opening one. A closing one must match the top, and then you pop it. Each item goes in once and comes out at most once, so a million brackets take at most two million steps.",
+ "clues": [
+  "Things are inside each other: brackets, tags, calls.",
+  "Two neighbours vanish, and then new neighbours meet.",
+  "You need the newest item first, like “undo”."
+ ],
+ "cost": "O(1) per push or pop, O(n) in total",
+ "picture": {
+  "kind": "row",
+  "frames": [
+   {
+    "rows": [
+     {
+      "name": "text",
+      "cells": [
+       "(",
+       "[",
+       "]",
+       "{",
+       "}",
+       ")"
+      ]
+     },
+     {
+      "name": "pile",
+      "cells": [
+       "",
+       "",
+       ""
+      ]
+     }
+    ],
+    "say": "Does every bracket have the right partner? The top of the pile is on the right."
+   },
+   {
+    "rows": [
+     {
+      "name": "text",
+      "cells": [
+       "(",
+       "[",
+       "]",
+       "{",
+       "}",
+       ")"
+      ],
+      "on": [
+       0
+      ]
+     },
+     {
+      "name": "pile",
+      "cells": [
+       "(",
+       "",
+       ""
+      ],
+      "on": [
+       0
+      ]
+     }
+    ],
+    "say": "( opens. Push it."
+   },
+   {
+    "rows": [
+     {
+      "name": "text",
+      "cells": [
+       "(",
+       "[",
+       "]",
+       "{",
+       "}",
+       ")"
+      ],
+      "on": [
+       1
+      ]
+     },
+     {
+      "name": "pile",
+      "cells": [
+       "(",
+       "[",
+       ""
+      ],
+      "on": [
+       1
+      ]
+     }
+    ],
+    "say": "[ opens too. Push it on top."
+   },
+   {
+    "rows": [
+     {
+      "name": "text",
+      "cells": [
+       "(",
+       "[",
+       "]",
+       "{",
+       "}",
+       ")"
+      ],
+      "on": [
+       2
+      ],
+      "done": [
+       1
+      ]
+     },
+     {
+      "name": "pile",
+      "cells": [
+       "(",
+       "",
+       ""
+      ]
+     }
+    ],
+    "say": "] closes. The top is [, so they match. Pop it."
+   },
+   {
+    "rows": [
+     {
+      "name": "text",
+      "cells": [
+       "(",
+       "[",
+       "]",
+       "{",
+       "}",
+       ")"
+      ],
+      "on": [
+       3
+      ],
+      "done": [
+       1,
+       2
+      ]
+     },
+     {
+      "name": "pile",
+      "cells": [
+       "(",
+       "{",
+       ""
+      ],
+      "on": [
+       1
+      ]
+     }
+    ],
+    "say": "{ opens. Push it."
+   },
+   {
+    "rows": [
+     {
+      "name": "text",
+      "cells": [
+       "(",
+       "[",
+       "]",
+       "{",
+       "}",
+       ")"
+      ],
+      "on": [
+       4
+      ],
+      "done": [
+       1,
+       2,
+       3
+      ]
+     },
+     {
+      "name": "pile",
+      "cells": [
+       "(",
+       "",
+       ""
+      ]
+     }
+    ],
+    "say": "} closes. The top is {, a match. Pop it. The first ( is on top again."
+   },
+   {
+    "rows": [
+     {
+      "name": "text",
+      "cells": [
+       "(",
+       "[",
+       "]",
+       "{",
+       "}",
+       ")"
+      ],
+      "done": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     },
+     {
+      "name": "pile",
+      "cells": [
+       "",
+       "",
+       ""
+      ]
+     }
+    ],
+    "say": ") closes the (. The pile is empty at the end, so the text is right."
+   }
+  ]
+ },
+ "trap": "Looking at the top of an empty stack can crash the program: check empty() first. And at the end the stack must be empty, or something was never closed.",
+ "code": "// is every bracket closed by the right partner, in the right order?\nbool balanced(const string& text) {\n    stack<char> open;\n    for (char c : text) {\n        if (c == '(' || c == '[' || c == '{') {\n            open.push(c);\n            continue;\n        }\n        char partner = c == ')' ? '(' : c == ']' ? '[' : '{';\n        if (open.empty() || open.top() != partner) return false;\n        open.pop();\n    }\n    return open.empty();                     // nothing may stay open\n}",
+ "proof": "mt19937 r(1);\nint good = 0;\nfor (int t = 0; t < 20000; t++) {\n    string s(r() % 9, ' ');\n    for (char& c : s) c = \"()[]{}\"[r() % (t % 3 ? 4 : 6)];\n    string left = s;\n    for (bool again = true; again; ) {\n        again = false;\n        for (string p : {\"()\", \"[]\", \"{}\"}) {\n            size_t at = left.find(p);\n            if (at != string::npos) { left.erase(at, 2); again = true; }\n        }\n    }\n    good += left.empty() && !s.empty();\n    assert(balanced(s) == left.empty());\n}\nassert(good > 50);",
+ "practice": [
+  {
+   "at": "Codeforces",
+   "id": "1104B",
+   "name": "Game with string"
+  },
+  {
+   "at": "Codeforces",
+   "id": "26B",
+   "name": "Regular Bracket Sequence"
+  },
+  {
+   "at": "Codeforces",
+   "id": "343B",
+   "name": "Alternating Current"
+  }
+ ],
+ "ask": {
+  "q": "A path is a list of steps: a name means “go into this folder”, and .. means “go back to the folder above”. After 100,000 steps, which folders are you in?",
+  "options": [
+   "Count the .. steps, and remove that many names from the end of the list",
+   "Keep the open folders in a pile: a name goes on top, and .. removes the top one",
+   "Keep only the last name you saw"
+  ],
+  "a": 1,
+  "why": ".. always leaves the newest open folder, which is the one on top. Counting fails for a, .., b: it removes b, but it was a that you left."
+ }
+}

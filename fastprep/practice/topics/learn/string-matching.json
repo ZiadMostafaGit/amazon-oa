@@ -1,0 +1,239 @@
+{
+ "slug": "string-matching",
+ "say": "Find every place where a word appears in a text, without going back in the text.",
+ "how": "For each start of the word, KMP stores its border: the longest beginning that is also its ending, but not the whole. After a mismatch, the border is still matched, so you continue from there and do not start again. The Z array shows the same facts in another way: z[i] is how many letters from position i on match the start of the string. For a text of a million letters, KMP makes about 2 million comparisons.",
+ "clues": [
+  "Find or count a word in a long text.",
+  "You need a part that is both the start and the end of the string.",
+  "A string is one small piece repeated, and you need the length of the piece."
+ ],
+ "cost": "O(text + word)",
+ "picture": {
+  "kind": "row",
+  "frames": [
+   {
+    "rows": [
+     {
+      "name": "text",
+      "cells": [
+       "A",
+       "B",
+       "A",
+       "B",
+       "A",
+       "C"
+      ]
+     },
+     {
+      "name": "word",
+      "cells": [
+       "A",
+       "B",
+       "A",
+       "C",
+       "",
+       ""
+      ]
+     }
+    ],
+    "say": "Where is ABAC in the text ABABAC?"
+   },
+   {
+    "rows": [
+     {
+      "name": "text",
+      "cells": [
+       "A",
+       "B",
+       "A",
+       "B",
+       "A",
+       "C"
+      ]
+     },
+     {
+      "name": "word",
+      "cells": [
+       "A",
+       "B",
+       "A",
+       "C",
+       "",
+       ""
+      ],
+      "on": [
+       0,
+       2
+      ]
+     },
+     {
+      "name": "border",
+      "cells": [
+       0,
+       0,
+       1,
+       0,
+       "",
+       ""
+      ],
+      "on": [
+       2
+      ]
+     }
+    ],
+    "say": "First the borders of the word. ABA begins and ends with A, so its border is 1."
+   },
+   {
+    "rows": [
+     {
+      "name": "text",
+      "cells": [
+       "A",
+       "B",
+       "A",
+       "B",
+       "A",
+       "C"
+      ],
+      "on": [
+       3
+      ],
+      "done": [
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "name": "word",
+      "cells": [
+       "A",
+       "B",
+       "A",
+       "C",
+       "",
+       ""
+      ],
+      "on": [
+       3
+      ],
+      "done": [
+       0,
+       1,
+       2
+      ]
+     }
+    ],
+    "say": "ABA matches. Then the text has B, but the word wants C."
+   },
+   {
+    "rows": [
+     {
+      "name": "text",
+      "cells": [
+       "A",
+       "B",
+       "A",
+       "B",
+       "A",
+       "C"
+      ],
+      "on": [
+       3
+      ],
+      "done": [
+       2
+      ]
+     },
+     {
+      "name": "word",
+      "cells": [
+       "",
+       "",
+       "A",
+       "B",
+       "A",
+       "C"
+      ],
+      "on": [
+       3
+      ],
+      "done": [
+       2
+      ]
+     }
+    ],
+    "say": "The border of ABA is 1, so one A is still matched. Move the word, and compare the same B again."
+   },
+   {
+    "rows": [
+     {
+      "name": "text",
+      "cells": [
+       "A",
+       "B",
+       "A",
+       "B",
+       "A",
+       "C"
+      ],
+      "done": [
+       2,
+       3,
+       4,
+       5
+      ]
+     },
+     {
+      "name": "word",
+      "cells": [
+       "",
+       "",
+       "A",
+       "B",
+       "A",
+       "C"
+      ],
+      "done": [
+       2,
+       3,
+       4,
+       5
+      ]
+     }
+    ],
+    "say": "B, A and C match now. The word is at position 2, and we never went back in the text."
+   }
+  ]
+ },
+ "trap": "After a full match, do not start again from 0. Continue from the border of the whole word, or you miss matches that overlap: ABA appears twice in ABABA.",
+ "code": "// b[i] = border of s[0..i]: longest proper start that is also its end\nvector<int> borders(const string& s) {\n    vector<int> b(s.size());\n    for (int i = 1, k = 0; i < s.size(); i++) {\n        while (k > 0 && s[i] != s[k]) k = b[k - 1];     // try the next shorter border\n        if (s[i] == s[k]) k++;\n        b[i] = k;\n    }\n    return b;\n}\nvector<int> findAll(const string& text, const string& word) {\n    vector<int> b = borders(word), places;\n    int k = 0, m = word.size();                         // k letters are matched now\n    for (int i = 0; i < text.size(); i++) {\n        while (k > 0 && (k == m || text[i] != word[k])) k = b[k - 1];\n        if (text[i] == word[k]) k++;\n        if (k == m) places.push_back(i - m + 1);\n    }\n    return places;\n}\n// z[i] = how many letters from i on match the start of s\nvector<int> zArray(const string& s) {\n    int n = s.size();\n    vector<int> z(n, n);\n    for (int i = 1, l = 0, r = 0; i < n; i++) {         // s[l..r) equals the start of s\n        z[i] = i < r ? min(r - i, z[i - l]) : 0;\n        while (i + z[i] < n && s[z[i]] == s[i + z[i]]) z[i]++;\n        if (i + z[i] > r) l = i, r = i + z[i];\n    }\n    return z;\n}",
+ "proof": "mt19937 r(1);\nfor (int t = 0; t < 1500; t++) {\n    string s(r() % 20 + 1, 'a'), w(r() % 4 + 1, 'a');\n    for (char& c : s) c += r() % 2;\n    for (char& c : w) c += r() % 2;\n    int n = s.size();\n    vector<int> want;\n    for (int i = 0; i + w.size() <= n; i++) if (s.substr(i, w.size()) == w) want.push_back(i);\n    assert(findAll(s, w) == want);\n    vector<int> b = borders(s), z = zArray(s);\n    for (int i = 0; i < n; i++) {\n        string p = s.substr(0, i + 1);\n        int k = i;\n        while (p.substr(0, k) != p.substr(p.size() - k)) k--;\n        assert(b[i] == k);\n        int q = 0;\n        while (i + q < n && s[q] == s[i + q]) q++;\n        assert(z[i] == q);\n    }\n}",
+ "practice": [
+  {
+   "at": "CSES",
+   "id": "1753",
+   "name": "String Matching"
+  },
+  {
+   "at": "CSES",
+   "id": "1733",
+   "name": "Finding Periods"
+  },
+  {
+   "at": "Codeforces",
+   "id": "126B",
+   "name": "Password"
+  }
+ ],
+ "ask": {
+  "q": "A text has 1,000,000 letters and a word has 500,000. Nearly all the letters are a. Count the places where the word appears in the text. What do you do?",
+  "options": [
+   "At each place, compare with the word and stop at the first difference",
+   "Sort all the parts of the text that are as long as the word",
+   "Go once through the text, and after a mismatch keep the longest border of what matched"
+  ],
+  "a": 2,
+  "why": "One pass takes about 3 million steps in total. Stopping early does not help here: with nearly all letters equal, the first difference can come late, for up to 250 billion steps."
+ }
+}

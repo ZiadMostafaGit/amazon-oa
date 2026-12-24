@@ -1,0 +1,203 @@
+{
+ "slug": "backtracking",
+ "say": "Try every possible choice, one after the other, and undo each one before you try the next.",
+ "how": "Decide about the first item, then the second, and so on. At the end, look at the result. Then undo the last choice and try its other option. With take or skip for each item, n items give 2ⁿ results: about a million for n = 20, which is fast. Stop early when the choices so far can no longer lead to an answer.",
+ "clues": [
+  "n is at most about 20 for subsets, or about 10 for orders.",
+  "You must list all the ways, or find the best of all of them.",
+  "You place things one by one, and early choices forbid later ones, as with queens on a board."
+ ],
+ "cost": "O(2ⁿ) for subsets, O(n!) for orders",
+ "picture": {
+  "kind": "row",
+  "frames": [
+   {
+    "rows": [
+     {
+      "name": "item",
+      "cells": [
+       6,
+       3,
+       5
+      ]
+     },
+     {
+      "name": "take?",
+      "cells": [
+       "",
+       "",
+       ""
+      ]
+     }
+    ],
+    "say": "Which of 6, 3 and 5 add up to 8? Try take and skip for each one."
+   },
+   {
+    "rows": [
+     {
+      "name": "item",
+      "cells": [
+       6,
+       3,
+       5
+      ],
+      "on": [
+       0
+      ]
+     },
+     {
+      "name": "take?",
+      "cells": [
+       "yes",
+       "",
+       ""
+      ]
+     }
+    ],
+    "say": "Take the 6. The sum is 6."
+   },
+   {
+    "rows": [
+     {
+      "name": "item",
+      "cells": [
+       6,
+       3,
+       5
+      ],
+      "on": [
+       1
+      ],
+      "done": [
+       0
+      ]
+     },
+     {
+      "name": "take?",
+      "cells": [
+       "yes",
+       "yes",
+       ""
+      ]
+     }
+    ],
+    "say": "Take the 3 too: 9, too big. Undo it. No need to look at the 5."
+   },
+   {
+    "rows": [
+     {
+      "name": "item",
+      "cells": [
+       6,
+       3,
+       5
+      ],
+      "on": [
+       2
+      ],
+      "done": [
+       0
+      ],
+      "off": [
+       1
+      ]
+     },
+     {
+      "name": "take?",
+      "cells": [
+       "yes",
+       "no",
+       "yes"
+      ]
+     }
+    ],
+    "say": "Skip the 3 and take the 5: 11, too big. Without the 5 it is only 6."
+   },
+   {
+    "rows": [
+     {
+      "name": "item",
+      "cells": [
+       6,
+       3,
+       5
+      ],
+      "on": [
+       1
+      ],
+      "off": [
+       0
+      ]
+     },
+     {
+      "name": "take?",
+      "cells": [
+       "no",
+       "yes",
+       ""
+      ]
+     }
+    ],
+    "say": "Nothing works with the 6. Undo it, skip it, and take the 3. The sum is 3."
+   },
+   {
+    "rows": [
+     {
+      "name": "item",
+      "cells": [
+       6,
+       3,
+       5
+      ],
+      "done": [
+       1,
+       2
+      ],
+      "off": [
+       0
+      ]
+     },
+     {
+      "name": "take?",
+      "cells": [
+       "no",
+       "yes",
+       "yes"
+      ]
+     }
+    ],
+    "say": "Take the 5: 3 + 5 = 8. Found."
+   }
+  ]
+ },
+ "trap": "Forgetting to undo. When a call returns, everything must be as it was before it, so every push_back needs its pop_back. Old choices that stay behind spoil all later results.",
+ "code": "// can some of a[i..] bring sum up to target? taken = the positions chosen so far\n// (no number is negative)\nbool choose(const vector<int>& a, int i, int sum, int target, vector<int>& taken) {\n    if (sum == target) return true;\n    if (sum > target || i == a.size()) return false;     // stop early\n    taken.push_back(i);                                  // take item i\n    if (choose(a, i + 1, sum + a[i], target, taken)) return true;\n    taken.pop_back();                                    // undo\n    return choose(a, i + 1, sum, target, taken);         // skip item i\n}\n\n// the same with bits: every number from 0 to 2^n - 1 is one subset\nbool someSubset(const vector<int>& a, int target) {\n    int n = a.size();\n    for (int mask = 0; mask < (1 << n); mask++) {\n        int sum = 0;\n        for (int i = 0; i < n; i++)\n            if (mask >> i & 1) sum += a[i];              // bit i on: item i is taken\n        if (sum == target) return true;\n    }\n    return false;\n}",
+ "proof": "mt19937 r(1);\nfor (int t = 0; t < 500; t++) {\n    vector<int> a(r() % 8);\n    for (int& v : a) v = r() % 12;\n    set<int> sums = {0};\n    for (int v : a) { auto old = sums; for (int s : old) sums.insert(s + v); }\n    for (int target = 0; target <= 40; target++) {\n        vector<int> taken;\n        bool ok = choose(a, 0, 0, target, taken);\n        assert(ok == (sums.count(target) > 0));\n        assert(someSubset(a, target) == ok);\n        int s = 0;\n        for (int i = 0; i < taken.size(); i++) { s += a[taken[i]]; if (i) assert(taken[i - 1] < taken[i]); }\n        if (ok) assert(s == target); else assert(taken.empty());\n    }\n}",
+ "practice": [
+  {
+   "at": "CSES",
+   "id": "1623",
+   "name": "Apple Division"
+  },
+  {
+   "at": "CSES",
+   "id": "1622",
+   "name": "Creating Strings"
+  },
+  {
+   "at": "CSES",
+   "id": "1624",
+   "name": "Chessboard and Queens"
+  }
+ ],
+ "ask": {
+  "q": "You must visit 8 cities, each once, and you know the distance between every two. In which order is the total distance smallest?",
+  "options": [
+   "Always go to the nearest city you have not visited",
+   "Visit the cities by their distance from the first one",
+   "Go through all 40,320 orders and keep the best"
+  ],
+  "a": 2,
+  "why": "With 8 cities, all orders are few enough to try. Going to the nearest city is tempting, but it can leave a far city for the end, and the way there costs more than was saved."
+ }
+}

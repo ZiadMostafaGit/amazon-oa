@@ -1,0 +1,205 @@
+{
+ "slug": "max-flow",
+ "say": "Make as many pairs as possible between two groups, by letting earlier pairs change.",
+ "how": "Take the people one by one and look for a free job. If a job is taken, ask its owner to move to another job, who may ask the next owner, and so on. If this chain ends at a free job, everyone on it moves and there is one more pair. It is called an augmenting path. With 500 people that is only 500 searches. Max flow is the same idea with capacities: find a path with room left, push flow along it, and let later paths push some back. Dinic is the usual fast version.",
+ "clues": [
+  "Pair items of two groups, each used at most once, and make as many pairs as you can.",
+  "Roads or pipes with limits, and “how much can go from s to t?”",
+  "n is about 500, and taking the first free choice fails on small examples."
+ ],
+ "cost": "O(people × possible pairs) for matching",
+ "picture": {
+  "kind": "graph",
+  "nodes": {
+   "1": [
+    80,
+    14
+   ],
+   "2": [
+    80,
+    32
+   ],
+   "3": [
+    80,
+    50
+   ],
+   "A": [
+    20,
+    14
+   ],
+   "B": [
+    20,
+    32
+   ],
+   "C": [
+    20,
+    50
+   ]
+  },
+  "edges": [
+   [
+    "A",
+    "1"
+   ],
+   [
+    "A",
+    "2"
+   ],
+   [
+    "B",
+    "1"
+   ],
+   [
+    "C",
+    "2"
+   ],
+   [
+    "C",
+    "3"
+   ]
+  ],
+  "frames": [
+   {
+    "say": "A line means: this person can do this job. Give as many people as possible a job of their own."
+   },
+   {
+    "done": [
+     "A",
+     "1"
+    ],
+    "walk": [
+     [
+      "A",
+      "1"
+     ]
+    ],
+    "say": "A takes job 1, the first free one."
+   },
+   {
+    "on": [
+     "B",
+     "1"
+    ],
+    "done": [
+     "A"
+    ],
+    "walk": [
+     [
+      "A",
+      "1"
+     ]
+    ],
+    "say": "B can do only job 1, but A has it. Can A move?"
+   },
+   {
+    "on": [
+     "A",
+     "2"
+    ],
+    "walk": [
+     [
+      "A",
+      "2"
+     ]
+    ],
+    "say": "A can also do job 2, and nobody has it. A moves to job 2."
+   },
+   {
+    "done": [
+     "A",
+     "2",
+     "B",
+     "1"
+    ],
+    "walk": [
+     [
+      "A",
+      "2"
+     ],
+     [
+      "B",
+      "1"
+     ]
+    ],
+    "say": "Now job 1 is free for B. The chain B, 1, A, 2 gave one more pair."
+   },
+   {
+    "on": [
+     "C",
+     "2"
+    ],
+    "done": [
+     "A",
+     "B",
+     "1"
+    ],
+    "walk": [
+     [
+      "A",
+      "2"
+     ],
+     [
+      "B",
+      "1"
+     ]
+    ],
+    "say": "C asks for job 2. A has it and would need job 1, but B cannot leave job 1. This chain fails."
+   },
+   {
+    "done": [
+     "A",
+     "B",
+     "C",
+     "1",
+     "2",
+     "3"
+    ],
+    "walk": [
+     [
+      "A",
+      "2"
+     ],
+     [
+      "B",
+      "1"
+     ],
+     [
+      "C",
+      "3"
+     ]
+    ],
+    "say": "C tries job 3, which is free. All 3 people have a job."
+   }
+  ]
+ },
+ "trap": "Forgetting to clear the “asked” marks before each new person. Old marks hide chains that exist now, so you find too few pairs. With no marks at all, the search can ask the same people in a circle forever.",
+ "code": "struct Matching {\n    vector<vector<int>> jobs;           // jobs[p] = the jobs person p can do\n    vector<int> owner;                  // owner[j] = the person who has job j, or -1\n    vector<char> asked;\n\n    Matching(int people, int jobCount)\n        : jobs(people), owner(jobCount, -1), asked(jobCount) {}\n\n    bool place(int p) {                 // find a job for p, moving others if needed\n        for (int j : jobs[p]) {\n            if (asked[j]) continue;\n            asked[j] = true;\n            if (owner[j] == -1 || place(owner[j])) {\n                owner[j] = p;\n                return true;\n            }\n        }\n        return false;\n    }\n    int run() {\n        int pairs = 0;\n        for (int p = 0; p < (int)jobs.size(); p++) {\n            fill(asked.begin(), asked.end(), false);        // new person, new marks\n            if (place(p)) pairs++;\n        }\n        return pairs;\n    }\n};",
+ "proof": "mt19937 r(1);\nfor (int t = 0; t < 600; t++) {\n    int n = r() % 6 + 1, k = r() % 6 + 1;\n    Matching m(n, k);\n    vector<vector<char>> can(n, vector<char>(k));\n    for (int p = 0; p < n; p++)\n        for (int j = 0; j < k; j++)\n            if (r() % 3 == 0) { can[p][j] = true; m.jobs[p].push_back(j); }\n    vector<int> best(1 << k, -1);               // best[set of used jobs] = pairs\n    best[0] = 0;\n    for (int p = 0; p < n; p++)\n        for (int used = (1 << k) - 1; used >= 0; used--)\n            if (best[used] >= 0)\n                for (int j = 0; j < k; j++)\n                    if (can[p][j] && !(used >> j & 1))\n                        best[used | 1 << j] = max(best[used | 1 << j], best[used] + 1);\n    int pairs = m.run();\n    assert(pairs == *max_element(best.begin(), best.end()));\n    int owned = 0;\n    set<int> people;\n    for (int j = 0; j < k; j++)\n        if (m.owner[j] != -1) { assert(can[m.owner[j]][j]); owned++; people.insert(m.owner[j]); }\n    assert(owned == pairs && (int)people.size() == pairs);\n}",
+ "practice": [
+  {
+   "at": "CSES",
+   "id": "1696",
+   "name": "School Dance"
+  },
+  {
+   "at": "CSES",
+   "id": "1694",
+   "name": "Download Speed"
+  },
+  {
+   "at": "Codeforces",
+   "id": "1139E",
+   "name": "Maximize Mex"
+  }
+ ],
+ "ask": {
+  "q": "There are 8 taxis and 8 customers, and each taxi can reach only some customers. You gave each taxi in turn the first free customer it can reach, and 6 customers got a taxi. Is 6 surely the best?",
+  "options": [
+   "Yes, no taxi with a free customer in reach was left out",
+   "No, a taxi may change its customer and free one for a taxi that is stuck",
+   "No, and the only way to know is to try all orders of the taxis"
+  ],
+  "a": 1,
+  "why": "A taxi that took customer 1 may also reach customer 2. If it changes, a stuck taxi can take customer 1. When no such chain of changes is left, the result is the best. There is no need to try all 40,320 orders."
+ }
+}

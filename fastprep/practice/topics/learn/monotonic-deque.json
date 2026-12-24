@@ -1,0 +1,232 @@
+{
+ "slug": "monotonic-deque",
+ "say": "Know the smallest value in a moving window at every step, without looking at the whole window.",
+ "how": "Keep a line of positions that can still become the minimum. When a new value arrives, remove from the back every value that is not smaller than it: those also leave the window earlier, so they can never win. Then add the new one at the back. Remove the front when it falls out of the window. The front is always the minimum. Each item enters once and leaves at most once, so a million items take at most 2 million moves.",
+ "clues": [
+  "The min or the max of every window of a fixed length k.",
+  "A DP step that takes the best of the last k values.",
+  "The longest part of an array where max − min stays within a limit."
+ ],
+ "cost": "O(n) for all windows together",
+ "picture": {
+  "kind": "row",
+  "frames": [
+   {
+    "rows": [
+     {
+      "name": "array",
+      "cells": [
+       2,
+       5,
+       3,
+       6,
+       1
+      ]
+     }
+    ],
+    "say": "Find the minimum of every 3 neighbours."
+   },
+   {
+    "rows": [
+     {
+      "name": "array",
+      "cells": [
+       2,
+       5,
+       3,
+       6,
+       1
+      ],
+      "win": [
+       0,
+       1
+      ],
+      "on": [
+       1
+      ]
+     },
+     {
+      "name": "line",
+      "cells": [
+       2,
+       5
+      ]
+     }
+    ],
+    "say": "2 and 5 are in the line. 5 is bigger, but it stays: it could win after 2 has left."
+   },
+   {
+    "rows": [
+     {
+      "name": "array",
+      "cells": [
+       2,
+       5,
+       3,
+       6,
+       1
+      ],
+      "win": [
+       0,
+       2
+      ],
+      "on": [
+       2
+      ]
+     },
+     {
+      "name": "line",
+      "cells": [
+       2,
+       3
+      ]
+     },
+     {
+      "name": "min",
+      "cells": [
+       2
+      ]
+     }
+    ],
+    "say": "3 arrives and removes 5, which is bigger and leaves earlier. The front is 2, the first minimum."
+   },
+   {
+    "rows": [
+     {
+      "name": "array",
+      "cells": [
+       2,
+       5,
+       3,
+       6,
+       1
+      ],
+      "win": [
+       1,
+       3
+      ],
+      "on": [
+       3
+      ],
+      "off": [
+       0
+      ]
+     },
+     {
+      "name": "line",
+      "cells": [
+       3,
+       6
+      ]
+     },
+     {
+      "name": "min",
+      "cells": [
+       2,
+       3
+      ]
+     }
+    ],
+    "say": "6 arrives and joins the back. 2 is outside the window now, so it leaves the front. Minimum 3."
+   },
+   {
+    "rows": [
+     {
+      "name": "array",
+      "cells": [
+       2,
+       5,
+       3,
+       6,
+       1
+      ],
+      "win": [
+       2,
+       4
+      ],
+      "on": [
+       4
+      ],
+      "off": [
+       0,
+       1
+      ]
+     },
+     {
+      "name": "line",
+      "cells": [
+       1
+      ]
+     },
+     {
+      "name": "min",
+      "cells": [
+       2,
+       3,
+       1
+      ]
+     }
+    ],
+    "say": "1 arrives and removes 6 and 3. It is alone in the line, so the minimum is 1."
+   },
+   {
+    "rows": [
+     {
+      "name": "array",
+      "cells": [
+       2,
+       5,
+       3,
+       6,
+       1
+      ]
+     },
+     {
+      "name": "min",
+      "cells": [
+       2,
+       3,
+       1
+      ],
+      "done": [
+       0,
+       1,
+       2
+      ]
+     }
+    ],
+    "say": "The answers are 2, 3, 1. Each number entered the line once and left it at most once."
+   }
+  ]
+ },
+ "trap": "Keeping values in the line instead of positions. Then you cannot tell when the front has left the window. Keep positions, read the value from the array, and remove an old front before you use it as the answer.",
+ "code": "// the minimum of every k neighbours\nvector<int> windowMin(const vector<int>& a, int k) {\n    deque<int> line;                    // positions, their values grow from the front\n    vector<int> answer;\n    for (int i = 0; i < (int)a.size(); i++) {\n        while (!line.empty() && a[line.back()] >= a[i])\n            line.pop_back();                    // it can never be the minimum again\n        line.push_back(i);\n        if (line.front() <= i - k) line.pop_front();    // too old\n        if (i >= k - 1) answer.push_back(a[line.front()]);\n    }\n    return answer;\n}\n// for the maximum, turn >= into <=",
+ "proof": "mt19937 r(1);\nfor (int t = 0; t < 600; t++) {\n    int n = r() % 15 + 1, k = r() % n + 1;\n    vector<int> a(n), slow;\n    for (int& v : a) v = r() % 10;\n    for (int i = 0; i + k <= n; i++) slow.push_back(*min_element(a.begin() + i, a.begin() + i + k));\n    assert(windowMin(a, k) == slow);\n}",
+ "practice": [
+  {
+   "at": "CSES",
+   "id": "3221",
+   "name": "Sliding Window Minimum"
+  },
+  {
+   "at": "CSES",
+   "id": "1644",
+   "name": "Maximum Subarray Sum II"
+  },
+  {
+   "at": "Codeforces",
+   "id": "1195E",
+   "name": "OpenStreetMap"
+  }
+ ],
+ "ask": {
+  "q": "A frog crosses 1,000,000 stones and can jump at most 1,000 stones forward. Landing on a stone costs its price. The cheapest cost of a stone is its price plus the smallest cost among the 1,000 stones before it. How do you get that smallest cost?",
+  "options": [
+   "Keep one variable with the smallest cost so far",
+   "Keep a line of candidates: drop beaten ones from the back and old ones from the front",
+   "Look at the 1,000 costs before each stone"
+  ],
+  "a": 1,
+  "why": "Every stone enters and leaves the line at most once, so it is about 2 million moves. One variable fails when its stone is more than 1,000 behind. Looking at 1,000 costs each time takes a billion steps."
+ }
+}

@@ -1,0 +1,359 @@
+{
+ "slug": "fenwick-tree",
+ "say": "Change one number in an array and ask for the sum of any range, both fast.",
+ "how": "Each slot stores the sum of a block of items that ends at it. The block length is the lowest 1 bit of the index: slot 6 covers 2 items, slot 8 covers 8. For the sum of the first i items, add slot i, take the lowest bit away from i, and repeat until 0. To change an item, go up: add the lowest bit each time. With a million items, both take at most 20 steps.",
+ "clues": [
+  "Numbers change between the questions, and the questions ask for sums.",
+  "Count the pairs where an earlier item is bigger than a later one.",
+  "For each item, count how many items before it are smaller."
+ ],
+ "cost": "O(log n) per change or question",
+ "picture": {
+  "kind": "row",
+  "frames": [
+   {
+    "rows": [
+     {
+      "name": "index",
+      "cells": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8
+      ]
+     },
+     {
+      "name": "item",
+      "cells": [
+       3,
+       1,
+       4,
+       1,
+       5,
+       9,
+       2,
+       6
+      ],
+      "win": [
+       0,
+       6
+      ]
+     },
+     {
+      "name": "slot",
+      "cells": [
+       3,
+       4,
+       4,
+       9,
+       5,
+       14,
+       2,
+       31
+      ]
+     }
+    ],
+    "say": "Each slot holds the sum of a block. What is the sum of the first 7 items?"
+   },
+   {
+    "rows": [
+     {
+      "name": "index",
+      "cells": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8
+      ]
+     },
+     {
+      "name": "item",
+      "cells": [
+       3,
+       1,
+       4,
+       1,
+       5,
+       9,
+       2,
+       6
+      ],
+      "win": [
+       6,
+       6
+      ]
+     },
+     {
+      "name": "slot",
+      "cells": [
+       3,
+       4,
+       4,
+       9,
+       5,
+       14,
+       2,
+       31
+      ],
+      "on": [
+       6
+      ]
+     }
+    ],
+    "say": "Start at slot 7. Its lowest bit is 1, so it covers 1 item. Total 2."
+   },
+   {
+    "rows": [
+     {
+      "name": "index",
+      "cells": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8
+      ]
+     },
+     {
+      "name": "item",
+      "cells": [
+       3,
+       1,
+       4,
+       1,
+       5,
+       9,
+       2,
+       6
+      ],
+      "win": [
+       4,
+       5
+      ]
+     },
+     {
+      "name": "slot",
+      "cells": [
+       3,
+       4,
+       4,
+       9,
+       5,
+       14,
+       2,
+       31
+      ],
+      "on": [
+       5
+      ],
+      "done": [
+       6
+      ]
+     }
+    ],
+    "say": "7 − 1 = 6. The lowest bit of 6 is 2, so slot 6 covers 2 items: 14. Total 16."
+   },
+   {
+    "rows": [
+     {
+      "name": "index",
+      "cells": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8
+      ]
+     },
+     {
+      "name": "item",
+      "cells": [
+       3,
+       1,
+       4,
+       1,
+       5,
+       9,
+       2,
+       6
+      ],
+      "win": [
+       0,
+       3
+      ]
+     },
+     {
+      "name": "slot",
+      "cells": [
+       3,
+       4,
+       4,
+       9,
+       5,
+       14,
+       2,
+       31
+      ],
+      "on": [
+       3
+      ],
+      "done": [
+       5,
+       6
+      ]
+     }
+    ],
+    "say": "6 − 2 = 4. The lowest bit of 4 is 4, so slot 4 covers 4 items: 9. Total 25."
+   },
+   {
+    "rows": [
+     {
+      "name": "index",
+      "cells": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8
+      ]
+     },
+     {
+      "name": "item",
+      "cells": [
+       3,
+       1,
+       4,
+       1,
+       5,
+       9,
+       2,
+       6
+      ],
+      "win": [
+       0,
+       6
+      ]
+     },
+     {
+      "name": "slot",
+      "cells": [
+       3,
+       4,
+       4,
+       9,
+       5,
+       14,
+       2,
+       31
+      ],
+      "done": [
+       3,
+       5,
+       6
+      ]
+     }
+    ],
+    "say": "4 − 4 = 0, so stop. The sum is 25, from 3 slots and not 7 items."
+   },
+   {
+    "rows": [
+     {
+      "name": "index",
+      "cells": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8
+      ]
+     },
+     {
+      "name": "item",
+      "cells": [
+       3,
+       1,
+       9,
+       1,
+       5,
+       9,
+       2,
+       6
+      ],
+      "on": [
+       2
+      ]
+     },
+     {
+      "name": "slot",
+      "cells": [
+       3,
+       4,
+       9,
+       14,
+       5,
+       14,
+       2,
+       36
+      ],
+      "on": [
+       2,
+       3,
+       7
+      ]
+     }
+    ],
+    "say": "Now add 5 to item 3. Only slots 3, 3 + 1 = 4 and 4 + 4 = 8 cover it."
+   }
+  ]
+ },
+ "trap": "Indexes must start at 1. The lowest bit of 0 is 0, so a change at index 0 loops forever. If your input starts at 0, add 1 before every call.",
+ "code": "struct Fenwick {\n    int n;\n    vector<long long> t;                    // t[i] covers the last (i & -i) items up to i\n    Fenwick(int n) : n(n), t(n + 1) {}\n    void add(int i, long long delta) {      // i from 1 to n\n        for (; i <= n; i += i & -i) t[i] += delta;\n    }\n    long long sum(int i) {                  // items 1 to i\n        long long total = 0;\n        for (; i > 0; i -= i & -i) total += t[i];\n        return total;\n    }\n    long long sum(int l, int r) { return sum(r) - sum(l - 1); }\n};",
+ "proof": "mt19937 r(1);\nfor (int t = 0; t < 300; t++) {\n    int n = r() % 20 + 1;\n    Fenwick f(n);\n    vector<long long> a(n + 1);\n    for (int s = 0; s < 40; s++) {\n        int i = r() % n + 1;\n        long long d = (int)(r() % 2001) - 1000;\n        a[i] += d;\n        f.add(i, d);\n        int x = r() % n + 1, y = r() % n + 1;\n        if (x > y) swap(x, y);\n        long long want = 0;\n        for (int k = x; k <= y; k++) want += a[k];\n        assert(f.sum(x, y) == want);\n    }\n}",
+ "practice": [
+  {
+   "at": "CSES",
+   "id": "1648",
+   "name": "Dynamic Range Sum Queries"
+  },
+  {
+   "at": "Codeforces",
+   "id": "1915F",
+   "name": "Greetings"
+  },
+  {
+   "at": "Codeforces",
+   "id": "61E",
+   "name": "Enemy is weak"
+  }
+ ],
+ "ask": {
+  "q": "A shop has the sales of 200,000 days. All the time, someone corrects the sales of one day, or asks for the total between two days. What do you use?",
+  "options": [
+   "Prefix sums, built again after each correction",
+   "A Fenwick tree over the days",
+   "Add the days one by one for each question"
+  ],
+  "a": 1,
+  "why": "A correction and a question both take about 18 to 36 steps. Prefix sums answer fast, but one correction at the start changes all 200,000 of them."
+ }
+}

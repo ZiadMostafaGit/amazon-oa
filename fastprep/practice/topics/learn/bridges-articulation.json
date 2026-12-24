@@ -1,0 +1,239 @@
+{
+ "slug": "bridges-articulation",
+ "say": "Find the single edges and single nodes that break a network when they are removed.",
+ "how": "Run one DFS and number the nodes in the order you meet them. For each node keep low: the smallest number its subtree can touch without using the edge it came by. If the low of a child is bigger than the number of its parent, there is no way around, so that edge is a bridge. If it is at least that number, the parent is a cut point. One DFS does the work of 200,000 separate removal tests.",
+ "clues": [
+  "“Which road, if closed, cuts some cities off from the others?”",
+  "“Which single computer can break the whole network?”",
+  "n and m are about 100,000, too many to remove each edge and search again."
+ ],
+ "cost": "O(n + m)",
+ "picture": {
+  "kind": "graph",
+  "nodes": {
+   "a": [
+    14,
+    14
+   ],
+   "b": [
+    14,
+    46
+   ],
+   "c": [
+    38,
+    30
+   ],
+   "d": [
+    62,
+    30
+   ],
+   "e": [
+    86,
+    30
+   ]
+  },
+  "edges": [
+   [
+    "a",
+    "b"
+   ],
+   [
+    "b",
+    "c"
+   ],
+   [
+    "c",
+    "a"
+   ],
+   [
+    "c",
+    "d"
+   ],
+   [
+    "d",
+    "e"
+   ]
+  ],
+  "frames": [
+   {
+    "say": "Which edges break this network if you remove one of them?"
+   },
+   {
+    "walk": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ],
+    "label": {
+     "a": "1",
+     "b": "2",
+     "c": "3",
+     "d": "4",
+     "e": "5"
+    },
+    "say": "DFS from a gives each node a number. Now find low for each node, from the last back to the first."
+   },
+   {
+    "on": [
+     "e"
+    ],
+    "cut": [
+     [
+      "d",
+      "e"
+     ]
+    ],
+    "label": {
+     "a": "1",
+     "b": "2",
+     "c": "3",
+     "d": "4",
+     "e": "5/5"
+    },
+    "say": "e has no other edge, so its low is 5. That is bigger than 4, the number of d: d-e is a bridge."
+   },
+   {
+    "on": [
+     "d"
+    ],
+    "cut": [
+     [
+      "d",
+      "e"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ],
+    "label": {
+     "a": "1",
+     "b": "2",
+     "c": "3",
+     "d": "4/4",
+     "e": "5/5"
+    },
+    "say": "d has no way up either. Its low is 4, bigger than 3, the number of c: c-d is a bridge."
+   },
+   {
+    "on": [
+     "c"
+    ],
+    "walk": [
+     [
+      "c",
+      "a"
+     ]
+    ],
+    "cut": [
+     [
+      "d",
+      "e"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ],
+    "label": {
+     "a": "1",
+     "b": "2",
+     "c": "3/1",
+     "d": "4/4",
+     "e": "5/5"
+    },
+    "say": "c has an extra edge up to a, so its low is 1. That is not bigger than 2, so b-c is safe."
+   },
+   {
+    "on": [
+     "b"
+    ],
+    "cut": [
+     [
+      "d",
+      "e"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ],
+    "label": {
+     "a": "1",
+     "b": "2/1",
+     "c": "3/1",
+     "d": "4/4",
+     "e": "5/5"
+    },
+    "say": "b takes low 1 from c. That is not bigger than 1, the number of a, so a-b is safe."
+   },
+   {
+    "done": [
+     "c",
+     "d"
+    ],
+    "cut": [
+     [
+      "d",
+      "e"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ],
+    "label": {
+     "a": "1/1",
+     "b": "2/1",
+     "c": "3/1",
+     "d": "4/4",
+     "e": "5/5"
+    },
+    "say": "Two bridges: c-d and d-e. The cut points are c and d: without one of them, the rest falls apart."
+   }
+  ]
+ },
+ "trap": "The start of the DFS has its own rule: it is a cut point only if it has two or more DFS children. Also skip the edge you came by, not the node. With two roads between the same two cities, neither one is a bridge.",
+ "code": "struct Cuts {\n    vector<vector<pair<int, int>>> g;           // {neighbour, edge number}\n    vector<int> num, low;                       // num is 0 for a node not met yet\n    vector<char> bridge, cutPoint;\n    int timer = 0;\n\n    Cuts(int n) : g(n), num(n), low(n), cutPoint(n) {}\n    void addEdge(int a, int b) {\n        g[a].push_back({b, (int)bridge.size()});\n        g[b].push_back({a, (int)bridge.size()});\n        bridge.push_back(false);\n    }\n    void dfs(int v, int cameBy = -1) {\n        num[v] = low[v] = ++timer;\n        int children = 0;\n        for (auto [to, id] : g[v]) {\n            if (id == cameBy) continue;\n            if (num[to]) { low[v] = min(low[v], num[to]); continue; }\n            dfs(to, id);\n            children++;\n            low[v] = min(low[v], low[to]);\n            if (low[to] > num[v]) bridge[id] = true;\n            if (cameBy != -1 && low[to] >= num[v]) cutPoint[v] = true;\n        }\n        if (cameBy == -1 && children > 1) cutPoint[v] = true;\n    }\n    void run() { for (int v = 0; v < (int)g.size(); v++) if (!num[v]) dfs(v); }\n};",
+ "proof": "mt19937 r(1);\nfor (int t = 0; t < 600; t++) {\n    int n = r() % 8 + 2, m = r() % 13;\n    Cuts c(n);\n    vector<pair<int, int>> edges;\n    for (int i = 0; i < m; i++) {\n        int a = r() % n, b = r() % n;\n        if (a == b) continue;\n        edges.push_back({a, b});\n        c.addEdge(a, b);\n    }\n    auto parts = [&](int noEdge, int noNode) {\n        vector<int> id(n);\n        iota(id.begin(), id.end(), 0);\n        for (int round = 0; round < n; round++)\n            for (int i = 0; i < (int)edges.size(); i++) {\n                auto [a, b] = edges[i];\n                if (i == noEdge || a == noNode || b == noNode) continue;\n                id[a] = id[b] = min(id[a], id[b]);\n            }\n        set<int> s;\n        for (int v = 0; v < n; v++) if (v != noNode) s.insert(id[v]);\n        return (int)s.size();\n    };\n    c.run();\n    int all = parts(-1, -1);\n    for (int i = 0; i < (int)edges.size(); i++) assert((bool)c.bridge[i] == (parts(i, -1) > all));\n    for (int v = 0; v < n; v++) assert((bool)c.cutPoint[v] == (parts(-1, v) > all));\n}",
+ "practice": [
+  {
+   "at": "CSES",
+   "id": "2076",
+   "name": "Necessary Roads"
+  },
+  {
+   "at": "CSES",
+   "id": "2077",
+   "name": "Necessary Cities"
+  },
+  {
+   "at": "Codeforces",
+   "id": "1000E",
+   "name": "We Need More Bosses"
+  }
+ ],
+ "ask": {
+  "q": "A country has 100,000 cities and 200,000 two-way roads. For each road you must say if all cities stay connected when that road closes. What do you do?",
+  "options": [
+   "Run one DFS and check how far back up each part can reach",
+   "Close each road in turn and run a BFS",
+   "Call a road safe if both its cities have at least two roads"
+  ],
+  "a": 0,
+  "why": "One DFS answers for all roads. Counting the roads of a city is wrong: two triangles joined by one road have at least two roads at every city, but that one road still splits them. One BFS per road takes tens of billions of steps."
+ }
+}

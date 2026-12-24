@@ -1,0 +1,368 @@
+{
+ "slug": "intervals",
+ "say": "Find how many things happen at the same time, by walking over the starts and ends in order.",
+ "how": "Cut each interval into two events: +1 at its start and −1 at its end. Sort all the events by time and walk over them once with a counter. The counter says how many intervals are open now, and its largest value is the answer. 200,000 intervals give 400,000 events, while comparing every pair would take 20 billion steps.",
+ "clues": [
+  "Items have a start and an end: meetings, bookings, visits.",
+  "“The most at the same time” or “how many rooms are needed”.",
+  "The times go up to 10⁹, but there are only 200,000 intervals."
+ ],
+ "cost": "O(n log n), for the sort",
+ "picture": {
+  "kind": "row",
+  "frames": [
+   {
+    "rows": [
+     {
+      "name": "start",
+      "cells": [
+       1,
+       2,
+       3,
+       6
+      ]
+     },
+     {
+      "name": "end",
+      "cells": [
+       5,
+       4,
+       7,
+       9
+      ]
+     }
+    ],
+    "say": "Four meetings. How many rooms are needed?"
+   },
+   {
+    "rows": [
+     {
+      "name": "time",
+      "cells": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       9
+      ]
+     },
+     {
+      "name": "event",
+      "cells": [
+       "+",
+       "+",
+       "+",
+       "−",
+       "−",
+       "+",
+       "−",
+       "−"
+      ]
+     },
+     {
+      "name": "open",
+      "cells": [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     }
+    ],
+    "say": "Cut each meeting into a start, +, and an end, −. Put them in order of time."
+   },
+   {
+    "rows": [
+     {
+      "name": "time",
+      "cells": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       9
+      ]
+     },
+     {
+      "name": "event",
+      "cells": [
+       "+",
+       "+",
+       "+",
+       "−",
+       "−",
+       "+",
+       "−",
+       "−"
+      ],
+      "on": [
+       0,
+       1
+      ]
+     },
+     {
+      "name": "open",
+      "cells": [
+       1,
+       2,
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      "on": [
+       0,
+       1
+      ]
+     }
+    ],
+    "say": "Walk from the left. A meeting starts at 1 and another at 2. Two are open."
+   },
+   {
+    "rows": [
+     {
+      "name": "time",
+      "cells": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       9
+      ]
+     },
+     {
+      "name": "event",
+      "cells": [
+       "+",
+       "+",
+       "+",
+       "−",
+       "−",
+       "+",
+       "−",
+       "−"
+      ],
+      "on": [
+       2
+      ]
+     },
+     {
+      "name": "open",
+      "cells": [
+       1,
+       2,
+       3,
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      "on": [
+       2
+      ]
+     }
+    ],
+    "say": "One more starts at 3. Three are open."
+   },
+   {
+    "rows": [
+     {
+      "name": "time",
+      "cells": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       9
+      ]
+     },
+     {
+      "name": "event",
+      "cells": [
+       "+",
+       "+",
+       "+",
+       "−",
+       "−",
+       "+",
+       "−",
+       "−"
+      ],
+      "on": [
+       3,
+       4
+      ]
+     },
+     {
+      "name": "open",
+      "cells": [
+       1,
+       2,
+       3,
+       2,
+       1,
+       "",
+       "",
+       ""
+      ],
+      "on": [
+       3,
+       4
+      ]
+     }
+    ],
+    "say": "One ends at 4 and one ends at 5. Only one is still open."
+   },
+   {
+    "rows": [
+     {
+      "name": "time",
+      "cells": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       9
+      ]
+     },
+     {
+      "name": "event",
+      "cells": [
+       "+",
+       "+",
+       "+",
+       "−",
+       "−",
+       "+",
+       "−",
+       "−"
+      ],
+      "on": [
+       5,
+       6,
+       7
+      ]
+     },
+     {
+      "name": "open",
+      "cells": [
+       1,
+       2,
+       3,
+       2,
+       1,
+       2,
+       1,
+       0
+      ],
+      "on": [
+       5,
+       6,
+       7
+      ]
+     }
+    ],
+    "say": "One starts at 6. Then the last two end, at 7 and at 9."
+   },
+   {
+    "rows": [
+     {
+      "name": "time",
+      "cells": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       9
+      ]
+     },
+     {
+      "name": "event",
+      "cells": [
+       "+",
+       "+",
+       "+",
+       "−",
+       "−",
+       "+",
+       "−",
+       "−"
+      ]
+     },
+     {
+      "name": "open",
+      "cells": [
+       1,
+       2,
+       3,
+       2,
+       1,
+       2,
+       1,
+       0
+      ],
+      "done": [
+       2
+      ]
+     }
+    ],
+    "say": "The counter was never above 3, so 3 rooms are enough."
+   }
+  ]
+ },
+ "trap": "Getting equal times wrong. If one meeting ends at 5 and another starts at 5, do they need two rooms? If not, handle the end first. If they do, handle the start first. The statement decides.",
+ "code": "// the most intervals open at the same time; {start, end}, and at its end it is over\nint mostAtOnce(const vector<pair<int, int>>& intervals) {\n    vector<pair<int, int>> events;               // {time, +1 or -1}\n    for (auto [start, end] : intervals) {\n        events.push_back({start, +1});\n        events.push_back({end, -1});\n    }\n    sort(events.begin(), events.end());          // at equal times -1 comes before +1\n    int open = 0, most = 0;\n    for (auto [time, change] : events) {\n        open += change;\n        most = max(most, open);\n    }\n    return most;\n}\n// if both ends count as open, use {end + 1, -1}",
+ "proof": "mt19937 r(1);\nfor (int t = 0; t < 1000; t++) {\n    vector<pair<int, int>> v(r() % 9);\n    for (auto& [s, e] : v) { s = r() % 15; e = s + 1 + r() % 8; }\n    int most = 0, mostClosed = 0;\n    for (int x = 0; x < 30; x++) {\n        int c = 0, d = 0;\n        for (auto [s, e] : v) { c += s <= x && x < e; d += s <= x && x <= e; }\n        most = max(most, c);\n        mostClosed = max(mostClosed, d);\n    }\n    assert(mostAtOnce(v) == most);\n    for (auto& [s, e] : v) e++;\n    assert(mostAtOnce(v) == mostClosed);\n}",
+ "practice": [
+  {
+   "at": "CSES",
+   "id": "1619",
+   "name": "Restaurant Customers"
+  },
+  {
+   "at": "Codeforces",
+   "id": "845C",
+   "name": "Two TVs"
+  },
+  {
+   "at": "CSES",
+   "id": "1164",
+   "name": "Room Allocation"
+  }
+ ],
+ "ask": {
+  "q": "A museum has the entry and exit time, in seconds, of 200,000 visits in one year. Between the first entry and the last exit, what is the longest time with nobody inside?",
+  "options": [
+   "For each visit, mark every second it covers, then look for the longest gap",
+   "Sort the visits by entry, and take the largest gap between an exit and the next entry",
+   "Sort all entries and exits, walk over them with a counter, and measure the times when it is 0"
+  ],
+  "a": 2,
+  "why": "The counter is 0 exactly when nobody is inside. The gap between an exit and the next entry is tempting, but a visitor who came much earlier may still be inside."
+ }
+}

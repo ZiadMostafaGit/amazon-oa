@@ -1,0 +1,312 @@
+{
+ "slug": "bit-manipulation",
+ "say": "Treat a number as a row of on/off switches, and work on all of them in one step.",
+ "how": "Every number is stored as bits, worth 1, 2, 4, 8 and so on. a & b keeps the bits that are on in both, a | b those on in at least one, a ^ b (XOR) those that differ. One operation works on 64 bits at once. XOR with the same number twice changes nothing, so in a long XOR every pair disappears.",
+ "clues": [
+  "The statement says XOR, AND, OR or “binary”.",
+  "Everything appears twice, except one.",
+  "You must store a small set, of up to about 60 items, in one number."
+ ],
+ "cost": "O(1) per operation",
+ "picture": {
+  "kind": "row",
+  "frames": [
+   {
+    "rows": [
+     {
+      "name": "list",
+      "cells": [
+       5,
+       3,
+       5,
+       6,
+       3
+      ]
+     },
+     {
+      "name": "worth",
+      "cells": [
+       4,
+       2,
+       1
+      ]
+     },
+     {
+      "name": "x",
+      "cells": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    "say": "Every number is there twice, except one. Which one? Start with x = 0."
+   },
+   {
+    "rows": [
+     {
+      "name": "list",
+      "cells": [
+       5,
+       3,
+       5,
+       6,
+       3
+      ],
+      "on": [
+       0
+      ]
+     },
+     {
+      "name": "worth",
+      "cells": [
+       4,
+       2,
+       1
+      ]
+     },
+     {
+      "name": "x",
+      "cells": [
+       1,
+       0,
+       1
+      ],
+      "on": [
+       0,
+       2
+      ]
+     }
+    ],
+    "say": "XOR x with 5, which is 101. Those two bits flip."
+   },
+   {
+    "rows": [
+     {
+      "name": "list",
+      "cells": [
+       5,
+       3,
+       5,
+       6,
+       3
+      ],
+      "on": [
+       1
+      ]
+     },
+     {
+      "name": "worth",
+      "cells": [
+       4,
+       2,
+       1
+      ]
+     },
+     {
+      "name": "x",
+      "cells": [
+       1,
+       1,
+       0
+      ],
+      "on": [
+       1,
+       2
+      ]
+     }
+    ],
+    "say": "XOR with 3, which is 011. The last two bits flip."
+   },
+   {
+    "rows": [
+     {
+      "name": "list",
+      "cells": [
+       5,
+       3,
+       5,
+       6,
+       3
+      ],
+      "on": [
+       2
+      ]
+     },
+     {
+      "name": "worth",
+      "cells": [
+       4,
+       2,
+       1
+      ]
+     },
+     {
+      "name": "x",
+      "cells": [
+       0,
+       1,
+       1
+      ],
+      "on": [
+       0,
+       2
+      ]
+     }
+    ],
+    "say": "5 comes again and flips its bits back. Only the 3 is left in x."
+   },
+   {
+    "rows": [
+     {
+      "name": "list",
+      "cells": [
+       5,
+       3,
+       5,
+       6,
+       3
+      ],
+      "on": [
+       3
+      ]
+     },
+     {
+      "name": "worth",
+      "cells": [
+       4,
+       2,
+       1
+      ]
+     },
+     {
+      "name": "x",
+      "cells": [
+       1,
+       0,
+       1
+      ],
+      "on": [
+       0,
+       1
+      ]
+     }
+    ],
+    "say": "XOR with 6, which is 110. x now holds the 3 and the 6 together."
+   },
+   {
+    "rows": [
+     {
+      "name": "list",
+      "cells": [
+       5,
+       3,
+       5,
+       6,
+       3
+      ],
+      "on": [
+       4
+      ]
+     },
+     {
+      "name": "worth",
+      "cells": [
+       4,
+       2,
+       1
+      ]
+     },
+     {
+      "name": "x",
+      "cells": [
+       1,
+       1,
+       0
+      ],
+      "on": [
+       1,
+       2
+      ]
+     }
+    ],
+    "say": "The second 3 cancels the first. x is 110: 4 + 2 = 6."
+   },
+   {
+    "rows": [
+     {
+      "name": "list",
+      "cells": [
+       5,
+       3,
+       5,
+       6,
+       3
+      ],
+      "done": [
+       3
+      ],
+      "off": [
+       0,
+       1,
+       2,
+       4
+      ]
+     },
+     {
+      "name": "worth",
+      "cells": [
+       4,
+       2,
+       1
+      ]
+     },
+     {
+      "name": "x",
+      "cells": [
+       1,
+       1,
+       0
+      ],
+      "done": [
+       0,
+       1,
+       2
+      ]
+     }
+    ],
+    "say": "The answer is 6. One pass, and only one number in memory."
+   }
+  ]
+ },
+ "trap": "x & 1 == 0 means x & (1 == 0) in C++. Write (x & 1) == 0. And 1 << 40 does not fit in an int, so write 1LL << 40.",
+ "code": "// every number appears twice, except one: find it\nint onlyOnce(const vector<int>& a) {\n    int x = 0;\n    for (int v : a) x ^= v;                      // pairs cancel, in any order\n    return x;\n}\n\n// bit i is worth 2^i; the lowest is bit 0\nbool isOn(long long x, int i) { return x >> i & 1; }\nlong long turnOn(long long x, int i) { return x | (1LL << i); }\nlong long turnOff(long long x, int i) { return x & ~(1LL << i); }\nlong long flip(long long x, int i) { return x ^ (1LL << i); }\n\n// removes the lowest bit that is on; if the result is 0, x was a power of two (or 0)\nlong long dropLowest(long long x) { return x & (x - 1); }\n\n// __builtin_popcountll(x) counts the bits that are on",
+ "proof": "mt19937_64 r(1);\nfor (int t = 0; t < 500; t++) {\n    vector<int> a;\n    for (int k = r() % 6; k > 0; k--) { int v = r() % 50; a.push_back(v); a.push_back(v); }\n    a.push_back(50 + r() % 50);\n    int single = a.back();\n    shuffle(a.begin(), a.end(), r);\n    assert(onlyOnce(a) == single);\n    long long x = r() % (1LL << 41);\n    if (t < 20) x = t;\n    auto digits = [](long long v) { vector<int> d(45); for (int& b : d) { b = v % 2; v /= 2; } return d; };\n    auto d = digits(x);\n    for (int i = 0; i < 45; i++) {\n        assert(isOn(x, i) == (d[i] == 1));\n        auto e = d; e[i] = 1; assert(digits(turnOn(x, i)) == e);\n        e[i] = 0; assert(digits(turnOff(x, i)) == e);\n        e[i] = 1 - d[i]; assert(digits(flip(x, i)) == e);\n    }\n    auto e = d;\n    for (int& b : e) if (b) { b = 0; break; }\n    assert(digits(dropLowest(x)) == e);\n}",
+ "practice": [
+  {
+   "at": "Codeforces",
+   "id": "579A",
+   "name": "Raising Bacteria"
+  },
+  {
+   "at": "Codeforces",
+   "id": "1421A",
+   "name": "XORwice"
+  },
+  {
+   "at": "CSES",
+   "id": "1650",
+   "name": "Range Xor Queries"
+  }
+ ],
+ "ask": {
+  "q": "20 lamps are each on or off. You want an array with one place for every possible state of all the lamps. What is the position of a state?",
+  "options": [
+   "The number of lamps that are on",
+   "One number, where lamp i adds 2ⁱ if it is on",
+   "A text of 20 letters, such as “on, off, on”"
+  ],
+  "a": 1,
+  "why": "That gives every state its own number from 0 to 1,048,575. The count of lamps that are on is the same for many different states, and a text cannot be an array position."
+ }
+}

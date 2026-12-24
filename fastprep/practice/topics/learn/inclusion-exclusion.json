@@ -1,0 +1,293 @@
+{
+ "slug": "inclusion-exclusion",
+ "say": "Count the things that match at least one rule, without counting anything twice.",
+ "how": "Add the count for each rule alone. Things that match two rules were counted twice, so subtract the count for every pair. Things that match three rules were then removed too often, so add every triple, and so on. Groups of odd size are added, groups of even size are subtracted. With 20 rules there are about a million groups to try, even when the numbers go up to 10¹⁸.",
+ "clues": [
+  "Count the numbers up to n that at least one of a few given numbers divides.",
+  "You want “none of these”, and “all of these” is easy to count.",
+  "There are at most about 20 rules, so every group of rules can be tried."
+ ],
+ "cost": "O(2ᵏ × k) for k rules",
+ "picture": {
+  "kind": "row",
+  "frames": [
+   {
+    "rows": [
+     {
+      "name": "number",
+      "cells": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12
+      ]
+     },
+     {
+      "name": "times",
+      "cells": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    "say": "How many numbers from 1 to 12 can be divided by 2 or by 3?"
+   },
+   {
+    "rows": [
+     {
+      "name": "number",
+      "cells": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12
+      ],
+      "on": [
+       1,
+       3,
+       5,
+       7,
+       9,
+       11
+      ]
+     },
+     {
+      "name": "times",
+      "cells": [
+       0,
+       1,
+       0,
+       1,
+       0,
+       1,
+       0,
+       1,
+       0,
+       1,
+       0,
+       1
+      ],
+      "on": [
+       1,
+       3,
+       5,
+       7,
+       9,
+       11
+      ]
+     }
+    ],
+    "say": "Add the multiples of 2. There are 12 / 2 = 6. The total is 6."
+   },
+   {
+    "rows": [
+     {
+      "name": "number",
+      "cells": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12
+      ],
+      "on": [
+       2,
+       5,
+       8,
+       11
+      ]
+     },
+     {
+      "name": "times",
+      "cells": [
+       0,
+       1,
+       1,
+       1,
+       0,
+       2,
+       0,
+       1,
+       1,
+       1,
+       0,
+       2
+      ],
+      "on": [
+       2,
+       5,
+       8,
+       11
+      ]
+     }
+    ],
+    "say": "Add the multiples of 3. There are 12 / 3 = 4. The total is 10, but 6 and 12 were counted twice."
+   },
+   {
+    "rows": [
+     {
+      "name": "number",
+      "cells": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12
+      ],
+      "on": [
+       5,
+       11
+      ]
+     },
+     {
+      "name": "times",
+      "cells": [
+       0,
+       1,
+       1,
+       1,
+       0,
+       1,
+       0,
+       1,
+       1,
+       1,
+       0,
+       1
+      ],
+      "on": [
+       5,
+       11
+      ]
+     }
+    ],
+    "say": "Multiples of both are the multiples of 6. Subtract them once: 12 / 6 = 2."
+   },
+   {
+    "rows": [
+     {
+      "name": "number",
+      "cells": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12
+      ],
+      "done": [
+       1,
+       2,
+       3,
+       5,
+       7,
+       8,
+       9,
+       11
+      ],
+      "off": [
+       0,
+       4,
+       6,
+       10
+      ]
+     },
+     {
+      "name": "times",
+      "cells": [
+       0,
+       1,
+       1,
+       1,
+       0,
+       1,
+       0,
+       1,
+       1,
+       1,
+       0,
+       1
+      ]
+     }
+    ],
+    "say": "Now each one is counted exactly once: 6 + 4 − 2 = 8."
+   }
+  ]
+ },
+ "trap": "Multiplying the numbers in a group. The numbers that both 4 and 6 divide are the multiples of 12, not of 24. Use the least common multiple, and stop when it passes n, before it overflows.",
+ "code": "// how many x in 1..n can be divided by at least one number of d\nlong long countAny(long long n, const vector<long long>& d) {\n    int k = d.size();\n    long long total = 0;\n    for (int group = 1; group < (1 << k); group++) {    // every group but the empty one\n        long long multiple = 1;                     // least common multiple of the group\n        for (int i = 0; i < k && multiple <= n; i++) {\n            if (!(group >> i & 1)) continue;\n            long long step = d[i] / gcd(multiple, d[i]);\n            if (step > n / multiple) multiple = n + 1;  // too big: nothing here\n            else multiple *= step;\n        }\n        long long matchAll = n / multiple;\n        if (__builtin_popcount(group) % 2 == 1) total += matchAll;\n        else total -= matchAll;\n    }\n    return total;\n}",
+ "proof": "mt19937 r(1);\nfor (int t = 0; t < 600; t++) {\n    int n = r() % 200, k = r() % 6;\n    vector<long long> d(k);\n    for (auto& v : d) v = r() % 15 + 1;\n    long long slow = 0;\n    for (int x = 1; x <= n; x++) {\n        bool any = false;\n        for (auto v : d) if (x % v == 0) any = true;\n        slow += any;\n    }\n    assert(countAny(n, d) == slow);\n}",
+ "practice": [
+  {
+   "at": "CSES",
+   "id": "2185",
+   "name": "Prime Multiples"
+  },
+  {
+   "at": "CSES",
+   "id": "1717",
+   "name": "Christmas Party"
+  },
+  {
+   "at": "Codeforces",
+   "id": "451E",
+   "name": "Devu and Flowers"
+  }
+ ],
+ "ask": {
+  "q": "In a school of 40 students, 18 play football, 15 play tennis, and 8 play both. How many play neither?",
+  "options": [
+   "7",
+   "23",
+   "15"
+  ],
+  "a": 2,
+  "why": "18 + 15 − 8 = 25 students play something, so 40 − 25 = 15 play nothing. The answer 7 comes from 40 − 18 − 15, which removes the 8 students who play both twice."
+ }
+}

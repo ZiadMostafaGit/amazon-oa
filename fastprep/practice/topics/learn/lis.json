@@ -1,0 +1,237 @@
+{
+ "slug": "lis",
+ "say": "Keep as many items as possible, in their order, so that each one is bigger than the one before.",
+ "how": "Read the items from left to right. For each length, remember the smallest last value that an increasing sequence of this length can have. This list of ends is always sorted. A new item replaces the first end that is not smaller than it, or it goes at the back and the best length grows by 1. Binary search finds the place, so 200,000 items need about 3.6 million steps, not 20 billion.",
+ "clues": [
+  "Keep the most items, in order, so that the values always go up.",
+  "Remove the fewest items so that the rest is increasing.",
+  "Things have two sizes and must fit inside each other, like boxes: sort by one size first."
+ ],
+ "cost": "O(n log n)",
+ "picture": {
+  "kind": "row",
+  "frames": [
+   {
+    "rows": [
+     {
+      "name": "list",
+      "cells": [
+       4,
+       2,
+       6,
+       3,
+       5,
+       1
+      ]
+     }
+    ],
+    "say": "How many numbers can you keep, in this order, so that they always go up?"
+   },
+   {
+    "rows": [
+     {
+      "name": "list",
+      "cells": [
+       4,
+       2,
+       6,
+       3,
+       5,
+       1
+      ],
+      "on": [
+       1
+      ]
+     },
+     {
+      "name": "ends",
+      "cells": [
+       2
+      ],
+      "on": [
+       0
+      ]
+     }
+    ],
+    "say": "4 is a sequence of length 1. Then 2 comes, a smaller end, so 2 replaces 4."
+   },
+   {
+    "rows": [
+     {
+      "name": "list",
+      "cells": [
+       4,
+       2,
+       6,
+       3,
+       5,
+       1
+      ],
+      "on": [
+       2
+      ]
+     },
+     {
+      "name": "ends",
+      "cells": [
+       2,
+       6
+      ],
+      "on": [
+       1
+      ]
+     }
+    ],
+    "say": "6 is bigger than 2, so it goes at the back. The best length is now 2."
+   },
+   {
+    "rows": [
+     {
+      "name": "list",
+      "cells": [
+       4,
+       2,
+       6,
+       3,
+       5,
+       1
+      ],
+      "on": [
+       3
+      ]
+     },
+     {
+      "name": "ends",
+      "cells": [
+       2,
+       3
+      ],
+      "on": [
+       1
+      ]
+     }
+    ],
+    "say": "3 replaces 6. A sequence of length 2 that ends in 3 is easier to make longer."
+   },
+   {
+    "rows": [
+     {
+      "name": "list",
+      "cells": [
+       4,
+       2,
+       6,
+       3,
+       5,
+       1
+      ],
+      "on": [
+       4
+      ]
+     },
+     {
+      "name": "ends",
+      "cells": [
+       2,
+       3,
+       5
+      ],
+      "on": [
+       2
+      ]
+     }
+    ],
+    "say": "5 is bigger than 3, so it goes at the back. The best length is 3."
+   },
+   {
+    "rows": [
+     {
+      "name": "list",
+      "cells": [
+       4,
+       2,
+       6,
+       3,
+       5,
+       1
+      ],
+      "on": [
+       5
+      ]
+     },
+     {
+      "name": "ends",
+      "cells": [
+       1,
+       3,
+       5
+      ],
+      "on": [
+       0
+      ]
+     }
+    ],
+    "say": "1 replaces 2. The best length does not change."
+   },
+   {
+    "rows": [
+     {
+      "name": "list",
+      "cells": [
+       4,
+       2,
+       6,
+       3,
+       5,
+       1
+      ],
+      "done": [
+       1,
+       3,
+       4
+      ]
+     },
+     {
+      "name": "ends",
+      "cells": [
+       1,
+       3,
+       5
+      ]
+     }
+    ],
+    "say": "The answer is 3, for example 2, 3, 5. The ends 1, 3, 5 are not a sequence from the list."
+   }
+  ]
+ },
+ "trap": "The list of ends is not the sequence. Only its length is right. If equal values are allowed next to each other, use upper_bound in place of lower_bound.",
+ "code": "// length of the longest strictly increasing subsequence\nint longestIncreasing(const vector<int>& a) {\n    vector<int> ends;       // ends[k] = smallest last value of a sequence of length k + 1\n    for (int x : a) {\n        auto place = lower_bound(ends.begin(), ends.end(), x);      // first end >= x\n        if (place == ends.end()) ends.push_back(x);         // longer than before\n        else *place = x;                                    // same length, better end\n    }\n    return ends.size();\n}\n// equal values allowed: upper_bound. Longest decreasing: change every x to -x.",
+ "proof": "mt19937 r(1);\nfor (int t = 0; t < 500; t++) {\n    int n = r() % 11;\n    vector<int> a(n);\n    for (int& v : a) v = (int)(r() % 12) - 5;\n    int want = 0;\n    for (int m = 0; m < 1 << n; m++) {\n        vector<int> s;\n        for (int i = 0; i < n; i++) if (m >> i & 1) s.push_back(a[i]);\n        bool up = true;\n        for (int i = 1; i < s.size(); i++) if (s[i - 1] >= s[i]) up = false;\n        if (up) want = max(want, (int)s.size());\n    }\n    assert(longestIncreasing(a) == want);\n}",
+ "practice": [
+  {
+   "at": "CSES",
+   "id": "1145",
+   "name": "Increasing Subsequence"
+  },
+  {
+   "at": "CSES",
+   "id": "1073",
+   "name": "Towers"
+  },
+  {
+   "at": "Codeforces",
+   "id": "340D",
+   "name": "Bubble Sort Graph"
+  }
+ ],
+ "ask": {
+  "q": "100,000 books stand in a row, each with a number. Remove as few as possible so that the numbers left go up from left to right. What do you do?",
+  "options": [
+   "Remove each book that is smaller than the book before it",
+   "For each length, keep the smallest last number, and update it with binary search",
+   "For each book, look at all the books before it"
+  ],
+  "a": 1,
+  "why": "Each book needs about 17 steps. Looking at all the books before it is also correct, but takes about 5 billion steps for 100,000 books."
+ }
+}

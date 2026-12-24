@@ -1,0 +1,242 @@
+{
+ "slug": "rolling-hash",
+ "say": "Compare any two parts of a string in one step, by comparing two numbers instead of the letters.",
+ "how": "Read the string as a number in some base, modulo a big prime. The hash of a prefix comes from the one before it: multiply by the base and add the new letter. The hash of a part comes from two prefixes with one subtraction, like prefix sums. Equal parts always have equal hashes. With the modulus 2⁶¹ − 1 and a random base, different parts almost never do. So parts of a million letters compare in one step.",
+ "clues": [
+  "Many questions ask if two parts of a string are equal.",
+  "Find the longest part that appears twice, or reads the same both ways.",
+  "Count the different substrings of a given length."
+ ],
+ "cost": "O(n) to build, O(1) to compare two parts",
+ "picture": {
+  "kind": "row",
+  "frames": [
+   {
+    "rows": [
+     {
+      "name": "text",
+      "cells": [
+       "",
+       "A",
+       "B",
+       "C",
+       "A",
+       "B"
+      ],
+      "on": [
+       1,
+       2,
+       4,
+       5
+      ]
+     }
+    ],
+    "say": "Is the first AB equal to the last AB? Use A = 1, B = 2, C = 3, base 10, modulo 97."
+   },
+   {
+    "rows": [
+     {
+      "name": "text",
+      "cells": [
+       "",
+       "A",
+       "B",
+       "C",
+       "A",
+       "B"
+      ],
+      "on": [
+       1
+      ]
+     },
+     {
+      "name": "hash",
+      "cells": [
+       0,
+       1,
+       "",
+       "",
+       "",
+       ""
+      ],
+      "on": [
+       1
+      ]
+     }
+    ],
+    "say": "The empty prefix has hash 0. For A: 0 × 10 + 1 = 1."
+   },
+   {
+    "rows": [
+     {
+      "name": "text",
+      "cells": [
+       "",
+       "A",
+       "B",
+       "C",
+       "A",
+       "B"
+      ],
+      "on": [
+       2,
+       3
+      ]
+     },
+     {
+      "name": "hash",
+      "cells": [
+       0,
+       1,
+       12,
+       26,
+       "",
+       ""
+      ],
+      "on": [
+       2,
+       3
+      ]
+     }
+    ],
+    "say": "For B: 1 × 10 + 2 = 12. For C: 12 × 10 + 3 = 123, and 123 − 97 = 26."
+   },
+   {
+    "rows": [
+     {
+      "name": "text",
+      "cells": [
+       "",
+       "A",
+       "B",
+       "C",
+       "A",
+       "B"
+      ],
+      "on": [
+       4,
+       5
+      ]
+     },
+     {
+      "name": "hash",
+      "cells": [
+       0,
+       1,
+       12,
+       26,
+       67,
+       90
+      ],
+      "on": [
+       4,
+       5
+      ]
+     }
+    ],
+    "say": "In the same way, 261 becomes 67, and 672 becomes 90."
+   },
+   {
+    "rows": [
+     {
+      "name": "text",
+      "cells": [
+       "",
+       "A",
+       "B",
+       "C",
+       "A",
+       "B"
+      ],
+      "win": [
+       4,
+       5
+      ]
+     },
+     {
+      "name": "hash",
+      "cells": [
+       0,
+       1,
+       12,
+       26,
+       67,
+       90
+      ],
+      "on": [
+       3,
+       5
+      ]
+     }
+    ],
+    "say": "The last AB is ABCAB without ABC: 90 − 26 × 100 = −2510, which is 12 modulo 97."
+   },
+   {
+    "rows": [
+     {
+      "name": "text",
+      "cells": [
+       "",
+       "A",
+       "B",
+       "C",
+       "A",
+       "B"
+      ],
+      "done": [
+       1,
+       2,
+       4,
+       5
+      ]
+     },
+     {
+      "name": "hash",
+      "cells": [
+       0,
+       1,
+       12,
+       26,
+       67,
+       90
+      ],
+      "done": [
+       2
+      ]
+     }
+    ],
+    "say": "The first AB has hash 12 too. The numbers are equal, so the parts are equal."
+   }
+  ]
+ },
+ "trap": "A modulus near 10⁹ is too small: among 40,000 different strings, two probably get the same hash. A fixed base lets others build a test that breaks your code. So use 2⁶¹ − 1 and a random base.",
+ "code": "const long long MOD = (1LL << 61) - 1;              // a prime\nlong long multiply(long long a, long long b) { return (__int128)a * b % MOD; }\n\nmt19937_64 rng(chrono::steady_clock::now().time_since_epoch().count());\nconst long long BASE = 1000 + rng() % (MOD - 2000); // random: nobody can prepare a bad test\n\nstruct Hash {\n    vector<long long> h, power;                     // h[i] = hash of the first i letters\n    Hash(const string& s) : h(s.size() + 1), power(s.size() + 1, 1) {\n        for (int i = 0; i < s.size(); i++) {\n            h[i + 1] = (multiply(h[i], BASE) + (unsigned char)s[i]) % MOD;\n            power[i + 1] = multiply(power[i], BASE);\n        }\n    }\n    long long part(int start, int length) {         // equal parts give equal numbers\n        long long value = h[start + length] - multiply(h[start], power[length]);\n        return value < 0 ? value + MOD : value;\n    }\n};",
+ "proof": "mt19937 r(1);\nfor (int t = 0; t < 200; t++) {\n    string s(r() % 14 + 1, 'a');\n    for (char& c : s) c += r() % 2;\n    int n = s.size();\n    Hash h(s);\n    string other = s.substr(r() % n);\n    Hash g(other);\n    for (int i = 0; i < n; i++) for (int a = 0; i + a <= n; a++) {\n        for (int j = 0; j < n; j++) for (int b = 0; j + b <= n; b++)\n            assert((h.part(i, a) == h.part(j, b)) == (s.substr(i, a) == s.substr(j, b)));\n        assert((h.part(i, a) == g.part(0, other.size())) == (s.substr(i, a) == other));\n    }\n}",
+ "practice": [
+  {
+   "at": "CSES",
+   "id": "1732",
+   "name": "Finding Borders"
+  },
+  {
+   "at": "CSES",
+   "id": "1111",
+   "name": "Longest Palindrome"
+  },
+  {
+   "at": "Codeforces",
+   "id": "514C",
+   "name": "Watto and Mechanism"
+  }
+ ],
+ "ask": {
+  "q": "A text has 200,000 letters. Each of 200,000 questions gives two positions and a length: are these two parts of the text the same? What do you do?",
+  "options": [
+   "Compare the letters one by one, and stop at the first difference",
+   "Prepare a number for each prefix once, then compare two numbers per question",
+   "Count each letter in both parts and compare the counts"
+  ],
+  "a": 1,
+  "why": "After the preparation, each question takes a few steps. If the text is all a’s, there is no first difference to stop at. The counts are equal for AB and BA, which are not the same."
+ }
+}

@@ -1,0 +1,214 @@
+{
+ "slug": "lazy-propagation",
+ "say": "Change a whole range at once and still ask about any range, both in about log n steps.",
+ "how": "This is a segment tree where a node can hold a note for the nodes below it. If a change covers the whole range of a node, fix the value of that node, add the change to its note, and stop there. Later, if you must go below this node, first push the note down to its two children. With 200,000 items, changing all of them touches 1 node, and changing any other range visits about 70 at most.",
+ "clues": [
+  "Add x to each item from l to r, with questions about ranges in between.",
+  "Set each item from l to r to x, and later ask for a sum, minimum or maximum.",
+  "Both the changes and the questions are about ranges, up to 200,000 of them."
+ ],
+ "cost": "O(log n) per change or question",
+ "picture": {
+  "kind": "graph",
+  "nodes": {
+   "0": [
+    16,
+    52
+   ],
+   "1": [
+    40,
+    52
+   ],
+   "2": [
+    60,
+    52
+   ],
+   "3": [
+    84,
+    52
+   ],
+   "0-3": [
+    50,
+    12
+   ],
+   "0-1": [
+    28,
+    32
+   ],
+   "2-3": [
+    72,
+    32
+   ]
+  },
+  "edges": [
+   [
+    "0-3",
+    "0-1"
+   ],
+   [
+    "0-3",
+    "2-3"
+   ],
+   [
+    "0-1",
+    "0"
+   ],
+   [
+    "0-1",
+    "1"
+   ],
+   [
+    "2-3",
+    "2"
+   ],
+   [
+    "2-3",
+    "3"
+   ]
+  ],
+  "frames": [
+   {
+    "label": {
+     "0": "1",
+     "1": "2",
+     "2": "3",
+     "3": "4",
+     "0-3": "10",
+     "0-1": "3",
+     "2-3": "7"
+    },
+    "say": "The items are 1, 2, 3, 4, and each node holds the sum of its range. Add 5 to positions 0 to 2."
+   },
+   {
+    "label": {
+     "0": "1",
+     "1": "2",
+     "2": "3",
+     "3": "4",
+     "0-3": "10",
+     "0-1": "13 (+5)",
+     "2-3": "7"
+    },
+    "on": [
+     "0-1"
+    ],
+    "say": "Node 0-1 is fully inside: 3 + 2 × 5 = 13. It keeps the note +5, and we do not go below it."
+   },
+   {
+    "label": {
+     "0": "1",
+     "1": "2",
+     "2": "8",
+     "3": "4",
+     "0-3": "25",
+     "0-1": "13 (+5)",
+     "2-3": "12"
+    },
+    "on": [
+     "2",
+     "2-3",
+     "0-3"
+    ],
+    "walk": [
+     [
+      "0-3",
+      "2-3"
+     ],
+     [
+      "2-3",
+      "2"
+     ]
+    ],
+    "say": "Position 2 becomes 3 + 5 = 8. Then fix the sums above: 8 + 4 = 12 and 13 + 12 = 25."
+   },
+   {
+    "label": {
+     "0": "1",
+     "1": "2",
+     "2": "8",
+     "3": "4",
+     "0-3": "25",
+     "0-1": "13 (+5)",
+     "2-3": "12"
+    },
+    "on": [
+     "1",
+     "2"
+    ],
+    "say": "Now ask for the sum of positions 1 to 2. We must go below node 0-1, but leaf 1 is old."
+   },
+   {
+    "label": {
+     "0": "6",
+     "1": "7",
+     "2": "8",
+     "3": "4",
+     "0-3": "25",
+     "0-1": "13",
+     "2-3": "12"
+    },
+    "on": [
+     "0",
+     "1"
+    ],
+    "walk": [
+     [
+      "0-1",
+      "0"
+     ],
+     [
+      "0-1",
+      "1"
+     ]
+    ],
+    "say": "So first push the note down: 1 + 5 = 6 and 2 + 5 = 7. The note is gone."
+   },
+   {
+    "label": {
+     "0": "6",
+     "1": "7",
+     "2": "8",
+     "3": "4",
+     "0-3": "25",
+     "0-1": "13",
+     "2-3": "12"
+    },
+    "done": [
+     "1",
+     "2"
+    ],
+    "say": "Now add leaf 1 and leaf 2: 7 + 8 = 15."
+   }
+  ]
+ },
+ "trap": "Push the note before you go to the children, in changes and in questions. And for a sum, adding x to a node of 4 items adds 4 × x to its value, not x. For a minimum or maximum it is x.",
+ "code": "struct LazyTree {\n    int n;\n    vector<long long> sum, note;            // note[v]: still to add to each item below v\n    LazyTree(int n) : n(n), sum(4 * n), note(4 * n) {}\n    void apply(int v, int length, long long x) {\n        sum[v] += x * length;\n        note[v] += x;\n    }\n    void push(int v, int l, int m, int r) { // give the note to the two children\n        apply(2 * v, m - l + 1, note[v]);\n        apply(2 * v + 1, r - m, note[v]);\n        note[v] = 0;\n    }\n    void add(int a, int b, long long x) { add(a, b, x, 1, 0, n - 1); }\n    void add(int a, int b, long long x, int v, int l, int r) {\n        if (b < l || r < a) return;                             // fully outside\n        if (a <= l && r <= b) { apply(v, r - l + 1, x); return; }       // fully inside\n        int m = (l + r) / 2;\n        push(v, l, m, r);\n        add(a, b, x, 2 * v, l, m);\n        add(a, b, x, 2 * v + 1, m + 1, r);\n        sum[v] = sum[2 * v] + sum[2 * v + 1];\n    }\n    long long ask(int a, int b) { return ask(a, b, 1, 0, n - 1); }\n    long long ask(int a, int b, int v, int l, int r) {\n        if (b < l || r < a) return 0;\n        if (a <= l && r <= b) return sum[v];\n        int m = (l + r) / 2;\n        push(v, l, m, r);\n        return ask(a, b, 2 * v, l, m) + ask(a, b, 2 * v + 1, m + 1, r);\n    }\n};",
+ "proof": "mt19937 r(1);\nfor (int t = 0; t < 300; t++) {\n    int n = r() % 20 + 1;\n    LazyTree s(n);\n    vector<long long> a(n);\n    for (int q = 0; q < 50; q++) {\n        int x = r() % n, y = r() % n;\n        if (x > y) swap(x, y);\n        long long d = (int)(r() % 200001) - 100000;\n        if (r() % 2) {\n            s.add(x, y, d);\n            for (int i = x; i <= y; i++) a[i] += d;\n        } else {\n            long long want = 0;\n            for (int i = x; i <= y; i++) want += a[i];\n            assert(s.ask(x, y) == want);\n        }\n    }\n}",
+ "practice": [
+  {
+   "at": "CSES",
+   "id": "1651",
+   "name": "Range Update Queries"
+  },
+  {
+   "at": "Codeforces",
+   "id": "52C",
+   "name": "Circular RMQ"
+  },
+  {
+   "at": "CSES",
+   "id": "1735",
+   "name": "Range Updates and Sums"
+  }
+ ],
+ "ask": {
+  "q": "A theatre has 100,000 seats, each with a price. All day long, someone raises the prices of seats l to r by x, or asks for the highest price from seat l to seat r. What do you use?",
+  "options": [
+   "A difference array, and build the prices again before each question",
+   "A tree of maximums, and change every seat from l to r in it",
+   "A tree of maximums, where a node that is fully covered keeps a note for later"
+  ],
+  "a": 2,
+  "why": "With notes, a raise and a question both visit at most about 70 nodes. A difference array makes a raise fast, but each question then needs all 100,000 prices again."
+ }
+}

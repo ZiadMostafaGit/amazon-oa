@@ -1,0 +1,249 @@
+{
+ "slug": "minimum-spanning-tree",
+ "say": "Connect all the points with the cheapest set of edges.",
+ "how": "Sort the edges from cheap to expensive. Take an edge if its two ends are not connected yet. Skip it if they are, because it would only close a loop. Union-find tells you if two points are connected. Stop after n − 1 edges. This is Kruskal’s algorithm. With 200,000 edges, the sort takes about 3.5 million steps, and the rest is even faster.",
+ "clues": [
+  "Connect all cities, computers or houses for the smallest total cost.",
+  "Remove as much edge cost as you can, but everything must stay connected.",
+  "Connect everything so that the most expensive edge you use is as cheap as possible."
+ ],
+ "cost": "O(m log m) for m edges",
+ "picture": {
+  "kind": "graph",
+  "nodes": {
+   "A": [
+    12,
+    30
+   ],
+   "B": [
+    36,
+    12
+   ],
+   "C": [
+    36,
+    48
+   ],
+   "D": [
+    64,
+    30
+   ],
+   "E": [
+    88,
+    30
+   ]
+  },
+  "edges": [
+   [
+    "A",
+    "B",
+    1
+   ],
+   [
+    "B",
+    "C",
+    2
+   ],
+   [
+    "A",
+    "C",
+    3
+   ],
+   [
+    "C",
+    "D",
+    4
+   ],
+   [
+    "B",
+    "D",
+    5
+   ],
+   [
+    "D",
+    "E",
+    6
+   ]
+  ],
+  "frames": [
+   {
+    "say": "Connect all 5 points for the smallest total. Look at the cheapest edge first."
+   },
+   {
+    "on": [
+     "C"
+    ],
+    "done": [
+     "A",
+     "B"
+    ],
+    "walk": [
+     [
+      "A",
+      "B"
+     ],
+     [
+      "B",
+      "C"
+     ]
+    ],
+    "say": "Take A-B for 1, then B-C for 2. Each one joins a new point."
+   },
+   {
+    "done": [
+     "A",
+     "B",
+     "C"
+    ],
+    "walk": [
+     [
+      "A",
+      "B"
+     ],
+     [
+      "B",
+      "C"
+     ]
+    ],
+    "cut": [
+     [
+      "A",
+      "C"
+     ]
+    ],
+    "say": "A-C costs 3, but A and C are already connected through B. Skip it."
+   },
+   {
+    "on": [
+     "D"
+    ],
+    "done": [
+     "A",
+     "B",
+     "C"
+    ],
+    "walk": [
+     [
+      "A",
+      "B"
+     ],
+     [
+      "B",
+      "C"
+     ],
+     [
+      "C",
+      "D"
+     ]
+    ],
+    "cut": [
+     [
+      "A",
+      "C"
+     ]
+    ],
+    "say": "Take C-D for 4. Now D is connected."
+   },
+   {
+    "done": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "walk": [
+     [
+      "A",
+      "B"
+     ],
+     [
+      "B",
+      "C"
+     ],
+     [
+      "C",
+      "D"
+     ]
+    ],
+    "cut": [
+     [
+      "A",
+      "C"
+     ],
+     [
+      "B",
+      "D"
+     ]
+    ],
+    "say": "B-D costs 5, but B and D are already connected. Skip it."
+   },
+   {
+    "done": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E"
+    ],
+    "walk": [
+     [
+      "A",
+      "B"
+     ],
+     [
+      "B",
+      "C"
+     ],
+     [
+      "C",
+      "D"
+     ],
+     [
+      "D",
+      "E"
+     ]
+    ],
+    "cut": [
+     [
+      "A",
+      "C"
+     ],
+     [
+      "B",
+      "D"
+     ]
+    ],
+    "say": "Take D-E for 6. That is 4 edges for 5 points, so stop. Total: 1 + 2 + 4 + 6 = 13."
+   }
+  ]
+ },
+ "trap": "The points may not all be reachable. Count the edges you take: if you have fewer than n − 1 at the end, there is no answer. The total can also be too big for int, so use long long.",
+ "code": "struct Edge {\n    int a, b;\n    long long cost;\n};\n// smallest total cost to connect points 0 to n - 1, or -1 if it is impossible\nlong long cheapestNetwork(int n, vector<Edge> edges) {\n    sort(edges.begin(), edges.end(), [](const Edge& x, const Edge& y) {\n        return x.cost < y.cost;\n    });\n    vector<int> parent(n);                          // union-find\n    iota(parent.begin(), parent.end(), 0);\n    function<int(int)> find = [&](int v) {\n        return parent[v] == v ? v : parent[v] = find(parent[v]);\n    };\n    long long total = 0;\n    int taken = 0;\n    for (const Edge& e : edges) {\n        int a = find(e.a), b = find(e.b);\n        if (a == b) continue;                       // already connected: it closes a loop\n        parent[a] = b;\n        total += e.cost;\n        taken++;\n    }\n    return taken == n - 1 ? total : -1;\n}",
+ "proof": "mt19937 r(1);\nfor (int t = 0; t < 400; t++) {\n    int n = r() % 5 + 1, m = r() % 9;\n    vector<Edge> e(m);\n    for (auto& x : e) x = {(int)(r() % n), (int)(r() % n), (long long)(r() % 20)};\n    long long want = -1;\n    for (int s = 0; s < 1 << m; s++) {\n        long long sum = 0;\n        int seen = 1;\n        for (int i = 0; i < m; i++) if (s >> i & 1) sum += e[i].cost;\n        for (int k = 0; k < n; k++) for (int i = 0; i < m; i++) if (s >> i & 1)\n            if ((seen >> e[i].a & 1) || (seen >> e[i].b & 1)) seen |= 1 << e[i].a | 1 << e[i].b;\n        if (seen == (1 << n) - 1 && (want < 0 || sum < want)) want = sum;\n    }\n    assert(cheapestNetwork(n, e) == want);\n}",
+ "practice": [
+  {
+   "at": "CSES",
+   "id": "1675",
+   "name": "Road Reparation"
+  },
+  {
+   "at": "Codeforces",
+   "id": "1468J",
+   "name": "Road Reform"
+  },
+  {
+   "at": "Codeforces",
+   "id": "1245D",
+   "name": "Shichikuji and Power Grid"
+  }
+ ],
+ "ask": {
+  "q": "1,000 houses need internet. You know the price of 50,000 possible cables. Each house must reach each other house, maybe through others, for the smallest total price. What do you do?",
+  "options": [
+   "Run Dijkstra from one house and keep the cables it uses",
+   "Go from the cheapest cable up, and skip a cable if its ends are already connected",
+   "For each house, take its cheapest cable"
+  ],
+  "a": 1,
+  "why": "The cheapest cable between two separate groups is always safe to take. Dijkstra makes each way from one house cheap, not the total. One cable per house can leave separate groups."
+ }
+}

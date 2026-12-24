@@ -1,0 +1,315 @@
+{
+ "slug": "greedy",
+ "say": "Build the answer step by step: take the best choice now, and never go back.",
+ "how": "Find a rule for choosing, such as “take the one that ends first”. Sort by it and walk once. It is right when you can prove a swap: if a perfect answer chose something else here, changing it to your choice makes it no worse. No combinations are tried, so 200,000 items need one sort and one pass.",
+ "clues": [
+  "“As many as possible” or “as few as possible”, with one simple limit such as time or money.",
+  "Taking the smallest, cheapest or earliest item never blocks anything better.",
+  "n is large, so you cannot try the combinations."
+ ],
+ "cost": "O(n log n), mostly for the sort",
+ "picture": {
+  "kind": "row",
+  "frames": [
+   {
+    "rows": [
+     {
+      "name": "film",
+      "cells": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E",
+       "F"
+      ]
+     },
+     {
+      "name": "start",
+      "cells": [
+       1,
+       3,
+       0,
+       5,
+       6,
+       8
+      ]
+     },
+     {
+      "name": "end",
+      "cells": [
+       4,
+       5,
+       6,
+       7,
+       9,
+       10
+      ]
+     }
+    ],
+    "say": "How many films can you watch in full? They are sorted by their end."
+   },
+   {
+    "rows": [
+     {
+      "name": "film",
+      "cells": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E",
+       "F"
+      ],
+      "on": [
+       0
+      ]
+     },
+     {
+      "name": "start",
+      "cells": [
+       1,
+       3,
+       0,
+       5,
+       6,
+       8
+      ]
+     },
+     {
+      "name": "end",
+      "cells": [
+       4,
+       5,
+       6,
+       7,
+       9,
+       10
+      ]
+     }
+    ],
+    "say": "A ends first, at 4, so it leaves the most time for the others. Take it."
+   },
+   {
+    "rows": [
+     {
+      "name": "film",
+      "cells": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E",
+       "F"
+      ],
+      "on": [
+       1,
+       2
+      ],
+      "done": [
+       0
+      ]
+     },
+     {
+      "name": "start",
+      "cells": [
+       1,
+       3,
+       0,
+       5,
+       6,
+       8
+      ]
+     },
+     {
+      "name": "end",
+      "cells": [
+       4,
+       5,
+       6,
+       7,
+       9,
+       10
+      ]
+     }
+    ],
+    "say": "B starts at 3 and C at 0. You are busy until 4, so skip both."
+   },
+   {
+    "rows": [
+     {
+      "name": "film",
+      "cells": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E",
+       "F"
+      ],
+      "on": [
+       3
+      ],
+      "done": [
+       0
+      ],
+      "off": [
+       1,
+       2
+      ]
+     },
+     {
+      "name": "start",
+      "cells": [
+       1,
+       3,
+       0,
+       5,
+       6,
+       8
+      ]
+     },
+     {
+      "name": "end",
+      "cells": [
+       4,
+       5,
+       6,
+       7,
+       9,
+       10
+      ]
+     }
+    ],
+    "say": "D starts at 5. You are free since 4. Take it, and be busy until 7."
+   },
+   {
+    "rows": [
+     {
+      "name": "film",
+      "cells": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E",
+       "F"
+      ],
+      "on": [
+       4
+      ],
+      "done": [
+       0,
+       3
+      ],
+      "off": [
+       1,
+       2
+      ]
+     },
+     {
+      "name": "start",
+      "cells": [
+       1,
+       3,
+       0,
+       5,
+       6,
+       8
+      ]
+     },
+     {
+      "name": "end",
+      "cells": [
+       4,
+       5,
+       6,
+       7,
+       9,
+       10
+      ]
+     }
+    ],
+    "say": "E starts at 6, before 7. Skip it."
+   },
+   {
+    "rows": [
+     {
+      "name": "film",
+      "cells": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E",
+       "F"
+      ],
+      "done": [
+       0,
+       3,
+       5
+      ],
+      "off": [
+       1,
+       2,
+       4
+      ]
+     },
+     {
+      "name": "start",
+      "cells": [
+       1,
+       3,
+       0,
+       5,
+       6,
+       8
+      ]
+     },
+     {
+      "name": "end",
+      "cells": [
+       4,
+       5,
+       6,
+       7,
+       9,
+       10
+      ]
+     }
+    ],
+    "say": "F starts at 8. Take it. The answer is 3 films, after one pass."
+   }
+  ]
+ },
+ "trap": "Trusting a rule because it feels right. With coins 1, 3 and 4, taking the largest first pays 6 as 4 + 1 + 1, but 3 + 3 is better. Try small cases by hand before you send it.",
+ "code": "// the most films you can watch in full; each film is {start, end}\nint mostFilms(vector<pair<int, int>> films) {\n    sort(films.begin(), films.end(), [](const auto& x, const auto& y) {\n        return x.second < y.second;          // the one that ends first\n    });\n    int count = 0, freeAt = INT_MIN;\n    for (auto [start, end] : films) {\n        if (start < freeAt) continue;        // still busy with the last one\n        count++;\n        freeAt = end;\n    }\n    return count;\n}",
+ "proof": "mt19937 r(1);\nfor (int t = 0; t < 600; t++) {\n    int n = r() % 9;\n    vector<pair<int, int>> f(n);\n    for (auto& [s, e] : f) { s = r() % 12; e = s + 1 + r() % 6; }\n    int best = 0;\n    for (int mask = 0; mask < 1 << n; mask++) {\n        bool ok = true;\n        for (int i = 0; i < n; i++) for (int j = 0; j < i; j++)\n            if ((mask >> i & 1) && (mask >> j & 1) && f[i].first < f[j].second && f[j].first < f[i].second) ok = false;\n        if (ok) best = max(best, __builtin_popcount(mask));\n    }\n    assert(mostFilms(f) == best);\n}",
+ "practice": [
+  {
+   "at": "Codeforces",
+   "id": "160A",
+   "name": "Twins"
+  },
+  {
+   "at": "CSES",
+   "id": "1629",
+   "name": "Movie Festival"
+  },
+  {
+   "at": "CSES",
+   "id": "1630",
+   "name": "Tasks and Deadlines"
+  }
+ ],
+ "ask": {
+  "q": "Each child wants a cookie of at least some size, and gets at most one cookie. You have many cookies of different sizes. Make as many children happy as you can.",
+  "options": [
+   "Give the largest cookie to the child who wants the least",
+   "Start with the child who wants the least, and give the smallest cookie that is enough",
+   "Try every way to hand out the cookies"
+  ],
+  "a": 1,
+  "why": "The smallest cookie that is enough keeps the big ones for children who need them. Giving the largest first wastes it on a child who needed little."
+ }
+}

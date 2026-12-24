@@ -1,0 +1,405 @@
+{
+ "slug": "dp-bitmask",
+ "say": "Find the best order or pairing of up to about 20 items, without trying every order.",
+ "how": "Write the set of items already used as a number, one bit per item. What comes next depends only on this set, and sometimes on the last item, not on the order before it. So keep one best answer for each set (and last item), and add one new item at a time. With 15 cities there are about 1.3 trillion orders, but only 491,520 pairs of a set and a last city.",
+ "clues": [
+  "n is very small, at most about 20.",
+  "Visit or use every item exactly once, in the best order.",
+  "Give each worker a different job, for the smallest total cost."
+ ],
+ "cost": "O(2ⁿ × n), or O(2ⁿ × n²) with a last item",
+ "picture": {
+  "kind": "row",
+  "frames": [
+   {
+    "rows": [
+     {
+      "name": "A",
+      "cells": [
+       2,
+       3,
+       6
+      ]
+     },
+     {
+      "name": "B",
+      "cells": [
+       1,
+       7,
+       8
+      ]
+     }
+    ],
+    "say": "Workers A and B each take a different job. There are 3 jobs, with these costs. Pay the least."
+   },
+   {
+    "rows": [
+     {
+      "name": "A",
+      "cells": [
+       2,
+       3,
+       6
+      ]
+     },
+     {
+      "name": "B",
+      "cells": [
+       1,
+       7,
+       8
+      ]
+     },
+     {
+      "name": "set",
+      "cells": [
+       "000",
+       "100",
+       "010",
+       "001",
+       "110",
+       "101",
+       "011"
+      ],
+      "on": [
+       0
+      ]
+     },
+     {
+      "name": "cost",
+      "cells": [
+       0,
+       "?",
+       "?",
+       "?",
+       "?",
+       "?",
+       "?"
+      ],
+      "on": [
+       0
+      ]
+     }
+    ],
+    "say": "A set of taken jobs is written in bits: 110 means jobs 1 and 2. No job taken costs 0."
+   },
+   {
+    "rows": [
+     {
+      "name": "A",
+      "cells": [
+       2,
+       3,
+       6
+      ],
+      "on": [
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "name": "B",
+      "cells": [
+       1,
+       7,
+       8
+      ]
+     },
+     {
+      "name": "set",
+      "cells": [
+       "000",
+       "100",
+       "010",
+       "001",
+       "110",
+       "101",
+       "011"
+      ],
+      "on": [
+       1,
+       2,
+       3
+      ]
+     },
+     {
+      "name": "cost",
+      "cells": [
+       0,
+       2,
+       3,
+       6,
+       "?",
+       "?",
+       "?"
+      ],
+      "on": [
+       1,
+       2,
+       3
+      ]
+     }
+    ],
+    "say": "A goes first. The sets with one job cost 2, 3 or 6."
+   },
+   {
+    "rows": [
+     {
+      "name": "A",
+      "cells": [
+       2,
+       3,
+       6
+      ]
+     },
+     {
+      "name": "B",
+      "cells": [
+       1,
+       7,
+       8
+      ],
+      "on": [
+       1
+      ]
+     },
+     {
+      "name": "set",
+      "cells": [
+       "000",
+       "100",
+       "010",
+       "001",
+       "110",
+       "101",
+       "011"
+      ],
+      "on": [
+       1,
+       4
+      ]
+     },
+     {
+      "name": "cost",
+      "cells": [
+       0,
+       2,
+       3,
+       6,
+       9,
+       "?",
+       "?"
+      ],
+      "on": [
+       1,
+       4
+      ]
+     }
+    ],
+    "say": "110 can come from 100, and then B takes job 2: 2 + 7 = 9."
+   },
+   {
+    "rows": [
+     {
+      "name": "A",
+      "cells": [
+       2,
+       3,
+       6
+      ]
+     },
+     {
+      "name": "B",
+      "cells": [
+       1,
+       7,
+       8
+      ],
+      "on": [
+       0
+      ]
+     },
+     {
+      "name": "set",
+      "cells": [
+       "000",
+       "100",
+       "010",
+       "001",
+       "110",
+       "101",
+       "011"
+      ],
+      "on": [
+       2,
+       4
+      ]
+     },
+     {
+      "name": "cost",
+      "cells": [
+       0,
+       2,
+       3,
+       6,
+       4,
+       "?",
+       "?"
+      ],
+      "on": [
+       2,
+       4
+      ]
+     }
+    ],
+    "say": "110 can also come from 010, and then B takes job 1: 3 + 1 = 4. Keep 4."
+   },
+   {
+    "rows": [
+     {
+      "name": "A",
+      "cells": [
+       2,
+       3,
+       6
+      ]
+     },
+     {
+      "name": "B",
+      "cells": [
+       1,
+       7,
+       8
+      ],
+      "on": [
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "name": "set",
+      "cells": [
+       "000",
+       "100",
+       "010",
+       "001",
+       "110",
+       "101",
+       "011"
+      ],
+      "on": [
+       5,
+       6
+      ]
+     },
+     {
+      "name": "cost",
+      "cells": [
+       0,
+       2,
+       3,
+       6,
+       4,
+       7,
+       11
+      ],
+      "on": [
+       5,
+       6
+      ]
+     }
+    ],
+    "say": "In the same way, 101 is min(2 + 8, 6 + 1) = 7, and 011 is min(3 + 8, 6 + 7) = 11."
+   },
+   {
+    "rows": [
+     {
+      "name": "A",
+      "cells": [
+       2,
+       3,
+       6
+      ],
+      "done": [
+       1
+      ]
+     },
+     {
+      "name": "B",
+      "cells": [
+       1,
+       7,
+       8
+      ],
+      "done": [
+       0
+      ]
+     },
+     {
+      "name": "set",
+      "cells": [
+       "000",
+       "100",
+       "010",
+       "001",
+       "110",
+       "101",
+       "011"
+      ],
+      "done": [
+       4
+      ]
+     },
+     {
+      "name": "cost",
+      "cells": [
+       0,
+       2,
+       3,
+       6,
+       4,
+       7,
+       11
+      ],
+      "done": [
+       4
+      ]
+     }
+    ],
+    "say": "The cheapest set with two jobs costs 4: A takes job 2 and B takes job 1."
+   }
+  ]
+ },
+ "trap": "used & 1 << i == 0 does not test a bit, because == comes before &. Write !(used >> i & 1). And check the memory: 2²⁰ sets × 20 last items, as long long, need 168 MB.",
+ "code": "// cost[w][j]: worker w does job j, with n workers and n jobs. One job for each worker.\nlong long cheapestJobs(const vector<vector<int>>& cost) {\n    int n = cost.size();\n    vector<long long> best(1 << n, LLONG_MAX);\n    best[0] = 0;\n    for (int used = 0; used + 1 < 1 << n; used++) {\n        int w = __builtin_popcount(used);               // the next worker\n        for (int j = 0; j < n; j++) if (!(used >> j & 1))\n            best[used | 1 << j] = min(best[used | 1 << j], best[used] + cost[w][j]);\n    }\n    return best.back();\n}\n// shortest way that visits all n places once, starting anywhere\nlong long shortestVisit(const vector<vector<int>>& dist) {\n    int n = dist.size();\n    vector<vector<long long>> best(1 << n, vector<long long>(n, 1e18));\n    for (int i = 0; i < n; i++) best[1 << i][i] = 0;\n    for (int seen = 1; seen < 1 << n; seen++)\n        for (int last = 0; last < n; last++) if (seen >> last & 1)\n            for (int next = 0; next < n; next++) if (!(seen >> next & 1)) {\n                long long& b = best[seen | 1 << next][next];\n                b = min(b, best[seen][last] + dist[last][next]);\n            }\n    return *min_element(best.back().begin(), best.back().end());\n}",
+ "proof": "mt19937 r(1);\nfor (int t = 0; t < 300; t++) {\n    int n = r() % 6 + 1;\n    vector<vector<int>> c(n, vector<int>(n));\n    for (auto& row : c) for (int& v : row) v = r() % 50;\n    vector<int> p(n);\n    iota(p.begin(), p.end(), 0);\n    long long jobs = 1e18, visit = 1e18;\n    do {\n        long long a = 0, b = 0;\n        for (int i = 0; i < n; i++) a += c[i][p[i]];\n        for (int i = 1; i < n; i++) b += c[p[i - 1]][p[i]];\n        jobs = min(jobs, a);\n        visit = min(visit, b);\n    } while (next_permutation(p.begin(), p.end()));\n    assert(cheapestJobs(c) == jobs);\n    assert(shortestVisit(c) == visit);\n}",
+ "practice": [
+  {
+   "at": "CSES",
+   "id": "1690",
+   "name": "Hamiltonian Flights"
+  },
+  {
+   "at": "Codeforces",
+   "id": "580D",
+   "name": "Kefa and Dishes"
+  },
+  {
+   "at": "CSES",
+   "id": "1653",
+   "name": "Elevator Rides"
+  }
+ ],
+ "ask": {
+  "q": "A driver must visit 16 shops once each, in any order, and wants the shortest total way. What do you do?",
+  "options": [
+   "For each set of visited shops and each last shop, keep the shortest way",
+   "Always drive to the nearest shop that is not visited yet",
+   "Try all the orders of the shops"
+  ],
+  "a": 0,
+  "why": "There are only about a million pairs of a set and a last shop, but about 21 trillion orders. Always taking the nearest shop is fast, but it can leave a very long way for the end."
+ }
+}

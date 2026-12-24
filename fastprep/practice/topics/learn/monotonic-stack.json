@@ -1,0 +1,261 @@
+{
+ "slug": "monotonic-stack",
+ "say": "For every item, find the nearest bigger (or smaller) item beside it, in one pass.",
+ "how": "Walk from left to right and keep a stack of items that still wait for a bigger one. A new item pops every smaller item from the top, because it is their answer. Then it is pushed and waits too. So the stack always goes from big to small. Each item is pushed once and popped at most once: 200,000 items need at most 400,000 steps.",
+ "clues": [
+  "Every position asks for the next bigger or the nearest smaller item.",
+  "You need how far each bar can stretch before a shorter bar stops it.",
+  "You must count subarrays by their maximum or their minimum."
+ ],
+ "cost": "O(n)",
+ "picture": {
+  "kind": "row",
+  "frames": [
+   {
+    "rows": [
+     {
+      "name": "list",
+      "cells": [
+       5,
+       2,
+       4,
+       1,
+       7
+      ]
+     },
+     {
+      "name": "next",
+      "cells": [
+       "?",
+       "?",
+       "?",
+       "?",
+       "?"
+      ]
+     }
+    ],
+    "say": "For each number, find the first bigger number to its right."
+   },
+   {
+    "rows": [
+     {
+      "name": "list",
+      "cells": [
+       5,
+       2,
+       4,
+       1,
+       7
+      ],
+      "on": [
+       1
+      ]
+     },
+     {
+      "name": "next",
+      "cells": [
+       "?",
+       "?",
+       "?",
+       "?",
+       "?"
+      ]
+     },
+     {
+      "name": "stack",
+      "cells": [
+       5,
+       2
+      ]
+     }
+    ],
+    "say": "5 waits. 2 is not bigger, so it waits on top of 5."
+   },
+   {
+    "rows": [
+     {
+      "name": "list",
+      "cells": [
+       5,
+       2,
+       4,
+       1,
+       7
+      ],
+      "on": [
+       2
+      ]
+     },
+     {
+      "name": "next",
+      "cells": [
+       "?",
+       4,
+       "?",
+       "?",
+       "?"
+      ],
+      "done": [
+       1
+      ]
+     },
+     {
+      "name": "stack",
+      "cells": [
+       5,
+       4
+      ]
+     }
+    ],
+    "say": "4 is bigger than 2, so 2 has its answer and leaves. 5 still waits, and 4 joins it."
+   },
+   {
+    "rows": [
+     {
+      "name": "list",
+      "cells": [
+       5,
+       2,
+       4,
+       1,
+       7
+      ],
+      "on": [
+       3
+      ]
+     },
+     {
+      "name": "next",
+      "cells": [
+       "?",
+       4,
+       "?",
+       "?",
+       "?"
+      ],
+      "done": [
+       1
+      ]
+     },
+     {
+      "name": "stack",
+      "cells": [
+       5,
+       4,
+       1
+      ]
+     }
+    ],
+    "say": "1 is smaller than the top, so it waits too."
+   },
+   {
+    "rows": [
+     {
+      "name": "list",
+      "cells": [
+       5,
+       2,
+       4,
+       1,
+       7
+      ],
+      "on": [
+       4
+      ]
+     },
+     {
+      "name": "next",
+      "cells": [
+       7,
+       4,
+       7,
+       7,
+       "?"
+      ],
+      "done": [
+       0,
+       1,
+       2,
+       3
+      ]
+     },
+     {
+      "name": "stack",
+      "cells": [
+       7
+      ]
+     }
+    ],
+    "say": "7 is bigger than all three that wait. It is the answer for 1, 4 and 5."
+   },
+   {
+    "rows": [
+     {
+      "name": "list",
+      "cells": [
+       5,
+       2,
+       4,
+       1,
+       7
+      ]
+     },
+     {
+      "name": "next",
+      "cells": [
+       7,
+       4,
+       7,
+       7,
+       "none"
+      ],
+      "done": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ]
+     },
+     {
+      "name": "stack",
+      "cells": [
+       7
+      ]
+     }
+    ],
+    "say": "The list ends and 7 still waits, so nothing on its right is bigger."
+   }
+  ]
+ },
+ "trap": "Keep indexes in the stack, not values, or you cannot get distances. Then decide about equal values: popping with < finds the next strictly bigger item, popping with <= finds the next bigger or equal one.",
+ "code": "// for each i, the index of the first bigger item to its right, or n if there is none\nvector<int> nextBigger(const vector<int>& a) {\n    int n = a.size();\n    vector<int> answer(n, n), waiting;      // waiting holds indexes, values go down\n    for (int i = 0; i < n; i++) {\n        while (!waiting.empty() && a[waiting.back()] < a[i]) {\n            answer[waiting.back()] = i;     // a[i] is the first bigger one\n            waiting.pop_back();\n        }\n        waiting.push_back(i);\n    }\n    return answer;\n}\n// nearest smaller: turn < into >. Nearest on the left: go from right to left.",
+ "proof": "mt19937 r(1);\nfor (int t = 0; t < 600; t++) {\n    int n = r() % 12;\n    vector<int> a(n);\n    for (int& v : a) v = r() % 8;\n    vector<int> got = nextBigger(a);\n    assert(got.size() == a.size());\n    for (int i = 0; i < n; i++) {\n        int j = i + 1;\n        while (j < n && a[j] <= a[i]) j++;\n        assert(got[i] == j);\n    }\n}",
+ "practice": [
+  {
+   "at": "CSES",
+   "id": "1645",
+   "name": "Nearest Smaller Values"
+  },
+  {
+   "at": "CSES",
+   "id": "1142",
+   "name": "Advertisement"
+  },
+  {
+   "at": "Codeforces",
+   "id": "547B",
+   "name": "Mike and Feet"
+  }
+ ],
+ "ask": {
+  "q": "You have the temperature of 200,000 days. For each day, how many days must you wait for a warmer one?",
+  "options": [
+   "Sort the days by temperature, then use binary search",
+   "Keep a list of the days that still wait for a warmer day",
+   "From each day, walk forward until a warmer day"
+  ],
+  "a": 1,
+  "why": "Each day enters and leaves the list once, so about 400,000 steps. Walking forward takes about 20 billion steps when every day is colder than the last."
+ }
+}

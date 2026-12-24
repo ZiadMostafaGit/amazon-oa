@@ -1,0 +1,280 @@
+{
+ "slug": "complexity-analysis",
+ "say": "Tell from the size of n which solutions can finish in time, before you write any code.",
+ "how": "A computer does about 100 million simple steps in a second. Put the largest n into the cost of your idea and compare. With n = 200,000, n² is 40 billion steps, which takes minutes, but n log n is about 4 million. So the limit tells you which kind of solution to look for.",
+ "clues": [
+  "n is at most 20: trying all 2ⁿ subsets is fine.",
+  "n is at most 5,000: two nested loops, n² steps, are fine.",
+  "n is 200,000: aim for n log n. n is 10¹⁸: aim for log n, or a formula."
+ ],
+ "cost": "Nothing: you do it before you write code",
+ "picture": {
+  "kind": "row",
+  "frames": [
+   {
+    "rows": [
+     {
+      "name": "n",
+      "cells": [
+       "20",
+       "5000",
+       "2e5",
+       "1e18"
+      ]
+     },
+     {
+      "name": "cost",
+      "cells": [
+       "?",
+       "?",
+       "?",
+       "?"
+      ]
+     },
+     {
+      "name": "steps",
+      "cells": [
+       "",
+       "",
+       "",
+       ""
+      ]
+     }
+    ],
+    "say": "Four problems, each with its largest n. How fast must each solution be?"
+   },
+   {
+    "rows": [
+     {
+      "name": "n",
+      "cells": [
+       "20",
+       "5000",
+       "2e5",
+       "1e18"
+      ],
+      "on": [
+       0
+      ]
+     },
+     {
+      "name": "cost",
+      "cells": [
+       "2ⁿ",
+       "?",
+       "?",
+       "?"
+      ],
+      "on": [
+       0
+      ]
+     },
+     {
+      "name": "steps",
+      "cells": [
+       "1M",
+       "",
+       "",
+       ""
+      ],
+      "on": [
+       0
+      ]
+     }
+    ],
+    "say": "n is 20. Trying all 2ⁿ subsets is about 1 million steps. Fine."
+   },
+   {
+    "rows": [
+     {
+      "name": "n",
+      "cells": [
+       "20",
+       "5000",
+       "2e5",
+       "1e18"
+      ],
+      "on": [
+       1
+      ]
+     },
+     {
+      "name": "cost",
+      "cells": [
+       "2ⁿ",
+       "n²",
+       "?",
+       "?"
+      ],
+      "on": [
+       1
+      ]
+     },
+     {
+      "name": "steps",
+      "cells": [
+       "1M",
+       "25M",
+       "",
+       ""
+      ],
+      "on": [
+       1
+      ]
+     }
+    ],
+    "say": "n is 5,000. 2ⁿ is hopeless now, but two nested loops take 25 million steps. Fine."
+   },
+   {
+    "rows": [
+     {
+      "name": "n",
+      "cells": [
+       "20",
+       "5000",
+       "2e5",
+       "1e18"
+      ],
+      "on": [
+       2
+      ]
+     },
+     {
+      "name": "cost",
+      "cells": [
+       "2ⁿ",
+       "n²",
+       "n lg",
+       "?"
+      ],
+      "on": [
+       2
+      ]
+     },
+     {
+      "name": "steps",
+      "cells": [
+       "1M",
+       "25M",
+       "4M",
+       ""
+      ],
+      "on": [
+       2
+      ]
+     }
+    ],
+    "say": "2e5 is 200,000. n² would be 40 billion, too slow. n log n is 4 million (lg means log)."
+   },
+   {
+    "rows": [
+     {
+      "name": "n",
+      "cells": [
+       "20",
+       "5000",
+       "2e5",
+       "1e18"
+      ],
+      "on": [
+       3
+      ]
+     },
+     {
+      "name": "cost",
+      "cells": [
+       "2ⁿ",
+       "n²",
+       "n lg",
+       "lg n"
+      ],
+      "on": [
+       3
+      ]
+     },
+     {
+      "name": "steps",
+      "cells": [
+       "1M",
+       "25M",
+       "4M",
+       "60"
+      ],
+      "on": [
+       3
+      ]
+     }
+    ],
+    "say": "1e18 is 10¹⁸. Even one loop over n is too slow. Halving n each time takes 60 steps."
+   },
+   {
+    "rows": [
+     {
+      "name": "n",
+      "cells": [
+       "20",
+       "5000",
+       "2e5",
+       "1e18"
+      ]
+     },
+     {
+      "name": "cost",
+      "cells": [
+       "2ⁿ",
+       "n²",
+       "n lg",
+       "lg n"
+      ],
+      "done": [
+       0,
+       1,
+       2,
+       3
+      ]
+     },
+     {
+      "name": "steps",
+      "cells": [
+       "1M",
+       "25M",
+       "4M",
+       "60"
+      ]
+     }
+    ],
+    "say": "Every solution now stays under 100 million steps. Read n first, then choose."
+   }
+  ]
+ },
+ "trap": "Counting only your own loops. Erasing from the front of a vector or copying a string is a hidden loop. Inside a loop over n it makes n² steps, so multiply it in.",
+ "code": "// about 100 million simple steps fit in one second\nconst long long BUDGET = 100'000'000;\n\n// the slowest kind of solution that still fits, for the largest n in the statement\nstring allowed(long long n) {\n    int lg = 1;\n    while ((1LL << lg) < n) lg++;                    // how many halvings: 18 for 200,000\n    if (n <= 26) return \"2^n\";                       // 2^26 is 67 million\n    if (n <= 464) return \"n^3\";                      // 464^3 is 99.9 million\n    if (n <= 10'000) return \"n^2\";\n    if (n <= BUDGET / lg) return \"n log n\";          // divide, so nothing overflows\n    if (n <= BUDGET) return \"n\";\n    if (n <= BUDGET * BUDGET) return \"sqrt n\";\n    return \"log n\";                                  // or a formula\n}",
+ "proof": "vector<string> names = {\"2^n\", \"n^3\", \"n^2\", \"n log n\", \"n\", \"sqrt n\", \"log n\"};\nauto steps = [](int kind, long double n) -> long double {\n    if (kind == 0) return powl(2, min(n, (long double)1000));\n    if (kind == 1) return n * n * n;\n    if (kind == 2) return n * n;\n    if (kind == 3) return n * ceill(log2l(n));\n    if (kind == 4) return n;\n    if (kind == 5) return sqrtl(n);\n    return log2l(n);\n};\nmt19937_64 r(1);\nvector<long long> tests;\nfor (long long n = 2; n <= 12000; n++) tests.push_back(n);\nfor (int t = 0; t < 5000; t++) tests.push_back(2 + r() % (1ULL << (2 + r() % 58)));\nfor (long long n : {3703703LL, 3703704LL, 3846153LL, 3846154LL, 100000000LL, 100000001LL, 10000000000000001LL}) tests.push_back(n);\nfor (long long n : tests) {\n    int kind = 0;\n    while (steps(kind, n) > 1e8L) kind++;\n    assert(allowed(n) == names[kind]);\n}",
+ "practice": [
+  {
+   "at": "Codeforces",
+   "id": "1328A",
+   "name": "Divisibility Problem"
+  },
+  {
+   "at": "CSES",
+   "id": "1618",
+   "name": "Trailing Zeros"
+  },
+  {
+   "at": "Codeforces",
+   "id": "1352C",
+   "name": "K-th Not Divisible by n"
+  }
+ ],
+ "ask": {
+  "q": "A problem gives up to 100,000 numbers and one second. Your idea compares every pair of numbers. What do you do?",
+  "options": [
+   "Look for another idea, near n log n steps",
+   "Write it: one second is enough for every pair",
+   "Write it, but read the input faster"
+  ],
+  "a": 0,
+  "why": "Every pair is about 5 billion steps, close to a minute. Faster reading saves only a small part of a second, so the idea itself must be cheaper."
+ }
+}

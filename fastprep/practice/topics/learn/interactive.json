@@ -1,0 +1,226 @@
+{
+ "slug": "interactive",
+ "say": "Solve problems where the data is hidden, and you learn about it by asking the judge questions.",
+ "how": "Your program prints a question, sends it at once (this is called flushing), and reads the reply. The number of questions is limited, so each one must teach you a lot. A yes or no can cut the possible answers in half. That is binary search: 20 questions are enough for a million numbers. When one answer is left, print it in the form the statement gives, and stop.",
+ "clues": [
+  "The statement says “this is an interactive problem”.",
+  "Part of the input is hidden, and there is a limit like “at most 20 queries”.",
+  "The number of questions you may ask is close to log₂ n."
+ ],
+ "cost": "About log₂ n questions to find one of n",
+ "picture": {
+  "kind": "row",
+  "frames": [
+   {
+    "rows": [
+     {
+      "name": "hidden",
+      "cells": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8
+      ],
+      "win": [
+       0,
+       7
+      ]
+     },
+     {
+      "name": "asks left",
+      "cells": [
+       3
+      ]
+     }
+    ],
+    "say": "The judge hides a number from 1 to 8. You may ask 3 questions."
+   },
+   {
+    "rows": [
+     {
+      "name": "hidden",
+      "cells": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8
+      ],
+      "win": [
+       4,
+       7
+      ],
+      "off": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "ptr": {
+       "ask": 3
+      }
+     },
+     {
+      "name": "asks left",
+      "cells": [
+       2
+      ]
+     }
+    ],
+    "say": "“Is it bigger than 4?” The judge says yes. Throw away 1 to 4."
+   },
+   {
+    "rows": [
+     {
+      "name": "hidden",
+      "cells": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8
+      ],
+      "win": [
+       4,
+       5
+      ],
+      "off": [
+       0,
+       1,
+       2,
+       3,
+       6,
+       7
+      ],
+      "ptr": {
+       "ask": 5
+      }
+     },
+     {
+      "name": "asks left",
+      "cells": [
+       1
+      ]
+     }
+    ],
+    "say": "“Is it bigger than 6?” No. Throw away 7 and 8."
+   },
+   {
+    "rows": [
+     {
+      "name": "hidden",
+      "cells": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8
+      ],
+      "win": [
+       5,
+       5
+      ],
+      "off": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       6,
+       7
+      ],
+      "ptr": {
+       "ask": 4
+      }
+     },
+     {
+      "name": "asks left",
+      "cells": [
+       0
+      ]
+     }
+    ],
+    "say": "“Is it bigger than 5?” Yes. Only 6 is left."
+   },
+   {
+    "rows": [
+     {
+      "name": "hidden",
+      "cells": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8
+      ],
+      "done": [
+       5
+      ],
+      "off": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       6,
+       7
+      ]
+     },
+     {
+      "name": "asks left",
+      "cells": [
+       0
+      ]
+     }
+    ],
+    "say": "Print the answer: 6. Three questions were enough for 8 numbers."
+   }
+  ]
+ },
+ "trap": "Flush after every question: use endl, or cout.flush(). Without it, the question can stay inside your program, and both sides wait. The verdict is often “idleness limit exceeded”, not “wrong answer”.",
+ "code": "bool askJudge(int x) {                      // is the hidden number bigger than x?\n    cout << \"? \" << x << endl;              // endl also flushes, \"\\n\" does not\n    string reply;\n    cin >> reply;\n    return reply == \"YES\";\n}\n// finds a hidden number from 1 to n with about log2(n) questions\nint findHidden(int n, const function<bool(int)>& biggerThan) {\n    int lo = 1, hi = n;                     // the answer is always in [lo, hi]\n    while (lo < hi) {\n        int mid = lo + (hi - lo) / 2;\n        if (biggerThan(mid)) lo = mid + 1;\n        else hi = mid;\n    }\n    return lo;\n}\n// in main: cout << \"! \" << findHidden(1000000000, askJudge) << endl;\n// at home: pass your own function as the judge, and test without a real one",
+ "proof": "mt19937 r(1);\nfor (int t = 0; t < 3000; t++) {\n    int n = t < 2000 ? r() % 40 + 1 : r() % 1000000000 + 1;\n    int secret = r() % n + 1, asked = 0, limit = 0;\n    while ((1LL << limit) < n) limit++;\n    int got = findHidden(n, [&](int x) {\n        assert(1 <= x && x <= n);\n        asked++;\n        return secret > x;\n    });\n    assert(got == secret);\n    assert(asked <= limit);\n}",
+ "practice": [
+  {
+   "at": "CSES",
+   "id": "3112",
+   "name": "Hidden Integer"
+  },
+  {
+   "at": "Codeforces",
+   "id": "1807E",
+   "name": "Interview"
+  },
+  {
+   "at": "Codeforces",
+   "id": "1520F1",
+   "name": "Guess the K-th Zero (Easy version)"
+  }
+ ],
+ "ask": {
+  "q": "One of 1,000 cables is broken. You may name any group of cables, and the judge says if the broken one is in it. You have 10 tests. What do you do?",
+  "options": [
+   "Always test half of the cables that are still possible",
+   "Test 10 groups of 100 cables each",
+   "Test one cable at a time, and stop at the broken one"
+  ],
+  "a": 0,
+  "why": "Each test leaves at most half: 1,000, 500, 250 and so on, down to 1 after 10 tests. Ten groups of 100 use all the tests and only tell you which hundred it is in."
+ }
+}

@@ -1,0 +1,182 @@
+{
+ "slug": "expected-value",
+ "say": "Find the average result of random choices by adding up the average of each small part.",
+ "how": "The expected value is the average over all outcomes, each counted by its chance. The average of a sum is the sum of the averages, even when the parts affect each other. So split the total into small parts and find the chance of each part alone. 100 people have more orders than you can ever list, but only 100 chances to add. If the answer is wanted modulo a prime p, write a / b as a × b^(p−2).",
+ "clues": [
+  "The statement says “expected”, “on average” or “at random”.",
+  "The output is a fraction P / Q modulo 998244353 or 10⁹ + 7.",
+  "The total is a count of things that each happen or do not happen."
+ ],
+ "cost": "O(number of parts), and O(log p) for each division",
+ "picture": {
+  "kind": "row",
+  "frames": [
+   {
+    "rows": [
+     {
+      "name": "person",
+      "cells": [
+       1,
+       2,
+       3
+      ]
+     },
+     {
+      "name": "chance",
+      "cells": [
+       "?",
+       "?",
+       "?"
+      ]
+     }
+    ],
+    "say": "Three people take back their hats at random. How many get their own hat, on average?"
+   },
+   {
+    "rows": [
+     {
+      "name": "person",
+      "cells": [
+       1,
+       2,
+       3
+      ],
+      "on": [
+       0
+      ]
+     },
+     {
+      "name": "chance",
+      "cells": [
+       "1/3",
+       "?",
+       "?"
+      ],
+      "on": [
+       0
+      ]
+     }
+    ],
+    "say": "Look at person 1 alone. One hat of the three is right, so the chance is 1/3."
+   },
+   {
+    "rows": [
+     {
+      "name": "person",
+      "cells": [
+       1,
+       2,
+       3
+      ],
+      "on": [
+       1
+      ]
+     },
+     {
+      "name": "chance",
+      "cells": [
+       "1/3",
+       "1/3",
+       "?"
+      ],
+      "on": [
+       1
+      ]
+     }
+    ],
+    "say": "Person 2 also gets a random hat of the three. The chance is 1/3 again."
+   },
+   {
+    "rows": [
+     {
+      "name": "person",
+      "cells": [
+       1,
+       2,
+       3
+      ]
+     },
+     {
+      "name": "chance",
+      "cells": [
+       "1/3",
+       "1/3",
+       "1/3"
+      ],
+      "done": [
+       0,
+       1,
+       2
+      ]
+     }
+    ],
+    "say": "Person 3 is the same. Add them: 1/3 + 1/3 + 1/3 = 1. On average, one person is right."
+   },
+   {
+    "rows": [
+     {
+      "name": "order",
+      "cells": [
+       "123",
+       "132",
+       "213",
+       "231",
+       "312",
+       "321"
+      ]
+     },
+     {
+      "name": "right",
+      "cells": [
+       3,
+       1,
+       1,
+       0,
+       0,
+       1
+      ],
+      "done": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     }
+    ],
+    "say": "Check with all 6 orders: 3 + 1 + 1 + 0 + 0 + 1 = 6, and 6 / 6 = 1."
+   }
+  ]
+ },
+ "trap": "Multiplying averages. The average of X × Y is the product of the averages only when X and Y do not affect each other. Adding always works. So turn a product or a square into a sum over pairs, and add the chance of each pair.",
+ "code": "const long long MOD = 1'000'000'007;\n\nlong long power(long long b, long long e) {\n    long long result = 1;\n    for (b %= MOD; e > 0; e /= 2) {\n        if (e % 2) result = result * b % MOD;\n        b = b * b % MOD;\n    }\n    return result;\n}\nlong long inverse(long long b) { return power(b, MOD - 2); }    // 1 / b\n\n// roll a die with n faces k times: how many different faces appear, on average?\nlong long differentFaces(long long n, long long k) {\n    long long missOnce = (n - 1) * inverse(n) % MOD;    // one roll misses one given face\n    long long missAlways = power(missOnce, k);\n    long long appears = (1 - missAlways + MOD) % MOD;\n    return n * appears % MOD;                           // add up all n faces\n}",
+ "proof": "mt19937 r(1);\nfor (int t = 0; t < 400; t++) {\n    int n = r() % 5 + 1, k = r() % 6;\n    long long ways = 1, total = 0;\n    for (int i = 0; i < k; i++) ways *= n;\n    for (long long w = 0; w < ways; w++) {\n        set<int> faces;\n        long long x = w;\n        for (int i = 0; i < k; i++) { faces.insert(x % n); x /= n; }\n        total += faces.size();\n    }\n    assert(differentFaces(n, k) * ways % MOD == total % MOD);\n}",
+ "practice": [
+  {
+   "at": "Codeforces",
+   "id": "453A",
+   "name": "Little Pony and Expected Maximum"
+  },
+  {
+   "at": "Codeforces",
+   "id": "1753C",
+   "name": "Wish I Knew How to Sort"
+  },
+  {
+   "at": "Codeforces",
+   "id": "280C",
+   "name": "Game on Tree"
+  }
+ ],
+ "ask": {
+  "q": "You flip a fair coin 10 times. How many times, on average, does a head come directly after a head?",
+  "options": [
+   "2.25",
+   "2.5",
+   "4.5"
+  ],
+  "a": 0,
+  "why": "There are 9 pairs of neighbours, and each is two heads with chance 1/4, so 9 / 4 = 2.25. The pairs overlap, but adding averages still works. 2.5 counts 10 pairs, and the first flip has nothing before it."
+ }
+}

@@ -1,0 +1,196 @@
+{
+ "slug": "tree-dp",
+ "say": "Solve a problem on a tree by solving each subtree first, then joining the answers at the parent.",
+ "how": "Give each node a small answer for its own subtree. Often there are two: the best if you take the node, and the best if you skip it. Leaves are easy. A parent needs only the answers of its children, so work from the leaves up to the root. Each edge is used once, so 200,000 nodes need about 200,000 steps, not the 2²⁰⁰,000 ways to choose nodes.",
+ "clues": [
+  "You choose nodes or edges of a tree, with a rule about neighbours.",
+  "The best answer for a node depends only on the answers of its children.",
+  "n nodes and n − 1 edges, all connected, and you need a best sum, count or path."
+ ],
+ "cost": "O(n)",
+ "picture": {
+  "kind": "graph",
+  "nodes": {
+   "1": [
+    16,
+    52
+   ],
+   "2": [
+    40,
+    52
+   ],
+   "3": [
+    50,
+    12
+   ],
+   "4": [
+    28,
+    32
+   ],
+   "5": [
+    72,
+    32
+   ],
+   "6": [
+    84,
+    52
+   ]
+  },
+  "edges": [
+   [
+    "3",
+    "4"
+   ],
+   [
+    "3",
+    "5"
+   ],
+   [
+    "4",
+    "1"
+   ],
+   [
+    "4",
+    "2"
+   ],
+   [
+    "5",
+    "6"
+   ]
+  ],
+  "frames": [
+   {
+    "say": "Each node is worth its number. Take nodes for the biggest sum, but never two that are joined."
+   },
+   {
+    "label": {
+     "1": "1/0",
+     "2": "2/0",
+     "6": "6/0"
+    },
+    "on": [
+     "1",
+     "2",
+     "6"
+    ],
+    "say": "Write take / skip at each node. A leaf gives its own number, or 0."
+   },
+   {
+    "label": {
+     "1": "1/0",
+     "2": "2/0",
+     "4": "4/3",
+     "6": "6/0"
+    },
+    "on": [
+     "4"
+    ],
+    "walk": [
+     [
+      "4",
+      "1"
+     ],
+     [
+      "4",
+      "2"
+     ]
+    ],
+    "say": "Take 4, so skip its children: 4. Skip 4, and its children give 1 + 2 = 3."
+   },
+   {
+    "label": {
+     "1": "1/0",
+     "2": "2/0",
+     "4": "4/3",
+     "5": "5/6",
+     "6": "6/0"
+    },
+    "on": [
+     "5"
+    ],
+    "walk": [
+     [
+      "5",
+      "6"
+     ]
+    ],
+    "say": "Take 5, so skip 6: 5. Skip 5, and its child gives 6."
+   },
+   {
+    "label": {
+     "1": "1/0",
+     "2": "2/0",
+     "3": "12/10",
+     "4": "4/3",
+     "5": "5/6",
+     "6": "6/0"
+    },
+    "on": [
+     "3"
+    ],
+    "walk": [
+     [
+      "3",
+      "4"
+     ],
+     [
+      "3",
+      "5"
+     ]
+    ],
+    "say": "Take 3 and skip both children: 3 + 3 + 6 = 12. Skip 3: the best of each child is 4 + 6 = 10."
+   },
+   {
+    "label": {
+     "1": "1/0",
+     "2": "2/0",
+     "3": "12/10",
+     "4": "4/3",
+     "5": "5/6",
+     "6": "6/0"
+    },
+    "done": [
+     "3",
+     "1",
+     "2",
+     "6"
+    ],
+    "off": [
+     "4",
+     "5"
+    ],
+    "say": "The answer is 12. It takes 3, 1, 2 and 6."
+   }
+  ]
+ },
+ "trap": "When you skip a node, its children are free: each one may be taken or skipped, so add the bigger of the two. People add only “take” and miss the cases where skipping two in a row is better.",
+ "code": "vector<vector<int>> adj;                    // the tree, nodes from 0\nvector<long long> worth, take, skip;        // take, skip: the best sum in the subtree of v\n\nvoid solve(int v, int parent) {\n    take[v] = worth[v];\n    skip[v] = 0;\n    for (int u : adj[v]) {\n        if (u == parent) continue;          // never walk back up\n        solve(u, v);                        // the child is finished first\n        take[v] += skip[u];                 // v is taken, so u cannot be\n        skip[v] += max(take[u], skip[u]);   // v is skipped, so u is free\n    }\n}\nlong long bestSum() {\n    take.assign(adj.size(), 0);\n    skip.assign(adj.size(), 0);\n    solve(0, -1);\n    return max(take[0], skip[0]);\n}",
+ "proof": "mt19937 r(1);\nfor (int t = 0; t < 400; t++) {\n    int n = r() % 10 + 1;\n    adj.assign(n, {});\n    worth.assign(n, 0);\n    for (auto& w : worth) w = r() % 20;\n    for (int v = 1; v < n; v++) {\n        int p = r() % v;\n        adj[v].push_back(p);\n        adj[p].push_back(v);\n    }\n    long long want = 0;\n    for (int m = 0; m < 1 << n; m++) {\n        long long s = 0;\n        bool ok = true;\n        for (int v = 0; v < n; v++) if (m >> v & 1) {\n            s += worth[v];\n            for (int u : adj[v]) if (m >> u & 1) ok = false;\n        }\n        if (ok) want = max(want, s);\n    }\n    assert(bestSum() == want);\n}",
+ "practice": [
+  {
+   "at": "CSES",
+   "id": "1130",
+   "name": "Tree Matching"
+  },
+  {
+   "at": "Codeforces",
+   "id": "1528A",
+   "name": "Parsa's Humongous Tree"
+  },
+  {
+   "at": "Codeforces",
+   "id": "161D",
+   "name": "Distance in Tree"
+  }
+ ],
+ "ask": {
+  "q": "A company has 100,000 workers, and each one except the head has one boss. Each worker has a fun score. Invite workers for the biggest total, but never a worker together with their own boss. What do you do?",
+  "options": [
+   "For each worker, find the best total with and without them, from the bottom up",
+   "Invite the worker with the most fun, remove the ones who conflict, and repeat",
+   "Add the even levels, add the odd levels, and take the bigger total"
+  ],
+  "a": 0,
+  "why": "With and without is all that a boss needs to know about each worker below. Taking the most fun first fails when a boss is worth 10 and three workers below are worth 9 each: 10 against 27."
+ }
+}

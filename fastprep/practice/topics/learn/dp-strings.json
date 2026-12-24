@@ -1,0 +1,370 @@
+{
+ "slug": "dp-strings",
+ "say": "Compare two strings letter by letter: the longest part they share, or the fewest edits to make them equal.",
+ "how": "Let cell (i, j) be the answer for the first i letters of one string and the first j letters of the other. To find the longest shared part: if the last two letters are equal, take the upper left cell and add 1. If not, one of them is not used, so copy the better of the cell above and the cell to the left. Each cell needs at most 3 older cells, so two strings of 5,000 letters need 25 million cells.",
+ "clues": [
+  "There are two strings or lists, each with up to about 5,000 items.",
+  "You may insert, delete or change a letter, and want the fewest steps.",
+  "You may skip letters, but the rest must stay in order (a common subsequence)."
+ ],
+ "cost": "O(n × m)",
+ "picture": {
+  "kind": "grid",
+  "frames": [
+   {
+    "cells": [
+     [
+      "",
+      "",
+      "E",
+      "A",
+      "T"
+     ],
+     [
+      "",
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      "S",
+      0,
+      "",
+      "",
+      ""
+     ],
+     [
+      "E",
+      0,
+      "",
+      "",
+      ""
+     ],
+     [
+      "A",
+      0,
+      "",
+      "",
+      ""
+     ]
+    ],
+    "on": [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      1
+     ]
+    ],
+    "say": "How many letters can SEA and EAT share, in order? With an empty string, it is 0."
+   },
+   {
+    "cells": [
+     [
+      "",
+      "",
+      "E",
+      "A",
+      "T"
+     ],
+     [
+      "",
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      "S",
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      "E",
+      0,
+      "",
+      "",
+      ""
+     ],
+     [
+      "A",
+      0,
+      "",
+      "",
+      ""
+     ]
+    ],
+    "on": [
+     [
+      2,
+      2
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      2,
+      4
+     ]
+    ],
+    "say": "S is not in EAT, so this row stays 0."
+   },
+   {
+    "cells": [
+     [
+      "",
+      "",
+      "E",
+      "A",
+      "T"
+     ],
+     [
+      "",
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      "S",
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      "E",
+      0,
+      1,
+      "",
+      ""
+     ],
+     [
+      "A",
+      0,
+      "",
+      "",
+      ""
+     ]
+    ],
+    "on": [
+     [
+      3,
+      2
+     ]
+    ],
+    "done": [
+     [
+      2,
+      1
+     ]
+    ],
+    "say": "E and E are equal. Take the upper left cell, 0, and add 1."
+   },
+   {
+    "cells": [
+     [
+      "",
+      "",
+      "E",
+      "A",
+      "T"
+     ],
+     [
+      "",
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      "S",
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      "E",
+      0,
+      1,
+      1,
+      1
+     ],
+     [
+      "A",
+      0,
+      "",
+      "",
+      ""
+     ]
+    ],
+    "on": [
+     [
+      3,
+      3
+     ],
+     [
+      3,
+      4
+     ]
+    ],
+    "say": "E is not A and not T. Copy the better of above and left: 1."
+   },
+   {
+    "cells": [
+     [
+      "",
+      "",
+      "E",
+      "A",
+      "T"
+     ],
+     [
+      "",
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      "S",
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      "E",
+      0,
+      1,
+      1,
+      1
+     ],
+     [
+      "A",
+      0,
+      1,
+      2,
+      ""
+     ]
+    ],
+    "on": [
+     [
+      4,
+      3
+     ]
+    ],
+    "done": [
+     [
+      3,
+      2
+     ]
+    ],
+    "say": "A and E differ: copy 1. A and A are equal: the upper left is 1, so this cell is 2."
+   },
+   {
+    "cells": [
+     [
+      "",
+      "",
+      "E",
+      "A",
+      "T"
+     ],
+     [
+      "",
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      "S",
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      "E",
+      0,
+      1,
+      1,
+      1
+     ],
+     [
+      "A",
+      0,
+      1,
+      2,
+      2
+     ]
+    ],
+    "done": [
+     [
+      4,
+      4
+     ]
+    ],
+    "say": "A and T differ: copy 2. The last cell is the answer: 2, the letters E and A."
+   }
+  ]
+ },
+ "trap": "Cell (i, j) is about the first i letters, so its last letter is s[i − 1], not s[i]. Also fill the first row and column before the loops. For edits they are 0, 1, 2, 3 and so on, not all 0.",
+ "code": "int longestCommon(const string& s, const string& t) {\n    int n = s.size(), m = t.size();\n    vector<vector<int>> best(n + 1, vector<int>(m + 1, 0));\n    for (int i = 1; i <= n; i++)\n        for (int j = 1; j <= m; j++) {\n            if (s[i - 1] == t[j - 1]) best[i][j] = best[i - 1][j - 1] + 1;\n            else best[i][j] = max(best[i - 1][j], best[i][j - 1]);\n        }\n    return best[n][m];\n}\nint fewestEdits(const string& s, const string& t) {\n    int n = s.size(), m = t.size();\n    vector<vector<int>> cost(n + 1, vector<int>(m + 1));\n    for (int i = 0; i <= n; i++) cost[i][0] = i;        // delete everything\n    for (int j = 0; j <= m; j++) cost[0][j] = j;        // insert everything\n    for (int i = 1; i <= n; i++)\n        for (int j = 1; j <= m; j++) {\n            int change = cost[i - 1][j - 1] + (s[i - 1] != t[j - 1]);\n            cost[i][j] = min({change, cost[i - 1][j] + 1, cost[i][j - 1] + 1});\n        }\n    return cost[n][m];\n}",
+ "proof": "mt19937 r(1);\nfor (int t = 0; t < 300; t++) {\n    string a(r() % 8, 'a'), b(r() % 8, 'a');\n    for (char& c : a) c += r() % 3;\n    for (char& c : b) c += r() % 3;\n    set<string> parts;\n    for (int m = 0; m < 1 << a.size(); m++) {\n        string s;\n        for (int i = 0; i < a.size(); i++) if (m >> i & 1) s += a[i];\n        parts.insert(s);\n    }\n    int want = 0;\n    for (int m = 0; m < 1 << b.size(); m++) {\n        string s;\n        for (int i = 0; i < b.size(); i++) if (m >> i & 1) s += b[i];\n        if (parts.count(s)) want = max(want, (int)s.size());\n    }\n    assert(longestCommon(a, b) == want);\n}\nfor (int t = 0; t < 120; t++) {             // edits: BFS over real strings\n    string a(r() % 5, 'a'), b(r() % 5, 'a');\n    for (char& c : a) c += r() % 2;\n    for (char& c : b) c += r() % 2;\n    map<string, int> d = {{a, 0}};\n    queue<string> q;\n    q.push(a);\n    while (!d.count(b)) {\n        string s = q.front();\n        q.pop();\n        vector<string> next;\n        for (int i = 0; i <= s.size(); i++) {\n            for (char c : {'a', 'b'}) {\n                next.push_back(s.substr(0, i) + c + s.substr(i));\n                if (i < s.size()) next.push_back(s.substr(0, i) + c + s.substr(i + 1));\n            }\n            if (i < s.size()) next.push_back(s.substr(0, i) + s.substr(i + 1));\n        }\n        for (auto& x : next) if (x.size() <= 5 && !d.count(x)) d[x] = d[s] + 1, q.push(x);\n    }\n    assert(fewestEdits(a, b) == d[b]);\n}",
+ "practice": [
+  {
+   "at": "CSES",
+   "id": "1639",
+   "name": "Edit Distance"
+  },
+  {
+   "at": "CSES",
+   "id": "3403",
+   "name": "Longest Common Subsequence"
+  },
+  {
+   "at": "Codeforces",
+   "id": "1446B",
+   "name": "Catching Cheaters"
+  }
+ ],
+ "ask": {
+  "q": "Two DNA strings have 3,000 letters each. One step adds, removes or changes one letter of the first. What are the fewest steps to turn it into the second?",
+  "options": [
+   "Count the positions where the two strings have different letters",
+   "Count each letter in both strings and compare the counts",
+   "Fill a table: the answer for the first i letters of one and the first j of the other"
+  ],
+  "a": 2,
+  "why": "The table has 9 million cells. Comparing position by position fails after one added letter: ABCD and XABC differ everywhere, but 2 steps are enough."
+ }
+}

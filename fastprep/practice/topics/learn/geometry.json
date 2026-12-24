@@ -1,0 +1,200 @@
+{
+ "slug": "geometry",
+ "say": "Tell if a point is on the left or on the right of a line, using only whole numbers.",
+ "how": "Stand at A and look at B. The cross product for a point P is (Bx − Ax) × (Py − Ay) − (By − Ay) × (Px − Ax). If it is above zero, P is on your left. Below zero is right, and zero is on the line. That is 2 multiplications, with no angles and no decimals, so nothing is rounded. It is also twice the area of triangle ABP. The convex hull is the shortest fence around all points: sort them, walk along, and drop every corner that does not turn left.",
+ "clues": [
+  "The coordinates are integers, and you must know if a path turns left or right.",
+  "“Do these two segments cross?” or “is the point inside the polygon?”",
+  "The area of a shape whose corners are given."
+ ],
+ "cost": "O(1) for each side test, O(n log n) for the hull",
+ "picture": {
+  "kind": "graph",
+  "directed": true,
+  "nodes": {
+   "A": [
+    24,
+    52
+   ],
+   "B": [
+    76,
+    26
+   ],
+   "P": [
+    37,
+    13
+   ],
+   "Q": [
+    63,
+    52
+   ],
+   "C": [
+    50,
+    39
+   ]
+  },
+  "edges": [
+   [
+    "A",
+    "B"
+   ],
+   [
+    "A",
+    "P"
+   ],
+   [
+    "A",
+    "Q"
+   ]
+  ],
+  "frames": [
+   {
+    "on": [
+     "A",
+     "B"
+    ],
+    "walk": [
+     [
+      "A",
+      "B"
+     ]
+    ],
+    "label": {
+     "A": "0,0",
+     "B": "4,2",
+     "P": "1,3",
+     "Q": "3,0",
+     "C": "2,1"
+    },
+    "say": "Stand at A and look at B. Which points are on your left?"
+   },
+   {
+    "on": [
+     "P"
+    ],
+    "walk": [
+     [
+      "A",
+      "B"
+     ],
+     [
+      "A",
+      "P"
+     ]
+    ],
+    "label": {
+     "A": "0,0",
+     "B": "4,2",
+     "P": "1,3",
+     "Q": "3,0",
+     "C": "2,1"
+    },
+    "say": "For P the cross product is 4 × 3 − 2 × 1 = 10. Above zero: P is on the left."
+   },
+   {
+    "on": [
+     "Q"
+    ],
+    "done": [
+     "P"
+    ],
+    "walk": [
+     [
+      "A",
+      "B"
+     ],
+     [
+      "A",
+      "Q"
+     ]
+    ],
+    "label": {
+     "A": "0,0",
+     "B": "4,2",
+     "P": "left",
+     "Q": "3,0",
+     "C": "2,1"
+    },
+    "say": "For Q it is 4 × 0 − 2 × 3 = −6. Below zero: Q is on the right."
+   },
+   {
+    "on": [
+     "C"
+    ],
+    "done": [
+     "P"
+    ],
+    "off": [
+     "Q"
+    ],
+    "walk": [
+     [
+      "A",
+      "B"
+     ]
+    ],
+    "label": {
+     "A": "0,0",
+     "B": "4,2",
+     "P": "left",
+     "Q": "right",
+     "C": "2,1"
+    },
+    "say": "For C it is 4 × 1 − 2 × 2 = 0. Zero: C is exactly on the line."
+   },
+   {
+    "done": [
+     "P"
+    ],
+    "off": [
+     "Q",
+     "C"
+    ],
+    "walk": [
+     [
+      "A",
+      "B"
+     ]
+    ],
+    "label": {
+     "A": "0,0",
+     "B": "4,2",
+     "P": "left",
+     "Q": "right",
+     "C": "on"
+    },
+    "say": "Only P is on the left. Two multiplications for each point, and no angles."
+   }
+  ]
+ },
+ "trap": "Overflow. With coordinates up to 10⁹ in size, the cross product can reach 8 × 10¹⁸. That fits in long long but not in int. Do not use double or angles to test a side: a tiny error turns “on the line” into “left”.",
+ "code": "struct Point { long long x, y; };\n\n// above 0: p is left of the line from a to b, below 0: right, 0: on the line\nlong long cross(Point a, Point b, Point p) {\n    return (b.x - a.x) * (p.y - a.y) - (b.y - a.y) * (p.x - a.x);\n}\n\n// the corners of the convex hull, counter-clockwise; all points must be different\nvector<Point> convexHull(vector<Point> p) {\n    if (p.size() < 3) return p;\n    sort(p.begin(), p.end(), [](Point a, Point b) {\n        return a.x != b.x ? a.x < b.x : a.y < b.y;\n    });\n    vector<Point> h;\n    for (int side = 0; side < 2; side++) {          // the lower side, then the upper side\n        size_t start = h.size();\n        for (Point q : p) {\n            while (h.size() >= start + 2 && cross(h[h.size() - 2], h.back(), q) <= 0)\n                h.pop_back();                       // use < 0 to keep points on a side\n            h.push_back(q);\n        }\n        h.pop_back();                               // the other side starts with this point\n        reverse(p.begin(), p.end());\n    }\n    return h;\n}",
+ "proof": "mt19937 r(1);\nfor (int t = 0; t < 600; t++) {\n    int n = r() % 9 + 1;\n    set<pair<int, int>> s;\n    while ((int)s.size() < n) s.insert({(int)(r() % 6), (int)(r() % 6)});\n    vector<Point> p;\n    for (auto [x, y] : s) p.push_back({x, y});\n    shuffle(p.begin(), p.end(), r);\n    for (auto a : p) for (auto b : p) for (auto q : p) {\n        if ((a.x == b.x && a.y == b.y) || (a.x == q.x && a.y == q.y)) continue;\n        double turn = atan2(q.y - a.y, q.x - a.x) - atan2(b.y - a.y, b.x - a.x);\n        double height = sin(turn);\n        int side = height > 1e-9 ? 1 : height < -1e-9 ? -1 : 0;\n        long long c = cross(a, b, q);\n        assert((c > 0) - (c < 0) == side);\n    }\n    // a point is a corner when some direction makes it the single farthest point\n    set<pair<long long, long long>> slow, fast;\n    for (int dx = -40; dx <= 40; dx++) for (int dy = -40; dy <= 40; dy++) {\n        long long best = LLONG_MIN;\n        int count = 0;\n        Point who{0, 0};\n        for (auto q : p) {\n            long long far = q.x * dx + q.y * dy;\n            if (far > best) { best = far; count = 0; who = q; }\n            count += far == best;\n        }\n        if (count == 1) slow.insert({who.x, who.y});\n    }\n    auto h = convexHull(p);\n    for (auto q : h) fast.insert({q.x, q.y});\n    assert(fast == slow && fast.size() == h.size());\n    if (h.size() >= 3)\n        for (size_t i = 0; i < h.size(); i++)\n            assert(cross(h[i], h[(i + 1) % h.size()], h[(i + 2) % h.size()]) > 0);\n}",
+ "practice": [
+  {
+   "at": "CSES",
+   "id": "2189",
+   "name": "Point Location Test"
+  },
+  {
+   "at": "CSES",
+   "id": "2190",
+   "name": "Line Segment Intersection"
+  },
+  {
+   "at": "CSES",
+   "id": "2195",
+   "name": "Convex Hull"
+  }
+ ],
+ "ask": {
+  "q": "On a map where y goes up, a robot drives straight from (0,0) to (2,1), and then straight to (5,3). What did it do at (2,1)?",
+  "options": [
+   "It went straight on",
+   "It turned right",
+   "It turned left"
+  ],
+  "a": 2,
+  "why": "From (0,0), the arrows are (2,1) and (5,3), and 2 × 3 − 1 × 5 = 1. That is above zero, so it turned left. It looks almost straight, but straight would pass through (4,2) and (6,3)."
+ }
+}

@@ -1,0 +1,284 @@
+{
+ "slug": "game-dp",
+ "say": "Find out who wins when two players take turns and both play as well as possible.",
+ "how": "A position is losing if every move from it gives the other player a winning one, or if there is no move. It is winning if some move gives them a losing one. Fill the positions from small to big. In Nim, you take any number from one pile: the first player wins if the XOR of the piles is not 0, even with piles of 10⁹. For other games made of separate parts, XOR their Grundy numbers: the smallest number (from 0) that no move from the part leads to.",
+ "clues": [
+  "Two players move in turns, both play their best, and you must name the winner.",
+  "The player who cannot move loses.",
+  "There are several piles, and each move changes only one of them."
+ ],
+ "cost": "O(positions × moves), Nim is O(piles)",
+ "picture": {
+  "kind": "row",
+  "frames": [
+   {
+    "rows": [
+     {
+      "name": "left",
+      "cells": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7
+      ],
+      "on": [
+       7
+      ]
+     },
+     {
+      "name": "you",
+      "cells": [
+       "?",
+       "?",
+       "?",
+       "?",
+       "?",
+       "?",
+       "?",
+       "?"
+      ]
+     }
+    ],
+    "say": "Take 1, 3 or 4 sticks. If you cannot move, you lose. Do you win with 7 sticks?"
+   },
+   {
+    "rows": [
+     {
+      "name": "left",
+      "cells": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7
+      ],
+      "on": [
+       0
+      ]
+     },
+     {
+      "name": "you",
+      "cells": [
+       "L",
+       "?",
+       "?",
+       "?",
+       "?",
+       "?",
+       "?",
+       "?"
+      ],
+      "done": [
+       0
+      ]
+     }
+    ],
+    "say": "With 0 sticks you cannot move, so 0 is losing: L."
+   },
+   {
+    "rows": [
+     {
+      "name": "left",
+      "cells": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7
+      ],
+      "on": [
+       1
+      ]
+     },
+     {
+      "name": "you",
+      "cells": [
+       "L",
+       "W",
+       "?",
+       "?",
+       "?",
+       "?",
+       "?",
+       "?"
+      ],
+      "done": [
+       0,
+       1
+      ]
+     }
+    ],
+    "say": "From 1 you can leave 0, which is L for the other player. So 1 is winning: W."
+   },
+   {
+    "rows": [
+     {
+      "name": "left",
+      "cells": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7
+      ],
+      "on": [
+       2
+      ]
+     },
+     {
+      "name": "you",
+      "cells": [
+       "L",
+       "W",
+       "L",
+       "?",
+       "?",
+       "?",
+       "?",
+       "?"
+      ],
+      "done": [
+       0,
+       1,
+       2
+      ]
+     }
+    ],
+    "say": "From 2 you can only leave 1, which is W for the other player. So 2 is L."
+   },
+   {
+    "rows": [
+     {
+      "name": "left",
+      "cells": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7
+      ],
+      "on": [
+       3,
+       4,
+       5,
+       6
+      ]
+     },
+     {
+      "name": "you",
+      "cells": [
+       "L",
+       "W",
+       "L",
+       "W",
+       "W",
+       "W",
+       "W",
+       "?"
+      ],
+      "done": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ]
+     }
+    ],
+    "say": "3 and 4 can leave 0. 5 and 6 can leave 2. Each can leave an L, so all four are W."
+   },
+   {
+    "rows": [
+     {
+      "name": "left",
+      "cells": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7
+      ],
+      "on": [
+       7
+      ]
+     },
+     {
+      "name": "you",
+      "cells": [
+       "L",
+       "W",
+       "L",
+       "W",
+       "W",
+       "W",
+       "W",
+       "L"
+      ],
+      "done": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7
+      ]
+     }
+    ],
+    "say": "7 can leave 6, 4 or 3. All are W, so 7 is L. The first player loses."
+   }
+  ]
+ },
+ "trap": "The XOR rule is for “the player who takes the last item wins, any number from one pile”. If the moves are limited, do not XOR the pile sizes. XOR the Grundy number of each pile.",
+ "code": "// win[p] = 1 if the player to move with p sticks wins. moves are the allowed amounts.\nvector<int> winningPositions(int n, const vector<int>& moves) {\n    vector<int> win(n + 1, 0);\n    for (int p = 1; p <= n; p++)\n        for (int m : moves)\n            if (m <= p && !win[p - m]) win[p] = 1;      // we can leave them a losing one\n    return win;\n}\n// Nim: take any number from one pile, and the one who cannot move loses\nbool firstWinsNim(const vector<int>& piles) {\n    int x = 0;\n    for (int p : piles) x ^= p;\n    return x != 0;\n}\n// Grundy number of one pile with limited moves. XOR them over the piles, as in Nim.\nvector<int> grundy(int n, const vector<int>& moves) {\n    vector<int> g(n + 1, 0);\n    for (int p = 1; p <= n; p++) {\n        set<int> reach;\n        for (int m : moves) if (m <= p) reach.insert(g[p - m]);\n        while (reach.count(g[p])) g[p]++;               // smallest number not reached\n    }\n    return g;\n}",
+ "proof": "mt19937 r(1);\n// play the whole game of three piles, by the definition only\nauto play = [&](const vector<int>& mv, array<int, 3> start) {\n    map<array<int, 3>, bool> memo;\n    function<bool(array<int, 3>)> go = [&](array<int, 3> s) {\n        auto it = memo.find(s);\n        if (it != memo.end()) return it->second;\n        bool w = false;\n        for (int i = 0; i < 3; i++) for (int m : mv) if (m <= s[i]) {\n            auto n = s;\n            n[i] -= m;\n            if (!go(n)) w = true;\n        }\n        return memo[s] = w;\n    };\n    return go(start);\n};\nfor (int t = 0; t < 200; t++) {\n    vector<int> moves;\n    for (int m = 1; m <= 5; m++) if (r() % 2) moves.push_back(m);\n    int a = r() % 7, b = r() % 7, c = r() % 7;\n    vector<int> g = grundy(12, moves), w = winningPositions(12, moves);\n    assert(play(moves, {a, b, c}) == ((g[a] ^ g[b] ^ g[c]) != 0));\n    for (int p = 0; p <= 12; p++) assert(play(moves, {p, 0, 0}) == (w[p] == 1));\n    assert(play({1, 2, 3, 4, 5, 6}, {a, b, c}) == firstWinsNim({a, b, c}));\n}",
+ "practice": [
+  {
+   "at": "CSES",
+   "id": "1729",
+   "name": "Stick Game"
+  },
+  {
+   "at": "CSES",
+   "id": "1730",
+   "name": "Nim Game I"
+  },
+  {
+   "at": "CSES",
+   "id": "1098",
+   "name": "Nim Game II"
+  }
+ ],
+ "ask": {
+  "q": "There are three piles with 5, 9 and 12 stones. In a turn, a player takes one or more stones from one pile. The player who takes the last stone wins. Does the first player win?",
+  "options": [
+   "Yes, because all the piles are different",
+   "Yes, because the number of piles is odd",
+   "No, because the XOR of the piles is 0"
+  ],
+  "a": 2,
+  "why": "5 XOR 9 is 12, and 12 XOR 12 is 0, so every move leaves a winning position. Different piles prove nothing: 1, 2, 4 wins for the first player, but 1, 2, 3 loses."
+ }
+}

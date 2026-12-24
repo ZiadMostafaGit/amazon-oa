@@ -1,0 +1,150 @@
+{
+ "slug": "ordered-set",
+ "say": "Keep items sorted while you add and remove them, and find the nearest one to x at any moment.",
+ "how": "A set keeps its items in sorted order in a balanced tree. Adding, removing and finding take about 20 steps for a million items. lower_bound(x) gives the first item that is at least x, and one step back gives the last item below x. A multiset also keeps equal items. Neither can find the k-th item fast. For that, use a Fenwick tree of counts, or the GNU order-statistics tree in g++.",
+ "clues": [
+  "Items come and go, and each time you need the closest value to x.",
+  "You need the smallest and the largest item while others are removed.",
+  "You need the k-th smallest item of a list that keeps changing."
+ ],
+ "cost": "O(log n) per operation",
+ "picture": {
+  "kind": "row",
+  "frames": [
+   {
+    "rows": [
+     {
+      "name": "prices",
+      "cells": [
+       2,
+       5,
+       9,
+       14
+      ]
+     }
+    ],
+    "say": "The prices are always sorted. Which one is nearest to 10?"
+   },
+   {
+    "rows": [
+     {
+      "name": "prices",
+      "cells": [
+       2,
+       5,
+       9,
+       14
+      ],
+      "on": [
+       3
+      ],
+      "ptr": {
+       "low": 3
+      }
+     }
+    ],
+    "say": "lower_bound(10) gives the first price that is at least 10. That is 14, and it is 4 away."
+   },
+   {
+    "rows": [
+     {
+      "name": "prices",
+      "cells": [
+       2,
+       5,
+       9,
+       14
+      ],
+      "done": [
+       2
+      ],
+      "ptr": {
+       "low": 3
+      }
+     }
+    ],
+    "say": "One step back is 9, the last price below 10. It is only 1 away, so take 9."
+   },
+   {
+    "rows": [
+     {
+      "name": "prices",
+      "cells": [
+       2,
+       5,
+       14
+      ]
+     }
+    ],
+    "say": "9 is sold and leaves the set. The others stay sorted."
+   },
+   {
+    "rows": [
+     {
+      "name": "prices",
+      "cells": [
+       2,
+       5,
+       12,
+       14
+      ],
+      "on": [
+       2
+      ]
+     }
+    ],
+    "say": "A new price, 12, goes to its place between 5 and 14."
+   },
+   {
+    "rows": [
+     {
+      "name": "prices",
+      "cells": [
+       2,
+       5,
+       12,
+       14
+      ],
+      "done": [
+       2
+      ],
+      "ptr": {
+       "low": 2
+      }
+     }
+    ],
+    "say": "Nearest to 10 again: lower_bound gives 12, 2 away. One step back is 5, 5 away. Take 12."
+   }
+  ]
+ },
+ "trap": "On a multiset, erase(value) removes all the equal items. To remove one, use erase(find(value)). Also write s.lower_bound(x): the general lower_bound(s.begin(), s.end(), x) is slow, O(n), on a set.",
+ "code": "int nearest(const multiset<int>& s, int x) {        // s must not be empty\n    auto it = s.lower_bound(x);                     // first item >= x\n    if (it == s.end()) return *prev(it);            // all are smaller: take the last\n    if (it == s.begin()) return *it;                // nothing is smaller\n    int above = *it, below = *prev(it);\n    return x - below <= above - x ? below : above;\n}\nvoid removeOne(multiset<int>& s, int x) {\n    auto it = s.find(x);\n    if (it != s.end()) s.erase(it);                 // s.erase(x) would remove every x\n}\n// k-th smallest: a Fenwick tree that counts how many times each value 1 to n is there\nstruct Counts {\n    vector<int> t;\n    Counts(int n) : t(n + 1) {}\n    void add(int value, int times) {                // times = -1 removes one\n        for (int i = value; i < t.size(); i += i & -i) t[i] += times;\n    }\n    int kth(int k) {                                // k from 1 to the number of items\n        int i = 0;\n        for (int step = 1 << __lg(t.size()); step > 0; step /= 2)\n            if (i + step < t.size() && t[i + step] < k) k -= t[i += step];\n        return i + 1;\n    }\n};\n// GNU tree (ext/pb_ds): find_by_order(k), with k from 0, and order_of_key(x)",
+ "proof": "mt19937 r(1);\nfor (int t = 0; t < 200; t++) {\n    int n = r() % 20 + 1;\n    multiset<int> s;\n    Counts c(n);\n    vector<int> a;\n    for (int q = 0; q < 60; q++) {\n        int x = r() % n + 1;\n        if (r() % 3) s.insert(x), c.add(x, 1), a.push_back(x);\n        else {\n            auto it = find(a.begin(), a.end(), x);\n            if (it != a.end()) a.erase(it), c.add(x, -1);\n            removeOne(s, x);\n        }\n        sort(a.begin(), a.end());\n        assert(vector<int>(s.begin(), s.end()) == a);\n        for (int k = 1; k <= a.size(); k++) assert(c.kth(k) == a[k - 1]);\n        if (a.empty()) continue;\n        int y = r() % (n + 4), want = a[0];\n        for (int v : a) if (abs(v - y) < abs(want - y)) want = v;\n        assert(nearest(s, y) == want);\n    }\n}",
+ "practice": [
+  {
+   "at": "CSES",
+   "id": "1163",
+   "name": "Traffic Lights"
+  },
+  {
+   "at": "CSES",
+   "id": "1749",
+   "name": "List Removals"
+  },
+  {
+   "at": "CSES",
+   "id": "1076",
+   "name": "Sliding Window Median"
+  }
+ ],
+ "ask": {
+  "q": "A street has 200,000 parking places. Cars arrive and leave all day. A driver at position x wants the first free place at x or after it. How do you store the free places?",
+  "options": [
+   "In a set, and ask for the first item that is at least x",
+   "In a sorted array, and use binary search",
+   "In an array of yes and no, and walk from x to the first yes"
+  ],
+  "a": 0,
+  "why": "The set finds, adds and removes in about 18 steps. The sorted array also finds fast, but adding or removing one place can move 200,000 others."
+ }
+}

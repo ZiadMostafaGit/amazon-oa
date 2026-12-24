@@ -1,0 +1,135 @@
+{
+ "slug": "matrix-exponentiation",
+ "say": "Jump a billion steps ahead in a rule that repeats, by squaring a small table.",
+ "how": "Write one step of the rule as a small table M, a matrix. Multiplying by M moves one step ahead. M × M moves two steps, and squaring again gives four, then eight. Multiply the powers that add up to n, as in fast power. For n = 10¹⁸ that is about 60 squarings, each k³ steps for a k by k table. In a graph, if M[a][b] is the number of edges from a to b, then Mⁿ counts the walks of exactly n edges.",
+ "clues": [
+  "n is up to 10¹⁸, and each value is made from the few values before it.",
+  "Count the walks with exactly n edges in a small graph.",
+  "Every step follows the same rule, and the state has at most about 100 values."
+ ],
+ "cost": "O(k³ log n) for a k by k matrix",
+ "picture": {
+  "kind": "grid",
+  "frames": [
+   {
+    "cells": [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    "say": "Fibonacci: each number is the sum of the last two. Find F(10). This table M moves one step."
+   },
+   {
+    "cells": [
+     [
+      2,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "on": [
+     [
+      0,
+      1
+     ]
+    ],
+    "say": "M × M moves two steps. The top right cell is always F(steps), here F(2) = 1."
+   },
+   {
+    "cells": [
+     [
+      5,
+      3
+     ],
+     [
+      3,
+      2
+     ]
+    ],
+    "on": [
+     [
+      0,
+      1
+     ]
+    ],
+    "say": "Square again: four steps, and F(4) = 3."
+   },
+   {
+    "cells": [
+     [
+      34,
+      21
+     ],
+     [
+      21,
+      13
+     ]
+    ],
+    "on": [
+     [
+      0,
+      1
+     ]
+    ],
+    "say": "Square again: eight steps, and F(8) = 21."
+   },
+   {
+    "cells": [
+     [
+      89,
+      55
+     ],
+     [
+      55,
+      34
+     ]
+    ],
+    "done": [
+     [
+      0,
+      1
+     ]
+    ],
+    "say": "10 = 8 + 2, so multiply the tables for 8 and 2. F(10) = 34 × 1 + 21 × 1 = 55."
+   }
+  ]
+ },
+ "trap": "Thinking a rule with a constant, like f(n) = f(n−1) + 3, does not fit. Add one more value to the state that is always 1. Also keep the order when you multiply different matrices: A × B is usually not B × A.",
+ "code": "using Matrix = vector<vector<long long>>;\nconst long long MOD = 1'000'000'007;\n\nMatrix multiply(const Matrix& a, const Matrix& b) {\n    int k = a.size();\n    Matrix c(k, vector<long long>(k));\n    for (int i = 0; i < k; i++)\n        for (int m = 0; m < k; m++)\n            for (int j = 0; j < k; j++)\n                c[i][j] = (c[i][j] + a[i][m] * b[m][j]) % MOD;\n    return c;\n}\nMatrix power(Matrix m, long long n) {\n    int k = m.size();\n    Matrix result(k, vector<long long>(k));\n    for (int i = 0; i < k; i++) result[i][i] = 1;       // zero steps: nothing changes\n    for (; n > 0; n /= 2) {\n        if (n % 2) result = multiply(result, m);\n        m = multiply(m, m);\n    }\n    return result;\n}\nlong long fibonacci(long long n) { return power({{1, 1}, {1, 0}}, n)[0][1]; }",
+ "proof": "long long x = 0, y = 1;\nfor (int n = 0; n < 300; n++) {\n    assert(fibonacci(n) == x);\n    long long z = (x + y) % MOD;\n    x = y;\n    y = z;\n}\nmt19937 r(1);\nfor (int t = 0; t < 300; t++) {\n    int k = r() % 4 + 1, n = r() % 12;\n    Matrix m(k, vector<long long>(k));\n    for (auto& row : m) for (auto& v : row) v = r() % 3;\n    Matrix p = power(m, n);\n    for (int from = 0; from < k; from++) {\n        vector<long long> ways(k);\n        ways[from] = 1;\n        for (int step = 0; step < n; step++) {\n            vector<long long> next(k);\n            for (int a = 0; a < k; a++) for (int b = 0; b < k; b++) next[b] = (next[b] + ways[a] * m[a][b]) % MOD;\n            ways = next;\n        }\n        for (int to = 0; to < k; to++) assert(p[from][to] == ways[to]);\n    }\n}",
+ "practice": [
+  {
+   "at": "CSES",
+   "id": "1722",
+   "name": "Fibonacci Numbers"
+  },
+  {
+   "at": "CSES",
+   "id": "1723",
+   "name": "Graph Paths I"
+  },
+  {
+   "at": "CSES",
+   "id": "1096",
+   "name": "Throwing Dice"
+  }
+ ],
+ "ask": {
+  "q": "A robot climbs 1 or 3 stairs at a time. In how many ways can it climb 10¹⁵ stairs, modulo a prime?",
+  "options": [
+   "Square a 3 by 3 table again and again",
+   "Square a 2 by 2 table again and again, because there are 2 kinds of jump",
+   "Fill an array with one value per stair"
+  ],
+  "a": 0,
+  "why": "ways(n) = ways(n − 1) + ways(n − 3), so each step needs the last three values. The number of jumps does not matter, the longest one does: with two values you have lost ways(n − 3). An array of 10¹⁵ values does not fit in memory."
+ }
+}

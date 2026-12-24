@@ -1,0 +1,324 @@
+{
+ "slug": "constructive",
+ "say": "When the task says “print any answer”, build one that always works, from a pattern you found on small cases.",
+ "how": "Do not search among all answers. Solve n = 1 to 6 by hand or with a slow program, and look for what repeats. Good shapes to try: smallest next to largest, odd numbers apart from even ones, two equal halves. Then let a small checker test the pattern for every small n. Printing it takes n steps, while there are n! orders to search.",
+ "clues": [
+  "“If there are several answers, print any of them.”",
+  "You must print the object itself, or say that it is impossible.",
+  "n is up to 100,000, but the number of possible answers is huge, like n!."
+ ],
+ "cost": "Usually O(n) to print; finding it is the work",
+ "picture": {
+  "kind": "row",
+  "frames": [
+   {
+    "rows": [
+     {
+      "name": "unused",
+      "cells": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "off": []
+     },
+     {
+      "name": "order",
+      "cells": [
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     },
+     {
+      "name": "gap",
+      "cells": [
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     }
+    ],
+    "say": "Order 1 to 6 so that the five gaps between neighbours are all different."
+   },
+   {
+    "rows": [
+     {
+      "name": "unused",
+      "cells": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "off": [
+       0,
+       5
+      ]
+     },
+     {
+      "name": "order",
+      "cells": [
+       1,
+       6,
+       "",
+       "",
+       "",
+       ""
+      ],
+      "on": [
+       0,
+       1
+      ]
+     },
+     {
+      "name": "gap",
+      "cells": [
+       5,
+       "",
+       "",
+       "",
+       ""
+      ]
+     }
+    ],
+    "say": "The gaps must be 5, 4, 3, 2, 1. Only 1 and 6 make a gap of 5, so start there."
+   },
+   {
+    "rows": [
+     {
+      "name": "unused",
+      "cells": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "off": [
+       0,
+       1,
+       5
+      ]
+     },
+     {
+      "name": "order",
+      "cells": [
+       1,
+       6,
+       2,
+       "",
+       "",
+       ""
+      ],
+      "on": [
+       1,
+       2
+      ]
+     },
+     {
+      "name": "gap",
+      "cells": [
+       5,
+       4,
+       "",
+       "",
+       ""
+      ]
+     }
+    ],
+    "say": "Next a gap of 4: from 6 go to 2, the smallest number left."
+   },
+   {
+    "rows": [
+     {
+      "name": "unused",
+      "cells": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "off": [
+       0,
+       1,
+       4,
+       5
+      ]
+     },
+     {
+      "name": "order",
+      "cells": [
+       1,
+       6,
+       2,
+       5,
+       "",
+       ""
+      ],
+      "on": [
+       2,
+       3
+      ]
+     },
+     {
+      "name": "gap",
+      "cells": [
+       5,
+       4,
+       3,
+       "",
+       ""
+      ]
+     }
+    ],
+    "say": "Next a gap of 3: from 2 go to 5, the largest number left."
+   },
+   {
+    "rows": [
+     {
+      "name": "unused",
+      "cells": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "off": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     },
+     {
+      "name": "order",
+      "cells": [
+       1,
+       6,
+       2,
+       5,
+       3,
+       4
+      ],
+      "on": [
+       4,
+       5
+      ]
+     },
+     {
+      "name": "gap",
+      "cells": [
+       5,
+       4,
+       3,
+       2,
+       1
+      ]
+     }
+    ],
+    "say": "There is the pattern: smallest left, largest left, in turn. So 3, then 4."
+   },
+   {
+    "rows": [
+     {
+      "name": "unused",
+      "cells": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "off": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     },
+     {
+      "name": "order",
+      "cells": [
+       1,
+       6,
+       2,
+       5,
+       3,
+       4
+      ],
+      "done": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     },
+     {
+      "name": "gap",
+      "cells": [
+       5,
+       4,
+       3,
+       2,
+       1
+      ]
+     }
+    ],
+    "say": "All five gaps are different. The same pattern works for every n."
+   }
+  ]
+ },
+ "trap": "Testing only the sample. Your answer may differ from it and still be right, or match it and fail for odd n. Write a small checker and run it for every n up to 10.",
+ "code": "// 1..n in an order where all gaps between neighbours are different: 1 n 2 n-1 3 ...\nvector<int> differentGaps(int n) {\n    vector<int> order;\n    int small = 1, large = n;\n    while (small <= large) {\n        order.push_back(small++);\n        if (small <= large) order.push_back(large--);    // odd n: the middle is used once\n    }\n    return order;\n}\n\n// the checker: run it for every small n before you send the solution\nbool isValid(int n, const vector<int>& order) {\n    set<int> values(order.begin(), order.end()), gaps;\n    for (int i = 1; i < order.size(); i++) gaps.insert(abs(order[i] - order[i - 1]));\n    return order.size() == n && values.size() == n && *values.begin() == 1\n        && *values.rbegin() == n && gaps.size() == n - 1;\n}",
+ "proof": "for (int n = 1; n <= 300; n++) {\n    vector<int> o = differentGaps(n), used(n + 1, 0), gap(n + 1, 0);\n    assert(o.size() == n);\n    for (int v : o) { assert(1 <= v && v <= n && !used[v]); used[v] = 1; }\n    for (int i = 1; i < n; i++) { int g = abs(o[i] - o[i - 1]); assert(!gap[g]); gap[g] = 1; }\n}\nmt19937 r(1);\nint good = 0;\nfor (int t = 0; t < 3000; t++) {\n    int n = 1 + r() % 4;\n    vector<int> o(n);\n    for (int& v : o) v = 1 + r() % n;\n    bool ok = true;\n    for (int i = 0; i < n; i++) for (int j = 0; j < i; j++) {\n        if (o[i] == o[j]) ok = false;\n        if (j > 0 && abs(o[i] - o[i - 1]) == abs(o[j] - o[j - 1])) ok = false;\n    }\n    good += ok;\n    assert(isValid(n, o) == ok);\n}\nassert(good > 0 && good < 3000);",
+ "practice": [
+  {
+   "at": "Codeforces",
+   "id": "1343B",
+   "name": "Balanced Array"
+  },
+  {
+   "at": "CSES",
+   "id": "1070",
+   "name": "Permutations"
+  },
+  {
+   "at": "CSES",
+   "id": "1092",
+   "name": "Two Sets"
+  }
+ ],
+ "ask": {
+  "q": "Print the numbers 1 to 100,000 in any order in which no number is at its own position: 1 is not first, 2 is not second, and so on.",
+  "options": [
+   "Swap neighbours: 2, 1, 4, 3, 6, 5, and so on",
+   "Shuffle the numbers at random and print them",
+   "Try the orders one by one until one fits"
+  ],
+  "a": 0,
+  "why": "Each swap moves two numbers off their own positions, and 100,000 is even, so everyone has a partner. A random order fits only about 37 times in 100."
+ }
+}
