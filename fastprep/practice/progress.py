@@ -7,6 +7,9 @@ that file is opened read-only everywhere else in this app.
 
 from __future__ import annotations
 
+import functools
+import inspect
+import threading
 import hashlib, json
 import os
 import sqlite3
@@ -104,9 +107,27 @@ def _loads(raw, default):
     return v if isinstance(v, type(default)) else default
 
 
+def _one_at_a_time(cls):
+    """Every request thread shares the one connection, and a method is often a
+    read, a write and a commit: let each finish before the next begins, or two
+    saves at once fail or undo each other."""
+    def guard(fn):
+        @functools.wraps(fn)
+        def run(self, *args, **kwargs):
+            with self._lock:
+                return fn(self, *args, **kwargs)
+        return run
+    for name, fn in list(vars(cls).items()):
+        if inspect.isfunction(fn) and name != "__init__":
+            setattr(cls, name, guard(fn))
+    return cls
+
+
+@_one_at_a_time
 class Progress:
     def __init__(self, path: str = DEFAULT_PATH):
         self.path = path
+        self._lock = threading.RLock()                 # methods call each other
         self.conn = sqlite3.connect(path, check_same_thread=False)
         self.conn.row_factory = sqlite3.Row
         self.conn.execute("PRAGMA journal_mode=WAL")
@@ -289,6 +310,21 @@ class Progress:
             self.review_done(pid, True)
         self.conn.commit()
         return self.get(pid)
+
+    def attempts(self, pid: str) -> dict:
+        """Every earlier run, the accepted solves with their code, and the code
+        last run in each language."""
+        q = self.conn.execute
+        return {
+            "runs": [dict(r) for r in q(
+                "SELECT language, passed, total, ran_at AS at FROM run_log WHERE problem_id=? "
+                "ORDER BY ran_at DESC, rowid DESC LIMIT 200", (pid,))],
+            "solves": [dict(r) for r in q(
+                "SELECT id, language, via, solved_at AS at, code FROM solves WHERE problem_id=? "
+                "ORDER BY solved_at DESC, id DESC LIMIT 60", (pid,))],
+            "last": [dict(r) for r in q(
+                "SELECT language, passed, total, ran_at AS at, code FROM submissions WHERE problem_id=? "
+                "ORDER BY ran_at DESC", (pid,))]}
 
     def recent_solves(self, limit: int = 30) -> list:
         out = []

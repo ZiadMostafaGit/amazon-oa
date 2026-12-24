@@ -59,7 +59,38 @@ print("wrong", len(wrong), wrong[:3])
 """
 
 
+PROGRESS_RACE = r"""
+import sys, tempfile, threading, os
+sys.path.insert(0, %r)
+import progress
+p = progress.Progress(os.path.join(tempfile.mkdtemp(), "p.db"))
+wrong = []
+def run(n):
+    for i in range(120):
+        pid = "problem-%%d-%%d" %% (n, i)
+        try:
+            p.update(pid, status="solved", notes="n")
+            if p.get(pid)["status"] != "solved": wrong.append(pid + " lost")
+            p.save_submission(pid, "python", "pass", 1, 2)
+            p.all(); p.stats(); p.reviews()
+        except Exception as e:
+            wrong.append(repr(e))
+ts = [threading.Thread(target=run, args=(n,)) for n in range(8)]
+for t in ts: t.start()
+for t in ts: t.join()
+n = sum(1 for v in p.all().values() if v["status"] == "solved")
+print("wrong", len(wrong), "kept", n, wrong[:3])
+"""
+
+
 class TestConcurrentRequests(unittest.TestCase):
+    def test_saving_progress_from_many_requests_at_once(self):
+        """One connection serves every request thread; unguarded, it answered 500."""
+        out = subprocess.run([sys.executable, "-c", PROGRESS_RACE % HERE], capture_output=True,
+                             text=True, timeout=120)
+        self.assertEqual(out.returncode, 0, out.stderr[-2000:])
+        self.assertIn("wrong 0 kept 960", out.stdout)
+
     def test_searches_at_the_same_time_do_not_break_each_other(self):
         """The palette and the list searching together answered 500, or nothing."""
         out = subprocess.run([sys.executable, "-c", SEARCHES % HERE], capture_output=True,
