@@ -53,15 +53,18 @@ const Shell = {
       this.last = { view: now, topic: state.topic || '', node: state.pathNode || state.wallNode || '' };
       if (now === 'study' && Study.current && Study.current.slug === state.topic) this.last.title = Study.current.title;
     }
-    const from = this.from || { view: 'today' };
+    const from = this.from || this.home();
     $('#backBtn').hidden = now !== 'solve';
     $('#backTo').textContent = this.NAMES[from.view];
     $('#backBtn').title = 'Back to ' + (from.title || { today: 'the city', path: 'the building', machines: 'the machines' }[from.view] || this.NAMES[from.view]);
     this.placed();
   },
 
+  /* a problem opened by its address goes back to whichever home was used last */
+  home() { return { view: document.documentElement.classList.contains('look-machines') ? 'machines' : 'today' }; },
+
   back() {
-    const f = this.from || { view: 'today' };
+    const f = this.from || this.home();
     if (f.view === 'problems') Motion.back(() => Browse.show());
     else if (f.view === 'study') f.topic ? Study.open(f.topic) : Study.openIndex();
     else if (f.view === 'find') Finder.open();
