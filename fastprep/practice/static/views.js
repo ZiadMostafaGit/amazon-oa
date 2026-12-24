@@ -17,6 +17,7 @@ const View = {
     study:    { flag: 'studyOpen',  pane: '#study',     btn: '#studyBtn' },
     find:     { flag: 'finderOpen', pane: '#finder',    btn: '#findBtn' },
   },
+  shown: null,           // the page last painted, so arriving at a new one can be seen
   lastKey: null,         // what the address bar shows; a new key is a new history entry
 
   current() {
@@ -56,13 +57,30 @@ const View = {
     document.body.classList.toggle('solving', now === 'solve');
     /* one problem browser, two places: a full page, or a drawer over the editor */
     const drawer = $('#drawer');
+    const sliding = state.drawerOpen && drawer.hidden;
     drawer.classList.toggle('page', now === 'problems');
     drawer.hidden = now !== 'problems' && !state.drawerOpen;
     $('#scrim').hidden = !state.drawerOpen;
+    Motion.mark();
+    if (sliding) Motion.play(drawer, [{ transform: 'translateX(-100%)' }, { transform: 'none' }], { duration: 360 });
+    if (this.shown && this.shown !== now) {
+      const order = Object.keys(this.PAGES);
+      if (now === 'solve') Motion.enter($('#workspace'), 0, 10);
+      else {
+        const from = order.indexOf(this.shown);
+        Motion.enter($(this.PAGES[now].pane || '#drawer'), from < 0 ? 0 : order.indexOf(now) > from ? 22 : -22, from < 0 ? 10 : 0);
+      }
+    }
+    this.shown = now;
   },
 
   /* Back and Forward: read the address and go there */
-  async route() {
+  route() {
+    if (/[?&]id=/.test(location.search)) this.follow();
+    else Motion.back(() => this.follow());
+  },
+
+  follow() {
     const before = queryString();
     clearFilters();
     state.sort = 'priority'; state.dir = '';
@@ -87,9 +105,11 @@ const View = {
 function problemLink(id, cls, text) {
   const a = el('a', 'row-link' + (cls ? ' ' + cls : ''), text);
   a.href = '?id=' + encodeURIComponent(id);
+  a.dataset.problem = id;
   a.onclick = (e) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
     e.preventDefault();
+    Motion.last = a;
     openProblem(id);
   };
   return a;

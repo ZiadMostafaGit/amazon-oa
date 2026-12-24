@@ -82,6 +82,12 @@ class TestToday(unittest.TestCase):
         cls.tmp = tempfile.mkdtemp()
         cls.prog = progress.Progress(os.path.join(cls.tmp, "p.db"))
 
+    def test_today_draws_the_whole_plan_week_by_week(self):
+        t = today.today(self.bank, self.prog)
+        self.assertEqual(sum(w["total"] for w in t["weeks"]), t["planTotal"])
+        self.assertEqual(sum(w["solved"] for w in t["weeks"]), t["planDone"])
+        self.assertEqual([w["week"] for w in t["weeks"]], sorted(w["week"] for w in t["weeks"]))
+
     def test_today_has_a_plan_and_topics(self):
         t = today.today(self.bank, self.prog)
         self.assertTrue(t["plan"])

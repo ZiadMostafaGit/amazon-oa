@@ -71,6 +71,16 @@ def today(bank, progress) -> dict:
             break
     done_in_plan = sum(1 for p in khatt if p in solved)
 
+    # the whole plan, one entry per week that has problems
+    by_week = {}
+    for pid, v in order:
+        w = by_week.setdefault(v.get("week"), {"week": v.get("week"), "total": 0, "solved": 0,
+                                               "labels": collections.Counter()})
+        w["total"] += 1
+        w["solved"] += pid in solved
+        w["labels"][v.get("label") or ""] += 1
+    weeks = [dict(w, labels=[k for k, _ in w["labels"].most_common(2) if k]) for w in by_week.values()]
+
     # 2. what to read: the chapter behind the first planned problem
     R = _roadmap()
     nodes = {n["id"]: n for n in R.get("nodes", [])}
@@ -162,6 +172,7 @@ def today(bank, progress) -> dict:
         "recent": recent,
         "top": top,
         "plan": plan, "planWeek": week, "planDone": done_in_plan, "planTotal": len(khatt),
+        "weeks": weeks,
         "read": read, "reviews": due,
         "weak": weak[:5],
         "mistakes": [{"kind": k, "label": MISTAKE_NAMES.get(k, k), "count": c}

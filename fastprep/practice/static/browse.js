@@ -119,7 +119,7 @@ const Browse = {
     $('#q').focus({ preventScroll: true });
   },
 
-  toggle() { state.browseOpen ? View.leave() : this.show(); },
+  toggle() { state.browseOpen ? View.leave() : Motion.back(() => this.show()); },
 
   /* column heads sort; the same one again reverses it */
   paintHead() {

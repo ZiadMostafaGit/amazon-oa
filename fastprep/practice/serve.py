@@ -259,7 +259,7 @@ class Handler(BaseHTTPRequestHandler):
     # Everything this app answers at its own root. Anything else in the first
     # segment can only be a mount prefix a proxy added.
     ROUTES = {"api", "login", "index.html", "favicon.ico", "vendor", "logos",
-              "styles.css", "shell.css", "app.js", "views.js", "browse.js",
+              "styles.css", "shell.css", "motion.css", "motion.js", "app.js", "views.js", "browse.js",
               "today.js", "path.js", "study.js", "finder.js", "timer.js", "share.js",
               "editor.js", "editkit.js", "casesio.js", "pyenv.js", "ide.js",
               "cppcomplete.js", "javacomplete.js", "rustcomplete.js",

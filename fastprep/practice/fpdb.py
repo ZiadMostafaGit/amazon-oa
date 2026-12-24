@@ -165,17 +165,12 @@ class Bank:
         self._prio = None
 
     # ---------------------------------------------------------------- search
-    def _ensure_search_index(self):
+    def _build_search_index(self):
         """An FTS5 index over title + statement, built in memory at first use.
 
         It cannot live in the bank itself (read-only, and a sync would drop it),
         and rebuilding takes about a second for 3533 problems.
         """
-        with self._search_lock:
-            if self._search is None:
-                self._search = self._build_search_index()
-
-    def _build_search_index(self):
         idx = sqlite3.connect(":memory:", check_same_thread=False)
         idx.execute("CREATE VIRTUAL TABLE docs USING fts5(id UNINDEXED, title, body)")
         rows = []
@@ -194,21 +189,23 @@ class Bank:
 
     def _search_ids(self, query: str) -> list[str]:
         """Ranked ids for a free-text query; title matches weigh more."""
-        self._ensure_search_index()
-        search = self._search
         terms = [t for t in re.split(r"[^\w]+", query or "") if t]
         if not terms:
             return []
         match = " AND ".join('"%s"*' % t.replace('"', '') for t in terms)
-        try:
-            cur = search.execute(
-                "SELECT id FROM docs WHERE docs MATCH ? ORDER BY bm25(docs, 10.0, 1.0)", (match,))
-            return [r[0] for r in cur]
-        except sqlite3.OperationalError:
-            like = "%" + query.strip() + "%"
-            cur = search.execute(
-                "SELECT id FROM docs WHERE title LIKE ? OR body LIKE ?", (like, like))
-            return [r[0] for r in cur]
+        # The index lives in one in-memory connection, so searches take turns:
+        # two at once fail with "bad parameter or other API misuse". Safe to hold
+        # the lock here, unlike sharing `conn`: this SQL never calls into Python.
+        with self._search_lock:
+            if self._search is None:
+                self._search = self._build_search_index()
+            try:
+                return [r[0] for r in self._search.execute(
+                    "SELECT id FROM docs WHERE docs MATCH ? ORDER BY bm25(docs, 10.0, 1.0)", (match,))]
+            except sqlite3.OperationalError:
+                like = "%" + query.strip() + "%"
+                return [r[0] for r in self._search.execute(
+                    "SELECT id FROM docs WHERE title LIKE ? OR body LIKE ?", (like, like))]
 
     # ----------------------------------------------------------------- query
     def _where(self, f: dict) -> tuple[str, list]:

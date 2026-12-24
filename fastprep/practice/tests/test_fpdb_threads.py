@@ -38,7 +38,35 @@ print(done)
 """
 
 
+SEARCHES = r"""
+import sys, threading
+sys.path.insert(0, %r)
+import fpdb
+bank = fpdb.Bank()
+want = {q: bank._search_ids(q) for q in ("island", "heap", "word search", "array")}
+wrong = []
+def run(q):
+    for _ in range(150):
+        try:
+            if bank._search_ids(q) != want[q]:
+                wrong.append(q + ": different results")
+        except Exception as e:
+            wrong.append(q + ": " + repr(e))
+ts = [threading.Thread(target=run, args=(q,)) for q in want for _ in range(2)]
+for t in ts: t.start()
+for t in ts: t.join()
+print("wrong", len(wrong), wrong[:3])
+"""
+
+
 class TestConcurrentRequests(unittest.TestCase):
+    def test_searches_at_the_same_time_do_not_break_each_other(self):
+        """The palette and the list searching together answered 500, or nothing."""
+        out = subprocess.run([sys.executable, "-c", SEARCHES % HERE], capture_output=True,
+                             text=True, timeout=120)
+        self.assertEqual(out.returncode, 0, out.stderr[-2000:])
+        self.assertIn("wrong 0 ", out.stdout)
+
     def test_priority_list_alongside_other_queries_does_not_deadlock(self):
         try:
             out = subprocess.run([sys.executable, "-c", LOAD % HERE], capture_output=True,

@@ -456,7 +456,8 @@ progress.py    your status/notes/bookmarks/submissions (separate db)
 images.py      lazy, rate-limited screenshot cache
 topics.py      the study space: the canon, its articles, and each topic's queue
 mdlite.py      the small strict Markdown dialect the chapters are written in
-static/        the page: index.html; views.js (which page shows, links, Back),
+static/        the page: index.html; motion.js + motion.css (every animation, all
+               off under "reduce motion"); views.js (which page shows, links, Back),
                browse.js (Problems page and drawer), today.js, path.js, study.js,
                finder.js, timer.js, app.js; styles.css (tokens, workspace, study),
                shell.css (top bar, Problems, Today, phones); logos/

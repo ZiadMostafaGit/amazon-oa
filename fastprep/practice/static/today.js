@@ -17,7 +17,7 @@ const Today = {
     View.open('today');
     pushUrl();
     const host = $('#todayPane');
-    if (!this.data) host.innerHTML = '<div class="hint pad">Loading…</div>';
+    if (!this.data) host.innerHTML = '<div class="hint pad late">Loading…</div>';
     try {
       this.data = await api('api/today');
     } catch (e) {
@@ -25,12 +25,15 @@ const Today = {
       host.append(el('div', 'callout warn', 'Could not load today: ' + e.message));
       return;
     }
-    this.paint();
+    /* coming back to an unchanged page leaves it alone, scroll and all */
+    const same = JSON.stringify([this.data, Mock.active(), Drill.scoreText()]);
+    if (same !== this.painted || !host.querySelector('.today')) this.paint();
+    this.painted = same;
   },
 
   close() { View.leave(); },
 
-  toggle() { state.todayOpen ? this.close() : this.show(); },
+  toggle() { state.todayOpen ? this.close() : Motion.back(() => this.show()); },
 
   /* the title is the link and covers the row, so buttons beside it still work */
   row(p, extra) {
@@ -43,44 +46,106 @@ const Today = {
     return r;
   },
 
+  /* the one thing to do now, as big as it deserves */
+  hero(d) {
+    const box = el('header', 'hero'), p = d.plan[0];
+    const say = el('div', 'hero-say');
+    if (p) {
+      const days = { Sun: 'Sunday', Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday' };
+      say.append(el('p', 'hero-when', 'Week ' + p.week + (days[p.day] ? ', ' + days[p.day] : '')));
+      const h = el('h1'); h.append(problemLink(p.id, 'hero-title', cleanTitle(p.title)));
+      say.append(h);
+      const meta = el('p', 'hero-meta');
+      if (p.company) meta.append(companyLabel(p.company));
+      if (p.difficulty) meta.append(el('span', 'diff ' + p.difficulty, pretty(p.difficulty)));
+      if (p.label) meta.append(el('span', null, p.label));
+      say.append(meta);
+    } else {
+      say.append(el('h1', 'hero-title', 'The whole plan is solved'));
+    }
+    const acts = el('div', 'hero-acts');
+    if (p) acts.append(problemLink(p.id, 'btn primary big', p.tried ? 'Continue' : 'Solve it'));
+    if (d.read) {
+      const b = el('button', 'btn big', (d.read.status === 'reading' ? 'Keep reading ' : 'Read ') + d.read.title + (d.read.status === 'reading' ? '' : ' first'));
+      b.onclick = () => Study.open(d.read.slug);
+      acts.append(b);
+    }
+    say.append(acts);
+    box.append(say);
+
+    const facts = el('dl', 'today-facts');
+    [[d.streak ? d.streak + (d.streak === 1 ? ' day' : ' days') : 'None yet', 'Streak'],
+     [d.solved.toLocaleString(), 'Solved'],
+     [((d.reviews && d.reviews.due) || []).length, 'Due again']].forEach(([v, k]) => {
+      const f = el('div'); f.append(el('dt', null, k), el('dd', null, String(v))); facts.append(f);
+    });
+    box.append(facts);
+    return box;
+  },
+
+  /* the plan as a year: a column per week, a cell per problem, filled when it
+     is solved. Cells filled since you last looked drop in. */
+  year(d) {
+    const fig = el('figure', 'year');
+    const now = d.planWeek, byWeek = Object.fromEntries(d.weeks.map(w => [w.week, w]));
+    const last = Math.max(52, ...d.weeks.map(w => w.week));
+    let seen = null;
+    try { seen = JSON.parse(localStorage.getItem('fp:year') || 'null'); } catch (e) { /* private mode */ }
+    const draw = Motion.once('year');
+    const plot = el('div', 'year-plot' + (draw ? ' draw' : ''));
+    const total = d.planDone + ' of ' + d.planTotal + ' solved';
+    plot.setAttribute('role', 'img');
+    plot.setAttribute('aria-label', 'Your year plan: ' + total + (now ? ', now in week ' + now : ''));
+    const note = el('figcaption');
+    const say = (w) => {
+      note.textContent = '';
+      if (!w) { note.append(el('b', null, 'Your year'), el('span', null, total)); return; }
+      note.append(el('b', null, 'Week ' + w.week), el('span', null, w.total ? w.labels.join(', ') : 'Catch up'));
+      if (w.total) note.append(el('span', null, w.solved + ' of ' + w.total + ' solved'));
+    };
+    for (let i = 1; i <= last; i++) {
+      const w = byWeek[i] || { week: i, total: 0, solved: 0, labels: [] };
+      const col = el('div', 'wk-col' + (i === now ? ' now' : '') + (i < now ? ' past' : ''));
+      col.style.setProperty('--i', i);
+      const was = seen ? seen[i] || 0 : w.solved;
+      for (let c = 0; c < w.total; c++) {
+        const cell = el('i', c < w.solved ? 'on' + (c >= was ? ' won' : '') : '');
+        if (c >= was) cell.style.setProperty('--c', c - was);
+        col.append(cell);
+      }
+      if (!w.total) col.append(el('i', 'rest'));
+      col.onpointerenter = () => say(w);
+      plot.append(col);
+    }
+    plot.onpointerleave = () => say(null);
+    plot.onclick = () => Path.show();
+    try { localStorage.setItem('fp:year', JSON.stringify(Object.fromEntries(d.weeks.map(w => [w.week, w.solved])))); } catch (e) { /* private mode */ }
+    say(null);
+    Motion.rest(plot, 2000);
+    fig.append(plot, note);
+    return fig;
+  },
+
   paint() {
     const d = this.data, host = $('#todayPane');
     host.innerHTML = '';
     const page = el('div', 'today');
 
-    const head = el('header', 'today-head');
-    head.append(el('h1', null, 'Today'));
-    const facts = el('dl', 'today-facts');
-    [[d.streak ? d.streak + (d.streak === 1 ? ' day' : ' days') : 'Solve one to start', 'Streak'],
-     [d.solved.toLocaleString(), 'Solved'],
-     [d.planDone + ' of ' + d.planTotal, 'KHATT plan']].forEach(([v, k]) => {
-      const f = el('div'); f.append(el('dt', null, k), el('dd', null, v)); facts.append(f);
-    });
-    head.append(facts);
-    page.append(head);
+    page.append(this.hero(d));
+    if ((d.weeks || []).length) page.append(this.year(d));
     const cols = el('div', 'today-cols'), main = el('div', 'today-main'), side = el('aside', 'today-side');
     cols.append(main, side);
     page.append(cols);
 
-    /* 1. do this */
+    /* 1. what follows the problem at the top */
     const plan = el('section', 'tsec');
-    plan.append(el('h2', null, d.planWeek ? 'Your plan, week ' + d.planWeek : 'Your plan'));
-    if (d.read) {
-      const card = el('button', 'tread');
-      card.append(el('span', 'tread-k', d.read.status === 'reading' ? 'Keep reading' : 'Read first'),
-                  el('span', 'tread-t', d.read.title),
-                  el('span', 'tread-m', d.read.node + ' chapter, then its problems'));
-      card.onclick = () => Study.open(d.read.slug);
-      plan.append(card);
-    }
-    if (d.plan.length) {
+    if (d.plan.length > 1) {
+      plan.append(el('h2', null, 'Then'));
       const list = el('div', 'tlist');
-      d.plan.forEach(p => list.append(this.row(p, 'W' + p.week + ' ' + (p.day || '') + (p.tried ? ' · tried' : ''))));
+      d.plan.slice(1).forEach(p => list.append(this.row(p, 'W' + p.week + ' ' + (p.day || '') + (p.tried ? ' · tried' : ''))));
       plan.append(list);
-    } else {
-      plan.append(el('p', 'hint', 'Every problem in the plan is solved.'));
+      main.append(plan);
     }
-    main.append(plan);
 
     /* 1b. the questions companies actually ask, most likely first */
     if (d.top && d.top.length) {
@@ -416,41 +481,62 @@ const Palette = {
     box.append(input, list);
     openModal(box);
     input.focus();
+    const mark = el('i', 'pal-mark');
+    const point = () => {
+      const r = list.children[this.sel];
+      mark.hidden = !r || r === mark;
+      if (mark.hidden) return;
+      list.querySelectorAll('.pal-row').forEach((n, i) => n.classList.toggle('on', i === this.sel));
+      mark.style.height = r.offsetHeight + 'px';
+      mark.style.transform = 'translateY(' + r.offsetTop + 'px)';
+      r.scrollIntoView({ block: 'nearest' });
+    };
     const paint = () => {
       list.innerHTML = '';
       this.items.forEach((it, i) => {
-        const r = el('button', 'pal-row' + (i === this.sel ? ' on' : ''));
-        r.append(el('span', 'pal-kind', it.kind), el('span', 'pal-t', it.title));
+        const r = el('button', 'pal-row');
+        r.append(it.company ? companyMark(it.company) : el('span', 'pal-glyph ' + it.kind),
+                 el('span', 'pal-t', it.title));
         if (it.key) r.append(el('kbd', null, it.key));
+        else if (it.kind !== 'command') r.append(el('span', 'pal-kind', it.kind));
         r.onclick = () => this.pick(i);
+        r.onpointermove = () => { if (this.sel !== i) { this.sel = i; point(); } };
         list.append(r);
       });
+      if (!this.items.length) list.append(el('p', 'hint pad', this.asking ? 'Searching…' : 'Nothing by that name.'));
+      list.append(mark);                          // last, so rows keep their index
+      point();
     };
     const update = () => {
       const q = input.value.trim().toLowerCase();
       const cmds = this.commands().filter(c => !q || c.title.toLowerCase().includes(q));
       const tops = ((state.topics && state.topics.topics) || []).filter(t => q && t.title.toLowerCase().includes(q))
         .slice(0, 5).map(t => ({ kind: 'topic', title: t.title, run: () => Study.open(t.slug) }));
-      this.items = cmds.concat(tops); this.sel = 0; paint();
+      this.items = cmds.concat(tops); this.sel = 0;
+      this.asking = q.length >= 2;
+      paint();
       clearTimeout(this.t);
       if (q.length >= 2) this.t = setTimeout(async () => {
         try {
           const r = await api('api/problems?q=' + encodeURIComponent(q) + '&limit=8');
-          const probs = (r.items || []).map(p => ({ kind: p.company || 'problem', title: cleanTitle(p.title),
+          const probs = (r.items || []).map(p => ({ kind: p.company || 'problem', company: p.company, title: cleanTitle(p.title),
             run: () => openProblem(p.id) }));
           if (input.value.trim().toLowerCase() !== q) return;
+          this.asking = false;
           this.items = cmds.concat(tops, probs); paint();
-        } catch (e) { /* keep the commands */ }
+        } catch (e) { this.asking = false; if (box.isConnected) paint(); }
       }, 150);
     };
     input.oninput = update;
     input.onkeydown = (e) => {
-      if (e.key === 'ArrowDown') { e.preventDefault(); this.sel = Math.min(this.items.length - 1, this.sel + 1); paint(); }
-      else if (e.key === 'ArrowUp') { e.preventDefault(); this.sel = Math.max(0, this.sel - 1); paint(); }
+      if (e.key === 'ArrowDown') { e.preventDefault(); this.sel = Math.max(0, Math.min(this.items.length - 1, this.sel + 1)); point(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); this.sel = Math.max(0, this.sel - 1); point(); }
       else if (e.key === 'Enter') { e.preventDefault(); this.pick(this.sel); }
       else if (e.key === 'Escape') closeModal();
     };
     update();
+    /* chapters are only loaded by the study page: fetch them for this too */
+    if (!state.topics) api('api/topics').then(t => { state.topics = state.topics || t; if (box.isConnected && input.value) update(); }).catch(() => {});
   },
   pick(i) { const it = this.items[i]; if (!it) return; closeModal(); it.run(); },
 };

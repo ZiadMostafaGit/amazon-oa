@@ -789,9 +789,11 @@ async function reload() {
   state.offset = 0;
   renderChips(); pushUrl();
   const data = await api('api/problems?' + queryString({ limit: state.limit, offset: 0 }));
+  const was = Motion.rects($('#list'));
   state.total = data.total; state.items = data.items;
   renderList(false);
   const rl = $('#results'); if (rl) rl.scrollTop = 0;
+  Motion.settle($('#list'), was);
   renderPosition();
 }
 
@@ -882,7 +884,7 @@ function pathBar(p) {
   where.onclick = () => Path.show();
   bar.append(where);
   const nav = el('span', 'pb-nav');
-  if (p.prev) { const b = el('button', 'pb-btn', '‹ Prev'); b.title = p.prev.title; b.onclick = () => openProblem(p.prev.id); nav.append(b); }
+  if (p.prev) { const b = el('button', 'pb-btn', '‹ Prev'); b.title = p.prev.title; b.onclick = () => { Motion.dir = -1; openProblem(p.prev.id); }; nav.append(b); }
   if (p.next) { const b = el('button', 'pb-btn next', 'Next ›'); b.title = p.next.title; b.onclick = () => openProblem(p.next.id); nav.append(b); }
   bar.append(nav);
   return bar;
@@ -1443,7 +1445,7 @@ function renderWorkbench() {
 
   /* --- row 3: actions, pinned above the output --- */
   const run = el('div', 'wb-run');
-  const runBtn = el('button', 'btn primary', '▶  Run tests');
+  const runBtn = el('button', 'btn run play', 'Run tests');
   runBtn.title = 'Ctrl-Enter';
   runBtn.disabled = !spec.runnable;
   runBtn.onclick = () => runCode('all');
@@ -1456,7 +1458,7 @@ function renderWorkbench() {
   /* The one that just runs it. Without this, seeing a print means inventing an
      expression for Scratch, which is a strange thing to have to do to read a
      loop you are debugging. */
-  const scriptBtn = el('button', 'btn', '▶  Run code');
+  const scriptBtn = el('button', 'btn play', 'Run code');
   const COMPILED = ['cpp', 'java', 'rust', 'go'];
   const canScript = spec.runnable && (spec.mode === 'python' || COMPILED.includes(spec.mode));
   scriptBtn.disabled = !canScript;
@@ -1748,7 +1750,7 @@ const Look = {
     this.focus = document.documentElement.classList.contains('focus');
     $('#focusBtn').setAttribute('aria-pressed', this.focus ? 'true' : 'false');
     $('#focusBtn').onclick = () => this.setFocus(!this.focus);
-    $('#themeBtn').onclick = () => this.cycleTheme();
+    $('#themeBtn').onclick = (e) => Motion.theme(() => this.cycleTheme(), e.currentTarget);
     this.paintTheme();
   },
   setFocus(on) {
@@ -1781,16 +1783,21 @@ async function openProblem(id) {
   try { d = await api('api/problems/' + encodeURIComponent(id)); }
   catch (e) { alert('Could not open that problem: ' + e.message); return; }
   if (ticket !== openTicket) return; // another problem was asked for meanwhile
-  state.buffers = {};                // ...and never carry the buffers either
-  state.current = d;
-  state.caseForm = null; state.bulkText = null;   // forms belong to one problem
-  state.lang = pickLang(d.languages);
-  document.querySelectorAll('.result').forEach(c =>
-    c.classList.toggle('active', c.dataset.id === id));
-  View.open('solve');                // visible first: the editor measures itself
-  paintProblem();
-  pushUrl();
-  Timer.onProblemOpened();
+  const stepping = View.current() === 'solve' && !!state.current;
+  await Motion.morph(stepping ? {} : Motion.listed(id), () => {
+    state.buffers = {};              // ...and never carry the buffers either
+    state.current = d;
+    state.caseForm = null; state.bulkText = null;   // forms belong to one problem
+    state.lang = pickLang(d.languages);
+    document.querySelectorAll('.result').forEach(c =>
+      c.classList.toggle('active', c.dataset.id === id));
+    View.open('solve');              // visible first: the editor measures itself
+    paintProblem();
+    pushUrl();
+    Timer.onProblemOpened();
+  }, () => Motion.opened());
+  if (stepping) Motion.enter($('#problem'), 26 * Motion.dir, 0);
+  Motion.dir = 1;
 }
 
 function paintProblem() {
@@ -1824,6 +1831,7 @@ async function step(delta) {
     return step(delta);
   }
   if (next >= ids.length) return;
+  Motion.dir = delta;
   await openProblem(ids[next]);
 }
 
@@ -1988,8 +1996,10 @@ async function runCode(include) {
   const spec = d.languages.find(l => l.id === state.lang);
   if (!spec || !spec.runnable) return;
   const results = outputPanel('');
+  results.querySelector('.outhead').prepend(Rail.waiting(include));
   const verdict = $('#verdict');
   verdict.textContent = 'running…';
+  verdict.classList.remove('still');
   let out;
   try {
     out = await api('/api/run', {
@@ -1998,16 +2008,39 @@ async function runCode(include) {
                              code: state.editor.getValue() }),
     });
   } catch (e) {
+    const rail = results.querySelector('.rail'); if (rail) rail.remove();
     verdict.innerHTML = '<span class="no">could not run</span>';
     results.append(Object.assign(el('div', 'case fail'), { textContent: e.message }));
     return;
   }
-  renderResults(out);
+  if (state.current !== d) return;          // another problem was opened meanwhile
+  renderResults(out, include);
   const fresh = await api('/api/problems/' + encodeURIComponent(d.id));
-  state.current.progress = fresh.progress;
+  if (state.current !== d) return;
+  d.progress = fresh.progress;
+  paintStatus();
 }
 
-function renderResults(out) {
+/* a run can change where you stand: show it on the page and in the list,
+   without redrawing either */
+function paintStatus() {
+  const d = state.current, status = (d.progress || {}).status;
+  ['attempted', 'solved', 'review'].forEach(s => {
+    const b = $('#problem .statusbtn.' + s);
+    if (!b) return;
+    if (status === s && b.getAttribute('aria-pressed') !== 'true') {
+      Motion.play(b, [{ transform: 'translateY(6px)', opacity: 0 }, { transform: 'none', opacity: 1 }]);
+    }
+    b.setAttribute('aria-pressed', status === s ? 'true' : 'false');
+  });
+  const item = state.items.find(p => p.id === d.id);
+  if (!item) return;
+  item.progress = d.progress;
+  const row = document.querySelector('#list .result[data-id="' + CSS.escape(d.id) + '"]');
+  if (row) row.replaceWith(resultRow(item));
+}
+
+function renderResults(out, include) {
   const results = outputPanel('');
   const verdict = $('#verdict');
 
@@ -2031,8 +2064,7 @@ function renderResults(out) {
     const label = out.accepted ? 'Accepted' : wrong ? 'Wrong answer' : slow ? 'Too slow' : 'Not accepted';
     verdict.innerHTML = '<span class="' + (label === 'Accepted' ? 'ok' : 'no') + '"><b>' + label + '</b> · ' +
       out.passed + ' / ' + out.total + ' tests</span>' +
-      (out.accepted && out.review ? ' <span class="muted">· saved to Solved; re-solve on ' +
-        esc(String(out.review.due || '').slice(0, 10)) + '</span>' : '');
+      '';
     if (out.accepted && state.current) {
       state.current.progress = Object.assign({}, state.current.progress, { status: 'solved', review: out.review });
       if (Today.data) Today.data = null;          // refresh the history next time
@@ -2044,6 +2076,8 @@ function renderResults(out) {
       ' · sandbox: ' + esc(out.sandbox);
   }
 
+  if (out.submitted && out.accepted) results.append(acceptedCard(out));
+  const boxes = [];
   (out.results || []).forEach((r, i) => {
     const informational = r.ok === null || r.ok === undefined;
     const box = el('div', 'case ' + (informational ? 'info' : (r.ok ? 'pass' : 'fail')));
@@ -2087,7 +2121,14 @@ function renderResults(out) {
     }
     if (r.explanation) { const e = el('div', 'why'); e.innerHTML = r.explanation; box.append(e); }
     results.append(box);
+    boxes.push(box);
   });
+  const rail = Rail.done(out.results || [], boxes, include);
+  results.querySelector('.outhead').prepend(rail);
+  [rail, verdict, results.querySelector('.accepted')].forEach(n => n && Motion.rest(n, 2500));
+  /* the first failure is what you want to read: bring it up if it is further down */
+  const bad = (out.results || []).findIndex(r => r.ok === false);
+  if (bad > 0) setTimeout(() => { if (boxes[bad].isConnected) Rail.goTo(boxes[bad]); }, Motion.on ? 560 : 0);
 }
 
 async function setProgress(fields, quiet) {
@@ -2326,6 +2367,7 @@ async function boot() {
   Timer.wire();
   Look.wire();
   Browse.wire();
+  Motion.wire();
   if (state.wantTopic) Study.open(state.wantTopic);
   else if (state.wantTopicList) Study.openIndex();
   else if (state.wantFind || state.wantView === 'find') Finder.open();

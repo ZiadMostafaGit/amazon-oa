@@ -16,16 +16,18 @@ const Path = {
     View.open('path');
     pushUrl();
     await this.load();
-    this.paint();
+    const same = JSON.stringify(this.map || this.data);
+    if (same !== this.painted || !$('#pathPane .path-page')) this.paint();
+    this.painted = same;
   },
 
   close() { View.leave(); },
 
-  toggle() { state.pathOpen ? this.close() : this.show(); },
+  toggle() { state.pathOpen ? this.close() : Motion.back(() => this.show()); },
 
   async load() {
     const host = $('#pathPane');
-    if (!this.data && !this.map) host.innerHTML = '<div class="hint pad">Loading your path…</div>';
+    if (!this.data && !this.map) host.innerHTML = '<div class="hint pad late">Loading your path…</div>';
     try {
       const m = await api('api/roadmap');
       this.map = (m.nodes || []).some(n => (n.ladder || []).length) ? m : null;
@@ -206,8 +208,40 @@ const Path = {
     svg.setAttribute('class', 'tree-edges');
     svg.setAttribute('aria-hidden', 'true');
     tree.append(svg);
-    rows.forEach(r => {
+
+    /* everything a topic rests on, and everything that rests on it */
+    const family = (id) => {
+      const set = new Set([id]);
+      const up = (n) => n.parents.forEach(p => { if (!set.has(p)) { set.add(p); up(byId[p]); } });
+      up(byId[id]);
+      const below = [id];
+      while (below.length) {
+        const at = below.pop();
+        m.nodes.forEach(n => { if (n.parents.includes(at) && !set.has(n.id)) { set.add(n.id); below.push(n.id); } });
+      }
+      return set;
+    };
+    const trace = (id) => {
+      const kin = id && family(id);
+      tree.classList.toggle('tracing', !!id);
+      tree.querySelectorAll('.tnode').forEach(b => b.classList.toggle('kin', !!kin && kin.has(b.dataset.node)));
+      svg.querySelectorAll('.edge').forEach(e => e.classList.toggle('kin', !!kin && kin.has(e.dataset.from) && kin.has(e.dataset.to)));
+    };
+    const select = (id) => {
+      this.selected = id;
+      tree.querySelectorAll('.tnode').forEach(b => b.classList.toggle('sel', b.dataset.node === id));
+      svg.querySelectorAll('.edge').forEach(e => e.classList.toggle('hot', e.dataset.from === id || e.dataset.to === id));
+      const panel = this.nodePanel(byId[id], byId);
+      $('#nodePanel').replaceWith(panel);
+      Motion.enter(panel, 0, 18);
+      panel.scrollIntoView({ block: 'start', behavior: Motion.on ? 'smooth' : 'auto' });
+    };
+    const unroll = Motion.once('map');           // the map draws itself the first time you see it
+    if (unroll) tree.classList.add('draw');
+
+    rows.forEach((r, depthOf) => {
       const row = el('div', 'tree-row');
+      row.style.setProperty('--row', depthOf);
       r.forEach(n => {
         const b = el('button', 'tnode phase-' + n.phase + (n.done ? ' done' : '') + (n.id === current ? ' current' : '') +
                      (!n.unlocked && !n.done ? ' locked' : '') + (n.id === this.selected ? ' sel' : ''));
@@ -217,7 +251,9 @@ const Path = {
         pf.style.width = (n.ladder.length ? Math.round(100 * n.solved / n.ladder.length) : 0) + '%';
         pb.append(pf); b.append(pb);
         b.title = n.title + ' — ' + n.solved + '/' + n.ladder.length + ' solved' + (n.unlocked ? '' : ' (needs: ' + n.parents.map(p => byId[p].title).join(', ') + ')');
-        b.onclick = () => { this.selected = n.id; this.paintTree(); const pn = $('#nodePanel'); if (pn) pn.scrollIntoView({ block: 'start', behavior: 'smooth' }); };
+        b.onclick = () => select(n.id);
+        b.onpointerenter = () => trace(n.id); b.onfocus = () => trace(n.id);
+        b.onpointerleave = b.onblur = () => trace(null);
         row.append(b);
       });
       tree.append(row);
@@ -246,10 +282,18 @@ const Path = {
         const my = (a.bottom + c.top) / 2;
         path.setAttribute('d', 'M' + a.x + ',' + a.bottom + ' C' + a.x + ',' + my + ' ' + c.x + ',' + my + ' ' + c.x + ',' + c.top);
         path.setAttribute('class', 'edge' + (n.id === this.selected || p === this.selected ? ' hot' : ''));
+        path.setAttribute('pathLength', '1');
+        path.dataset.from = p; path.dataset.to = n.id;
+        path.style.setProperty('--row', level[n.id]);
         svg.append(path);
       }));
     };
-    requestAnimationFrame(draw);
+    requestAnimationFrame(() => {
+      draw();
+      const cur = tree.querySelector('.tnode.sel');              // on a phone, start the map at your topic
+      if (cur && wrap.scrollWidth > wrap.clientWidth) wrap.scrollLeft = cur.offsetLeft + cur.offsetWidth / 2 - wrap.clientWidth / 2;
+    });
+    if (unroll) Motion.rest(tree, 2600);
     if (this._onResize) window.removeEventListener('resize', this._onResize);
     this._onResize = () => requestAnimationFrame(draw);
     window.addEventListener('resize', this._onResize);
@@ -336,7 +380,7 @@ const Path = {
     b.append(mid);
     const meta = el('span', 'pm');
     if (p.level === 'stretch') meta.append(el('span', 'kind stretch', 'stretch'));
-    meta.append(el('span', 'diff ' + p.difficulty, p.difficulty));
+    meta.append(el('span', 'diff ' + p.difficulty, pretty(p.difficulty)));
     if (p.company) meta.append(companyLabel(p.company));
     b.append(meta);
     li.append(b);
@@ -401,7 +445,7 @@ const Path = {
     b.append(el('span', 'dot', ''), el('span', 'pt', cleanTitle(p.title)));
     const meta = el('span', 'pm');
     if (kind) meta.append(el('span', 'kind ' + kind.toLowerCase(), kind));
-    meta.append(el('span', 'diff ' + p.difficulty, p.difficulty));
+    meta.append(el('span', 'diff ' + p.difficulty, pretty(p.difficulty)));
     if (p.company) meta.append(companyLabel(p.company));
     b.append(meta);
     b.title = p.status ? 'Status: ' + p.status : 'Not started';

@@ -48,7 +48,7 @@ class TestNoDanglingSelectors(unittest.TestCase):
     the new page does not have. Nothing complained until it ran.
     """
 
-    SCRIPTS = ("app.js", "study.js", "timer.js", "views.js", "browse.js", "today.js",
+    SCRIPTS = ("app.js", "study.js", "timer.js", "motion.js", "views.js", "browse.js", "today.js",
                "path.js", "finder.js")
 
     def known_ids(self):

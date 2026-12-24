@@ -1,0 +1,178 @@
+/* motion.css — the finish: the big type on Today, the year, the test rail, and
+ * every animation. Loaded last. motion.js decides when; this says how.
+ *
+ * Colour has one job each: green means passed (or, on a label, easy), blue is
+ * where you are and what to press, near-black is the button you use most. */
+
+:root{
+  --out:cubic-bezier(.16,1,.3,1);
+  /* a small, quick overshoot: for things that land */
+  --spring:linear(0,.009,.035 2.1%,.141,.281 6.7%,.723 12.9%,.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,.991,.977 51%,.974 53.8%,.975 57.1%,.997 69.8%,1.003 76.9%,1.004 83.8%,1);
+  --lift:0 1px 2px rgba(15,23,42,.05),0 12px 32px -12px rgba(15,23,42,.18);
+}
+:root:not(.is-light){--lift:0 1px 0 rgba(255,255,255,.04) inset,0 16px 40px -12px rgba(0,0,0,.7)}
+
+/* -------------------------------------------------------------- buttons */
+.btn,.iconbtn,.co-pill,.chip,.tmode,.langtab,.tool,.statusbtn,.drill-opt{
+  transition:background-color .16s,border-color .16s,color .16s,box-shadow .2s,transform .28s var(--out)}
+.btn:active:not(:disabled),.iconbtn:active,.co-pill:active,.tmode:active,.drill-opt:active:not(:disabled){transform:scale(.97);transition-duration:.16s,.16s,.16s,.2s,.05s}
+.btn.primary,:root.is-light .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.btn.primary:hover:not(:disabled),:root.is-light .btn.primary:hover:not(:disabled){background:color-mix(in srgb,var(--accent) 88%,#000);border-color:transparent}
+:root:not(.is-light) .btn.primary,:root:not(.is-light) a.btn.primary:hover{color:#10142a}
+.btn.big{height:46px;padding:0 22px;font-size:15px;border-radius:10px}
+.btn.run{background:var(--ink-strong);border-color:var(--ink-strong);color:var(--bg);font-weight:600}
+.btn.run:hover:not(:disabled){background:var(--ink);border-color:var(--ink)}
+.btn.submit:hover:not(:disabled){background:color-mix(in srgb,var(--accent) 88%,#000);border-color:transparent;filter:none}
+.btn.play::before{content:"";width:8px;height:10px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+
+/* -------------------------------------------------------- the nav's mark */
+.navbtn{transition:color .18s}
+@media (min-width:721px){ #nav{position:relative} }
+#navMark{position:absolute;left:0;bottom:-1px;height:2px;width:calc(var(--w,0px) - 22px);background:var(--accent);border-radius:2px 2px 0 0;
+  transform:translateX(calc(var(--x,0px) + 11px));opacity:0;pointer-events:none;
+  transition:transform .42s var(--out),width .42s var(--out),opacity .2s}
+#navMark.on{opacity:1}
+
+/* --------------------------------------------------- today: the next problem */
+.today{padding-top:clamp(30px,6vh,68px)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px 56px;align-items:end;margin-bottom:clamp(34px,5vh,56px)}
+.hero p{margin:0}
+.hero-when{font-size:15px;font-weight:500;color:var(--accent)}
+.hero h1{margin:6px 0 14px;font-size:clamp(36px,5.2vw,68px);line-height:1.02;letter-spacing:-.04em;font-weight:660;text-wrap:balance;color:var(--ink-strong)}
+.hero a.hero-title,.hero a.hero-title:hover{display:inline-block;color:inherit;text-decoration:none}
+.hero-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;font-size:15px;color:var(--ink-dim)}
+.hero-meta .co{color:var(--ink);font-weight:500}
+.hero-meta .co-mark{width:24px;height:24px;border-radius:6px}
+.hero-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.today-facts{gap:10px 34px;padding-bottom:4px}
+.today-facts dd{font-size:22px;font-weight:620;letter-spacing:-.025em;line-height:1.25}
+
+/* the year */
+.year{margin:0 0 clamp(38px,6vh,60px)}
+.year-plot{display:flex;align-items:flex-end;gap:clamp(1px,.32vw,4px);height:98px;padding-bottom:9px;cursor:pointer;touch-action:pan-y}
+.wk-col{position:relative;flex:1 1 0;min-width:0;height:100%;display:flex;flex-direction:column-reverse;gap:2px}
+.wk-col i{display:block;flex:none;height:6px;border-radius:1.5px;background:var(--line);transition:background-color .15s}
+.wk-col i.rest{height:2px;background:var(--line-soft)}
+.wk-col i.on{background:var(--good)}
+.wk-col.now i:not(.on){background:color-mix(in srgb,var(--accent) 38%,var(--bg))}
+.wk-col.now::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:3px;border-radius:2px;background:var(--accent)}
+.year-plot:hover .wk-col:hover i:not(.on){background:var(--ink-dim)}
+.year figcaption{display:flex;flex-wrap:wrap;gap:2px 16px;margin-top:8px;font-size:13.5px;color:var(--ink-dim);font-variant-numeric:tabular-nums}
+.year figcaption b{color:var(--ink-strong);font-weight:600}
+.year-plot.draw .wk-col i{transform-origin:50% 100%;animation:rise .5s var(--out) both;animation-delay:calc(var(--i)*13ms)}
+.wk-col i.won,.year-plot.draw .wk-col i.won{animation:won .7s var(--spring) both;animation-delay:calc(.35s + var(--c,0)*90ms)}
+@keyframes rise{from{opacity:0;transform:translateY(12px) scaleY(.2)}}
+@keyframes won{from{opacity:0;transform:translateY(-34px)}}
+
+.r-prio.p-top,.tag.prio.p-top,.problem-head .meta-row .tag.prio.p-top{color:var(--ink-strong)}
+.trow,.result,.prow a{transition:background-color .14s}
+.tmode{border-radius:12px;padding:14px 16px}
+.tmode:hover{border-color:var(--line);box-shadow:var(--lift)}
+.tsec h2{font-size:17px;letter-spacing:-.018em}
+#drawer.page .browse-head h1{font-size:32px;letter-spacing:-.035em;font-weight:660}
+.path-hero h1{font-size:clamp(28px,3.6vw,44px);line-height:1.08;letter-spacing:-.038em;font-weight:660}
+.problem-head h1{width:fit-content;max-width:100%;letter-spacing:-.025em;text-wrap:balance}
+
+/* --------------------------------------------------------------- the map */
+.tnode{transition:border-color .16s,opacity .22s,transform .28s var(--out),box-shadow .2s}
+.tnode:hover{transform:translateY(-2px)}
+.tree-edges .edge{transition:stroke .18s,stroke-opacity .22s}
+.tree.tracing .tnode:not(.kin){opacity:.32}
+.tree.tracing .edge{stroke-opacity:.1}
+.tree.tracing .edge.kin{stroke:var(--accent);stroke-opacity:1;stroke-width:2}
+.tree.draw .tnode{animation:arrive .5s var(--out) both;animation-delay:calc(var(--row)*150ms)}
+.tree.draw .edge{stroke-dasharray:1;animation:trace .6s cubic-bezier(.4,0,.2,1) both;animation-delay:calc(var(--row)*150ms - 60ms)}
+@keyframes arrive{from{opacity:0;transform:translateY(-10px) scale(.96)}}
+@keyframes trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+
+/* ---------------------------------------------------------- the test rail */
+.wb-out{padding-top:0}
+.outhead{position:sticky;top:0;z-index:3;min-height:46px;margin:0 -14px 6px;padding:0 14px;background:var(--bg)}
+.outhead .rail{flex:100 1 0}
+.rail{display:flex;gap:4px;min-width:0;max-width:620px}
+.rail-cell{position:relative;flex:1 1 0;min-width:3px;max-width:64px;height:26px;padding:0;border-radius:4px}
+.rail-cell::before{content:"";position:absolute;left:0;right:0;top:9px;height:8px;border-radius:3px;background:var(--line);
+  transition:top .2s var(--out),height .2s var(--out)}
+.rail-cell:hover::before,.rail-cell:focus-visible::before{top:6px;height:14px}
+.rail-cell.pass::before{background:var(--good)}
+.rail-cell.fail::before{background:var(--bad)}
+.rail-cell.ran::before{background:var(--accent)}
+.rail-cell:is(.pass,.fail,.ran)::before{animation:land .42s var(--spring) both;animation-delay:var(--d,0ms)}
+.rail.waiting .rail-cell::before{animation:sweep 1.5s ease-in-out infinite;animation-delay:calc(var(--i)/var(--n)*1s)}
+@keyframes land{from{background:var(--line);transform:scaleY(.35)}}
+@keyframes sweep{0%,55%,100%{background:var(--line)}22%{background:var(--accent)}}
+.verdict > span{display:inline-block;animation:arrive .4s var(--out) both}
+
+.accepted{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin:4px 0 16px;padding:20px 22px;border-radius:14px;background:var(--good-soft);
+  animation:open .6s var(--out) .12s both}
+:root.is-light .accepted{background:#eefbf2}
+.acc-mark{flex:none;width:56px;height:56px;fill:none;stroke:var(--good);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.acc-mark circle,.acc-mark path{stroke-dasharray:1;animation:trace .62s cubic-bezier(.5,0,.1,1) .32s both}
+.acc-mark path{animation-duration:.34s;animation-delay:.8s}
+.acc-say{flex:1 1 230px}
+.accepted h3{margin:0 0 2px;font-size:24px;font-weight:660;letter-spacing:-.03em;color:var(--ink-strong)}
+.accepted p{margin:0;font-size:14px;line-height:1.55;color:var(--ink-dim)}
+.acc-next{max-width:100%;height:40px}
+.acc-next span{overflow:hidden;text-overflow:ellipsis}
+@keyframes open{from{opacity:0;clip-path:inset(0 0 100% 0 round 14px);transform:translateY(-6px)}to{clip-path:inset(0 0 0 0 round 14px)}}
+.case.pass .got{color:var(--good)}
+
+/* ------------------------------------------------- things that open over */
+#modal{background:rgba(15,20,32,.32);animation:fade .18s ease both}
+:root:not(.is-light) #modal{background:rgba(0,0,0,.6)}
+.modal-card{border-radius:16px;box-shadow:var(--lift),0 40px 90px -30px rgba(0,0,0,.45);animation:dialog .34s var(--out) both}
+#scrim{animation:fade .22s ease both}
+.timerpanel{border-radius:14px;box-shadow:var(--lift);transform-origin:calc(100% - 40px) 0;animation:drop .28s var(--out) both}
+.CodeMirror-hints{animation:fade .09s ease both}
+@keyframes fade{from{opacity:0}}
+@keyframes dialog{from{opacity:0;transform:translateY(14px) scale(.975)}}
+@keyframes drop{from{opacity:0;transform:translateY(-6px) scale(.97)}}
+.late{animation:fade .2s ease .4s both}
+
+.palette input{height:58px;padding:0 20px;font-size:18px;letter-spacing:-.01em}
+.pal-list{position:relative;padding:8px}
+.pal-row{position:relative;z-index:1;height:42px;padding:0 12px;gap:12px;font-size:14.5px}
+.pal-row.on,.pal-row:hover{background:none}
+.pal-row.on{color:var(--ink-strong)}
+.pal-mark{position:absolute;left:8px;right:8px;top:0;border-radius:9px;background:var(--raised-2);transition:transform .2s var(--out)}
+.pal-kind{min-width:0;font-size:12.5px}
+.pal-row kbd{padding:3px 6px}
+.pal-glyph{flex:none;width:20px;height:20px;display:grid;place-items:center}
+.pal-glyph::before{content:"";width:7px;height:7px;border-radius:2px;border:1.6px solid var(--ink-faint)}
+.pal-glyph.topic::before{width:10px;height:12px;border-radius:2px}
+
+.still,.still *,.still *::before,.still *::after{animation:none !important}
+
+/* chapters: how far through you are */
+@supports (animation-timeline:scroll()){
+  #topicPane{position:relative;timeline-scope:--chapter}
+  #topic{scroll-timeline:--chapter block}
+  #topicPane:has(.chapter)::after{content:"";position:absolute;z-index:5;inset:0 0 auto 0;height:2px;background:var(--accent);
+    transform-origin:0 50%;animation:read linear both;animation-timeline:--chapter}
+}
+@keyframes read{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* --------------------------------------------- a problem opening, and back */
+::view-transition{pointer-events:none}
+::view-transition-group(*){animation-duration:.46s;animation-timing-function:var(--out)}
+::view-transition-old(root){animation:gone .14s ease both}
+::view-transition-new(root){animation:fade .3s ease .06s both}
+@keyframes gone{to{opacity:0}}
+/* one title travelling, not two dissolving into each other */
+::view-transition-old(problem-title),::view-transition-old(problem-logo),::view-transition-old(top){display:none}
+::view-transition-new(problem-title),::view-transition-new(problem-logo),::view-transition-new(top){animation:none;mix-blend-mode:normal}
+::view-transition-new(problem-title){height:100%;width:auto;overflow:clip}
+@media (min-width:721px){ html.vt #top{view-transition-name:top} }
+html.vt-theme::view-transition-old(root),html.vt-theme::view-transition-new(root){animation:none;mix-blend-mode:normal}
+
+/* ----------------------------------------------------------------- phone */
+@media (max-width:720px){
+  .hero{grid-template-columns:minmax(0,1fr);gap:26px;margin-bottom:34px}
+  .hero-acts .btn{flex:1 1 auto}
+  .year-plot{height:82px;gap:1px} .wk-col{gap:1px} .wk-col i{height:5px;border-radius:1px}
+  .btn.big{height:48px}
+  #navMark{bottom:auto;top:0;width:28px;height:2px;border-radius:0 0 2px 2px;transform:translateX(calc(var(--x,0px) + var(--w,0px)/2 - 14px))}
+  .acc-next{flex:1 1 100%}
+}
+/* the rule in shell.css shortens every animation; delays must go too */
+@media (prefers-reduced-motion:reduce){ *,*::before,*::after{animation-delay:0s !important;animation-iteration-count:1 !important} }
