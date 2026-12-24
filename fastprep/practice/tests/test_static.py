@@ -49,7 +49,7 @@ class TestNoDanglingSelectors(unittest.TestCase):
     """
 
     SCRIPTS = ("app.js", "study.js", "timer.js", "motion.js", "views.js", "browse.js", "today.js", "extras.js", "shell.js", "city.js", "cityscape.js", "citykit.js", "replay.js",
-               "path.js", "finder.js", "power.js", "testcells.js", "attempts.js", "bench.js", "wall.js", "learn.js")
+               "path.js", "finder.js", "power.js", "testcells.js", "attempts.js", "bench.js", "wall.js", "learn.js", "paint.js")
 
     def known_ids(self):
         ids = set(re.findall(r'id="([\w-]+)"', read("index.html")))

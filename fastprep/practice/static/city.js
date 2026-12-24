@@ -54,11 +54,13 @@ const sky = { t: 0, to: 0 };                                /* 0 is day, 1 is ni
 let P3 = {};                                               /* the paints, for this moment of the day */
 const lin = h => { const m = /^#(..)(..)(..)/.exec(h) || [0, 'ff', 'ff', 'ff']; return [1, 2, 3].map(i => { const c = parseInt(m[i], 16) / 255; return c <= .04045 ? c / 12.92 : Math.pow((c + .055) / 1.055, 2.4); }); };
 const mix = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
-const DAY = { lo: '#dc9bad', hi: '#e9b8c5', board: '#ecc3ce', road: '#fbeef2', line: '#a4506c', white: '#fffbfc', coral: '#ff4a35', crane: '#2a1030', dark: '#7d2c56', plinth: '#fff6f8', tree: '#fdeef2', flag: '#6b2b78' };
-const NIGHT = { lo: '#1f1027', hi: '#33203f', board: '#38234a', road: '#513a66', line: '#8b6d9c', white: '#a797c0', coral: '#d8452d', crane: '#e9cfe0', dark: '#0d0414', plinth: '#6d5a86', tree: '#6a5885', flag: '#f0a9c0' };
-const DUSK = { lo: '#a34e63', hi: '#f0a07c', board: '#d08a86', road: '#f0c0ac', white: '#ffdcc4', plinth: '#f3c6b4', tree: '#e8b4a4' };
+const DAY = Paint.DAY;
+const NIGHT = Paint.NIGHT;
+const DUSK = { lo: '#c8602f', hi: '#ffb866', board: '#e8924c', road: '#ffd9a6', white: '#ffe9cf', plinth: '#ffdcb4', tree: '#ffd0a0' };
+const HUE = Object.fromEntries(Object.entries(Paint.hues).map(([k, v]) => [k, lin(v)])), DARKHUE = Object.fromEntries(Object.entries(Paint.night).map(([k, v]) => [k, lin(v)])), hue = b => { const k = Paint.NAMES[b.t.i % Paint.NAMES.length]; return mix(HUE[k], DARKHUE[k], P3.n); },
+  softOf = b => SOFT[Paint.NAMES[b.t.i % Paint.NAMES.length]], SOFT = Object.fromEntries(Object.entries(Paint.hues).map(([k, v]) => [k, Paint.mix('#ffffff', v, .34)]));      /* a topic's own colour, the same as its machine: soft, then full once solved */
 function paints(t) {
-  const n = smooth((t - .3) / .6), dusk = Math.pow(Math.max(0, 1 - Math.abs(t - .4) / .34), 1.2) * .8; P3 = {};
+  const n = smooth((t - .3) / .6), dusk = Math.pow(Math.max(0, 1 - Math.abs(t - .4) / .34), 1.2) * .8; P3 = { n };
   for (const k in DAY) { P3[k] = mix(lin(DAY[k]), lin(NIGHT[k]), n); if (DUSK[k]) P3[k] = mix(P3[k], lin(DUSK[k]), dusk); }
   /* the sun goes down on one side, the moon comes up on the other */
   const day = t < .5, k = day ? smooth(t / .5) : smooth((t - .5) / .5), az = day ? lerp(-1.22, -1.5, k) : lerp(1.75, 2.0, k), elv = day ? lerp(.56, .06, k) : lerp(.08, .7, k);
@@ -66,7 +68,7 @@ function paints(t) {
   const power = day ? lerp(.86, 0, smooth((t - .3) / .2)) : lerp(0, .78, smooth((t - .5) / .3)), low = Math.max(d[1], .3);
   const tint = day ? mix([1, .985, .96], [1.25, .82, .5], smooth(t / .4)) : [.9, .95, 1.12], sun = tint.map(c => c * power * Math.min(1, .75 / low)), sk = sun.map((c, i) => Math.max(.16, 1 - c * d[1]) * [1, .985, 1.02][i]);
   const lamps = smooth((t - .55) / .4);
-  scene.look = { uSun: Cityscape.unit(d), uSunC: sun, uSkyC: sk, uBounce: mix([.42, .27, .33], [.16, .10, .20], n), uBoard: P3.board, uRoad: P3.road, uLine: P3.line, uLo: P3.lo, uHi: P3.hi, uDark: P3.dark, uWarm: [1.25 * lamps, .56 * lamps, .20 * lamps], uNight: n };
+  scene.look = { uSun: Cityscape.unit(d), uSunC: sun, uSkyC: sk, uBounce: mix(Paint.bounce[0], Paint.bounce[1], n), uBoard: P3.board, uRoad: P3.road, uLine: P3.line, uLo: P3.lo, uHi: P3.hi, uDark: P3.dark, uWarm: [1.25 * lamps, .56 * lamps, .20 * lamps], uNight: n };
 }
 
 let skyline = null, crane = null, trams = [], pool = [], marks = null, line = [], treePieces = [], flags = [];
@@ -161,7 +163,7 @@ function write(b) {
   const fl = b.flat.x, k = hs(b), focus = place.b === b && place.name !== 'home', open = smooth(Math.max(b.spread.x / .4, focus ? quiet.x : 0)), fade = focus ? 0 : 1, night = lampAt(b.t.i);
   scene.put(b.plinth, { x: b.x, y: b.y + BASE / 2, z: b.z, w: 6, h: BASE, d: 6, c: P3.plinth, bevel: .05, fade });
   for (const f of b.floors) {
-    const s = f.show.x, q = f.squash.x, wide = (1 + (1 - q) * .2) * (s < 1 ? .6 + .4 * s : 1), lit = f.paint.x, white = P3.white, c = mix(mix(white, P3.coral, lit), [1, .72, .6], f.flash * (1 - .5 * sky.t)), y = floorY(f);
+    const s = f.show.x, q = f.squash.x, wide = (1 + (1 - q) * .2) * (s < 1 ? .6 + .4 * s : 1), lit = f.paint.x, white = P3.white, own = hue(b), c = mix(mix(mix(lin(softOf(b)).map((v, q) => v * lerp(1, white[q], .85)), white, .85 * P3.n), own, lit), [1, .9, .75], f.flash * (1 - .5 * sky.t)), y = floorY(f);
     let ox = 0, oz = f.slide.x; if (f.held) { ox = crane.lx - b.x; oz = crane.lz - b.z; }
     const glow = lit * night * (1 - .75 * f.flash * 0) + f.flash * .6 * sky.t;
     for (const p of f.parts) {
@@ -383,7 +385,7 @@ let names = [], hot = null;
 function makeNames() {
   const ul = $('#cityNames'); ul.textContent = '';
   names = topics.map(t => {
-    const li = el('li'), b = el('button', 'nm'); b.dataset.topic = t.id; b.tabIndex = -1;      /* the index is the list for the keyboard */
+    const li = el('li'), b = el('button', 'nm'); b.dataset.topic = t.id; b.tabIndex = -1; Paint.wear(b, t.i);      /* the index is the list for the keyboard */
      const bar = el('i', 'nm-bar'); bar.append(el('i')); b.append(el('span', 'nm-n', String(t.n)), el('span', 'nm-t', t.title), bar, el('small')); li.append(b); ul.append(li);
     b.onclick = () => Path.show(t.id); b.onpointerdown = e => press(e, t.b); b.onpointerenter = e => { if (e.pointerType !== 'touch') point(t.b); }; b.onpointerleave = () => { if (document.activeElement !== b) point(null); };
     b.onfocus = () => { if (b.matches(':focus-visible')) { point(t.b); bring(t.b); } }; b.onblur = () => { if (hot === t.b) point(null); };
@@ -455,7 +457,7 @@ function makeIndex() {
   const box = $('#cityIndex'), list = $('#indexList'); list.textContent = ''; const groups = []; topics.forEach(t => { const g = groups[groups.length - 1]; g && g.ph === t.phase ? g.list.push(t) : groups.push({ ph: t.phase, list: [t] }); });
   for (const g of groups) {
     const sec = el('section'), ol = el('ol'), h = el('h2', 'ix-h'); h.append(el('span', null, (phases[g.ph] || {}).title || 'Topics'), g.n = el('span', 'ix-hn')); if ((phases[g.ph] || {}).about) h.title = phases[g.ph].about;
-    g.list.forEach(t => { const li = el('li'), b = el('button', 'ix'); t.row = b; b.append(el('span', 'ix-n', String(t.n)), el('span', 'ix-t', t.title), t.flagEl = el('span', 'ix-due'), t.countEl = el('span', 'ix-c')); b.onclick = () => { sheet(false); Path.show(t.id); }; b.onpointerenter = e => { if (e.pointerType !== 'touch') point(t.b, true); }; b.onpointerleave = () => { if (document.activeElement !== b) point(null); }; b.onfocus = () => { if (b.matches(':focus-visible')) { point(t.b, true); bring(t.b); } }; b.onblur = () => point(null); li.append(b); ol.append(li); });
+    g.list.forEach(t => { const li = el('li'), b = el('button', 'ix'); t.row = b; Paint.wear(b, t.i); b.append(el('span', 'ix-n', String(t.n)), el('span', 'ix-t', t.title), t.flagEl = el('span', 'ix-due'), t.countEl = el('span', 'ix-c')); b.onclick = () => { sheet(false); Path.show(t.id); }; b.onpointerenter = e => { if (e.pointerType !== 'touch') point(t.b, true); }; b.onpointerleave = () => { if (document.activeElement !== b) point(null); }; b.onfocus = () => { if (b.matches(':focus-visible')) { point(t.b, true); bring(t.b); } }; b.onblur = () => point(null); li.append(b); ol.append(li); });
     sec.append(h, ol); list.append(sec); g.h = h; makeIndex.groups = groups;
   }
   try { const s = localStorage.getItem('fp:index'); indexOpen = s === '1'; } catch (e) { indexOpen = false; }
@@ -576,7 +578,7 @@ function sync(now, was) {
   if (was === 'solve' && scene) { cover(true); if (!crane.landing) { const at = state.current && where[state.current.id]; place.name = 'strip'; if (at && !still()) { place.b = at.t.b; place.f = at.t.b.floors[at.i]; layout(place.b); place.name = 'dive'; pose(); snap(); aim(true); } } requestAnimationFrame(() => requestAnimationFrame(() => cover(false))); }
 }
 function strip() {
-  const at = state.current && where[state.current.id], ws = $('#workspace'), on = scene && at && innerWidth > 1180 && !Wall.on() && !(state.mock && state.mock.active) && !document.documentElement.classList.contains('focus'); let s = $('#strip');
+  const at = state.current && where[state.current.id], ws = $('#workspace'), on = false && scene && at && innerWidth > 1180 && !(state.mock && state.mock.active) && !document.documentElement.classList.contains('focus'); let s = $('#strip');
   if (!on) { asleep = true; document.documentElement.style.setProperty('--strip', '0px'); if (s) s.hidden = true; return; }
   if (!s) { s = el('button'); s.id = 'strip'; s.onclick = () => { const w = state.current && where[state.current.id]; if (w) Path.show(w.t.id); }; ws.prepend(s); }
   s.hidden = false; s.title = 'Open ' + at.t.title + ' in the city'; s.setAttribute('aria-label', s.title); document.documentElement.style.setProperty('--strip', '92px'); s.append($('#cityStage')); asleep = false; last = 0; size();

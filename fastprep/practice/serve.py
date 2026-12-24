@@ -261,7 +261,7 @@ class Handler(BaseHTTPRequestHandler):
     # segment can only be a mount prefix a proxy added.
     ROUTES = {"api", "login", "index.html", "favicon.ico", "vendor", "logos",
               "styles.css", "shell.css", "motion.css", "motion.js", "app.js", "views.js", "browse.js",
-              "today.js", "extras.js", "shell.js", "skin.css", "city.css", "city.js", "wall.js", "wall.css", "learn.js", "learn.css", "solve-machines.css", "cityscape.js", "citykit.js", "solve.css", "pages.css",
+              "today.js", "extras.js", "shell.js", "skin.css", "city.css", "city.js", "wall.js", "wall.css", "learn.js", "learn.css", "paint.js", "solve-machines.css", "cityscape.js", "citykit.js", "solve.css", "pages.css",
               "machines.js", "replay.js", "power.js", "testcells.js", "attempts.js", "bench.js", "path.js", "study.js", "finder.js", "timer.js", "share.js",
               "editor.js", "editkit.js", "casesio.js", "pyenv.js", "ide.js",
               "cppcomplete.js", "javacomplete.js", "rustcomplete.js",

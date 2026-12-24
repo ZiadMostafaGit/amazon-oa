@@ -8,7 +8,7 @@
 
 const Machines = (() => {
 /* ---------- colour ---------- */
-const C = { red: '#DE3216', blue: '#2336D8', yel: '#FFC21A', pink: '#FFA0B2', white: '#FFFFFF', ink: '#15141A' };
+const C = { ...Paint.C, white: '#FFFFFF', ink: '#15141A' };
 const PAPER = ['#DAE1E6', '#CBD5DB', '#E5EAED'];
 /* a: main shapes, b: the active part, c: third colour, t: text on the flat colour */
 const SCHEME = {
@@ -16,11 +16,12 @@ const SCHEME = {
   blue: { bg: C.blue, a: C.white, b: C.yel, c: C.pink, t: C.white },
   yel: { bg: C.yel, a: C.ink, b: C.red, c: C.white, t: C.ink },
   pink: { bg: C.pink, a: C.blue, b: C.ink, c: C.white, t: C.ink },
-  white: { bg: C.white, a: C.ink, b: C.red, c: C.yel, t: C.ink },
-  ink: { bg: C.ink, a: C.white, b: C.red, c: C.pink, t: C.white }
+  green: { bg: C.green, a: C.white, b: C.ink, c: C.yel, t: C.ink },
+  sky: { bg: C.sky, a: C.blue, b: C.ink, c: C.white, t: C.ink }
 };
+for (const k in SCHEME) SCHEME[k].soft = Paint.soft(SCHEME[k].bg);      // before anything is solved
 /* solved offline so that no two neighbours share a colour in the 7, 4 and 2 column walls */
-const COLOUR = 'yel red pink ink white blue yel blue pink red ink white yel pink red ink white yel blue red ink blue yel pink red white pink blue'.split(' ');
+const COLOUR = Paint.NAMES;
 
 /* ---------- the pen: the same drawing calls give ink line-work on paper, or solid shapes on colour ---------- */
 const pen = {

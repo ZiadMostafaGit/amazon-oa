@@ -28,7 +28,7 @@ const nextUp = () => {
   const at = City.next && City.next.at; if (at && !done(at.t.p[at.i])) return { i: TOPICS.indexOf(at.t), p: at.i };
   for (let i = 0; i < TOPICS.length; i++) for (let p = 0; p < TOPICS[i].p.length; p++) if (!done(TOPICS[i].p[p])) return { i, p }; return null;
 };
-const onColour = c => c === 'blue' || c === 'white' ? C.yel : C.white;
+const onColour = c => c === 'blue' ? C.yel : C.white;
 const countText = i => got(i) + ' of ' + TOPICS[i].p.length;
 
 function make() {
@@ -77,7 +77,7 @@ function layout() {
 const artTopic = () => wide ? { w: Math.round(W * .54), h: H } : { w: W, h: Math.round(H * .36) }, paneW = () => (wide ? Math.round(W * (parseFloat(getComputedStyle($('#workspace')).getPropertyValue('--problem')) || 38) / 100) : W);
 
 function words() {
-  tiles.forEach((t, i) => { t.el.querySelector('.wplate span').textContent = small ? got(i) + '/' + TOPICS[i].p.length : countText(i) + ' solved'; t.el.setAttribute('aria-label', TOPICS[i].title + ', ' + countText(i) + ' solved'); t.el.style.setProperty('--t', level(i) > 0 ? t.pal.t : C.ink); t.el.style.setProperty('--bg', level(i) > 0 ? t.pal.bg : PAPER[t.tint]); t.el.classList.toggle('big-tile', !!nxt && nxt.i === i); });
+  tiles.forEach((t, i) => { t.el.querySelector('.wplate span').textContent = small ? got(i) + '/' + TOPICS[i].p.length : countText(i) + ' solved'; t.el.setAttribute('aria-label', TOPICS[i].title + ', ' + countText(i) + ' solved'); t.el.style.setProperty('--t', level(i) > 0 ? t.pal.t : C.ink); t.el.style.setProperty('--bg', level(i) > 0 ? t.pal.bg : t.pal.soft); t.el.classList.toggle('big-tile', !!nxt && nxt.i === i); });
   if (!nxt) { nextEl.hidden = true; return; }
   const t = TOPICS[nxt.i], p = t.p[nxt.p], pal = tiles[nxt.i].pal; nextEl.style.setProperty('--t', pal.t); nextEl.style.setProperty('--on', onColour(COLOUR[nxt.i]));
   q('.wn .k').textContent = 'Next problem, in ' + t.title; q('.wn h2').textContent = title(p); q('.wn .c').textContent = meta(p); q('.wn .s').textContent = total() + ' of ' + TOPICS.reduce((n, x) => n + x.p.length, 0) + ' solved';
@@ -91,10 +91,10 @@ function drawTile(i, r, a, o) {
   if (o.sw > .001) { reg.push([a.x1 - o.sw * w, a.y0, o.sw * w, h]); full = o.sw > .999; }
   if (t.pist) t.pist.forEach((v, k) => reg.push([a.x0 + k * w / 8, a.y1 - v * h, w / 8 + .5, v * h + 2])); else if (lv > 0) { reg.push([a.x0, a.y1 - Math.round(lv * h), w, Math.round(lv * h)]); full = full || lv === 1; }
   const pad = small && !(nxt && nxt.i === i) ? 30 * (1 - o.e) : 0, s = Math.min(w, h - pad) / 100, mx = (a.x0 + a.x1) / 2, my = (a.y0 + a.y1 - pad) / 2; let S = t.m.pose ? t.m.pose(t.p) : pose(t.m, t.p);
-  pen.c = cx; pen.pal = t.pal; pen.paper = PAPER[t.tint]; pen.W = w / s; pen.H = (h - pad) / s; pen.lw = 2.6 * Math.pow(s / 1.7, .55) / s;
+  pen.c = cx; pen.pal = t.pal; pen.paper = C.white; pen.W = w / s; pen.H = (h - pad) / s; pen.lw = 2.6 * Math.pow(s / 1.7, .55) / s;
   pen.strip = o.m > 0 ? { m: o.m, x: (o.sx - mx) / s, y: (o.sy - my) / s, c: o.sc / s } : null;
   const pass = solid => {
-    pen.solid = solid; cx.fillStyle = solid ? t.pal.bg : pen.paper; cx.fillRect(r.x0, r.y0, r.x1 - r.x0, r.y1 - r.y0);
+    pen.solid = solid; cx.fillStyle = solid ? t.pal.bg : t.pal.soft; cx.fillRect(r.x0, r.y0, r.x1 - r.x0, r.y1 - r.y0);
     cx.save(); cx.beginPath(); cx.rect(a.x0, a.y0, w, h); cx.clip(); cx.translate(mx, my); cx.scale(s, s); t.m.draw(pen, S); cx.restore();
     const nk = o.e * (1 - o.sw); if (nk > .3) { cx.fillStyle = solid ? t.pal.t : C.ink; const n = TOPICS[i].p.length; for (let k = 1; k < n; k++) cx.fillRect(a.x1 - (wide ? 14 : 7) * nk, Math.round(a.y1 - k * h / n) - 1.5, 14 * nk, 3); }
     if (t.word) t.word.forEach((v, k) => { if (v <= 0) return; const q = w / 8, big = wide ? '900 expanded ' : '900 extra-condensed '; cx.font = big + '100px Archivo'; const z = Math.min(H * .3, 88 * q / Math.max(...[...'Acepted'].map(c => cx.measureText(c).width))); cx.font = big + z + 'px Archivo'; cx.textAlign = 'center'; cx.fillStyle = solid ? t.pal.t : C.ink; cx.fillText('Accepted'[k], a.x0 + (k + .5) * q, a.y0 + lerp(-z * .4, h * .2 + z * .36, v)); });
@@ -248,8 +248,10 @@ function render(moving) {
 }
 
 /* ---------- getting around ---------- */
-const on = () => document.documentElement.classList.contains('look-machines');
-function look(yes) { document.documentElement.classList.toggle('look-machines', yes); try { localStorage.setItem('fp.look', yes ? 'machines' : 'city'); } catch (e) { /* private window: it lasts until you close it */ } }
+/* which of the two is home; problems and lessons look the same from both */
+let mine = false;
+const on = () => mine;
+function look(yes) { mine = yes; document.documentElement.classList.toggle('home-city', !yes); try { localStorage.setItem('fp.look', yes ? 'machines' : 'city'); } catch (e) { /* private window: it lasts until you close it */ } }
 function address(id) {
   if (View.current() !== 'machines') return;
   state.wallNode = id; pushUrl(); if (!id) return;
@@ -306,7 +308,8 @@ function settleHome() { stopWin(); wall.classList.remove('lock', 'gone'); wall.i
 document.addEventListener('DOMContentLoaded', () => {
   root = $('#wallView'); wall = q('.ww'); cv = q('canvas'); cx = cv.getContext('2d'); nextEl = q('.wn'); nextIn = q('.wn .in'); topicEl = q('.wt'); panel = q('.wp'); scrub = q('.wscrub'); knob = q('.wscrub i'); one = q('.wone'); solveEl = q('.wsolve'); side = q('.wside'); work = q('.wwork'); winEl = q('.wwin'); back = q('.wback');
 });
-try { if (localStorage.getItem('fp.look') === 'machines') document.documentElement.classList.add('look-machines'); } catch (e) { /* no storage: start with the city */ }
+document.documentElement.classList.add('look-machines');
+try { mine = localStorage.getItem('fp.look') === 'machines'; document.documentElement.classList.toggle('home-city', !mine); } catch (e) { /* no storage: start with the city */ }
 
 return { show, toggle, sync, accepted, on, look, get view() { return view; }, get tiles() { return tiles; }, get moving() { return !!tw || !!win; } };
 })();

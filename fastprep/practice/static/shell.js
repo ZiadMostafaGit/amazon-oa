@@ -61,7 +61,7 @@ const Shell = {
   },
 
   /* a problem opened by its address goes back to whichever home was used last */
-  home() { return { view: document.documentElement.classList.contains('look-machines') ? 'machines' : 'today' }; },
+  home() { return { view: Wall.on() ? 'machines' : 'today' }; },
 
   back() {
     const f = this.from || this.home();
