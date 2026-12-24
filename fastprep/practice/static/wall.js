@@ -28,6 +28,8 @@ const nextUp = () => {
   const at = City.next && City.next.at; if (at && !done(at.t.p[at.i])) return { i: TOPICS.indexOf(at.t), p: at.i };
   for (let i = 0; i < TOPICS.length; i++) for (let p = 0; p < TOPICS[i].p.length; p++) if (!done(TOPICS[i].p[p])) return { i, p }; return null;
 };
+/* by night a machine with nothing solved is drawn in light on dark, and the solved ones shine */
+const dark = Paint.dark;
 const onColour = c => c === 'blue' ? C.yel : C.white;
 const countText = i => got(i) + ' of ' + TOPICS[i].p.length;
 
@@ -77,7 +79,7 @@ function layout() {
 const artTopic = () => wide ? { w: Math.round(W * .54), h: H } : { w: W, h: Math.round(H * .36) }, paneW = () => (wide ? Math.round(W * (parseFloat(getComputedStyle($('#workspace')).getPropertyValue('--problem')) || 38) / 100) : W);
 
 function words() {
-  tiles.forEach((t, i) => { t.el.querySelector('.wplate span').textContent = small ? got(i) + '/' + TOPICS[i].p.length : countText(i) + ' solved'; t.el.setAttribute('aria-label', TOPICS[i].title + ', ' + countText(i) + ' solved'); t.el.style.setProperty('--t', level(i) > 0 ? t.pal.t : C.ink); t.el.style.setProperty('--bg', level(i) > 0 ? t.pal.bg : t.pal.soft); t.el.classList.toggle('big-tile', !!nxt && nxt.i === i); });
+  tiles.forEach((t, i) => { t.el.querySelector('.wplate span').textContent = small ? got(i) + '/' + TOPICS[i].p.length : countText(i) + ' solved'; t.el.setAttribute('aria-label', TOPICS[i].title + ', ' + countText(i) + ' solved'); t.el.style.setProperty('--t', level(i) > 0 ? t.pal.t : dark() ? Paint.night.ink : C.ink); t.el.style.setProperty('--bg', level(i) > 0 ? t.pal.bg : dark() ? t.pal.paleN : t.pal.pale); t.el.classList.toggle('big-tile', !!nxt && nxt.i === i); });
   if (!nxt) { nextEl.hidden = true; return; }
   const t = TOPICS[nxt.i], p = t.p[nxt.p], pal = tiles[nxt.i].pal; nextEl.style.setProperty('--t', pal.t); nextEl.style.setProperty('--on', onColour(COLOUR[nxt.i]));
   q('.wn .k').textContent = 'Next problem, in ' + t.title; q('.wn h2').textContent = title(p); q('.wn .c').textContent = meta(p); q('.wn .s').textContent = total() + ' of ' + TOPICS.reduce((n, x) => n + x.p.length, 0) + ' solved';
@@ -93,11 +95,14 @@ function drawTile(i, r, a, o) {
   const pad = small && !(nxt && nxt.i === i) ? 30 * (1 - o.e) : 0, s = Math.min(w, h - pad) / 100, mx = (a.x0 + a.x1) / 2, my = (a.y0 + a.y1 - pad) / 2; let S = t.m.pose ? t.m.pose(t.p) : pose(t.m, t.p);
   pen.c = cx; pen.pal = t.pal; pen.paper = C.white; pen.W = w / s; pen.H = (h - pad) / s; pen.lw = 2.6 * Math.pow(s / 1.7, .55) / s;
   pen.strip = o.m > 0 ? { m: o.m, x: (o.sx - mx) / s, y: (o.sy - my) / s, c: o.sc / s } : null;
+  const ink = C.ink, white = C.white, unlit = dark();
   const pass = solid => {
-    pen.solid = solid; cx.fillStyle = solid ? t.pal.bg : t.pal.soft; cx.fillRect(r.x0, r.y0, r.x1 - r.x0, r.y1 - r.y0);
+    if (unlit && !solid) { C.ink = Paint.night.ink; C.white = pen.paper = Paint.night.ground; }
+    pen.solid = solid; cx.fillStyle = solid ? t.pal.bg : unlit ? t.pal.paleN : t.pal.pale; cx.fillRect(r.x0, r.y0, r.x1 - r.x0, r.y1 - r.y0);
     cx.save(); cx.beginPath(); cx.rect(a.x0, a.y0, w, h); cx.clip(); cx.translate(mx, my); cx.scale(s, s); t.m.draw(pen, S); cx.restore();
     const nk = o.e * (1 - o.sw); if (nk > .3) { cx.fillStyle = solid ? t.pal.t : C.ink; const n = TOPICS[i].p.length; for (let k = 1; k < n; k++) cx.fillRect(a.x1 - (wide ? 14 : 7) * nk, Math.round(a.y1 - k * h / n) - 1.5, 14 * nk, 3); }
     if (t.word) t.word.forEach((v, k) => { if (v <= 0) return; const q = w / 8, big = wide ? '900 expanded ' : '900 extra-condensed '; cx.font = big + '100px Archivo'; const z = Math.min(H * .3, 88 * q / Math.max(...[...'Acepted'].map(c => cx.measureText(c).width))); cx.font = big + z + 'px Archivo'; cx.textAlign = 'center'; cx.fillStyle = solid ? t.pal.t : C.ink; cx.fillText('Accepted'[k], a.x0 + (k + .5) * q, a.y0 + lerp(-z * .4, h * .2 + z * .36, v)); });
+    C.ink = ink; C.white = white;
   };
   cx.save(); cx.beginPath(); cx.rect(r.x0, r.y0, r.x1 - r.x0, r.y1 - r.y0); cx.clip();
   if (!full) pass(false);
@@ -170,8 +175,9 @@ let leaving = null;
 function solve(i, k) { const id = TOPICS[i].p[k].id; if (leaving) return; if (RM || document.hidden) { view = { name: 'solve', i }; if (hero === null) hero = i; G = target('solve', hero); openProblem(id); return; } leaving = id; go('solve', i); }
 
 /* ---------- a topic ---------- */
+function dressTopic(i) { const pal = tiles[i].pal; topicEl.style.setProperty('--t', pal.t); topicEl.style.setProperty('--bg', pal.bg); topicEl.style.setProperty('--on', onColour(COLOUR[i])); one.style.background = pal.bg; }
 function fillTopic(i) {
-  const t = TOPICS[i], pal = tiles[i].pal; topicEl.style.setProperty('--t', pal.t); topicEl.style.setProperty('--bg', pal.bg); topicEl.style.setProperty('--on', onColour(COLOUR[i])); one.style.background = pal.bg;
+  const t = TOPICS[i]; dressTopic(i);
   q('.whead h1').textContent = t.title; const wk = t.node.weeks || []; q('.whead .n').textContent = countText(i) + ' solved' + (wk.length ? ', planned for week ' + wk.join(' and ') : ''); q('.whead .h').textContent = tiles[i].m.how + (RM ? '' : ' Drag the machine to move it by hand.');
   const L = q('.wl'); L.textContent = ''; const n = nextUp();
   t.p.forEach((p, k) => {
@@ -303,6 +309,10 @@ function wire() {
   let rz = 0; new ResizeObserver(() => { if (!awake || !root.clientWidth || (root.clientWidth === W && root.clientHeight === H)) return; cancelAnimationFrame(rz); rz = requestAnimationFrame(() => { if (tw) { step(1); } layout(); if (hero !== null) { G = target(view.name, hero); follow(); } tiles.forEach(t => t.dirty = true); render(true); wake(); }); }).observe(root);
   Promise.all(['900 40px Archivo', '900 expanded 40px Archivo', '900 extra-condensed 40px Archivo'].map(f => document.fonts.load(f))).then(() => { tiles.forEach(t => { t.dirty = true; }); wake(); });
 }
+/* day, night or another colour set: the same picture in its new colours */
+function repaint() { if (!tiles.length || !root) return; words(); if (view.i !== null && view.i !== undefined && hero !== null) dressTopic(hero); tiles.forEach(t => { t.dirty = true; }); if (awake && W > 1) render(!!tw); }
+addEventListener('paint', repaint);
+{ let was = dark(); new MutationObserver(() => { if (dark() !== was) { was = dark(); repaint(); } }).observe(document.documentElement, { attributeFilter: ['class'] }); }
 function settleHome() { stopWin(); wall.classList.remove('lock', 'gone'); wall.inert = false; topicEl.classList.add('away'); solveEl.classList.add('away'); nextEl.style.transform = nextIn.style.transform = nextEl.style.clipPath = 'none'; tiles.forEach(t => { t.word = null; t.mode = ''; t.p = t.m.rest; t.dirty = true; }); won = null; }
 
 document.addEventListener('DOMContentLoaded', () => {

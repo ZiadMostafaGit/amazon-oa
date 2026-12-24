@@ -11,10 +11,9 @@
 .look-machines:root:not(.is-light) #learn{--hot:#2336D8;--paper:#15141A;--px:#F1F0F4;--pdim:#BDBAC8;--desk:#24222B;--dx:#F1F0F4;--ddim:#C6C3D0}
 .look-machines #learn :is(h1,h2){font-stretch:82%;font-weight:820;letter-spacing:-.005em}
 .look-machines #learn :is(.btn,button){font-family:inherit;border-radius:0}
-.look-machines body.learning{background:#15141A}
-.look-machines body.learning #top{--on-ground:#fff;--ground:#15141A;--ground-line:#4a4854;--press:#fff;--on-press:#15141A;--press-hi:#fff;background:#15141A;border-radius:0}
+.look-machines body.learning{background:var(--ground)}
+.look-machines body.learning #top{background:var(--ground);border-radius:0}
 .look-machines body.learning #top :is(.navbtn,.iconbtn,#navMark,kbd){border-radius:0}
-.look-machines body.learning :is(#nav,#searchBtn){--ground:#15141A}
 .look-machines #learn .btn{background:var(--paper);color:var(--px);border:2px solid var(--px);box-shadow:none}
 :root:root:root.look-machines #learn .btn.primary{background:var(--px);color:var(--paper);border-color:var(--px);box-shadow:none}
 #learn button:focus-visible,#learn a:focus-visible,#learn pre:focus-visible{outline:3px solid var(--px);outline-offset:2px}

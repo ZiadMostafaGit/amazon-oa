@@ -136,8 +136,8 @@ const Motion = {
 
   /* -------------------------------------------------- light and dark */
   /* the new theme opens out from the button that asked for it */
-  theme(change, from) {
-    if (!this.on || !document.startViewTransition || City.live) { change(); return; }     // over the city the sun itself goes down
+  theme(change, from, anywhere) {
+    if (!this.on || !document.startViewTransition || (City.live && !anywhere)) { change(); return; }     // over the city the sun itself goes down
     const r = from.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
     const far = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
     const root = document.documentElement;

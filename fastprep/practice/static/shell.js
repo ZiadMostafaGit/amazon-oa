@@ -380,3 +380,48 @@ const Help = {
 };
 
 document.addEventListener('DOMContentLoaded', () => Shell.wire());
+
+/* ------------------------------------------------------------ the colour sets */
+/* The button in the top bar wears the set that is on. Its list stays open while you try them:
+   each choice opens out from where you pressed. */
+const Colours = {
+  wire() {
+    this.btn = $('#setBtn'); this.btn.onclick = () => (this.box ? this.shut() : this.open()); this.face();
+    addEventListener('paint', () => { this.face(); Shell.themed(); });
+  },
+  face() {
+    $('#setFace').textContent = Paint.name; this.btn.title = 'Colours: ' + Paint.name + '. Press to change.'; this.btn.setAttribute('aria-label', 'Colours, ' + Paint.name);
+    if (this.box) this.box.querySelectorAll('button').forEach((b, i) => { b.setAttribute('aria-checked', String(i === Paint.at)); b.tabIndex = i === Paint.at ? 0 : -1; });
+  },
+  wear(i, from) { if (i !== Paint.at) Motion.theme(() => Paint.use(i), from || this.btn, true); },
+  /* a few of its buildings on its own ground, by day and by night */
+  scene(s) {
+    const c = el('span', 'set-scene'); c.setAttribute('aria-hidden', 'true');
+    [[(s.cityDay || s.day).ground, s.hues, 'day'], [s.night.ground, s.huesN, 'night']].forEach(([g, h, k]) => { const half = el('i', k); half.style.background = g; ['yel', 'red', 'sky', 'green', 'blue'].forEach((n, j) => { const b = el('b'); b.style.background = h[n]; b.style.height = [20, 30, 15, 25, 34][k === 'day' ? j : 4 - j] + 'px'; half.append(b); }); c.append(half); });
+    return c;
+  },
+  open() {
+    const box = this.box = el('div'); box.id = 'setPop'; box.setAttribute('role', 'menu'); box.setAttribute('aria-label', 'Colours');
+    Paint.SETS.forEach((s, i) => {
+      const b = el('button', 'set-one'), w = el('span', 'set-words'); w.append(el('b', null, s.name), el('small', null, s.say)); b.append(this.scene(s), w); b.setAttribute('role', 'menuitemradio');
+      b.onclick = () => this.wear(i, b); box.append(b);
+    });
+    box.onkeydown = (e) => {
+      const all = [...box.children], at = all.indexOf(document.activeElement), to = { ArrowDown: at + 1, ArrowUp: at - 1, Home: 0, End: all.length - 1 }[e.key];
+      if (to !== undefined) { e.preventDefault(); all[(to + all.length) % all.length].focus(); }
+      if (e.key === 'Escape') { e.preventDefault(); this.shut(true); }
+      e.stopPropagation();
+    };
+    document.body.append(box); this.face(); this.btn.setAttribute('aria-expanded', 'true');
+    const r = this.btn.getBoundingClientRect(); box.style.top = r.bottom + 8 + 'px'; box.style.left = Math.max(10, Math.min(innerWidth - box.offsetWidth - 10, r.left + r.width / 2 - box.offsetWidth / 2)) + 'px';
+    box.children[Paint.at].focus({ preventScroll: true });
+    this.away = (e) => { if (!box.contains(e.target) && !this.btn.contains(e.target)) this.shut(); };
+    document.addEventListener('pointerdown', this.away, true); addEventListener('resize', this.gone = () => this.shut());
+  },
+  shut(back) {
+    if (!this.box) return;
+    this.box.remove(); this.box = null; this.btn.setAttribute('aria-expanded', 'false');
+    document.removeEventListener('pointerdown', this.away, true); removeEventListener('resize', this.gone); if (back) this.btn.focus();
+  },
+};
+document.addEventListener('DOMContentLoaded', () => Colours.wire());

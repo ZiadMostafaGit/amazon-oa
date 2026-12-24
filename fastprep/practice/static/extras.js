@@ -236,6 +236,7 @@ const Palette = {
       ['Start a 45 minute timer', '', 'clock countdown', () => Timer.start(45 * 60000)],
       [Look.focus ? 'Leave focus mode' : 'Focus mode', 'z', 'zen distraction', () => Look.setFocus(!Look.focus)],
       ['Change to day, night or auto', '', 'theme dark light colour color', () => $('#themeBtn').click()],
+      ...Paint.SETS.map((s, i) => ['Colours: ' + s.name, '', 'theme colour color set palette ' + s.say, () => Colours.wear(i)]),
       ['Keyboard shortcuts', '?', 'keys help', () => Help.open()],
       ['Problems to solve again', '', 'review due spaced', () => this.filter('status', 'review')],
       ['Bookmarked problems', '', 'saved starred', () => this.filter('bookmarked', true)],

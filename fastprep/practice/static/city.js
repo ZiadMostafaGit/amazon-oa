@@ -54,13 +54,14 @@ const sky = { t: 0, to: 0 };                                /* 0 is day, 1 is ni
 let P3 = {};                                               /* the paints, for this moment of the day */
 const lin = h => { const m = /^#(..)(..)(..)/.exec(h) || [0, 'ff', 'ff', 'ff']; return [1, 2, 3].map(i => { const c = parseInt(m[i], 16) / 255; return c <= .04045 ? c / 12.92 : Math.pow((c + .055) / 1.055, 2.4); }); };
 const mix = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
-const DAY = Paint.DAY;
-const NIGHT = Paint.NIGHT;
 const DUSK = { lo: '#c8602f', hi: '#ffb866', board: '#e8924c', road: '#ffd9a6', white: '#ffe9cf', plinth: '#ffdcb4', tree: '#ffd0a0' };
-const HUE = Object.fromEntries(Object.entries(Paint.hues).map(([k, v]) => [k, lin(v)])), DARKHUE = Object.fromEntries(Object.entries(Paint.night).map(([k, v]) => [k, lin(v)])), hue = b => { const k = Paint.NAMES[b.t.i % Paint.NAMES.length]; return mix(HUE[k], DARKHUE[k], P3.n); },
-  softOf = b => SOFT[Paint.NAMES[b.t.i % Paint.NAMES.length]], SOFT = Object.fromEntries(Object.entries(Paint.hues).map(([k, v]) => [k, k === 'blue' && v === Paint.C.blue ? '#a9cbff' : Paint.mix('#ffffff', v, .34)]));      /* a topic's own colour, the same as its machine: soft, then full once solved */
+/* a topic's own colour, the same as its machine: soft, then full once solved */
+let HUE, HUEN, SOFT;
+function tones() { const all = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, lin(v)])); HUE = all(Paint.hues); HUEN = all(Paint.huesN); SOFT = all(Paint.soft); }
+tones();
+const hue = b => { const k = Paint.hueOf(b.t.i); return mix(HUE[k], HUEN[k], P3.n); };
 function paints(t) {
-  const n = smooth((t - .3) / .6), dusk = Math.pow(Math.max(0, 1 - Math.abs(t - .4) / .34), 1.2) * .8; P3 = { n };
+  const n = smooth((t - .3) / .6), dusk = Math.pow(Math.max(0, 1 - Math.abs(t - .4) / .34), 1.2) * .8; const DAY = Paint.DAY, NIGHT = Paint.NIGHT; P3 = { n };
   for (const k in DAY) { P3[k] = mix(lin(DAY[k]), lin(NIGHT[k]), n); if (DUSK[k]) P3[k] = mix(P3[k], lin(DUSK[k]), dusk); }
   /* the sun goes down on one side, the moon comes up on the other */
   const day = t < .5, k = day ? smooth(t / .5) : smooth((t - .5) / .5), az = day ? lerp(-1.22, -1.5, k) : lerp(1.75, 2.0, k), elv = day ? lerp(.56, .06, k) : lerp(.08, .7, k);
@@ -163,7 +164,7 @@ function write(b) {
   const fl = b.flat.x, k = hs(b), focus = place.b === b && place.name !== 'home', open = smooth(Math.max(b.spread.x / .4, focus ? quiet.x : 0)), fade = focus ? 0 : 1, night = lampAt(b.t.i);
   scene.put(b.plinth, { x: b.x, y: b.y + BASE / 2, z: b.z, w: 6, h: BASE, d: 6, c: P3.plinth, bevel: .05, fade });
   for (const f of b.floors) {
-    const s = f.show.x, q = f.squash.x, wide = (1 + (1 - q) * .2) * (s < 1 ? .6 + .4 * s : 1), lit = f.paint.x, white = P3.white, own = hue(b), c = mix(mix(mix(lin(softOf(b)).map((v, q) => v * lerp(1, white[q], .85)), white, .85 * P3.n), own, lit), [1, .9, .75], f.flash * (1 - .5 * sky.t)), y = floorY(f);
+    const s = f.show.x, q = f.squash.x, wide = (1 + (1 - q) * .2) * (s < 1 ? .6 + .4 * s : 1), lit = f.paint.x, white = P3.white, own = hue(b), c = mix(mix(mix(SOFT[Paint.hueOf(b.t.i)].map((v, q) => v * lerp(1, white[q], .85)), white, .85 * P3.n), own, lit), [1, .9, .75], f.flash * (1 - .5 * sky.t)), y = floorY(f);
     let ox = 0, oz = f.slide.x; if (f.held) { ox = crane.lx - b.x; oz = crane.lz - b.z; }
     const glow = lit * night * (1 - .75 * f.flash * 0) + f.flash * .6 * sky.t;
     for (const p of f.parts) {
@@ -658,6 +659,8 @@ function wire() {
   /* the drawing changes homes, and the bar above it changes height with the page: measure again whenever what was measured is no longer true */
   const watch = new ResizeObserver(() => { const st = $('#cityStage'); if (!scene || asleep || !st.clientWidth) return; if (st.clientWidth !== W || st.clientHeight !== HH || (underBar() !== inset)) later(); }); watch.observe($('#cityStage')); watch.observe($('#top')); addEventListener('keydown', keys, true);
   new MutationObserver(() => { const to = document.documentElement.classList.contains('is-light') ? 0 : 1; if (to !== sky.to) { sky.to = to; if (!scene || asleep || document.hidden || still()) { sky.t = to; release(); } else hold(); if (scene) wake(); } if (!scene) host.classList.toggle('night', !!to); }).observe(document.documentElement, { attributeFilter: ['class'] });
+  /* another colour set: painted at once, so the change can open out over the city as over any page */
+  addEventListener('paint', () => { tones(); if (!holding) keep(); painted = -1; if (Path.redraw) Path.redraw(); if (!scene || asleep) return; cancelAnimationFrame(raf); last = performance.now(); frame(last); wake(); });
 }
 const underBar = () => View.current() !== 'solve' && parseFloat(getComputedStyle(host).getPropertyValue('--under')) ? $('#top').offsetHeight : 0;
 function sizes() { inset = underBar(); const st = $('#cityStage'); W = Math.max(1, st.clientWidth); HH = Math.max(1, st.clientHeight); small = innerWidth <= 900; }

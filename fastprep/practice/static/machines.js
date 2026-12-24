@@ -11,16 +11,20 @@ const Machines = (() => {
 const C = { ...Paint.C, white: '#FFFFFF', ink: '#15141A' };
 const PAPER = ['#DAE1E6', '#CBD5DB', '#E5EAED'];
 /* a: main shapes, b: the active part, c: third colour, t: text on the flat colour */
-const SCHEME = {
-  red: { bg: C.red, a: C.white, b: C.ink, c: C.pink, t: C.white },
-  blue: { bg: C.blue, a: C.white, b: C.yel, c: C.pink, t: C.white },
-  yel: { bg: C.yel, a: C.ink, b: C.red, c: C.white, t: C.ink },
-  pink: { bg: C.pink, a: C.blue, b: C.ink, c: C.white, t: C.ink },
-  green: { bg: C.green, a: C.white, b: C.ink, c: C.yel, t: C.ink },
-  sky: { bg: C.sky, a: C.blue, b: C.ink, c: C.white, t: C.ink }
-};
-for (const k in SCHEME) SCHEME[k].soft = Paint.soft(SCHEME[k].bg);      // before anything is solved
-/* solved offline so that no two neighbours share a colour in the 7, 4 and 2 column walls */
+const SCHEME = { red: {}, blue: {}, yel: {}, pink: {}, green: {}, sky: {} };
+function dress() {
+  Object.assign(C, Paint.C);
+  const to = {
+    red: { bg: C.red, a: C.white, b: C.ink, c: C.pink, t: C.white },
+    blue: { bg: C.blue, a: C.white, b: C.yel, c: C.pink, t: C.white },
+    yel: { bg: C.yel, a: C.ink, b: C.red, c: C.white, t: C.ink },
+    pink: { bg: C.pink, a: C.blue, b: C.ink, c: C.white, t: C.ink },
+    green: { bg: C.green, a: C.white, b: C.ink, c: C.yel, t: C.ink },
+    sky: { bg: C.sky, a: C.blue, b: C.ink, c: C.white, t: C.ink }
+  };
+  for (const k in to) Object.assign(SCHEME[k], to[k], { pale: Paint.pale(k, false), paleN: Paint.pale(k, true) });      // pale: before anything is solved
+}
+dress(); addEventListener('paint', dress);
 const COLOUR = Paint.NAMES;
 
 /* ---------- the pen: the same drawing calls give ink line-work on paper, or solid shapes on colour ---------- */

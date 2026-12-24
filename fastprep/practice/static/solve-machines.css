@@ -1,45 +1,18 @@
-/* solve-machines.css: the solving screen when a problem is opened from the wall of machines.
+/* solve-machines.css: the solving screen.
  *
- * One flat blue side with the problem on it and the replay at its foot, one white side
- * (ink in a dark theme) with the code, ruled in ink. Square, no shadows. Yellow is what
- * you run and where you are in a replay; red is what went wrong. Everything is under
- * :root.look-machines body.solving and works by giving the tokens of skin.css other
- * values, so a control that is not named here still belongs. Loaded last. */
+ * One flat coloured side with the problem's title on it and the replay at its foot, one paper
+ * side with the code, ruled in ink. Square, no shadows. --m-side is that colour and --m-on what
+ * is written on it; --m-hot is what you run and where you are in a replay; red is what went
+ * wrong. The values, for each colour set by day and by night, are in paint.js. Loaded last. */
 
 :root.look-machines body.solving{
-  /* ------------------------------------------------------------- the colours */
-  --m-blue:#2336D8; --m-deep:#1A2AAE; --m-red:#DE3216; --m-yellow:#FFC21A; --m-yellow-hi:#FFD25A; --m-pink:#FFA0B2; --m-ink:#15141A; --m-step:#FFE59A; --m-pale:#DDE2FF;
   --sans:Archivo,"Hanken Grotesk",system-ui,sans-serif;
-  --radius:0px; --radius-sm:0px; --lie:none; --shadow:none; --strip:0px!important;
-  --ground:var(--m-blue); --ground-hi:var(--m-blue); --ground-lo:var(--m-deep); --on-ground:#fff; --on-ground-dim:var(--m-pale); --ground-line:#fff;
-  --bg:#fff; --pane:#fff; --board:#fff; --raised:#F1F3F6; --raised-2:#E2E7EC; --line:#C6CFD5; --line-soft:#DDE3E8; --line-strong:#15141A; --rule:#15141A;
-  --ink:#15141A; --ink-strong:#15141A; --ink-dim:#4A505A; --ink-faint:#5C6470;
-  --accent:#2336D8; --accent-soft:#E1E5FF; --press:#15141A; --press-hi:#33323C; --on-press:#fff; --solved:#15141A; --solved-ink:#15141A;
-  --good:#2336D8; --good-soft:#E1E5FF; --bad:#C62A10; --bad-soft:#FDE5E0; --warn:#7A5200; --warn-soft:#FFF0C4;
-  --edge:transparent; --cast:transparent; --key:transparent; --key-press:transparent; --veil:rgba(21,20,26,.6);
-  --code-kw:#2336D8; --code-str:#A33A08; --code-num:#C22A10; --code-com:#66707A; --code-def:#15141A;
-}
-:root.look-machines:not(.is-light) body.solving{
-  --m-step:#503F05;
-  --bg:#15141A; --pane:#15141A; --board:#1F1E26; --raised:#23222B; --raised-2:#33323E; --line:#474654; --line-soft:#33323E; --line-strong:#8F8EA0; --rule:#5B5A6B;
-  --ink:#F0F1F5; --ink-strong:#fff; --ink-dim:#C3C5D0; --ink-faint:#A3A5B3;
-  --accent:#A7B2FF; --accent-soft:#2A3170; --press:#fff; --press-hi:#DDE2FF; --on-press:#15141A; --solved:#fff; --solved-ink:#fff;
-  --good:#A7B2FF; --good-soft:#262C5E; --bad:#FF8468; --bad-soft:#4A1D14; --warn:#FFC21A; --warn-soft:#3D3110; --veil:rgba(0,0,0,.66);
-  --code-kw:#A7B2FF; --code-str:#FFBC93; --code-num:#FF9C85; --code-com:#A0A2AF; --code-def:#fff;
 }
 
 :root.look-machines body.solving{
-  /* the blue side is the same blue by day and by night */
-  :is(#problemPane,#replay){
-    --bg:var(--m-blue); --pane:var(--m-blue); --board:var(--m-blue); --raised:var(--m-deep); --raised-2:var(--m-deep); --line:rgba(255,255,255,.42); --line-soft:rgba(255,255,255,.3); --line-strong:#fff; --rule:#fff;
-    --ink:#fff; --ink-strong:#fff; --ink-dim:#E3E7FF; --ink-faint:var(--m-pale);
-    --accent:var(--m-yellow); --accent-soft:var(--m-deep); --press:#fff; --press-hi:#E1E5FF; --on-press:var(--m-ink); --solved:#fff; --solved-ink:#fff;
-    --good:#fff; --good-soft:var(--m-deep); --bad:#FFC0B2; --bad-soft:#8E1F0C; --warn:var(--m-yellow); --warn-soft:var(--m-deep); --on-ground:var(--m-yellow);
-    --code-def:#fff;
-    background:var(--m-blue); color:#fff;
-  }
+  :is(#problemPane,#replay){background:var(--m-side);color:var(--m-on)}
   /* code shown on the blue side keeps its paper */
-  #problemPane :is(.code-view,.df){--code-def:#15141A;--bg:#fff;--raised:#F1F3F6;--line:#C6CFD5;--ink:#15141A;--ink-strong:#15141A;--ink-dim:#4A505A;--ink-faint:#5C6470;--good:#2336D8;--good-soft:#E1E5FF;--bad:#C62A10;--bad-soft:#FDE5E0;background:var(--bg);color:var(--ink);border:0}
+  #problemPane :is(.code-view,.df){background:var(--bg);color:var(--ink);border:0}
 
   /* ------------------------------------------------------------ square, flat */
   :is(#top,#workspace,#mockBar,.pop,.cmdk,.CodeMirror-hints,.lsp-doc,.lsp-tip,.timerpanel,#modal) :not(.k-tree .dr-n b,.co-mark,.co-mark *,h1){letter-spacing:0}
@@ -47,17 +20,17 @@
   :is(.pop,.cmdk-card,.CodeMirror-hints,.CodeMirror-lint-tooltip,.lsp-doc,.lsp-tip,.timerpanel,#tip){border-radius:0}
   :is(.btn,kbd,.pop,.cmdk-card,.CodeMirror-hints,.lsp-doc,.lsp-tip,.timerpanel,.fp-rename,.fp-find,.modal-card){box-shadow:none}
   :is(.pop,.CodeMirror-hints.CodeMirror-hints,.CodeMirror-lint-tooltip,.lsp-doc,.lsp-tip,.fp-rename,.timerpanel,.CodeMirror .fp-find){border:2px solid var(--rule)}
-  :focus-visible{outline-color:var(--m-yellow)}
+  :focus-visible{outline-color:var(--m-hot)}
   #editorPane :focus-visible,:is(.pop,.cmdk,#modal,.timerpanel) :focus-visible{outline-color:var(--accent)} .timerpanel :is(input,button):focus-visible{border-color:var(--rule)}
   .btn{border:2px solid var(--line-strong);font-weight:700;font-stretch:96%}
   .btn:active:not(:disabled){transform:translateY(2px)}
   .cmdk-card{border:2px solid var(--rule)}
 
   /* ----------------------------------------------------------------- the top */
-  #top{background:var(--m-blue);color:#fff;padding-left:0}
+  #top{background:var(--m-side);color:var(--m-on);padding-left:0}
   #top #backBtn{align-self:stretch;height:auto;margin-right:12px;padding:0 20px 0 14px;background:var(--m-ink);color:#fff;font-weight:700}
-  #top #backBtn:hover{background:#fff;color:var(--m-ink)}
-  #top .iconbtn[aria-pressed=true]{background:#fff;color:var(--m-ink)}
+  #top #backBtn:hover{background:#33323c}
+  #top .iconbtn[aria-pressed=true]{background:var(--m-on);color:var(--m-side)}
   /* the strip of the city building belongs to the other look: its room goes to the work */
   #strip{display:none!important}
 
@@ -65,48 +38,42 @@
   #workspace{--gap:0px;padding:0;background:var(--bg)}
   :is(#problemPane,#editorPane){box-shadow:none}
   #splitter{flex:0 0 14px;margin:0 -7px;z-index:8}
-  #splitter::after{background:var(--m-yellow);width:6px;height:64px}
+  #splitter::after{background:var(--m-hot);width:6px;height:64px}
   #hsplit::after{background:var(--accent);height:6px;width:64px}
   .beside #hsplit::after{width:6px;height:64px}
-  #workspace.no-problem #problemOpen{width:44px;margin:0;background:var(--m-blue);color:#fff;box-shadow:none;font-weight:700}
+  #workspace.no-problem #problemOpen{width:44px;margin:0;background:var(--m-side);color:var(--m-on);box-shadow:none;font-weight:700}
 
   /* ----------------------------------------------------- the problem, on blue */
   .pp-tabs{height:52px;padding:0 12px 0 22px;border-bottom:0}
-  .pp-tab{font-weight:650;color:#fff}
-  .pp-tab[aria-selected=true]::after{height:4px;bottom:6px;background:#fff}
+  .pp-tab{font-weight:650;color:var(--m-on)}
+  .pp-tab[aria-selected=true]::after{height:4px;bottom:6px;background:var(--m-on)}
   .problem-head{padding:16px 32px 0}
   .problem-head h1{margin:0 0 14px;font:850 clamp(32px,9.6cqw,68px)/.95 var(--sans);font-stretch:62%;letter-spacing:-.005em}
-  .problem-head .meta-row>*{font-weight:600;color:#fff}
+  .problem-head .meta-row>*{font-weight:600;color:var(--m-on)}
   .problem-head .meta-row :is(.lvl,.tag.company,.tag.company:not(.topic)){font-weight:700}
-  .problem-head :is(.linkbtn.reveal,.tag.topic,.rowlabel){color:#fff}
+  .problem-head :is(.linkbtn.reveal,.tag.topic,.rowlabel){color:var(--m-on)}
   .problem-head .statusbar{gap:0;margin-top:18px}
-  .problem-head .statusbtn{height:38px;margin:0 -2px -2px 0;border:2px solid #fff;color:#fff;font-weight:650}
+  .problem-head .statusbtn{height:38px;margin:0 -2px -2px 0;border:2px solid var(--m-on);color:var(--m-on);font-weight:650}
   .problem-head .statusbtn:hover{background:var(--m-deep)!important}
-  .problem-head .statusbtn[aria-pressed=true]{--ink:var(--m-blue);--solved:var(--m-blue);background:#fff!important;border-color:#fff;color:var(--m-blue)!important;font-weight:750}
+  .problem-head .statusbtn[aria-pressed=true]{--ink:var(--m-side);--solved:var(--m-side);background:var(--m-on)!important;border-color:var(--m-on);color:var(--m-side)!important;font-weight:750}
   .problem-body{padding:26px 32px 48px}
   .problem-body .prose{font-size:17px;line-height:1.62;font-weight:420;word-spacing:.08em} .problem-body .btn{word-spacing:.12em}
   .problem-body>section:first-child>h2.section:first-child{margin-top:0}
   .problem-body h2.section{font-weight:800;font-stretch:90%;font-size:19px}
   #problemPane :is(input,textarea,select):not([type=range],[type=checkbox]){border-width:2px}
-  #replay .btn{background:none} #replay .btn:hover:not(:disabled){background:#fff;color:var(--m-blue)}
+  #replay .btn{background:none} #replay .btn:hover:not(:disabled){background:var(--m-on);color:var(--m-side)}
 
   /* what you read sits on paper, dark on light (light on ink in a dark theme): blue is for the title and the machine */
-  #problem{--read:#F3F5F7;background:var(--read)}
-  :is(.pp-tabs,.problem-head){background:var(--m-blue)}
+  #problem{background:var(--read)}
+  :is(.pp-tabs,.problem-head){background:var(--m-side)}
   .problem-head{padding-bottom:22px}
-  #problemPane .problem-body{
-    --bg:var(--read); --pane:var(--read); --board:#fff; --raised:#E4E8ED; --raised-2:#DDE2E8; --line:#BFC8D0; --line-soft:#D5DBE1; --line-strong:#15141A; --rule:#15141A;
-    --ink:#1B1A21; --ink-strong:#15141A; --ink-dim:#474D57; --ink-faint:#59616C;
-    --accent:#2336D8; --accent-soft:#DDE2FF; --press:#15141A; --press-hi:#33323C; --on-press:#fff; --solved:#15141A; --solved-ink:#15141A; --on-ground:#15141A;
-    --good:#2336D8; --good-soft:#DDE2FF; --bad:#C62A10; --bad-soft:#FBE0DA; --warn:#7A5200; --warn-soft:#FFF0C4; --code-def:#15141A;
-    color:var(--ink);
-  }
+  #problemPane .problem-body{color:var(--ink)}
   .problem-body .io{border:2px solid var(--rule);background:var(--board)} .problem-body .io-row.out{border-top:2px solid var(--rule);background:none}
   .problem-body a{color:var(--accent)}
   .problem-body .btn{background:none} .problem-body .btn:hover:not(:disabled){background:var(--press);color:var(--on-press)}
   .problem-body .btn.primary{background:var(--press);border-color:var(--press);color:var(--on-press);box-shadow:none}
   .problem-body :focus-visible{outline-color:var(--accent)}
-  #replay .btn.primary{background:#fff;border-color:#fff;color:var(--m-blue);box-shadow:none}
+  #replay .btn.primary{background:var(--m-on);border-color:var(--m-on);color:var(--m-side);box-shadow:none}
 
   /* ------------------------------------------------------------ the code side */
   .wbar{height:52px;gap:0;padding:0;border-bottom:2px solid var(--rule)}
@@ -124,10 +91,10 @@
   .fp-pairs :is(.cm-pair0,.cm-pair2){color:var(--ink)!important} .fp-pairs .cm-pair1{color:var(--ink-faint)!important}
   .CodeMirror .rp-at{background:var(--m-step);box-shadow:none}
   .CodeMirror .rp-at .CodeMirror-activeline-background{background:none}
-  .rp-inline.now{padding:1px 8px;background:var(--m-blue);color:#fff} .rp-inline.now.bad{background:var(--m-red);color:#fff}
+  .rp-inline.now{padding:1px 8px;background:var(--m-side);color:var(--m-on)} .rp-inline.now.bad{background:var(--m-red);color:#fff}
   .fp-hits{width:42px} .fp-hit{padding-right:7px;border-right:4px solid var(--accent)}
   .wb-line{height:32px;border-top:2px solid var(--rule);font-weight:550}
-  .vm{font-weight:800} .vm.visual{background:var(--m-blue);color:#fff} .vm.replace{background:var(--m-red);color:#fff}
+  .vm{font-weight:800} .vm.visual{background:var(--m-side);color:var(--m-on)} .vm.replace{background:var(--m-red);color:#fff}
   :is(.wb-note,.wb-warn){border-bottom:2px solid var(--rule)}
 
   /* ------------------------------------------ the tests: joined rows of squares */
@@ -147,9 +114,9 @@
   .wb-acts .btn:hover:not(:disabled){background:var(--raised-2)}
   .wb-acts .btn:active:not(:disabled){transform:none;background:var(--press);color:var(--on-press)}
   .wb-acts .btn:disabled{opacity:1;color:var(--ink-faint)}
-  .wb-acts .btn.primary{padding:0 24px;border-color:var(--rule);background:var(--m-yellow);color:var(--m-ink);font-weight:800;font-stretch:112%;font-size:17px;box-shadow:none}
-  .wb-acts .btn.primary:hover:not(:disabled){background:var(--m-yellow-hi);border-color:var(--rule);color:var(--m-ink)}
-  .wb-acts .btn.primary:active:not(:disabled){transform:none;background:var(--m-ink);color:var(--m-yellow)}
+  .wb-acts .btn.primary{padding:0 24px;border-color:var(--rule);background:var(--m-hot);color:var(--m-hotx);font-weight:800;font-stretch:112%;font-size:17px;box-shadow:none}
+  .wb-acts .btn.primary:hover:not(:disabled){background:var(--m-hot-hi);border-color:var(--rule);color:var(--m-ink)}
+  .wb-acts .btn.primary:active:not(:disabled){transform:none;background:var(--m-ink);color:var(--m-hot)}
   .wb-acts .btn.primary:disabled{background:var(--raised-2);color:var(--ink-faint)}
 
   /* ---------------------------------------------------------------- the dock */
@@ -159,15 +126,15 @@
   .dock-tab[aria-selected=true]{background:var(--press);color:var(--on-press)} .dock-tab[aria-selected=true]::after{content:none}
   .tp-head h3{font-weight:850;font-stretch:76%;font-size:24px}
   .tp-foot{border-top:2px solid var(--rule)}
-  #testsPanel .accepted{border-top:0;border-left:10px solid var(--m-yellow);background:var(--raised)}
+  #testsPanel .accepted{border-top:0;border-left:10px solid var(--m-hot);background:var(--raised)}
   :is(.tf,.scr) textarea{border-width:2px}
 
   /* -------------------------------- the stage: shapes, what happened, controls */
-  .stage{position:relative;flex:none;display:flex;flex-direction:column;min-height:0;max-height:76%;background:var(--m-blue)}
+  .stage{position:relative;flex:none;display:flex;flex-direction:column;min-height:0;max-height:76%;background:var(--m-side)}
   .stage:has(.rp-bar){flex:0 0 var(--stage,46%)}
   .stage-split{position:absolute;z-index:3;left:0;right:0;top:-6px;height:12px;cursor:row-resize;touch-action:none}
   .stage-split::after{content:"";position:absolute;left:0;right:0;top:5px;height:2px;background:none}
-  .stage-split:is(:hover,:focus-visible)::after{top:3px;height:6px;background:var(--m-yellow)}
+  .stage-split:is(:hover,:focus-visible)::after{top:3px;height:6px;background:var(--m-hot)}
   #replay{flex:1 1 0;min-height:0;font-family:var(--sans)}
   .stage #replay:not(:has(.rp-bar)){flex:none}
   /* before a run it stays low, so the reading has the height */
@@ -177,62 +144,55 @@
   #replay .rp-main{display:flex;flex-direction:column;gap:12px;padding:16px 32px 8px} #replay .rp-views{gap:14px 28px} #replay .rp-plain{order:2;margin:0;font-size:15px} #replay .rp-out{order:3;margin:0}
   #replay .rp-plain[hidden]{display:none}
   .stage .rp-body{overflow:auto} .stage .rp-main{flex:1 0 auto;overflow:visible}
-  #replay .rp-say{padding:6px 32px 8px;min-height:62px;font:600 18px/1.4 var(--sans);letter-spacing:0;color:#fff}
-  #replay .rp-say code{background:var(--m-deep);color:#fff}
+  #replay .rp-say{padding:6px 32px 8px;min-height:62px;font:600 18px/1.4 var(--sans);letter-spacing:0;color:var(--m-on)}
+  #replay .rp-say code{background:var(--m-deep);color:var(--m-on)}
   #replay .rp-say .bad{padding:3px 8px;background:var(--m-red);color:#fff;font-weight:750;-webkit-box-decoration-break:clone;box-decoration-break:clone}
   #replay .rp-bar{flex-wrap:wrap;padding:4px 32px 18px;gap:8px 12px}
   #replay .rp-moves{gap:8px}
-  #replay .rp-b{width:42px;height:42px;border:2px solid #fff;color:#fff} #replay .rp-b:hover:not(:disabled){background:var(--m-deep)} #replay .rp-b:disabled{color:#fff;opacity:.5}
-  #replay .rp-b.main,#replay .rp-b.main:hover:not(:disabled){background:#fff;color:var(--m-ink)}
+  #replay .rp-b{width:42px;height:42px;border:2px solid var(--m-on);color:var(--m-on)} #replay .rp-b:hover:not(:disabled){background:var(--m-deep)} #replay .rp-b:disabled{color:var(--m-on);opacity:.5}
+  #replay .rp-b.main,#replay .rp-b.main:hover:not(:disabled){background:var(--m-on);color:var(--m-side)}
   #replay .rp-jump{gap:6px} .stage #replay .rp-jump{flex:1 1 100%} .stage #replay .rp-jump select{flex:1 1 0;max-width:180px}
-  #replay .rp-jump select{height:36px;border:2px solid #fff;background-color:var(--m-blue);color:#fff} #replay .rp-jump .rp-b{width:36px;height:36px}
+  #replay .rp-jump select{height:36px;border:2px solid var(--m-on);background-color:var(--m-side);color:var(--m-on)} #replay .rp-jump .rp-b{width:36px;height:36px}
   .stage #replay .rp-l{display:inline} .stage #replay .rp-track{order:0;flex:1 1 120px}
-  #replay .rp-num{min-width:0;color:#fff;font-weight:650}
-  #replay .rp-track{height:42px} #replay .rp-track svg{inset:0 0 11px;height:31px} #replay .rp-track .sky{fill:rgba(255,255,255,.2)} #replay .rp-track .past{fill:rgba(255,255,255,.34);opacity:1} #replay .rp-track.flat svg{display:none}
-  #replay .rp-track::before,#replay .rp-track::after{bottom:9px;height:4px;background:#fff} #replay .rp-track::before{opacity:.4}
-  #replay .rp-knob{top:auto;bottom:2px;width:18px;height:18px;margin-left:-9px;background:var(--m-yellow);box-shadow:0 0 0 3px var(--m-blue)} #replay .rp-knob::after{content:none}
+  #replay .rp-num{min-width:0;color:var(--m-on);font-weight:650}
+  #replay .rp-track{height:42px} #replay .rp-track svg{inset:0 0 11px;height:31px} #replay .rp-track .sky{fill:color-mix(in srgb,var(--m-on) 20%,transparent)} #replay .rp-track .past{fill:color-mix(in srgb,var(--m-on) 34%,transparent);opacity:1} #replay .rp-track.flat svg{display:none}
+  #replay .rp-track::before,#replay .rp-track::after{bottom:9px;height:4px;background:var(--m-on)} #replay .rp-track::before{opacity:.4}
+  #replay .rp-knob{top:auto;bottom:2px;width:18px;height:18px;margin-left:-9px;background:var(--m-hot);box-shadow:0 0 0 3px var(--m-side)} #replay .rp-knob::after{content:none}
   #replay .rp-track.flat::before,#replay .rp-track.flat::after{bottom:19px} #replay .rp-track.flat .rp-knob{bottom:12px} #replay .rp-track.flat .rp-ticks b{bottom:14px} #replay .rp-track.flat .rp-ticks b:is(.bad,.back){bottom:10px}
-  #replay .rp-ticks b{bottom:4px;height:14px;background:#fff} #replay .rp-ticks b:is(.bad,.back){bottom:0;width:7px;height:22px;margin-left:-3.5px;background:var(--m-red);box-shadow:0 0 0 2px #fff}
-  #replay :is(.rp-name,.rp-v b){color:#fff;font-weight:500} #replay .rp-v i{font-weight:750} #replay .rp-v.new i{background:#fff;color:var(--m-blue)} #replay .rp-view.new>.rp-name{color:#fff}
-  #replay .dr-kv{border:2px solid #fff} #replay .dr-kv b{background:none;padding-right:2px;font-weight:500} #replay .dr-kv i{font-weight:750} #replay .dr-kv.new{background:#fff} #replay .dr-kv.new :is(b,i){background:none;color:var(--m-blue)}
+  #replay .rp-ticks b{bottom:4px;height:14px;background:var(--m-on)} #replay .rp-ticks b:is(.bad,.back){bottom:0;width:7px;height:22px;margin-left:-3.5px;background:var(--m-red);box-shadow:0 0 0 2px var(--m-on)}
+  #replay :is(.rp-name,.rp-v b){color:var(--m-on);font-weight:500} #replay .rp-v i{font-weight:750} #replay .rp-v.new i{background:var(--m-fill);color:var(--m-cut)} #replay .rp-view.new>.rp-name{color:var(--m-on)}
+  #replay .dr-kv{border:2px solid var(--m-on)} #replay .dr-kv b{background:none;padding-right:2px;font-weight:500} #replay .dr-kv i{font-weight:750} #replay .dr-kv.new{background:var(--m-fill)} #replay .dr-kv.new :is(b,i){background:none;color:var(--m-cut)}
   #replay.old .rp-body{opacity:.7}
 
   /* one value, one shape, in the order they first appear: circle, square, triangle, diamond, pentagon */
-  .shaped .dr-idx span{color:var(--m-pale);font-family:var(--sans)}
-  .shaped .dr-c{position:relative;z-index:1;isolation:isolate;height:var(--w);border:0;background:none;color:var(--m-blue);font:700 calc(var(--w)*.4)/1 var(--sans);overflow:visible}
-  .shaped .dr-c::before{content:"";position:absolute;z-index:-1;inset:13%;background:#fff;clip-path:circle(50%)}
+  .shaped .dr-idx span{color:var(--m-soft);font-family:var(--sans)}
+  .shaped .dr-c{position:relative;z-index:1;isolation:isolate;height:var(--w);border:0;background:none;color:var(--m-cut);font:700 calc(var(--w)*.4)/1 var(--sans);overflow:visible}
+  .shaped .dr-c::before{content:"";position:absolute;z-index:-1;inset:13%;background:var(--m-fill);clip-path:circle(50%)}
   .shaped .s1::before{clip-path:none}
   .shaped .s2::before{clip-path:polygon(50% 0,100% 100%,0 100%)} .shaped .s2{place-items:end center;padding-bottom:calc(var(--w)*.18)}
   .shaped .s3::before{inset:7%;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
   .shaped .s4::before{inset:11%;clip-path:polygon(50% 0,100% 40%,82% 100%,18% 100%,0 40%)}
   .shaped.long .dr-c{font-size:calc(var(--w)*.28)} .shaped.long .s2::before{inset:2% 0 13%} .shaped.long .s3::before{inset:0}
-  .shaped .on:not(.w),.shaped .new:not(.w){color:var(--m-ink)} .shaped .on:not(.w)::before{background:var(--m-yellow)}
-  .shaped .w{color:#fff} .shaped .w::before{background:var(--m-blue)}
+  .shaped .on:not(.w){color:var(--m-hotx)} .shaped .on:not(.w)::before{background:var(--m-hot)}
+  .shaped .w{color:var(--m-on)} .shaped .w::before{background:var(--m-side)}
   .shaped .dr-c.new{color:var(--m-ink)} .shaped .dr-c.new::before{background:var(--m-pink)}
-  .shaped .dr-win{top:17px;height:var(--w);border:0;background:#fff}
-  .shaped .dr-p{top:12px;padding:0 2px;font:700 14px/18px var(--sans);font-stretch:84%;color:var(--m-yellow)} .shaped .dr-p.lo{color:#fff}
+  .shaped .dr-win{top:17px;height:var(--w);border:0;background:var(--m-fill)}
+  .shaped .dr-p{top:12px;padding:0 2px;font:700 14px/18px var(--sans);font-stretch:84%;color:var(--m-hot)} .shaped .dr-p.lo{color:var(--m-on)}
   .shaped .dr-p.first::before{top:-11px;margin-left:-8px;border:8px solid transparent;border-top:0;border-bottom:11px solid currentColor}
-  .shaped .dr-p.back{background:var(--m-red);color:#fff;box-shadow:0 0 0 2px #fff}
+  .shaped .dr-p.back{background:var(--m-red);color:#fff;box-shadow:0 0 0 2px var(--m-on)}
   .shaped .dr-ptrs{margin-bottom:6px}
-  .shaped:is(.stack,.queue)::after,.shaped.queue::before{top:calc(var(--w)/2 - 9px);color:#fff}
+  .shaped:is(.stack,.queue)::after,.shaped.queue::before{top:calc(var(--w)/2 - 9px);color:var(--m-on)}
   /* a grid is ruled in white: yellow is where it looks, filled is what it has seen */
-  #replay .dr-grid td{border:2px solid rgba(255,255,255,.6);color:#fff;font-weight:650} #replay .dr-grid th{color:var(--m-pale)}
-  #replay .dr-grid td.seen{background:#fff;color:var(--m-blue)} #replay .dr-grid td.new{background:var(--m-pink);color:var(--m-ink)} #replay .dr-grid td.on{background:var(--m-yellow);color:var(--m-ink);box-shadow:none}
+  #replay .dr-grid td{border:2px solid color-mix(in srgb,var(--m-on) 60%,transparent);color:var(--m-on);font-weight:650} #replay .dr-grid th{color:var(--m-soft)}
+  #replay .dr-grid td.seen{background:var(--m-fill);color:var(--m-cut)} #replay .dr-grid td.new{background:var(--m-pink);color:var(--m-ink)} #replay .dr-grid td.on{background:var(--m-hot);color:var(--m-hotx);box-shadow:none}
   /* nodes: outlined, filled on the way down, yellow where a name points */
-  #replay .dr-n b{border:2.5px solid #fff;background:var(--m-blue);color:#fff;font-family:var(--sans);font-weight:750} #replay .dr-n.open b{background:#fff;color:var(--m-blue)}
-  #replay .dr-n.on b{border-color:var(--m-yellow);background:var(--m-yellow);color:var(--m-ink)} #replay .dr-n.new b{border-color:var(--m-pink);background:var(--m-pink);color:var(--m-ink)}
-  #replay .dr-n span{background:var(--m-blue);color:#fff}
-  #replay .dr-graph path{stroke:#fff;stroke-width:2.5} #replay .dr-graph path.plain{stroke:rgba(255,255,255,.6)} #replay .dr-graph path.walk{stroke:#fff;stroke-width:5} #replay .dr-graph path.new{stroke:var(--m-pink);stroke-width:4}
-  #replay .rp-calls{border-color:#fff;background:none} #replay .rp-call{border:2px solid #fff;margin:0 0 -2px} #replay .rp-call.on{background:#fff;color:var(--m-blue)}
+  #replay .dr-n b{border:2.5px solid var(--m-on);background:var(--m-side);color:var(--m-on);font-family:var(--sans);font-weight:750} #replay .dr-n.open b{background:var(--m-fill);color:var(--m-cut)}
+  #replay .dr-n.on b{border-color:var(--m-hot);background:var(--m-hot);color:var(--m-hotx)} #replay .dr-n.new b{border-color:var(--m-pink);background:var(--m-pink);color:var(--m-ink)}
+  #replay .dr-n span{background:var(--m-side);color:var(--m-on)}
+  #replay .dr-graph path{stroke:var(--m-on);stroke-width:2.5} #replay .dr-graph path.plain{stroke:color-mix(in srgb,var(--m-on) 60%,transparent)} #replay .dr-graph path.walk{stroke:var(--m-on);stroke-width:5} #replay .dr-graph path.new{stroke:var(--m-pink);stroke-width:4}
+  #replay .rp-calls{border-color:var(--m-on);background:none} #replay .rp-call{border:2px solid var(--m-on);margin:0 0 -2px} #replay .rp-call.on{background:var(--m-on);color:var(--m-side)}
   .stage .rp-calls{padding:12px 32px 14px}
 }
-:root.look-machines:not(.is-light) body.solving #problem{--read:#1C1B22}
-:root.look-machines:not(.is-light) body.solving #problemPane .problem-body{
-  --board:#15141A; --raised:#2B2A34; --raised-2:#33323E; --line:#4C4B5A; --line-soft:#373642; --line-strong:#A5A4B5; --rule:#6E6D7F;
-  --ink:#E6E7ED; --ink-strong:#fff; --ink-dim:#C3C5D0; --ink-faint:#A9ABB8;
-  --accent:#A7B2FF; --accent-soft:#2A3170; --press:#fff; --press-hi:#DDE2FF; --on-press:#15141A; --solved:#fff; --solved-ink:#fff; --on-ground:#fff;
-  --good:#A7B2FF; --good-soft:#262C5E; --bad:#FF8468; --bad-soft:#4A1D14; --warn:#FFC21A; --warn-soft:#3D3110; --code-def:#fff}
-:root.look-machines:not(.is-light) body.solving #problemPane :is(.code-view,.df){--code-def:#fff;--bg:#15141A;--raised:#23222B;--line:#474654;--ink:#F0F1F5;--ink-strong:#fff;--ink-dim:#C3C5D0;--ink-faint:#A3A5B3;--good:#A7B2FF;--good-soft:#262C5E;--bad:#FF8468;--bad-soft:#4A1D14}
 /* a low, wide window: the controls share one line so the picture has the height */
 @media (min-width:861px) and (max-height:820px){
   :root.look-machines body.solving .dock{

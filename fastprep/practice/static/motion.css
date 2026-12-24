@@ -125,6 +125,8 @@
 ::view-transition-new(problem-title),::view-transition-new(problem-logo),::view-transition-new(top){animation:none;mix-blend-mode:normal}
 ::view-transition-new(problem-title){height:100%;width:auto;overflow:clip}
 @media (min-width:721px){ html.vt #top{view-transition-name:top} }
+/* the new colours arrive finished: nothing fades on its own while they open out */
+html.vt-theme *,html.vt-theme *::before,html.vt-theme *::after{transition:none!important}
 html.vt-theme::view-transition-old(root),html.vt-theme::view-transition-new(root){animation:none;mix-blend-mode:normal}
 
 /* ----------------------------------------------------------------- phone */
