@@ -203,10 +203,16 @@ class TestSameSandbox(unittest.TestCase):
                 "    except OSError:\n"
                 "        pass\n"
                 "    return len(found)\n" % (os.path.abspath(runner.__file__), os.path.expanduser("~/.bashrc")))
-        if runner.sandbox_kind() == "subprocess":
+        kind = runner.sandbox_kind()
+        if kind == "subprocess":
             self.skipTest("no bubblewrap on this machine")
         out = trace(code, case("0", n=("int", "1")))
-        self.assertTrue(out["result"]["ok"], out)
+        if kind.startswith("bubblewrap"):
+            self.assertTrue(out["result"]["ok"], out)
+        else:
+            # run as nobody the app's own source can be seen, as in Run tests; nothing can be written
+            self.assertNotIn("wrote", str(out["steps"]))
+            self.assertIn("PermissionError", str(out["steps"]))
 
     def test_it_cannot_reach_the_network(self):
         if runner.sandbox_kind() != "bubblewrap":
