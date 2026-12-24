@@ -32,6 +32,12 @@ def _env(workdir: str, **more) -> dict:
 
 
 # ---------------------------------------------------------------------------
+def _gopls():
+    """On the PATH, or where `go install` puts it."""
+    own = os.path.join(os.path.expanduser("~"), "go", "bin", "gopls")
+    return shutil.which("gopls") or (own if os.access(own, os.X_OK) else None)
+
+
 class GoSpec(lsp.Spec):
     name = "go"
     language_id = "go"
@@ -41,10 +47,10 @@ class GoSpec(lsp.Spec):
     probe = ("package main\n\nimport \"strings\"\n\nvar _ = strings.\n", 4, 16, "Builder")
 
     def available(self):
-        return bool(shutil.which("gopls") and shutil.which("go"))
+        return bool(_gopls() and shutil.which("go"))
 
     def argv(self, workdir):
-        return [shutil.which("gopls"), "serve"]
+        return [_gopls(), "serve"]
 
     def env(self, workdir):
         cache = os.path.join(workdir, ".cache")

@@ -255,11 +255,11 @@ function address(id) {
   state.wallNode = id; pushUrl(); if (!id) return;
   const p = new URLSearchParams(location.search); p.set('node', id); history.replaceState(history.state, '', '?' + p.toString());
 }
+const ready = () => made || (made = City.load().then(() => { make(); wire(); q('.wwait').hidden = true; }).catch(e => { made = null; throw e; }));
 /* the wall, or one topic of it */
 async function show(id) {
   const from = view.name; View.open('machines'); state.wallNode = id || ''; address(id || '');
-  if (!made) made = City.load().then(() => { make(); wire(); }).catch(e => { made = null; throw e; });
-  try { await made; } catch (e) { q('.wwait').hidden = false; q('.wwait').textContent = 'The wall could not load: ' + e.message; return; }
+  try { await ready(); } catch (e) { q('.wwait').hidden = false; q('.wwait').textContent = 'The wall could not load: ' + e.message; return; }
   if (View.current() !== 'machines' || (state.wallNode || '') !== (id || '')) return;
   q('.wwait').hidden = true; const first = !awake && !cv.width0; awake = true; leaving = null; tw = null; chain = null; stopWin(); closeOne(true);
   const i = id ? TOPICS.findIndex(t => t.id === id) : -1; nxt = nextUp(); layout(); words(); tiles.forEach(t => { t.dirty = true; });
@@ -271,7 +271,7 @@ async function show(id) {
 }
 function toggle() { View.current() === 'machines' && view.name === 'home' ? View.leave() : show(); }
 /* called by views.js when the page changes */
-function sync(now) { if (now === 'machines') look(true); else { if (now === 'today' || now === 'path') look(false); awake = false; } }
+function sync(now) { if (now === 'machines') look(true); else { if (now === 'today' || now === 'path') look(false); awake = false; if (now === 'solve' && on()) ready().catch(() => {}); } }
 const goBack = () => { if (view.name === 'win') go('home'); else if (opened) closeOne(); else if (view.name === 'topic') go('home'); };
 
 function wire() {

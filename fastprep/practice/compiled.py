@@ -18,6 +18,8 @@ import re
 import secrets
 import shutil
 import signal
+import subprocess
+import tempfile
 import threading
 import time
 
@@ -48,6 +50,71 @@ CLIPPY_ALLOW = ["clippy::needless_range_loop", "clippy::comparison_chain",
                 "clippy::upper_case_acronyms", "clippy::module_inception"]
 
 
+# where the sandbox sees a library prepared on this machine
+GO_BOX = "/fp-gostd"
+
+
+def _go_importcfg() -> str:
+    """The list of packages by the paths the compiler will see: a library
+    prepared on this machine is mounted at GO_BOX inside bubblewrap."""
+    if GO_BOX in runner.EXTRA_RO and runner.sandbox_kind().startswith("bubblewrap"):
+        return GO_BOX + "/importcfg.box"
+    return GO_IMPORTCFG
+
+
+def _go_home(goroot: str) -> str:
+    """Where this machine's own copy of the prepared library goes: one folder
+    per Go version, so an upgrade of Go prepares it again."""
+    try:
+        with open(os.path.join(goroot, "VERSION")) as f:
+            version = f.readline().strip()
+    except OSError:
+        version = "go"
+    base = os.environ.get("XDG_CACHE_HOME") or os.path.join(os.path.expanduser("~"), ".cache")
+    return os.path.join(base, "fp-gostd", re.sub(r"[^\w.+-]", "_", version) or "go")
+
+
+def prepare_go(say=print) -> bool:
+    """Outside the Docker image nothing has compiled Go's standard library for
+    the runner, and Go would be read only. Where Go itself is installed, do
+    that once, as the Dockerfile does. True when Go can run."""
+    global GOROOT, GO_COMPILE, GO_LINK, GO_IMPORTCFG, HAS_GO
+    go = _which("go")
+    if HAS_GO or not go or not os.path.exists(GO_COMPILE) or os.environ.get("FP_GO_IMPORTCFG"):
+        return HAS_GO
+    home = _go_home(GOROOT)
+    say("  go        preparing the standard library, once (about a minute)")
+    os.makedirs(os.path.dirname(home), exist_ok=True)
+    tmp = tempfile.mkdtemp(prefix=".new-", dir=os.path.dirname(home))
+    try:
+        env = dict(os.environ, CGO_ENABLED="0", GOCACHE=os.path.join(tmp, "build"), GOFLAGS="",
+                   GOTOOLCHAIN="local", GOWORK="off", GO111MODULE="on")
+        out = subprocess.run([go, "list", "-export", "-f", "{{if .Export}}{{.ImportPath}}={{.Export}}{{end}}", "std"],
+                             cwd=tmp, env=env, capture_output=True, text=True, timeout=900, check=True).stdout
+        lib, names = os.path.join(tmp, "lib"), []
+        for line in out.splitlines():
+            name, _, built = line.partition("=")
+            if built:
+                to = os.path.join(lib, "pkg", name + ".a")
+                os.makedirs(os.path.dirname(to), exist_ok=True)
+                shutil.copyfile(built, to)
+                names.append(name)
+        for cfg, at in (("importcfg", home), ("importcfg.box", GO_BOX)):
+            with open(os.path.join(lib, cfg), "w") as f:
+                f.writelines("packagefile %s=%s/pkg/%s.a\n" % (n, at, n) for n in names)
+        if not os.path.exists(home):
+            os.rename(lib, home)
+    except (OSError, subprocess.SubprocessError) as e:
+        say("  go        could not prepare it, so Go stays read only: %s"
+            % ((getattr(e, "stderr", None) or str(e)).strip()[-300:]))
+        return False
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    GOROOT, GO_COMPILE, GO_LINK, GO_IMPORTCFG, HAS_GO = _go_tools()
+    LANGS["go"] = _go_cfg()
+    return HAS_GO
+
+
 def _go_tools():
     """The Go compiler and linker, called directly against the precompiled
     standard library (FP_GO_IMPORTCFG, built into the image) - no go command,
@@ -59,6 +126,10 @@ def _go_tools():
             goroot = os.path.dirname(os.path.dirname(go))
     tooldir = os.path.join(goroot, "pkg", "tool", "linux_amd64") if goroot else ""
     cfg = os.environ.get("FP_GO_IMPORTCFG") or "/usr/local/share/fp-gostd/importcfg"
+    if goroot and not os.path.exists(cfg):
+        cfg = os.path.join(_go_home(goroot), "importcfg")
+        if os.path.exists(cfg):
+            runner.EXTRA_RO[GO_BOX] = os.path.dirname(cfg)
     tools = [os.path.join(tooldir, t) for t in ("compile", "link")]
     ok = bool(goroot) and all(os.path.exists(t) for t in tools) and os.path.exists(cfg)
     return goroot, tools[0], tools[1], cfg, ok
@@ -124,12 +195,13 @@ def _rust_cfg():
 
 
 def _go_cfg():
-    base = [GO_COMPILE, "-p", "main", "-importcfg", GO_IMPORTCFG, "-pack", "-complete"]
+    def base():
+        return [GO_COMPILE, "-p", "main", "-importcfg", _go_importcfg(), "-pack", "-complete"]
     return {
         "label": "Go", "runnable": HAS_GO,
-        "compile": lambda names: [base + ["-o", "main.a"] + names,
-                                  [GO_LINK, "-s", "-w", "-importcfg", GO_IMPORTCFG, "-o", "main", "main.a"]],
-        "check": lambda names: base + ["-e", "-o", "chk.a"] + names,
+        "compile": lambda names: [base() + ["-o", "main.a"] + names,
+                                  [GO_LINK, "-s", "-w", "-importcfg", _go_importcfg(), "-o", "main", "main.a"]],
+        "check": lambda names: base() + ["-e", "-o", "chk.a"] + names,
         "run": lambda main=None: ["./main"],
         # goroutines run on OS threads, which count against RLIMIT_NPROC
         "mem": 2 << 30, "nproc": 256, "stackMB": None, "runMemMB": runner.MEMORY_BYTES >> 20,

@@ -179,6 +179,13 @@ def _preexec(limit_here: bool):
     return fn
 
 
+# Read-only folders outside /usr a compiler needs, by the path the sandbox sees
+# them at (compiled.py: Go's prepared standard library, when it was built on this
+# machine rather than in the image). Never their own path: that would show whose
+# home folder they are in.
+EXTRA_RO: dict = {}
+
+
 def _bwrap_argv(python: str, flags: list | None = None) -> list[str]:
     argv = [BWRAP,
             "--unshare-all",          # no network, pid, ipc, uts, cgroup, user
@@ -197,6 +204,8 @@ def _bwrap_argv(python: str, flags: list | None = None) -> list[str]:
     for path in ("/usr", "/lib", "/lib64", "/bin", "/sbin", "/etc/alternatives"):
         if os.path.exists(path):
             argv += ["--ro-bind", path, path]
+    for inside, path in EXTRA_RO.items():
+        argv += ["--ro-bind", path, inside]
     return argv + [python, "-I", "-S", "-"]
 
 

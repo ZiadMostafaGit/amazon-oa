@@ -1175,6 +1175,7 @@ def main() -> int:
                                else "open: no FP_PASSWORD set"))
     print("\n  -> %s\n" % url)
 
+    compiled.prepare_go()
     # rust-analyzer takes a few seconds to load the standard library; start it
     # now so the first Rust completion doesn't wait for that
     if compiled.runnable("rust") and rustide.RA and os.environ.get("FP_RUST_IDE", "1") != "0":
