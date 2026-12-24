@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="city.css">
 <link rel="stylesheet" href="solve.css">
 <link rel="stylesheet" href="pages.css">
+<link rel="stylesheet" href="wall.css">
 <script>try{var t=localStorage.getItem('fp:theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;window.fpPaintLight=function(){var r=document.documentElement,d=r.dataset.theme;r.classList.toggle('is-light',d==='light'||(!d&&matchMedia('(prefers-color-scheme: light)').matches))};fpPaintLight();matchMedia('(prefers-color-scheme: light)').addEventListener('change',fpPaintLight);if(localStorage.getItem('fp:focus')==='1')document.documentElement.classList.add('focus')}catch(e){}</script>
 </head>
 <body>
@@ -40,6 +41,10 @@
     <button id="pathBtn" class="navbtn" title="Back to the whole city  (h)" aria-pressed="false">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9l6-3v14M10 20V3l9 4v13M2 20h20M14 9.5v.01M14 13.5v.01"/></svg>
       <span>City</span>
+    </button>
+    <button id="wallBtn" class="navbtn" title="The topics as moving machines  (m)" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8v8H3zM17.5 3l4.5 8h-9zM13.5 13.5h8v8h-8z"/><circle cx="7" cy="17.5" r="4"/></svg>
+      <span>Machines</span>
     </button>
     <button id="menuBtn" class="navbtn" title="Every reported problem, with filters  (b)" aria-pressed="false">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v4H3zM3 12h18M3 16h18M3 20h12"/></svg>
@@ -194,6 +199,28 @@
 </main>
 <div id="cityCover" aria-hidden="true"></div>
 
+<!-- ============ machines: the same topics as a wall of moving machines (wall.js) ============ -->
+<main id="wallView" hidden>
+  <div class="ww">
+    <canvas aria-hidden="true"></canvas>
+    <section class="wn" aria-label="Next problem"><div class="in">
+      <p class="k"></p><h2></h2><p class="c"></p>
+      <div class="f"><button class="wbig">Solve it</button><p class="s"></p></div>
+    </div></section>
+  </div>
+  <section class="wt away">
+    <div class="wscrub" role="slider" tabindex="0" aria-valuemin="1" aria-valuemax="10" aria-valuenow="1"><i></i></div>
+    <div class="wp">
+      <div class="wscroll"><header class="whead"><h1 tabindex="-1"></h1><p class="n"></p><p class="h"></p></header><ul class="wl"></ul></div>
+      <div class="wone"><h2 tabindex="-1"></h2><div class="rest"><p class="c"></p><p class="st"></p><button class="wbig"></button></div></div>
+    </div>
+  </section>
+  <div class="wsolve away" aria-hidden="true"><div class="wside"></div><div class="wwork"></div></div>
+  <section class="wwin away" aria-live="polite"><div class="msg"><p class="txt"></p><div class="go"><button class="wres">See your results</button><button class="wbig">Back to the wall</button></div></div></section>
+  <button class="wback away">All topics</button>
+  <p class="wwait" role="status">Setting up the machines</p>
+</main>
+
 <div id="modal" hidden></div>
 
 
@@ -331,6 +358,7 @@
 <script src="cityscape.js"></script>
 <script src="citykit.js"></script>
 <script src="city.js"></script>
+<script src="wall.js"></script>
 <script src="today.js"></script>
 <script src="shell.js"></script>
 <script src="extras.js"></script>

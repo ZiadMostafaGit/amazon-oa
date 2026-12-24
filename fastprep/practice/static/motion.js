@@ -156,57 +156,10 @@ const Motion = {
   },
 };
 
-/* ------------------------------------------------------------ the test rail */
-/* One cell per test, in order. It fills as the verdict lands, stays above the
-   output, and each cell is a button that goes to its test. */
-const Rail = {
-  sizes: {},             // how many tests a problem had last time, to draw the right number while waiting
-
-  key(include) { return (state.current ? state.current.id : '') + ':' + (include || 'all'); },
-
-  waiting(include) {
-    const d = state.current || {};
-    const n = this.sizes[this.key(include)] || (d.progress && d.progress.total) || (d.cases || []).length || 5;
-    const r = el('div', 'rail waiting');
-    r.setAttribute('role', 'status');
-    r.setAttribute('aria-label', 'Running the tests');
-    for (let i = 0; i < Math.min(n, 60); i++) { const c = el('i', 'rail-cell'); c.style.setProperty('--i', i); r.append(c); }
-    r.style.setProperty('--n', Math.min(n, 60));
-    return r;
-  },
-
-  /* boxes[i] is the card that explains results[i] */
-  done(results, boxes, include) {
-    const known = results.filter(t => t.ok != null);
-    City.progress(known.filter(t => t.ok).length, known.length);
-    this.sizes[this.key(include)] = results.length;
-    const r = el('div', 'rail');
-    r.setAttribute('role', 'group');
-    r.setAttribute('aria-label', 'Tests');
-    const gap = Math.min(45, 520 / Math.max(1, results.length));
-    results.forEach((t, i) => {
-      const how = t.ok == null ? 'ran' : t.ok ? 'pass' : 'fail';
-      const c = el('button', 'rail-cell ' + how);
-      c.title = (t.label || 'Case ' + (i + 1)) + ': ' + { ran: 'ran', pass: 'passed', fail: 'failed' }[how];
-      c.setAttribute('aria-label', c.title);
-      c.style.setProperty('--d', Math.round(i * gap) + 'ms');
-      c.onclick = () => this.goTo(boxes[i]);
-      r.append(c);
-    });
-    return r;
-  },
-
-  goTo(box) {
-    if (!box) return;
-    box.scrollIntoView({ block: 'center', behavior: Motion.on ? 'smooth' : 'auto' });
-    Motion.play(box, [{ background: 'var(--accent-soft)' }, {}], { duration: 900, easing: 'ease-out' });
-  },
-};
-
 /* What an accepted submission earns: the facts, and the way on. */
 function acceptedCard(out) {
   const d = state.current, res = out.results || [];
-  City.accepted({ id: d.id, out });                  // the floor is set in the city; this card stays here to come back to
+  Wall.accepted({ id: d.id, out });                  // the floor is set in the city; this card stays here to come back to
   const card = el('div', 'accepted');
   card.innerHTML = '<svg class="acc-mark" viewBox="0 0 48 48" aria-hidden="true">' +
     '<circle cx="24" cy="24" r="21" pathLength="1"/><path d="M15 24.5l6.2 6.2L33.5 18" pathLength="1"/></svg>';

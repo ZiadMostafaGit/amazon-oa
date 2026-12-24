@@ -111,8 +111,8 @@ body.mocking :is(.stuck,.linkbtn.reveal,.fixwhy,.pathbar,.postmortem){display:no
   #backTo,.place b:not(:only-child){display:none}
   #timerBtn:not(.run,.hold,.warn,.crit,.up) #timerFace{display:none}
   .stepper{margin:0}
-  #nav{position:fixed;z-index:35;left:0;bottom:0;width:80%;height:var(--bottom);padding:6px 4px calc(6px + env(safe-area-inset-bottom)) 8px;gap:0;background:var(--ground);box-shadow:0 -1px 0 var(--ground-line)}
-  body:not(.solving) #top #searchBtn{position:fixed;z-index:35;right:0;bottom:0;width:20%;height:var(--bottom);padding:6px 8px calc(6px + env(safe-area-inset-bottom)) 4px;border-radius:0;background:var(--ground);gap:5px;box-shadow:0 -1px 0 var(--ground-line)}
+  #nav{position:fixed;z-index:35;left:0;bottom:0;width:83.4%;height:var(--bottom);padding:6px 4px calc(6px + env(safe-area-inset-bottom)) 8px;gap:0;background:var(--ground);box-shadow:0 -1px 0 var(--ground-line)}
+  body:not(.solving) #top #searchBtn{position:fixed;z-index:35;right:0;bottom:0;width:16.6%;height:var(--bottom);padding:6px 8px calc(6px + env(safe-area-inset-bottom)) 4px;border-radius:0;background:var(--ground);gap:5px;box-shadow:0 -1px 0 var(--ground-line)}
   .navbtn,body:not(.solving) #searchBtn{flex:1 1 0;flex-direction:column;justify-content:center;gap:5px;min-height:50px;padding-left:0;padding-right:0;font:620 12.5px/1 var(--sans);letter-spacing:-.01em}
   .navbtn{height:auto}
   .navbtn svg{display:block !important;width:21px !important;height:21px !important}

@@ -11,7 +11,7 @@ const Shell = {
   last: null,            // the last page that was showing
   pressed: null,         // where the last press was, for things that open out of it
 
-  NAMES: { today: 'City', path: 'City', problems: 'Problems', study: 'Study', find: 'Find' },
+  NAMES: { today: 'City', path: 'City', machines: 'Machines', problems: 'Problems', study: 'Study', find: 'Find' },
 
   wire() {
     document.addEventListener('pointerdown', (e) => { this.pressed = { x: e.clientX, y: e.clientY, at: Date.now() }; }, true);
@@ -50,13 +50,13 @@ const Shell = {
     if (now === 'solve') {
       if (this.last) this.from = this.last;
     } else {
-      this.last = { view: now, topic: state.topic || '', node: state.pathNode || '' };
+      this.last = { view: now, topic: state.topic || '', node: state.pathNode || state.wallNode || '' };
       if (now === 'study' && Study.current && Study.current.slug === state.topic) this.last.title = Study.current.title;
     }
     const from = this.from || { view: 'today' };
     $('#backBtn').hidden = now !== 'solve';
     $('#backTo').textContent = this.NAMES[from.view];
-    $('#backBtn').title = 'Back to ' + (from.title || { today: 'the city', path: 'the building' }[from.view] || this.NAMES[from.view]);
+    $('#backBtn').title = 'Back to ' + (from.title || { today: 'the city', path: 'the building', machines: 'the machines' }[from.view] || this.NAMES[from.view]);
     this.placed();
   },
 
@@ -65,6 +65,7 @@ const Shell = {
     if (f.view === 'problems') Motion.back(() => Browse.show());
     else if (f.view === 'study') f.topic ? Study.open(f.topic) : Study.openIndex();
     else if (f.view === 'find') Finder.open();
+    else if (f.view === 'machines') Wall.show(f.node || '');
     else if (f.view === 'path') Motion.back(() => Path.show(f.node || undefined));
     else Motion.back(() => Today.show());
   },
@@ -328,7 +329,7 @@ const Sign = {
 const Help = {
   /* [place, the views it belongs to, [[keys, what]]]. Another script may push its own. */
   GROUPS: [
-    ['Anywhere', '', [['Ctrl K', 'Go to anything'], ['h', 'City'], ['b', 'Problems'], ['s', 'Study'], ['f', 'Find a problem from its text'],
+    ['Anywhere', '', [['Ctrl K', 'Go to anything'], ['h', 'City'], ['m', 'Machines'], ['b', 'Problems'], ['s', 'Study'], ['f', 'Find a problem from its text'],
       ['p', 'The topic you are on'], ['t', 'Timer'], ['?', 'This sheet'], ['Esc', 'Close, or go back']]],
     ['Problems', 'problems', [['/', 'Search'], ['j  k', 'Down and up the list'], ['Enter', 'Open the problem'], ['r', 'Reverse the order'], ['x', 'Remove the last filter']]],
     ['Solving', 'solve', [['j  k', 'Next and previous problem'], ['/', 'Problems, beside the editor'], ['z', 'Only the problem and the editor'],

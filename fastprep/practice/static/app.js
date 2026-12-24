@@ -28,10 +28,10 @@ const state = {
   editors: {},           // one per language of this problem: each keeps its cursor and undo
   vim: localStorage.getItem('fp:vim') === '1',
   relno: localStorage.getItem('fp:relno') !== '0',
-  fontSize: parseInt(localStorage.getItem('fp:fs') || (innerWidth > 860 ? '16' : '14'), 10),
+  fontSize: parseInt(localStorage.getItem('fp:fs') || (innerWidth > 860 ? '17' : '14'), 10),
   paneTab: 'problem',    // which part of the statement pane shows
   bulkText: null,
-  topic: '', studyOpen: false, topics: null, finderOpen: false, pathOpen: false, todayOpen: false,
+  topic: '', studyOpen: false, topics: null, finderOpen: false, pathOpen: false, todayOpen: false, wallOpen: false,
   browseOpen: false, drawerOpen: false, mock: null,
 };
 
@@ -1505,7 +1505,8 @@ function renderResults(out, include) {
   /* when everything passed the row of ticks says it; the panel opens only for
      something to read */
   if (!all || out.submitted) Bench.dock('tests');
-  if (typeof City !== 'undefined' && City.progress) City.progress(out.passed, out.total);
+  Replay.follow();
+  if (typeof City !== 'undefined' && City.progress && !Bench.machines()) City.progress(out.passed, out.total);
   if (all && include !== 'custom') Growth.ask();
 }
 
@@ -1747,6 +1748,7 @@ async function boot() {
   else if (state.wantTopicList || state.wantView === 'study') Study.openIndex();
   else if (state.wantFind || state.wantView === 'find') Finder.open();
   else if (state.wantView === 'path') Path.show();
+  else if (state.wantView === 'machines' || (state.wantView === 'today' && Wall.on() && !/[?&]view=/.test(location.search))) Wall.show(new URLSearchParams(location.search).get('node') || '');
   else if (state.wantView === 'problems') Browse.show();
   else if (state.wantView === 'today') Today.show();
   else if (wanted && !state.current) { Today.show(); openProblem(wanted); }
@@ -1766,10 +1768,11 @@ async function boot() {
   };
   $('#sort').onchange = (e) => { state.sort = e.target.value; state.dir = ''; paintDirButton(); reload(); };
   $('#dir').onclick = () => { flipDirection(); reload(); };
-  $('#homeBtn').onclick = (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); Today.show(); };
+  $('#homeBtn').onclick = (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); Wall.on() ? Wall.show() : Today.show(); };
   $('#searchBtn').onclick = () => Palette.open();
   $('#pathBtn').onclick = () => Path.toggle();
   $('#todayBtn').onclick = () => Today.toggle();
+  $('#wallBtn').onclick = () => Wall.toggle();
   $('#studyBtn').onclick = () => (state.studyOpen ? Study.close() : Study.openIndex());
   $('#prevBtn').onclick = () => step(-1);
   $('#nextBtn').onclick = () => step(1);
@@ -1827,6 +1830,7 @@ async function boot() {
     if (e.key === 'b') { Browse.toggle(); return; }
     if (e.key === 'p') { Path.toggle(); return; }
     if (e.key === 'h') { Today.toggle(); return; }
+    if (e.key === 'm') { Wall.toggle(); return; }
     if (e.key === 'z') { Look.setFocus(!Look.focus); return; }
     if (e.key === 'f') { e.preventDefault(); Finder.toggle(); return; }
     if (e.key === 't') { Timer.toggle(); return; }

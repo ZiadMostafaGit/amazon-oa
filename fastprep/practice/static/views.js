@@ -13,6 +13,7 @@ const View = {
   PAGES: {
     today:    { flag: 'todayOpen',  pane: '#todayView', btn: '#todayBtn' },
     path:     { flag: 'pathOpen',   pane: '#todayView', btn: '#pathBtn' },      // the same city, with one building open
+    machines: { flag: 'wallOpen',   pane: '#wallView',  btn: '#wallBtn' },      // the same topics as a wall of machines
     problems: { flag: 'browseOpen', pane: null,         btn: '#menuBtn' },   // #drawer, see sync()
     study:    { flag: 'studyOpen',  pane: '#study',     btn: '#studyBtn' },
     find:     { flag: 'finderOpen', pane: '#finder',    btn: '#findBtn' },
@@ -29,6 +30,7 @@ const View = {
     const v = this.current();
     if (v === 'solve') return 'solve:' + (state.current ? state.current.id : '');
     if (v === 'path') return 'path:' + (state.pathNode || '');
+    if (v === 'machines') return 'machines:' + (state.wallNode || '');
     return v === 'study' ? 'study:' + (state.topic || 'all') : v;
   },
 
@@ -37,6 +39,7 @@ const View = {
     Object.entries(this.PAGES).forEach(([k, p]) => { state[p.flag] = k === name; });
     if (name !== 'study') state.topic = '';
     if (name !== 'path') state.pathNode = '';
+    if (name !== 'machines') state.wallNode = '';
     state.drawerOpen = false;
     this.sync();
   },
@@ -58,6 +61,7 @@ const View = {
     new Set(Object.values(this.PAGES).map(p => p.pane).filter(Boolean)).forEach(q => { $(q).hidden = q !== pane; });
     $('#workspace').hidden = now !== 'solve';
     document.body.classList.toggle('solving', now === 'solve');
+    document.body.classList.toggle('walling', now === 'machines');
     /* one problem browser, two places: a full page, or a drawer over the editor */
     const drawer = $('#drawer');
     const sliding = state.drawerOpen && drawer.hidden;
@@ -67,8 +71,9 @@ const View = {
     Motion.mark();
     if (sliding) Motion.play(drawer, [{ transform: 'translateX(-100%)' }, { transform: 'none' }], { duration: 360 });
     const was = this.shown, city = (v) => v === 'today' || v === 'path';
+    Wall.sync(now);
     City.sync(now, was);                      // the drawing follows: whole, at the edge of the workspace, or asleep
-    if (was && was !== now && !city(now) && !(now === 'solve' && city(was))) {
+    if (was && was !== now && !city(now) && now !== 'machines' && !(now === 'solve' && city(was))) {
       const order = Object.keys(this.PAGES);
       if (now === 'solve') Motion.enter($('#workspace'), 0, 10);
       else {
@@ -93,9 +98,10 @@ const View = {
     $('#q').value = state.q;
     const v = state.wantTopic || state.wantTopicList ? 'study' : state.wantView || (id ? 'solve' : 'today');
     const node = new URLSearchParams(location.search).get('node') || '';
-    this.lastKey = v === 'solve' ? 'solve:' + id : v === 'study' ? 'study:' + (state.wantTopic || 'all') : v === 'path' ? 'path:' + node : v;
+    this.lastKey = v === 'solve' ? 'solve:' + id : v === 'study' ? 'study:' + (state.wantTopic || 'all') : v === 'path' || v === 'machines' ? v + ':' + node : v;
     if (state.wantTopic) Study.open(state.wantTopic);
     else if (v === 'study') Study.openIndex();
+    else if (v === 'machines') Wall.show(node);
     else if (v === 'path') node ? Path.show(node) : Today.show();
     else if (v === 'problems') Browse.show();
     else if (v === 'find') Finder.open();

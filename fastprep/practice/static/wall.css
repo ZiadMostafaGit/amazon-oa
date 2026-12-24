@@ -1,0 +1,97 @@
+/* wall.css: the Machines page (wall.js). Flat colour, ink rules and Archivo from its
+ * narrowest to its widest. The colours are the machines' own and the same by day and night. */
+
+#wallView{position:relative;height:calc(100dvh - var(--top) - var(--bottom));overflow:hidden;background:#DAE1E6;color:#15141A;font:400 16px/1.45 Archivo,Arial,sans-serif;letter-spacing:0}
+#wallView[hidden],#wallView [hidden]{display:none}
+#wallView :is(h1,h2,p){margin:0;color:inherit}
+#wallView button{margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:inherit;font:inherit;letter-spacing:0;text-align:left;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#wallView .away{visibility:hidden}
+#wallView .ww{position:absolute;inset:0;overflow:hidden auto;scrollbar-width:none;outline:0}
+#wallView .ww::-webkit-scrollbar{display:none}
+#wallView .ww.lock{overflow:hidden}
+#wallView canvas{display:block;position:absolute;left:0;top:0}
+#wallView .wwait{position:absolute;left:30px;top:26px;font-size:18px}
+
+/* the tiles are real buttons over the drawing */
+#wallView .wtile{position:absolute;overflow:hidden;display:block}
+#wallView .wtile:focus{outline:0}
+#wallView .wtile:focus-visible{box-shadow:inset 0 0 0 5px #15141A,inset 0 0 0 9px #fff}
+.wplate{position:absolute;inset:auto 0 0 0;background:#15141A;color:#fff;padding:9px 12px 11px;transform:translateY(101%);transition:transform .22s cubic-bezier(.3,0,.1,1)}
+.wplate b{display:block;font-size:16px;line-height:1.08;font-weight:850;font-stretch:62%;transition:font-stretch .38s cubic-bezier(.2,.9,.2,1)}
+.wplate span{display:block;font-size:14px;font-stretch:80%;margin-top:4px}
+.wtile:is(:hover,:focus-visible) .wplate{transform:none}
+.wtile:is(:hover,:focus-visible) .wplate b{font-stretch:118%}
+.wtile:focus-visible .wplate{inset:auto 9px 9px 9px}
+.small .wplate{transform:none;transition:none;height:30px;padding:0 9px;display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--bg);color:var(--t)}
+.small .wplate b{font-size:15px;font-weight:750;font-stretch:62% !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.small .wplate span{margin:0;font-size:13px;font-weight:600;font-stretch:62%;white-space:nowrap}
+.small .big-tile .wplate{display:none}
+.small .wtile:focus-visible .wplate{inset:auto 0 0 0}
+.gone .wtile{pointer-events:none} .gone .wplate{transform:translateY(101%) !important} .gone.small .wplate{visibility:hidden}
+
+/* the next problem is part of the wall */
+#wallView .wn{position:absolute;overflow:hidden;container-type:size;color:var(--t)}
+.wn .in{position:absolute;inset:0;padding:clamp(18px,5cqw,34px);display:flex;flex-direction:column;align-items:flex-start}
+#wallView .wn h2{margin:.18em 0 .28em;font-weight:850;font-stretch:62%;font-size:clamp(28px,min(11.4cqw,15.5cqh),92px);line-height:.94;letter-spacing:-.005em;text-wrap:balance}
+.wn .k{font-size:clamp(15px,4cqw,20px);font-weight:650}
+.wn .c{font-size:clamp(14px,3.6cqw,18px)}
+.wn .f{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;width:100%}
+.wn .s{flex:1;min-width:110px;font-size:14px;line-height:1.25}
+#wallView .wbig{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;background:var(--on,#fff);color:#15141A;font-weight:800;font-stretch:112%;font-size:18px;white-space:nowrap;transition:transform .12s}
+#wallView .wbig:active{transform:translate(0,3px)}
+#wallView :is(.wbig,.wback,.wrow,.wres):focus-visible{outline:4px solid #15141A;outline-offset:-4px;box-shadow:0 0 0 4px #fff}
+
+/* one topic: its machine, to move by hand, and its problems */
+.wt{position:absolute;inset:0;pointer-events:none} .wt > *{pointer-events:auto}
+.wscrub{position:absolute;cursor:ew-resize;touch-action:pan-y;outline:0}
+.wscrub i{position:absolute;left:0;bottom:0;height:12px;background:#15141A;box-shadow:0 0 0 3px #fff}
+.wscrub:focus-visible{box-shadow:inset 0 0 0 5px #15141A,inset 0 0 0 9px #fff}
+.wp{position:absolute;color:var(--t);overflow:hidden}
+.whead{position:relative;z-index:1}
+#wallView .whead h1{font-weight:900;font-stretch:120%;font-size:clamp(30px,3.35vw,64px);line-height:.95;letter-spacing:-.015em;outline:0;text-wrap:balance}
+#wallView .whead .n{margin-top:12px;font-weight:700;font-size:17px}
+#wallView .whead .h{max-width:66ch;margin-top:4px;font-size:16px;line-height:1.4;text-wrap:pretty}
+.wscroll,.wone{position:absolute;inset:0;overflow:hidden auto;padding:26px 30px 24px;scrollbar-width:none}
+.wl{list-style:none;margin:18px -30px 0;padding:0}
+#wallView .wrow{position:relative;display:grid;grid-template-columns:14px 1fr auto;gap:0 13px;align-items:center;width:100%;min-height:var(--rh);padding:4px 30px}
+.wrow::before{content:'';width:14px;height:14px;border:2.5px solid currentColor}
+.wrow.done::before{background:currentColor}
+.wrow b{font-weight:750;font-stretch:64%;font-size:var(--rf);line-height:1}
+.wrow span{font-size:14px;font-weight:500;font-stretch:76%;text-align:right}
+#wallView .wrow:hover{background:var(--t);color:var(--bg)}
+#wallView .wrow.now{background:var(--on);color:#15141A}
+.wone{visibility:hidden}
+#wallView .wone h2{font-weight:850;font-stretch:64%;font-size:clamp(34px,4vw,72px);line-height:.95;letter-spacing:0;outline:0;text-wrap:balance}
+#wallView .wone .c{margin:14px 0 18px;font-weight:650;font-size:17px}
+#wallView .wone .st{max-width:52ch;margin-bottom:28px;font-size:clamp(17px,1.45vw,24px);line-height:1.45;white-space:pre-line;text-wrap:pretty}
+#wallView .wback{position:absolute;left:0;top:0;z-index:9;height:52px;padding:0 22px;background:#15141A;color:#fff;font-weight:700;font-size:16px;font-stretch:90%;transition:transform .3s cubic-bezier(.3,0,.1,1)}
+#wallView .wback.away{transform:translateY(-101%);transition:transform .2s,visibility 0s .2s}
+#wallView .wback:hover{background:#fff;color:#15141A}
+
+/* on the way to the solving screen */
+.wsolve{position:absolute;inset:0;pointer-events:none}
+.wside{position:absolute;inset:0 auto 0 0;background:#2336D8}
+.wwork{position:absolute;inset:0 0 0 auto;background:#fff}
+
+/* accepted */
+.wwin{position:absolute;inset:0;pointer-events:none}
+.wwin .msg{position:absolute;left:0;right:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 34px;padding:0 32px;font-weight:700;font-size:clamp(19px,2vw,32px);line-height:1.12;font-stretch:80%;opacity:0}
+.wwin.on .msg{opacity:1;pointer-events:auto}
+#wallView .wwin .txt{max-width:60%;padding:12px 18px;background:#15141A;color:#fff}
+.wwin .go{display:flex;align-items:center;gap:22px}
+#wallView .wwin .wbig{--on:#15141A;color:#fff}
+#wallView .wres{font-size:17px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+
+/* the bar above the wall is ink, with the place you are in white */
+.look-machines body.walling{background:#15141A}
+.look-machines body.walling #top{--on-ground:#fff;--ground:#15141A;--ground-line:#4a4854;--press:#fff;--on-press:#15141A;--press-hi:#fff;background:#15141A;border-radius:0}
+.look-machines body.walling #top :is(.navbtn,.iconbtn,#navMark,kbd){border-radius:0}
+.look-machines body.walling :is(#nav,#searchBtn){--ground:#15141A}
+
+@media (max-width:899px){
+  .wscroll,.wone{padding:20px 18px 24px} .wl{margin:14px -18px 0} #wallView .wrow{padding:5px 18px}
+}
+@media (max-width:559px){
+  #wallView .wwin .msg{padding:0 18px} #wallView .wwin .txt{max-width:none} .wrow span{grid-column:2;text-align:left}
+}
+@media (prefers-reduced-motion:reduce){ #wallView *{transition:none !important} }
