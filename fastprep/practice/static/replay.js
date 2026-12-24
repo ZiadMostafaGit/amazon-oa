@@ -78,6 +78,8 @@ class Recording {
     this.frames = {}; this.objects = {}; this.globals = [[-1, {}]];
     this.names = new Map();                 // variable -> the steps that changed it
     this.top = 1;
+    this.backs = [];                        // where a pointer that should only move forward went back
+    this.forward = (data.roles || {}).forward || [];
     this.steps.forEach((s, i) => this.read(s, i));
     this.placeNodes();
   }
@@ -88,11 +90,12 @@ class Recording {
     if (!f) f = this.frames[s.f] = { id: s.f, name: s.n || '', up: s.u || 0, depth: s.d, at: i, args: s.c || {}, hist: [[-1, {}]], steps: [] };
     f.steps.push(i);
     if (s.c || s.p || s.g) {
-      const vars = Object.assign({}, f.hist[f.hist.length - 1][1]);
+      const was = f.hist[f.hist.length - 1][1], vars = Object.assign({}, was);
       (s.g || []).forEach((n) => { delete vars[n]; });
       Object.assign(vars, s.c || {});
       Object.entries(s.p || {}).forEach(([n, list]) => { vars[n] = list.reduce((v, [path, x]) => Recording.put(v, path, x), vars[n]); });
       f.hist.push([i, vars]);
+      if (s.n == null) this.forward.forEach((n) => { if (Number.isInteger(was[n]) && Number.isInteger(vars[n]) && vars[n] < was[n]) this.backs.push({ at: i, name: n, from: was[n], to: vars[n] }); });
     }
     if (s.m) this.globals.push([i, Object.assign({}, this.globals[this.globals.length - 1][1], s.m)]);
     Object.entries(s.h || {}).forEach(([id, o]) => { (this.objects[id] = this.objects[id] || []).push([i, o]); });
@@ -123,6 +126,7 @@ class Recording {
   /* everything in sight: the function's own names over the module's */
   scope(i, frame) { return Object.assign({}, Recording.at(this.globals, i), this.vars(frame || this.steps[i].f, i)); }
   heap(i) { return (id) => { const h = this.objects[id]; return h ? Recording.at(h, i) : null; }; }
+  back(i) { return this.backs.filter((b) => b.at === i); }
   /* the calls that are open, the first one first */
   stack(i) {
     const out = [];
@@ -194,7 +198,8 @@ const Draw = {
     const cells = items.map((x) => (text != null ? (x === ' ' ? String.fromCharCode(160) : x) : Draw.cell(x, ctx.heap)));
     /* a short row is drawn large; a long one gives up size to stay in one view */
     const long = Math.max(0, ...cells.map((c) => c.length)), big = cells.length <= 20 && long <= 6 && !Bench.narrow.matches;
-    const w = big ? Math.max(48, long * 11.8 + 20) : Math.min(132, Math.max(36, long * 8.6 + 16));
+    const shaped = Bench.machines() && long <= 4;
+    const w = shaped ? Math.max(long > 2 ? 46 : 34, Math.min(ctx.rows > 1 ? 48 : 64, Math.floor((ctx.room - (kind ? 96 : 8)) / Math.max(1, cells.length)))) : big ? Math.max(48, long * 11.8 + 20) : Math.min(132, Math.max(36, long * 8.6 + 16));
     const at = ((roles.at || {})[name] || []).filter((k) => k !== '_' && Number.isInteger(ctx.scope[k]));
     let wrap = box.querySelector('.dr-row');
     if (!wrap) {
@@ -207,17 +212,18 @@ const Draw = {
     const [idx, line, win, ptrs] = wrap.children;
     while (line.children.length > cells.length) { line.lastChild.remove(); idx.lastChild.remove(); }
     while (line.children.length < cells.length) { line.append(el('span', 'dr-c')); idx.append(el('span', null, String(idx.children.length))); }
-    cells.forEach((c, i) => Draw.set1(line.children[i], c, 'dr-c' +
-      (old && (i >= old.length || !Val.same(old[i], items[i])) ? ' new' : '') + (at.some((k) => ctx.scope[k] === i) ? ' on' : '')));
-    wrap.className = 'dr-row ' + (big ? 'big ' : '') + kind + (cells.length ? '' : ' empty') + (at.some((k) => ctx.scope[k] < 0) ? ' out' : '');
-    idx.hidden = !!kind;
     /* the window between two of its positions */
     const span = (roles.spans || []).find(([a, b]) => at.includes(a) && at.includes(b) && ctx.scope[a] <= ctx.scope[b] && ctx.scope[b] >= 0 && ctx.scope[a] < cells.length);
+    const from = span ? Math.max(0, ctx.scope[span[0]]) : 0, to = span ? Math.min(cells.length - 1, ctx.scope[span[1]]) : -1;
+    /* in the machines look a value keeps one shape for as long as the row is there */
+    const shapes = shaped ? wrap.shapes || (wrap.shapes = new Map()) : null;
+    const shape = (c) => { if (!shapes.has(c)) shapes.set(c, shapes.size % 5); return ' s' + shapes.get(c); };
+    cells.forEach((c, i) => Draw.set1(line.children[i], c, 'dr-c' + (shapes ? shape(c) : '') + (i >= from && i <= to ? ' w' : '') +
+      (old && (i >= old.length || !Val.same(old[i], items[i])) ? ' new' : '') + (at.some((k) => ctx.scope[k] === i) ? ' on' : '')));
+    wrap.className = 'dr-row ' + (shaped ? 'shaped ' + (long > 2 ? 'long ' : '') : big ? 'big ' : '') + kind + (cells.length ? '' : ' empty') + (at.some((k) => ctx.scope[k] < 0) ? ' out' : '');
+    idx.hidden = !!kind;
     win.hidden = !span;
-    if (span) {
-      const a = Math.max(0, ctx.scope[span[0]]), b = Math.min(cells.length - 1, ctx.scope[span[1]]);
-      win.style.transform = 'translateX(' + a * w + 'px)'; win.style.width = (b - a + 1) * w + 'px';
-    }
+    if (span) { win.style.transform = 'translateX(' + from * w + 'px)'; win.style.width = (to - from + 1) * w + 'px'; }
     /* where each position points; one outside the row stands just beyond its end */
     const level = {};
     [...ptrs.children].forEach((p) => { if (!at.includes(p.dataset.k)) p.remove(); });
@@ -225,8 +231,8 @@ const Draw = {
       const i = ctx.scope[k], x = Math.max(-1, Math.min(cells.length, i)), up = level[x] = (level[x] || 0) + 1;
       let p = [...ptrs.children].find((q) => q.dataset.k === k);
       if (!p) { p = el('span'); p.dataset.k = k; ptrs.append(p); }
-      Draw.set1(p, k + (i < 0 || i >= cells.length ? ' = ' + i : ''), 'dr-p' + (up === 1 ? ' first' : ''));
-      const mid = x * w + w / 2, half = Math.min(p.textContent.length * (big ? 4.5 : 4.1), Math.max(6, mid));
+      Draw.set1(p, k + (i < 0 || i >= cells.length ? ' = ' + i : ''), 'dr-p' + (up === 1 ? ' first' : '') + ((span ? k === span[0] : k === at[0]) ? ' lo' : '') + (ctx.backs.some((b) => b.name === k) ? ' back' : ''));
+      const mid = x * w + w / 2, half = Math.min(p.textContent.length * (shaped ? 3.7 : big ? 4.5 : 4.1), Math.max(6, mid));
       p.style.setProperty('--tip', half + 'px');
       p.style.transform = 'translate(' + (mid - half) + 'px,' + (up - 1) * 19 + 'px)';
     });
@@ -429,7 +435,7 @@ const Draw = {
 
 /* ------------------------------------------------------------- the player */
 const Replay = {
-  rec: null, at: 0, timer: 0, what: null, marks: [], old: false, ticket: 0, cm: null, boxes: {},
+  rec: null, at: 0, timer: 0, what: null, marks: [], notes: new Map(), old: false, room: 480, ticket: 0, cm: null, boxes: {},
   pick: '',                                  // the variable the change buttons follow
   rate: +(localStorage.getItem('fp:rate') || 5),
   ICON: { back: 'M15 5l-8 7 8 7z', fwd: 'M9 5l8 7-8 7z', play: 'M7 4.500v15l12.500-7.500z', stop: 'M7 5h3.600v14H7zM13.400 5H17v14h-3.600z',
@@ -439,21 +445,34 @@ const Replay = {
   python() { return state.lang === 'python'; },
 
   /* ---------------------------------------------------------- getting one */
-  async open(what) {
+  /* After a run with a failing test: record that one and play up to where it goes wrong.
+     Nothing is recorded when all pass, when the test ran out of time, or when you have
+     turned this off; and nothing is left running once it stops. */
+  auto() { const v = localStorage.getItem('fp:autoplay'); return v == null || v === '' ? !!Bench.staged : v === '1'; },
+  follow() {
+    const x = Tests.failing();
+    if (!x) { if (this.old || !this.rec) this.offer(); return; }
+    if (!this.auto() || !this.python() || Tests.tabular() || x.group === 'large' || /timed out|time limit|took longer/i.test((x.r || {}).error || '')) return;
+    this.open(Tests.replayable(x), true);
+  },
+
+  async open(what, auto) {
     Bench.dock('replay');
     this.what = what;
     if (!this.python()) return this.offer();
     this.clear();
-    const mine = this.ticket, d = state.current, host = this.host();
+    const mine = this.ticket, d = state.current, host = this.host(), code = state.editor.getValue();
     host.textContent = '';
     host.append(el('p', 'rp-wait', 'Recording ' + (what.label || 'the run') + '...'));
     let out;
     try {
       out = await api('api/trace', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(Object.assign({ problemId: d.id, language: 'python', code: state.editor.getValue() },
+        body: JSON.stringify(Object.assign({ problemId: d.id, language: 'python', code },
           what.caseId != null ? { caseId: what.caseId } : { inputs: what.inputs, expected: what.expected || '' })) });
     } catch (e) { if (mine === this.ticket) this.sorry(e.message); return; }
     if (mine !== this.ticket || state.current !== d) return;
+    const typed = state.editor.getValue() !== code;       // you went on typing meanwhile
+    if (typed && auto) { this.what = null; this.offer(); return; }
     noteSandbox(out);
     if (out.sandboxError) { this.sorry('The sandbox could not start, so nothing ran. ' + out.error); return; }
     this.cm = state.editor.cm;
@@ -465,8 +484,11 @@ const Replay = {
     this.rec = new Recording(out);
     this.build();
     const s = this.start();
-    this.seek(s.at, s.why);
+    if (auto && !typed && Motion.on && s.at > 0 && !document.hidden) { this.seek(Math.max(0, s.at - this.RUNUP)); this.play(s.at, s.why.replace(/^Starts/, 'Stopped')); }
+    else this.seek(s.at, s.why);
+    if (typed) this.stale();
   },
+  RUNUP: 10,                                 // how many steps are played before the one that matters
 
   sorry(text) {
     const host = this.host(), box = el('div', 'rp-empty'), again = el('button', 'btn', 'Record again');
@@ -485,8 +507,9 @@ const Replay = {
     if (state.current.practiceFormat === 'tabular') box.append(el('p', null, 'Replay follows a Python function. This problem is SQL.'));
     else if (!this.python()) box.append(el('p', null, 'Replay works for Python only.'));
     else {
-      box.append(el('p', null, 'Pick a test and watch your code run on it, one line at a time.'));
       const c = Tests.failing() || Tests.first();
+      if (Bench.staged) this.still(box, c);
+      box.append(el('p', null, Bench.staged ? 'Run the tests, then drag through the run one step at a time.' : 'Pick a test and watch your code run on it, one line at a time.'));
       if (c) {
         const go = el('button', 'btn primary', 'Replay test ' + c.n);
         go.onclick = () => this.open(Tests.replayable(c));
@@ -495,6 +518,24 @@ const Replay = {
     }
     host.append(box);
   },
+
+  /* the first input that can be drawn, standing still, before anything has run */
+  still(box, c) {
+    this.measure();
+    for (const i of ((c || {}).c || {}).inputs || []) {
+      let v; try { v = JSON.parse(i.rawValue); } catch (e) { continue; }
+      if (!(typeof v === 'string' || Array.isArray(v)) || !v.length || v.length > 40 || /Node/.test(i.type || '')) continue;
+      const flat = typeof v === 'string' || v.every((x) => x === null || typeof x !== 'object'), table = !flat && v.every((r) => Array.isArray(r) && r.length && r.every((x) => x === null || typeof x !== 'object'));
+      if (!flat && !(table && v.length <= 8)) continue;
+      const at = el('div', 'rp-box');
+      Draw[flat ? 'row' : 'grid'](at, i.name, v, undefined, { roles: {}, scope: {}, heap: () => null, moved: [], backs: [], room: this.room });
+      box.append(at);
+      return;
+    }
+  },
+  /* how wide a drawing may be: read when the panel changes, not at every step */
+  measure() { const w = (this.host() || {}).clientWidth; if (w) this.room = w - 56; },
+  fit() { const was = this.room; this.measure(); if (this.rec && was !== this.room && !this.timer) this.paintData(this.at); },
 
   /* the step worth looking at first, and why */
   start() {
@@ -505,6 +546,7 @@ const Replay = {
     }
     if (d.capped) return { at: n - 1, why: 'Starts at the end of the recording.' };
     if (d.result && d.result.ok === false) {
+      if (r.backs.length) { if (r.names.has(r.backs[0].name)) { this.sel.value = this.pick = r.backs[0].name; this.ticks(); } return { at: r.backs[0].at, why: '' }; }
       const own = (v) => (r.names.get(v) || []).filter((i) => r.steps[i].d === 1);
       const back = ((d.roles || {}).returns || []).find((v) => own(v).length);
       if (!back) return { at: n - 1, why: 'Starts at the answer it returned.' };
@@ -517,7 +559,7 @@ const Replay = {
   /* --------------------------------------------------------- the interface */
   build() {
     const host = this.host(), r = this.rec, d = r.data, n = r.steps.length;
-    host.textContent = '';
+    host.textContent = ''; this.measure();
     if (!r.names.has(this.pick)) this.pick = ((d.roles || {}).returns || []).find((v) => r.names.has(v)) || [...r.names.keys()][0] || '';
     const btn = (icon, title, f, cls) => {
       const b = el('button', 'rp-b' + (cls ? ' ' + cls : ''));
@@ -589,6 +631,7 @@ const Replay = {
     const n = Math.max(1, this.rec.steps.length - 1), seen = new Set();
     let html = '';
     (this.rec.names.get(this.pick) || []).forEach((i) => { const x = Math.round(1000 * i / n) / 10; if (!seen.has(x)) { seen.add(x); html += '<b style="left:' + x + '%"></b>'; } });
+    this.rec.backs.forEach((b) => { html += '<b class="back" style="left:' + 100 * b.at / n + '%"></b>'; });
     this.rec.steps.forEach((s, i) => { if (s.x) html += '<b class="bad" style="left:' + 100 * i / n + '%"></b>'; });
     this.track.querySelector('.rp-ticks').innerHTML = html;
   },
@@ -614,13 +657,17 @@ const Replay = {
     this.tell('Line ' + line + ' does not run again after that, so this is the first time it ran.');
   },
   toggle() { if (this.timer) this.pause(); else this.play(); },
-  play() {
+  /* one timer, and it is gone when the last step is shown or the page is hidden */
+  play(until, why) {
     if (!this.rec) return;
-    if (this.at >= this.rec.steps.length - 1) this.seek(0);
-    this.face(true);
+    const last = this.rec.steps.length - 1, end = until == null ? last : until;
+    if (this.at >= last) this.seek(0);
+    this.face(true); clearInterval(this.timer);
     this.timer = setInterval(() => {
-      this.seek(this.at + 1);
-      if (this.at >= this.rec.steps.length - 1) this.pause();
+      if (document.hidden) { this.pause(); return; }
+      const to = this.at + 1;
+      this.seek(to, to === end ? why : '');
+      if (to >= end) this.pause();
     }, 1000 / this.rate);
   },
   pause() { if (this.timer) { clearInterval(this.timer); this.timer = 0; this.face(false); } },
@@ -639,7 +686,7 @@ const Replay = {
   /* ------------------------------------------------------------ one step */
   sentence(i, why) {
     const r = this.rec, s = r.steps[i], heap = r.heap(i), res = r.data.result || {}, f = r.frames[s.f], end = i === r.steps.length - 1;
-    const code = (t) => el('code', null, t), show = (v) => Val.show(v, heap, 70), p = document.createDocumentFragment();
+    const code = (t) => el('code', null, t), show = (v) => Val.show(v, heap, Bench.staged ? 34 : 70), most = Bench.staged ? 2 : 3, p = document.createDocumentFragment();
     if (s.x) p.append(el('b', 'bad', s.x), ' on line ' + s.l + '.');
     else if (s.e) p.append('The error left ', code(f.name), ' at line ' + s.l + '.');
     else if (s.n != null) {
@@ -655,10 +702,12 @@ const Replay = {
       else p.append('.');
     } else {
       const ch = r.changed(i), scope = r.scope(i), was = i ? r.scope(i - 1, s.f) : {};
-      if (ch.length) {
+      const gone = r.back(i)[0];
+      if (gone) p.append(el('b', 'bad', gone.name + ' moved backwards'), ', from ' + gone.from + ' to ' + gone.to + ', on line ' + s.l + '.');
+      else if (ch.length) {
         p.append('Line ' + s.l + (ch.every((n) => n in was) ? ' changed ' : ' set '));
-        ch.slice(0, 3).forEach((n, j) => p.append(j ? ', ' : '', code(n + ' = ' + show(scope[n]))));
-        p.append(ch.length > 3 ? ' and ' + (ch.length - 3) + ' more.' : '.');
+        ch.slice(0, most).forEach((n, j) => p.append(j ? ', ' : '', code(n + ' = ' + show(scope[n]))));
+        p.append(ch.length > most ? ' and ' + (ch.length - most) + ' more.' : '.');
       } else if (s.h) {
         const old = i ? r.heap(i - 1) : () => null, said = [];
         Object.entries(s.h).forEach(([id, o]) => { const w = old(id); if (w) Object.keys(o[1]).forEach((k) => { if (!Val.same(w[1][k], o[1][k])) said.push(Val.object(w) + '.' + k + ' = ' + show(o[1][k])); }); });
@@ -702,7 +751,7 @@ const Replay = {
     const collect = (v) => { if (Val.isRef(v)) refs.push(v['@']); else (Val.items(v) || []).forEach(collect); };
     stack.slice(-60).forEach((f) => Object.values(f.id === s.f ? scope : r.vars(f.id, i)).forEach((v) => { collect(v); if (f.id !== s.f && Val.isRef(v)) path.push(v['@']); }));
     collect(s.r);
-    const ctx = { rec: r, roles, scope, heap, heapWas: i ? r.heap(i - 1) : null, moved, refs: [...new Set(refs)], path };
+    const ctx = { rec: r, roles, scope, heap, heapWas: i ? r.heap(i - 1) : null, moved, refs: [...new Set(refs)], path, backs: r.back(i), room: this.room };
 
     const plain = [], want = [];
     Object.entries(scope).forEach(([name, v]) => {
@@ -718,6 +767,7 @@ const Replay = {
     /* what is indexed comes first, then the rest in the order it appeared */
     const rank = ([n, k]) => ((roles.at || {})[n] || (roles.cells || {})[n] ? 0 : (roles.kinds || {})[n] ? 1 : { row: 2, grid: 2, map: 2, set: 2 }[k] || 3);
     const order = [...shapes].map((k) => ['@' + k, k]).concat(want.sort((a, b) => rank(a) - rank(b)));
+    ctx.rows = order.filter(([, k]) => k === 'row').length;
     const keep = new Set(order.map(([n]) => n));
     Object.keys(this.boxes).forEach((n) => { if (!keep.has(n)) { this.boxes[n].node.remove(); delete this.boxes[n]; } });
     let last = null;
@@ -767,14 +817,20 @@ const Replay = {
     const h = cm.addLineClass(n - 1, 'wrap', cls);
     this.marks.push({ clear: () => cm.removeLineClass(h, 'wrap', cls) });
   },
-  unmark() { const m = this.marks; this.marks = []; if (m.length) this.cm.operation(() => m.forEach((x) => x.clear())); },
+  unmark() {
+    const m = this.marks.concat([...this.notes.values()].map((n) => n.mark));
+    this.marks = []; this.notes = new Map(); this.lit = '';
+    if (m.length && this.cm) this.cm.operation(() => m.forEach((x) => x.clear()));
+  },
 
   paintCode(i) {
     const cm = this.cm, r = this.rec, s = r.steps[i];
     if (!cm || this.old) return;
     cm.operation(() => {
-      this.unmark();
-      this.line(s.l, s.x || s.e ? 'rp-bad' : 'rp-at');
+      /* only what differs from the step before is touched: most lines say the same */
+      const lit = s.l + (s.x || s.e ? ' rp-bad' : ' rp-at');
+      if (lit !== this.lit) { this.marks.forEach((x) => x.clear()); this.marks = []; this.line(s.l, lit.split(' ')[1]); this.lit = lit; }
+      const want = new Map();
       /* the last thing each line of this function did, written at its end */
       const own = r.frames[s.f].steps, heap = r.heap(i), done = new Set();
       let k = own.length - 1;
@@ -788,9 +844,10 @@ const Replay = {
         if (now && t.x) text = t.x;
         if (!text) continue;
         done.add(t.l);
-        this.marks.push(cm.setBookmark({ line: t.l - 1, ch: cm.getLine(t.l - 1).length },
-          { widget: el('span', 'rp-inline' + (now ? ' now' : '') + (now && t.x ? ' bad' : ''), text), insertLeft: true }));
+        want.set(t.l, ['rp-inline' + (now ? ' now' : '') + (now && (t.x || r.back(j).length) ? ' bad' : ''), text]);
       }
+      this.notes.forEach((n, l) => { const w = want.get(l); if (w && w[0] === n.cls && w[1] === n.text) want.delete(l); else { n.mark.clear(); this.notes.delete(l); } });
+      want.forEach(([cls, text], l) => this.notes.set(l, { cls, text, mark: cm.setBookmark({ line: l - 1, ch: cm.getLine(l - 1).length }, { widget: el('span', cls, text), insertLeft: true }) }));
     });
     const y = cm.charCoords({ line: s.l - 1, ch: 0 }, 'local'), info = cm.getScrollInfo();
     if (y.top < info.top + 24 || y.bottom > info.top + info.clientHeight - 24) cm.scrollTo(null, y.top - info.clientHeight / 2.6);

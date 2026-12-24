@@ -13,6 +13,9 @@ const Bench = {
   showing: '',                 // what the dock shows, '' when it is closed
   solved: {},                  // languages with an accepted solution, from the server
   narrow: matchMedia('(max-width:860px)'),
+  roomy: matchMedia('(min-width:1100px)'),
+  staged: false,               // the replay stands under the problem, not in the dock
+  machines: () => document.documentElement.classList.contains('look-machines'),
 
   ICON: {
     under: 'M4 5h16v14H4zM4 14h16', beside: 'M4 5h16v14H4zM13 5v14', close: 'M6 6l12 12M18 6L6 18',
@@ -22,6 +25,8 @@ const Bench = {
   build(host, d) {
     const make = (tag, cls, id) => { const n = el(tag, cls); if (id) n.id = id; return n; };
     this.showing = '';
+    if (this.stage) { this.stage.remove(); this.stage = null; }
+    this.staged = false;
     /* ---- the bar: languages first, then how the editor behaves ---- */
     const bar = make('div', 'wbar');
     this.langs = el('div', 'lb'); this.langs.setAttribute('role', 'group'); this.langs.setAttribute('aria-label', 'Language');
@@ -65,7 +70,7 @@ const Bench = {
       p.id = id; t.setAttribute('role', 'tab'); t.setAttribute('aria-controls', id); t.id = 'tab-' + k;
       p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', t.id); p.tabIndex = -1;
       t.onclick = () => this.dock(k);
-      t.onkeydown = (e) => { const by = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!by) return; const l = Object.keys(this.tabs); const to = l[(l.indexOf(k) + by + l.length) % l.length]; this.dock(to); this.tabs[to].focus(); };
+      t.onkeydown = (e) => { const by = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!by) return; const l = Object.keys(this.tabs).filter((x) => !this.tabs[x].hidden); const to = l[(l.indexOf(k) + by + l.length) % l.length]; this.dock(to); this.tabs[to].focus(); };
       tabs.append(t);
     });
     const where = this.sideBtn = el('button', 'dock-i'), shut = el('button', 'dock-i');
@@ -80,6 +85,7 @@ const Bench = {
     this.wireSplit(split);
     this.side(localStorage.getItem('fp:dockside') || 'under', true);
     Tests.mount(strip, this.panels.tests);
+    this.place();
     Replay.offer();
     if (this.narrow.matches) this.tab('problem');
     this.solved = {};
@@ -182,6 +188,16 @@ const Bench = {
   relative() { return state.vim && state.relno && !Replay.cm; },
   setRel(on) { state.relno = on; remember('relno', on ? '1' : '0'); this.numbers(); },
   numbers() { Object.values(state.editors).forEach((e) => e.setRelative(this.relative())); },
+  /* the code font; every editor measures its letters again once the face is really there */
+  setFont(name) {
+    remember('codefont', name);
+    if (name === 'jetbrains') document.documentElement.dataset.code = name; else delete document.documentElement.dataset.code;
+    this.remeasure();
+  },
+  remeasure() {
+    const face = document.documentElement.dataset.code === 'jetbrains' ? 'JetBrains Mono' : 'Martian Mono', all = () => Object.values(state.editors || {}).forEach((e) => { if (e.cm) e.cm.refresh(); });
+    Promise.all([400, 600, 700].map((w) => document.fonts.load(w + ' 16px "' + face + '"'))).then(() => document.fonts.ready).then(all, all);
+  },
   setSize(px) { state.fontSize = Math.max(10, Math.min(24, px)); remember('fs', String(state.fontSize)); Object.values(state.editors).forEach((e) => e.setFontSize(state.fontSize)); },
 
   /* --------------------------------------------------------- on the code */
@@ -207,13 +223,52 @@ const Bench = {
     return (cc && !/^\s*Traceback/.test(lines[0]) ? cc.replace(/^.*?\berror(\[\w+\])?:\s*/, '') : lines[lines.length - 1]).trim();
   },
 
+  /* ------------------------------------------------------------ the stage */
+  /* In the machines look the replay is the foot of the problem, always in sight, and the
+     dock keeps the tests. Without the width for that, or with the problem put away, on a
+     phone, and in the city look, it is a tab of the dock like the others. */
+  place() {
+    const p = this.panels && this.panels.replay;
+    if (!p) return;
+    const on = this.machines() && this.roomy.matches && !$('#workspace').classList.contains('no-problem') && state.current.practiceFormat !== 'tabular';
+    if (on !== this.staged) {
+      this.staged = on;
+      this.tabs.replay.hidden = on;
+      if (on) {
+        const s = this.stage = el('section', 'stage'), h = el('div', 'stage-split');
+        s.setAttribute('aria-label', 'Replay');
+        h.setAttribute('role', 'separator'); h.setAttribute('aria-orientation', 'horizontal'); h.setAttribute('aria-label', 'Room for the replay'); h.tabIndex = 0; h.title = 'Drag to resize, double-click to reset';
+        const set = (pc) => { remember('stageh', pc ? Math.max(24, Math.min(76, pc)).toFixed(1) : ''); this.stageRoom(); };
+        h.onpointerdown = (e) => {
+          e.preventDefault(); h.setPointerCapture(e.pointerId);
+          h.onpointermove = (m) => { const r = $('#problemPane').getBoundingClientRect(); set(100 * (r.bottom - m.clientY) / r.height); };
+          h.onpointerup = h.onpointercancel = () => { h.onpointermove = null; };
+        };
+        h.ondblclick = () => set(0);
+        h.onkeydown = (e) => { const by = { ArrowUp: 4, ArrowDown: -4 }[e.key]; if (by) { e.preventDefault(); set(parseFloat(s.style.getPropertyValue('--stage')) + by); } };
+        const was = this.showing === 'replay';
+        s.append(h, p); $('#problemPane').append(s); p.hidden = false; this.stageRoom();
+        if (was) { this.showing = ''; this.dock('tests'); }
+      } else {
+        this.panels.tests.after(p); this.stage.remove(); this.stage = null;
+        p.hidden = this.showing !== 'replay';
+        if (p.hidden && Replay.rec) Replay.away();
+      }
+      if (!Replay.rec) Replay.offer();
+      this.room();
+    }
+    Replay.fit();
+  },
+  stageRoom() { if (!this.stage) return; const v = parseFloat(localStorage.getItem('fp:stageh') || '0'); this.stage.style.setProperty('--stage', (v >= 24 && v <= 76 ? v : 48) + '%'); },
+
   /* ------------------------------------------------------------- the dock */
   dock(name) {
     if (!this.box) return;
+    if (name === 'replay' && this.staged) { if (Replay.rec && !Replay.cm) Replay.back(); return; }
     const was = this.showing;
     this.showing = name;
     this.box.hidden = false; this.split.hidden = false;
-    Object.keys(this.panels).forEach((k) => { this.panels[k].hidden = k !== name; this.tabs[k].setAttribute('aria-selected', k === name ? 'true' : 'false'); this.tabs[k].tabIndex = k === name ? 0 : -1; });
+    Object.keys(this.panels).forEach((k) => { this.panels[k].hidden = k !== name && !(k === 'replay' && this.staged); this.tabs[k].setAttribute('aria-selected', k === name ? 'true' : 'false'); this.tabs[k].tabIndex = k === name ? 0 : -1; });
     if (this.narrow.matches) this.tab(name === 'replay' ? 'replay' : 'tests', true);
     if (was !== name) {
       if (was === 'replay') Replay.away();
@@ -243,7 +298,7 @@ const Bench = {
   },
   room() {
     const beside = this.main.classList.contains('beside'), v = parseFloat(localStorage.getItem(beside ? 'fp:dockw' : 'fp:dockh') || '0');
-    this.box.style.setProperty('--room', (v >= 12 && v <= 85 ? v : beside ? 48 : 50) + '%');
+    this.box.style.setProperty('--room', (v >= 12 && v <= 85 ? v : beside ? 48 : this.staged ? 40 : 50) + '%');
   },
   /* dragged or moved with the arrow keys; double-click goes back */
   wireSplit(h) {
@@ -278,6 +333,7 @@ const Bench = {
     const to = on == null ? !open : on;
     ws.classList.toggle('no-problem', !to);
     remember('problempane', to ? '1' : '0');
+    this.place();
     if (state.editor) state.editor.refresh();
   },
 
@@ -313,6 +369,14 @@ const Bench = {
     });
     document.querySelectorAll('#solveTabs button').forEach((b) => { b.onclick = () => this.tab(b.dataset.tab); });
     this.narrow.addEventListener('change', () => { if (this.narrow.matches) this.tab(this.showing ? 'code' : 'problem'); else delete $('#workspace').dataset.tab; if (state.editor) state.editor.refresh(); });
+    if (localStorage.getItem('fp:codefont') === 'jetbrains') document.documentElement.dataset.code = 'jetbrains';
+    this.remeasure();
+    /* the look, the width: whatever decides where the replay stands */
+    const place = () => { if (state.current && this.box && this.box.isConnected) this.place(); };
+    this.roomy.addEventListener('change', place);
+    let look = this.machines();
+    new MutationObserver(() => { if (this.machines() !== look) { look = this.machines(); place(); } }).observe(document.documentElement, { attributeFilter: ['class'] });
+    let soon = 0; window.addEventListener('resize', () => { clearTimeout(soon); soon = setTimeout(() => { if (state.current) Replay.fit(); }, 150); });
     if (localStorage.getItem('fp:problempane') === '0') $('#workspace').classList.add('no-problem');
     $('#problemOpen').onclick = () => this.statement(true);
   },
@@ -324,6 +388,10 @@ const Bench = {
     const size = el('div', 'pop-r'), val = el('output', null, String(state.fontSize)), step = (t, by, name) => { const b = el('button', 'pop-s', t); b.setAttribute('aria-label', name); b.onclick = () => { this.setSize(state.fontSize + by); val.textContent = String(state.fontSize); }; return b; };
     size.append(el('span', null, 'Text size'), step('-', -1, 'Smaller text'), val, step('+', 1, 'Larger text'));
     p.append(size);
+    const face = el('label', 'pop-r'), pick = el('select');
+    [['martian', 'Martian Mono'], ['jetbrains', 'JetBrains Mono']].forEach(([v, t]) => { const o = el('option', null, t); o.value = v; pick.append(o); });
+    pick.value = document.documentElement.dataset.code || 'martian'; pick.onchange = () => this.setFont(pick.value);
+    face.append(el('span', null, 'Code font'), pick); p.append(face);
     const row = (label, on, f, key) => {
       const l = el('label', 'pop-r'), c = el('input'); c.type = 'checkbox'; c.checked = on; c.onchange = () => f(c.checked);
       l.append(el('span', null, label)); if (key) l.append(el('kbd', null, key)); l.append(c); p.append(l);
@@ -333,6 +401,7 @@ const Bench = {
     row('With Vim, count lines from the cursor', state.relno, (v) => this.setRel(v), 'Ctrl+Alt+R');
     pref('Suggest as I type', 'autocomplete'); pref('Wrap long lines', 'wrap', 'Alt+Z'); pref('Lines at each indent', 'guides');
     pref('Brackets coloured in pairs', 'brackets'); pref('Keep the function name in view', 'sticky'); pref('Line counts in a replay', 'counts');
+    row('Play the replay of a failing test by itself', Replay.auto(), (v) => { remember('autoplay', v ? '1' : '0'); if (!v) Replay.pause(); });
     const s = this.spec();
     if (s && s.note) p.append(el('p', 'pop-n', s.label + ': ' + s.note));
     const r = this.setBtn.getBoundingClientRect();
@@ -368,6 +437,7 @@ const Bench = {
     ]);
     C.add('Replay', [
       { label: 'Replay this test', also: 'debug step trace', off: () => py() || (tab() ? 'Not for this problem' : ''), run: () => { const x = Tests.failing() || Tests.first(); if (x) Replay.open(Tests.replayable(x)); } },
+      { label: 'Play the replay of a failing test by itself', also: 'autoplay animation', on: () => Replay.auto(), run: () => { const v = !Replay.auto(); remember('autoplay', v ? '1' : '0'); if (!v) Replay.pause(); } },
       { label: 'One step forward', key: 'F10', off: () => (Replay.rec ? '' : 'Nothing is recorded'), run: () => Replay.step(1) },
       { label: 'One step back', key: 'F9', off: () => (Replay.rec ? '' : 'Nothing is recorded'), run: () => Replay.step(-1) },
       { label: 'Next change of the chosen variable', key: 'F8', off: () => (Replay.rec ? '' : 'Nothing is recorded'), run: () => Replay.change(1) },
@@ -399,6 +469,7 @@ const Bench = {
       { label: 'Suggest as I type', also: 'autocomplete', on: () => Power.prefs.autocomplete, run: () => Power.set('autocomplete', !Power.prefs.autocomplete) },
       { label: 'Lines at each indent', also: 'guides', on: () => Power.prefs.guides, run: () => Power.set('guides', !Power.prefs.guides) },
       { label: 'Brackets coloured in pairs', on: () => Power.prefs.brackets, run: () => Power.set('brackets', !Power.prefs.brackets) },
+      { label: 'Code font: Martian Mono or JetBrains Mono', also: 'typeface', run: () => this.setFont(document.documentElement.dataset.code ? 'martian' : 'jetbrains') },
       { label: 'Larger text', also: 'font size', run: () => this.setSize(state.fontSize + 1) }, { label: 'Smaller text', also: 'font size', run: () => this.setSize(state.fontSize - 1) },
       { label: 'Show or hide the problem', key: 'Ctrl+\\', also: 'statement panel', run: () => this.statement() },
       { label: 'Show or hide tests, replay and output', key: 'Ctrl+J', also: 'panel dock', run: () => (this.showing ? this.undock() : this.dock('tests')) },

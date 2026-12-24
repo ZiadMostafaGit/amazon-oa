@@ -1,0 +1,241 @@
+/* solve-machines.css: the solving screen when a problem is opened from the wall of machines.
+ *
+ * One flat blue side with the problem on it and the replay at its foot, one white side
+ * (ink in a dark theme) with the code, ruled in ink. Square, no shadows. Yellow is what
+ * you run and where you are in a replay; red is what went wrong. Everything is under
+ * :root.look-machines body.solving and works by giving the tokens of skin.css other
+ * values, so a control that is not named here still belongs. Loaded last. */
+
+:root.look-machines body.solving{
+  /* ------------------------------------------------------------- the colours */
+  --m-blue:#2336D8; --m-deep:#1A2AAE; --m-red:#DE3216; --m-yellow:#FFC21A; --m-yellow-hi:#FFD25A; --m-pink:#FFA0B2; --m-ink:#15141A; --m-step:#FFE59A; --m-pale:#DDE2FF;
+  --sans:Archivo,"Hanken Grotesk",system-ui,sans-serif;
+  --radius:0px; --radius-sm:0px; --lie:none; --shadow:none; --strip:0px!important;
+  --ground:var(--m-blue); --ground-hi:var(--m-blue); --ground-lo:var(--m-deep); --on-ground:#fff; --on-ground-dim:var(--m-pale); --ground-line:#fff;
+  --bg:#fff; --pane:#fff; --board:#fff; --raised:#F1F3F6; --raised-2:#E2E7EC; --line:#C6CFD5; --line-soft:#DDE3E8; --line-strong:#15141A; --rule:#15141A;
+  --ink:#15141A; --ink-strong:#15141A; --ink-dim:#4A505A; --ink-faint:#5C6470;
+  --accent:#2336D8; --accent-soft:#E1E5FF; --press:#15141A; --press-hi:#33323C; --on-press:#fff; --solved:#15141A; --solved-ink:#15141A;
+  --good:#2336D8; --good-soft:#E1E5FF; --bad:#C62A10; --bad-soft:#FDE5E0; --warn:#7A5200; --warn-soft:#FFF0C4;
+  --edge:transparent; --cast:transparent; --key:transparent; --key-press:transparent; --veil:rgba(21,20,26,.6);
+  --code-kw:#2336D8; --code-str:#A33A08; --code-num:#C22A10; --code-com:#66707A; --code-def:#15141A;
+}
+:root.look-machines:not(.is-light) body.solving{
+  --m-step:#503F05;
+  --bg:#15141A; --pane:#15141A; --board:#1F1E26; --raised:#23222B; --raised-2:#33323E; --line:#474654; --line-soft:#33323E; --line-strong:#8F8EA0; --rule:#5B5A6B;
+  --ink:#F0F1F5; --ink-strong:#fff; --ink-dim:#C3C5D0; --ink-faint:#A3A5B3;
+  --accent:#A7B2FF; --accent-soft:#2A3170; --press:#fff; --press-hi:#DDE2FF; --on-press:#15141A; --solved:#fff; --solved-ink:#fff;
+  --good:#A7B2FF; --good-soft:#262C5E; --bad:#FF8468; --bad-soft:#4A1D14; --warn:#FFC21A; --warn-soft:#3D3110; --veil:rgba(0,0,0,.66);
+  --code-kw:#A7B2FF; --code-str:#FFBC93; --code-num:#FF9C85; --code-com:#A0A2AF; --code-def:#fff;
+}
+
+:root.look-machines body.solving{
+  /* the blue side is the same blue by day and by night */
+  :is(#problemPane,#replay){
+    --bg:var(--m-blue); --pane:var(--m-blue); --board:var(--m-blue); --raised:var(--m-deep); --raised-2:var(--m-deep); --line:rgba(255,255,255,.42); --line-soft:rgba(255,255,255,.3); --line-strong:#fff; --rule:#fff;
+    --ink:#fff; --ink-strong:#fff; --ink-dim:#E3E7FF; --ink-faint:var(--m-pale);
+    --accent:var(--m-yellow); --accent-soft:var(--m-deep); --press:#fff; --press-hi:#E1E5FF; --on-press:var(--m-ink); --solved:#fff; --solved-ink:#fff;
+    --good:#fff; --good-soft:var(--m-deep); --bad:#FFC0B2; --bad-soft:#8E1F0C; --warn:var(--m-yellow); --warn-soft:var(--m-deep); --on-ground:var(--m-yellow);
+    --code-def:#fff;
+    background:var(--m-blue); color:#fff;
+  }
+  /* code shown on the blue side keeps its paper */
+  #problemPane :is(.code-view,.df){--code-def:#15141A;--bg:#fff;--raised:#F1F3F6;--line:#C6CFD5;--ink:#15141A;--ink-strong:#15141A;--ink-dim:#4A505A;--ink-faint:#5C6470;--good:#2336D8;--good-soft:#E1E5FF;--bad:#C62A10;--bad-soft:#FDE5E0;background:var(--bg);color:var(--ink);border:0}
+
+  /* ------------------------------------------------------------ square, flat */
+  :is(#top,#workspace,#mockBar,.pop,.cmdk,.CodeMirror-hints,.lsp-doc,.lsp-tip,.timerpanel,#modal) :not(.k-tree .dr-n b,.co-mark,.co-mark *,h1){letter-spacing:0}
+  :is(#top,#workspace,#mockBar,.pop,.cmdk,.CodeMirror-hints,.lsp-doc,.lsp-tip,.timerpanel,#modal) :not(.k-tree .dr-n b,.co-mark,.co-mark *),
+  :is(.pop,.cmdk-card,.CodeMirror-hints,.CodeMirror-lint-tooltip,.lsp-doc,.lsp-tip,.timerpanel,#tip){border-radius:0}
+  :is(.btn,kbd,.pop,.cmdk-card,.CodeMirror-hints,.lsp-doc,.lsp-tip,.timerpanel,.fp-rename,.fp-find,.modal-card){box-shadow:none}
+  :is(.pop,.CodeMirror-hints.CodeMirror-hints,.CodeMirror-lint-tooltip,.lsp-doc,.lsp-tip,.fp-rename,.timerpanel,.CodeMirror .fp-find){border:2px solid var(--rule)}
+  :focus-visible{outline-color:var(--m-yellow)}
+  #editorPane :focus-visible,:is(.pop,.cmdk,#modal,.timerpanel) :focus-visible{outline-color:var(--accent)} .timerpanel :is(input,button):focus-visible{border-color:var(--rule)}
+  .btn{border:2px solid var(--line-strong);font-weight:700;font-stretch:96%}
+  .btn:active:not(:disabled){transform:translateY(2px)}
+  .cmdk-card{border:2px solid var(--rule)}
+
+  /* ----------------------------------------------------------------- the top */
+  #top{background:var(--m-blue);color:#fff;padding-left:0}
+  #top #backBtn{align-self:stretch;height:auto;margin-right:12px;padding:0 20px 0 14px;background:var(--m-ink);color:#fff;font-weight:700}
+  #top #backBtn:hover{background:#fff;color:var(--m-ink)}
+  #top .iconbtn[aria-pressed=true]{background:#fff;color:var(--m-ink)}
+  /* the strip of the city building belongs to the other look: its room goes to the work */
+  #strip{display:none!important}
+
+  /* ----------------------------------------------------------- the two sides */
+  #workspace{--gap:0px;padding:0;background:var(--bg)}
+  :is(#problemPane,#editorPane){box-shadow:none}
+  #splitter{flex:0 0 14px;margin:0 -7px;z-index:8}
+  #splitter::after{background:var(--m-yellow);width:6px;height:64px}
+  #hsplit::after{background:var(--accent);height:6px;width:64px}
+  .beside #hsplit::after{width:6px;height:64px}
+  #workspace.no-problem #problemOpen{width:44px;margin:0;background:var(--m-blue);color:#fff;box-shadow:none;font-weight:700}
+
+  /* ----------------------------------------------------- the problem, on blue */
+  .pp-tabs{height:52px;padding:0 12px 0 22px;border-bottom:0}
+  .pp-tab{font-weight:650;color:#fff}
+  .pp-tab[aria-selected=true]::after{height:4px;bottom:6px;background:#fff}
+  .problem-head{padding:16px 32px 0}
+  .problem-head h1{margin:0 0 14px;font:850 clamp(32px,9.6cqw,68px)/.95 var(--sans);font-stretch:62%;letter-spacing:-.005em}
+  .problem-head .meta-row>*{font-weight:600;color:#fff}
+  .problem-head .meta-row :is(.lvl,.tag.company,.tag.company:not(.topic)){font-weight:700}
+  .problem-head :is(.linkbtn.reveal,.tag.topic,.rowlabel){color:#fff}
+  .problem-head .statusbar{gap:0;margin-top:18px}
+  .problem-head .statusbtn{height:38px;margin:0 -2px -2px 0;border:2px solid #fff;color:#fff;font-weight:650}
+  .problem-head .statusbtn:hover{background:var(--m-deep)!important}
+  .problem-head .statusbtn[aria-pressed=true]{--ink:var(--m-blue);--solved:var(--m-blue);background:#fff!important;border-color:#fff;color:var(--m-blue)!important;font-weight:750}
+  .problem-body{padding:20px 32px 40px}
+  .problem-body .prose{font-size:16.5px;line-height:1.55;font-weight:420;word-spacing:.06em}
+  .problem-body h2.section{font-weight:800;font-stretch:90%;font-size:19px}
+  #problemPane .io{border:2px solid #fff;background:none} #problemPane .io-row.out{border-top:2px solid #fff;background:none}
+  #problemPane a{color:#fff}
+  #problemPane :is(input,textarea,select):not([type=range],[type=checkbox]){border-width:2px}
+  #problemPane .btn{background:none} #problemPane .btn:hover:not(:disabled){background:#fff;color:var(--m-blue)}
+  :is(#problemPane,#replay) .btn.primary{background:#fff;border-color:#fff;color:var(--m-blue);box-shadow:none}
+
+  /* ------------------------------------------------------------ the code side */
+  .wbar{height:52px;gap:0;padding:0;border-bottom:2px solid var(--rule)}
+  .lb-b{gap:7px;padding:0 14px;border-right:2px solid var(--rule);font-weight:700;font-stretch:92%;color:var(--ink)}
+  .lb-b[aria-pressed=true]::after{content:none}
+  .lb-b[aria-pressed=true]{--ink:var(--on-press);--solved:var(--on-press);--ink-faint:var(--on-press);background:var(--press);color:var(--on-press)}
+  .lb-b:not([aria-pressed=true]):hover{background:var(--raised-2)}
+  .wbar :is(.wb-t,.switch){align-self:stretch;height:auto;padding:0 13px;border-left:2px solid var(--rule);font-weight:700;font-stretch:92%}
+  .switch::before{border-width:2px}
+  .cm-s-city .CodeMirror-lines{padding-top:16px}
+  .fp-pin{border-bottom:2px solid var(--rule)}
+  .cm-s-city :is(.cm-keyword,.cm-builtin,.cm-meta,.cm-type,.cm-variable-3){color:var(--code-kw);font-weight:400}
+  .cm-s-city .cm-def{font-weight:700}
+  .cm-s-city .cm-comment{font-style:normal}
+  .fp-pairs :is(.cm-pair0,.cm-pair2){color:var(--ink)!important} .fp-pairs .cm-pair1{color:var(--ink-faint)!important}
+  .CodeMirror .rp-at{background:var(--m-step);box-shadow:none}
+  .CodeMirror .rp-at .CodeMirror-activeline-background{background:none}
+  .rp-inline.now{padding:1px 8px;background:var(--m-blue);color:#fff} .rp-inline.now.bad{background:var(--m-red);color:#fff}
+  .fp-hits{width:42px} .fp-hit{padding-right:7px;border-right:4px solid var(--accent)}
+  .wb-line{height:32px;border-top:2px solid var(--rule);font-weight:550}
+  .vm{font-weight:800} .vm.visual{background:var(--m-blue);color:#fff} .vm.replace{background:var(--m-red);color:#fff}
+  :is(.wb-note,.wb-warn){border-bottom:2px solid var(--rule)}
+
+  /* ------------------------------------------ the tests: joined rows of squares */
+  .wb-tests{align-items:stretch;gap:0;padding:0;border-top:2px solid var(--rule)}
+  .ts{align-items:center;gap:14px;margin:0;padding:7px 20px 9px 14px}
+  .tc-lot{gap:4px 0} .tc-name{font-weight:650;color:var(--ink)}
+  .tc{min-width:36px;height:34px;margin-right:-2px;border:2px solid var(--rule);background:var(--bg);color:var(--ink);font-weight:750}
+  .tc:hover{background:var(--raised-2)}
+  .tc.pass{border-color:var(--rule);background:var(--bg);color:var(--ink)} .tc.pass svg{stroke-width:3}
+  .tc.fail{border-color:var(--rule);background:var(--m-red);color:#fff}
+  .tc[aria-pressed=true]{z-index:1;background:var(--press);color:var(--on-press);box-shadow:none}
+  .tc.fail[aria-pressed=true]{background:var(--m-red);color:#fff;box-shadow:inset 0 -5px 0 var(--press)}
+  .ts.old .tc:is(.pass,.fail):not([aria-pressed=true]){background:var(--bg);color:var(--ink-faint);border-style:solid} .ts.old .tc.fail:not([aria-pressed=true]) svg{stroke:var(--bad)}
+  .tc.plus{border-style:solid}
+  .wb-acts{gap:0}
+  .wb-acts .btn{min-height:58px;padding:0 15px;border:0;border-left:2px solid var(--rule);background:var(--bg);font-size:14.5px;font-stretch:92%}
+  .wb-acts .btn:hover:not(:disabled){background:var(--raised-2)}
+  .wb-acts .btn:active:not(:disabled){transform:none;background:var(--press);color:var(--on-press)}
+  .wb-acts .btn:disabled{opacity:1;color:var(--ink-faint)}
+  .wb-acts .btn.primary{padding:0 24px;border-color:var(--rule);background:var(--m-yellow);color:var(--m-ink);font-weight:800;font-stretch:112%;font-size:17px;box-shadow:none}
+  .wb-acts .btn.primary:hover:not(:disabled){background:var(--m-yellow-hi);border-color:var(--rule);color:var(--m-ink)}
+  .wb-acts .btn.primary:active:not(:disabled){transform:none;background:var(--m-ink);color:var(--m-yellow)}
+  .wb-acts .btn.primary:disabled{background:var(--raised-2);color:var(--ink-faint)}
+
+  /* ---------------------------------------------------------------- the dock */
+  .dock{border-top:2px solid var(--rule)} .beside .dock{border-top:0;border-left:2px solid var(--rule)}
+  .dock-tabs{height:44px;gap:0;padding:0 6px 0 0;border-bottom:2px solid var(--rule)}
+  .dock-tab{padding:0 16px;border-right:2px solid var(--rule);font-weight:700;color:var(--ink)}
+  .dock-tab[aria-selected=true]{background:var(--press);color:var(--on-press)} .dock-tab[aria-selected=true]::after{content:none}
+  .tp-head h3{font-weight:850;font-stretch:76%;font-size:24px}
+  .tp-foot{border-top:2px solid var(--rule)}
+  #testsPanel .accepted{border-top:0;border-left:10px solid var(--m-yellow);background:var(--raised)}
+  :is(.tf,.scr) textarea{border-width:2px}
+
+  /* -------------------------------- the stage: shapes, what happened, controls */
+  .stage{position:relative;flex:none;display:flex;flex-direction:column;min-height:0;max-height:76%;background:var(--m-blue)}
+  .stage:has(.rp-bar){flex:0 0 var(--stage,46%)}
+  .stage-split{position:absolute;z-index:3;left:0;right:0;top:-6px;height:12px;cursor:row-resize;touch-action:none}
+  .stage-split::after{content:"";position:absolute;left:32px;right:32px;top:5px;height:2px;background:rgba(255,255,255,.42)}
+  .stage-split:is(:hover,:focus-visible)::after{top:3px;height:6px;background:var(--m-yellow)}
+  #replay{flex:1 1 0;min-height:0;font-family:var(--sans)}
+  .stage #replay:not(:has(.rp-bar)){flex:none}
+  .stage .rp-empty{padding:18px 32px 24px} .stage .rp-empty .rp-box{margin:0 0 12px}
+  #replay .rp-empty p{margin:0 0 14px;font:600 18px/1.35 var(--sans)} .stage .rp-wait{padding:20px 32px;font:600 18px/1.35 var(--sans)}
+  #replay .rp-body{order:1;border:0} #replay .rp-note{order:2;border-left-width:6px} #replay .rp-say{order:3} #replay .rp-bar{order:4}
+  #replay .rp-main{display:flex;flex-direction:column;gap:12px;padding:16px 32px 8px} #replay .rp-views{gap:14px 28px} #replay .rp-plain{order:2;margin:0;font-size:15px} #replay .rp-out{order:3;margin:0}
+  #replay .rp-plain[hidden]{display:none}
+  .stage .rp-body{overflow:auto} .stage .rp-main{flex:1 0 auto;overflow:visible}
+  #replay .rp-say{padding:6px 32px 8px;min-height:62px;font:600 18px/1.4 var(--sans);letter-spacing:0;color:#fff}
+  #replay .rp-say code{background:var(--m-deep);color:#fff}
+  #replay .rp-say .bad{padding:3px 8px;background:var(--m-red);color:#fff;font-weight:750;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+  #replay .rp-bar{flex-wrap:wrap;padding:4px 32px 18px;gap:8px 12px}
+  #replay .rp-moves{gap:8px}
+  #replay .rp-b{width:42px;height:42px;border:2px solid #fff;color:#fff} #replay .rp-b:hover:not(:disabled){background:var(--m-deep)} #replay .rp-b:disabled{color:#fff;opacity:.5}
+  #replay .rp-b.main,#replay .rp-b.main:hover:not(:disabled){background:#fff;color:var(--m-ink)}
+  #replay .rp-jump{gap:6px} .stage #replay .rp-jump{flex:1 1 100%} .stage #replay .rp-jump select{flex:1 1 0;max-width:180px}
+  #replay .rp-jump select{height:36px;border:2px solid #fff;background-color:var(--m-blue);color:#fff} #replay .rp-jump .rp-b{width:36px;height:36px}
+  .stage #replay .rp-l{display:inline} .stage #replay .rp-track{order:0;flex:1 1 120px}
+  #replay .rp-num{min-width:0;color:#fff;font-weight:650}
+  #replay .rp-track{height:42px} #replay .rp-track svg{inset:0 0 11px;height:31px} #replay .rp-track .sky{fill:rgba(255,255,255,.2)} #replay .rp-track .past{fill:rgba(255,255,255,.34);opacity:1} #replay .rp-track.flat svg{display:none}
+  #replay .rp-track::before,#replay .rp-track::after{bottom:9px;height:4px;background:#fff} #replay .rp-track::before{opacity:.4}
+  #replay .rp-knob{top:auto;bottom:2px;width:18px;height:18px;margin-left:-9px;background:var(--m-yellow);box-shadow:0 0 0 3px var(--m-blue)} #replay .rp-knob::after{content:none}
+  #replay .rp-track.flat::before,#replay .rp-track.flat::after{bottom:19px} #replay .rp-track.flat .rp-knob{bottom:12px} #replay .rp-track.flat .rp-ticks b{bottom:14px} #replay .rp-track.flat .rp-ticks b:is(.bad,.back){bottom:10px}
+  #replay .rp-ticks b{bottom:4px;height:14px;background:#fff} #replay .rp-ticks b:is(.bad,.back){bottom:0;width:7px;height:22px;margin-left:-3.5px;background:var(--m-red);box-shadow:0 0 0 2px #fff}
+  #replay :is(.rp-name,.rp-v b){color:#fff;font-weight:500} #replay .rp-v i{font-weight:750} #replay .rp-v.new i{background:#fff;color:var(--m-blue)} #replay .rp-view.new>.rp-name{color:#fff}
+  #replay .dr-kv{border:2px solid #fff} #replay .dr-kv b{background:none;padding-right:2px;font-weight:500} #replay .dr-kv i{font-weight:750} #replay .dr-kv.new{background:#fff} #replay .dr-kv.new :is(b,i){background:none;color:var(--m-blue)}
+  #replay.old .rp-body{opacity:.7}
+
+  /* one value, one shape, in the order they first appear: circle, square, triangle, diamond, pentagon */
+  .shaped .dr-idx span{color:var(--m-pale);font-family:var(--sans)}
+  .shaped .dr-c{position:relative;z-index:1;isolation:isolate;height:var(--w);border:0;background:none;color:var(--m-blue);font:700 calc(var(--w)*.4)/1 var(--sans);overflow:visible}
+  .shaped .dr-c::before{content:"";position:absolute;z-index:-1;inset:13%;background:#fff;clip-path:circle(50%)}
+  .shaped .s1::before{clip-path:none}
+  .shaped .s2::before{clip-path:polygon(50% 0,100% 100%,0 100%)} .shaped .s2{place-items:end center;padding-bottom:calc(var(--w)*.18)}
+  .shaped .s3::before{inset:7%;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+  .shaped .s4::before{inset:11%;clip-path:polygon(50% 0,100% 40%,82% 100%,18% 100%,0 40%)}
+  .shaped.long .dr-c{font-size:calc(var(--w)*.28)} .shaped.long .s2::before{inset:2% 0 13%} .shaped.long .s3::before{inset:0}
+  .shaped .on:not(.w),.shaped .new:not(.w){color:var(--m-ink)} .shaped .on:not(.w)::before{background:var(--m-yellow)}
+  .shaped .w{color:#fff} .shaped .w::before{background:var(--m-blue)}
+  .shaped .dr-c.new{color:var(--m-ink)} .shaped .dr-c.new::before{background:var(--m-pink)}
+  .shaped .dr-win{top:17px;height:var(--w);border:0;background:#fff}
+  .shaped .dr-p{top:12px;padding:0 2px;font:700 14px/18px var(--sans);font-stretch:84%;color:var(--m-yellow)} .shaped .dr-p.lo{color:#fff}
+  .shaped .dr-p.first::before{top:-11px;margin-left:-8px;border:8px solid transparent;border-top:0;border-bottom:11px solid currentColor}
+  .shaped .dr-p.back{background:var(--m-red);color:#fff;box-shadow:0 0 0 2px #fff}
+  .shaped .dr-ptrs{margin-bottom:6px}
+  .shaped:is(.stack,.queue)::after,.shaped.queue::before{top:calc(var(--w)/2 - 9px);color:#fff}
+  /* a grid is ruled in white: yellow is where it looks, filled is what it has seen */
+  #replay .dr-grid td{border:2px solid rgba(255,255,255,.6);color:#fff;font-weight:650} #replay .dr-grid th{color:var(--m-pale)}
+  #replay .dr-grid td.seen{background:#fff;color:var(--m-blue)} #replay .dr-grid td.new{background:var(--m-pink);color:var(--m-ink)} #replay .dr-grid td.on{background:var(--m-yellow);color:var(--m-ink);box-shadow:none}
+  /* nodes: outlined, filled on the way down, yellow where a name points */
+  #replay .dr-n b{border:2.5px solid #fff;background:var(--m-blue);color:#fff;font-family:var(--sans);font-weight:750} #replay .dr-n.open b{background:#fff;color:var(--m-blue)}
+  #replay .dr-n.on b{border-color:var(--m-yellow);background:var(--m-yellow);color:var(--m-ink)} #replay .dr-n.new b{border-color:var(--m-pink);background:var(--m-pink);color:var(--m-ink)}
+  #replay .dr-n span{background:var(--m-blue);color:#fff}
+  #replay .dr-graph path{stroke:#fff;stroke-width:2.5} #replay .dr-graph path.plain{stroke:rgba(255,255,255,.6)} #replay .dr-graph path.walk{stroke:#fff;stroke-width:5} #replay .dr-graph path.new{stroke:var(--m-pink);stroke-width:4}
+  #replay .rp-calls{border-color:#fff;background:none} #replay .rp-call{border:2px solid #fff;margin:0 0 -2px} #replay .rp-call.on{background:#fff;color:var(--m-blue)}
+  .stage .rp-calls{padding:12px 32px 14px}
+}
+:root.look-machines:not(.is-light) body.solving #problemPane :is(.code-view,.df){--code-def:#fff;--bg:#15141A;--raised:#23222B;--line:#474654;--ink:#F0F1F5;--ink-strong:#fff;--ink-dim:#C3C5D0;--ink-faint:#A3A5B3;--good:#A7B2FF;--good-soft:#262C5E;--bad:#FF8468;--bad-soft:#4A1D14}
+/* a low, wide window: the controls share one line so the picture has the height */
+@media (min-width:861px) and (max-height:820px){
+  :root.look-machines body.solving .dock{
+    #replay .rp-main{padding:10px 32px 4px} #replay .rp-say{min-height:0} #replay .rp-bar{flex-wrap:nowrap;padding:4px 32px 12px} #replay .rp-track{order:0;flex:1 1 90px}
+  }
+}
+@media (prefers-reduced-motion:no-preference){ .shaped .dr-c::before{transition:background-color .14s} }
+
+/* ============================================================ less room, a phone */
+@container (max-width:400px){
+  :root.look-machines body.solving .pp-tabs{padding:0 2px 0 20px;gap:0} :root.look-machines body.solving .pp-tab{padding-inline:5.5px;font-size:13.5px}
+}
+@container (max-width:820px){
+  :root.look-machines body.solving{
+    .wb-acts{flex:1 1 100%;margin:0;border-top:2px solid var(--rule)} .wb-acts .btn{min-height:50px;flex:1 1 auto} .wb-acts .btn:first-child{border-left:0}
+  }
+}
+@media (max-width:860px){
+  :root.look-machines body.solving{
+    #top{padding-right:4px} #top #backBtn{margin-right:6px;padding:0 12px}
+    .pp-tabs{padding:0 6px} .problem-head{padding:12px 18px 0} .problem-head h1{font-size:clamp(32px,10.5vw,52px)} .problem-body{padding:18px 18px 48px} .problem-head .statusbtn{height:46px}
+    .tc{min-width:46px;height:44px}
+    .wb-acts .btn{min-height:54px;padding:0 6px} .wb-acts .btn.primary{padding:0 6px;font-size:15px;font-stretch:100%}
+    #solveTabs{border-top:2px solid var(--rule)} #solveTabs button{font-weight:700;color:var(--ink)} #solveTabs button[aria-current=page]{background:var(--press);color:var(--on-press)} #solveTabs button[aria-current=page]::before{content:none}
+    .kr{gap:0;padding:0;border-top:2px solid var(--rule)} .kr button{min-width:46px;height:46px;border:0;border-right:2px solid var(--rule)}
+    #replay .rp-main{padding:14px 16px 8px} #replay .rp-say{padding:6px 16px 8px;font-size:17px} #replay .rp-bar{padding:4px 16px 14px} #replay :is(.rp-b,.rp-jump .rp-b){width:46px;height:46px} #replay .rp-jump select{height:46px}
+    #replay .rp-track{order:-1;flex:1 1 100%}
+  }
+}

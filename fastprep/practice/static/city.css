@@ -1,6 +1,8 @@
 /* city.css: the city, one open building, and the Today panel that slides over it.
  * The ground is drawn by city.js; everything here is words lying on it. */
 
+/* Words that lie along a whole edge of the drawing are never quite opaque. When they are, some
+   browsers without a graphics card cut the hidden strip off the wrong end of the canvas. */
 #todayView{position:relative;overflow:hidden;color:var(--on-ground);background:var(--ground);isolation:isolate}
 #cityStage{position:absolute;inset:0;contain:strict}
 #cityGl{display:block;width:100%;height:100%;touch-action:none;outline:0}
@@ -13,7 +15,7 @@
 @media (min-width:901px){
   #todayView:not(.flat){--under:1;margin-top:calc(-1*var(--top));height:calc(100dvh - var(--bottom))}
   :root:has(#todayView:not([hidden],.flat)) #top{background:none;box-shadow:none}
-  :root:has(#todayView:is(.at-land,.near,.close):not([hidden],.flat)) #top{background:var(--ground-hi)}
+  :root:has(#todayView:is(.at-land,.near,.close):not([hidden],.flat)) #top{background:color-mix(in srgb,var(--ground-hi) 99.6%,transparent)}
   #todayView:not(.flat) :is(.ct-side,#cityTools){top:calc(var(--top) + 14px)} #todayView:not(.flat) #cityIndex{top:0;padding-top:calc(var(--top) + 4px)}
   #todayView:not(.flat) #cityFind{top:calc(var(--top) + 18px)} #todayView:not(.flat) :is(#todayPanel,#todayVeil){top:var(--top)}
 }
@@ -27,14 +29,14 @@
 .nm-bar i{display:block;height:100%;border-radius:1px;background:var(--solved)}
 .nm small{display:none}
 .nm.now{max-width:122px} .nm.now .nm-t{display:inline-block;background:var(--press);color:var(--on-press);padding:4px 9px 5px;border-radius:4px}
-.nm-n{display:none} .nm.num:not(.hot){width:24px;height:19px;padding:0;font-size:13px;line-height:19px} .nm.num:not(.hot) .nm-n{display:block} .nm.num:not(.hot) :is(.nm-t,.nm-bar){display:none}
+.nm-n{display:none} .nm.num:not(.hot){width:24px;height:19px;padding:0;font-size:13px;line-height:19px} .nm.num:not(.hot) .nm-n{display:block} .nm.num:not(.hot) :is(.nm-t,.nm-bar){display:none} .nm.now.num:not(.hot) .nm-n{background:var(--press);color:var(--on-press);border-radius:4px}
 .nm.hot{z-index:3;max-width:240px !important;padding:9px 13px 11px;text-align:left;background:var(--board);color:var(--ink-strong);font-size:16px;box-shadow:0 3px 0 var(--edge),0 4px 0 var(--cast);border-radius:var(--radius)}
 .nm.hot .nm-t{background:none;color:inherit;padding:0}
 .nm.hot .nm-bar{width:100%;margin:8px 0 7px;background:var(--raised-2)}
 .nm.hot small{display:grid;gap:3px;font:500 13px/1.35 var(--sans);letter-spacing:0;color:var(--ink-dim);text-wrap:pretty}
 
 /* zoomed in, the words need ground of their own */
-:is(.near,.close) #cityIndex{background:var(--ground-hi)}
+:is(.near,.close) #cityIndex{background:color-mix(in srgb,var(--ground-hi) 99.6%,transparent)}
 .near:not(.at-land) #cityNow{left:14px;bottom:14px;padding:14px 18px 18px 16px;background:var(--ground-hi);border-radius:var(--radius)}
 :is(.near,.close) #cityTools button{background:var(--ground-hi)}
 
@@ -85,8 +87,8 @@ section:first-child>.ix-h{margin-top:0}
 #cityIndex.slim{width:52px;padding-right:8px}
 /* slim: numbers only, until you point at it or tab into it */
 @media (min-width:901px){
-  #cityIndex.slim:is(:hover,:focus-within){width:248px;padding-right:14px;background:var(--ground-hi)}
-  #cityIndex:not(.slim){background:var(--ground-hi)}
+  #cityIndex.slim:is(:hover,:focus-within){width:248px;padding-right:14px;background:color-mix(in srgb,var(--ground-hi) 99.6%,transparent)}
+  #cityIndex:not(.slim){background:color-mix(in srgb,var(--ground-hi) 99.6%,transparent)}
   .slim:not(:hover,:focus-within) :is(.ix-t,.ix-c,.ix-due,.ix-h span,.ix-top b){display:none}
   .slim:not(:hover,:focus-within) .ix-n{width:100%} .slim:not(:hover,:focus-within) .ix{padding:0}
 }
@@ -211,7 +213,7 @@ section:first-child>.ix-h{margin-top:0}
   #cityTools{left:auto;right:12px;top:10px;display:grid;grid-template-columns:1fr 1fr} #cityTools :is(#topicsBtn,#wholeBtn){grid-column:1/-1} #cityTools button{min-width:44px;height:44px;background:var(--board);color:var(--ink);box-shadow:0 2px 0 var(--key)}
   #cityTools #topicsBtn{display:inline-flex}
   .nm{font-size:12.5px;max-width:104px;padding:4px 5px 6px} .nm::before{content:"";position:absolute;inset:-8px -4px} .cn-title{padding:4px 0}
-  #cityIndex{position:fixed;left:0;right:0;top:auto;bottom:var(--bottom);width:auto !important;height:min(70dvh,620px);z-index:9;padding:8px 14px 0 8px !important;color:var(--ink);background:var(--board);--on-ground:var(--ink);box-shadow:0 -4px 0 var(--edge);visibility:hidden;transform:translateY(103%);transition:transform .32s var(--in),visibility 0s .32s}
+  #cityIndex{position:fixed;left:0;right:0;top:auto;bottom:var(--bottom);width:auto !important;height:min(70dvh,620px);z-index:9;padding:8px 14px 0 8px !important;color:var(--ink);background:color-mix(in srgb,var(--board) 99.6%,transparent);--on-ground:var(--ink);box-shadow:0 -4px 0 var(--edge);visibility:hidden;transform:translateY(103%);transition:transform .32s var(--in),visibility 0s .32s}
   #cityIndex.open{visibility:visible;transform:none;transition:transform .32s var(--in)}
   #indexBtn{display:none} #indexClose{display:grid;width:44px;height:44px;color:var(--ink)}
   .ix{height:46px;font-size:16px} .ix-n{width:40px;font-size:14px} .ix-c,.ix-due{font-size:14px} .ix-top{font-size:18px}
@@ -222,7 +224,7 @@ section:first-child>.ix-h{margin-top:0}
   .ct-head{overflow:visible} .ct-top{margin-top:10px;gap:12px} .ct-sign{width:60px;height:60px;padding:4px} .ct-sign canvas{width:52px;height:52px} #cityTopicTitle{font-size:25px}
   .ct-back{min-height:44px} .ct-go{width:44px}
   .ct-about{display:inline-block;min-height:40px;margin-top:2px;font-size:14px}
-  .ct-rest{display:none} .about .ct-rest{display:block;position:fixed;z-index:12;left:0;right:0;bottom:var(--bottom);max-height:66dvh;overflow-y:auto;padding:4px 18px 22px;color:var(--ink);background:var(--board);--on-ground:var(--ink);box-shadow:0 -4px 0 var(--edge)}
+  .ct-rest{display:none} .about .ct-rest{display:block;position:fixed;z-index:12;left:0;right:0;bottom:var(--bottom);max-height:66dvh;overflow-y:auto;padding:4px 18px 22px;color:var(--ink);background:color-mix(in srgb,var(--board) 99.6%,transparent);--on-ground:var(--ink);box-shadow:0 -4px 0 var(--edge)}
   .ct-shut{display:block;float:right;margin:10px 0 6px 12px}
   .ct-tech button{min-height:44px;align-items:center}
   #cityWhy{position:fixed;z-index:11;left:0;right:0;bottom:var(--bottom);border-radius:0;box-shadow:0 -4px 0 var(--edge);padding:16px 18px 18px;visibility:hidden;transform:translateY(104%);transition:transform .28s var(--in),visibility 0s .28s}

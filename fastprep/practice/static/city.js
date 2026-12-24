@@ -414,27 +414,30 @@ function seat(v) {
   for (const p of spots) add(solid, .5, [[p.x - p.r, p.y, p.z + p.r], [p.x + p.r, p.y + p.r * 3, p.z]]);
   for (const w of written) add(solid, 6, w);
   if (site) { const x = site.x + 2.7, z = site.z - 2.7, y = site.y; for (let i = 0; i < 12; i++) { const h = i / 12 * crane.h; add(solid, 8, [[x - .4, y + h, z], [x + .4, y + h + crane.h / 12, z]]); } for (let i = -4; i < 11; i++) { const s = Math.SQRT1_2 * i; add(solid, 8, [[x - s, y + crane.h, z + s], [x - s - .7, y + crane.h + .6, z + s + .7]]); } }
-  const over = (r, q) => Math.max(0, Math.min(r[2], q[2]) - Math.max(r[0], q[0])) * Math.max(0, Math.min(r[3], q[3]) - Math.max(r[1], q[1])), nb = nowBox.r, fixed = [nb && [nb[0] - 8, nb[1] - 10, nb[2] + 8, nb[3]], indexBox, !small && $('#cityTools') && toolBox].filter(Boolean), nt = next && next.at && next.at.t;
+  const over = (r, q) => Math.max(0, Math.min(r[2], q[2]) - Math.max(r[0], q[0])) * Math.max(0, Math.min(r[3], q[3]) - Math.max(r[1], q[1])), nb = nowBox.r, fixed = [nb && [nb[0] - 9, nb[1] - 10, nb[2] + 9, nb[3] + 9], indexBox, !small && $('#cityTools') && toolBox].filter(Boolean), nt = next && next.at && next.at.t;
   const key = [W, HH, v.x, v.y, v.z, v.az, v.el, v.ld, site && site.t.id, nt && nt.id, nb, indexOpen, names[0].w].join(); if (key === seat.key) { [scene.W, scene.H] = box; if (keepCam) scene.camera(keepCam); return; } seat.key = key;
   for (const l of names) { const [x, y] = px(l.b.x, l.b.y, l.b.z + 5), u = HH / (2 * TAN * Math.exp(v.ld)), rx = 7 * u + l.w, ry = 6 * u + l.h; l.near = solid.filter(q => q[0] < x + rx && q[2] > x - rx && q[1] < y + ry && q[3] > y - ry); }
-  const order = names.slice().sort((a, b) => (b.t === nt) - (a.t === nt) || a.t.i - b.t.i); names.forEach(l => { l.at = null; l.num = false; });
-  for (let pass = 0; pass < 5; pass++) for (const l of order) {
-    if (pass === 3 && l.cost > 5200 && l.t !== nt) l.num = true;                /* no room for the name: its number, as in the list */
-    const b = l.b, w = l.num ? 24 : l.w, h = l.num ? 19 : l.h, taken = fixed.concat(names.filter(o => o !== l && o.at).map(o => o.at)); let best = 1e9, at = null, hits = 0; for (const dz of [2.7, 3.1, 3.55, 4.1, 4.7, 5.4, 6.1, 6.9, 7.7]) for (let dx = -5; dx <= 5; dx += .5) {
-      const [x, y] = px(b.x + dx, b.y, b.z + dz), r = [x - w / 2 - 3, y - 2, x + w / 2 + 3, y + h + 2]; let c = Math.abs(dx - .2) * 26 + Math.abs(dz - 3.55) * 46; const far = c; if (r[0] < 4 || r[2] > W - 4 || r[1] < inset + 2 || r[3] > HH - 4) c += 900; for (const q of taken) { const o = over(r, q); if (o) c += 1500 + o * 6; } if (c > best) continue; for (const q of l.near) if (q[0] < r[2] && q[2] > r[0] && q[1] < r[3] && q[3] > r[1]) { c += over(r, q) * q[4]; if (c > best) break; } if (c < best) { best = c; hits = c - far; at = [dx, dz, r]; } }
-    l.dx.to(at[0]); l.dz.to(at[1]); l.at = at[2]; l.cost = best; l.over = hits > 160; }
+  const order = names.slice().sort((a, b) => (b.t === nt) - (a.t === nt) || a.t.i - b.t.i); names.forEach(l => { l.at = null; l.num = l.wide = l.hit = false; });
+  for (let pass = 0; pass < 7; pass++) for (const l of order) {
+    if (pass > 1 && (l.hit || l.cost > 5200)) l.wide = true;                               /* no room in front: look closer to the walls and further to the sides */
+    if (pass > 3 && (l.hit || (l.cost > 5200 && l.t !== nt))) l.num = true;                /* still no room for the name: its number, as in the list */
+    const b = l.b, w = l.num ? 24 : l.w, h = l.num ? 19 : l.h, taken = fixed.concat(names.filter(o => o !== l && o.at).map(o => o.at)); let best = 1e9, at = null, hits = 0, hit = false; for (const dz of l.wide ? WIDE : FRONT) for (let dx = l.wide ? -6 : -5; dx <= (l.wide ? 6 : 5); dx += .5) {
+      const [x, y] = px(b.x + dx, b.y, b.z + dz), r = [x - w / 2 - 3, y - 2, x + w / 2 + 3, y + h + 2]; let c = Math.abs(dx - .2) * 26 + Math.abs(dz - 3.55) * 46; const far = c; let bad = false; if (r[0] < 4 || r[2] > W - 4 || r[1] < inset + 2 || r[3] > HH - 4) { c += 900; bad = !small; } for (const q of taken) { const o = over(r, q); if (o) { c += 1500 + o * 6; bad = true; } } if (c > best) continue; for (const q of l.near) if (q[0] < r[2] && q[2] > r[0] && q[1] < r[3] && q[3] > r[1]) { c += over(r, q) * q[4]; if (c > best) break; } if (c < best) { best = c; hit = bad; hits = c - far; at = [dx, dz, r]; } }
+    l.dx.to(at[0]); l.dz.to(at[1]); l.at = at[2]; l.cost = best; l.hit = hit; l.over = hits > 160; }
   names.forEach(l => { l.el.classList.toggle('num', l.num); l.el.classList.toggle('over', l.over); });
   [scene.W, scene.H] = box; if (keepCam) scene.camera(keepCam);
 }
 let toolBox = null;
+const FRONT = [2.7, 3.1, 3.55, 4.1, 4.7, 5.4, 6.1, 6.9, 7.7], WIDE = [-3, -2, -1, 0, 1, 2].concat(FRONT);
 function overlay() {
   if (place.name === 'home') {
+    const flying = !small && cam.ld.x < cam.ld.g - .3;                           /* still far from the view the names were placed for */
     const taken = [], nb = nowBox.r; if (nb) taken.push([nb[0] - 8, nb[1] - 8, nb[2] + 8, nb[3] + 8]); const nt = next && next.at && next.at.t; if (!small && indexBox) taken.push(indexBox); if (small && indexBox) taken.push(indexBox);
     const rank = l => l.b === hot ? 9 : nt === l.t ? 8 : 5 - l.t.i / 100;
     for (const l of names.slice().sort((a, b) => rank(b) - rank(a))) {
       const h = l.b === hot, w = h ? l.hw : l.num ? 24 : l.w, hh = h ? l.hh : l.num ? 19 : l.h, b = l.b, [ax, ay] = project(b.x + l.dx.x, b.y, b.z + l.dz.x); let x = ax - w / 2, y = ay;
       if (h) { x = clamp(x, 8, W - w - 8); y = clamp(y, inset + 6, HH - hh - 8); if (nb && x < nb[2] + 8 && y + hh > nb[1] - 8 && x + w > nb[0] - 8 && y < nb[3] + 8) { if (small) y = nb[1] - hh - 12; else x = nb[2] + 12; } }
-      const ok = h || (x > 3 && y > inset && x + w < W - 3 && y + hh < HH - 3 && !taken.some(r => x < r[2] + 2 && x + w > r[0] - 2 && y < r[3] + 1 && y + hh > r[1] - 1)); if (ok) taken.push([x, y, x + w, y + hh]);
+      const ok = h || (!flying && x > 3 && y > inset && x + w < W - 3 && y + hh < HH - 3 && !taken.some(r => x < r[2] + 2 && x + w > r[0] - 2 && y < r[3] + 1 && y + hh > r[1] - 1)); if (ok) taken.push([x, y, x + w, y + hh]);
       if (ok || !l.x) { l.el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)'; l.x = 1; } if (ok !== l.on) { l.on = ok; l.el.classList.toggle('on', ok); }
     }
   }
@@ -573,7 +576,7 @@ function sync(now, was) {
   if (was === 'solve' && scene) { cover(true); if (!crane.landing) { const at = state.current && where[state.current.id]; place.name = 'strip'; if (at && !still()) { place.b = at.t.b; place.f = at.t.b.floors[at.i]; layout(place.b); place.name = 'dive'; pose(); snap(); aim(true); } } requestAnimationFrame(() => requestAnimationFrame(() => cover(false))); }
 }
 function strip() {
-  const at = state.current && where[state.current.id], ws = $('#workspace'), on = scene && at && innerWidth > 1180 && !(state.mock && state.mock.active) && !document.documentElement.classList.contains('focus'); let s = $('#strip');
+  const at = state.current && where[state.current.id], ws = $('#workspace'), on = scene && at && innerWidth > 1180 && !Wall.on() && !(state.mock && state.mock.active) && !document.documentElement.classList.contains('focus'); let s = $('#strip');
   if (!on) { asleep = true; document.documentElement.style.setProperty('--strip', '0px'); if (s) s.hidden = true; return; }
   if (!s) { s = el('button'); s.id = 'strip'; s.onclick = () => { const w = state.current && where[state.current.id]; if (w) Path.show(w.t.id); }; ws.prepend(s); }
   s.hidden = false; s.title = 'Open ' + at.t.title + ' in the city'; s.setAttribute('aria-label', s.title); document.documentElement.style.setProperty('--strip', '92px'); s.append($('#cityStage')); asleep = false; last = 0; size();
@@ -649,10 +652,13 @@ function wire() {
   for (const ev of ['pointermove', 'keydown', 'pointerdown']) addEventListener(ev, () => { seenAt = performance.now(); }, { passive: true });
   $('#zoomIn').onclick = () => zoom(1.45); $('#zoomOut').onclick = () => zoom(1 / 1.45); $('#wholeBtn').onclick = () => { if (place.name === 'topic') Today.show(); whole(); }; $('#topicsBtn').onclick = () => sheet(!$('#cityIndex').classList.contains('open')); $('#indexClose').onclick = () => sheet(false); $('#todayVeil').onclick = () => Today.shut();
   host.addEventListener('pointerdown', e => { if (host.classList.contains('why') && !e.target.closest('#cityWhy,.cr')) host.classList.remove('why'); if (host.classList.contains('about') && !e.target.closest('.ct-rest,.ct-about')) host.classList.remove('about'); });
-  addEventListener('resize', () => { clearTimeout(wire.t); wire.t = setTimeout(resize, 60); }); addEventListener('keydown', keys, true);
+  const later = () => { clearTimeout(wire.t); wire.t = setTimeout(resize, 60); }; addEventListener('resize', later);
+  /* the drawing changes homes, and the bar above it changes height with the page: measure again whenever what was measured is no longer true */
+  const watch = new ResizeObserver(() => { const st = $('#cityStage'); if (!scene || asleep || !st.clientWidth) return; if (st.clientWidth !== W || st.clientHeight !== HH || (underBar() !== inset)) later(); }); watch.observe($('#cityStage')); watch.observe($('#top')); addEventListener('keydown', keys, true);
   new MutationObserver(() => { const to = document.documentElement.classList.contains('is-light') ? 0 : 1; if (to !== sky.to) { sky.to = to; if (!scene || asleep || document.hidden || still()) { sky.t = to; release(); } else hold(); if (scene) wake(); } if (!scene) host.classList.toggle('night', !!to); }).observe(document.documentElement, { attributeFilter: ['class'] });
 }
-function sizes() { inset = parseFloat(getComputedStyle(host).getPropertyValue('--under')) ? $('#top').offsetHeight : 0; const st = $('#cityStage'); W = Math.max(1, st.clientWidth); HH = Math.max(1, st.clientHeight); small = innerWidth <= 900; }
+const underBar = () => View.current() !== 'solve' && parseFloat(getComputedStyle(host).getPropertyValue('--under')) ? $('#top').offsetHeight : 0;
+function sizes() { inset = underBar(); const st = $('#cityStage'); W = Math.max(1, st.clientWidth); HH = Math.max(1, st.clientHeight); small = innerWidth <= 900; }
 function size() { sizes(); if (!scene) return; const dpr = Math.min(devicePixelRatio || 1, 2); if (W < 200 && place.name !== 'home') ; scene.size(W * dpr, HH * dpr, ratio); measure(); boxes(); }
 function resize() { if (first) return; const now = View.current(); if (now === 'solve') return strip(); if (asleep && scene) return; size(); if (!scene) { sizes(); return; } if (place.name === 'topic') { layout(place.b); const i = picked; openRows(place.b); if (i >= 0) look(i); pose(); } aim(); wake(); }
 

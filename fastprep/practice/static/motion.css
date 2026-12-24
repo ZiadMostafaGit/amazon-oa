@@ -1,5 +1,5 @@
-/* motion.css — the finish: the big type on Today, the year, the test rail, and
- * every animation. Loaded last. motion.js decides when; this says how.
+/* motion.css — the finish: the big type on Today, the year, and every
+ * animation. Loaded last. motion.js decides when; this says how.
  *
  * Colour has one job each: green means passed (or, on a label, easy), blue is
  * where you are and what to press, near-black is the button you use most. */
@@ -62,22 +62,7 @@
 @keyframes arrive{from{opacity:0;transform:translateY(-10px) scale(.96)}}
 @keyframes trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 
-/* ---------------------------------------------------------- the test rail */
-.wb-out{padding-top:0}
-.outhead{position:sticky;top:0;z-index:3;min-height:46px;margin:0 -14px 6px;padding:0 14px;background:var(--bg)}
-.outhead .rail{flex:100 1 0}
-.rail{display:flex;gap:4px;min-width:0;max-width:620px}
-.rail-cell{position:relative;flex:1 1 0;min-width:3px;max-width:64px;height:26px;padding:0;border-radius:4px}
-.rail-cell::before{content:"";position:absolute;left:0;right:0;top:9px;height:8px;border-radius:3px;background:var(--line);
-  transition:top .2s var(--out),height .2s var(--out)}
-.rail-cell:hover::before,.rail-cell:focus-visible::before{top:6px;height:14px}
-.rail-cell.pass::before{background:var(--good)}
-.rail-cell.fail::before{background:var(--bad)}
-.rail-cell.ran::before{background:var(--accent)}
-.rail-cell:is(.pass,.fail,.ran)::before{animation:land .42s var(--spring) both;animation-delay:var(--d,0ms)}
-.rail.waiting .rail-cell::before{animation:sweep 1.5s ease-in-out infinite;animation-delay:calc(var(--i)/var(--n)*1s)}
-@keyframes land{from{background:var(--line);transform:scaleY(.35)}}
-@keyframes sweep{0%,55%,100%{background:var(--line)}22%{background:var(--accent)}}
+.rail{gap:4px}                 /* the side rails of Problems and Study */
 .verdict > span{display:inline-block;animation:arrive .4s var(--out) both}
 
 .accepted{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin:4px 0 16px;padding:20px 22px;border-radius:14px;background:var(--good-soft);

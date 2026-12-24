@@ -120,7 +120,7 @@ void main(){
 const ENCODE = 'vec3 enc(vec3 c){ c = clamp(c, 0., 1.); return mix(c*12.92, 1.055*pow(c, vec3(1./2.4)) - .055, step(.0031308, c)); }\n';
 const FULL = HEAD + 'out vec2 u; void main(){ vec2 p = vec2(gl_VertexID == 1 ? 3. : -1., gl_VertexID == 2 ? 3. : -1.); u = p*.5 + .5; gl_Position = vec4(p, 0., 1.); }';
 const BACK = HEAD + ENCODE + 'uniform vec3 uLo, uHi; uniform float uEnc; in vec2 u; out vec4 o; void main(){ vec3 c = mix(uLo, uHi, u.y); o = vec4(uEnc > .5 ? enc(c) : c, 1.); }';
-const COPY = HEAD + 'uniform sampler2D tA; uniform float uK; in vec2 u; out vec4 o; void main(){ o = texture(tA, u)*uK; }';
+const COPY = HEAD + 'uniform sampler2D tA; uniform float uK; in vec2 u; out vec4 o; void main(){ o = vec4(texture(tA, u).rgb*uK, 1.); }';
 const DEVELOP = HEAD + ENCODE + 'uniform sampler2D tA, tB; uniform float uK, uMix; in vec2 u; out vec4 o; void main(){ o = vec4(mix(texture(tB, u).rgb, enc(texture(tA, u).rgb*uK), uMix), 1.); }';
 
 /* ----------------------------------------------------------------- meshes */
@@ -179,7 +179,7 @@ function lamp(d, c, r, sx, sy) {
 /* =================================================================== scene */
 class Scene {
   constructor(canvas, opt) {
-    const gl = this.gl = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false, powerPreference: 'high-performance' });
+    const gl = this.gl = canvas.getContext('webgl2', { alpha: true, antialias: false, depth: false, powerPreference: 'high-performance' });
     if (!gl) throw new Error('no WebGL2');
     this.canvas = canvas; this.small = !!opt.small;
     this.float = !!gl.getExtension('EXT_color_buffer_float');
