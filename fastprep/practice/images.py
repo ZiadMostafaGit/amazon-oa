@@ -143,10 +143,19 @@ def forget(problem_id: str) -> int:
     return gone
 
 
+_count = [0.0, "", 0]
+
+
 def cached_count() -> int:
     if not os.path.isdir(CACHE_DIR):
         return 0
-    return sum(1 for n in os.listdir(CACHE_DIR) if not n.endswith(".part"))
+    # the health check asks every few seconds; on a network folder (keep.py)
+    # listing thousands of files that often is slow and billed
+    if os.environ.get("FP_KEEP_DIR") and _count[1] == CACHE_DIR and time.monotonic() - _count[0] < 600:
+        return _count[2]
+    n = sum(1 for n in os.listdir(CACHE_DIR) if not n.endswith(".part"))
+    _count[:] = [time.monotonic(), CACHE_DIR, n]
+    return n
 
 
 def prefetch(pairs, log=print) -> tuple[int, int]:

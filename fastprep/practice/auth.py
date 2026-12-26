@@ -53,6 +53,16 @@ def allowed(path: str) -> bool:
     return path in OPEN_PATHS or path.startswith("/vendor/fonts/")
 
 
+def caller(handler) -> str:
+    """Who is asking, for the limit on wrong passwords. nginx on the VPS sets
+    X-Real-IP; Azure does not and would pass on one a visitor made up, but it
+    adds the real address at the end of X-Forwarded-For."""
+    if os.environ.get("FP_PROXY") == "azure":
+        last = (handler.headers.get("X-Forwarded-For") or "").split(",")[-1].strip()
+        return last or handler.client_address[0]
+    return handler.headers.get("X-Real-IP") or handler.client_address[0]
+
+
 def _too_many(ip: str) -> bool:
     now = time.time()
     with _lock:
@@ -110,7 +120,7 @@ svg{display:block;width:100%%;height:auto;stroke:var(--ink);stroke-width:1.3;str
 
 def handle_login(handler, prefix: str) -> None:
     """POST /login: check the password, set the cookie, go back where you were."""
-    ip = handler.headers.get("X-Real-IP") or handler.client_address[0]
+    ip = caller(handler)
     n = int(handler.headers.get("Content-Length") or 0)
     form = parse_qs(handler.rfile.read(min(n, 10_000)).decode("utf-8", "replace"))
     given = (form.get("password") or [""])[0]

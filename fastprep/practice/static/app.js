@@ -1857,7 +1857,9 @@ boot().catch(e => {
 
 /* A deploy must reach tabs that are already open: every few minutes, and
    whenever the tab comes back into view, ask the server which version it
-   runs; if it changed, save what is typed and reload onto the new one. */
+   runs; if it changed, save what is typed and reload onto the new one.
+   Only while someone is here: a forgotten tab must not keep a server that
+   sleeps when unused (Azure) awake. Coming back asks at once, which wakes it. */
 (function watchVersion() {
   const mine = window.__V__;
   if (!mine) return;
@@ -1875,6 +1877,10 @@ boot().catch(e => {
     } catch (e) { /* offline: try later */ }
     busy = false;
   }
-  setInterval(check, 3 * 60 * 1000);
+  let here = Date.now();
+  const AWAY = 10 * 60 * 1000;
+  const back = () => { const was = here; here = Date.now(); if (here - was > AWAY) check(); };
+  ['pointerdown', 'pointermove', 'keydown', 'wheel'].forEach((e) => addEventListener(e, back, { passive: true, capture: true }));
+  setInterval(() => { if (!document.hidden && Date.now() - here < AWAY) check(); }, 3 * 60 * 1000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });
 })();

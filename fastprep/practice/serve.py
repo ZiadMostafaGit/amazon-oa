@@ -37,6 +37,7 @@ import fpdb
 import images
 import auth
 import hfsync
+import keep
 import bigcases
 import today as today_mod
 import languages
@@ -92,7 +93,7 @@ PROGRESS: progress_mod.Progress
 MATCHER: match_mod.Matcher
 SYNC = banksync.DisabledSync("not started")
 ALLOW_FETCH = True
-PUSHER = None           # hfsync.Pusher on hosts that lose their disk
+PUSHER = None           # keep.Keeper or hfsync.Pusher, on hosts that lose their disk
 BASE_PATH = ""          # e.g. "/site" when a reverse proxy mounts the app there
 
 
@@ -1117,11 +1118,17 @@ def main() -> int:
         images.set_cache_dir(args.image_cache)
     topics_mod.INDEX_PATH = os.path.abspath(args.topic_index)
     os.makedirs(os.path.dirname(os.path.abspath(args.progress_db)) or ".", exist_ok=True)
+    if keep.enabled():
+        kept = keep.restore(args.progress_db)
+        print("  keep      progress %s; bank %s" % (kept, keep.restore_bank(args.db, topics_mod.INDEX_PATH)))
     BANK = fpdb.Bank(args.db)
     restored = hfsync.restore(args.progress_db)
     PROGRESS = progress_mod.Progress(args.progress_db)
     global PUSHER
-    if hfsync.enabled():
+    if keep.enabled():
+        PUSHER = keep.Keeper(args.progress_db, args.db, topics_mod.INDEX_PATH,
+                             busy=lambda: bool(SYNC and SYNC.status().get("running"))).start()
+    elif hfsync.enabled():
         PUSHER = hfsync.Pusher(args.progress_db).start()
         print("  backup    progress %s; pushed to GitHub every %d s" % (restored, hfsync.EVERY))
     _lock_down(os.path.dirname(os.path.abspath(args.progress_db)))
