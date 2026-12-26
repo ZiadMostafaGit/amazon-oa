@@ -1,0 +1,41 @@
+# The practice site: every push to main is tested in its own image, then put on
+# Azure. A push to feat/azure-cicd only builds and tests. Nothing stored here
+# opens Azure; GitHub proves who it is each time.
+name: azure
+on:
+  push:
+    branches: [main, feat/azure-cicd]
+    paths: ["fastprep/**", "docker/**", "Dockerfile", ".dockerignore", "deploy/azure/**", ".github/workflows/azure.yml"]
+  workflow_dispatch:
+    inputs:
+      bank: { description: "Problem bank: live keeps the one online, git takes the one in this repository", type: choice, options: [live, git], default: live }
+permissions: { contents: read, id-token: write, packages: write }
+concurrency: azure-${{ github.ref }}
+env:
+  IMAGE: ghcr.io/ziadmostafagit/practice-site
+  DEPLOY: ${{ github.ref == 'refs/heads/main' && vars.AZURE_CLIENT_ID != '' }}
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: The image holds the problem bank, so it must stay private
+        if: env.DEPLOY == 'true' && !github.event.repository.private
+        run: echo "This repository is public, and so would be the image. Make it private first."; exit 1
+      - uses: actions/checkout@v4
+      - if: env.DEPLOY == 'true'
+        uses: azure/login@v2
+        with: { client-id: "${{ vars.AZURE_CLIENT_ID }}", tenant-id: "${{ vars.AZURE_TENANT_ID }}", subscription-id: "${{ vars.AZURE_SUBSCRIPTION_ID }}" }
+      - if: env.DEPLOY == 'true'
+        uses: docker/login-action@v3
+        with: { registry: ghcr.io, username: "${{ github.actor }}", password: "${{ secrets.GITHUB_TOKEN }}" }
+      - name: Keep the problem bank that is online
+        if: env.DEPLOY == 'true' && inputs.bank != 'git'
+        run: bash deploy/azure/release.sh bank
+      - name: Build
+        run: docker build -q -t site:new .
+      - name: Test inside the image
+        run: bash deploy/azure/release.sh test
+      - name: Put it on Azure
+        if: env.DEPLOY == 'true'
+        run: bash deploy/azure/release.sh deploy
