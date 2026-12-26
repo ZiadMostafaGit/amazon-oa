@@ -52,11 +52,24 @@ az storage share-rm create -g $RG --storage-account "$SA" -n $SHARE --quota 10 -
 
 echo "Container Apps environment (a few minutes the first time)..."
 az extension add -n containerapp --upgrade -y --only-show-errors
-az containerapp env show -g $RG -n $ENVN -o none 2>/dev/null || \
-  az containerapp env create -g $RG -n $ENVN -l "$LOC" --logs-destination none -o none
-az containerapp env storage set -g $RG -n $ENVN --storage-name keep --access-mode ReadWrite \
-  --azure-file-account-name "$SA" --azure-file-share-name $SHARE \
-  --azure-file-account-key "$(key)" -o none
+# asked for by name: left to choose, Azure may make an "express" environment,
+# which cannot attach a storage folder
+make_env() { az containerapp env create -g $RG -n $ENVN -l "$LOC" --environment-mode WorkloadProfiles --logs-destination none -o none; }
+attach() {
+  az containerapp env storage set -g $RG -n $ENVN --storage-name keep --access-mode ReadWrite \
+    --azure-file-account-name "$SA" --azure-file-share-name $SHARE \
+    --azure-file-account-key "$(key)" -o none 2>&1
+}
+az containerapp env show -g $RG -n $ENVN -o none 2>/dev/null || make_env
+if ! said=$(attach); then
+  case "$said" in *ExpressEnvironment*) ;; *) echo "$said"; exit 1 ;; esac
+  apps=$(az containerapp list -g $RG --query 'length(@)' -o tsv)
+  [ "$apps" = 0 ] || { echo "The environment $ENVN is an express one and holds apps; not touching it."; exit 1; }
+  echo "Replacing the empty express environment with a normal one (several minutes)..."
+  az containerapp env delete -g $RG -n $ENVN --yes -o none
+  make_env
+  said=$(attach) || { echo "$said"; exit 1; }
+fi
 
 ask() { local v; read -rsp "$1: " v; echo >&2; printf %s "$v"; }
 echo "Secrets (nothing shows while you type):"
