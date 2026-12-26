@@ -223,7 +223,9 @@ class TestSandboxTiers(unittest.TestCase):
 
     def test_a_machine_where_bwrap_cannot_start_falls_back_to_the_subprocess(self):
         self._fake(self.FAIL)
-        self.assertEqual(runner.sandbox_kind(), "subprocess")
+        # a server that runs as root (the container) hands the code to nobody instead
+        want = "unprivileged-user" if runner._drop_to_nobody() else "subprocess"
+        self.assertEqual(runner.sandbox_kind().replace("-no-net", ""), want)
         r = runner.run_script("print('still ran')")
         self.assertEqual(r["printed"].strip(), "still ran")
 

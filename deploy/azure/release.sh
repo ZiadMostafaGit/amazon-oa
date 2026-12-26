@@ -24,12 +24,12 @@ bank)
 
 test)
   # a container within a container cannot make the sandbox's namespaces without this
-  docker run --rm --privileged --entrypoint python -w /app/practice site:new -m unittest discover -s tests 2>&1 | tail -60
+  docker run --rm --privileged --entrypoint python -w /app/practice site:new -W ignore::ResourceWarning -m unittest discover -s tests 2>&1 | tail -60
   want=$(count fastprep/fastprep.db)
   docker run -d --name trial -p 18900:8900 -e FP_PASSWORD=only-for-this-test --memory 2g --cpus 1 site:new >/dev/null
   for n in $(seq 60); do said=$(curl -s -m 5 localhost:18900/api/health || true); [ -n "$said" ] && break; sleep 1; done
   echo "$said" | cut -c1-200; docker rm -f trial >/dev/null
-  WANT=$want python3 -c 'import json,os,sys; d=json.loads(sys.argv[1]); assert d["ok"] and d["problems"] >= int(os.environ["WANT"]) > 9000 - 1000, d' "$said" ;;
+  WANT=$want python3 -c 'import json,os,sys; d=json.loads(sys.argv[1]); assert d["ok"] and d["problems"] >= int(os.environ["WANT"]) > 8000, d' "$said" ;;
 
 deploy)
   docker tag site:new "$IMAGE:$GITHUB_SHA"; docker tag site:new "$IMAGE:latest"
