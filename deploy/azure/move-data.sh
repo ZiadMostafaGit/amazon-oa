@@ -37,7 +37,8 @@ if size("/progress.db") is not None and mode != "--replace":
 tmp = tempfile.mkdtemp()
 snap = "import sqlite3;a=sqlite3.connect(\"/data/progress.db\");b=sqlite3.connect(\"/tmp/fp-move.db\");a.backup(b);b.execute(\"PRAGMA journal_mode=DELETE\");b.close()"
 subprocess.run(["docker", "exec", C, "python3", "-c", snap], check=True)
-subprocess.run(["docker", "cp", C + ":/tmp/fp-move.db", tmp + "/progress.db"], check=True, stdout=subprocess.DEVNULL)
+with open(tmp + "/progress.db", "wb") as f:      # /tmp there is in memory: docker cp cannot see it
+    subprocess.run(["docker", "exec", C, "cat", "/tmp/fp-move.db"], check=True, stdout=f)
 subprocess.run(["docker", "exec", C, "rm", "-f", "/tmp/fp-move.db"], check=True)
 subprocess.run(["docker", "cp", C + ":/data/images", tmp + "/images"], check=True, stdout=subprocess.DEVNULL)
 try: call("PUT", "/images", "restype=directory", {"Content-Length": "0"}, b"")
