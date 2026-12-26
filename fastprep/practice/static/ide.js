@@ -412,4 +412,3 @@ window.IDE = (function () {
 
   return { attach, vimKeys, _md: md, _score: score };
 })();
-window.RustLSP = window.IDE;

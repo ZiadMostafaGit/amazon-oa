@@ -40,9 +40,8 @@ import hfsync
 import bigcases
 import today as today_mod
 import languages
-import rustide
 import lsp
-import idespecs  # noqa: F401  (registers the Go, Java and Python servers)
+import idespecs  # noqa: F401  (registers the Go and Python servers)
 import pycheck
 import progress as progress_mod
 import runner
@@ -264,7 +263,7 @@ class Handler(BaseHTTPRequestHandler):
               "today.js", "extras.js", "shell.js", "skin.css", "city.css", "city.js", "wall.js", "wall.css", "learn.js", "learn.css", "paint.js", "solve-machines.css", "cityscape.js", "citykit.js", "solve.css", "pages.css",
               "machines.js", "replay.js", "power.js", "testcells.js", "attempts.js", "bench.js", "path.js", "study.js", "finder.js", "timer.js", "share.js",
               "editor.js", "editkit.js", "casesio.js", "pyenv.js", "ide.js",
-              "cppcomplete.js", "javacomplete.js", "rustcomplete.js",
+              "cppcomplete.js",
               "gocomplete.js", "go-std.json"}
 
     @staticmethod
@@ -448,15 +447,13 @@ class Handler(BaseHTTPRequestHandler):
                                            % status.get("reason")), 409)
                 started = SYNC.trigger()
                 return self._json(dict(SYNC.status(), started=started), 202)
-            if url.path.startswith("/api/rust/"):
-                return self._ide("rust", url.path[len("/api/rust/"):], body)
             if url.path.startswith("/api/ide/"):
                 lang, _, what = url.path[len("/api/ide/"):].partition("/")
                 return self._ide(lang, what, body)
             if url.path == "/api/check":
                 detail = BANK.detail(body.get("problemId") or "")
                 lang = body.get("language") or "cpp"
-                if not detail or lang not in ("cpp", "java", "rust", "go", "python") \
+                if not detail or lang not in ("cpp", "go", "python") \
                         or not languages.catalogue_has(detail, lang):
                     return self._json({"diagnostics": []})
                 if lang == "python":
@@ -598,7 +595,7 @@ class Handler(BaseHTTPRequestHandler):
         if not cases:
             return self._error(400, "this problem declares no inputs to generate")
         out_type = (detail.get("examples") or [{}])[0].get("outputType") or "int"
-        if body.get("language") in ("cpp", "java", "rust", "go"):
+        if body.get("language") in ("cpp", "go"):
             lang = body["language"]
             result = (runner.fuzz_cpp(body.get("code") or "", sol["code"], detail, cases)
                       if lang == "cpp" else
@@ -627,15 +624,13 @@ class Handler(BaseHTTPRequestHandler):
         return self._json(result)
 
     def _ide(self, lang: str, what: str, body: dict):
-        """The editor's language server (rust-analyzer: rustide.py; gopls,
-        jdtls, pyright: lsp.py). Every answer is best-effort: an empty one
+        """The editor's language server (gopls, pyright:
+        lsp.py). Every answer is best-effort: an empty one
         tells the editor to use its own completer."""
         code = body.get("code")
         if not isinstance(code, str) or len(code) > runner.MAX_CODE:
             return self._json({"error": "no code"})
-        if lang == "rust":
-            mod, srv = rustide, rustide.ANALYZER
-        elif lsp.get(lang):
+        if lsp.get(lang):
             mod, srv = lsp, lsp.get(lang)
         else:
             return self._error(404, "no language server for %r" % lang)
@@ -669,7 +664,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._error(404, "no problem with id %r" % pid)
         if body.get("language") == "cpp":
             result = runner.run_cpp_script(body.get("code") or "")
-        elif body.get("language") in ("java", "rust", "go"):
+        elif body.get("language") == "go":
             result = compiled.script(body["language"], body.get("code") or "")
         else:
             result = runner.run_script(body.get("code") or "")
@@ -814,7 +809,7 @@ class Handler(BaseHTTPRequestHandler):
 
         if spec["mode"] == "sql":
             result = runner.run_sql(code, detail.get("tabular") or {})
-        elif spec["mode"] in ("python", "cpp", "java", "rust", "go"):
+        elif spec["mode"] in ("python", "cpp", "go"):
             include = (body.get("include") or "all").lower()
             submit = include == "submit"
             if submit:
@@ -826,7 +821,7 @@ class Handler(BaseHTTPRequestHandler):
             validator = detail.get("algorithmOutputValidator")
             if spec["mode"] == "cpp":
                 result = runner.run_cpp(code, cases, detail)
-            elif spec["mode"] in ("java", "rust", "go"):
+            elif spec["mode"] == "go":
                 result = compiled.run(spec["mode"], code, cases, detail)
             else:
                 result = runner.run_python(code, cases, detail.get("functionName") or "solve")
@@ -912,7 +907,7 @@ class Handler(BaseHTTPRequestHandler):
             return []
         if mode == "cpp":
             res = runner.run_cpp(code, [dict(c) for c in big], detail)
-        elif mode in ("java", "rust", "go"):
+        elif mode == "go":
             res = compiled.run(mode, code, [dict(c) for c in big], detail)
         else:
             res = runner.run_python(code, [dict(c) for c in big], detail.get("functionName") or "solve")
@@ -921,9 +916,9 @@ class Handler(BaseHTTPRequestHandler):
         for c in big:
             n = max((len(i["rawValue"]) for i in c["inputs"]), default=0)
             # compiled languages are judged on time spent inside your function
-            # (the JVM's start-up is not counted), Python on its own pace
-            limit = (max(1000, 3 * c["refMs"]) if mode in ("cpp", "rust", "go") else
-                     max(1500, 4 * c["refMs"]) if mode == "java" else max(2000, 5 * c["refMs"]))
+            # Python on its own pace
+            limit = (max(1000, 3 * c["refMs"]) if mode in ("cpp", "go") else
+                     max(2000, 5 * c["refMs"]))
             r = got.get(c["id"]) or {}
             entry = {"id": c["id"], "big": True, "ms": r.get("ms"), "limitMs": round(limit),
                      "note": "large hidden test (input about %s characters)" % format(n, ",")}
@@ -1145,8 +1140,8 @@ def main() -> int:
     print("  progress  %s" % PROGRESS.path)
     if BASE_PATH:
         print("  mounted   under %s (the proxy is expected to forward that prefix)" % BASE_PATH)
-    print("  sandbox   %s   python=yes java=%s pandas=%s   %ds wall / %ds cpu / %d MB"
-          % (env["sandbox"], "yes" if env["java"] else "no",
+    print("  sandbox   %s   python=yes go=%s pandas=%s   %ds wall / %ds cpu / %d MB"
+          % (env["sandbox"], "yes" if env["go"] else "no",
              "yes" if env["pandas"] else "no",
              env["wallTimeout"], env["cpuSeconds"], env["memoryMB"]))
     if env["sandbox"] == "bubblewrap-shared-net":
@@ -1179,11 +1174,7 @@ def main() -> int:
     print("\n  -> %s\n" % url)
 
     compiled.prepare_go()
-    # rust-analyzer takes a few seconds to load the standard library; start it
-    # now so the first Rust completion doesn't wait for that
-    if compiled.runnable("rust") and rustide.RA and os.environ.get("FP_RUST_IDE", "1") != "0":
-        rustide.ANALYZER.start_async()
-    lsp.start_all()                 # gopls, jdtls, pyright (FP_IDE=0: none)
+    lsp.start_all()                 # gopls, pyright (FP_IDE=0: none)
     httpd = ThreadingHTTPServer((args.host, args.port), Handler)
     httpd.daemon_threads = True
     threading.Thread(target=_watchdog, args=(args.port,), name="watchdog", daemon=True).start()

@@ -1,4 +1,4 @@
-# Runs inside the sandbox for Java and Rust (C++ keeps harness_cpp.py):
+# Runs inside the sandbox for Go (C++ keeps harness_cpp.py):
 # write the files, run the compile steps, then either report the compiler's
 # diagnostics (check), run your own main (script), or run every case in one
 # process, restarting after the case that crashed (judge). Judging happens in

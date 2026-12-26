@@ -11,7 +11,7 @@ FROM python:3.12-alpine
 
 LABEL org.opencontainers.image.title="FastPrep practice" \
       org.opencontainers.image.description="Browse, filter and solve 4,596 reported \
-interview problems offline: rendered statements, source screenshots, a Python/C++/Java/Rust/Go/SQL editor \
+interview problems offline: rendered statements, source screenshots, a Python/C++/Go/SQL editor \
 with Vim keys, and a test runner that executes your code in a bubblewrap sandbox."
 
 # bubblewrap is what isolates user code. Without it the app still runs, but it
@@ -27,12 +27,6 @@ RUN apk add --no-cache g++ \
  && cp "$H" /usr/local/share/fp-pch/bits/stdc++.h \
  && g++ -std=gnu++23 -O2 -pipe -fdiagnostics-color=never -w -x c++-header "$H" \
         -o /usr/local/share/fp-pch/bits/stdc++.h.gch
-
-# Java and Rust solutions. The JDK's class-data archive makes every JVM start
-# faster; javac and java are found through PATH.
-RUN apk add --no-cache openjdk25-jdk rust \
- && (/usr/lib/jvm/default-jvm/bin/java -Xshare:dump >/dev/null 2>&1 || true)
-ENV PATH="/usr/lib/jvm/default-jvm/bin:${PATH}"
 
 # Go solutions. The standard library is compiled once, here, into read-only
 # archives; the runner calls the compiler and linker directly against them
@@ -50,21 +44,11 @@ RUN apk add --no-cache go \
  && chmod -R a+rX,go-w /usr/local/share/fp-gostd
 ENV FP_GOROOT=/usr/lib/go FP_GO_IMPORTCFG=/usr/local/share/fp-gostd/importcfg
 
-# The Rust editor: Clippy checks your code as you type, and rust-analyzer
-# (reading the standard library's sources) does completion, hover and quick
-# fixes. std's HashMap/HashSet are built on hashbrown, which rust-src leaves
-# out; it is fetched at the exact version and checksum in std's Cargo.lock.
-COPY docker/fetch-std-deps.py /usr/local/lib/fp-fetch-std-deps.py
-RUN apk add --no-cache rust-clippy rust-src rust-analyzer \
- && python3 /usr/local/lib/fp-fetch-std-deps.py "$(readlink -f /usr/lib/rustlib/src/rust/library)" \
-        /usr/local/share/fp-ra hashbrown \
- && chmod -R a+rX,go-w /usr/local/share/fp-ra
-
-# The other editors get the same: gopls (Go), jdtls (Java), pyright (Python)
+# Editor help: gopls (Go), pyright (Python)
 # for completion, hover, signatures and fixes, and ruff for Python's
 # likely-bug checks. All read code only, as their own user (fp-ide): not
 # nobody, whose process cap the sandbox needs for your threads. See lsp.py.
-RUN apk add --no-cache gopls jdtls ruff nodejs \
+RUN apk add --no-cache gopls ruff nodejs \
  && apk add --no-cache --virtual .npm npm \
  && npm install -g --omit=dev --no-audit --no-fund pyright@1.1.414 \
  && npm cache clean --force && rm -rf /root/.npm && apk del .npm \

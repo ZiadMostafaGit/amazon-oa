@@ -131,8 +131,8 @@ const Bench = {
     if (state.editor) state.editor.focus();
   },
   spec() { return state.current.languages.find((l) => l.id === state.lang) || state.current.languages[0]; },
-  canFuzz() { const d = state.current, s = this.spec(); return !!(s && s.runnable && ['python', 'cpp', 'java', 'rust', 'go'].includes(s.mode) && d.solution && d.solution.verified && d.practiceFormat !== 'tabular'); },
-  canPlain() { const s = this.spec(); return !!(s && s.runnable && ['python', 'cpp', 'java', 'rust', 'go'].includes(s.mode)); },
+  canFuzz() { const d = state.current, s = this.spec(); return !!(s && s.runnable && ['python', 'cpp', 'go'].includes(s.mode) && d.solution && d.solution.verified && d.practiceFormat !== 'tabular'); },
+  canPlain() { const s = this.spec(); return !!(s && s.runnable && ['python', 'cpp', 'go'].includes(s.mode)); },
 
   /* what can be pressed, for this language and problem */
   arm() {

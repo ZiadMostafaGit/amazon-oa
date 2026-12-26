@@ -333,7 +333,7 @@ class TestDetail(ServerCase):
         self.assertIn("<p>", d["problemStatement"])           # HTML, rendered by the page
         self.assertEqual(len(d["images"]), len(stored["sourceImages"]))
         self.assertGreaterEqual(len(d["images"]), 2)
-        self.assertEqual([l["id"] for l in d["languages"]], ["python", "cpp", "java", "rust", "go"])
+        self.assertEqual([l["id"] for l in d["languages"]], ["python", "cpp", "go"])
 
     def test_tabular_problem(self):
         d = self.get("/api/problems/alarm-get-average-thermostat-temperature")
@@ -393,15 +393,12 @@ class TestRunning(ServerCase):
                     "WHERE device_type='Thermostat' GROUP BY room_name HAVING COUNT(*) > 2"})
         self.assertEqual((out["passed"], out["total"]), (1, 1), out)
 
-    def test_language_that_cannot_run_is_refused_not_faked(self):
-        import languages
-        if languages._HAS_JAVA:
-            self.skipTest("a JDK is installed, so Java is genuinely runnable")
+    def test_a_removed_language_is_refused(self):
         out, code = self.post("/api/run", {
             "problemId": "stripe-deployment-window-scheduler", "language": "java",
             "code": "class X {}"})
         self.assertEqual(code, 400)
-        self.assertIn("cannot be executed", out["error"])
+        self.assertIn("unknown language", out["error"])
 
     def test_unknown_language_is_refused(self):
         out, code = self.post("/api/run", {

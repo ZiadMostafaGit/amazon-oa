@@ -58,12 +58,9 @@ const Power = (function () {
   const indentOf = (text, tab) => text.match(/^[ \t]*/)[0].replace(/\t/g, ' '.repeat(tab || 4)).length;
   const HEAD = {
     python: /^\s*(async\s+def|def)\s+([A-Za-z_]\w*)/,
-    rust: /^\s*(?:pub(?:\([^)]*\))?\s+)?(?:async\s+|const\s+|unsafe\s+)*(fn)\s+([A-Za-z_]\w*)/,
     go: /^\s*(func)\s+(?:\([^)]*\)\s*)?([A-Za-z_]\w*)/,
     cpp: /^\s*(?!(?:if|for|while|switch|return|else|do|using|typedef|struct|class|namespace|case)\b)([\w:<>,\s*&~\[\]]+?[\s*&])([A-Za-z_~]\w*)\s*\([^;]*$/,
   };
-  HEAD.java = HEAD.cpp;
-
   /* the outermost function around a line, so an inner function that shares its
      variables is part of it: {from, to, name, line} or null */
   function functionAt(cm, line) {
@@ -268,18 +265,6 @@ const Power = (function () {
       topk: ['The k largest with a heap', 'priority_queue<int, vector<int>, greater<int>> heap;\nfor (int x : {{nums}}) {\n    heap.push(x);\n    if ((int)heap.size() > {{k}}) heap.pop();\n}\n'],
       mono: ['Monotonic stack: next greater value', 'vector<int> answer({{nums}}.size(), -1), st;\nfor (int i = 0; i < (int)nums.size(); i++) {\n    while (!st.empty() && nums[st.back()] < nums[i]) {\n        answer[st.back()] = nums[i];\n        st.pop_back();\n    }\n    st.push_back(i);\n}\n'],
       pre: ['Prefix sums', 'vector<long long> prefix(1, 0);\nfor (long long x : {{nums}}) prefix.push_back(prefix.back() + x);\n'],
-    },
-    java: {
-      bs: ['Binary search: first index that fits', 'int lo = 0, hi = {{nums.length}};\nwhile (lo < hi) {\n    int mid = lo + (hi - lo) / 2;\n    if ({{nums[mid] >= target}}) hi = mid;\n    else lo = mid + 1;\n}\n'],
-      win: ['Sliding window', 'int left = 0, best = 0;\nfor (int right = 0; right < {{nums}}.length; right++) {\n    {{// take nums[right] into the window}}\n    while ({{false}}) {\n        {{// drop nums[left] from the window}}\n        left++;\n    }\n    best = Math.max(best, right - left + 1);\n}\n'],
-      topk: ['The k largest with a heap', 'PriorityQueue<Integer> heap = new PriorityQueue<>();\nfor (int x : {{nums}}) {\n    heap.offer(x);\n    if (heap.size() > {{k}}) heap.poll();\n}\n'],
-      mono: ['Monotonic stack: next greater value', 'int[] answer = new int[{{nums}}.length];\nArrays.fill(answer, -1);\nDeque<Integer> stack = new ArrayDeque<>();\nfor (int i = 0; i < nums.length; i++) {\n    while (!stack.isEmpty() && nums[stack.peek()] < nums[i]) answer[stack.pop()] = nums[i];\n    stack.push(i);\n}\n'],
-      pre: ['Prefix sums', 'long[] prefix = new long[{{nums}}.length + 1];\nfor (int i = 0; i < nums.length; i++) prefix[i + 1] = prefix[i] + nums[i];\n'],
-    },
-    rust: {
-      bs: ['Binary search: first index that fits', 'let (mut lo, mut hi) = (0usize, {{nums.len()}});\nwhile lo < hi {\n    let mid = lo + (hi - lo) / 2;\n    if {{nums[mid] >= target}} { hi = mid; } else { lo = mid + 1; }\n}\n'],
-      topk: ['The k largest with a heap', 'let mut heap = std::collections::BinaryHeap::new();\nfor &x in {{nums}}.iter() {\n    heap.push(std::cmp::Reverse(x));\n    if heap.len() > {{k}} as usize { heap.pop(); }\n}\n'],
-      pre: ['Prefix sums', 'let mut prefix = vec![0i64];\nfor &x in {{nums}}.iter() { let last = prefix[prefix.len() - 1]; prefix.push(last + x as i64); }\n'],
     },
   };
   const patterns = (lang) => Object.entries(PATTERNS[lang] || {}).map(([key, p]) => ({ key, label: p[0], body: p[1] }));

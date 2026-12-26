@@ -1,4 +1,4 @@
-"""The Go, Java and Python language servers behind the editor (lsp.py,
+"""The Go and Python language servers behind the editor (lsp.py,
 idespecs.py) and Python's checker (pycheck.py). The pieces are tested
 everywhere; the servers only where they are installed (the image)."""
 
@@ -29,14 +29,9 @@ class TestPieces(unittest.TestCase):
         self.assertTrue(text.startswith("package main; "))
         self.assertEqual(shift, len("package main; "))
         self.assertIn("type TreeNode struct", text)
-        jt, js = idespecs.JAVA.spec.text("class Solution {}\n")
-        self.assertTrue(jt.startswith("import java.util.*;"))
-        self.assertEqual(jt[js:js + 16], "class Solution {")
-        self.assertIn("class TreeNode", jt)
-        self.assertNotIn("class TreeNode", idespecs.JAVA.spec.text("class TreeNode { int val; }\n")[0].split("runner")[1])
 
     def test_positions_shift_on_line_one_only(self):
-        srv = lsp.Server(idespecs.JavaSpec())
+        srv = lsp.Server(idespecs.GoSpec())
         srv.shift = 10
         self.assertEqual(srv.to_srv(0, 3), {"line": 0, "character": 13})
         self.assertEqual(srv.to_srv(2, 3), {"line": 2, "character": 3})
@@ -44,18 +39,6 @@ class TestPieces(unittest.TestCase):
         self.assertEqual(srv.from_srv({"line": 0, "character": 12}, code), [0, 2])
         self.assertIsNone(srv.from_srv({"line": 0, "character": 4}, code))      # the runner's prefix
         self.assertIsNone(srv.from_srv({"line": 5, "character": 0}, code))      # the runner's suffix
-
-    def test_an_import_in_the_prefix_goes_to_the_top(self):
-        srv = lsp.Server(idespecs.JavaSpec())
-        srv.shift = 40
-        edits = srv.edits("class Solution {}\n", [{"range": {"start": {"line": 0, "character": 19},
-                                                             "end": {"line": 0, "character": 20}},
-                                                   "newText": "\nimport java.util.concurrent.atomic.AtomicInteger;\n"}])
-        self.assertEqual(edits, [{"from": [0, 0], "to": [0, 0],
-                                  "text": "import java.util.concurrent.atomic.AtomicInteger;\n"}])
-        # anything else touching what isn't yours is refused whole
-        self.assertEqual(srv.edits("x\n", [{"range": {"start": {"line": 0, "character": 2},
-                                                      "end": {"line": 0, "character": 5}}, "newText": "y"}]), [])
 
     def test_calls_complete_to_empty_parentheses(self):
         m = lsp._CALL_SNIPPET.match("fill(${1:a}, ${2:val});")
@@ -86,7 +69,7 @@ class TestRuff(unittest.TestCase):
         self.assertEqual([(d["lint"], d["line"], d["severity"]) for d in found], [("F821", 2, "error")])
 
 
-SERVERS = {n: lsp.get(n) for n in ("go", "java", "python")}
+SERVERS = {n: lsp.get(n) for n in ("go", "python")}
 
 
 def _up(name):
@@ -156,36 +139,6 @@ class TestGo(unittest.TestCase):
         code = "func f(a []int) int {\n\tx := 5\n\treturn 0\n}\n"
         titles = [a["title"] for a in lsp.actions(self.srv, code, 1, 1)["actions"]]
         self.assertIn("Remove variable x", titles)
-
-
-@unittest.skipUnless(SERVERS["java"].spec.available(), "jdtls is not installed")
-class TestJava(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        cls.srv = _up("java")
-
-    def test_completion(self):
-        code, l, c = at("class Solution {\n    public int f(TreeNode root) {\n        Map<Integer, List<Integer>> m = new HashMap<>();\n"
-                        "        m.computeIf§\n        return root.val;\n    }\n}\n")
-        it = lsp.completions(self.srv, code, l, c)["items"][0]
-        self.assertEqual(it["label"], "computeIfAbsent")
-        self.assertTrue(it["text"].startswith("computeIfAbsent()"), it["text"])
-        code, l, c = at("class Solution {\n    public int f(TreeNode root) {\n        return root.§;\n    }\n}\n")
-        labels = [i["label"] for i in lsp.completions(self.srv, code, l, c)["items"]]
-        self.assertTrue({"val", "left", "right"} <= set(labels))
-
-    def test_warnings_and_import_fix(self):
-        d = lsp.diagnostics(self.srv, "class Solution {\n    public int f(int[] a) {\n        if (a == a) { }\n"
-                                      "        String s = null;\n        return s.length();\n    }\n}\n", timeout=8)
-        msgs = [(x["line"], x["message"]) for x in d]
-        self.assertTrue(any(ln == 3 and "identical" in m for ln, m in msgs), msgs)
-        self.assertTrue(any(ln == 5 and "Null pointer" in m for ln, m in msgs), msgs)
-        code = "class Solution {\n    public int f(int[] a) {\n        AtomicInteger x = new AtomicInteger();\n        return x.get();\n    }\n}\n"
-        acts = lsp.actions(self.srv, code, 2, 10)["actions"]
-        imp = next(a for a in acts if a["title"].startswith("Import 'AtomicInteger'"))
-        self.assertEqual(imp["edits"], [{"from": [0, 0], "to": [0, 0],
-                                         "text": "import java.util.concurrent.atomic.AtomicInteger;\n"}])
-        self.assertFalse(any(a["title"].startswith("Add Javadoc") for a in acts))
 
 
 if __name__ == "__main__":

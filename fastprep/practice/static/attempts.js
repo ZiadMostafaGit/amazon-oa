@@ -92,7 +92,7 @@ const Attempts = {
     return days === 0 ? 'Today ' + clock : days === 1 ? 'Yesterday ' + clock
       : t.toLocaleDateString([], { day: 'numeric', month: 'short', year: t.getFullYear() === new Date().getFullYear() ? undefined : 'numeric' }) + ', ' + clock;
   },
-  lang(id) { return ((state.current.languages || []).find((l) => l.id === id) || { label: id }).label; },
+  lang(id) { return ((state.current.languages || []).find((l) => l.id === id) || { label: { java: 'Java', rust: 'Rust' }[id] || id }).label; },
 
   paint(list) {
     const host = this.host;
@@ -120,14 +120,15 @@ const Attempts = {
     const box = el('div', 'at-d'), now = this.current(a.language), rows = Lines.diff(now, a.code);
     const add = rows.filter((r) => r[0] === '+').length, del = rows.filter((r) => r[0] === '-').length, bar = el('div', 'rowbtns');
     const n = (k, w) => k + ' line' + (k === 1 ? '' : 's') + ' ' + w;
-    bar.append(el('p', null, add + del ? 'Going back to this would add ' + n(add, '') + 'and remove ' + n(del, '').trim() + '.' : 'This is the same as the code you have now.'));
-    if (add + del) {
+    bar.append(el('p', null, !here ? 'The editor no longer has this language. Your code is kept here to read and copy.' : add + del ? 'Going back to this would add ' + n(add, '') + 'and remove ' + n(del, '').trim() + '.' : 'This is the same as the code you have now.'));
+    const here = state.current.languages.some((l) => l.id === a.language);
+    if (add + del && here) {
       const b = el('button', 'btn small primary', 'Restore this code');
       b.onclick = () => { this.restore(a); this.toggle(a, row, btn); };
       bar.append(b);
     }
     box.append(bar);
-    if (add + del) box.append(Lines.view(rows)); else { const p = el('pre'); p.textContent = a.code; box.append(p); }
+    if (add + del && here) box.append(Lines.view(rows)); else { const p = el('pre'); p.textContent = a.code; box.append(p); }
     row.after(box); btn.setAttribute('aria-expanded', 'true');
     this.open = { box, btn };
   },

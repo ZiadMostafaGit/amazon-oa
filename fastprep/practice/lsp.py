@@ -1,10 +1,10 @@
 """Language servers behind the editor: completion, hover, signatures,
 definitions, quick fixes and diagnostics that know the real types.
 
-One server process per language (rust-analyzer, gopls, jdtls, pyright),
+One server process per language (gopls, pyright),
 started in the background when the site starts and kept warm. Each works on
 one document in a private temp directory: your code as the runner will see it
-(Go's and Java's line-1 prefix included), plus what the runner provides
+(Go's line-1 prefix included), plus what the runner provides
 (TreeNode, ListNode, ...) after it, so your line numbers are the editor's.
 Only line 1 may differ, by the prefix the runner puts before your code; every
 position going in or out is shifted by it (`shift`).
@@ -12,12 +12,12 @@ position going in or out is shifted by it (`shift`).
 The servers only read code - nothing they are configured to do runs it - and
 they run as their own user (IDE_UID) when the site is root: not `nobody`, whom
 the sandbox runs your programs as with a cap on processes and threads that
-jdtls's threads alone would use up. A request that takes too long gets
+a language server's threads could use up. A request that takes too long gets
 an empty answer; a server that hangs, dies or grows past MAX_RSS_MB is
 replaced, and the editor uses its own completer meanwhile.
 
 The per-language parts (workspace, settings, how the document is built) are
-`Spec`s: rustide.py for Rust, idespecs.py for Go, Java and Python.
+`Spec`s: idespecs.py for Go and Python.
 """
 
 from __future__ import annotations
@@ -92,8 +92,6 @@ class Spec:
 
     # a hint the server marks "unnecessary" (unused) shown as a warning
     unused_as_warning = False
-    # an import the server adds inside the runner's line-1 prefix goes at the top
-    imports_at_top = False
 
     def warm(self, srv: "Server"):
         """Block until the server answers for real (std loaded and indexed)."""
@@ -124,7 +122,7 @@ CAPABILITIES = {
         "completion": {"completionItem": {
             "snippetSupport": True, "documentationFormat": ["markdown", "plaintext"],
             "labelDetailsSupport": True, "deprecatedSupport": True, "insertReplaceSupport": False,
-            # without this rust-analyzer offers no auto-imports at all
+            # some servers offer no auto-imports without this
             "resolveSupport": {"properties": ["additionalTextEdits"]}},
             "contextSupport": True},
         "hover": {"contentFormat": ["markdown", "plaintext"]},
@@ -236,7 +234,7 @@ class Server:
             self.dir = None
 
     def rss_mb(self) -> int:
-        """The server's memory, children included (jdtls is a JVM under python)."""
+        """The server's memory, children included."""
         if not self.proc:
             return 0
         total = 0
@@ -503,16 +501,6 @@ class Server:
                 if a is None and r.get("start") == end and end.get("line") == 0 \
                         and end.get("character") == self.shift:
                     a = b = [0, 0]
-                # an import added among the runner's (Java's line-1 imports):
-                # yours goes at the top instead
-                elif self.spec.imports_at_top and a is None and end.get("line") == 0 \
-                        and end.get("character", 0) <= self.shift \
-                        and re.search(r"\bimport\s+(static\s+)?[\w.*]+;", e.get("newText", "")):
-                    prefix = (self.text or "").split("\n", 1)[0][:self.shift]
-                    for imp in re.findall(r"\bimport\s+(?:static\s+)?[\w.*]+;", e["newText"]):
-                        if imp not in prefix and imp not in code:     # the runner's, or already yours
-                            out.append({"from": [0, 0], "to": [0, 0], "text": imp + "\n"})
-                    continue
                 elif b is None and a is not None and (r.get("end") or {}).get("line", 0) == code.count("\n") + 1 \
                         and (r.get("end") or {}).get("character", 0) == 0:
                     b = [code.count("\n"), len(code.split("\n")[-1])]
@@ -734,10 +722,6 @@ def actions(srv: Server, code: str, line: int, ch: int, end_line=None, end_ch=No
             continue
         ed = act.get("edit")
         cmd = act.get("command")
-        if isinstance(cmd, dict) and cmd.get("command") == "java.apply.workspaceEdit":
-            ed = (cmd.get("arguments") or [None])[0]
-        elif "command" in act and isinstance(act.get("command"), str) and act["command"] == "java.apply.workspaceEdit":
-            ed = (act.get("arguments") or [None])[0]
         if not ed and act.get("data") is not None and time.time() < t_end:
             r, _ = srv.raw("codeAction/resolve", code, act, timeout=1.5)
             ed = (r or {}).get("edit")

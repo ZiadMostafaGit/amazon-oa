@@ -8,8 +8,8 @@ compiler reports is yours. `TreeNode` and `ListNode` come from the runner
 (Val/Left/Right and Val/Next, as on LeetCode) unless you define them.
 
 Values travel in the same token stream as C++ (cpp.encode_case). The harness is
-in the same package as your code, so its names all start with `fpz`; like
-Rust, it prints a START marker before each call, and whatever you print between
+in the same package as your code, so its names all start with `fpz`; it
+prints a START marker before each call, and whatever you print between
 it and the case's result line is that case's output.
 
 Compiling never touches a build cache: the image precompiles the standard

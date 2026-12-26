@@ -1,4 +1,4 @@
-"""Java, Rust and Go: compile in the sandbox, run every case in one process,
+"""Go: compile in the sandbox, run every case in one process,
 judge in Python with the same comparison code as Python and C++.
 
     run(lang, code, cases, detail)    the judged run (Run tests / Submit)
@@ -7,7 +7,7 @@ judge in Python with the same comparison code as Python and C++.
     fuzz(lang, code, ref, detail, cases)   random tests against the reference
 
 The per-language bits (files, compiler flags, memory) are in LANGS; the
-language modules (java.py, rust.py, golang.py) know the types and build the sources.
+language module (golang.py) knows the types and builds the sources.
 """
 
 from __future__ import annotations
@@ -35,19 +35,6 @@ def _which(*names):
         if p:
             return os.path.realpath(p)
     return None
-
-
-JAVAC = _which("javac")
-JAVA = os.path.join(os.path.dirname(JAVAC), "java") if JAVAC else _which("java")
-RUSTC = _which("rustc")
-CLIPPY = _which("clippy-driver")
-
-# Clippy lints that only nag at code written the usual way for these problems
-# (index loops over a grid, `if a < b {} else if a > b {}`, bounds checks).
-CLIPPY_ALLOW = ["clippy::needless_range_loop", "clippy::comparison_chain",
-                "clippy::manual_range_contains", "clippy::new_without_default",
-                "clippy::too_many_arguments", "clippy::type_complexity",
-                "clippy::upper_case_acronyms", "clippy::module_inception"]
 
 
 # where the sandbox sees a library prepared on this machine
@@ -140,58 +127,11 @@ GOROOT, GO_COMPILE, GO_LINK, GO_IMPORTCFG, HAS_GO = _go_tools()
 COMPILE_TIMEOUT = 30
 RUN_TIMEOUT = 8
 
-# The JVM reserves address space far beyond what it uses (heap, metaspace,
-# code cache, a 512 MB stack for your recursion), so it gets a roomy RLIMIT_AS
-# and its real memory is bounded by -Xmx instead. rustc (LLVM) also needs more
-# than 768 MB of address space to compile; the compiled program is put back
-# under the usual limit before it runs.
-JVM_FLAGS = ["-XX:+UseSerialGC", "-XX:CompressedClassSpaceSize=64m",
-             "-XX:ReservedCodeCacheSize=64m", "-XX:MaxMetaspaceSize=192m", "-Xshare:auto",
-             "-XX:-UsePerfData"]
-
-
 def _preamble(mem_bytes: int) -> str:
     p = runner.LIMIT_PREAMBLE.replace("(getattr(_r, 'RLIMIT_NPROC', None), 256)", "(None, 0)")
     p = p.replace("(_r.RLIMIT_AS, %d)" % runner.MEMORY_BYTES, "(_r.RLIMIT_AS, %d)" % mem_bytes)
     assert p != runner.LIMIT_PREAMBLE
     return p
-
-
-def _java_cfg():
-    javac = [JAVAC or "javac", "-J-Xmx384m"] + ["-J" + f for f in JVM_FLAGS] + \
-            ["-J-XX:TieredStopAtLevel=1", "-encoding", "UTF-8", "-nowarn", "-proc:none", "-g"]
-    return {
-        "label": "Java", "runnable": bool(JAVAC and JAVA and os.path.exists(JAVA)),
-        "compile": lambda names: [javac + ["-d", "."] + names],
-        "check": lambda names: javac + ["-Xlint:none", "-d", "chk"] + names,
-        "run": lambda main="Main": [JAVA or "java", "-Xmx512m"] + JVM_FLAGS + ["-cp", ".", main],
-        "mem": 3 << 30, "nproc": 256, "stackMB": None,
-        "env": {"PATH": ":".join(dict.fromkeys([os.path.dirname(JAVAC or "/usr/bin/javac"),
-                                                "/usr/bin", "/bin"]))},
-    }
-
-
-def _rust_cfg():
-    base = [RUSTC or "rustc", "--edition", "2021"]
-    # the check runs Clippy where it is installed: rustc's own errors and
-    # warnings, plus Clippy's (bugs it can prove, and simpler ways to write it)
-    lint = [CLIPPY, "--edition", "2021"] if CLIPPY else base
-    allow = sum((["-A", l] for l in CLIPPY_ALLOW), []) if CLIPPY else []
-    return {
-        "label": "Rust", "runnable": bool(RUSTC),
-        # overflow checks on: an i32 that overflows stops with its line, as in
-        # a debug build, instead of wrapping into a wrong answer
-        "compile": lambda names: [base + ["-O", "-C", "debuginfo=0", "-C", "overflow-checks=on",
-                                          "-A", "warnings", "--crate-name", "main", "-o", "main",
-                                          "main.rs"]],
-        "check": lambda names: lint + ["--error-format=json", "--emit=metadata", "-A", "dead_code",
-                                       "-W", "unused"] + allow + ["--crate-name", "main",
-                                       "-o", "chk.rmeta", "main.rs"],
-        "run": lambda main=None: ["./main"],
-        "mem": 2 << 30, "nproc": 256, "stackMB": 256, "runMemMB": runner.MEMORY_BYTES >> 20,
-        "env": {"PATH": ":".join(dict.fromkeys([os.path.dirname(RUSTC or "/usr/bin/rustc"),
-                                                "/usr/bin", "/bin"]))},
-    }
 
 
 def _go_cfg():
@@ -209,18 +149,12 @@ def _go_cfg():
     }
 
 
-LANGS = {"java": _java_cfg(), "rust": _rust_cfg(), "go": _go_cfg()}
+LANGS = {"go": _go_cfg()}
 
 
 def module(lang: str):
-    if lang == "java":
-        import java
-        return java
-    if lang == "go":
-        import golang
-        return golang
-    import rust
-    return rust
+    import golang
+    return {"go": golang}[lang]
 
 
 def runnable(lang: str) -> bool:
@@ -230,8 +164,7 @@ def runnable(lang: str) -> bool:
 def _child(lang: str, files: dict, mode: str, cases=None, tag="", main=None,
            compile_timeout=COMPILE_TIMEOUT, run_timeout=RUN_TIMEOUT) -> dict:
     cfg = LANGS[lang]
-    names = (sorted(n for n in files if n.endswith(".java")) if lang == "java" else
-             sorted(n for n in files if n.endswith(".go")) if lang == "go" else ["main.rs"])
+    names = sorted(n for n in files if n.endswith(".go"))
     run_argv = cfg["run"](main) if main else cfg["run"]()
     payload = {"files": files, "mode": mode, "compile": cfg["compile"](names),
                "check": cfg["check"](names), "run": run_argv,
@@ -246,7 +179,7 @@ def _child(lang: str, files: dict, mode: str, cases=None, tag="", main=None,
 
 
 # --------------------------------------------------------------------------
-# output parsing: result lines, and (Rust) per-case output between markers
+# output parsing: result lines, and per-case output between markers
 # --------------------------------------------------------------------------
 def parse_cases(stdout: str, nonce: str) -> tuple[dict, str]:
     tag, start = "#---CASE:%s:" % nonce, "#---START:%s:" % nonce
@@ -280,31 +213,17 @@ def _hint(lang: str, detail: dict) -> str:
     fname = mod.signature(detail)[0]
     head = [l.strip() for l in mod.starter(detail).splitlines()
             if re.search(r"\b%s\s*\(" % re.escape(fname), l)]
-    call = {"java": "new Solution().%s(...)", "go": "%s(...)"}.get(lang, "Solution::%s(...)") % fname
+    call = "%s(...)" % fname
     return ("The runner calls %s with these arguments:\n    %s\n"
             "Keep that name and those parameter types.\n\n" % (call, head[0] if head else fname))
 
 
 def _clean_compile_error(lang: str, text: str, code: str = "") -> str:
-    """Java: take the standard imports back off line 1 of what javac echoes.
-    Go: line-1 columns as you see them (the runner's package line is there)."""
+    """Go: line-1 columns as you see them (the runner's package line is there)."""
     if lang == "go":
         import golang
         return golang.clean_errors(text, code)
-    if lang != "java":
-        return text
-    import java
-    pre, out, cut = java.IMPORTS, [], False
-    for line in text.split("\n"):
-        if line.startswith(pre):
-            out.append(line[len(pre):])
-            cut = True
-            continue
-        if cut and re.fullmatch(r"\s*\^\s*", line) and line.startswith(" " * len(pre)):
-            line = line[len(pre):]
-        cut = False
-        out.append(line)
-    return "\n".join(out)
+    return text
 
 
 def run(lang: str, code: str, cases: list, detail: dict) -> dict:
@@ -324,8 +243,7 @@ def run(lang: str, code: str, cases: list, detail: dict) -> dict:
                  cases=[cpp.encode_case(c) for c in good], tag="#---CASE:%s:" % nonce)
     if "compileError" in raw:
         text = _clean_compile_error(lang, raw["compileError"], code)
-        harness_file = {"java": "Main.java", "go": "main.go"}.get(lang, "main.rs")
-        if harness_file in text:
+        if "main.go" in text:
             text = _hint(lang, detail) + text
         return {"compileError": text, "error": "compilation failed:\n" + text}
     if "runs" not in raw:
@@ -353,9 +271,7 @@ def _crash_reason(lang: str, run_: dict) -> str | None:
                     "waited on that nothing will ever release)\n" + err[:1500])
         if "out of memory" in err:
             return "runtime error: out of memory (the %d MB limit)\n%s" % (runner.MEMORY_BYTES >> 20, err[:800])
-    if lang == "rust" and "has overflowed its stack" in err:
-        why = "runtime error: stack overflow (recursion too deep, or infinite)"
-    elif rc < 0 or rc > 128:
+    if rc < 0 or rc > 128:
         sig = -rc if rc < 0 else rc - 128
         what = {signal.SIGSEGV: "segmentation fault (often a stack overflow from very deep recursion)",
                 signal.SIGABRT: "aborted",
@@ -367,38 +283,6 @@ def _crash_reason(lang: str, run_: dict) -> str | None:
     if err:
         why += "\n" + (err[:2500] if lang == "go" else err[-2000:])
     return why
-
-
-_PANIC_HINT = [
-    (r"with overflow", "an integer went past its type's range; use i64, or checked_/wrapping_/"
-                       "saturating_ arithmetic where wrapping is what you mean"),
-    (r"index out of bounds", "an index past the end; check the loop bounds and empty inputs"),
-    (r"called `Option::unwrap\(\)` on a `None` value", "an unwrap() on None; match on it, or use "
-                                                       "if let / unwrap_or"),
-    (r"called `Result::unwrap\(\)` on an `Err` value", "an unwrap() on an Err"),
-    (r"attempt to (divide|calculate the remainder) .*zero", "a division or % by zero"),
-    (r"already (mutably )?borrowed", "a RefCell borrowed twice at once (borrow_mut while another "
-                                     "borrow is alive)"),
-    (r"byte index \d+ is not a char boundary", "a string sliced inside a multi-byte character"),
-]
-
-
-def _panic_text(lang: str, err: str) -> str:
-    """`panicked at solution.rs:5:13:\nattempt to add with overflow` ->
-    `panic on line 5: attempt to add with overflow` plus what usually causes it."""
-    if lang != "rust" or not isinstance(err, str):
-        return err
-    m = re.match(r"panicked at solution\.rs:(\d+):(\d+):\s*([\s\S]*)", err)
-    if not m:
-        m2 = re.match(r"panicked at [^:]+:\d+:\d+:\s*([\s\S]*)", err)
-        return "panic: " + (m2.group(1) if m2 else err)
-    what = m.group(3).strip()
-    out = "panic on line %s: %s" % (m.group(1), what)
-    for pat, hint in _PANIC_HINT:
-        if re.search(pat, what):
-            out += "\n(%s)" % hint
-            break
-    return out
 
 
 def judge(lang: str, runs: list, nonce: str, good: list) -> list:
@@ -428,7 +312,7 @@ def judge(lang: str, runs: list, nonce: str, good: list) -> list:
         entry["stdout"] = got_raw.get("stdout") or ""
         entry["ms"] = round(got_raw.get("ms") or 0, 2)
         if "error" in got_raw:
-            entry.update(ok=False, error=_panic_text(lang, got_raw["error"]))
+            entry.update(ok=False, error=got_raw["error"])
             results.append(entry)
             continue
         try:
@@ -458,14 +342,12 @@ def judge(lang: str, runs: list, nonce: str, good: list) -> list:
 # --------------------------------------------------------------------------
 # diagnostics for the editor
 # --------------------------------------------------------------------------
-_JAVA_DIAG = re.compile(r"^(\w+)\.java:(\d+): (error|warning): (.*)$")
 _GO_DIAG = re.compile(r"^(\w+)\.go:(\d+):(\d+): (.*)$")
 
 
 def _server_findings(lang: str, code: str, box: list):
-    """What the language server (gopls, jdtls) finds beyond the compiler: Go's
-    analyzers (nil dereferences, Printf args, unused writes...), Java's
-    warnings (identical operands, dead code, unused locals...). Its fixes are
+    """What the language server (gopls) finds beyond the compiler: Go's
+    analyzers (nil dereferences, Printf args, unused writes...). Its fixes are
     offered by Ctrl+. (lsp.actions)."""
     try:
         srv = lsp.get(lang)
@@ -475,8 +357,6 @@ def _server_findings(lang: str, code: str, box: list):
     for d in found or []:
         if lang == "go" and d.get("source") in ("compiler", "go list", "gopls", ""):
             continue                       # the compiler's own errors: `go build` says them
-        if lang == "java" and d["severity"] == "error":
-            continue                       # javac's errors are the judge's
         if lang == "go" and d.get("source"):
             d["message"] = "[%s] %s" % (d["source"], d["message"])
         box.append(d)
@@ -488,7 +368,7 @@ def check(lang: str, code: str, detail: dict) -> dict:
         return {"diagnostics": []}
     server_found: list = []
     worker = None
-    if lang in ("go", "java"):
+    if lang == "go":
         worker = threading.Thread(target=_server_findings, args=(lang, code, server_found), daemon=True)
         worker.start()
     raw = _child(lang, mod.files(code, detail, "check"), "check", compile_timeout=20, run_timeout=1)
@@ -524,32 +404,6 @@ def check(lang: str, code: str, detail: dict) -> dict:
                 add(1, 1, "error", "the runner calls %s(...): %s" % (fname, msg))
             else:
                 add(1, 1, "error", msg)
-        return {"diagnostics": _merge(out, server_found)}
-    if lang == "java":
-        import java
-        lines = text.split("\n")
-        for k, line in enumerate(lines):
-            m = _JAVA_DIAG.match(line)
-            if not m:
-                continue
-            where, ln, sev, msg = m.groups()
-            col = 1
-            for j in (k + 2, k + 3):
-                if j < len(lines) and re.fullmatch(r"\s*\^\s*", lines[j] or "x"):
-                    col = lines[j].index("^") + 1
-                    break
-            # extra lines like "symbol: method foo(int)" make the message useful
-            extra = [l.strip() for l in lines[k + 3:k + 6] if re.match(r"\s+(symbol|location|required|found|reason):", l)]
-            if extra:
-                msg += " (" + "; ".join(extra) + ")"
-            if where == "Solution":
-                if int(ln) == 1:
-                    col = max(1, col - len(java.IMPORTS))
-                add(ln, col, "warning" if sev == "warning" else "error", msg)
-            elif where == "Main":
-                add(1, 1, "error", "the runner calls new Solution().%s(...): %s" % (fname, msg))
-    else:
-        return {"diagnostics": rust_diagnostics(text, code, fname)}
     return {"diagnostics": _merge(out, server_found)}
 
 
@@ -564,108 +418,6 @@ def _merge(out: list, extra: list) -> list:
     return out[:60]
 
 
-def _rust_fix(child: dict, code_lines: list) -> dict | None:
-    """A rustc/Clippy suggestion with exact replacements in your file -> a fix."""
-    edits = []
-    for sp in child.get("spans") or []:
-        if sp.get("suggested_replacement") is None:
-            continue
-        if not (sp.get("file_name") or "").endswith("solution.rs"):
-            return None
-        if sp.get("suggestion_applicability") not in ("MachineApplicable", "MaybeIncorrect", None):
-            return None
-        edits.append({"from": [sp["line_start"] - 1, sp["column_start"] - 1],
-                      "to": [sp["line_end"] - 1, sp["column_end"] - 1],
-                      "text": sp["suggested_replacement"]})
-    if not edits:
-        return None
-    title = (child.get("message") or "apply the suggestion").strip()
-    if len(edits) == 1 and 0 < len(edits[0]["text"]) <= 60 and "\n" not in edits[0]["text"]:
-        title += ": `%s`" % edits[0]["text"]
-    elif len(edits) == 1 and not edits[0]["text"]:
-        a, b = edits[0]["from"], edits[0]["to"]
-        if a[0] == b[0] and a[0] < len(code_lines):
-            gone = code_lines[a[0]][a[1]:b[1]].strip()
-            if gone and len(gone) <= 60:
-                title += " (remove `%s`)" % gone
-    return {"title": title, "edits": edits}
-
-
-def rust_diagnostics(text: str, code: str, fname: str) -> list:
-    """rustc/Clippy JSON -> the editor's diagnostics: the whole span, the
-    other places rustc points at, its help, and the fixes it spells out."""
-    out, seen = [], set()
-    code_lines = code.split("\n")
-    for line in text.splitlines():
-        try:
-            d = json.loads(line)
-        except ValueError:
-            continue
-        if d.get("$message_type", "diagnostic") != "diagnostic":
-            continue
-        level = d.get("level")
-        if level not in ("error", "warning"):
-            continue
-        spans = d.get("spans") or []
-        prim = next((s for s in spans if s.get("is_primary")), spans[0] if spans else None)
-        msg = d.get("message") or ""
-        if msg.startswith("aborting due to") or re.match(r"\d+ warnings? emitted", msg):
-            continue
-        lint = ((d.get("code") or {}).get("code") or "")
-        mine = bool(prim) and (prim.get("file_name") or "").endswith("solution.rs")
-        if not mine:
-            if level == "error":
-                key = (1, 1, msg)
-                if key not in seen:
-                    seen.add(key)
-                    out.append({"line": 1, "col": 1, "severity": "error",
-                                "message": "the runner calls Solution::%s(...): %s" % (fname, msg)})
-            continue
-        # the problem's own parameters, before you have used them: not news
-        if lint == "unused_variables" and 0 < prim["line_start"] <= len(code_lines) and \
-                re.search(r"\bfn\s+%s\s*[(<]" % re.escape(fname), code_lines[prim["line_start"] - 1]):
-            continue
-        if prim.get("label"):
-            msg += ": " + prim["label"]
-        others = []
-        for s in spans:
-            if s is prim or not s.get("label") or not (s.get("file_name") or "").endswith("solution.rs"):
-                continue
-            others.append("line %d: %s" % (s["line_start"], s["label"]))
-        notes, fixes = [], []
-        for c in d.get("children") or []:
-            m = (c.get("message") or "").strip()
-            fix = _rust_fix(c, code_lines)
-            if fix:
-                fixes.append(fix)
-                continue
-            if not m or m.startswith("`#[") or "for further information visit" in m \
-                    or m.startswith("requested on the command line") or "implied by `-W" in m \
-                    or m.startswith("to override `-W"):
-                continue
-            notes.append("%s: %s" % (c.get("level") or "note", m))
-        if others:
-            msg += "\n" + "\n".join(others[:4])
-        if notes:
-            msg += "\n" + "\n".join(notes[:3])
-        if fixes:
-            msg += "\nCtrl+. to fix: " + fixes[0]["title"]
-        if lint.startswith("clippy::"):
-            msg = "[%s] %s" % (lint[8:], msg)
-        ln, col = prim["line_start"], prim["column_start"]
-        key = (ln, col, msg)
-        if key in seen:
-            continue
-        seen.add(key)
-        out.append({"line": max(1, ln), "col": max(1, col),
-                    "endLine": max(1, prim["line_end"]), "endCol": max(1, prim["column_end"]),
-                    "severity": level, "message": msg, "fixes": fixes[:4],
-                    "lint": lint})
-    # errors first; then the order they appear in
-    out.sort(key=lambda x: (x["severity"] != "error", x["line"], x["col"]))
-    return out[:60]
-
-
 def script(lang: str, code: str) -> dict:
     mod = module(lang)
     if len(code) > runner.MAX_CODE:
@@ -673,7 +425,7 @@ def script(lang: str, code: str) -> dict:
     files, extra = mod.script_files(code)
     if files is None:
         return {"error": extra}
-    raw = _child(lang, files, "script", main=extra if lang == "java" else None)
+    raw = _child(lang, files, "script")
     if "compileError" in raw:
         raw["compileError"] = _clean_compile_error(lang, raw["compileError"], code)
         raw["error"] = "compilation failed:\n" + raw["compileError"]

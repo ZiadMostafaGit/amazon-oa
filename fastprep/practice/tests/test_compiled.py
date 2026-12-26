@@ -1,12 +1,12 @@
-"""Java, Rust and Go: types, starters, and the sandboxed compile-and-run.
+"""Go: types, starters, and the sandboxed compile-and-run.
 
 The run tests need the compiler; each class skips itself on a machine
-without one (the Docker image has both)."""
+without one (the Docker image has it)."""
 import os, sys, unittest
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, HERE)
-import compiled, golang, java, rust, runner  # noqa: E402
+import compiled, golang, runner  # noqa: E402
 
 TYPES = [("int", "-42"), ("long", "9000000000"), ("double", "2.5"), ("boolean", "true"),
          ("char", '"z"'), ("String", '"a \\"q\\" ü"'), ("String", '""'), ("int[]", "[3, -1, 2]"),
@@ -30,14 +30,6 @@ def cases(vals, double=True):
 
 
 class TestTypes(unittest.TestCase):
-    def test_rust_types(self):
-        self.assertEqual(rust.rust_type("int[][]"), "Vec<Vec<i32>>")
-        self.assertEqual(rust.rust_type("List<List<String>>"), "Vec<Vec<String>>")
-        self.assertEqual(rust.rust_type("TreeNode"), "Option<Rc<RefCell<TreeNode>>>")
-        self.assertEqual(rust.rust_type("ListNode[]"), "Vec<Option<Box<ListNode>>>")
-        self.assertEqual(rust.snake("minimumGridInconvenience"), "minimum_grid_inconvenience")
-        self.assertEqual(rust.snake("getLCA"), "get_lca")
-
     def test_go_types(self):
         self.assertEqual(golang.go_type("int[][]"), "[][]int")
         self.assertEqual(golang.go_type("List<List<String>>"), "[][]string")
@@ -63,17 +55,13 @@ class TestTypes(unittest.TestCase):
 
     def test_starters(self):
         d = det("maxProfit", [("prices", "int[]"), ("root", "TreeNode")], "long")
-        self.assertIn("public long maxProfit(int[] prices, TreeNode root) {", java.starter(d))
-        r = rust.starter(d)
-        self.assertIn("pub fn max_profit(prices: Vec<i32>, root: Option<Rc<RefCell<TreeNode>>>) -> i64 {", r)
-        self.assertIn("use std::rc::Rc;", r)
         g = golang.starter(d)
         self.assertIn("func maxProfit(prices []int, root *TreeNode) int {", g)
         self.assertIn("type TreeNode struct {", g)
         self.assertIn("func f(len_ int, range_ string) bool {",
                       golang.starter(det("f", [("len", "int"), ("range", "String")], "boolean")))
 
-    def test_rust_output_markers_attribute_prints(self):
+    def test_output_markers_attribute_prints(self):
         out = ("\n#---START:n1:0---\nhello\n\n#---CASE:n1:0---{\"ms\":1.0,\"got\":2}\n"
                "\n#---START:n1:1---\nx\n#---CASE:n1:1---{\"ms\":1.0,\"got\":4}\n")
         found, rest = compiled.parse_cases(out, "n1")
@@ -85,12 +73,7 @@ class _Run:
     LANG = ""
 
     def echo(self, t):
-        if self.LANG == "go":
-            return "func echo(x %s) %s { return x }\n" % (golang.go_type(t), golang.go_type(t))
-        if self.LANG == "rust":
-            rt = rust.rust_type(t)
-            return "use std::rc::Rc;\nuse std::cell::RefCell;\nimpl Solution { pub fn echo(x: %s) -> %s { x } }\n" % (rt, rt)
-        return "class Solution { public %s echo(%s x) { return x; } }\n" % (t, t)
+        return "func echo(x %s) %s { return x }\n" % (golang.go_type(t), golang.go_type(t))
 
     def test_every_type_round_trips(self):
         for t, raw in TYPES:
@@ -100,49 +83,32 @@ class _Run:
             self.assertTrue(r["results"][0].get("ok"), (t, raw, r))
 
     def test_crash_then_the_rest_still_run(self):
-        code = {"go": "func f(n int) int { if n == 3 { a := []int{}; return a[n] }; fmt.Println(\"n=\", n); return n * 2 }",
-                "rust": "impl Solution { pub fn f(n: i32) -> i32 { if n == 3 { let v: Vec<i32> = vec![]; "
-                        "return v[n as usize]; } println!(\"n={}\", n); n * 2 } }",
-                "java": "class Solution { public int f(int n) { if (n == 3) { int[] a = new int[0]; "
-                        "return a[n]; } System.out.println(\"n=\" + n); return n * 2; } }"}[self.LANG]
+        code = {"go": "func f(n int) int { if n == 3 { a := []int{}; return a[n] }; fmt.Println(\"n=\", n); return n * 2 }"}[self.LANG]
         res = compiled.run(self.LANG, code, cases([1, 2, 3, 4]), det("f", [("n", "int")], "int"))["results"]
         self.assertEqual([r.get("ok") for r in res], [True, True, False, True])
         self.assertEqual(res[0]["stdout"].strip().replace(" ", ""), "n=1")
-        self.assertIn({"rust": "index", "go": "index out of range"}.get(self.LANG, "ArrayIndexOutOfBounds"),
+        self.assertIn("index out of range",
                       res[2]["error"])
 
     def test_compile_error_names_the_signature(self):
-        code = {"go": "func g(n int) int { return n }",
-                "rust": "impl Solution { pub fn g(n: i32) -> i32 { n } }",
-                "java": "class Solution { public int g(int n) { return n; } }"}[self.LANG]
+        code = {"go": "func g(n int) int { return n }"}[self.LANG]
         r = compiled.run(self.LANG, code, cases([1]), det("f", [("n", "int")], "int"))
         self.assertIn("The runner calls", r.get("compileError", ""))
 
     def test_check_underlines_your_line(self):
-        code = {"go": "func f(n int) int {\n    x := 1\n    return n + nope\n}\n",
-                "rust": "impl Solution {\n    pub fn f(n: i32) -> i32 {\n        n + nope\n    }\n}\n",
-                "java": "class Solution {\n  public int f(int n) {\n    return n + nope;\n  }\n}\n"}[self.LANG]
+        code = {"go": "func f(n int) int {\n    x := 1\n    return n + nope\n}\n"}[self.LANG]
         d = compiled.check(self.LANG, code, det("f", [("n", "int")], "int"))["diagnostics"]
         self.assertTrue(d, d)
         self.assertIn(3, [x["line"] for x in d])
 
     def test_run_code_with_main(self):
-        code = {"go": "func main() {\n    fmt.Println(\"hi\", 6*7)\n}\n",
-                "rust": "fn main() { println!(\"hi {}\", 6 * 7); }",
-                "java": "public class Main { public static void main(String[] a) { System.out.println(\"hi \" + 6 * 7); } }"}[self.LANG]
+        code = {"go": "func main() {\n    fmt.Println(\"hi\", 6*7)\n}\n"}[self.LANG]
         self.assertEqual(compiled.script(self.LANG, code).get("printed"), "hi 42\n")
 
     THREADS = {
         "go": "func f(n int) int {\n    var wg sync.WaitGroup\n    var mu sync.Mutex\n    s := 0\n"
               "    for i := 1; i <= n; i++ {\n        wg.Add(1)\n        go func(k int) { defer wg.Done(); mu.Lock(); s += k; mu.Unlock() }(i)\n"
               "    }\n    wg.Wait()\n    return s\n}\n",
-        "rust": "use std::sync::{Arc, Mutex};\nimpl Solution { pub fn f(n: i32) -> i32 {\n"
-                "  let s = Arc::new(Mutex::new(0));\n  let hs: Vec<_> = (1..=n).map(|k| { let s = s.clone(); "
-                "std::thread::spawn(move || { *s.lock().unwrap() += k; }) }).collect();\n"
-                "  for h in hs { h.join().unwrap(); }\n  let r = *s.lock().unwrap(); r } }\n",
-        "java": "class Solution { public int f(int n) throws Exception { int[] s = {0}; Thread[] t = new Thread[n];\n"
-                "  for (int i = 0; i < n; i++) { final int k = i + 1; t[i] = new Thread(() -> { synchronized (s) { s[0] += k; } }); t[i].start(); }\n"
-                "  for (Thread x : t) x.join(); return s[0]; } }\n",
     }
 
     def test_real_threads_run(self):
@@ -151,51 +117,6 @@ class _Run:
                            [{"id": 1, "inputs": [{"name": "n", "type": "int", "rawValue": "20"}],
                              "outputType": "int", "expectedRaw": "210"}], det("f", [("n", "int")], "int"))
         self.assertTrue(res["results"][0].get("ok"), res)
-
-
-@unittest.skipUnless(compiled.runnable("rust"), "no rustc here")
-class TestRust(_Run, unittest.TestCase):
-    LANG = "rust"
-    D = det("f", [("a", "int[]")], "int")
-
-    def test_overflow_stops_on_its_line(self):
-        code = "impl Solution {\n    pub fn f(a: Vec<i32>) -> i32 {\n        a.iter().fold(0, |s, x| s + x)\n    }\n}\n"
-        r = compiled.run("rust", code, [{"id": 1, "inputs": [{"name": "a", "type": "int[]",
-                                                               "rawValue": "[2000000000, 2000000000]"}],
-                                          "outputType": "int", "expectedRaw": "0"}], self.D)
-        err = r["results"][0]["error"]
-        self.assertIn("panic on line 3: attempt to add with overflow", err)
-        self.assertIn("i64", err)
-
-    def test_diagnostics_have_spans_notes_and_fixes(self):
-        code = ("impl Solution {\n    pub fn f(a: Vec<i32>) -> i32 {\n        let v = a;\n"
-                "        let w = v;\n        v.len() as i32 + w.len() as i32\n    }\n}\n")
-        d = compiled.check("rust", code, self.D)["diagnostics"]
-        moved = [x for x in d if "borrow of moved value" in x["message"]]
-        self.assertEqual(len(moved), 1, d)
-        m = moved[0]
-        self.assertEqual((m["line"], m["col"], m["endLine"], m["endCol"]), (5, 9, 5, 10))
-        self.assertIn("line 4: value moved here", m["message"])
-        self.assertEqual(m["fixes"][0]["edits"], [{"from": [3, 17], "to": [3, 17], "text": ".clone()"}])
-
-    def test_untouched_starter_is_quiet(self):
-        d = compiled.check("rust", rust.starter(self.D), self.D)["diagnostics"]
-        self.assertEqual(d, [])
-
-    @unittest.skipUnless(compiled.CLIPPY, "no clippy-driver here")
-    def test_clippy_finds_bugs_and_offers_fixes(self):
-        code = ("impl Solution {\n    pub fn f(a: Vec<i32>) -> i32 {\n        if a.len() == 0 { return 0; }\n"
-                "        if a[0] == a[0] { return 1; }\n        return 2;\n    }\n}\n")
-        d = compiled.check("rust", code, self.D)["diagnostics"]
-        by = {x.get("lint"): x for x in d}
-        self.assertEqual(by["clippy::eq_op"]["severity"], "error")
-        self.assertEqual(by["clippy::len_zero"]["fixes"][0]["edits"][0]["text"], "a.is_empty()")
-        self.assertIn("clippy::needless_return", by)
-
-
-@unittest.skipUnless(compiled.runnable("java"), "no JDK here")
-class TestJava(_Run, unittest.TestCase):
-    LANG = "java"
 
 
 @unittest.skipUnless(compiled.runnable("go"), "no Go toolchain here")

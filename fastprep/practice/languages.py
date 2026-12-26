@@ -1,6 +1,7 @@
 """Which languages this machine can actually execute, and their starter code.
 
-The bank ships Java starter code only (plus SQL/pandas for tabular problems).
+The bank ships Java starter code, which is not offered (plus SQL/pandas for
+tabular problems).
 Rather than pretend, the app probes the machine at startup and marks every
 language either runnable or read-only, and the UI says which is which.
 
@@ -110,28 +111,7 @@ def catalogue(detail: dict) -> list[dict]:
                             "cout inside your function is shown per case."
                             if _HAS_CPP else
                             "No C++ compiler on this machine, so this is for reading only."})
-    import compiled, golang, java, rust
-    if java.supported(detail):
-        ok = compiled.runnable("java")
-        out.append({"id": "java", "label": "Java 25", "mode": "java", "runnable": ok,
-                    "starter": java.starter(detail),
-                    "note": "javac + java 25. Write class Solution with this method; java.util.*, "
-                            "streams and java.math are imported. System.out inside your method "
-                            "is shown per case." if ok else
-                            "No JDK on this machine, so this is for reading only."})
-    elif detail.get("starterCode"):
-        out.append({"id": "java", "label": "Java", "mode": "java", "runnable": False,
-                    "starter": detail.get("starterCode"),
-                    "note": "The original Java starter code, for reading only: this problem "
-                            "uses a type the Java runner does not model."})
-    if rust.supported(detail):
-        ok = compiled.runnable("rust")
-        out.append({"id": "rust", "label": "Rust", "mode": "rust", "runnable": ok,
-                    "starter": rust.starter(detail),
-                    "note": "rustc -O, edition 2021, LeetCode style: impl Solution { pub fn ... }. "
-                            "TreeNode / ListNode are defined as on LeetCode. println! inside your "
-                            "function is shown per case." if ok else
-                            "No Rust compiler on this machine, so this is for reading only."})
+    import compiled, golang
     if golang.supported(detail):
         ok = compiled.runnable("go")
         out.append({"id": "go", "label": "Go", "mode": "go", "runnable": ok,
@@ -161,7 +141,6 @@ def _probe_pandas() -> bool:
         return False
 
 
-_HAS_JAVA = bool(shutil.which("javac") and shutil.which("java"))
 _HAS_CPP = bool(shutil.which("g++"))
 _HAS_PANDAS = _probe_pandas()
 
@@ -174,7 +153,7 @@ def _has(lang: str) -> bool:
 def environment() -> dict:
     import runner
     return {"sandbox": runner.sandbox_kind(), "sandboxNote": runner.sandbox_note(),
-            "java": _has("java"), "rust": _has("rust"), "go": _has("go"), "cpp": _HAS_CPP, "pandas": _HAS_PANDAS,
+            "go": _has("go"), "cpp": _HAS_CPP, "pandas": _HAS_PANDAS,
             "wallTimeout": runner.WALL_TIMEOUT, "cpuSeconds": runner.CPU_SECONDS,
             "memoryMB": runner.MEMORY_BYTES >> 20}
 

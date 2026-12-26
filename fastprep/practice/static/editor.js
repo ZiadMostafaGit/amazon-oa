@@ -433,8 +433,6 @@ window.PyEditor = (function () {
   /* C++ completion lives in cppcomplete.js: it knows each name's declared
      type, so a stack offers push/pop/top and nothing a deque has. */
   function cppHint(cm) { return window.CppComplete ? window.CppComplete.hint(cm) : null; }
-  function javaHint(cm) { return window.JavaComplete ? window.JavaComplete.hint(cm) : null; }
-  function rustHint(cm) { return window.RustComplete ? window.RustComplete.hint(cm) : null; }
   function goHint(cm) { return window.GoComplete ? window.GoComplete.hint(cm) : null; }
 
   /* ---------------------------------------------------------------- create */
@@ -455,7 +453,7 @@ window.PyEditor = (function () {
 
     const lang = opts.lang || 'python';
     const isPy = lang === 'python';
-    const cmMode = { cpp: 'text/x-c++src', java: 'text/x-java', rust: 'rust', go: 'text/x-go' }[lang] || 'python';
+    const cmMode = { cpp: 'text/x-c++src', go: 'text/x-go' }[lang] || 'python';
     if (lang === 'go' && window.GoComplete) window.GoComplete.preload();   /* std API, once */
     const cm = CodeMirror.fromTextArea(textarea, {
       theme: 'city', screenReaderLabel: 'Code', mode: window.Power ? Power.modeFor(cmMode) : cmMode, lineNumbers: true,
@@ -510,11 +508,11 @@ window.PyEditor = (function () {
 
     /* Completion keys: Enter or Tab takes the highlighted suggestion, Esc
        closes the list. */
-    /* Rust, Go, Java, Python: a language server on the server (ide.js), the
+    /* Go, Python: a language server on the server (ide.js), the
        local completer while it isn't there */
-    const localHint = isPy ? pythonHint : lang === 'java' ? javaHint : lang === 'rust' ? rustHint : lang === 'go' ? goHint : cppHint;
-    const ide = opts.ide || opts.rustIde;
-    const lsp = ide && window.IDE && ['rust', 'go', 'java', 'python'].includes(lang)
+    const localHint = isPy ? pythonHint : lang === 'go' ? goHint : cppHint;
+    const ide = opts.ide;
+    const lsp = ide && window.IDE && ['go', 'python'].includes(lang)
       ? window.IDE.attach(cm, ide, { fallback: localHint, lang }) : null;
     if (lsp) window.IDE.vimKeys();
 

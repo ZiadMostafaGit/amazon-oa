@@ -534,7 +534,6 @@ function paintEnv(kind, note) {
   box.classList.toggle('warn', kind !== 'bubblewrap');
   box.title = (note ? note + '. ' : '') +
     env.wallTimeout + 's wall, ' + env.cpuSeconds + 's CPU, ' + env.memoryMB + ' MB' +
-    (env.java ? '' : '. No JDK, so Java is read-only') +
     (env.pandas ? '' : '. No pandas, so pandas is read-only') + '.';
   if (state.env) { state.env.sandbox = kind; if (note) state.env.sandboxNote = note; }
 }
@@ -1156,7 +1155,7 @@ function showEditor() {
   state.editor.refresh();
 }
 
-const COMPILED = ['cpp', 'java', 'rust', 'go'];
+const COMPILED = ['cpp', 'go'];
 
 function makeEditor(d, spec) {
   const wrap = el('div', 'wb-editor'), ta = el('textarea');
@@ -1188,8 +1187,8 @@ function makeEditor(d, spec) {
     lint: (COMPILED.includes(spec.mode) || spec.mode === 'python') && spec.runnable
       ? (code) => api('/api/check', post({ problemId: d.id, code: code, language: spec.mode })).then((r) => r.diagnostics || []) : null,
     /* completion, hover, signatures, definitions and quick fixes from the
-       language's server: rust-analyzer, gopls, jdtls, pyright */
-    ide: ['rust', 'go', 'java', 'python'].includes(spec.mode) && spec.runnable
+       language's server: gopls, pyright */
+    ide: ['go', 'python'].includes(spec.mode) && spec.runnable
       ? (what, payload) => api('/api/ide/' + spec.mode + '/' + what, post(payload)) : null,
     vim: state.vim, relative: Bench.relative(), fontSize: state.fontSize,
     onRun: () => runCode('all'), onSubmit: () => runCode('submit'), onSave: () => saveNow(),
